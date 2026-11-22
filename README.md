@@ -82,6 +82,24 @@ Mathlib pin above. Each chapter audits only its own modules.
 
 MWG Chapters 1–23 are implemented.
 
+## Tirole, *The Theory of Industrial Organization*
+
+A third programme formalizes Jean Tirole, *The Theory of Industrial Organization* (MIT
+Press, 1988), chapter by chapter in book order, under `IndustrialOrganization/`. The
+[proposal](PROPOSAL-IndustrialOrganization.md) gives the chapter plan and decisions. Each
+chapter is an independent Lean/Mathlib project `IndustrialOrganization/NN_Project/`
+(`00` is the theory of the firm), with Lake library `TIO<Project>` and namespace
+`TIO.<Project>`. Tirole derives most results inside worked models rather than numbered
+propositions, so each chapter states the models' claims as theorems, together with every
+in-text exercise and the review exercises tagged with that chapter. Like MWG, Tirole
+chapters depend on earlier Kreps and MWG chapters through Lake requirements rather than
+copying them, and each audits only its own modules.
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Tirole chapter is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

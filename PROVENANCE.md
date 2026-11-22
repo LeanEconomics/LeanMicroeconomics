@@ -101,6 +101,14 @@ The verifier copies are byte-identical to the hashes above. CI fetches the whole
 Mathlib cache for a project with more than one Lake requirement, because its
 dependencies' Mathlib imports are not listed in its own modules.
 
+## Tirole dependency arrangement (Phase 0, 2026-11-23)
+
+The Tirole programme (`IndustrialOrganization/`) uses the MWG arrangement unchanged: Lake
+`path` requirements on Kreps and MWG chapters (`../../MicroeconomicTheory/NN_Project`),
+LeanEconomics through those chapters at the same pin, and the same Mathlib-family
+revisions. Phase 0 tested it with the Chapter 0 scaffold project itself, which requires
+MWG Chapter 14.
+
 ## Authorship, licenses and review
 
 The original formalization and supporting documentation are developed with OpenAI Codex,
@@ -112,7 +120,7 @@ check does not imply that an external researcher or reference-project maintainer
 the economics.
 
 The MWG programme is developed with Claude Code (Anthropic) under the user's direction,
-with the same review caveats.
+with the same review caveats. So is the Tirole programme.
 
 Original project material is Apache 2.0 licensed. Lean, Mathlib, copied verification code
 and other dependencies retain their notices. See the chapter `THIRD_PARTY_NOTICES.md`
@@ -123,4 +131,5 @@ was copied as part of this alignment.
 Kreps's book remains copyrighted by its rights holders. The repository cites printed
 pages, result numbers and bibliographic details, and keeps the locally supplied PDF
 outside version control. It does not distribute the textbook or its figures.
-The same applies to Mas-Colell, Whinston and Green's *Microeconomic Theory* (1995).
+The same applies to Mas-Colell, Whinston and Green's *Microeconomic Theory* (1995) and to
+Tirole's *The Theory of Industrial Organization* (1988).

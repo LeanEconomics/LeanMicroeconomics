@@ -16,6 +16,11 @@ under `MicroeconomicTheory/`; see the MWG section below and
 [PROPOSAL-MicroeconomicTheory.md](PROPOSAL-MicroeconomicTheory.md). Everything in this
 file applies to it except where that section says otherwise.
 
+It also formalizes Tirole, *The Theory of Industrial Organization*, under
+`IndustrialOrganization/`; see the Tirole section below and
+[PROPOSAL-IndustrialOrganization.md](PROPOSAL-IndustrialOrganization.md). The MWG
+section applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -121,6 +126,23 @@ file applies to it except where that section says otherwise.
   directory, or a real directory of per-package links to it plus clones of the chapter's
   git dependencies. Never run a command that downloads a second Mathlib or writes into the
   shared packages.
+
+## Tirole (`IndustrialOrganization/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `IndustrialOrganization/NN_Project/`, where `00` is the theory of the firm.
+  The Lake package and library are `TIO<Project>` and the namespace is `TIO.<Project>`.
+- Tirole numbers few results. A claim derived in the text is named after the numbered
+  equation it characterises (`eq_5_3`), or by section and order (`claim_5_3_a`), with a
+  docstring citing section and page: `**Claim** (Tirole, §5.3, p. 214)`. Exercises are
+  `exercise_5_3`, and review exercises `review_exercise_17`. A review exercise goes in the
+  first chapter of its bracket tag, in a module `ReviewExercises`.
+- Supplementary sections and chapter appendices are in scope.
+- The local scan lacks some printed pages; the proposal lists them. A claim on a missing
+  page is recorded as OPEN ("page not in source copy"), not reconstructed from other
+  sources.
+- Cite as `Tirole, §5.3, p. 214` or `Tirole, Exercise 5.3, p. 216`.
 
 ## Attribution and reusable work
 
