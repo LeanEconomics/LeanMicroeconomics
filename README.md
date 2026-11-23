@@ -97,8 +97,9 @@ copying them, and each audits only its own modules.
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
+| [IndustrialOrganization/00_TheoryOfTheFirm](IndustrialOrganization/00_TheoryOfTheFirm/README.md) | 0. The Theory of the Firm | 175 theorems / 242 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/00_TheoryOfTheFirm/README.md) |
 
-No Tirole chapter is implemented yet.
+Tirole Chapter 0 is implemented.
 
 ## Build and verify
 
