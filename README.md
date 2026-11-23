@@ -98,8 +98,9 @@ copying them, and each audits only its own modules.
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
 | [IndustrialOrganization/00_TheoryOfTheFirm](IndustrialOrganization/00_TheoryOfTheFirm/README.md) | 0. The Theory of the Firm | 175 theorems / 242 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/00_TheoryOfTheFirm/README.md) |
+| [IndustrialOrganization/01_Monopoly](IndustrialOrganization/01_Monopoly/README.md) | 1. Monopoly | 202 theorems / 284 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/01_Monopoly/README.md) |
 
-Tirole Chapter 0 is implemented.
+Tirole Chapters 0–1 are implemented.
 
 ## Build and verify
 

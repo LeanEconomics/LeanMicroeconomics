@@ -1,0 +1,2896 @@
+{
+  "checked_at_utc": "2026-11-23T08:34:22.172064+00:00",
+  "theorems": 202,
+  "module_theorems": {
+    "TIOMonopoly/Pricing.lean": 26,
+    "TIOMonopoly/PricingExercises.lean": 19,
+    "TIOMonopoly/Multiproduct.lean": 11,
+    "TIOMonopoly/DependentCosts.lean": 10,
+    "TIOMonopoly/LearningCurve.lean": 8,
+    "TIOMonopoly/LearningVariational.lean": 25,
+    "TIOMonopoly/DurableIntro.lean": 10,
+    "TIOMonopoly/Recycling.lean": 7,
+    "TIOMonopoly/LeasingSelling.lean": 14,
+    "TIOMonopoly/CoaseLinear.lean": 12,
+    "TIOMonopoly/CoaseAppendix.lean": 29,
+    "TIOMonopoly/Closer.lean": 24,
+    "TIOMonopoly/ReviewExercises.lean": 7
+  },
+  "audited_declarations": 284,
+  "declarations": [
+    {
+      "name": "TIO.Monopoly.priceProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsMonopolyPrice",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.elasticity",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.hasDerivAt_priceProfit",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_1_foc",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_1",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.hasDerivAt_constElast",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.elasticity_constElast",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_e",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_2_and_1_3",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_4",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.costDiff_strictMonoOn",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_f",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_1_g",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.footnote_1_3",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_5",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.grossUtility",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.totalSurplus",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.consumerSurplus",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_2_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_2_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_3_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.taxedProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.footnote_1_6",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_4_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_4_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Pricing.lean"
+    },
+    {
+      "name": "TIO.Monopoly.one_add_mul_sub_le_rpow_of_neg",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceCS",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceWelfare",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.cePm",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceK",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceWL",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceCS_eq",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_1_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.cePm_isMonopolyPrice",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceK_lt_one",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_1_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceLogK",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceK_eq_exp",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.log_ratio_gt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.hasDerivAt_ceLogK",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_1_iii_ratio",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ceProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_1_iii_profit",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.rpow_neg_nat",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_1_iii_nonmonotone",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.unitDemand",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.unitWelfare",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_2",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.quantityProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_3_i_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_3_i_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_3_i_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_4",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.answer_1_4",
+      "kind": "theorem",
+      "module": "TIOMonopoly/PricingExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.multiProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.hasDerivAt_revenue_update",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_6",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_6_separable",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.crossElasticity",
+      "kind": "def",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.lerner_sub_inverse_elasticity",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_b_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_5",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.goodwillProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_1_e",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Multiproduct.lean"
+    },
+    {
+      "name": "TIO.Monopoly.concave_le_tangent",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.peakProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_i_mr",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_i_lambda",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.peakQProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_ii_ce",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_6_ii_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.lbdProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_2_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_2_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_2_2_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DependentCosts.lean"
+    },
+    {
+      "name": "TIO.Monopoly.futureCost",
+      "kind": "def",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_U_bounds",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.integrableOn_discount",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.integrableOn_U_discount",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_ibp",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.futureCost_strictAnti",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_ii_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningCurve.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience",
+      "kind": "def",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learningObjective",
+      "kind": "def",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.costPrimitive",
+      "kind": "def",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.discountedTail",
+      "kind": "def",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience_continuous",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience_ge",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience_zero",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.experience_add",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.primitive_abs_le",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.expw_integrable",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exp_neg_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exp_neg_tendsto",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.costPrimitive_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.costPrimitive_continuous",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.costPrimitive_sub_le",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_revenue_deriv",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_cost_deriv",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_integrand_integrable",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_cost_ibp",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_objective_split",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_tail_integrable",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_tail_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_tail_ibp",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.futureCost_eq_tail",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.learning_gateaux",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_i_necessity",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_i_derivation",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_7_i_necessity_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LearningVariational.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sevenCount",
+      "kind": "def",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sevenCountNat",
+      "kind": "def",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sevenCount_eq_ceil",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sevenCountNat_bound",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_3_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_3_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.footnote_1_17",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_3_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_3_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_3_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_3_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.footnote_1_45",
+      "kind": "theorem",
+      "module": "TIOMonopoly/DurableIntro.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_1_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.recyclingProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.recyclingTerm",
+      "kind": "def",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.recyclingValue",
+      "kind": "def",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsOptimalRecyclingPath",
+      "kind": "def",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.recycling_deviation",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.recycling_one_date",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.stationaryPath",
+      "kind": "def",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.isOptimalRecyclingPath_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_1_7",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_1_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_1_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Recycling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.leaseProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_1_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_1_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_1_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sellProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_1_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_2_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_2_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.buyFirst",
+      "kind": "def",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_3_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_3_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_3_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_5_2_3_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.obsCommitProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_10_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_10_envelope",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_10_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_10_ii_lower",
+      "kind": "theorem",
+      "module": "TIOMonopoly/LeasingSelling.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coaseStep",
+      "kind": "def",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_ii_suff",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_ii_nec",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_iii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_iv",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_8_iv_limit",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.commitCutoff",
+      "kind": "def",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.commitPartial",
+      "kind": "def",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.commitPartial_eq",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_iii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_ii_first",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_ii_unique",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseLinear.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium",
+      "kind": "structure",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.F_mono",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.F_nonneg",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.F_le_one",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.bellman",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.path",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.next",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.indiff",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.b_anti",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.W_mono",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.p_nonneg",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.b_le",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsCoaseEquilibrium.\u03b2_ge",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A2",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A2_iff_A3",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A5",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A6",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A7",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A7_iff_A8",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A9",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.sum_sub_two",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.eq_A1",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_a",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.discount_bounds",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_b",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase",
+      "kind": "structure",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.mk",
+      "kind": "constructor",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.L_pos",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.\u03c6_pos",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.F_low",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.density",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.accept_low",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.W_nonneg",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.W_zero",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.IsGapCase.\u03b2_mono",
+      "kind": "projection",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.gap_W_ge",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coase_price_anti",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coase_price_iter",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.gap_price_bound",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_d",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coase_conjecture",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_c",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01",
+      "kind": "def",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_mono",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_nonneg",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_le_one",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_of_mem",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_of_le_zero",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.clamp01_of_one_le",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coaseEq_linear",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_e",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.gapBeta",
+      "kind": "def",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coaseEq_gap",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coaseEq_gap_price",
+      "kind": "theorem",
+      "module": "TIOMonopoly/CoaseAppendix.lean"
+    },
+    {
+      "name": "TIO.Monopoly.concave_max_of_hasDerivAt_zero",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.strictConcave_max_of_hasDerivAt_zero",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.taxedProfit_deriv_zero",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b_suff",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b_iff",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b_unique",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_1_1_3_b_suff_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.commitPartialD",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.commitPartialD_eq",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_no_haggling",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.exercise_1_9_no_haggling_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_prices_vanish",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngF",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngBeta",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngPrice",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngCut",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngW",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngF_low",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngF_mid",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngF_high",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngF_le_half",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngPrice_of_lt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.ngPrice_of_ge",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.coaseEq_nogap_slow",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.claim_1_app_nogap_counterexample",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLesseeValue",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLesseeRent",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naFirstRent",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLeaseProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLeaseSurplus",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naWaitSurplus",
+      "kind": "def",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLease_lessee_opt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLease_newcomer_opt",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLease_cutoff",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.naLeaseProfit_eq_sell",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.footnote_1_38",
+      "kind": "theorem",
+      "module": "TIOMonopoly/Closer.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_3_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.linWelfare",
+      "kind": "def",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.linCS_eq",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_3_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_4_i",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_4_i_instance",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_4_ii",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.reviewFiveProfit",
+      "kind": "def",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.Monopoly.review_exercise_5",
+      "kind": "theorem",
+      "module": "TIOMonopoly/ReviewExercises.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "TIO.Monopoly.priceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsMonopolyPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.hasDerivAt_priceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_1_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.hasDerivAt_constElast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.elasticity_constElast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_2_and_1_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.costDiff_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.footnote_1_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.grossUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.totalSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.consumerSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.taxedProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.footnote_1_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.one_add_mul_sub_le_rpow_of_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceCS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.cePm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceWL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceCS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.cePm_isMonopolyPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceK_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceLogK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceK_eq_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.log_ratio_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.hasDerivAt_ceLogK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_1_iii_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_1_iii_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.rpow_neg_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_1_iii_nonmonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.unitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.unitWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.quantityProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_3_i_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_3_i_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_3_i_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.answer_1_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.multiProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.hasDerivAt_revenue_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_6_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.crossElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.lerner_sub_inverse_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.goodwillProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.concave_le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.peakProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_i_mr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_i_lambda": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.peakQProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_ii_ce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_6_ii_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.lbdProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.futureCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_U_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.integrableOn_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.integrableOn_U_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_ibp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.futureCost_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_ii_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learningObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.costPrimitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.discountedTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.experience_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.primitive_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.expw_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exp_neg_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exp_neg_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.costPrimitive_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.costPrimitive_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.costPrimitive_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_revenue_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_cost_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_integrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_cost_ibp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_objective_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_tail_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_tail_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_tail_ibp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.futureCost_eq_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.learning_gateaux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_i_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_i_derivation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_7_i_necessity_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sevenCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sevenCountNat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sevenCount_eq_ceil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sevenCountNat_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.footnote_1_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.footnote_1_45": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.recyclingProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.recyclingTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.recyclingValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsOptimalRecyclingPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.recycling_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.recycling_one_date": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.stationaryPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.isOptimalRecyclingPath_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_1_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.leaseProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sellProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.buyFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_5_2_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.obsCommitProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_10_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_10_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_10_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_10_ii_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coaseStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_ii_suff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_ii_nec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_8_iv_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.commitCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.commitPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.commitPartial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_ii_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_ii_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.F_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.F_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.F_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.indiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.b_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.W_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.p_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.b_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsCoaseEquilibrium.\u03b2_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A2_iff_A3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A7_iff_A8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.sum_sub_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.eq_A1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.discount_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.\u03c6_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.F_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.accept_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.W_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.W_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.IsGapCase.\u03b2_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.gap_W_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coase_price_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coase_price_iter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.gap_price_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coase_conjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_of_le_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.clamp01_of_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coaseEq_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.gapBeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coaseEq_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coaseEq_gap_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.concave_max_of_hasDerivAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.strictConcave_max_of_hasDerivAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.taxedProfit_deriv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b_suff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_1_1_3_b_suff_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.commitPartialD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.commitPartialD_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_no_haggling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.exercise_1_9_no_haggling_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_prices_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngBeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngF_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngF_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngF_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngF_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngPrice_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.ngPrice_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.coaseEq_nogap_slow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.claim_1_app_nogap_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLesseeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLesseeRent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naFirstRent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLeaseProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLeaseSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naWaitSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLease_lessee_opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLease_newcomer_opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLease_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.naLeaseProfit_eq_sell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.footnote_1_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_3_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.linWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.linCS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_3_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_4_i_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_4_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.reviewFiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.Monopoly.review_exercise_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TIOMonopoly/Pricing.lean": "9aa1c339dfa68b6377326963e6213d463f558c6a4abe8059677e79c1d7a5686d",
+    "TIOMonopoly/PricingExercises.lean": "030097191062b50fad4bc31887f322040da3867e68d1cfbc5ed65e04ef9c1d09",
+    "TIOMonopoly/Multiproduct.lean": "6dbabf953d28b977c245a8bf0262d42383426a9a308be41d4bac112ef95e6946",
+    "TIOMonopoly/DependentCosts.lean": "999783b9a2e50a3605646f1e278574548977dbacc38e849f7c7c417fbcbbe736",
+    "TIOMonopoly/LearningCurve.lean": "4c0016f590f16f3222d07e1d71114c29b742185a74dbd5340559e62f242c1606",
+    "TIOMonopoly/LearningVariational.lean": "ccbabc17cfa0af3d70f5d6425bb0934adcf0ea23c8d89348b10e21264fe400cb",
+    "TIOMonopoly/DurableIntro.lean": "34a750bbd7adc4ab966873fc8dc2c7a20bceec036d47ed2514a6c59abff34325",
+    "TIOMonopoly/Recycling.lean": "bc01c7560ac462649c5167f01329c43d88e918c0cd1183c7fce36a940644956d",
+    "TIOMonopoly/LeasingSelling.lean": "4ec588b8394c4737eaf256bab800896ac5852f9325d270bdc3347a31dcc1904b",
+    "TIOMonopoly/CoaseLinear.lean": "f84a35e3062e70717942705232f0715566914422999346f2daf04ce8fa10ac17",
+    "TIOMonopoly/CoaseAppendix.lean": "3bdb555066e5b2d3c7bf90e74944621fc4f83ecfe87b7224b00f33019a4fb817",
+    "TIOMonopoly/Closer.lean": "2225feaa9115fad463bc98b43de8dac1d08b13e1351f128048c11549c7d64af7",
+    "TIOMonopoly/ReviewExercises.lean": "59d0cee3a5e56cfda1de4437079906f018f30457e74ba76e5fec390ff9429d4f",
+    "TIOMonopoly.lean": "932ba8b7d053ac39d5b9eef3c01c117baacfeb831a9b736e63cbfa2362a43167",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d58323d935debfddfb30a5d77fbe7e920924001fe363b1d7eab08f04b07dde79",
+    "lake-manifest.json": "cc4ba262122df8c9eb6f7dfd5ccaec399b687c870cec4ecc1e677b0072202b01",
+    "proof-manifest.json": "26b67c691681a2e2bd114de430743fc5e412a07b470c93d4e167f18c13fcfdcf",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "be9553f0e682993b35cf39446572bad7c5495811441daa5ea1fa8a71800b343b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Tirole Chapter 1 (pp. 65-94) and Review Exercises 3-6: monopoly pricing, multiproduct monopoly, rent seeking, recycling, durable goods, the Coase problem and the Appendix's Coase conjecture (gap case; no-gap counterexample), Exercise 1.7's marginal condition derived variationally, no haggling for general distributions.",
+  "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 1. Exact scope: docs/source-map.md."
+}
