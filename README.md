@@ -102,8 +102,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/02_ProductSelection](IndustrialOrganization/02_ProductSelection/README.md) | 2. Product Selection, Quality, and Advertising | 169 theorems / 301 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/02_ProductSelection/README.md) |
 | [IndustrialOrganization/03_PriceDiscrimination](IndustrialOrganization/03_PriceDiscrimination/README.md) | 3. Price Discrimination | 442 theorems / 630 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/03_PriceDiscrimination/README.md) |
 | [IndustrialOrganization/04_VerticalControl](IndustrialOrganization/04_VerticalControl/README.md) | 4. Vertical Control | 350 theorems / 512 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/04_VerticalControl/README.md) |
+| [IndustrialOrganization/05_ShortRunPriceCompetition](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) | 5. Short-Run Price Competition | 532 theorems / 681 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) |
 
-Tirole Chapters 0–4 are implemented.
+Tirole Chapters 0–5 are implemented.
 
 ## Build and verify
 
