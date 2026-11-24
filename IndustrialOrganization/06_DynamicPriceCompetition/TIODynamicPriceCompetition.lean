@@ -1,0 +1,15 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import TIODynamicPriceCompetition.StaticApproaches
+import TIODynamicPriceCompetition.MarketSharing
+import TIODynamicPriceCompetition.Supergame
+import TIODynamicPriceCompetition.SupergameApplications
+import TIODynamicPriceCompetition.MultimarketContact
+import TIODynamicPriceCompetition.SecretPriceCuts
+import TIODynamicPriceCompetition.AlternatingMoves
+import TIODynamicPriceCompetition.MarkovProfitBounds
+import TIODynamicPriceCompetition.Reputation
+import TIODynamicPriceCompetition.FolkTheorems
