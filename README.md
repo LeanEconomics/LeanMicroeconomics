@@ -101,8 +101,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/01_Monopoly](IndustrialOrganization/01_Monopoly/README.md) | 1. Monopoly | 202 theorems / 284 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/01_Monopoly/README.md) |
 | [IndustrialOrganization/02_ProductSelection](IndustrialOrganization/02_ProductSelection/README.md) | 2. Product Selection, Quality, and Advertising | 169 theorems / 301 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/02_ProductSelection/README.md) |
 | [IndustrialOrganization/03_PriceDiscrimination](IndustrialOrganization/03_PriceDiscrimination/README.md) | 3. Price Discrimination | 442 theorems / 630 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/03_PriceDiscrimination/README.md) |
+| [IndustrialOrganization/04_VerticalControl](IndustrialOrganization/04_VerticalControl/README.md) | 4. Vertical Control | 350 theorems / 512 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/04_VerticalControl/README.md) |
 
-Tirole Chapters 0–3 are implemented.
+Tirole Chapters 0–4 are implemented.
 
 ## Build and verify
 

@@ -1,0 +1,5168 @@
+{
+  "checked_at_utc": "2026-11-24T14:25:49.830412+00:00",
+  "theorems": 350,
+  "module_theorems": {
+    "TIOVerticalControl/DoubleMarginalization.lean": 54,
+    "TIOVerticalControl/SufficientRestraints.lean": 29,
+    "TIOVerticalControl/DownstreamMoralHazard.lean": 27,
+    "TIOVerticalControl/InputSubstitution.lean": 43,
+    "TIOVerticalControl/IntrabrandCompetition.lean": 52,
+    "TIOVerticalControl/RetailCompetition.lean": 46,
+    "TIOVerticalControl/RetailWelfare.lean": 60,
+    "TIOVerticalControl/Foreclosure.lean": 23,
+    "TIOVerticalControl/ReviewExercises.lean": 16
+  },
+  "audited_declarations": 512,
+  "declarations": [
+    {
+      "name": "TIO.VerticalControl.Contract",
+      "kind": "structure",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.mk",
+      "kind": "constructor",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.T",
+      "kind": "projection",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.prices",
+      "kind": "projection",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.quantities",
+      "kind": "projection",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.nonlinear",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.linear",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.franchise",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.royalty",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.addFee",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.priceCeiling",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.priceFloor",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.rpm",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.quantityForcing",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.rationing",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Contract.quantityFixing",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.retailerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.manufacturerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.aggregateProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRetailerChoice",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.Accepts",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsIntegratedPrice",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.retailer_add_manufacturer",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.aggregateProfit_eq_priceProfit",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.retailerProfit_linear",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.manufacturerProfit_linear",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isRetailerChoice_linear_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isIntegratedPrice_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isRetailerChoice_congr",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_1_1_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_1_1_b",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.vc_le_of_concaveOn_hasDerivAt_zero",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.vc_isLocalMax_of_choice",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_1_1_c",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_7",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.FeeClosed",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsSufficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsConstrainedEfficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsOptimalContract",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.retailerProfit_addFee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.manufacturerProfit_addFee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isRetailerChoice_addFee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_10",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_10_independent",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.franchiseClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.franchiseClass_feeClosed",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isSufficient_of_feeClosed",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.franchiseClass_isSufficient",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.vc_retailer_foc",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.vc_choice_mono",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_a_increment",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_a_externality",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsLinearPricingEqm",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_g_le",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_g",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_h",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_h_upstream",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.linearDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.linearDemand_strictAntiOn",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.linearDemand_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_b",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_c",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_c_eqm",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_d",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_e",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_e_manufacturer",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_f",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand_hasDerivAt_deriv",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand_strictAntiOn",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand_choice",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.expDemand_manufacturer",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_g_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_10_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_1_1_c_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_linear",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_convex",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_concave",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_linear_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_convex_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_1_convex_counterexample",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DoubleMarginalization.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cmProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCMBestResponse",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCMNash",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCMStackelberg",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_i_profits",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_i_bestResponse",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ceDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ceDemand_elasticity",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ce_markup",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ce_foc",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ce_isMax_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_ii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ceFollower",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cm_bestResponse_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ce_bestResponse_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iii_follower",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iii_magnified",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ce_leader_payoff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iii_price",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iv",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iv_price",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iv_none",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iv_comparison",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_2_iv_interpret",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_12_demand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_12_cost",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rpmClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ceilingClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.forcingClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.floorClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_k",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_l",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_m",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_m_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.consumerSurplusAt",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.welfareAt",
+      "kind": "def",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/SufficientRestraints.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhRetailerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhManufacturerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhAggregateProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsMHRetailerChoice",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsMHIntegrated",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsMHSufficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_retailer_add_manufacturer",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_bridge",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_linear_profits",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_o_externality",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_revealed",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_o",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_o_strict",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_exp_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhExpDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_o_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_o_extreme",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_p",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_q",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhExp_integrated",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_q_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_3",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_3_unconstrained",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_3_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.e44Integrated",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsE44Integrated",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.e44Retailer",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.e44Manufacturer",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.e44Source",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsE44Eqm",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_4_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.e44Coalition",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_4_ii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_4_ii_deviation",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_4_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mhWelfare",
+      "kind": "def",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example2_profit",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_surplus_shift",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example2",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example2_mono",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.mh_exp_sq_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example2_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/DownstreamMoralHazard.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsISIntegrated",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsHomOne",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCostMin",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract",
+      "kind": "structure",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.mk",
+      "kind": "constructor",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.A",
+      "kind": "projection",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.pw",
+      "kind": "projection",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.pw'",
+      "kind": "projection",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.royalty",
+      "kind": "projection",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ISContract.prices",
+      "kind": "projection",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isDownstreamProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isUpstreamProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsISDownstreamChoice",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsISSufficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsISCompetitive",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsISCompSufficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isLinear",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isFranchise",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isFranchiseClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isTieRPM",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isTieRPMClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isTie",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isTieClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isRoyalty",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isRoyaltyClass",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cobbDouglas",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_downstream_add_upstream",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_bridge",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isHomOne_zero",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_downstreamChoice_costMin",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_integrated_costMin",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_costMin_revealed",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_costMin_scale",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_18",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_r",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_ratio_min",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_2",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_partials",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_16",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_16_rays",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cobbDouglas_isHomOne",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cobbDouglas_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_16_cobbDouglas",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_r_strict",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_r_fixedProportions",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_r_cobbDouglas",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isDownstreamProfit_franchise",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_s",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_s_price",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_1",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_3",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_17",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_tie_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_t",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_u",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_v",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_19",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_w",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_i_presentValue",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_i_presentValue_solution",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_ii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_ii_remedy",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_iii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_5_iii_shape",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cobbDouglas_half",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.is_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.isWelfare",
+      "kind": "def",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example3",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_2_2_n_example3_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/InputSubstitution.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCompetitiveRetail",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_surplus_hasDerivAt_price",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_4",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_competitive_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_5",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_a_separable",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_a_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_exp_tangent",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_exp_tangent_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_exists_gt_of_deriv_pos",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_exists_lt_of_deriv_neg",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_b",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.caDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.caSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.caCost",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_exp_mul",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_surplus_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_comp_surplus",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_comp_demand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_integrated",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_competitive",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_manufacturer_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_derivs",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_b_tooMany",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cbMean",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cbDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cbSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cbCost",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cb_comp_surplus",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cb_integrated",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_b_tooFew",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccrWelfare",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccrWelfareAt",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_c",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ca_deadweight",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCRLinearEqm",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_c_integrationWorse",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cwDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cwSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cw_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.cw_exp_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_1_c_integrationBetter",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_23",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_23_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsCRFranchiseSufficient",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_i_fee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_i_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRPMCompetitive",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_ii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsQFCompetitive",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_ii_quantityFixing",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_6_ii_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsHXNash",
+      "kind": "def",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare_nonneg",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare_of_lt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare_self",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare_margin",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hxShare_cost",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hx_sum",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hx_undercut",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.hx_margin_nonpos",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_2_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_2_a_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.ccr_bertrand_integrableOn",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_5_a_bertrand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_5_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_3_5_a_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/IntrabrandCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist",
+      "kind": "structure",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist.mk",
+      "kind": "constructor",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist.prob",
+      "kind": "projection",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist.prob_nonneg",
+      "kind": "projection",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist.prob_sum",
+      "kind": "projection",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.RCDist.expect",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_expect_const",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_expect_le",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_expect_add",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_expect_sub",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_expect_const_mul",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_exists_pos",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_exists_certaintyEquiv",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_jensen",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_42",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_42_pratt",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcExpUtility",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_42_exp_index",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_42_exp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcRetailerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcManufacturerProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRCParticipating",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRCParticipatingMin",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRCTerritoryChoice",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcCompProfits",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcTerritoryProfits",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_manufacturerProfit_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_profit_split",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_comp_retailerProfit",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_territoryChoice_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_noUncertainty_et",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_noUncertainty_rpm",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_b",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_b_linear",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_maxLinear_bertrand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_b_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_c",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_d",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_e",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.eq_4_6",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_f",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_f_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_comp_participating_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_g",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_g_fee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_participating_of_moreRiskAverse",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_h",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop1",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_proposition_1",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop1_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rcCoin",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_i_strict",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop1_linear",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_sufficient_of_deriv",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_7_demand_bound",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_7_fee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_7",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rc_maxLinear_integrated",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.exercise_4_7_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailCompetition.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_surplus",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_surplus_misprint",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_surplus_truncated",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwVar",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_var_nonneg",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_expect_mul_sq_sub",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_expect_affine",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_j",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_j_mono",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwExpSurplus",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwAggWelfare",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwManufProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwRetailProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_welfare",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwCompPrices",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwTerrPrice",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwTerrPrices",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRWCompOptimal",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRWTerrOptimal",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_retail_comp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_retail_terr",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_manuf_comp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_manuf_terr",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_surplus_comp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_surplus_terr",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_retail_terr_expect",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_variance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_concave_chord",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_concave_spread",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_concave_mean",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_concave_accept",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_min_mean",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_min_accept",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_min_comp_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_concave_comp_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_comp_optimal_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_comp_optimal_of",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_46",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_47_choice",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_47",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_wholesale",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_prop2_core",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop2",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_proposition_2",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop2_min",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_terr_optimal_riskNeutral",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_riskNeutral",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_strict_min",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop2_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_prop2_planner",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_strict_min_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRWRPMOptimal",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rwTotalProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_manuf_split",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_rpm_total",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_rpm_total_vertex",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_rpm_optimal_riskNeutral",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_rpm_optimal_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_surplus_rpm",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_welfare",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_surplus",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_counterexample",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_welfareCRS_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_l",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_strict_improve",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_strict",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_1_k_strict_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_welfare_gap",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_welfare_concave",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rw_rpm_optimal_demandOnly",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_48_welfare_demandOnly",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/RetailWelfare.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcUnifExp",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcProb",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcCdf",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcCdf_of_nonpos",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcCdf_of_one_le",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcCdf_of_mem",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_unifExp_split",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_exp_ite",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_prob",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcIntegratedCost",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcIntegratedCost_cdf",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcIntegratedCost_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcIntegratedCost_ge",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_a",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_a_strict",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcSocialCost",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcSocialCost_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_b",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcEntrantProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_entrant_best",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcBuyerPay",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcIncProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcEntProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcBuyerPay_eq",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_pair_exp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fc_inc_exp",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_c",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcBertEntrant",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcBertIncumbent",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsFCBertrandNash",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcMonopolyProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.fcNoContractPrice",
+      "kind": "def",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_d",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_e",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.footnote_4_60",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_f",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.claim_4_6_2_g",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/Foreclosure.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsGame",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rs_rev_ne",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rs_nash_symm_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsCrossElasticity",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsResponseElasticity",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsDirectProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_i",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsBrandPrice",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsRetailGame",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rs_retailGame_nash_iff",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_ii_bertrand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsTwoRetailerPayoff",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_ii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_ii_outcome",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsETRetailProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.IsRSRetailNash",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsETPayoff",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsETProfit",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_iii_fee",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_iii",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_iii_markup",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsLinDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsLinDemandPos",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsLinMonopolyDemand",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rsLinResponse",
+      "kind": "def",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rs_linPos_bertrand",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_i_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_ii_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.rs_linResponse_retailNash",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_iii_instance",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.VerticalControl.review_exercise_19_iii_private",
+      "kind": "theorem",
+      "module": "TIOVerticalControl/ReviewExercises.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "TIO.VerticalControl.Contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.quantities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.nonlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.franchise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.royalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.addFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.priceCeiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.priceFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.rpm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.quantityForcing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.rationing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Contract.quantityFixing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.retailerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.manufacturerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.aggregateProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRetailerChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.Accepts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsIntegratedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.retailer_add_manufacturer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.aggregateProfit_eq_priceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.retailerProfit_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.manufacturerProfit_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isRetailerChoice_linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isIntegratedPrice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isRetailerChoice_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_1_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_1_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.vc_le_of_concaveOn_hasDerivAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.vc_isLocalMax_of_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_1_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.FeeClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsConstrainedEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsOptimalContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.retailerProfit_addFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.manufacturerProfit_addFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isRetailerChoice_addFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_10_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.franchiseClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.franchiseClass_feeClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isSufficient_of_feeClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.franchiseClass_isSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.vc_retailer_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.vc_choice_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_a_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_a_externality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsLinearPricingEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_g_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_h_upstream": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.linearDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.linearDemand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.linearDemand_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_c_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_e_manufacturer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand_hasDerivAt_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.expDemand_manufacturer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_g_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_10_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_1_1_c_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_linear_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_convex_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_1_convex_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cmProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCMBestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCMNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCMStackelberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_i_profits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_i_bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ceDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ceDemand_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ce_markup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ce_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ce_isMax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ceFollower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cm_bestResponse_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ce_bestResponse_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iii_follower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iii_magnified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ce_leader_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iii_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iv_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iv_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iv_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_2_iv_interpret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_12_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_12_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rpmClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ceilingClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.forcingClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.floorClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_m_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.consumerSurplusAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.welfareAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhRetailerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhManufacturerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhAggregateProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsMHRetailerChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsMHIntegrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsMHSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_retailer_add_manufacturer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_linear_profits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_o_externality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_o_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_exp_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhExpDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_o_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_o_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhExp_integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_q_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_3_unconstrained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.e44Integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsE44Integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.e44Retailer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.e44Manufacturer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.e44Source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsE44Eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.e44Coalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_4_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_4_ii_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mhWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example2_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_surplus_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example2_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.mh_exp_sq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsISIntegrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsHomOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.pw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.pw'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.royalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ISContract.prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isDownstreamProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isUpstreamProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsISDownstreamChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsISSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsISCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsISCompSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isFranchise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isFranchiseClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isTieRPM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isTieRPMClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isTie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isTieClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isRoyalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isRoyaltyClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_downstream_add_upstream": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isHomOne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_downstreamChoice_costMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_integrated_costMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_costMin_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_costMin_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_ratio_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_partials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_16_rays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cobbDouglas_isHomOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cobbDouglas_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_16_cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_r_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_r_fixedProportions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_r_cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isDownstreamProfit_franchise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_s_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_tie_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_i_presentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_i_presentValue_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_ii_remedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_5_iii_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cobbDouglas_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.is_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.isWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_2_2_n_example3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCompetitiveRetail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_surplus_hasDerivAt_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_competitive_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_a_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_exp_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_exp_tangent_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_exists_gt_of_deriv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_exists_lt_of_deriv_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.caDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.caSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.caCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_exp_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_surplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_comp_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_comp_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_competitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_manufacturer_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_derivs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_b_tooMany": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cbMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cbDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cbSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cbCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cb_comp_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cb_integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_b_tooFew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccrWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccrWelfareAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ca_deadweight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCRLinearEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_c_integrationWorse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cwDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cwSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cw_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.cw_exp_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_1_c_integrationBetter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_23_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsCRFranchiseSufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_i_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_i_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRPMCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsQFCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_ii_quantityFixing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_6_ii_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsHXNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hxShare_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hx_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hx_undercut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.hx_margin_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_2_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.ccr_bertrand_integrableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_5_a_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_3_5_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist.prob_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist.prob_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.RCDist.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_expect_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_expect_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_expect_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_expect_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_expect_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_exists_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_exists_certaintyEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_42_pratt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcExpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_42_exp_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_42_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcRetailerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcManufacturerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRCParticipating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRCParticipatingMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRCTerritoryChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcCompProfits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcTerritoryProfits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_manufacturerProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_profit_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_comp_retailerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_territoryChoice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_noUncertainty_et": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_noUncertainty_rpm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_b_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_maxLinear_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.eq_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_f_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_comp_participating_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_g_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_participating_of_moreRiskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_proposition_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rcCoin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_i_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop1_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_sufficient_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_7_demand_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_7_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rc_maxLinear_integrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.exercise_4_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_surplus_misprint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_surplus_truncated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_var_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_expect_mul_sq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_expect_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_j_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwExpSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwAggWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwManufProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwRetailProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwCompPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwTerrPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwTerrPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRWCompOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRWTerrOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_retail_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_retail_terr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_manuf_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_manuf_terr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_surplus_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_surplus_terr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_retail_terr_expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_concave_chord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_concave_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_concave_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_concave_accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_min_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_min_accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_min_comp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_concave_comp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_comp_optimal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_comp_optimal_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_46": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_47_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_wholesale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_prop2_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_proposition_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop2_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_terr_optimal_riskNeutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_riskNeutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_strict_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_prop2_planner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_strict_min_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRWRPMOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rwTotalProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_manuf_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_rpm_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_rpm_total_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_rpm_optimal_riskNeutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_rpm_optimal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_surplus_rpm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_welfareCRS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_strict_improve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_1_k_strict_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_welfare_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_welfare_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rw_rpm_optimal_demandOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_48_welfare_demandOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcUnifExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcCdf_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcCdf_of_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcCdf_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_unifExp_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_exp_ite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcIntegratedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcIntegratedCost_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcIntegratedCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcIntegratedCost_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_a_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcSocialCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcSocialCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcEntrantProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_entrant_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcBuyerPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcIncProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcEntProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcBuyerPay_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_pair_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fc_inc_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcBertEntrant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcBertIncumbent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsFCBertrandNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcMonopolyProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.fcNoContractPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.footnote_4_60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.claim_4_6_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rs_rev_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rs_nash_symm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsCrossElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsResponseElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsDirectProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsBrandPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsRetailGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rs_retailGame_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_ii_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsTwoRetailerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_ii_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsETRetailProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.IsRSRetailNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsETPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsETProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_iii_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_iii_markup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsLinDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsLinDemandPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsLinMonopolyDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rsLinResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rs_linPos_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_i_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_ii_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.rs_linResponse_retailNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_iii_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.VerticalControl.review_exercise_19_iii_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TIOVerticalControl/DoubleMarginalization.lean": "d2d97ff72300f308f1505e715573a1bbfbd5d9098c41d98f3019d8b4cdcbb7b1",
+    "TIOVerticalControl/SufficientRestraints.lean": "99cd187ffaad5b3a17952811dda2e900b63cce0125bcc058a1da18ff46daf0e5",
+    "TIOVerticalControl/DownstreamMoralHazard.lean": "37c6aee1f23b72567c394f0dc624228c2d27d263c44e591f37610ada4bbe6592",
+    "TIOVerticalControl/InputSubstitution.lean": "76a608303aa5e6097d804bd7b859c446485af3fabe3e386ed7af53e880c103c3",
+    "TIOVerticalControl/IntrabrandCompetition.lean": "20b27351e45e228407e0d4b97875f266d96dbef84cf64419485a2085197860fb",
+    "TIOVerticalControl/RetailCompetition.lean": "22ef74ebeef11ffec033a7248e69c93b67495c29dd10fe227d75c868cc8d1837",
+    "TIOVerticalControl/RetailWelfare.lean": "3ea417fe6af9de10a4d9fb3b1c3dfb0bfdad77aca82565f2457fd32795c72637",
+    "TIOVerticalControl/Foreclosure.lean": "a89b8247da1e46f598047351af0df89465db8ee1bb1ca1b3db29301471d72708",
+    "TIOVerticalControl/ReviewExercises.lean": "80ee1c7e9945a3d715fb91504cf141f7a9267c9ea01d3c58a11e65776664c75a",
+    "TIOVerticalControl.lean": "471b55b96254f7e2a27581ad38665988bb504ec79cc0c8713f36b0c386a7447f",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "89c1b7cc41c09bee9e1de2410173eefdb0145d22a5972aa0920f59ce971fd9c4",
+    "lake-manifest.json": "71f48ae5d94d21555e208d559167a1b0e32012cd3fa06baae504aa94d130186c",
+    "proof-manifest.json": "928b857f899f2167952e0e4af0c694c453714d31aaa1b22d4e9e8bdf29a06442",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "b4fe887af70a19c2378be510bc5f819a1ef3c8f05360d22c282a8d4ec156c36b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Tirole Chapter 4, Vertical Control (pp. 169-203)",
+  "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 4. Exact scope: docs/source-map.md."
+}
