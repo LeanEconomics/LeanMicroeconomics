@@ -100,8 +100,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/00_TheoryOfTheFirm](IndustrialOrganization/00_TheoryOfTheFirm/README.md) | 0. The Theory of the Firm | 175 theorems / 242 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/00_TheoryOfTheFirm/README.md) |
 | [IndustrialOrganization/01_Monopoly](IndustrialOrganization/01_Monopoly/README.md) | 1. Monopoly | 202 theorems / 284 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/01_Monopoly/README.md) |
 | [IndustrialOrganization/02_ProductSelection](IndustrialOrganization/02_ProductSelection/README.md) | 2. Product Selection, Quality, and Advertising | 169 theorems / 301 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/02_ProductSelection/README.md) |
+| [IndustrialOrganization/03_PriceDiscrimination](IndustrialOrganization/03_PriceDiscrimination/README.md) | 3. Price Discrimination | 442 theorems / 630 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/03_PriceDiscrimination/README.md) |
 
-Tirole Chapters 0–2 are implemented.
+Tirole Chapters 0–3 are implemented.
 
 ## Build and verify
 

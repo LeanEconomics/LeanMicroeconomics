@@ -1,0 +1,6344 @@
+{
+  "checked_at_utc": "2026-11-24T11:52:44.675879+00:00",
+  "theorems": 442,
+  "module_theorems": {
+    "TIOPriceDiscrimination/PerfectDiscrimination.lean": 31,
+    "TIOPriceDiscrimination/ThirdDegree.lean": 29,
+    "TIOPriceDiscrimination/SpatialVertical.lean": 17,
+    "TIOPriceDiscrimination/TwoTypeModel.lean": 26,
+    "TIOPriceDiscrimination/TwoPartTariff.lean": 47,
+    "TIOPriceDiscrimination/TieIn.lean": 21,
+    "TIOPriceDiscrimination/NonlinearTwoType.lean": 47,
+    "TIOPriceDiscrimination/QualityDiscrimination.lean": 15,
+    "TIOPriceDiscrimination/NonlinearContinuum.lean": 39,
+    "TIOPriceDiscrimination/NonlinearTariffShape.lean": 43,
+    "TIOPriceDiscrimination/Bundling.lean": 34,
+    "TIOPriceDiscrimination/InsuranceScreening.lean": 47,
+    "TIOPriceDiscrimination/ReviewExercises.lean": 46
+  },
+  "audited_declarations": 630,
+  "declarations": [
+    {
+      "name": "TIO.PriceDiscrimination.pd_integral_le_const",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_const_le_integral",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_gross_sub_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_gross_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.netSurplusAt",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.netSurplusAt_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoPartTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsBestResponse",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tariffProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.socialSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoPartTariff_at",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_twoPart_net_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_twoPart_bestResponse",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_h",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.indivGross",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.indivGross_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsCompetitiveOutcome",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.isCompetitiveOutcome_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_identical_signs",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_identical_integrable",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_indiv_fee",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.unitAggDemand",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.postedPriceProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.postedPriceProfit_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsMenuOutcome",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.isMenuOutcome_posted",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_4",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_1_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.epsGrossTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_1_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_1_i_printed_counterexample",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.residualInvDemand",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.fringePayoff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_residual_low",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.pd_residual_high",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_1_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_1_ii_gross",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/PerfectDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.multimarketProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsDiscriminatoryOptimum",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.isDiscriminatoryOptimum_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.multimarketProfit_update",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.td_price_lt_of_elasticity_lt",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.consSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.consSurplus_sub",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.consSurplus_antitone",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_2",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.welfareCRS",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.multimarketProfit_crs",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_1",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_2",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_6_foc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_6",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.td_price_le_of_margin_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_8",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.consSurplus_linear_sub",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.td_linear_welfare_change",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_2_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_9",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ThirdDegree.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.spatialProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsSpatialPrice",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.sv_linear_max",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsArbitrageProof",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_1_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.fobProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.uniformFobProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.uniformFobProfit_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_ii_cross",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_iii_served",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.fobProfit_continuous",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_2_iii_hint",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_2_3_2_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/SpatialVertical.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.typeNetSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsTypeDemand",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.typeSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoTypeDemand",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoTypeWelfare",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tt_surplus_nonneg",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tt_surplus_ge",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tt_surplus_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tt_demand_anti",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tt_demand_not_max_of_ne",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_17",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadV",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadDemand",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadDemandCut",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.harmonicMean",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadV_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadV_deriv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadV_differentiable",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadV_pos",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quad_netSurplus_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quad_isTypeDemand_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadDemandCut_isTypeDemand",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadDemandCut_continuous",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_4",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.harmonicMean_mem",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.harmonicMean_pos",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.harmonicMean_bounds",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.harmonicMean_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoTypeModel.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.linearProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoPartProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.perfectDiscProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.quadLinearProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.linearPrice",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.linearMonopolyProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.highOnlyProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.twoPartPrice",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.serveBothThreshold",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_18",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_1_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_linear_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_lp_low",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_lp_mid",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_lp_high",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_low_le_mid",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_lp_le_max",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_gap_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_iv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_lambda_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_3_not_monotone",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_3_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_3_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_3_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_twoPart_quad_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_twoPart_square",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_quad_twoPart_max",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_3_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_quadDemand_deriv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_quadSurplus_deriv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_example_deriv_at_monopoly",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_example_deriv_at_cost",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_19",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tpt_quad_welfare_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_4_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_4",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_4_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_4_example_high",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_4_answer_counterexample",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TwoPartTariff.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tieInPayoff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tieInProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.noTiePayoff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.noTieProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.noTieWelfare",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_noTieProfit_values",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_24",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_e_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_f_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_26",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_highOnly_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_1_5_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_noTie_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_5_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_ex35_harmonicMean",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_ex35_twoPart",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tiein_ex35_tieInWelfare",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_5_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_5_ii_tiebreak",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_5_answer_price",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/TieIn.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntUtil",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.NTFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsNTOptimal",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntHighTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntReduced",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsNTReducedSolution",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntVirtualTaste",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntLowPrice",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ntC2Tariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_isTypeDemand_iff_ocArgmax",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_ic_sum",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_isTypeDemand_smul",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_demand_rescale",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_lt_of_not_demand",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_demand_foc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_not_demand_of_taste_ne",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_lowObjective_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_reduced_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_reducedSolution_of",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_reduced_V_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_3",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_3_counterexample",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_4",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_profit_le_reduced",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_candidate_profit",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_candidate_feasible",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_5",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_5_foc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_6",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_6_foc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsSubstituteValue",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_h",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_46",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_28",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_28_single_crossing",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_29",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_c_foc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_31",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_1_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_2_1_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_1_a_example",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_quad_optimum",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nt_quad_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTwoType.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost",
+      "kind": "structure",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.mk",
+      "kind": "constructor",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.cost",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.inv",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.cost_zero",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.cost_strictMonoOn",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.cost_convexOn",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.inv_nonneg",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.inv_cost",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QualityCost.cost_inv",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qdSquareCost",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qdUtil",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qdProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.QDFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsQDOptimal",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qdReduced",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.IsQDReducedSolution",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_cost_nonneg",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_cost_pos",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_isQDOptimal_iff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_reducedSolution",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_social_iff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_33",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.qd_square_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.csUtil",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_36",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_3_3_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/QualityDiscrimination.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncU",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.NCIR",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.NCIC",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.NCFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncVirtualSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_9",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_U_eq_ocU",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_profit_eq_ocPayoff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_feasible_ocFeasible",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_virtualSurplus_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_argmax_iff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_8",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_48",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_tariff_le_of_quantity_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_48_tariff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_10",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_11",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_U_convexOn",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_12",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_12_ae",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_13_iff",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_13",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_U_lo_eq_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_50",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_51",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_d_necessity",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_14",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_15",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_uniform",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_52_cross",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_52",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncQuadQ",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncQuadQ_continuous",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ncQuadQ_of_mem",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_quad_integral",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.nc_quad_uniform_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearContinuum.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_j",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_k_price",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_k",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ts_tangent_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_54",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ts_avg_strictAntiOn",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_l",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_m",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.TPImplements",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.tp_implements_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_56",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_56_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_14_prime",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.premiaLow",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.premiaHigh",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.PremiaFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.premiaProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_n",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_3_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_3_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_3_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37V",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_7_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_7_i_cdf",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_7_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37dens",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37_integral",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37Density",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37Star",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37Q",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37Tariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.Ex37Feasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37_ocFeasible",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37_profit_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ex37_quad_max",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_7_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_7_iii_discount",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrExpCdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrExpPdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_exponential",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrLogCdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrLogPdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_logistic",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrParCdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrParPdf",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_pareto",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hr_normal_shift",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hrMills",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hr_mills_integrable",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hr_normal_tail",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.hr_mills_pos_strictAnti",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_normal",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_h_truncation",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gvU",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.GVIC",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.GVIR",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.GVRegular",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.GVFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gvVirtualSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gvTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gv_continuousOn",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gv_ftc",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gv_increasing_differences",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_o_monotone",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_o",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_o_profit",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_p",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gv_regular_ex37",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.gvEx37Q",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_1_2_p_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/NonlinearTariffShape.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.BdBasket",
+      "kind": "abbrev",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdTariff",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdCost",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.BdOptimal",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdPureAvail",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdAllAvail",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdUnb",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdAdd",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd_exists_optimal",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd_mixed_dominates_pure_consumer",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_60",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_2_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_62",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdV38",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdV38_zero",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdV38_one",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdV38_two",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdQ38",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_i_bound",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_pure_menu",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_mixed_menu",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_i_optimal",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_2_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_i_combining",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_i_tie",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.Bd38Size1Opt",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd38Size1Profit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.Bd38Size2Opt",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd38Size2Profit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd38_size1_opt_cases",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_ii_size1_bound",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_ii_size2_bound",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_8_ii_hint",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdSchMargin",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bdThr",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd_sch_consumer",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_2_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_64",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_64_same",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_64_counterexample",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_64_correlated",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.bd_unb_consumer",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10_film1",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10_hint_film2",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10_separate",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10_strict",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.exercise_3_10_upper",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/Bundling.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility",
+      "kind": "structure",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.mk",
+      "kind": "constructor",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.U",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.dU",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.mono",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.concave",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.deriv",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.dU_pos",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.insEU",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.insProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsIR",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.insCARA",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsUtility.continuous",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_full",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_jensen",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_jensen_strict",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_dU_strictAnti",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_tangent",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_16",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_a",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_b",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_69",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_g",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.insMRS",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_denom_pos",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.eq_3_17",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_e",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsFeasible",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.insMenuProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_f",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_isoprofit",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_h",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_E",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_profit_mean",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_sub",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_E_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_E_lt",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_anti_p",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.InsOptimal",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_improve_low_over",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_improve_high",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_eventually_pos",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_hasDerivAt_affine",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_EU_shift",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_improve_pool_dir",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_improve_pool",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_j",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.claim_3_5_3_k",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_low_profit_bound",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_exclusion_bound",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_c",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_c_threshold",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_optimal_dichotomy",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_bounded",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.ins_optimal_exists",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_d",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_d_threshold",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.footnote_3_68",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.figure_3_8_cd_instance",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/InsuranceScreening.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxDem",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin_lt",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin_at",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin_mono",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLin_anti",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx10Uniform",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_10_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx10Uniform_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx10Dem",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_10_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxWelfare",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_10_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_10_iii_not_general",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxIntProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx_int_high_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx_int_low_eq",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_10_iv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11",
+      "kind": "structure",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.mk",
+      "kind": "constructor",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2081",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2082",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.w\u2081",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.w\u2082",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.c",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.\u03b1",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2081_pos",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2081_lt_w\u2081",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2081_le_v\u2082",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.v\u2082_lt_w\u2082",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.gap\u2082",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.gap\u2081",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.low_share",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.\u03b1_pos",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxEx11.\u03b1_lt_one",
+      "kind": "projection",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxEx11Example",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxSurplus",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxNet",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxRev",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxBR",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx11Profit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_iv",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_iv_beta_one",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxTieNet",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxTieRev",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx11TieProfit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_11_v",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_12_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_12_i_strict",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxElast",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_12_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_12_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxRideU",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_13_i_single",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_13_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14S",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14Lin",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14Lin_max",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14W",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_ii_uniform_lowers",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_ii_output",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_ii_welfare",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP2",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP_le_zero_above",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP_nonneg",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP_part",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14TP_not_part",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx14_part_mono",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_14_iii_both",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx16Profit",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_16_iii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxHotD",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx_clamp_le",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_17_i",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLocU\u2081",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxLocU\u2082",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.RxLocNE",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rx_loc_ne",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_17_ii",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_17_ii_bounds",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_17_ii_monopoly",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxVD\u2081",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.rxVD\u2082",
+      "kind": "def",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.PriceDiscrimination.review_exercise_18",
+      "kind": "theorem",
+      "module": "TIOPriceDiscrimination/ReviewExercises.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "TIO.PriceDiscrimination.pd_integral_le_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_const_le_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_gross_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_gross_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.netSurplusAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.netSurplusAt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoPartTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsBestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tariffProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.socialSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoPartTariff_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_twoPart_net_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_twoPart_bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.indivGross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.indivGross_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsCompetitiveOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.isCompetitiveOutcome_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_identical_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_identical_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_indiv_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.unitAggDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.postedPriceProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.postedPriceProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsMenuOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.isMenuOutcome_posted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.epsGrossTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_1_i_printed_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.residualInvDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.fringePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_residual_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.pd_residual_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_1_ii_gross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.multimarketProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsDiscriminatoryOptimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.isDiscriminatoryOptimum_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.multimarketProfit_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.td_price_lt_of_elasticity_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.consSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.consSurplus_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.consSurplus_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.welfareCRS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.multimarketProfit_crs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_6_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.td_price_le_of_margin_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.consSurplus_linear_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.td_linear_welfare_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.spatialProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsSpatialPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.sv_linear_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsArbitrageProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.fobProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.uniformFobProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.uniformFobProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_ii_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_iii_served": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.fobProfit_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_2_iii_hint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_2_3_2_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.typeNetSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsTypeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.typeSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoTypeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoTypeWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tt_surplus_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tt_surplus_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tt_surplus_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tt_demand_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tt_demand_not_max_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadDemandCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.harmonicMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadV_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadV_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadV_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadV_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quad_netSurplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quad_isTypeDemand_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadDemandCut_isTypeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadDemandCut_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.harmonicMean_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.harmonicMean_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.harmonicMean_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.harmonicMean_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.linearProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoPartProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.perfectDiscProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.quadLinearProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.linearPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.linearMonopolyProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.highOnlyProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.twoPartPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.serveBothThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_linear_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_lp_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_lp_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_lp_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_low_le_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_lp_le_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_gap_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_lambda_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_3_not_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_twoPart_quad_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_twoPart_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_quad_twoPart_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_quadDemand_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_quadSurplus_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_example_deriv_at_monopoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_example_deriv_at_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tpt_quad_welfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_4_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_4_example_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_4_answer_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tieInPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tieInProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.noTiePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.noTieProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.noTieWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_noTieProfit_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_e_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_f_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_highOnly_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_1_5_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_noTie_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_ex35_harmonicMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_ex35_twoPart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tiein_ex35_tieInWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_5_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_5_ii_tiebreak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_5_answer_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntUtil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.NTFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsNTOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntHighTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntReduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsNTReducedSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntVirtualTaste": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntLowPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ntC2Tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_isTypeDemand_iff_ocArgmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_ic_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_isTypeDemand_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_demand_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_lt_of_not_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_demand_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_not_demand_of_taste_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_lowObjective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_reduced_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_reducedSolution_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_reduced_V_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_3_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_profit_le_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_candidate_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_candidate_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_5_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_6_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsSubstituteValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_46": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_28_single_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_c_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_1_a_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_quad_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nt_quad_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.cost_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.cost_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.inv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.inv_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QualityCost.cost_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qdSquareCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qdUtil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qdProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.QDFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsQDOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qdReduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.IsQDReducedSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_cost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_isQDOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_reducedSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_social_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_33": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.qd_square_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.csUtil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_3_3_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.NCIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.NCIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.NCFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncVirtualSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_U_eq_ocU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_profit_eq_ocPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_feasible_ocFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_virtualSurplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_argmax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_48": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_tariff_le_of_quantity_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_48_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_U_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_12_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_13_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_U_lo_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_d_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_52_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncQuadQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncQuadQ_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ncQuadQ_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_quad_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.nc_quad_uniform_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_k_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ts_tangent_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_54": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ts_avg_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.TPImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.tp_implements_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_56": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_56_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_14_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.premiaLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.premiaHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.PremiaFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.premiaProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37V": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_7_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_7_i_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_7_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37dens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37Density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37Star": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37Tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.Ex37Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37_ocFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37_profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ex37_quad_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_7_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_7_iii_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrExpCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrExpPdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrLogCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrLogPdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_logistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrParCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrParPdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hr_normal_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hrMills": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hr_mills_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hr_normal_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.hr_mills_pos_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_h_truncation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gvU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.GVIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.GVIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.GVRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.GVFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gvVirtualSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gvTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gv_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gv_ftc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gv_increasing_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_o_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_o_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gv_regular_ex37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.gvEx37Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_1_2_p_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.BdBasket": [],
+    "TIO.PriceDiscrimination.bdTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.BdOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdPureAvail": [],
+    "TIO.PriceDiscrimination.bdAllAvail": [],
+    "TIO.PriceDiscrimination.bdUnb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd_exists_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd_mixed_dominates_pure_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdV38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdV38_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdV38_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdV38_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdQ38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_i_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_pure_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_mixed_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_i_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_i_combining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_i_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.Bd38Size1Opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd38Size1Profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.Bd38Size2Opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd38Size2Profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd38_size1_opt_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_ii_size1_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_ii_size2_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_8_ii_hint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdSchMargin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bdThr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd_sch_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_64_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_64_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_64_correlated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.bd_unb_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10_film1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10_hint_film2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10_separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.exercise_3_10_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.dU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.dU_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.insEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.insProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.insCARA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsUtility.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_jensen_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_dU_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_69": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.insMRS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.eq_3_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.insMenuProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_isoprofit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_profit_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_E_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_E_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_anti_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.InsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_improve_low_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_improve_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_eventually_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_hasDerivAt_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_EU_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_improve_pool_dir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_improve_pool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.claim_3_5_3_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_low_profit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_exclusion_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_c_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_optimal_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.ins_optimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_d_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.footnote_3_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.figure_3_8_cd_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxDem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLin_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx10Uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_10_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx10Uniform_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx10Dem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_10_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_10_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_10_iii_not_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxIntProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx_int_high_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx_int_low_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_10_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.w\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.w\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.\u03b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2081_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2081_lt_w\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2081_le_v\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.v\u2082_lt_w\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.gap\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.gap\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.low_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.\u03b1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxEx11.\u03b1_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxEx11Example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxNet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxRev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxBR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx11Profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_iv_beta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxTieNet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxTieRev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx11TieProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_11_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_12_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_12_i_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxElast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_12_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_12_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxRideU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_13_i_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_13_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14Lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14Lin_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_ii_uniform_lowers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_ii_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_ii_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP_le_zero_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP_part": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14TP_not_part": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx14_part_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_14_iii_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx16Profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_16_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxHotD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx_clamp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_17_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLocU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxLocU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.RxLocNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rx_loc_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_17_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_17_ii_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_17_ii_monopoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxVD\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.rxVD\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.PriceDiscrimination.review_exercise_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TIOPriceDiscrimination/PerfectDiscrimination.lean": "af211b8c63804427137077be9b4cb152672924f541b6bf8b261de922b20c4815",
+    "TIOPriceDiscrimination/ThirdDegree.lean": "1ab07f5eb4b9935ebb614c565a1360de94a653946dc8ebebc7546426f073f2af",
+    "TIOPriceDiscrimination/SpatialVertical.lean": "cd1a997588a637070795ee86b7d6b81c092d7e1f6a9e247c2c768faa56717a39",
+    "TIOPriceDiscrimination/TwoTypeModel.lean": "d0b50d8f55799f8b7f0de670a003b2a5ebd9eb7f7a4684da1cd150c50b6f74d1",
+    "TIOPriceDiscrimination/TwoPartTariff.lean": "8a350a54687b7117ed0af361aa170b674d600ba4d1c0c387ff151521e5cd226a",
+    "TIOPriceDiscrimination/TieIn.lean": "e455f209be6bc25214dbda8ee7b89134aef7e113c99216819952b6d998cc6302",
+    "TIOPriceDiscrimination/NonlinearTwoType.lean": "af0d43d6c6dd48351893fb40334072ed0aa02d0f03280360ec2781f6e55a3d8b",
+    "TIOPriceDiscrimination/QualityDiscrimination.lean": "c8a9f028ea843dada1ef02d39dddbe302f29d447b0efad0cb6dea4de3b1b2b74",
+    "TIOPriceDiscrimination/NonlinearContinuum.lean": "8c2fd473bc1f7a7d95e70194895dd9a14e08573b5558818eeb83d59c2b2de3fc",
+    "TIOPriceDiscrimination/NonlinearTariffShape.lean": "6779175b5291b0b748f9a0dd4096b4de3f0dee486be096e3c9138be8a705b5d2",
+    "TIOPriceDiscrimination/Bundling.lean": "84e9eba321ca482ae5ea931e9de0644c6d2a07109c760c10498703fae3e304ac",
+    "TIOPriceDiscrimination/InsuranceScreening.lean": "99c270400e1754153d1bcfec75f3ed0da0b67e28c8bc0ce6b288227b935fa745",
+    "TIOPriceDiscrimination/ReviewExercises.lean": "eb7ad3f428cf41b62fdd4c2a369fe8af3bbebaa502b3cf7da824c5670d85cc32",
+    "TIOPriceDiscrimination.lean": "471a4d101ff4f2148f6aa778c39e65401a8a55be0357164808ccb9f4839d6074",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "b8e479d802bec787dfdc42f74be06f2f4b346544d016b5be4bc6c04267ba3398",
+    "lake-manifest.json": "cf90fc9cc3b427693aa3a28de3c9121aea302fcd570ac2d2b3949a73aa93db11",
+    "proof-manifest.json": "6dcfa87dd4b9f69ac2a1b40c9196df215a2ea192bd8a553450c5c43601363d6c",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "a3c34c706d823b146c39f2910dc5a3e8d97a0ef2d2fe3c693848175afe688952",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Tirole Chapter 3 (pp. 133-168): perfect, third-degree and second-degree price discrimination, two-part and nonlinear tariffs, quality discrimination, and commodity bundling.",
+  "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 3. Exact scope: docs/source-map.md."
+}
