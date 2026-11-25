@@ -104,8 +104,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/04_VerticalControl](IndustrialOrganization/04_VerticalControl/README.md) | 4. Vertical Control | 350 theorems / 512 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/04_VerticalControl/README.md) |
 | [IndustrialOrganization/05_ShortRunPriceCompetition](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) | 5. Short-Run Price Competition | 532 theorems / 681 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) |
 | [IndustrialOrganization/06_DynamicPriceCompetition](IndustrialOrganization/06_DynamicPriceCompetition/README.md) | 6. Dynamic Price Competition and Tacit Collusion | 447 theorems / 618 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/06_DynamicPriceCompetition/README.md) |
+| [IndustrialOrganization/07_ProductDifferentiation](IndustrialOrganization/07_ProductDifferentiation/README.md) | 7. Product Differentiation: Price Competition and Non-Price Competition | 375 theorems / 473 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/07_ProductDifferentiation/README.md) |
 
-Tirole Chapters 0–6 are implemented.
+Tirole Chapters 0–7 are implemented.
 
 ## Build and verify
 

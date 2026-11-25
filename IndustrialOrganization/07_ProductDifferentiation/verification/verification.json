@@ -1,0 +1,4786 @@
+{
+  "checked_at_utc": "2026-11-25T00:29:12.154288+00:00",
+  "theorems": 375,
+  "module_theorems": {
+    "TIOProductDifferentiation/LinearCity.lean": 57,
+    "TIOProductDifferentiation/LinearCityGeneral.lean": 13,
+    "TIOProductDifferentiation/LocationChoice.lean": 38,
+    "TIOProductDifferentiation/CostInvestment.lean": 6,
+    "TIOProductDifferentiation/CircularCity.lean": 52,
+    "TIOProductDifferentiation/CircularCityExercises.lean": 8,
+    "TIOProductDifferentiation/MinimalDifferentiation.lean": 37,
+    "TIOProductDifferentiation/MonopolisticCompetition.lean": 13,
+    "TIOProductDifferentiation/InformativeAdvertising.lean": 15,
+    "TIOProductDifferentiation/AdvertisingOligopoly.lean": 43,
+    "TIOProductDifferentiation/VerticalDifferentiation.lean": 44,
+    "TIOProductDifferentiation/DixitStiglitz.lean": 15,
+    "TIOProductDifferentiation/ReviewExercises.lean": 34
+  },
+  "audited_declarations": 473,
+  "declarations": [
+    {
+      "name": "TIO.ProductDifferentiation.IsFreeEntryNumber",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_0_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_0_a_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.quadCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.coveredDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.cityDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_of_mem",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_le_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_of_nonpos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_of_one_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_lt_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.clamp01_one_sub",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.continuous_clamp01",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_vol_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_vol_ge",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_set_congr",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.coveredDemand_le_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.xq",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quad_pref",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quad_pref'",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_demand\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_demand\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_one_sub_xq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_demand_sum",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_5",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_6",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_xq_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_a_remark",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_3",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_a_remark_not_robust",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcgProfit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_mid",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_low",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_high",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_at_cost",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_br_interior",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_br_high",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_eqm_u_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_eqm_br",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_nash_iff",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.quadProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.quadProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quadProfit\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quadProfit\u2082_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcIntProfit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quadProfit\u2081_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_quadProfit\u2082_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_linProfit\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_linProfit\u2082_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_1",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_2",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_profit_eq_mwg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_1_mwg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_d_demand",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lc_const_demand",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_3",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_3_printed_false",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_3_printed_false_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_4",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_g",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_7",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_8",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_g_demands",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.sProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.sProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.cityDemand_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.cityDemand_le_covered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.cityDemand_eq_covered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_g_sbar",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_4",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_e",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_e_nonconcave",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_f",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_1",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LinearCityGeneral.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.locPrice\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.locPrice\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.locProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.locProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.redProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.locR",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_xq_eqm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_redProfit\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_locProfit\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_locProfit\u2082_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_9",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_xq_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_xq_p\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_xq_p\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_price\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_price\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_locR",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_hasDerivAt_redProfit\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_10",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_11",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_h_envelope",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_h_deriv",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_locR_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_locR_anti",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_locR_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_profit\u2081_R",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_profit\u2082_R",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.IsLocationEqm",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_h",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.fullLocPayoff",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_full_lt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_full_gt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_fullPayoff_self",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_full_le_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_full_le_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_h_full",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.transportCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_integral_sq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_transportCost_symm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_transportCost_ordered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_cost_bound",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_j",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linTransportCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_integral_abs",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_linTransportCost_symm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.loc_linTransportCost_ordered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_j_linear",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/LocationChoice.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ex72Price",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ex72Profit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ex72Reaction",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ci_lcg_br_char",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ci_linProfit_lcg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_2_i_reaction",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_2_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_2_ii",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_2_iii",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CostInvestment.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.arcDist",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopProfit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linT",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.quadT",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.arcDist_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.arcDist_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopDemand_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.linT_mono",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.quadT_mono",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_inv_le_half",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_k_bounds",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_demand_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_demand_ge",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_demand_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.figure_7_1",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.figure_7_2",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_lin_hup",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_k_demand",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_lin_demand_self",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_k",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_k_unique",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopNc",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopPc",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopNc_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopNc_sq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_t_div_nc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_l",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_m",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_transport_integral",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopW",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_n",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_p",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_p_uncovered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_quad_hup",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_3",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_cbrt_cube",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_cube_cbrt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_3_free_entry",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_quad_integral",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopWq",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_3_planner",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alphaMarkup",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alphaW",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alphaNc",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alphaNstar",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_markup_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_markup_two",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salop_amgm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_gross",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_7",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.powT",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.powT_mono",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_up_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_up_two",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_up_three",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_up_four",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_lo_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_lo_two",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_lo_three",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_poly_lo_four",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_key_of",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_key",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.alpha_markup_half",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_7_eqm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_7_fails",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCity.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.kinkPrice",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.kink_br_ineq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.kinkNc",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.kinkPc",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.exercise_7_4_e",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/CircularCityExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.nearShare",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_abs_le_left",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_abs_le_right",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_vol_Icc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_card_alone",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_card_all",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_share_left",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_share_right",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_share_mid",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_share_all",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.hotShare",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_hot_lt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_hot_gt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_hot_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_r_demand",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_r_move",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_r_centre",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_r",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_1_r_social",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_dev_left",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_dev_right",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_dev_all",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_exists_ne_fin3",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_18",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ms_card_two_third",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_18_third",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_eqm_u_pos_wide",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_eqm_br_wide",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.lcg_nash_iff_wide",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_12_a_price",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_lt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_gt",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_cubic",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_value",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_dev_vs_right",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_dev_vs_left",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ext_ordered",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_12_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_12_a_not_extremes",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MinimalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ChamberlinI",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ChamberlinII",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ChamberlinIII",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.IsChamberlin",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.chamberlin_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.salopDemandVec",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.mc_salopDemandVec_zero",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_2_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.PerfectSymmetry",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_19_weaker",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.logitDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_19",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_19_logit_not_iii",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_2_b_no_mes",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_2_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_2_b_converse",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_2_b_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.figure_7_3",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.figure_7_3_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.figure_7_4",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/MonopolisticCompetition.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersNoAdProb",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersAdCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersCostPerConsumer",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a_prob",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a_bound",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a_tendsto",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a_exact",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_a_printed_approx",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersAccept",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersPhiC",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.butters_no_ad_below",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_12",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_c_recover",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.buttersWelfare",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_e_foc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_e",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_e_incentive",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_25",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/InformativeAdvertising.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsTurf",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsCommon",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsProfit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_turf\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_turf\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_common\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_common\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_demand_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_technology",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_g",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_half",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsDemandInt",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_h",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsProfitInt",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_13",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_14",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsPhiC",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsPriceC",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsProfitC",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_sqrt_sq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_sqrt_mul",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_15",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_16",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_j",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_17",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_turf_bound",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_clamp_min_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_bestResp",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_phiC_mem",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_j_nash",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_sqrt_four",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_instance_values",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_j_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_27",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_27_large_sbar",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_u_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_price",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_not_as_rapidly",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_absolute_false",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_adv",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gs_profitC_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_profit",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_k_direct",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_28",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_m",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsWelfare",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.gsPhiStar",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_29_avg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_29",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_l",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_l_instances",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_3_l_stealing",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/AdvertisingOligopoly.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdMeasure",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.VdAssumption1",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.VdAssumption2",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdP\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdP\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_assumptions_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdMeasure_univ",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_real_sandwich",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_buysHigh_iff",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_buysLow_iff",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2082_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2081_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2082_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2082_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdD\u2081_le",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b_reaction",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b_unique",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdP_delta_forms",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_foc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_D\u2082_exact",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_D\u2081_exact_low",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_D\u2081_exact_high",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_cost",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_guarantee",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_boundary",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_firm1_sells",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_firm2_foc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_firm1_low",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vd_eqm_firm1_high",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b_unique_global",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b_ranking",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_b_bertrand",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_35",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdQualityProfit",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_c_bridge",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdQualityGame",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdQualityProfit_nonneg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.vdQualityProfit_high_pos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_c_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_c_boundary",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_c_sequential",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_e",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_e_printed_false",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_e_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_37",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_37_constant",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/VerticalDifferentiation.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ds_L_apply",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ds_concave_rho_le_one",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.dsUtility",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_18",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_h",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_h_elasticity",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_19",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_i_substitutability",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_20",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.ds_symmetric_point",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.eq_7_21",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.dsWelfare",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_k",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_k_quantity",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.dsAppropriability",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.claim_7_5_l",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.footnote_7_40",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/DixitStiglitz.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_cd\u2081",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_cd\u2082",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_lcg_le_lin",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_lcg_nonpos",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_two_br",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re_mix_br",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27DemandA",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27ProfitA",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27Ve",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27Cutoff",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27BundleDemand",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27BundleProfit\u2081",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27BundleProfit\u2082",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27BundleReaction",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27_profit\u2081_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re27_profit\u2082_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_c_eqm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_c_eqm_instance",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_27_ii_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31H",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31Cutoff",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31IsDiscNash",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31IsUnifNash",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_rescale",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_lcg",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_eq_profit",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_i",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_H_facts",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_key",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_eqm_exact",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_eqm",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_eqm_fails",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_foc",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_local_br",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_unique",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_exists_iff",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_a",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_b",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_c",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_d",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31TransportCost",
+      "kind": "def",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.re31_transport_eq",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    },
+    {
+      "name": "TIO.ProductDifferentiation.review_exercise_31_ii_e",
+      "kind": "theorem",
+      "module": "TIOProductDifferentiation/ReviewExercises.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "TIO.ProductDifferentiation.IsFreeEntryNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_0_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_0_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.quadCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.coveredDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.cityDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_of_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.clamp01_one_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.continuous_clamp01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_vol_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_vol_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_set_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.coveredDemand_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.xq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quad_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quad_pref'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_demand\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_demand\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_one_sub_xq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_demand_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_xq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_a_remark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_a_remark_not_robust": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcgProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_at_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_br_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_br_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_eqm_u_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_eqm_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.quadProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.quadProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quadProfit\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quadProfit\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcIntProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quadProfit\u2081_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_quadProfit\u2082_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_linProfit\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_linProfit\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_profit_eq_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_1_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_d_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lc_const_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_3_printed_false_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_g_demands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.sProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.sProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.cityDemand_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.cityDemand_le_covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.cityDemand_eq_covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_g_sbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_e_nonconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.locPrice\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.locPrice\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.locProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.locProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.redProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.locR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_xq_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_redProfit\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_locProfit\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_locProfit\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_xq_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_xq_p\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_xq_p\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_price\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_price\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_locR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_hasDerivAt_redProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_h_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_h_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_locR_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_locR_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_locR_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_profit\u2081_R": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_profit\u2082_R": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.IsLocationEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.fullLocPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_full_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_full_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_fullPayoff_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_full_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_full_le_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_h_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.transportCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_integral_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_transportCost_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_transportCost_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_cost_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linTransportCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_integral_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_linTransportCost_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.loc_linTransportCost_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_j_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ex72Price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ex72Profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ex72Reaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ci_lcg_br_char": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ci_linProfit_lcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_2_i_reaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.arcDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.quadT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.arcDist_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.arcDist_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopDemand_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.linT_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.quadT_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_inv_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_k_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_demand_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_demand_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_demand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.figure_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.figure_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_lin_hup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_k_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_lin_demand_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_k_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopNc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopPc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopNc_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopNc_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_t_div_nc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_transport_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_p_uncovered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_quad_hup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_cbrt_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_cube_cbrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_3_free_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_quad_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopWq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_3_planner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alphaMarkup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alphaW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alphaNc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alphaNstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_markup_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_markup_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salop_amgm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_gross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.powT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.powT_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_up_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_up_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_up_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_up_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_lo_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_lo_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_lo_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_poly_lo_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_key_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_key": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.alpha_markup_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_7_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_7_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.kinkPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.kink_br_ineq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.kinkNc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.kinkPc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.exercise_7_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.nearShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_abs_le_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_abs_le_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_vol_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_card_alone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_card_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_share_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_share_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_share_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_share_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.hotShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_hot_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_hot_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_hot_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_r_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_r_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_r_centre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_1_r_social": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_dev_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_dev_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_dev_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_exists_ne_fin3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ms_card_two_third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_18_third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_eqm_u_pos_wide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_eqm_br_wide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.lcg_nash_iff_wide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_12_a_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_dev_vs_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_dev_vs_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ext_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_12_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_12_a_not_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ChamberlinI": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ChamberlinII": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ChamberlinIII": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.IsChamberlin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.chamberlin_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.salopDemandVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.mc_salopDemandVec_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.PerfectSymmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_19_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.logitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_19_logit_not_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_2_b_no_mes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_2_b_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_2_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.figure_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.figure_7_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.figure_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersNoAdProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersAdCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersCostPerConsumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_a_printed_approx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersAccept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersPhiC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.butters_no_ad_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_c_recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.buttersWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_e_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_e_incentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsTurf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsCommon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_turf\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_turf\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_common\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_common\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_demand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_technology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsDemandInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsProfitInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsPhiC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsPriceC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsProfitC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_sqrt_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_sqrt_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_turf_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_clamp_min_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_bestResp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_phiC_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_j_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_sqrt_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_instance_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_j_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_27_large_sbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_u_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_not_as_rapidly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_absolute_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_adv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gs_profitC_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_k_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.gsPhiStar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_29_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_l_instances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_3_l_stealing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.VdAssumption1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.VdAssumption2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdP\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdP\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_assumptions_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdMeasure_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_real_sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_buysHigh_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_buysLow_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2081_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2082_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2082_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdD\u2081_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b_reaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdP_delta_forms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_D\u2082_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_D\u2081_exact_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_D\u2081_exact_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_firm1_sells": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_firm2_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_firm1_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vd_eqm_firm1_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b_unique_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_b_bertrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdQualityProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_c_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdQualityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdQualityProfit_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.vdQualityProfit_high_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_c_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_c_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_c_sequential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_e_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_e_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_37_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ds_L_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ds_concave_rho_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.dsUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_h_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_i_substitutability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.ds_symmetric_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.eq_7_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.dsWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_k_quantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.dsAppropriability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.claim_7_5_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.footnote_7_40": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_cd\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_cd\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_lcg_le_lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_lcg_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_two_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re_mix_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27DemandA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27ProfitA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27Ve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27Cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27BundleDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27BundleProfit\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27BundleProfit\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27BundleReaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27_profit\u2081_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re27_profit\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_c_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_c_eqm_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_27_ii_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31Cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31IsDiscNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31IsUnifNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_lcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_eq_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_H_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_key": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_eqm_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_eqm_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_local_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31TransportCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.re31_transport_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ProductDifferentiation.review_exercise_31_ii_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TIOProductDifferentiation/LinearCity.lean": "0a1a8a509988344cb5f915c7798d3ca9a486c3391a856d607c8d5da57749a027",
+    "TIOProductDifferentiation/LinearCityGeneral.lean": "06f0f6e2a16c037ac88f7d8d7bb2b9ccc8ee264da74739f34a8255a5777802ed",
+    "TIOProductDifferentiation/LocationChoice.lean": "88be8bfcc08273facaceef4a3efc5c9a89d81f7078e86d8233ddef04a78655bd",
+    "TIOProductDifferentiation/CostInvestment.lean": "f3dbe0e1ab5f6b8b8cb5bfa8441f2ee8b3b87476d4a7a6c806066d482cbdeab9",
+    "TIOProductDifferentiation/CircularCity.lean": "8b6d4234457285d65eddb749faf15141887e3f316eaf991bfe26083454950a4c",
+    "TIOProductDifferentiation/CircularCityExercises.lean": "f2eb9bea6c6fb4be71fa01235c959fcb63f88aa65707271ae634edb4a3203bf5",
+    "TIOProductDifferentiation/MinimalDifferentiation.lean": "0b24a85a5a30a05de8b0d41381e94d166f9dcd3305c44199c716cdb5d948468f",
+    "TIOProductDifferentiation/MonopolisticCompetition.lean": "7c0e90299b8d7d3d2c8ba1544709f3b8d43263cc90a496680341062b4491f451",
+    "TIOProductDifferentiation/InformativeAdvertising.lean": "8c3a33a924bdd2835cdc0e56368e1f2ee237b06fa33b0beb682f08785167ca63",
+    "TIOProductDifferentiation/AdvertisingOligopoly.lean": "e5de6888fb09d6666cdb50bbd8efaf5a70f9cfad44abeaee0d693391d245c9e9",
+    "TIOProductDifferentiation/VerticalDifferentiation.lean": "82052101eb94966b61b499b9dd53b7d5e643ebeffaaf1806d65aa15e31dba9e0",
+    "TIOProductDifferentiation/DixitStiglitz.lean": "e9299321acbcee0f2c4838b3abc6385c0942d815ef1b829f8dfdd084ae404e93",
+    "TIOProductDifferentiation/ReviewExercises.lean": "03e91de913afc28aeaa72997a6c504be409588bfb320e8c4057bd73345f96412",
+    "TIOProductDifferentiation.lean": "4c3247268f1d8b64d22a7b28f43bbb4511b616f32e8ff429debc469c23ad86aa",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "a5b28dd288a1bd8d217fe570f849396a85c650b72829d34d273c6acc61f60729",
+    "lake-manifest.json": "5e2cb946c31229932ee43124b13661a8ddff2fedfda889537e0b315afd014b1f",
+    "proof-manifest.json": "d69df6e78ad57c99717b63a5c838a6207d744c06dda6871b6dd87afb9c83b081",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "2181d12a39f2a7a2b23da61794ba40228689246d2a22fe2961c4bf38121c4d35",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Tirole Chapter 7, Product Differentiation: Price Competition and Non-Price Competition",
+  "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 7. Exact scope: docs/source-map.md."
+}
