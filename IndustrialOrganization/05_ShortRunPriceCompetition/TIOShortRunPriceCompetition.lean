@@ -16,3 +16,4 @@ import TIOShortRunPriceCompetition.KSPriceGame
 import TIOShortRunPriceCompetition.KrepsScheinkman
 import TIOShortRunPriceCompetition.RationingTiming
 import TIOShortRunPriceCompetition.ReviewExercises
+import TIOShortRunPriceCompetition.GertnerGeneral

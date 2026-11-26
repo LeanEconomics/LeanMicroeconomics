@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-24T18:14:56.784674+00:00",
-  "theorems": 532,
+  "checked_at_utc": "2026-11-26T22:52:08.158935+00:00",
+  "theorems": 585,
   "module_theorems": {
     "TIOShortRunPriceCompetition/StrategicInteraction.lean": 21,
     "TIOShortRunPriceCompetition/BertrandParadox.lean": 36,
@@ -14,9 +14,10 @@
     "TIOShortRunPriceCompetition/KSPriceGame.lean": 32,
     "TIOShortRunPriceCompetition/KrepsScheinkman.lean": 54,
     "TIOShortRunPriceCompetition/RationingTiming.lean": 63,
+    "TIOShortRunPriceCompetition/GertnerGeneral.lean": 53,
     "TIOShortRunPriceCompetition/ReviewExercises.lean": 90
   },
-  "audited_declarations": 681,
+  "audited_declarations": 745,
   "declarations": [
     {
       "name": "TIO.ShortRunPriceCompetition.IsNashPair",
@@ -2822,6 +2823,326 @@
       "name": "TIO.ShortRunPriceCompetition.claim_5_7_an",
       "kind": "theorem",
       "module": "TIOShortRunPriceCompetition/RationingTiming.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjSales",
+      "kind": "def",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjProfit",
+      "kind": "def",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR",
+      "kind": "structure",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.mk",
+      "kind": "constructor",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.prob",
+      "kind": "projection",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.nonneg",
+      "kind": "projection",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.integrable",
+      "kind": "projection",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.le",
+      "kind": "projection",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerBR.ae_eq",
+      "kind": "projection",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.IsGertnerJointEqm",
+      "kind": "def",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_full",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_resD",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gEffRes_le_D",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.propResid_le_D",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_full_ind",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_undercut",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_marg_real",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjSales_bounds",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjSales_le_D",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjSales_le_Ici",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjSales_ge_Ioi",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_value_nonneg",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_arith",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_point_pos",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_point_top",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_undercut",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_exists_of_ae",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_ae_marg",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_bottom",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_le_of_pos",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gertnerJoint_values_eq",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_top_facts",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_top_noatom",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_undercut_limit",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_atom_point",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_top_contra",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gertnerJoint_pos_needs_underproduction",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_under_point",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_ae_not_atom",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_under_bound",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_Iio_iUnion",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_Iio_iInter",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_no_underproduction",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_noCommonAtom",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_tie_arith",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_tie_up",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_sales_tie_low",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_under_point_tie",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_under_bound_tie",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_general",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_tie_half_of_indep",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gHalfTie_le_half",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gEffRes_mono",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.propResid_mono",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_eff",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_prop",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gjLift",
+      "kind": "def",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_ae_lift",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_lift_sales",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_lift_profit",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.gj_lift_full",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.isGertnerJointEqm_lift_iff",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
+    },
+    {
+      "name": "TIO.ShortRunPriceCompetition.exercise_5_9_i_mixed_of_joint",
+      "kind": "theorem",
+      "module": "TIOShortRunPriceCompetition/GertnerGeneral.lean"
     },
     {
       "name": "TIO.ShortRunPriceCompetition.re_decreasing_differences",
@@ -6236,6 +6557,326 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "TIO.ShortRunPriceCompetition.gjSales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerBR.ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.IsGertnerJointEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_resD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gEffRes_le_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.propResid_le_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_full_ind": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_undercut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_marg_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjSales_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjSales_le_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjSales_le_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjSales_ge_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_value_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_point_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_point_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_undercut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_exists_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_ae_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_bottom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_le_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gertnerJoint_values_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_top_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_top_noatom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_undercut_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_atom_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_top_contra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gertnerJoint_pos_needs_underproduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_under_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_ae_not_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_under_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_Iio_iUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_Iio_iInter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_no_underproduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_noCommonAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_tie_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_tie_up": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_sales_tie_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_under_point_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_under_bound_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_tie_half_of_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gHalfTie_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gEffRes_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.propResid_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_eff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_prop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gjLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_ae_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_lift_sales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_lift_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.gj_lift_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.isGertnerJointEqm_lift_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.ShortRunPriceCompetition.exercise_5_9_i_mixed_of_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "TIO.ShortRunPriceCompetition.re_decreasing_differences": [
       "propext",
       "Classical.choice",
@@ -6850,16 +7491,17 @@
     "TIOShortRunPriceCompetition/KSPriceGame.lean": "59d09700125330d8fb82289bf9c06b033bb9e69d55267b8ea75d713460bdd6f9",
     "TIOShortRunPriceCompetition/KrepsScheinkman.lean": "18ffca1d15e4de0166f56da994e552069b4dcdd88a3a3d25a7c0fcd7014641bf",
     "TIOShortRunPriceCompetition/RationingTiming.lean": "d9750c168cd93d3fe355986c23d5ff349b8642b683fdeba74f4f7c6fbf5ac867",
+    "TIOShortRunPriceCompetition/GertnerGeneral.lean": "a78c4adebb469fb33592015db323e46c78497caa19f11b90c606ede7d7048738",
     "TIOShortRunPriceCompetition/ReviewExercises.lean": "ea11e45f7b56c4f382ec48b506efee187789d61ebd6aa7325f9704ab9e40b274",
-    "TIOShortRunPriceCompetition.lean": "394fa99bdacac2754faa7da04f1e88488b831dfe3f8d5888c1db5937de855f6f",
+    "TIOShortRunPriceCompetition.lean": "6b002e365e17ba4b28f966a7d0f842733e2b4d6ecbcd50dfca07cb7334175b8e",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "be3ea9d5972ac0ae034a1f01cdcebc0911e7ef72f37ddb77d5d39e24212d6b35",
     "lake-manifest.json": "c769ba690539b1eede9aef09a4bb3d484570495098ed4bd7afee309ed8c30ea1",
-    "proof-manifest.json": "855c042fcf4ea867793360360a2205d86eb05bbebcf6f1cab40bb2c9c1c4691a",
+    "proof-manifest.json": "ab1590f5ccfbc6bb918851c11175b017b59339b8206453235df59143ecc1d351",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "d303688a86a03451bf781e353e00f5ac6a0363c1682e51af5f2db06cabbda049",
+  "fresh_audit_sha256": "24235bc7075edf59480f7651f19110e5871213f2d8c0f2728a9decd8b9ee7e16",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Tirole Chapter 5, Short-Run Price Competition",
   "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 5. Exact scope: docs/source-map.md."
