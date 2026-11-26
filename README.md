@@ -106,8 +106,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/06_DynamicPriceCompetition](IndustrialOrganization/06_DynamicPriceCompetition/README.md) | 6. Dynamic Price Competition and Tacit Collusion | 447 theorems / 618 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/06_DynamicPriceCompetition/README.md) |
 | [IndustrialOrganization/07_ProductDifferentiation](IndustrialOrganization/07_ProductDifferentiation/README.md) | 7. Product Differentiation: Price Competition and Non-Price Competition | 375 theorems / 473 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/07_ProductDifferentiation/README.md) |
 | [IndustrialOrganization/08_EntryAccommodationExit](IndustrialOrganization/08_EntryAccommodationExit/README.md) | 8. Entry, Accommodation, and Exit | 531 theorems / 774 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/08_EntryAccommodationExit/README.md) |
+| [IndustrialOrganization/09_InformationStrategicBehavior](IndustrialOrganization/09_InformationStrategicBehavior/README.md) | 9. Information and Strategic Behavior: Reputation, Limit Pricing, and Predation | 403 theorems / 680 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/09_InformationStrategicBehavior/README.md) |
 
-Tirole Chapters 0–8 are implemented.
+Tirole Chapters 0–9 are implemented.
 
 ## Build and verify
 
