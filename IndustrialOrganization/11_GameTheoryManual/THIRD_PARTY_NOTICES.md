@@ -10,7 +10,8 @@ attribution belong to their original contributors. The Lake configuration, depen
 pins and CI conventions follow the same repository.
 
 This project depends (Lake `path` requirements) on the MWG chapter project
-`MWGAdverseSelection` (Chapter 13) and the Tirole chapter project
+`MWGAdverseSelection` (Chapter 13), the MWG chapter project `MWGMechanismDesign` (Chapter 23)
+and the Tirole chapter project
 `TIOInformationStrategicBehavior` (Chapter 9) of this repository and, through them, on the MWG
 chapter projects `MWGNoncooperativeGames` (Chapter 7), `MWGSimultaneousMoveGames` (Chapter 8),
 `MWGDynamicGames` (Chapter 9) and `MWGMarketPower` (Chapter 12), and the MWG, Kreps and Tirole

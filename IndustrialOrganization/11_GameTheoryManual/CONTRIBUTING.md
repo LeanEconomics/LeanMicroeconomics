@@ -7,7 +7,7 @@ identify third-party material and preserve its copyright and license notices.
 Read the repository [working guidance](../../AGENTS.md) (including its MWG and Tirole sections)
 and [convention provenance](../../PROVENANCE.md). This chapter is an independent Lake project
 pinned to Lean and Mathlib `v4.34.0`. It depends, through Lake `path` requirements, on MWG
-Chapter 13 (`MWGAdverseSelection`) and Tirole Chapter 9 (`TIOInformationStrategicBehavior`) and,
+Chapter 13 (`MWGAdverseSelection`), MWG Chapter 23 (`MWGMechanismDesign`) and Tirole Chapter 9 (`TIOInformationStrategicBehavior`) and,
 through them, on MWG Chapters 7, 8, 9 and 12 (`MWGNoncooperativeGames`,
 `MWGSimultaneousMoveGames`, `MWGDynamicGames`, `MWGMarketPower`) and the other MWG, Kreps and
 Tirole chapters they require. It uses their results by import rather than by copying; the

@@ -10,14 +10,16 @@ equations (11.1)-(11.14) (§11.5); and the Supplementary Section on existence an
 with the Spence and Gal-Or signalling examples, equations (11.15)-(11.23) (§11.6), with every
 in-text exercise (11.1-11.14) and equations (11.24)-(11.29) of the Answers. The general game
 theory the chapter restates is bridged to the MWG formalisation rather than redone. The audit
-passed **666 theorems and 1097 declarations across 13 modules**. Verbal, graphical
+passed **680 theorems and 1138 declarations across 14 modules**. Verbal, graphical
 and cited items are listed in the [source map](docs/source-map.md); departures and book errors
 are in [corrections](docs/corrections.md). Results Tirole only cites are recorded as OPEN in the
-source map.
+source map; the two results Answer 11.3 cites (Green-Laffont, the expected-externality
+mechanism) are no longer OPEN: they are bridged to MWG Chapter 23.
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It declares (Lake `path`
 requirements, no copies) MWG Chapter 13 (`MWGAdverseSelection`: Spence signalling, the
-intuitive criterion) and Tirole Chapter 9 (`TIOInformationStrategicBehavior`), and imports
+intuitive criterion), MWG Chapter 23 (`MWGMechanismDesign`: Groves, Green-Laffont, the
+expected-externality mechanism) and Tirole Chapter 9 (`TIOInformationStrategicBehavior`), and imports
 through them MWG Chapter 7 (`MWGNoncooperativeGames`: game trees, Kuhn's theorem), Chapter 8
 (`MWGSimultaneousMoveGames`: Nash, dominance, existence, Bayesian games, first-price auctions,
 trembling-hand perfection), Chapter 9 (`MWGDynamicGames`: subgame perfection, backward
@@ -39,6 +41,7 @@ induction, Rubinstein bargaining, repetition, weak PBE, sequential equilibrium) 
 | [SignalingExamplesTwo](TIOGameTheoryManual/SignalingExamplesTwo.lean) | 45 | §11.6.2.2 Example 2: Gal-Or limit pricing as sequential Cournot signalling, footnotes 36-37, (11.18)-(11.23), the numerical case |
 | [SignalingExamplesThree](TIOGameTheoryManual/SignalingExamplesThree.lean) | 27 | Exercises 11.13-11.14 with their Answers |
 | [ReviewExercises](TIOGameTheoryManual/ReviewExercises.lean) | 40 | Review Exercise 39: increasing stakes (lending) and decreasing stakes (two-market chain store) |
+| [MechanismDesignBridge](TIOGameTheoryManual/MechanismDesignBridge.lean) | 14 | Answer 11.3: Tirole's public-decision setting as an MWG Ch 23 quasilinear environment; Green-Laffont impossibility (rich and differentiable cases) and the expected-externality (AGV) mechanism |
 
 From this directory, run:
 

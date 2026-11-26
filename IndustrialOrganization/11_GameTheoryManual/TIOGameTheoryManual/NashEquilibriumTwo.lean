@@ -145,7 +145,7 @@ theorem exercise_11_3_ii_firstBest (g : I → D → Θ → ℝ) (C : D → ℝ) 
 mechanism is not balanced in general: with two consumers, decisions `{0, 1}`, no cost and
 `g_i(a, θ_i) = a θ_i`, the optimal rule `a*(θ) = 1` iff `θ₁ + θ₂ ≥ 0`, truthful announcements
 `(1, 1)` and `(−1, −1)` give budgets differing by `2`, whatever the constants `K_i`. (Green and
-Laffont's general impossibility theorem is only cited.) -/
+Laffont's general impossibility theorem: `answer_11_3_green_laffont`, bridged to MWG Ch 23.) -/
 theorem exercise_11_3_budget_not_balanced (K : Fin 2 → ℝ) :
     let g : Fin 2 → Fin 2 → ℝ → ℝ := fun _ a th => (a : ℝ) * th
     let aStar : (Fin 2 → ℝ) → Fin 2 := fun th => if 0 ≤ th 0 + th 1 then 1 else 0

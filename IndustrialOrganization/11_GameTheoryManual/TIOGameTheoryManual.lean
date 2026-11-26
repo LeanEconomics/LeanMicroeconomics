@@ -16,3 +16,4 @@ import TIOGameTheoryManual.SignalingExamples
 import TIOGameTheoryManual.SignalingExamplesTwo
 import TIOGameTheoryManual.SignalingExamplesThree
 import TIOGameTheoryManual.ReviewExercises
+import TIOGameTheoryManual.MechanismDesignBridge

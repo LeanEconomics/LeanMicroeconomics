@@ -34,7 +34,25 @@ informal claim precise or state hypotheses explicitly.
    truth-telling is a dominant-strategy equilibrium and the implemented decision maximises
    `∑ g_i − C` (`exercise_11_3_ii_firstBest`); budget balance is not claimed, and an instance
    with an unbalanced budget for all constants `K_i` is given
-   (`exercise_11_3_budget_not_balanced`). Proved directly (MWG Ch 23 is not a dependency).
+   (`exercise_11_3_budget_not_balanced`). The Groves results are proved directly; the two
+   results the Answer cites are bridged to MWG Ch 23 (`MechanismDesignBridge`). Encoding: MWG's
+   valuation is `v_i(a, θ_i) = g_i(a, θ_i) − C(a)/n` and its net transfer
+   `τ_i = t_i + (C(a) − T)/n` (equal shares of the cost and of `T`), so MWG utility is Tirole's,
+   MWG efficiency is `max ∑ g_i − C` and MWG budget balance `∑ τ_i = 0` is `∑ t_i = T − C(a)`;
+   Tirole's Groves transfers are MWG's (23.C.8) with `h_i = K_i − T/n`. **Green-Laffont**
+   (`answer_11_3_green_laffont`, MWG Proposition 23.C.6): "in general" is made precise as MWG's
+   rich class, every valuation function `a ↦ g_i(a, θ_i)` possible for each consumer, with at
+   least two consumers and two decisions (hypotheses not in Tirole's text; without them the
+   result fails, MWG `proposition_23_C_6_false_one_agent`, `_false_one_project`); in that class
+   it fails for every environment, not merely for some. The differentiable form
+   (`answer_11_3_green_laffont_differentiable`, MWG p. 882) is for two consumers, `a ∈ ℝ`,
+   types in nondegenerate intervals, `∂²g_i/∂a² < 0`, `C'' ≥ 0`, `∂²g_i/∂a∂θ_i ≠ 0`, with
+   continuous partials, and assumes the transfers `t_i` and the rule `a*` differentiable (MWG
+   need the net transfers `τ_i`, which involve `C(a*)`, to be differentiable). **AGV**
+   (`answer_11_3_agv`, MWG `agv_exPostEfficient_bic`): independent types (product prior), at
+   least two consumers, and MWG's integrability hypotheses (the expectations defining the
+   mechanism exist), which hold automatically with finitely many types
+   (`answer_11_3_agv_finite`); the budget `∑ t_i = T − C(a*)` holds for every `T`.
 
 5. **Exercise 11.6 and Answer (pp. 428, 454).** Contributions are nonnegative (implicit). The
    Answer's FOC `g'(P_{−i} + p_i) = 1` ignores the corner: the best reply is
