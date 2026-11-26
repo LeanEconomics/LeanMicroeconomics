@@ -57,8 +57,9 @@ this game with imperfect monitoring); the finitely repeated game in `claim_6_7_a
 the one-shot game only; Exercise 6.8's "δ must exceed 2/3" holds for finite `T`
 (`exercise_6_8_exceed`), while with `T = ∞` the Answer's `δ ≥ 2/3` is exact
 (`exercise_6_8_some`, `exercise_6_8_two_thirds`); in Exercise 6.9 (ii) only the necessity of
-the first-order condition is proved; (iii)'s "`q⁺ > q^m`" and "`q⁺ → q^m`" are OPEN (the
-noiseless limit model is discontinuous, `exercise_6_9_iii_noiseless_qm`); footnote 44's
+the first-order condition is proved; (iii)'s "`q⁺ > q^m`" and "`q⁺ → q^m`" are settled in
+`GreenPorterLimit` (both false in general; the noiseless limit model is discontinuous,
+`exercise_6_9_iii_noiseless_qm`); footnote 44's
 one-shot descending auction is competitive only under a weak-dominance refinement, and finitely
 many auctions are not formalised.
 -/

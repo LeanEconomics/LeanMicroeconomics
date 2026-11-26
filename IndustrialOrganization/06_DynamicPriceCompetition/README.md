@@ -12,9 +12,9 @@ Table 6.1, the Edgeworth cycle, profit bounds and the renegotiation-proof equili
 §6.7.2); reputation in the finitely repeated prisoner's dilemma (§6.5); secret price cuts
 (Green-Porter) with price and quantity competition (§6.7.1); and folk theorems (§6.7.3), with
 every in-text exercise (6.1-6.11). No Review Exercise has `[6]` as its first tag. The audit
-passed **447 theorems and 618 declarations across 10 modules**. Verbal, graphical and
+passed **478 theorems and 656 declarations across 11 modules**. Verbal, graphical and
 cited items are listed in the [source map](docs/source-map.md); departures and book errors are
-in [corrections](docs/corrections.md). OPEN: results Tirole only cites (Brock-Scheinkman, Abreu, Bernheim-Whinston, Maskin et al., Fudenberg-Levine-Maskin, Abreu-Pearce-Stacchetti, Maskin-Tirole's focal-price set, uniqueness and the value of excess capacity, Aumann-Shapley, Rubinstein, Fudenberg-Maskin, Benoit-Krishna, Fudenberg-Levine), finitely many descending auctions (footnote 44), the tit-for-tat equilibrium claim of §6.5.2 and Exercise 6.9(iii) (q⁺ > qᵐ and the vanishing-noise limit; the noiseless model is proved to be a discontinuous limit).
+in [corrections](docs/corrections.md). OPEN: results Tirole only cites (Brock-Scheinkman, Abreu, Bernheim-Whinston, Maskin et al., Fudenberg-Levine-Maskin, Abreu-Pearce-Stacchetti, Maskin-Tirole's focal-price set, uniqueness and the value of excess capacity, Aumann-Shapley, Rubinstein, Fudenberg-Maskin, Benoit-Krishna, Fudenberg-Levine), finitely many descending auctions (footnote 44) and the tit-for-tat equilibrium claim of §6.5.2. Exercise 6.9(iii) is settled: both "q⁺ > qᵐ" and "q⁺ → qᵐ as the noise vanishes" are false for the program of (ii) (uniform-noise counterexample; optimal outputs tend to 1/6, not qᵐ), with the precise versions proved: the first- vs second-order argument under explicit hypotheses, and monopoly output sustained at a kink trigger for small noise.
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It imports (Lake `path`
 requirement, no copies) Tirole Chapter 5 (`TIOShortRunPriceCompetition`: Bertrand profit and
@@ -36,6 +36,7 @@ principle) and Tirole Chapter 1 (`TIOMonopoly`: monopoly pricing). See
 | [MarkovProfitBounds](TIODynamicPriceCompetition/MarkovProfitBounds.lean) | 26 | §6.4.2, §6.7.2.3-§6.7.2.4: profits bounded away from zero, footnote 49, the 4/7 claim, renegotiation-proof equilibrium, Exercise 6.11 |
 | [Reputation](TIODynamicPriceCompetition/Reputation.lean) | 48 | §6.5: prisoner's dilemma (Figure 6.4), Kreps-Milgrom-Roberts-Wilson crazy types, footnotes 36-37 and 39 |
 | [FolkTheorems](TIODynamicPriceCompetition/FolkTheorems.lean) | 28 | §6.7.3: reservation utilities, feasibility, Friedman's theorem, footnote 50, Figures 6.5-6.6, finitely repeated games |
+| [GreenPorterLimit](TIODynamicPriceCompetition/GreenPorterLimit.lean) | 31 | §6.7.1: Exercise 6.9 (iii), the program of (ii), `q⁺` versus `qᵐ`, uniform-noise counterexample and vanishing-noise limit, monopoly output at a kink trigger |
 
 From this directory, run:
 
