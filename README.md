@@ -108,8 +108,9 @@ copying them, and each audits only its own modules.
 | [IndustrialOrganization/08_EntryAccommodationExit](IndustrialOrganization/08_EntryAccommodationExit/README.md) | 8. Entry, Accommodation, and Exit | 531 theorems / 774 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/08_EntryAccommodationExit/README.md) |
 | [IndustrialOrganization/09_InformationStrategicBehavior](IndustrialOrganization/09_InformationStrategicBehavior/README.md) | 9. Information and Strategic Behavior: Reputation, Limit Pricing, and Predation | 403 theorems / 680 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/09_InformationStrategicBehavior/README.md) |
 | [IndustrialOrganization/10_ResearchDevelopment](IndustrialOrganization/10_ResearchDevelopment/README.md) | 10. Research and Development and the Adoption of New Technologies | 301 theorems / 447 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/10_ResearchDevelopment/README.md) |
+| [IndustrialOrganization/11_GameTheoryManual](IndustrialOrganization/11_GameTheoryManual/README.md) | 11. Noncooperative Game Theory: A User's Manual | 666 theorems / 1097 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/11_GameTheoryManual/README.md) |
 
-Tirole Chapters 0–10 are implemented.
+Tirole Chapters 0–11 are implemented.
 
 ## Build and verify
 
