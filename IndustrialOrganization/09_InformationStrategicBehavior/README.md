@@ -9,10 +9,12 @@ tacit collusion, equations (9.5)-(9.7) (§9.2-§9.3); the Milgrom-Roberts model 
 equations (9.8)-(9.13) (§9.4); predation for merger, equations (9.14)-(9.15) (§9.5); multimarket
 reputation (§9.6); the long-purse story, equations (9.16)-(9.18) (§9.7); and Darwinian selection
 in a war of attrition, equation (9.19) (§9.9), with every in-text exercise (9.1-9.3). The audit
-passed **403 theorems and 680 declarations across 8 modules**. Verbal,
+passed **465 theorems and 767 declarations across 9 modules**. Verbal,
 graphical and cited items are listed in the [source map](docs/source-map.md); departures and
 book errors are in [corrections](docs/corrections.md). Results Tirole only cites are recorded as
-OPEN in the source map.
+OPEN in the source map. Nothing in Review Exercise 35(ii) is OPEN: its dynamic equilibrium (separating,
+pooling and hybrid equilibria, and the intuitive-criterion selection) is formalised, with the
+added hypotheses in corrections item 57.
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It imports (Lake `path`
 requirements, no copies) Tirole Chapter 8 (`TIOEntryAccommodationExit`: the war of attrition,
@@ -32,6 +34,7 @@ equilibrium). See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [WarOfAttritionSelection](TIOInformationStrategicBehavior/WarOfAttritionSelection.lean) | 64 | §9.9: Fudenberg-Tirole Darwinian selection, monotone exit (fn 62), (9.19) necessary and sufficient, boundary conditions, finite selection, Figure 9.3, comparative statics, fns 58-66 |
 | [WarOfAttritionExercises](TIOInformationStrategicBehavior/WarOfAttritionExercises.lean) | 20 | Exercises 9.2-9.3: war-of-attrition ODEs, the K > 0 family of equilibria, weak and strong types, q = p^{b/a}, the date-0 atom, fn 67 |
 | [ReviewExercises](TIOInformationStrategicBehavior/ReviewExercises.lean) | 65 | Review Exercises 35, 36, 37 and 38 |
+| [ReviewExercise35Dynamic](TIOInformationStrategicBehavior/ReviewExercise35Dynamic.lean) | 62 | Review Exercise 35(ii), the dynamic equilibrium set: second period after arbitrary beliefs, symmetric mixed PBE and their reduction, pooling (characterisation, existence), hybrid equilibria (support structure, an instance), the intuitive criterion and the least-cost separating equilibrium (selection under single crossing, counterexample without it) |
 
 From this directory, run:
 

@@ -30,7 +30,8 @@ Tirole, Review Exercises, pp. 469-470: Exercises 35 [9]**, 36 [9]*, 37 [9]** and
   undistorted and the high type distorts (`review_exercise_35_ii_distort`); sufficiency
   `review_exercise_35_ii_suff`; instances for both signs of `d`
   (`review_exercise_35_ii_one_period_instance`, `review_exercise_35_ii_distort_instance`).
-  Pooling and mixed equilibria are not formalised.
+  Pooling, mixed (hybrid) equilibria and the intuitive-criterion selection are in
+  `ReviewExercise35Dynamic`.
 * **Exercise 36** is verbal.
 * **Exercise 37.** The linear city of Chapter 7 (`cityDemand`, `linCost`) with valuation `v`,
   `t ≤ v ≤ 3t/2`. (i) Monopoly profit `v²/4t` (`review_exercise_37_i_monopoly`); the symmetric

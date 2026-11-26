@@ -312,8 +312,8 @@ informal claim precise or state hypotheses explicitly.
    `δ = 1`); otherwise, in every separating PBE the low type charges its one-period best response
    to the mean price and the high type distorts (`review_exercise_35_ii_distort`; instances with
    `d = 1/2` and `d = −1/2`, `review_exercise_35_ii_distort_instance`): the sign of `d` makes no
-   qualitative difference (being taken for high cost helps for either sign, `re35W_le`). Pooling
-   and mixed-strategy equilibria and a selection among separating PBE are OPEN.
+   qualitative difference (being taken for high cost helps for either sign, `re35W_le`). Pooling,
+   mixed-strategy equilibria and the selection are item 57.
 
 51. **Review Exercise 37(i), p. 470 ("the duopoly price is `v − t/2`").** For `t ≤ v ≤ 3t/2`,
    `v − t/2` is the only SYMMETRIC equilibrium (`review_exercise_37_i_duopoly`,
@@ -355,3 +355,37 @@ informal claim precise or state hypotheses explicitly.
    entrant. Answer to (iii): the weak incumbent does NOT play as in (ii) (`review_exercise_38_iii`);
    for `α ≤ 1/2` there is no entry in period 1 and the entrant learns nothing; for `α > 1/2`
    predation leaves posterior `1/2` and acquiescence reveals weakness.
+
+57. **Review Exercise 35(ii), p. 470 ("solve for the dynamic equilibrium"): the whole equilibrium
+   set, and a failure of uniqueness under the intuitive criterion** (module
+   `ReviewExercise35Dynamic`). Modelling choices (added hypotheses): equilibria are symmetric,
+   first-period strategies have finite support (`IsRE35MixPBE`), posteriors are probabilities of
+   low cost on `[0, 1]` (not only point beliefs), the second period is the (unique) continuation
+   equilibrium after the public first-period prices (`review_exercise_35_ii_stage2_beliefs`), the
+   two firms' types are independent with prior `1/2`, and the characterisations assume
+   `−b ≤ d ≤ b`, `c_L < c_H` (or `≤`), `δ ≥ 0` and a nonnegative second-period margin of the high
+   type when believed low (`0 ≤ re35X … c_L c_H`); the elimination results also use `δ > 0` and
+   `d ≠ 0` (with `d = 0` reputation is worthless, `review_exercise_35_ii_d_zero`). Because posterior
+   means average to the prior, the rival's continuation enters a firm's incentives only through
+   the prior mean (`re35MixCont_eq`), so the game reduces to a two-type signalling problem
+   (`isRE35MixPBE_iff`). The intuitive criterion is defined locally (`RE35Intuitive`, Cho-Kreps /
+   MWG (13.AA.4) for two types, imposed at off-path prices; Chapter 11 is not imported).
+   **Single crossing fails.** Being taken for high cost raises the rival's second-period price,
+   which is worth MORE to the low type (larger margin); the difference of the two types' payoffs
+   is affine in (price, reputation) (`re35R_diff`), so indifference curves can cross twice. The
+   selection theorem therefore assumes the parameter condition `RE35SC` (sufficient condition
+   `re35SC_of`); under it the least-cost separating equilibrium (`re35LCL`, `re35LCH`, gap
+   `max((c_H − c_L)/2, √(δ(G_L(c_H) − G_L(c_L))/b))`) is the unique outcome passing the criterion
+   (`review_exercise_35_ii_intuitive`). Counterexample without it: `a = b = 1`, `d = 1`,
+   `c_L = 0`, `c_H = 1/2`, `δ = 16`: pooling at `3` and the least-cost separating equilibrium
+   (gap `√3`) both pass the criterion (`review_exercise_35_ii_intuitive_counter`); the correct
+   statement is that the criterion eliminates exactly the pooling prices with
+   `2(p − BR_H(p)) + κ(c̄) < Y(c̄)` (`review_exercise_35_ii_pool_intuitive_iff`) and every
+   equilibrium with a shared price violating `Y(c) ≤ 2x + κ(c)`
+   (`review_exercise_35_ii_shared_intuitive`), while among separating outcomes it always selects
+   the least-cost one, with no single-crossing condition (`review_exercise_35_ii_intuitive_sep`,
+   `review_exercise_35_ii_least_cost`). The least-cost separating profile
+   need not be an equilibrium: it is one iff the high type's constraint `RE35HIC` holds. Not
+   formalised: a general existence theorem for hybrid equilibria (only sufficient conditions,
+   `review_exercise_35_ii_hybrid_suff`, and an instance), asymmetric equilibria, and strategies with
+   infinite support.
