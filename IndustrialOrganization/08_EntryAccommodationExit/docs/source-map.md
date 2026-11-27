@@ -565,7 +565,7 @@ departures and book errors are in [corrections](corrections.md).
 | p. 350 / fn 92 | With reentry allowed a more sophisticated argument gives the same outcome | OPEN: the reentry game is not specified |
 | p. 350 / fn 92 | With partial recoup the exit game is a war of attrition; in its mixed-strategy equilibrium firm 2's exit probability exceeds firm 1's | OPEN: the text does not specify the recoup share, the timing or firm 1's flow profit with two stores, so the war of attrition's payoffs (and the mixed-strategy hazard comparison) cannot be stated from the book |
 | p. 350 | Overall game: firm 1 never enters the right end; firm 2 enters at `T`; no preemption (claim_8_6_y) | `claim_8_6_y`, `ppBuildExit` |
-| p. 350 | Small exit costs and product substitution may prevent credible preemption through proliferation | verbal |
+| p. 350 | Small exit costs and product substitution may prevent credible preemption through proliferation | verbal (precise instance: `exercise_8_10_iv_exit_cost`) |
 
 ## Exercise 8.10 (p. 350; Answer p. 355)
 
@@ -575,9 +575,9 @@ departures and book errors are in [corrections](corrections.md).
 | p. 350, Exercise 8.10 (i) | `D₁ = (p₂ − p₁ + t)/2t`, `D₂ = (p₁ − p₂ + t)/2t` for `|p₂ − p₁| ≤ t` | `exercise_8_10_i` (via `claim_7_1_a`) |
 | p. 350, Exercise 8.10 (ii) | Bertrand equilibrium and profits (`c + t`, `t/2`) | `exercise_8_10_ii` (via `eq_7_1`, `eq_7_2`) |
 | p. 350, Exercise 8.10 (iii) | Both sell oranges: orange price `c`, `p₁ = c + t/2`, `Π¹ = t/8`, a quarter of (ii) | `exercise_8_10_iii` |
-| p. 350, Exercise 8.10 (iii) | "Explain" | verbal |
+| p. 350, Exercise 8.10 (iii) | "Explain" | `exercise_8_10_iii_explain`, `apple_value` (apple profit is the best-reply value `(q + t − c)²/8t` of the orange price `q`; orange price `c + t` → `c`; margin and apple sales each halve) |
 | p. 350, Exercise 8.10 (iv) | Which firm exits the orange market: firm 1 gains `3t/8`, firm 2 nothing; firm 2 enters if its entry cost does not exceed `t/2` | `exercise_8_10_iv`, `exercise_8_10_iv_printed_false` (correction) |
-| p. 350, Exercise 8.10 (iv) | Conclusion on sunk and exit costs and entry deterrence by proliferation | verbal |
+| p. 350, Exercise 8.10 (iv) | Conclusion on sunk and exit costs and entry deterrence by proliferation | `exercise_8_10_iv_exit_cost` (threshold `3t/8r` on firm 1's exit cost: below it entry and exit, above it deterrence), `exercise_8_10_iv_zero_exit_cost`, `exercise_8_10_iv_blockaded`, `prolif_stay_dominant`, `IsProlifSPE` |
 
 ## §8.6.2.3 Do monopolies persist? (pp. 350-352)
 
@@ -621,12 +621,13 @@ departures and book errors are in [corrections](corrections.md).
 | p. 468, Review Exercise 30 | `Dᵢ = 1 − 2pᵢ + pⱼ`, entrant cost `0`, incumbent `1/2`, or `0` after investing `I = 0.205` | `rx30Profit`, `rx30_br`, `rx30_nash_iff`, `rx30Cost`, `rx30I` |
 | p. 468, Review Exercise 30 (i) | Observed investment: in perfect equilibrium the incumbent does not invest | `review_exercise_30_i`, `IsRx30PerfectEqm` |
 | p. 468, Review Exercise 30 (ii) | Unobserved investment: investing is an equilibrium; comment | `review_exercise_30_ii` (also: not investing is no equilibrium), `rx30U₁`, `rx30U₂`; comment verbal |
-| p. 468, Review Exercise 30 (iii) | Fixed entry cost; timing of entry decision relative to investment (argument only) | verbal; precise piece `review_exercise_30_iii` |
-| p. 469, Review Exercise 32 (i) | Why `f₂` may determine firm 1's technology | verbal (no demand given) |
-| p. 469, Review Exercise 32 (ii) | Different technology absent entry? | verbal |
-| p. 469, Review Exercise 32 (iii) | Relate to Spence and Dixit | verbal |
-| p. 469, Review Exercise 33 (i) | Is predatory conduct always welfare-reducing? | verbal |
+| p. 468, Review Exercise 30 (iii) | Fixed entry cost; timing of entry decision relative to investment (argument only) | `review_exercise_30_iii` (entrant profit `8/25` → `2/9`); `review_exercise_30_iii_entry_first`, `review_exercise_30_iii_invest_first`, `review_exercise_30_iii_timing` (`IsRx30EntryFirstSPE`, `IsRx30InvestFirstSPE`, `rx30Mono`, `rx30_mono_eq`, `rx30_mono_opt`, `rx30_duo_unique`, `rx30_values`) |
+| p. 469, Review Exercise 32 | Firm 1 chooses technology A (`f_A`, `c_A`) or B (`f_B`, `c_B`); then firm 2 may enter with `f₂`, `c₂` | model chosen (no demand given): `IsRx32SPE`, `rx32c`, `rx32F`, `rx32V₁`, `rx32_values` (`P = 10 − Q`, Cournot) |
+| p. 469, Review Exercise 32 (i) | Why `f₂` may determine firm 1's technology | `review_exercise_32_i` (B for `f₂ ≤ 4`, A for `4 < f₂ ≤ 64/9`, B for `f₂ > 64/9`) |
+| p. 469, Review Exercise 32 (ii) | Different technology absent entry? | `review_exercise_32_ii` (yes: B without an entrant, A in the deterrence region) |
+| p. 469, Review Exercise 32 (iii) | Relate to Spence and Dixit | `review_exercise_32_iii` (sunk outlay commits to low marginal cost and high output, lowers the entrant's profit; chosen only to deter) |
+| p. 469, Review Exercise 33 (i) | Is predatory conduct always welfare-reducing? | `review_exercise_33_i` (no: an Areeda-Turner predatory price that drives out an inefficient rival raises total surplus, also after recoupment; `rx33W`), `review_exercise_33_i_efficient_rival` (with an equally efficient rival recoupment lowers it) |
 | p. 469, Review Exercise 33 (ii) | Areeda-Turner: predatory iff price below short-run marginal cost; average variable cost as proxy | `IsPredatoryAT`, `review_exercise_33_ii` (proxy lenient under increasing marginal cost); evaluation verbal |
-| p. 469, Review Exercise 33 (iii) | Guilty iff output increased on entry? | verbal |
+| p. 469, Review Exercise 33 (iii) | Guilty iff output increased on entry? | `review_exercise_33_iii` (no, both ways: Bertrand against a less efficient entrant raises output without predation; maintained output with price below marginal cost is predation without an output increase) |
 | p. 469, Review Exercise 33 (iv) | Standards for courts; intent, structure, costs; welfare and feasibility | verbal |
 | p. 469, Review Exercise 34 | Rationale for compulsory licensing of unused patents; enforcement problems | verbal |

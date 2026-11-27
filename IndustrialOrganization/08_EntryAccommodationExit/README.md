@@ -8,8 +8,8 @@ Stackelberg-Spence-Dixit model of blockaded, deterred and accommodated entry, mu
 incumbents and other forms of capital (§8.2); the taxonomy of business strategies (§8.3) and
 its applications (§8.4); prices versus quantities (§8.5); capital accumulation, equations
 (8.1)-(8.13), and product proliferation, preemption and the persistence of monopoly (§8.6),
-with every in-text exercise (8.1-8.10). The audit passed **531 theorems and 774
-declarations across 13 modules**. Verbal, graphical and cited items are listed in the
+with every in-text exercise (8.1-8.10). The audit passed **551 theorems and 813
+declarations across 15 modules**. Verbal, graphical and cited items are listed in the
 [source map](docs/source-map.md); departures and book errors are in
 [corrections](docs/corrections.md). Pages 304 and 360 are not in the source copy and carry no
 mathematics; results Tirole only cites are recorded as OPEN in the source map.
@@ -37,6 +37,8 @@ capacity constraints, Bertrand with costs, weak dominance). See
 | [CapitalAccumulationGames](TIOEntryAccommodationExit/CapitalAccumulationGames.lean) | 9 | §8.6.1.2: long-term capital-accumulation games, open-loop steady states, Markov pieces |
 | [Preemption](TIOEntryAccommodationExit/Preemption.lean) | 55 | §8.6.2: preemption in the linear city, leader/follower values, T₂ (corrected), efficiency effect, spatial preemption credibility, persistence of monopoly, Exercise 8.10 |
 | [ReviewExercises](TIOEntryAccommodationExit/ReviewExercises.lean) | 23 | Review Exercises 28, 29, 30, 32, 33 and 34 |
+| [ProliferationExitCosts](TIOEntryAccommodationExit/ProliferationExitCosts.lean) | 6 | Exercise 8.10 (iii)-(iv) made precise: the apple-profit explanation of the factor 4, exit costs and entry deterrence by proliferation (threshold `3t/8r`) |
+| [ReviewExercisesPrecise](TIOEntryAccommodationExit/ReviewExercisesPrecise.lean) | 14 | Review Exercises 30 (iii) (fixed entry cost, two timings), 32 (technology choice and entry, Spence-Dixit) and 33 (i), (iii) (welfare-raising predation; output test fails both ways) in chosen models |
 
 From this directory, run:
 

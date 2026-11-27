@@ -25,7 +25,8 @@ first tag is `[8]`.
   (iii) investment lowers the entrant's profit from `8/25` to `2/9`.
 * Exercise 33(ii): the Areeda–Turner test as a predicate, and its average-variable-cost proxy
   disagreeing with it under increasing marginal cost.
-* Exercises 29(ii)(b), 32, 33(i), (iii), (iv) and 34 are verbal (source map).
+* Exercises 29(ii)(b), 33(iv) and 34 are verbal (source map); 30(iii) (timing), 32 and
+  33(i), (iii) are made precise in `ReviewExercisesPrecise`.
 -/
 
 namespace TIO.EntryAccommodationExit
