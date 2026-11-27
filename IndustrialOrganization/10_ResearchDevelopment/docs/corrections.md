@@ -182,3 +182,31 @@ informal claim precise or state hypotheses explicitly.
    every level `M` and every `λ > (2rM + 2M²)/Πᵈ(c̲,c̄)`, at every equilibrium in which the
    entrant does research the total discovery hazard exceeds `M` (so the expected discovery date
    `1/(h₁ + h₂)` tends to 0 as `λ → ∞`) (`footnote_10_13_fast`).
+
+64. **Exercise 10.8 (v), p. 404, open-ended part ("an alternative specification of payoffs that
+   leads to adoption ... by the entrant first").** Made precise in the timing game of (iv)
+   (module `AdoptionEntrantFirst`). Modelling choices: the gains from leading are
+   `G₁ = L₁ − F₁`, `G₂ = L₂ − F₂` on `[0, T₂ᶠ]` with the followers adopting at their optimal
+   following dates of (ii) (`ta8G₁`, `ta8G₂`); "firm i adopts first" (`Ta8First`) means that its
+   first date of willingness to lead (`Gᵢ ≥ 0`) comes while the rival has never been willing to
+   lead (Fudenberg-Tirole preemption; the continuous-time equilibrium strategies are still not
+   formalised); "drastic" means `Π₁ᵈ = 0` (a preempted incumbent earns nothing), "nondrastic"
+   `Π₁ᵈ > 0`. Results: `G₁ − G₂ = (Π₁ᵐ − Π₁ᵈ − Π₂ᵈ)(e^{−rt} − e^{−rT₂ᶠ})/r − Δ` with the
+   faster-second handicap `Δ = 0` if drastic and `Δ > 0` if nondrastic (`exercise_10_8_v_gap`,
+   `exercise_10_8_v_delta`). Drastic, no firm wanting to adopt at date 0, `T₂ᶠ > 0`: the entrant
+   adopts first iff the efficiency effect fails (`Π₁ᵐ < Π₁ᵈ + Π₂ᵈ`), the incumbent iff it holds
+   strictly, and the gains coincide if it binds (`exercise_10_8_v_entrant_first_iff`; the
+   entrant's gain turns positive before `T₂ᶠ` because `G₂'(T₂ᶠ) = (Πᵈ − Π₂ᵈ)e^{−rT₂ᶠ} < 0`,
+   `ta8_entrant_gain_pos_before`). Nondrastic: the entrant's gain exceeds the incumbent's at
+   every date of `[0, T₂ᶠ]` iff `(Π₁ᵐ − Π₁ᵈ − Π₂ᵈ)(1 − e^{−rT₂ᶠ})/r < Δ`
+   (`exercise_10_8_v_dominance_iff`), and then the entrant adopts first
+   (`exercise_10_8_v_nondrastic`), in particular whenever the efficiency effect fails or binds
+   (`exercise_10_8_v_no_efficiency`). This dominance condition is sufficient, not necessary, for
+   entrant-first, and with `Π₁ᵈ > 0` no condition on the flow profits alone characterises who is
+   first: under a strict efficiency effect the entrant is first in
+   `exercise_10_8_v_handicap_instance` and the incumbent in
+   `exercise_10_8_v_nondrastic_incumbent_instance` (the exact nondrastic criterion depends on the
+   cost path through `T₁ᶠ`, `T₂ᶠ`, `Δ`; left as the gap identity). The Answer's `c̄` case, where
+   the incumbent's own adoption gains nothing (`Π₁ᵐ = Π₀ᵐ`, `Π₁ᵈ = Πᵈ`, so (ii)'s following date
+   does not exist), stays outside the `Ta8First` model and is covered by `exercise_10_8_v`
+   (instance `exercise_10_8_v_cbar_instance`).

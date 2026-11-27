@@ -9,3 +9,4 @@ import TIOResearchDevelopment.PatentRacesDiscussion
 import TIOResearchDevelopment.TechnologyAdoption
 import TIOResearchDevelopment.NetworkExternalities
 import TIOResearchDevelopment.Licensing
+import TIOResearchDevelopment.AdoptionEntrantFirst
