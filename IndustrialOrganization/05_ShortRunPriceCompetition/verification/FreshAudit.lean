@@ -9658,10 +9658,15 @@ the strategies of `IsGertnerMixedEqm` (price drawn from `μᵢ`, output `D(p)`) 
   pair earns only from rival under-production at lower prices. Efficient and proportional
   rationing with equal sharing at ties qualify (`exercise_5_9_i_joint_eff`,
   `exercise_5_9_i_joint_prop`).
+* `exercise_5_9_i_joint_all_rules`: zero profit in every joint equilibrium for every rule in
+  `GertnerRule` with `res pₗ s pₕ ≤ D(pₕ)`, with no restriction on ties or on how the residual
+  varies with the price. Any under-producing pair earns at most
+  `(p·Pr{pⱼ ≥ p} − c)q + p·(unserved rival demand below p)` (`gj_under_point_all`), while
+  undercutting earns `(p·Pr{pⱼ ≥ p} − c)D(p)`. So under-production is bounded by a multiple of
+  the rival's unserved demand below (`gj_under_bound_all`), and a descent on unserved demand
+  (`gjUnserved`, `gj_no_underproduction_all`) shows that nobody under-produces.
 * `gertnerJoint_pos_needs_underproduction`: a positive-profit joint equilibrium must have
-  under-production (`q < D(p)`) with positive probability. For arbitrary rules in
-  `GertnerRule` (ties above half the demand, residual demand falling with the price), zero
-  profit with under-production and common atoms is OPEN.
+  under-production (`q < D(p)`) with positive probability.
 
 Departures: a joint strategy must give every pure deviation well-defined (integrable) expected
 sales (`IsGertnerBR.integrable`; automatic for the lifted strategies), and the payoff-equality
@@ -10980,6 +10985,408 @@ theorem exercise_5_9_i_joint_prop (hcont : Continuous D) (hanti : Antitone D)
   exercise_5_9_i_joint_general (gertnerRule_prop hanti hnn) (propResid_le_D hnn)
     (propResid_mono hanti hnn) (fun p qi qj _ _ => gHalfTie_le_half p qi qj) hcont hanti hnn hc
     hpb E
+
+/-! ### Every rule in `GertnerRule`: descent on unserved demand -/
+
+/-- The expected demand left unserved by a firm playing `σ` at prices below `p`:
+`E[max(D(pⱼ) − qⱼ, 0); pⱼ < p]`. It bounds the residual demand a firm charging `p` can face. -/
+noncomputable def gjUnserved (D : ℝ → ℝ) (σ : Measure (ℝ × ℝ)) (p : ℝ) : ℝ :=
+  ∫ y, (Prod.snd ⁻¹' Set.Iio p).indicator (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) y ∂σ
+
+/-- The unserved demand `max(D(pⱼ) − qⱼ, 0)` is integrable when prices exceed `c` and outputs
+are nonnegative almost surely (it is then at most `D(c)`). -/
+theorem gj_unserved_integrable (hcont : Continuous D) (hanti : Antitone D) (hnn : ∀ p, 0 ≤ D p)
+    {c : ℝ} {σ : Measure (ℝ × ℝ)} [IsFiniteMeasure σ] (hlo : ∀ᵐ x ∂σ, c < x.2)
+    (hn : ∀ᵐ x ∂σ, 0 ≤ x.1) : Integrable (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) σ := by
+  refine (integrable_const (D c)).mono'
+    ((((hcont.measurable.comp measurable_snd).sub measurable_fst).max
+      measurable_const).aestronglyMeasurable) ?_
+  filter_upwards [hlo, hn] with y hy hy0
+  rw [Real.norm_of_nonneg (le_max_right _ _)]
+  exact max_le (by linarith [hanti hy.le]) (hnn c)
+
+/-- The undercutting bound at an atom, in the form `(u·Pr{pⱼ ≥ u} − c)D(u) ≤ V`. -/
+theorem gj_undercut_limit_Ici (hcont : Continuous D) (hnn : ∀ p, 0 ≤ D p) {c V u : ℝ}
+    (hu : 0 < u) {ν : Measure ℝ} [IsFiniteMeasure ν]
+    (h : ∀ x, 0 ≤ x → (x * ν.real (Set.Ioi x) - c) * D x ≤ V) :
+    (u * ν.real (Set.Ici u) - c) * D u ≤ V := by
+  by_contra hlt
+  push Not at hlt
+  have hlim : Tendsto (fun x => (x * ν.real (Set.Ici u) - c) * D x) (𝓝[<] u)
+      (𝓝 ((u * ν.real (Set.Ici u) - c) * D u)) :=
+    ((((continuous_id.mul continuous_const).sub continuous_const).mul hcont).tendsto u).mono_left
+      nhdsWithin_le_nhds
+  have hev : ∀ᶠ x in 𝓝[<] u, V < (x * ν.real (Set.Ici u) - c) * D x ∧ 0 < x :=
+    (hlim.eventually (lt_mem_nhds hlt)).and (nhdsWithin_le_nhds (lt_mem_nhds hu))
+  obtain ⟨x, ⟨hx1, hx0⟩, hxu⟩ := (hev.and self_mem_nhdsWithin).exists
+  have hxu : x < u := hxu
+  have hmx : ν.real (Set.Ici u) ≤ ν.real (Set.Ioi x) :=
+    measureReal_mono (Set.Ici_subset_Ioi.2 hxu)
+  have := h x hx0.le
+  nlinarith [mul_le_mul_of_nonneg_left hmx (mul_nonneg hx0.le (hnn x))]
+
+/-- For every rule in `GertnerRule`, a firm undercut by a rival `(qⱼ, b)` sells at most the
+demand the rival leaves unserved, `max(D(b) − qⱼ, 0)`. -/
+theorem gj_sales_le_unserved (R : GertnerRule D res tie) (hnn : ∀ p, 0 ≤ D p) {q p qj b : ℝ}
+    (hqj : 0 ≤ qj) (h : b < p) : gSales D res tie q p qj b ≤ max (D b - qj) 0 := by
+  rw [gSales_gt h]
+  refine (min_le_right _ _).trans ((R.resid_le b _ p h (le_min hqj (hnn b))
+    (min_le_right _ _)).trans ?_)
+  rcases le_total qj (D b) with h' | h'
+  · rw [min_eq_left h']
+  · rw [min_eq_right h', sub_self, max_self]
+    exact le_max_right _ _
+
+/-- For every rule in `GertnerRule`, a pair `(q, p)` earning `V` earns at most
+`(p·Pr{pⱼ ≥ p} − c)q` plus `p` times the demand the rival leaves unserved below `p` (tie sales are
+at most `q`, and an undercut firm sells at most the unserved demand). -/
+theorem gj_under_point_all (R : GertnerRule D res tie) (hnn : ∀ p, 0 ≤ D p) {c V : ℝ}
+    {σ σ' : Measure (ℝ × ℝ)} [IsProbabilityMeasure σ'] (E : IsGertnerBR D res tie c σ σ' V)
+    (h' : ∀ᵐ y ∂σ', 0 ≤ y.1) (hLi : Integrable (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) σ')
+    {q p : ℝ} (hq : 0 ≤ q) (hp : 0 < p) (hqv : gjProfit D res tie c σ' q p = V) :
+    V ≤ (p * (σ'.map Prod.snd).real (Set.Ici p) - c) * q + p * gjUnserved D σ' p := by
+  have hIm : MeasurableSet (Prod.snd ⁻¹' Set.Ici p : Set (ℝ × ℝ)) :=
+    measurable_snd measurableSet_Ici
+  have hLm : MeasurableSet (Prod.snd ⁻¹' Set.Iio p : Set (ℝ × ℝ)) :=
+    measurable_snd measurableSet_Iio
+  have hpt : ∀ᵐ y ∂σ', gSales D res tie q p y.1 y.2 ≤
+      (Prod.snd ⁻¹' Set.Ici p).indicator (fun _ => q) y +
+      (Prod.snd ⁻¹' Set.Iio p).indicator (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) y := by
+    filter_upwards [h'] with y hy
+    by_cases hyp : y.2 < p
+    · rw [Set.indicator_of_notMem (show y ∉ Prod.snd ⁻¹' Set.Ici p from not_le.2 hyp),
+        Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Iio p from hyp), zero_add]
+      exact gj_sales_le_unserved R hnn (q := q) hy hyp
+    · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Ici p from not_lt.1 hyp),
+        Set.indicator_of_notMem (show y ∉ Prod.snd ⁻¹' Set.Iio p from hyp), add_zero]
+      exact (gSales_bounds R hnn hq hy).2
+  have hi1 := (integrable_const (μ := σ') q).indicator hIm
+  have hi2 := hLi.indicator hLm
+  have := integral_mono_ae (E.integrable q p hq) (hi1.add hi2) hpt
+  rw [integral_add' hi1 hi2, integral_indicator_const _ hIm, smul_eq_mul,
+    ← gj_marg_real σ' measurableSet_Ici] at this
+  unfold gjProfit gjSales at hqv
+  unfold gjUnserved
+  nlinarith [mul_le_mul_of_nonneg_left this hp.le]
+
+/-- The arithmetic of the descent: if `kd ≤ V ≤ kq + pΛ` with `0 ≤ q < d ≤ d_c`,
+`0 < p ≤ p̄` and `2p̄Λ ≤ V`, then the under-production `d − q` is at most `2p̄d_cΛ/V`. -/
+theorem gj_all_arith {p pb k q d dc Λ V : ℝ} (hp : 0 < p) (hppb : p ≤ pb) (hq : 0 ≤ q)
+    (hqd : q < d) (hd : d ≤ dc) (hΛ : 0 ≤ Λ) (hV : 0 < V) (hprem : 2 * pb * Λ ≤ V)
+    (hlow : k * d ≤ V) (hup : V ≤ k * q + p * Λ) : V * (d - q) ≤ 2 * pb * dc * Λ := by
+  have h1 : p * Λ ≤ pb * Λ := mul_le_mul_of_nonneg_right hppb hΛ
+  have hk : 0 < k := by
+    by_contra hk
+    nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hk)) hq]
+  have h2 : k * (d - q) ≤ p * Λ := by linarith
+  have h3 : V ≤ 2 * k * d := by nlinarith [mul_le_mul_of_nonneg_left hqd.le hk.le]
+  have h4 : V * (d - q) ≤ 2 * k * d * (d - q) := mul_le_mul_of_nonneg_right h3 (by linarith)
+  have h5 : 2 * d * (k * (d - q)) ≤ 2 * d * (p * Λ) :=
+    mul_le_mul_of_nonneg_left h2 (by linarith)
+  have h6 : d * (p * Λ) ≤ dc * (pb * Λ) :=
+    mul_le_mul hd h1 (mul_nonneg hp.le hΛ) (by linarith)
+  nlinarith
+
+/-- For every rule in `GertnerRule`: almost every pair `(q, p)` of a firm earning `V > 0`
+under-produces by at most `2p̄D(c)/V` times the demand the rival leaves unserved below `p`,
+whenever that unserved demand is at most `V/(2p̄)`. -/
+theorem gj_under_bound_all (R : GertnerRule D res tie) (hcont : Continuous D)
+    (hanti : Antitone D) (hnn : ∀ p, 0 ≤ D p) {c pb V : ℝ} (hpb : D pb = 0)
+    {σ σ' : Measure (ℝ × ℝ)} [IsProbabilityMeasure σ'] (E : IsGertnerBR D res tie c σ σ' V)
+    (h' : ∀ᵐ y ∂σ', 0 ≤ y.1) (hLi : Integrable (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) σ')
+    (hpos : ∀ᵐ x ∂σ, c < x.2 ∧ 0 < D x.2 ∧ V ≤ (x.2 - c) * D x.2) (hV : 0 < V) (hc : 0 < c) :
+    ∀ᵐ x ∂σ, 2 * pb * gjUnserved D σ' x.2 ≤ V →
+      V * max (D x.2 - x.1) 0 ≤ 2 * pb * D c * gjUnserved D σ' x.2 := by
+  filter_upwards [E.ae_eq, E.nonneg, hpos] with x hx hx0 hxp hprem
+  have hΛ0 : 0 ≤ gjUnserved D σ' x.2 :=
+    integral_nonneg fun y => Set.indicator_nonneg (fun _ _ => le_max_right _ _) y
+  have hp : 0 < x.2 := hc.trans hxp.1
+  have hxpb : x.2 < pb := by
+    by_contra h
+    have : D x.2 ≤ D pb := hanti (not_lt.1 h)
+    linarith [hxp.2.1]
+  have hDc : D x.2 ≤ D c := hanti hxp.1.le
+  by_cases hU : x.1 < D x.2
+  · rw [max_eq_left (by linarith)]
+    have hup := gj_under_point_all R hnn E h' hLi hx0 hp hx
+    have hund := gj_undercut_limit_Ici hcont hnn hp (fun y hy => gj_undercut R hnn E h' hy)
+    exact gj_all_arith hp hxpb.le hx0 hU hDc hΛ0 hV hprem hund hup
+  · rw [max_eq_right (by linarith), mul_zero]
+    exact mul_nonneg (mul_nonneg (by linarith) (hnn c)) hΛ0
+
+/-- **The descent on unserved demand, for every rule in `GertnerRule`.** Both firms earn
+`V > 0`, prices lie in `(c, p̄)` almost surely, and each firm's under-production is bounded by
+`2p̄D(c)/V` times the rival's unserved demand below its price whenever that is at most
+`V/(2p̄)` (`gj_under_bound_all`). Then neither firm under-produces with positive probability.
+Let `m` be the highest price below which nobody under-produces. Just above `m`, each firm's
+unserved demand is at most a factor `2p̄D(c)/V · Pr{m < pᵢ < p} < 1` times the rival's, so
+both vanish, contradicting the choice of `m`. -/
+theorem gj_no_underproduction_all (hanti : Antitone D) (hnn : ∀ p, 0 ≤ D p) {c pb V : ℝ}
+    (hc : 0 < c) (hpb : D pb = 0) {σ1 σ2 : Measure (ℝ × ℝ)} [IsProbabilityMeasure σ1]
+    [IsProbabilityMeasure σ2] (hV : 0 < V)
+    (hpos1 : ∀ᵐ x ∂σ1, c < x.2 ∧ 0 < D x.2 ∧ V ≤ (x.2 - c) * D x.2)
+    (hpos2 : ∀ᵐ x ∂σ2, c < x.2 ∧ 0 < D x.2 ∧ V ≤ (x.2 - c) * D x.2)
+    (hq1 : ∀ᵐ x ∂σ1, 0 ≤ x.1) (hq2 : ∀ᵐ x ∂σ2, 0 ≤ x.1)
+    (hL1 : Integrable (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) σ1)
+    (hL2 : Integrable (fun y : ℝ × ℝ => max (D y.2 - y.1) 0) σ2)
+    (hk1 : ∀ᵐ x ∂σ1, 2 * pb * gjUnserved D σ2 x.2 ≤ V →
+      V * max (D x.2 - x.1) 0 ≤ 2 * pb * D c * gjUnserved D σ2 x.2)
+    (hk2 : ∀ᵐ x ∂σ2, 2 * pb * gjUnserved D σ1 x.2 ≤ V →
+      V * max (D x.2 - x.1) 0 ≤ 2 * pb * D c * gjUnserved D σ1 x.2) :
+    σ1 {x | x.1 < D x.2} = 0 ∧ σ2 {x | x.1 < D x.2} = 0 := by
+  set L : ℝ × ℝ → ℝ := fun y => max (D y.2 - y.1) 0 with hLdef
+  have hL0 : ∀ y, 0 ≤ L y := fun y => le_max_right _ _
+  obtain ⟨x0, -, hx0⟩ := gj_exists_of_ae hpos1 (s := Set.univ) (by simp)
+  have hDc : 0 < D c := hx0.2.1.trans_le (hanti hx0.1.le)
+  have hpbc : c < pb := by
+    by_contra h
+    have : D x0.2 ≤ D pb := hanti ((not_lt.1 h).trans hx0.1.le)
+    linarith [hx0.2.1]
+  have hpb0 : 0 < pb := hc.trans hpbc
+  set K := 2 * pb * D c with hKdef
+  have hK : 0 < K := by positivity
+  have hΛnn : ∀ (σ : Measure (ℝ × ℝ)) p, 0 ≤ gjUnserved D σ p := fun σ p =>
+    integral_nonneg fun y => Set.indicator_nonneg (fun y _ => hL0 y) y
+  have hΛmono : ∀ σ : Measure (ℝ × ℝ), Integrable L σ → Monotone (gjUnserved D σ) :=
+    fun σ hL a b hab => integral_mono (hL.indicator (measurable_snd measurableSet_Iio))
+      (hL.indicator (measurable_snd measurableSet_Iio)) fun y =>
+        Set.indicator_le_indicator_of_subset
+          (Set.preimage_mono (Set.Iio_subset_Iio hab)) (fun y => hL0 y) y
+  have hzero : ∀ σ : Measure (ℝ × ℝ), Integrable L σ → ∀ p, gjUnserved D σ p = 0 →
+      ∀ᵐ y ∂σ, y.2 < p → L y = 0 := fun σ hL p h => by
+    have := (integral_eq_zero_iff_of_nonneg
+      (fun y => Set.indicator_nonneg (fun y _ => hL0 y) y)
+      (hL.indicator (measurable_snd measurableSet_Iio))).1 h
+    filter_upwards [this] with y hy hyp
+    rw [Pi.zero_apply, Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Iio p from hyp)] at hy
+    exact hy
+  have hzero' : ∀ (σ : Measure (ℝ × ℝ)) p, (∀ᵐ y ∂σ, y.2 < p → L y = 0) →
+      gjUnserved D σ p = 0 := fun σ p h => by
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [h] with y hy
+    rw [Pi.zero_apply]
+    by_cases hyp : y.2 < p
+    · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Iio p from hyp)]
+      exact hy hyp
+    · rw [Set.indicator_of_notMem (show y ∉ Prod.snd ⁻¹' Set.Iio p from hyp)]
+  have hfull : ∀ σ : Measure (ℝ × ℝ), (∀ᵐ y ∂σ, y.2 < pb → L y = 0) →
+      (∀ᵐ x ∂σ, c < x.2 ∧ 0 < D x.2 ∧ V ≤ (x.2 - c) * D x.2) → σ {x | x.1 < D x.2} = 0 :=
+    fun σ h hp => by
+    have : ∀ᵐ y ∂σ, ¬ y.1 < D y.2 := by
+      filter_upwards [h, hp] with y h1 h2 hU
+      have hy : y.2 < pb := by
+        by_contra hy
+        have : D y.2 ≤ D pb := hanti (not_lt.1 hy)
+        linarith [h2.2.1]
+      have h3 := h1 hy
+      simp only [hLdef] at h3
+      have := max_eq_right_iff.1 h3
+      linarith
+    exact measure_mono_null (fun y hy => not_not.2 hy) (ae_iff.1 this)
+  by_contra hcon
+  set T : ℝ → Prop := fun p =>
+    (∀ᵐ y ∂σ1, y.2 < p → L y = 0) ∧ (∀ᵐ y ∂σ2, y.2 < p → L y = 0) with hTdef
+  have hTmono : ∀ p p', p ≤ p' → T p' → T p := fun p p' h hT =>
+    ⟨hT.1.mono fun y hy hyp => hy (hyp.trans_le h), hT.2.mono fun y hy hyp => hy (hyp.trans_le h)⟩
+  set S := {p | T p} with hS
+  have hcS : c ∈ S := ⟨hpos1.mono fun y hy h => absurd hy.1 (not_lt.2 h.le),
+    hpos2.mono fun y hy h => absurd hy.1 (not_lt.2 h.le)⟩
+  have hpbS : ¬ T pb := fun hT => hcon ⟨hfull σ1 hT.1 hpos1, hfull σ2 hT.2 hpos2⟩
+  have hbdd : BddAbove S := ⟨pb, fun s hs => by
+    by_contra h
+    exact hpbS (hTmono pb s (not_le.1 h).le hs)⟩
+  set m := sSup S with hm
+  have hbelow : ∀ p, p < m → T p := fun p hp => by
+    obtain ⟨s, hs, hps⟩ := exists_lt_of_lt_csSup ⟨c, hcS⟩ hp
+    exact hTmono p s hps.le hs
+  have hTm : T m := by
+    have key : ∀ σ : Measure (ℝ × ℝ), (∀ n : ℕ, ∀ᵐ y ∂σ, y.2 < m - 1 / ((n : ℝ) + 1) → L y = 0) →
+        ∀ᵐ y ∂σ, y.2 < m → L y = 0 := fun σ h => by
+      filter_upwards [ae_all_iff.2 h] with y hy hym
+      obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 hym)
+      exact hy n (by linarith)
+    have hb : ∀ n : ℕ, T (m - 1 / ((n : ℝ) + 1)) := fun n =>
+      hbelow _ (by have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := (by positivity); linarith)
+    exact ⟨key σ1 fun n => (hb n).1, key σ2 fun n => (hb n).2⟩
+  have hΛm1 : gjUnserved D σ1 m = 0 := hzero' σ1 m hTm.1
+  have hΛm2 : gjUnserved D σ2 m = 0 := hzero' σ2 m hTm.2
+  have hat : ∀ σ σ' : Measure (ℝ × ℝ), (∀ᵐ y ∂σ, y.2 < m → L y = 0) →
+      gjUnserved D σ' m = 0 →
+      (∀ᵐ x ∂σ, 2 * pb * gjUnserved D σ' x.2 ≤ V →
+        V * max (D x.2 - x.1) 0 ≤ 2 * pb * D c * gjUnserved D σ' x.2) →
+      ∀ᵐ y ∂σ, y.2 ≤ m → L y = 0 := fun σ σ' h1 h0 hk => by
+    filter_upwards [h1, hk] with y hy hky hym
+    rcases hym.lt_or_eq with h | h
+    · exact hy h
+    · have e : gjUnserved D σ' y.2 = 0 := by rw [h]; exact h0
+      rw [e, mul_zero, mul_zero] at hky
+      have h3 := hky hV.le
+      have h4 := hL0 y
+      simp only [hLdef] at h4 ⊢
+      nlinarith
+  have hTm1 := hat σ1 σ2 hTm.1 hΛm2 hk1
+  have hTm2 := hat σ2 σ1 hTm.2 hΛm1 hk2
+  -- the probability of prices in `(m, m + 1/(n+1))` tends to zero
+  set pn : ℕ → ℝ := fun n => m + 1 / ((n : ℝ) + 1) with hpn
+  have hs : ∀ σ : Measure (ℝ × ℝ), IsFiniteMeasure σ →
+      Tendsto (fun n => σ.real (Prod.snd ⁻¹' Set.Ioo m (pn n))) atTop (𝓝 0) := fun σ _ => by
+    have hI : ⋂ n : ℕ, (Prod.snd ⁻¹' Set.Ioo m (pn n) : Set (ℝ × ℝ)) = ∅ := by
+      refine Set.eq_empty_iff_forall_notMem.2 fun y hy => ?_
+      rw [Set.mem_iInter] at hy
+      have h1 : y.2 ∈ ⋂ n : ℕ, Set.Iio (m + 1 / ((n : ℝ) + 1)) :=
+        Set.mem_iInter.2 fun n => (hy n).2
+      rw [gj_Iio_iInter] at h1
+      exact absurd (hy 0).1 (not_lt.2 h1)
+    have hT := tendsto_measure_iInter_atTop (μ := σ)
+      (s := fun n : ℕ => (Prod.snd ⁻¹' Set.Ioo m (pn n) : Set (ℝ × ℝ)))
+      (fun n => (measurable_snd measurableSet_Ioo).nullMeasurableSet)
+      (fun n k hnk => Set.preimage_mono (Set.Ioo_subset_Ioo_right (by
+        have : (1 : ℝ) / ((k : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
+          one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hnk 1)
+        simp only [hpn]
+        linarith))) ⟨0, measure_ne_top _ _⟩
+    rw [hI, measure_empty] at hT
+    have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hT
+    rw [ENNReal.toReal_zero] at this
+    exact this.congr fun n => rfl
+  have hε : 0 < V / K := div_pos hV hK
+  obtain ⟨n, hn1, hn2⟩ := (((hs σ1 inferInstance).eventually (gt_mem_nhds hε)).and
+    ((hs σ2 inferInstance).eventually (gt_mem_nhds hε))).exists
+  set p := pn n with hpdef
+  have hmp : m < p := by
+    have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+    simp only [hpdef, hpn]
+    linarith
+  set s1 := σ1.real (Prod.snd ⁻¹' Set.Ioo m p) with hs1
+  set s2 := σ2.real (Prod.snd ⁻¹' Set.Ioo m p) with hs2
+  have hs10 : 0 ≤ s1 := measureReal_nonneg
+  have hs20 : 0 ≤ s2 := measureReal_nonneg
+  have hIoo : MeasurableSet (Prod.snd ⁻¹' Set.Ioo m p : Set (ℝ × ℝ)) :=
+    measurable_snd measurableSet_Ioo
+  -- unserved demand below `p` is at most `D(c)` times the probability of `(m, p)`
+  have hsmall : ∀ σ : Measure (ℝ × ℝ), IsFiniteMeasure σ → Integrable L σ →
+      (∀ᵐ y ∂σ, y.2 ≤ m → L y = 0) →
+      (∀ᵐ x ∂σ, c < x.2 ∧ 0 < D x.2 ∧ V ≤ (x.2 - c) * D x.2) → (∀ᵐ x ∂σ, 0 ≤ x.1) →
+      gjUnserved D σ p ≤ D c * σ.real (Prod.snd ⁻¹' Set.Ioo m p) := fun σ _ hL h0 hp hn => by
+    have hpt : ∀ᵐ y ∂σ, (Prod.snd ⁻¹' Set.Iio p).indicator L y ≤
+        (Prod.snd ⁻¹' Set.Ioo m p).indicator (fun _ => D c) y := by
+      filter_upwards [h0, hp, hn] with y hy hyp hy0
+      by_cases hyl : y.2 < p
+      · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Iio p from hyl)]
+        by_cases hym : y.2 ≤ m
+        · rw [hy hym]
+          exact Set.indicator_nonneg (fun _ _ => (hnn c)) y
+        · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Ioo m p from ⟨not_le.1 hym, hyl⟩)]
+          exact max_le (by linarith [hanti hyp.1.le]) (hnn c)
+      · rw [Set.indicator_of_notMem (show y ∉ Prod.snd ⁻¹' Set.Iio p from hyl)]
+        exact Set.indicator_nonneg (fun _ _ => (hnn c)) y
+    have := integral_mono_ae (hL.indicator (measurable_snd measurableSet_Iio))
+      ((integrable_const (D c)).indicator hIoo) hpt
+    rw [integral_indicator_const _ hIoo, smul_eq_mul, mul_comm] at this
+    exact this
+  have hΛ1 := hsmall σ1 inferInstance hL1 hTm1 hpos1 hq1
+  have hΛ2 := hsmall σ2 inferInstance hL2 hTm2 hpos2 hq2
+  -- each firm's unserved demand is a small multiple of the rival's
+  have hstep : ∀ σ σ' : Measure (ℝ × ℝ), IsFiniteMeasure σ → Integrable L σ →
+      (∀ᵐ y ∂σ, y.2 ≤ m → L y = 0) →
+      (∀ᵐ x ∂σ, 2 * pb * gjUnserved D σ' x.2 ≤ V →
+        V * max (D x.2 - x.1) 0 ≤ 2 * pb * D c * gjUnserved D σ' x.2) →
+      Integrable L σ' → 2 * pb * gjUnserved D σ' p ≤ V →
+      gjUnserved D σ p ≤ σ.real (Prod.snd ⁻¹' Set.Ioo m p) * (K * gjUnserved D σ' p / V) :=
+    fun σ σ' _ hL h0 hk hL' hprem => by
+    have hpt : ∀ᵐ y ∂σ, (Prod.snd ⁻¹' Set.Iio p).indicator L y ≤
+        (Prod.snd ⁻¹' Set.Ioo m p).indicator (fun _ => K * gjUnserved D σ' p / V) y := by
+      filter_upwards [h0, hk] with y hy hky
+      have hc0 : 0 ≤ K * gjUnserved D σ' p / V := div_nonneg (mul_nonneg hK.le (hΛnn σ' p)) hV.le
+      by_cases hyl : y.2 < p
+      · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Iio p from hyl)]
+        by_cases hym : y.2 ≤ m
+        · rw [hy hym]
+          exact Set.indicator_nonneg (fun _ _ => hc0) y
+        · rw [Set.indicator_of_mem (show y ∈ Prod.snd ⁻¹' Set.Ioo m p from ⟨not_le.1 hym, hyl⟩)]
+          have hmo : gjUnserved D σ' y.2 ≤ gjUnserved D σ' p := hΛmono σ' hL' hyl.le
+          have h1 := hky (by nlinarith)
+          rw [le_div_iff₀ hV]
+          simp only [hLdef]
+          nlinarith [mul_le_mul_of_nonneg_left hmo hK.le]
+      · rw [Set.indicator_of_notMem (show y ∉ Prod.snd ⁻¹' Set.Iio p from hyl)]
+        exact Set.indicator_nonneg (fun _ _ => hc0) y
+    have := integral_mono_ae (hL.indicator (measurable_snd measurableSet_Iio))
+      ((integrable_const _).indicator hIoo) hpt
+    rw [integral_indicator_const _ hIoo, smul_eq_mul] at this
+    exact this
+  have hp1 : 2 * pb * gjUnserved D σ1 p ≤ V := by
+    have : s1 * K < V := by rwa [lt_div_iff₀ hK] at hn1
+    nlinarith [mul_le_mul_of_nonneg_left hΛ1 (by positivity : (0 : ℝ) ≤ 2 * pb)]
+  have hp2 : 2 * pb * gjUnserved D σ2 p ≤ V := by
+    have : s2 * K < V := by rwa [lt_div_iff₀ hK] at hn2
+    nlinarith [mul_le_mul_of_nonneg_left hΛ2 (by positivity : (0 : ℝ) ≤ 2 * pb)]
+  have hA := hstep σ1 σ2 inferInstance hL1 hTm1 hk1 hL2 hp2
+  have hB := hstep σ2 σ1 inferInstance hL2 hTm2 hk2 hL1 hp1
+  set A := gjUnserved D σ1 p with hAdef
+  set B := gjUnserved D σ2 p with hBdef
+  have hA0 : 0 ≤ A := hΛnn σ1 p
+  have hB0 : 0 ≤ B := hΛnn σ2 p
+  set t1 := s1 * K / V with ht1
+  set t2 := s2 * K / V with ht2
+  have et1 : s1 * (K * B / V) = t1 * B := by rw [ht1]; ring
+  have et2 : s2 * (K * A / V) = t2 * A := by rw [ht2]; ring
+  rw [et1] at hA
+  rw [et2] at hB
+  have ht10 : 0 ≤ t1 := div_nonneg (mul_nonneg hs10 hK.le) hV.le
+  have ht20 : 0 ≤ t2 := div_nonneg (mul_nonneg hs20 hK.le) hV.le
+  have ht11 : t1 < 1 := by rw [ht1, div_lt_one hV]; rwa [lt_div_iff₀ hK] at hn1
+  have ht21 : t2 < 1 := by rw [ht2, div_lt_one hV]; rwa [lt_div_iff₀ hK] at hn2
+  have hAA : A ≤ t1 * (t2 * A) := hA.trans (mul_le_mul_of_nonneg_left hB ht10)
+  have htt : t1 * t2 < 1 := (mul_le_of_le_one_left ht20 ht11.le).trans_lt ht21
+  have hA00 : A = 0 := by
+    by_contra hne
+    have hApos : 0 < A := lt_of_le_of_ne hA0 (Ne.symm hne)
+    have := mul_lt_of_lt_one_left hApos htt
+    rw [mul_assoc] at this
+    linarith
+  have hB00 : B = 0 := by
+    rw [hA00, mul_zero] at hB
+    exact le_antisymm hB hB0
+  have hTp : T p := ⟨hzero σ1 hL1 p hA00, hzero σ2 hL2 p hB00⟩
+  have := le_csSup hbdd (show p ∈ S from hTp)
+  linarith
+
+/-- **Exercise 5.9 (i) for every rationing rule** (Tirole, pp. 233, 236), for joint mixed
+strategies over `(q, p)`, with under-production and common atoms allowed. With `c > 0`,
+continuous nonincreasing demand `D ≥ 0` and a choke price `D(p̄) = 0`, for every rule in
+`GertnerRule` whose residual demand at the higher price is at most the demand there
+(`res pₗ s pₕ ≤ D(pₕ)`; no restriction on ties or on how the residual varies with the price):
+in every joint mixed equilibrium both firms make zero profit. -/
+theorem exercise_5_9_i_joint_all_rules (R : GertnerRule D res tie)
+    (hresD : ∀ pl s ph, pl < ph → 0 ≤ s → s ≤ D pl → res pl s ph ≤ D ph)
+    (hcont : Continuous D) (hanti : Antitone D) (hnn : ∀ p, 0 ≤ D p) {c pb : ℝ} (hc : 0 < c)
+    (hpb : D pb = 0) {σ1 σ2 : Measure (ℝ × ℝ)} {V1 V2 : ℝ}
+    (E : IsGertnerJointEqm D res tie c σ1 σ2 V1 V2) : V1 = 0 ∧ V2 = 0 := by
+  obtain ⟨heq, h0⟩ := gertnerJoint_values_eq R hresD hcont hnn hc E
+  rcases h0.lt_or_eq with hV | hV
+  · exfalso
+    obtain ⟨E1, E2⟩ := E
+    rw [← heq] at E2
+    have := E1.prob
+    have := E2.prob
+    have hS1 : ∀ q p, 0 ≤ q → ∀ᵐ y ∂σ1, gSales D res tie q p y.1 y.2 ≤ D p := fun q p hq =>
+      E1.nonneg.mono fun y hy => gj_sales_resD R hnn hresD hq hy
+    have hS2 : ∀ q p, 0 ≤ q → ∀ᵐ y ∂σ2, gSales D res tie q p y.1 y.2 ≤ D p := fun q p hq =>
+      E2.nonneg.mono fun y hy => gj_sales_resD R hnn hresD hq hy
+    have hp1 := gj_point_pos R hnn hc E1 E2.nonneg hS2 hV
+    have hp2 := gj_point_pos R hnn hc E2 E1.nonneg hS1 hV
+    have hL1 := gj_unserved_integrable hcont hanti hnn (hp1.mono fun x hx => hx.1) E1.nonneg
+    have hL2 := gj_unserved_integrable hcont hanti hnn (hp2.mono fun x hx => hx.1) E2.nonneg
+    have hk1 := gj_under_bound_all R hcont hanti hnn hpb E1 E2.nonneg hL2 hp1 hV hc
+    have hk2 := gj_under_bound_all R hcont hanti hnn hpb E2 E1.nonneg hL1 hp2 hV hc
+    obtain ⟨h1, h2⟩ := gj_no_underproduction_all hanti hnn hc hpb hV hp1 hp2 E1.nonneg E2.nonneg
+      hL1 hL2 hk1 hk2
+    have hf1 : ∀ᵐ x ∂σ1, D x.2 ≤ x.1 := ae_iff.2 (by simpa only [not_le] using h1)
+    have hf2 : ∀ᵐ x ∂σ2, D x.2 ≤ x.1 := ae_iff.2 (by simpa only [not_le] using h2)
+    have := (exercise_5_9_i_joint R hcont hanti hnn hc hpb ⟨E1, E2⟩ hf1 hf2).1
+    linarith
+  · exact ⟨hV.symm, heq ▸ hV.symm⟩
 
 /-! ### The strategies of `IsGertnerMixedEqm` as a special case -/
 
@@ -13754,6 +14161,15 @@ set_option linter.style.longLine false
 #print axioms TIO.ShortRunPriceCompetition.propResid_mono
 #print axioms TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_eff
 #print axioms TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_prop
+#print axioms TIO.ShortRunPriceCompetition.gjUnserved
+#print axioms TIO.ShortRunPriceCompetition.gj_unserved_integrable
+#print axioms TIO.ShortRunPriceCompetition.gj_undercut_limit_Ici
+#print axioms TIO.ShortRunPriceCompetition.gj_sales_le_unserved
+#print axioms TIO.ShortRunPriceCompetition.gj_under_point_all
+#print axioms TIO.ShortRunPriceCompetition.gj_all_arith
+#print axioms TIO.ShortRunPriceCompetition.gj_under_bound_all
+#print axioms TIO.ShortRunPriceCompetition.gj_no_underproduction_all
+#print axioms TIO.ShortRunPriceCompetition.exercise_5_9_i_joint_all_rules
 #print axioms TIO.ShortRunPriceCompetition.gjLift
 #print axioms TIO.ShortRunPriceCompetition.gj_ae_lift
 #print axioms TIO.ShortRunPriceCompetition.gj_lift_sales
