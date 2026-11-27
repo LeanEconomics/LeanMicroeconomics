@@ -408,11 +408,27 @@ informal claim precise or state hypotheses explicitly.
    (`re35RedEq_shift`) and the two means are uniquely determined by the offsets
    (`re35_asym_means`), so asymmetric equilibria are exactly independent pairs of reduced
    equilibria. They are NOT outcome-equivalent to symmetric ones: one firm can separate while the
-   other pools (`review_exercise_35_ii_asym_instance`). The intuitive-criterion selection is not
-   extended to the asymmetric game. *Infinite support* (`IsRE35MeasPBE`: probability measures,
+   other pools (`review_exercise_35_ii_asym_instance`). The intuitive-criterion selection in the
+   asymmetric game is item 59. *Infinite support* (`IsRE35MeasPBE`: probability measures,
    integrable prices, measurable beliefs with Bayes' rule as a density, optimality a.e.): every
    such equilibrium is concentrated on at most five prices and its atoms form an `IsRE35MixPBE`
    with the same mean and payoffs (`review_exercise_35_ii_measure_to_finite`); conversely
    (`review_exercise_35_ii_finite_to_measure`) with off-support beliefs replaced by the
    pessimistic belief (the measure version needs a measurable belief; harmless by
    `re35R_mono`). So infinite support adds no equilibria.
+
+59. **Review Exercise 35(ii), p. 470: the intuitive criterion in the asymmetric game** (module
+   `ReviewExercise35AsymIntuitive`). The criterion is applied to each firm's off-path prices given
+   the rival's strategy (`RE35FirmIntuitive`, `RE35AsymIntuitive`; equal to `RE35Intuitive` on
+   symmetric profiles), and in reduced form is the criterion of the reduced problem at the
+   rival's mean price (`re35FirmIntuitive_iff`). All selection steps hold at an arbitrary mean
+   price (`re35RedEq_shared_intuitive`, `re35RedEq_intuitive_sep`, `re35RedEq_intuitive`). No
+   shifted single-crossing condition is needed: `RE35SC`, `re35Gap` and `RE35HIC` depend only on
+   distances to best responses and on reputations, which the translation `re35RedEq_shift` leaves
+   unchanged, so selection cannot fail asymmetrically when it holds symmetrically (no
+   counterexample exists). Under `RE35SC` every asymmetric equilibrium passing the criterion is the
+   symmetric least-cost equilibrium (`review_exercise_35_ii_asym_intuitive`; the two mean prices
+   are forced equal, `re35_asym_sym_means`); without `RE35SC`, the same holds when neither firm has
+   a shared price (`review_exercise_35_ii_asym_intuitive_sep`). The one-firm-pools equilibrium of
+   `review_exercise_35_ii_asym_instance` fails the criterion
+   (`review_exercise_35_ii_asym_instance_not_intuitive`, where `RE35SC` holds).

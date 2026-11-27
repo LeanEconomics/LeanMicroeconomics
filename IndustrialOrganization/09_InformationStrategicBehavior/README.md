@@ -9,13 +9,13 @@ tacit collusion, equations (9.5)-(9.7) (§9.2-§9.3); the Milgrom-Roberts model 
 equations (9.8)-(9.13) (§9.4); predation for merger, equations (9.14)-(9.15) (§9.5); multimarket
 reputation (§9.6); the long-purse story, equations (9.16)-(9.18) (§9.7); and Darwinian selection
 in a war of attrition, equation (9.19) (§9.9), with every in-text exercise (9.1-9.3). The audit
-passed **520 theorems and 842 declarations across 13 modules**. Verbal,
+passed **530 theorems and 855 declarations across 14 modules**. Verbal,
 graphical and cited items are listed in the [source map](docs/source-map.md); departures and
 book errors are in [corrections](docs/corrections.md). Results Tirole only cites are recorded as
 OPEN in the source map. In Review Exercise 35(ii) the dynamic equilibrium (separating, pooling and hybrid
 equilibria with an exact existence condition, asymmetric equilibria, strategies with infinite
-support, and the intuitive-criterion selection) is formalised, with the added hypotheses in
-corrections items 57-58; only the selection in the asymmetric game is OPEN.
+support, and the intuitive-criterion selection, also in the asymmetric game) is formalised,
+with the added hypotheses in corrections items 57-59; nothing in it is OPEN.
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It imports (Lake `path`
 requirements, no copies) Tirole Chapter 8 (`TIOEntryAccommodationExit`: the war of attrition,
@@ -40,6 +40,7 @@ equilibrium). See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [ReviewExercise35Hybrid](TIOInformationStrategicBehavior/ReviewExercise35Hybrid.lean) | 13 | Review Exercise 35(ii): exact existence condition for hybrid equilibria, nonexistence, instances |
 | [ReviewExercise35Asymmetric](TIOInformationStrategicBehavior/ReviewExercise35Asymmetric.lean) | 14 | Review Exercise 35(ii): asymmetric equilibria, reduction to the rival's mean price, carry-over, translation invariance, an asymmetric equilibrium with a new outcome |
 | [ReviewExercise35Measure](TIOInformationStrategicBehavior/ReviewExercise35Measure.lean) | 18 | Review Exercise 35(ii): strategies as probability measures, reduction, finite support (at most five prices), equivalence with finitely supported equilibria |
+| [ReviewExercise35AsymIntuitive](TIOInformationStrategicBehavior/ReviewExercise35AsymIntuitive.lean) | 10 | Review Exercise 35(ii): the intuitive criterion in the asymmetric game; selection of the symmetric least-cost equilibrium; the one-firm-pools equilibrium fails it |
 
 From this directory, run:
 
