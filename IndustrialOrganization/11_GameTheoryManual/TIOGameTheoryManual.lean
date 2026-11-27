@@ -11,6 +11,7 @@ import TIOGameTheoryManual.BayesianEquilibrium
 import TIOGameTheoryManual.AuctionUniqueness
 import TIOGameTheoryManual.AuctionMixed
 import TIOGameTheoryManual.AuctionAsymmetric
+import TIOGameTheoryManual.AuctionAsymmetricN
 import TIOGameTheoryManual.PerfectBayesian
 import TIOGameTheoryManual.PerfectBayesianTwo
 import TIOGameTheoryManual.SignalingApplications

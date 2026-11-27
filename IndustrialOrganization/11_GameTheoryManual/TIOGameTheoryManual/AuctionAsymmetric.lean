@@ -24,7 +24,7 @@ mixed) strategies; valuations i.i.d. `F(t) = t^α`, ties broken at random.
   linear one on `(0, 1]` (`exercise_11_10_asym_two`, `footnote_11_18_asym`; nonvacuous,
   `exercise_11_10_asym_two_instance`), and so is every asymmetric mixed equilibrium
   (`exercise_11_10_mixed_asym_two`, `footnote_11_18_mixed_asym`). The `n`-bidder asymmetric case
-  is not treated.
+  is in `AuctionAsymmetricN`.
 -/
 
 namespace TIO.GameTheoryManual

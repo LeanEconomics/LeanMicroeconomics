@@ -590,6 +590,29 @@ informal claim precise or state hypotheses explicitly.
    asymmetric equilibria is no atoms, strict monotonicity, a common top bid, no gaps, and then
    the Maskin-Riley/Lebrun comparison for identical priors (`fb_asym_compare`): at a common bid
    where bidder 1's type is the higher one, the ratio of bid distribution functions `G₁/G₂` is
-   nondecreasing, contradicting `G₁ = G₂ = 1` at the common top bid. OPEN: asymmetric
-   equilibria with `n ≥ 3` bidders (the winning probability with ties against heterogeneous
-   rivals, and the no-atom argument with several rivals, are not formalised).
+   nondecreasing, contradicting `G₁ = G₂ = 1` at the common top bid. Asymmetric equilibria
+   with `n ≥ 3` bidders: item 70.
+
+70. **Asymmetric equilibria with `n` bidders (Exercise 11.10, p. 435).** Module
+   `AuctionAsymmetricN`. Model: bidder `j` uses a measurable bid function or a Markov kernel;
+   against rivals bidding below `c` with probabilities `G_j(c)` and exactly `c` with
+   probabilities `T_j(c)` (independent), the probability of winning at `c` is
+   `∑_{S} ∏_{j ∈ S} T_j(c) ∏_{j ∉ S} G_j(c) / (|S| + 1)` over the sets `S` of tied rivals
+   (`fbWinAsym`; ties broken uniformly at random; with identical rivals this is `fbWinN`,
+   `fbWinAsym_const`, so `fbPayAsym` extends `fbPayNR`, `fbPayAsym_const`). Nothing breaks for
+   `n ≥ 3`: every (possibly asymmetric) pure or mixed equilibrium is symmetric and linear,
+   `b_i(t) = (n − 1)αt/((n − 1)α + 1)` for every bidder and every `t ∈ (0, 1]`, `b_i(0) ≤ 0`
+   (`exercise_11_10_asym`, `exercise_11_10_mixed_asym`; the `n = 2` results of item 69 are the
+   case `n = 2`). Departures from the two-bidder route: (a) positivity is proved first and
+   with atoms allowed (`fb_asymN_pos`): if a type `t > 0` won with probability zero, some rival
+   would bid at least `t` almost surely; among such rivals one with the largest essential
+   infimum `e` of bids leads to a contradiction, since a type below `t` bidding above `e` wins
+   only if some bidder bids above his bid almost surely; (b) no atoms (`fb_asymN_noatom`): a
+   shared atom is overbid; at a solo atom every other bidder leaves a gap just below it (the
+   other rivals' distributions being a common positive factor), so the atom types lower their
+   bid; (c) the "no gaps" lemma of the two-bidder proof does not generalise (a third bidder may
+   bid inside a gap of the first), and it is not needed: the ratio propagation
+   (`fb_asymN_prop`) treats gaps of either bidder at the supremum, by the pairwise comparison
+   with the common factor `∏_{j ∉ {i, k}} G_j` (`fb_asymN_cmp`); (d) the comparison makes all
+   bid distributions equal (`fb_asymN_equal`), after which each bidder faces `G^{n−1}` with his
+   own `G` and the symmetric relational argument applies (`fb_asymN_core`).
