@@ -9,7 +9,7 @@ tacit collusion, equations (9.5)-(9.7) (§9.2-§9.3); the Milgrom-Roberts model 
 equations (9.8)-(9.13) (§9.4); predation for merger, equations (9.14)-(9.15) (§9.5); multimarket
 reputation (§9.6); the long-purse story, equations (9.16)-(9.18) (§9.7); and Darwinian selection
 in a war of attrition, equation (9.19) (§9.9), with every in-text exercise (9.1-9.3). The audit
-passed **530 theorems and 855 declarations across 14 modules**. Verbal,
+passed **538 theorems and 863 declarations across 15 modules**. Verbal,
 graphical and cited items are listed in the [source map](docs/source-map.md); departures and
 book errors are in [corrections](docs/corrections.md). Results Tirole only cites are recorded as
 OPEN in the source map. In Review Exercise 35(ii) the dynamic equilibrium (separating, pooling and hybrid
@@ -34,6 +34,7 @@ equilibrium). See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [LongPurse](TIOInformationStrategicBehavior/LongPurse.lean) | 32 | §9.7-§9.8: Telser, the entrepreneur-bank debt model (9.16)-(9.18), fn 51, uniform instance of the zero-profit rate, equity and the predation threshold, fn 53 |
 | [WarOfAttritionSelection](TIOInformationStrategicBehavior/WarOfAttritionSelection.lean) | 64 | §9.9: Fudenberg-Tirole Darwinian selection, monotone exit (fn 62), (9.19) necessary and sufficient, boundary conditions, finite selection, Figure 9.3, comparative statics, fns 58-66 |
 | [WarOfAttritionExercises](TIOInformationStrategicBehavior/WarOfAttritionExercises.lean) | 20 | Exercises 9.2-9.3: war-of-attrition ODEs, the K > 0 family of equilibria, weak and strong types, q = p^{b/a}, the date-0 atom, fn 67 |
+| [WarOfAttritionDifference](TIOInformationStrategicBehavior/WarOfAttritionDifference.lean) | 8 | Exercise 9.2(ii) and Answer 9.2(ii): how Riley's war of attrition differs from §9.9's (the lost boundary condition at infinity, continuum of equilibria) |
 | [ReviewExercises](TIOInformationStrategicBehavior/ReviewExercises.lean) | 65 | Review Exercises 35, 36, 37 and 38 |
 | [ReviewExercise35Dynamic](TIOInformationStrategicBehavior/ReviewExercise35Dynamic.lean) | 62 | Review Exercise 35(ii), the dynamic equilibrium set: second period after arbitrary beliefs, symmetric mixed PBE and their reduction, pooling (characterisation, existence), hybrid equilibria (support structure, an instance), the intuitive criterion and the least-cost separating equilibrium (selection under single crossing, counterexample without it) |
 | [ReviewExercise35Support](TIOInformationStrategicBehavior/ReviewExercise35Support.lean) | 10 | Review Exercise 35(ii): at most two shared prices, at most five prices in any equilibrium |

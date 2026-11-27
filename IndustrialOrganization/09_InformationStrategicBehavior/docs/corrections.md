@@ -266,6 +266,15 @@ informal claim precise or state hypotheses explicitly.
    `K = 0`, `V₂(t) = (2/K)√t` is undefined and the system fails: the range is `K ∈ (0, +∞)`.
    `exercise_9_2_ii_eqm` (equilibrium for every `K > 0`, with global optimality), counterexample
    `exercise_9_2_ii_K_zero`.
+   The question "how does this differ from the section?" (and Answer 9.2(ii)) is made precise in
+   `WarOfAttritionDifference`: both games reduce to `L₁' = α(L₂)`, `L₂' = β(L₁)` for the
+   integrated exit hazards, which has a conserved quantity. A finite endpoint (in §9.9,
+   `L_j(∞) = −log G_j(Πᵈ)`, finite iff `G_j(Πᵈ) > 0`) pins it (`woa_orbit_pinned`); in Riley's
+   case the hazards diverge and the conserved quantity `log(2/K²)` indexes the continuum
+   (`exercise_9_2_ii_difference`). The section's model with `G_i(Πᵈ) = 0` also has a continuum
+   for fixed distributions (`exercise_9_2_ii_section_continuum`). Departure: the book's
+   uniqueness for `G_i(Πᵈ) > 0` (Fudenberg-Tirole) is not proved (claim_9_9_l stays OPEN); only
+   the pinning of the free constant by the boundary condition is.
 
 47. **Exercise 9.3(ii), p. 384.** "One of the weak types exits with positive probability at
     date 0" holds only when the initial beliefs are off the curve, `q₀ ≠ p₀^{b/a}` (the Answer
