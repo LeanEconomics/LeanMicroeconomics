@@ -8,6 +8,7 @@ import TIOGameTheoryManual.NashEquilibriumTwo
 import TIOGameTheoryManual.PerfectEquilibrium
 import TIOGameTheoryManual.PerfectEquilibriumTwo
 import TIOGameTheoryManual.BayesianEquilibrium
+import TIOGameTheoryManual.AuctionUniqueness
 import TIOGameTheoryManual.PerfectBayesian
 import TIOGameTheoryManual.PerfectBayesianTwo
 import TIOGameTheoryManual.SignalingApplications

@@ -61,9 +61,9 @@ outputs in Example 2 are nonnegative; in the `n`-bidder auction ties are dropped
 winning probability (they have probability zero, `fbTie_eq_zero`); Exercise 11.11 (i) holds
 with `≤`, strictly only when `Φ(b_i) < 1`; "the bid function is linear" (Exercise 11.10) and
 uniqueness of the first-bid equilibrium (footnote 18, Maskin-Riley) are proved among strictly
-increasing bid functions differentiable on `(0, 1)` with `b(0) = 0` (the fully general
-Maskin-Riley theorem, without differentiability, is left open); "converges" in Example 4 is the
-statement that the induced investment probability equals ½ for every `ε`.
+increasing bid functions differentiable on `(0, 1)` with `b(0) = 0` (the general theorem, for
+any measurable strategy with random tie-breaking, is in `AuctionUniqueness`); "converges" in
+Example 4 is the statement that the induced investment probability equals ½ for every `ε`.
 -/
 
 namespace TIO.GameTheoryManual

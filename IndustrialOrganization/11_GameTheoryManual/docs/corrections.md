@@ -515,8 +515,8 @@ informal claim precise or state hypotheses explicitly.
    inverse bid function is needed) and gives `(F^{n−1} b)' = t (F^{n−1})'` on `(0, 1)`; the
    constant of integration vanishes because the monotone `b` is bounded near `0`
    (`fb_ode_unique`), the top type `t = 1` is handled by continuity, and `b(0) = 0` is used only
-   at `t = 0` (type 0 is indifferent among all bids `b(0) ≤ 0`). The fully general Maskin-Riley
-   uniqueness (no monotonicity/differentiability assumed) remains OPEN.
+   at `t = 0` (type 0 is indifferent among all bids `b(0) ≤ 0`). The fully general uniqueness is
+   item 68.
 
 66. **Footnote 12 (p. 432), "only some of many equilibria".** Formalised by one instance, not
    Benoit-Krishna's general theorem: the prisoner's dilemma of Figure 11.5 extended by a third
@@ -539,3 +539,35 @@ informal claim precise or state hypotheses explicitly.
    A genuinely semi-separating PBE (`L = 1`, `H = 2`, `α = 1/2`; `L` mixes ½-½ between `(0, 1)`
    and `(2/3, 5/3)`, `H` sends `(2/3, 5/3)`) shows the hypotheses are met
    (`footnote_11_35_instance`, in `SignalingExamplesThree`, for module size).
+
+68. **First-bid auction uniqueness in full generality (fn 18, Maskin-Riley; Exercise 11.10,
+   p. 435).** Module `AuctionUniqueness`. No monotonicity, continuity, differentiability or
+   boundary condition is assumed; the bid function is required to be measurable (otherwise
+   the expected payoff, an integral over the rival's type, is not defined; in Lean it would be
+   the junk value `0`). Three departures from the printed claims:
+   (a) **Tie rule (false as formalised with ties lost).** `fbPayN` counts ties as losses. With
+   that rule "every equilibrium is linear" is false: everybody bidding `1` is a symmetric
+   equilibrium (every type wins with probability `0`; any winning bid exceeds his valuation)
+   (`exercise_11_10_ties_lose_pooling`). Uniqueness is proved for Tirole's rule, ties broken
+   uniformly at random among the highest bidders (`fbPayNR`, winning probability
+   `∑_k C(m, k) L^{m−k} T^k/(k + 1)`, `fbWinN`); the linear bid is an equilibrium of it
+   (`exercise_11_10_random_ties`), and Tirole's two-bidder `fbPay` (fair coin) is its case
+   `n = 2`, `α = 1` (`fbPay_eq_fbPayNR`).
+   (b) **Type 0 (book imprecise).** `b(0) = 0` is not forced: every symmetric equilibrium bids
+   `(n − 1)αt/((n − 1)α + 1)` (`t/2` in fn 18) at every type `t ∈ (0, 1]` and has `b(0) ≤ 0`
+   (`exercise_11_10_unique_general`, `footnote_11_18_unique_general`), and every such `b` is an
+   equilibrium (`exercise_11_10_unique_general_iff`, `footnote_11_18_unique_general_iff`); e.g.
+   `b(0) = −1` (`exercise_11_10_bottom_type`, `footnote_11_18_bottom_type`). The statement holds
+   at every positive type, not merely almost everywhere, because each type's own optimality is
+   required.
+   (c) **Type 0's optimality is used.** The equilibrium condition is imposed at every type in
+   `[0, 1]`, including `t = 0`; this is what excludes the other solutions
+   `b(t) = βt − K t^{−(n−1)α}`, `K > 0`, of the differential equation (informal remark, not
+   formalised: against them type 0 has no best bid).
+   Proof (`fb_unique_core`): no atoms in the bid distribution (a type above an atom gains by
+   overbidding it, one below it loses money); the probability `q(t)` of outbidding a rival is
+   nondecreasing (revealed preference), has no flat at a positive level (that would be an
+   atom) and is positive for `t > 0` (otherwise the types in `(0, t)` all bid the essential
+   infimum of the bids); so `b` is strictly increasing on `(0, 1]` and `q(t) = t^α`; the
+   envelope lemma (`fb_envelope`, no differentiability) gives `U(t) = U(0) + ∫₀ᵗ s^γ ds`, and
+   type 0's optimality gives `U(0) = 0`. Asymmetric equilibria are not treated.
