@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-27T00:18:49.138767+00:00",
-  "theorems": 712,
+  "checked_at_utc": "2026-11-27T03:51:05.769710+00:00",
+  "theorems": 750,
   "module_theorems": {
     "TIOGameTheoryManual/NashEquilibrium.lean": 70,
     "TIOGameTheoryManual/NashEquilibriumTwo.lean": 45,
@@ -8,6 +8,8 @@
     "TIOGameTheoryManual/PerfectEquilibriumTwo.lean": 30,
     "TIOGameTheoryManual/BayesianEquilibrium.lean": 65,
     "TIOGameTheoryManual/AuctionUniqueness.lean": 32,
+    "TIOGameTheoryManual/AuctionMixed.lean": 15,
+    "TIOGameTheoryManual/AuctionAsymmetric.lean": 23,
     "TIOGameTheoryManual/PerfectBayesian.lean": 34,
     "TIOGameTheoryManual/PerfectBayesianTwo.lean": 55,
     "TIOGameTheoryManual/SignalingApplications.lean": 66,
@@ -18,7 +20,7 @@
     "TIOGameTheoryManual/ReviewExercises.lean": 40,
     "TIOGameTheoryManual/MechanismDesignBridge.lean": 14
   },
-  "audited_declarations": 1172,
+  "audited_declarations": 1242,
   "declarations": [
     {
       "name": "TIO.GameTheoryManual.g1Out",
@@ -2169,6 +2171,356 @@
       "name": "TIO.GameTheoryManual.footnote_11_18_bottom_type",
       "kind": "theorem",
       "module": "TIOGameTheoryManual/AuctionUniqueness.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist",
+      "kind": "structure",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.mk",
+      "kind": "constructor",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.nonneg_G",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.nonneg_T",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.le_one",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.add_le",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.witness",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.tie_ge",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.rank",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.below_ge",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.below_ge_lt",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.below_union",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.zero_of_ge",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.gap",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.left_lim",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.right_lim",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.exists_pos",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbBelowK",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbTieK",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbK_integrable",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_real_eq_one",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_real_eq_zero",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_real_Iic",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbK_tendsto",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.bidDist_kernel",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.bidDist_pure",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.mono",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.left_cont",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidDist.continuous_of_noatom",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_unique_core_rel",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_eq_dirac",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbPayK",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.IsTSymMixedEq",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.exercise_11_10_mixed",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.footnote_11_18_mixed",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.exercise_11_10_mixed_instance",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionMixed.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.BidRel",
+      "kind": "abbrev",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2",
+      "kind": "structure",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.mk",
+      "kind": "constructor",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.dist",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.dist'",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.uses",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.uses'",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.best",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.best'",
+      "kind": "projection",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.AsymEq2.swap",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_overbid",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_noatom",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_best",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_mono",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_flat",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_pos",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_order",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_rank",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_below",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_top",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_nogapL",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_nogapR",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_range",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_compare",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_not_lt",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fb_asym_core",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.IsTAsymBayesEq2",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.IsTAsymMixedEq2",
+      "kind": "def",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.fbBidN_two",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.exercise_11_10_asym_two",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.footnote_11_18_asym",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.exercise_11_10_asym_two_instance",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.exercise_11_10_mixed_asym_two",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
+    },
+    {
+      "name": "TIO.GameTheoryManual.footnote_11_18_mixed_asym",
+      "kind": "theorem",
+      "module": "TIOGameTheoryManual/AuctionAsymmetric.lean"
     },
     {
       "name": "TIO.GameTheoryManual.tStratOpt",
@@ -8016,6 +8368,356 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "TIO.GameTheoryManual.BidDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.nonneg_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.nonneg_T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.tie_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.below_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.below_ge_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.below_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.zero_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.left_lim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.right_lim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.exists_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbBelowK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbTieK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbK_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_real_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_real_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_real_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbK_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.bidDist_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.bidDist_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.left_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidDist.continuous_of_noatom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_unique_core_rel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_eq_dirac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbPayK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.IsTSymMixedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.exercise_11_10_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.footnote_11_18_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.exercise_11_10_mixed_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.BidRel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.dist'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.uses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.uses'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.best'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.AsymEq2.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_overbid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_noatom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_flat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_nogapL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_nogapR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_not_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fb_asym_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.IsTAsymBayesEq2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.IsTAsymMixedEq2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.fbBidN_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.exercise_11_10_asym_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.footnote_11_18_asym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.exercise_11_10_asym_two_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.exercise_11_10_mixed_asym_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.GameTheoryManual.footnote_11_18_mixed_asym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "TIO.GameTheoryManual.tStratOpt": [
       "propext",
       "Classical.choice",
@@ -11728,6 +12430,8 @@
     "TIOGameTheoryManual/PerfectEquilibriumTwo.lean": "6bd4b4e68a1fce11dd856beae9f9a429ebae91aa9522264074e89509a3df81ed",
     "TIOGameTheoryManual/BayesianEquilibrium.lean": "3f656a45c2a0e99b458f2b517b3ccdcbe78567b4765c38ce9dc89a8e86f54ecb",
     "TIOGameTheoryManual/AuctionUniqueness.lean": "848dc0deaaa45784c02a56a9a57b428efeeb101f53a269371ab73bb1cd378439",
+    "TIOGameTheoryManual/AuctionMixed.lean": "debb2b581d4c26ae699b2ba26311c7b6b064c0099fbe8e4ac6116618aac1fcd2",
+    "TIOGameTheoryManual/AuctionAsymmetric.lean": "91812a754909b810230fb541d43af1ef6e689a93f5b53c43dfc81310be19b0b9",
     "TIOGameTheoryManual/PerfectBayesian.lean": "22a6bfffed5d3c563b4acd261cac131054d8ebd45a3c0c1c2e5af52119f7b004",
     "TIOGameTheoryManual/PerfectBayesianTwo.lean": "9bca584e4f9669001d8af7a11fe25833ec59d7214ad85caac8ddbc1d24f3a0d4",
     "TIOGameTheoryManual/SignalingApplications.lean": "8705ed399a90e4fda6e37ab33b5ff3a9e6e3261f88ded288af9682772fe06884",
@@ -11737,15 +12441,15 @@
     "TIOGameTheoryManual/SignalingExamplesThree.lean": "d73ce27970581d3fec81f5ff32277e4942672ce36efd05d1707a48345cec3dcf",
     "TIOGameTheoryManual/ReviewExercises.lean": "28b40d4db3d9487d498f9096675e92ca533b3d879f2b3e1565fb99f3dbe213ac",
     "TIOGameTheoryManual/MechanismDesignBridge.lean": "073edf3fd7a5495ec855f9d2cf0b6445effd2b08b1ca0b2368dcfa5a0d9749dd",
-    "TIOGameTheoryManual.lean": "5d305db1298fadd540b05520e790428b099ae5cfd40ba7aa2c795895a4256beb",
+    "TIOGameTheoryManual.lean": "7e050639054a1487309e617e9c21bcc9c78758e1b4195034a3172e31d7332c67",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "85b19c11088033a1b2ecca76e12b2faa5f55a9b9caa2a3c4df62413c602e95c9",
     "lake-manifest.json": "da3e95a509e6721c5ff0e44016bc142b7a06413e47ce2fa72a39e0b3256f83e7",
-    "proof-manifest.json": "7fecf6485531e78f21b713643213181ad8668fc8162e917f6b3c356c27a784de",
+    "proof-manifest.json": "84ffb47991b91b948a582165d464cbc43f28932c97fa44e46c2cb0209f0492b1",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "7d7cfdeae8a86428743a9681e85bd8d3ee7747f5b3177d613bf6f1dc04031e0d",
+  "fresh_audit_sha256": "b7bd180c4e5250d331d0dec6323acc396911bde0765518d973cb269a8f9f6daa",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Tirole Chapter 11, Noncooperative Game Theory: A User's Manual",
   "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 11. Exact scope: docs/source-map.md."

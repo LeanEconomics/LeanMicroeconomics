@@ -10,7 +10,7 @@ equations (11.1)-(11.14) (§11.5); and the Supplementary Section on existence an
 with the Spence and Gal-Or signalling examples, equations (11.15)-(11.23) (§11.6), with every
 in-text exercise (11.1-11.14) and equations (11.24)-(11.29) of the Answers. The general game
 theory the chapter restates is bridged to the MWG formalisation rather than redone. The audit
-passed **712 theorems and 1172 declarations across 15 modules**. Verbal, graphical
+passed **750 theorems and 1242 declarations across 17 modules**. Verbal, graphical
 and cited items are listed in the [source map](docs/source-map.md); departures and book errors
 are in [corrections](docs/corrections.md). Results Tirole only cites are recorded as OPEN in the
 source map; the two results Answer 11.3 cites (Green-Laffont, the expected-externality
@@ -34,6 +34,8 @@ induction, Rubinstein bargaining, repetition, weak PBE, sequential equilibrium) 
 | [PerfectEquilibriumTwo](TIOGameTheoryManual/PerfectEquilibriumTwo.lean) | 30 | §11.3.2: finitely and infinitely repeated prisoner's dilemma, grim trigger (perfect iff δ ≥ 1/5), footnotes 10, 12, 13 and the folk theorem (MWG Ch 12) |
 | [BayesianEquilibrium](TIOGameTheoryManual/BayesianEquilibrium.lean) | 65 | §11.4: Bayesian equilibrium bridged to MWG 8.E, game of incarnations, Game 4, Bayesian Cournot, first-price auctions, Exercises 11.10-11.11 with footnote 40, grab the dollar and purification |
 | [AuctionUniqueness](TIOGameTheoryManual/AuctionUniqueness.lean) | 32 | Footnote 18 and Exercise 11.10 in full generality: every symmetric equilibrium (any measurable bid function, random tie-breaking) is linear on `(0, 1]` with `b(0) ≤ 0`, and conversely; envelope lemma; corrections for the ties-lose rule and the bottom type |
+| [AuctionMixed](TIOGameTheoryManual/AuctionMixed.lean) | 15 | Footnote 18 and Exercise 11.10 with mixed strategies (Markov kernels): abstract bid distributions, the relational uniqueness core, every symmetric mixed equilibrium is the pure linear one |
+| [AuctionAsymmetric](TIOGameTheoryManual/AuctionAsymmetric.lean) | 23 | Two bidders, asymmetric pure and mixed equilibria: no atoms, monotonicity, common top, no gaps and the Maskin-Riley/Lebrun comparison; every equilibrium is the symmetric linear one (n ≥ 3 asymmetric OPEN) |
 | [PerfectBayesian](TIOGameTheoryManual/PerfectBayesian.lean) | 34 | §11.5 introduction, §11.5.1: PBE conditions (11.1)-(11.2) bridged to MWG weak PBE, Games 5 and 6, footnote 21, the reputation game (11.3)-(11.4) |
 | [PerfectBayesianTwo](TIOGameTheoryManual/PerfectBayesianTwo.lean) | 55 | Exercise 11.12 (chain store, corrected thresholds) and §11.5.2 sequential bargaining (11.5)-(11.6) |
 | [SignalingApplications](TIOGameTheoryManual/SignalingApplications.lean) | 66 | §11.5.3-§11.5.4: warranty as a signal of quality (11.7)-(11.10) with corrected supporting beliefs, signal jamming (11.11)-(11.14), footnote 27 |

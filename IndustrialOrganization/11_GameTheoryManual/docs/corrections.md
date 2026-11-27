@@ -570,4 +570,26 @@ informal claim precise or state hypotheses explicitly.
    atom) and is positive for `t > 0` (otherwise the types in `(0, t)` all bid the essential
    infimum of the bids); so `b` is strictly increasing on `(0, 1]` and `q(t) = t^α`; the
    envelope lemma (`fb_envelope`, no differentiability) gives `U(t) = U(0) + ∫₀ᵗ s^γ ds`, and
-   type 0's optimality gives `U(0) = 0`. Asymmetric equilibria are not treated.
+   type 0's optimality gives `U(0) = 0`. Asymmetric and mixed equilibria: item 69.
+
+69. **First-bid auction uniqueness: mixed strategies and asymmetric equilibria (fn 18, Exercise
+   11.10, p. 435).** Modules `AuctionMixed`, `AuctionAsymmetric`; same model as item 68 (ties
+   broken at random, `F(t) = t^α`). A mixed strategy is a Markov kernel `κ` from types to bids,
+   and a mixed equilibrium requires, for every type, that almost every bid of `κ t` be a best
+   reply (`IsTSymMixedEq`, `IsTAsymMixedEq2`); pure strategies are measurable bid functions
+   (deterministic kernels). Results: every symmetric mixed equilibrium (any `n ≥ 2`) is pure and
+   linear, `κ t` being the Dirac mass at the linear bid for every `t ∈ (0, 1]`
+   (`exercise_11_10_mixed`, `footnote_11_18_mixed`); with two bidders every asymmetric
+   equilibrium, pure (`exercise_11_10_asym_two`, `footnote_11_18_asym`) or mixed
+   (`exercise_11_10_mixed_asym_two`, `footnote_11_18_mixed_asym`), is the symmetric linear one on
+   `(0, 1]`. As in item 68 the statements hold at every positive type (not only almost every
+   one), and type `0` only satisfies `b(0) ≤ 0` (each bidder separately; mixed: `κ 0` is
+   concentrated on `(−∞, 0]`). The mixed and asymmetric proofs are run on an abstract
+   description of a bid distribution (`BidDist`) with a "type `x` may bid `c`" relation, so that
+   every bid in the support is pinned down (`fb_unique_core_rel`, `fb_asym_core`); the route for
+   asymmetric equilibria is no atoms, strict monotonicity, a common top bid, no gaps, and then
+   the Maskin-Riley/Lebrun comparison for identical priors (`fb_asym_compare`): at a common bid
+   where bidder 1's type is the higher one, the ratio of bid distribution functions `G₁/G₂` is
+   nondecreasing, contradicting `G₁ = G₂ = 1` at the common top bid. OPEN: asymmetric
+   equilibria with `n ≥ 3` bidders (the winning probability with ties against heterogeneous
+   rivals, and the no-atom argument with several rivals, are not formalised).
