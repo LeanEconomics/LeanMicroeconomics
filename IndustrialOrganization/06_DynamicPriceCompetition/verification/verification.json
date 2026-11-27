@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-26T23:14:42.715740+00:00",
-  "theorems": 478,
+  "checked_at_utc": "2026-11-27T02:10:00.670590+00:00",
+  "theorems": 502,
   "module_theorems": {
     "TIODynamicPriceCompetition/StaticApproaches.lean": 27,
     "TIODynamicPriceCompetition/MarketSharing.lean": 57,
@@ -12,9 +12,10 @@
     "TIODynamicPriceCompetition/MarkovProfitBounds.lean": 26,
     "TIODynamicPriceCompetition/Reputation.lean": 48,
     "TIODynamicPriceCompetition/FolkTheorems.lean": 28,
-    "TIODynamicPriceCompetition/GreenPorterLimit.lean": 31
+    "TIODynamicPriceCompetition/GreenPorterLimit.lean": 31,
+    "TIODynamicPriceCompetition/GreenPorterGaussian.lean": 24
   },
-  "audited_declarations": 656,
+  "audited_declarations": 682,
   "declarations": [
     {
       "name": "TIO.DynamicPriceCompetition.saIndustryProfit",
@@ -3295,6 +3296,136 @@
       "name": "TIO.DynamicPriceCompetition.exercise_6_9_iii_kink",
       "kind": "theorem",
       "module": "TIODynamicPriceCompetition/GreenPorterLimit.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss",
+      "kind": "def",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpPhi",
+      "kind": "def",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpPhi_eq_integral",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_phi_continuous",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpPhi_hasDerivAt",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_phi_neg",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_isProb",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_cdf",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_integrable",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_mean",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_profit",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_sym",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_war",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_dwar",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpGauss_dprof",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_feasible",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_foc",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gpPhi_mono",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_ivt",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_qm_point",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_witness",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_vplus_le",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.gp_gauss_locus",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_gt",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_limit",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_limit_optimal",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/GreenPorterGaussian.lean"
     }
   ],
   "full_build": "passed",
@@ -6526,6 +6657,136 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpPhi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpPhi_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_phi_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpPhi_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_phi_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_war": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_dwar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpGauss_dprof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gpPhi_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_ivt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_qm_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_vplus_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.gp_gauss_locus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.exercise_6_9_iii_gauss_limit_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -6540,15 +6801,16 @@
     "TIODynamicPriceCompetition/Reputation.lean": "9900f4765decb9fdf2de6fd31afd7b04cf095f36cf9877d626df8c51387ef75b",
     "TIODynamicPriceCompetition/FolkTheorems.lean": "d572439da605aadcf0e9ecb021b8ab47671856b31b65d5b6b2545bec3f4d019f",
     "TIODynamicPriceCompetition/GreenPorterLimit.lean": "69aaa7ff9890c17d3df7ccfc3e5d11d9739fa36c7031ac72e2ce78ce993a67d4",
-    "TIODynamicPriceCompetition.lean": "1650003624a784d0852d9633cad22c2c0f3052fd239fbca1cb529268b7fce81f",
+    "TIODynamicPriceCompetition/GreenPorterGaussian.lean": "d54a3535026152bf0d3f8a2cd9780e205b6fb91f9122da36f20121f164d5f468",
+    "TIODynamicPriceCompetition.lean": "e93ed052f165322e43c7638dfe65fa0ca7c4b10eab6edb2998b138011d4655e8",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "727944756800dc0d79e7baf680bf204bee0841289951f1c393ae3aaba256d46a",
     "lake-manifest.json": "f97ccc8b58c2325c2d0b8b59bee018ce9e96f6694bf826543b20d523d9f3f552",
-    "proof-manifest.json": "5ba323c773dde62add67eeb390308bbd7f645d105ae7d18e98b93962c4765b24",
+    "proof-manifest.json": "fb38b8d954e3c78df3916b549061472cf8edaabcf1e1715e5d51c3cd806d8f34",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "5c9dc2c3154928fc7505ba6fd6f5f302cd5b7c742722a592efcdf19827e035b3",
+  "fresh_audit_sha256": "bc97fffc53bfbb3484797485cb427b3105076e176e9eea5c11efb033848408de",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Tirole Chapter 6, Dynamic Price Competition and Tacit Collusion",
   "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 6. Exact scope: docs/source-map.md."
