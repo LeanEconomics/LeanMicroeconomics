@@ -12,9 +12,9 @@ Table 6.1, the Edgeworth cycle, profit bounds and the renegotiation-proof equili
 §6.7.2); reputation in the finitely repeated prisoner's dilemma (§6.5); secret price cuts
 (Green-Porter) with price and quantity competition (§6.7.1); and folk theorems (§6.7.3), with
 every in-text exercise (6.1-6.11). No Review Exercise has `[6]` as its first tag. The audit
-passed **502 theorems and 682 declarations across 12 modules**. Verbal, graphical and
+passed **530 theorems and 721 declarations across 13 modules**. Verbal, graphical and
 cited items are listed in the [source map](docs/source-map.md); departures and book errors are
-in [corrections](docs/corrections.md). OPEN: results Tirole only cites (Brock-Scheinkman, Abreu, Bernheim-Whinston, Maskin et al., Fudenberg-Levine-Maskin, Abreu-Pearce-Stacchetti, Maskin-Tirole's focal-price set, uniqueness and the value of excess capacity, Aumann-Shapley, Rubinstein, Fudenberg-Maskin, Benoit-Krishna, Fudenberg-Levine), finitely many descending auctions (footnote 44) and the tit-for-tat equilibrium claim of §6.5.2. Exercise 6.9(iii) is settled. Both "q⁺ > qᵐ" and "q⁺ → qᵐ as the noise vanishes" are false for the program of (ii) under uniform noise (optimal outputs tend to 1/6, not qᵐ; monopoly output is sustained at a kink trigger instead), and both are true under Gaussian noise (every optimum has q⁺ > qᵐ for small noise, and near-optimal outputs and values converge to monopoly).
+in [corrections](docs/corrections.md). OPEN: results Tirole only cites (Brock-Scheinkman, Abreu, Bernheim-Whinston, Maskin et al., Fudenberg-Levine-Maskin, Abreu-Pearce-Stacchetti, Maskin-Tirole's focal-price set, uniqueness and the value of excess capacity, Aumann-Shapley, Rubinstein, Fudenberg-Maskin, Benoit-Krishna, Fudenberg-Levine), finitely many descending auctions (footnote 44) and the tit-for-tat equilibrium claim of §6.5.2. Exercise 6.9(iii) is settled. Both "q⁺ > qᵐ" and "q⁺ → qᵐ as the noise vanishes" are false for the program of (ii) under uniform noise (optimal outputs tend to 1/6, not qᵐ; monopoly output is sustained at a kink trigger instead), and both are true for every full-support noise with a positive differentiable density, including Gaussian noise. In that class every optimum has q⁺ > qᵐ for small noise, near-optimal outputs and values converge to monopoly, and an optimum exists under the tail condition zφ(z) → 0.
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It imports (Lake `path`
 requirement, no copies) Tirole Chapter 5 (`TIOShortRunPriceCompetition`: Bertrand profit and
@@ -38,6 +38,7 @@ principle) and Tirole Chapter 1 (`TIOMonopoly`: monopoly pricing). See
 | [FolkTheorems](TIODynamicPriceCompetition/FolkTheorems.lean) | 28 | §6.7.3: reservation utilities, feasibility, Friedman's theorem, footnote 50, Figures 6.5-6.6, finitely repeated games |
 | [GreenPorterLimit](TIODynamicPriceCompetition/GreenPorterLimit.lean) | 31 | §6.7.1: Exercise 6.9 (iii), the program of (ii), `q⁺` versus `qᵐ`, uniform-noise counterexample and vanishing-noise limit, monopoly output at a kink trigger |
 | [GreenPorterGaussian](TIODynamicPriceCompetition/GreenPorterGaussian.lean) | 24 | §6.7.1: Exercise 6.9 (iii) with Gaussian noise: `q⁺ > qᵐ` at every optimum, vanishing-noise limit `q⁺ → qᵐ`, `V⁺ → Πᵐ/(1 − δ)` |
+| [GreenPorterFullSupport](TIODynamicPriceCompetition/GreenPorterFullSupport.lean) | 28 | §6.7.1: Exercise 6.9 (iii) for the full-support noise class `IsGpNoise`: `q⁺ > qᵐ`, vanishing-noise limit, existence of an optimum, Gaussian instance, uniform noise outside the class |
 
 From this directory, run:
 
