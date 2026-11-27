@@ -385,7 +385,34 @@ informal claim precise or state hypotheses explicitly.
    (`review_exercise_35_ii_shared_intuitive`), while among separating outcomes it always selects
    the least-cost one, with no single-crossing condition (`review_exercise_35_ii_intuitive_sep`,
    `review_exercise_35_ii_least_cost`). The least-cost separating profile
-   need not be an equilibrium: it is one iff the high type's constraint `RE35HIC` holds. Not
-   formalised: a general existence theorem for hybrid equilibria (only sufficient conditions,
-   `review_exercise_35_ii_hybrid_suff`, and an instance), asymmetric equilibria, and strategies with
-   infinite support.
+   need not be an equilibrium: it is one iff the high type's constraint `RE35HIC` holds. Hybrid
+   existence, asymmetric equilibria and infinite support are item 58.
+
+58. **Review Exercise 35(ii), p. 470: hybrid existence, asymmetric equilibria, infinite support**
+   (modules `ReviewExercise35Support`, `ReviewExercise35Hybrid`, `ReviewExercise35Asymmetric`,
+   `ReviewExercise35Measure`). *Support.* Every equilibrium uses at most two shared prices
+   (`re35_three_shared`: two indifferences force a common `ψ`, three force `δ = 1` and a low-type
+   distortion equal to its margin, contradicting its no-deviation bound because its margin at the
+   worst reputation is at least `b (c_H − c_L) > 0`), at most two revealed high-type prices and one
+   revealed low-type price, so at most five prices (`review_exercise_35_ii_support_card`).
+   *Hybrid existence.* A "hybrid" equilibrium is read as one with a shared price and a price
+   played by only one type (`IsRE35Hybrid`). Exact characterisation for `δ > 0`, `d ≠ 0`
+   (`review_exercise_35_ii_hybrid_iff`): existence iff `RE35HybCond`, an existential condition
+   on a distortion `x` and an interior reputation `c` (the iff is in terms of these auxiliary
+   numbers, not a closed form). The mean price is never an obstruction (`m = BR_H(m) + offset`
+   always has a solution since `|d| ≤ b`). Nonexistence when
+   `2δ (ΔG_L + ΔG_H) < b ((c_H − c_L)/2)²` (`review_exercise_35_ii_no_shared`; instance
+   `review_exercise_35_ii_no_hybrid_instance`). *Asymmetric equilibria* (`IsRE35AsymPBE`, firms
+   may use different finitely supported profiles): each firm's profile solves the reduced problem
+   at the RIVAL's mean price (`isRE35AsymPBE_iff`); the reduced problem is translation invariant
+   (`re35RedEq_shift`) and the two means are uniquely determined by the offsets
+   (`re35_asym_means`), so asymmetric equilibria are exactly independent pairs of reduced
+   equilibria. They are NOT outcome-equivalent to symmetric ones: one firm can separate while the
+   other pools (`review_exercise_35_ii_asym_instance`). The intuitive-criterion selection is not
+   extended to the asymmetric game. *Infinite support* (`IsRE35MeasPBE`: probability measures,
+   integrable prices, measurable beliefs with Bayes' rule as a density, optimality a.e.): every
+   such equilibrium is concentrated on at most five prices and its atoms form an `IsRE35MixPBE`
+   with the same mean and payoffs (`review_exercise_35_ii_measure_to_finite`); conversely
+   (`review_exercise_35_ii_finite_to_measure`) with off-support beliefs replaced by the
+   pessimistic belief (the measure version needs a measurable belief; harmless by
+   `re35R_mono`). So infinite support adds no equilibria.

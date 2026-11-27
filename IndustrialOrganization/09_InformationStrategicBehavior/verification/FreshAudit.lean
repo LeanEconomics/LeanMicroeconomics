@@ -10458,6 +10458,1788 @@ theorem review_exercise_35_ii_intuitive_counter :
 
 end TIO.InformationStrategicBehavior
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Review Exercise 35(ii): the support of an equilibrium is finite
+
+Tirole, Review Exercise 35(ii), p. 470. Pointwise facts about the reduced first-period problem
+`re35R` that bound the number of prices an equilibrium can use.
+
+* Three distinct (price, reputation) pairs between which BOTH types are indifferent, the low
+  type doing at least as well as with its one-period best response and the worst reputation, do
+  not exist (`re35_three_shared`). The two indifferences force a common index `ψ` and then pin the
+  discount factor to `δ = 1` and the low type's distortion to its second-period margin, which is
+  incompatible with the low type's no-deviation bound (its margin at the worst reputation is
+  positive).
+* Three distinct prices at the same distance from a point do not exist (`re35_three_equidist`).
+* Consequently every symmetric equilibrium uses at most two shared prices
+  (`review_exercise_35_ii_shared_le_two`), at most two prices played only by the high type
+  (`review_exercise_35_ii_high_only_le_two`) and at most one played only by the low type, so at
+  most five prices in all (`review_exercise_35_ii_support_card`).
+-/
+
+namespace TIO.InformationStrategicBehavior
+
+open TIO.ShortRunPriceCompetition Finset
+
+variable {a b d cL cH δ : ℝ}
+
+/-- Two (price, reputation) pairs between which both types are indifferent have the same index
+`ψ`; in terms of the low type's margins, `δ (X_L(c₂) − X_L(c₁)) = 2b (p₂ − p₁)`. -/
+theorem re35_shared_psi_X (hb : 0 < b) (hc : cL < cH) (m : ℝ) {p₁ p₂ c₁ c₂ : ℝ}
+    (hL : re35R a b d cL cH δ m true p₂ c₂ = re35R a b d cL cH δ m true p₁ c₁)
+    (hH : re35R a b d cL cH δ m false p₂ c₂ = re35R a b d cL cH δ m false p₁ c₁) :
+    δ * (re35X a b d cL cH c₂ cL - re35X a b d cL cH c₁ cL) = 2 * b * (p₂ - p₁) := by
+  have e1 := re35R_diff (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb m p₁ c₁
+  have e2 := re35R_diff (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb m p₂ c₂
+  have h : (cH - cL) * re35Psi a b d cL cH δ m p₂ c₂ =
+      (cH - cL) * re35Psi a b d cL cH δ m p₁ c₁ := by linarith
+  have hψ := mul_left_cancel₀ (by linarith : cH - cL ≠ 0) h
+  have t1 := re35X_true_false (a := a) (b := b) (d := d) (cL := cL) (cH := cH) c₁
+  have t2 := re35X_true_false (a := a) (b := b) (d := d) (cL := cL) (cH := cH) c₂
+  have t1' : re35X a b d cL cH c₁ cH = re35X a b d cL cH c₁ cL - b * (cH - cL) := by linarith
+  have t2' : re35X a b d cL cH c₂ cH = re35X a b d cL cH c₂ cL - b * (cH - cL) := by linarith
+  unfold re35Psi at hψ
+  rw [t1', t2'] at hψ
+  linear_combination -2 * hψ
+
+/-- The low type's indifference between two pairs, multiplied out:
+`δ (X₂² − X₁²) = 4b² ((p₂ − B)² − (p₁ − B)²)`, `B = BR_L(m)`. -/
+theorem re35_low_indiff_X (hb : 0 < b) (m : ℝ) {p₁ p₂ c₁ c₂ : ℝ}
+    (hL : re35R a b d cL cH δ m true p₂ c₂ = re35R a b d cL cH δ m true p₁ c₁) :
+    δ * (re35X a b d cL cH c₂ cL ^ 2 - re35X a b d cL cH c₁ cL ^ 2) =
+      4 * b ^ 2 * ((p₂ - saiBR a b d cL m) ^ 2 - (p₁ - saiBR a b d cL m) ^ 2) := by
+  rw [re35R_sq hb, re35R_sq hb] at hL
+  simp only [saiCost, ↓reduceIte] at hL
+  have h4 : δ * (re35X a b d cL cH c₂ cL ^ 2 / (4 * b)) -
+      δ * (re35X a b d cL cH c₁ cL ^ 2 / (4 * b)) =
+      b * ((p₂ - saiBR a b d cL m) ^ 2 - (p₁ - saiBR a b d cL m) ^ 2) := by linarith
+  have e : δ * (re35X a b d cL cH c₂ cL ^ 2 - re35X a b d cL cH c₁ cL ^ 2) =
+      4 * b * (δ * (re35X a b d cL cH c₂ cL ^ 2 / (4 * b)) -
+        δ * (re35X a b d cL cH c₁ cL ^ 2 / (4 * b))) := by
+    field_simp
+  rw [e, h4]
+  ring
+
+/-- For two distinct pairs between which both types are indifferent,
+`2 X_L(c₁) + (X_L(c₂) − X_L(c₁)) = 2b ((p₂ − p₁) + 2 (p₁ − BR_L(m)))`. -/
+theorem re35_shared_pair (hb : 0 < b) (hc : cL < cH) (m : ℝ) {p₁ p₂ c₁ c₂ : ℝ}
+    (hne : p₁ ≠ p₂)
+    (hL : re35R a b d cL cH δ m true p₂ c₂ = re35R a b d cL cH δ m true p₁ c₁)
+    (hH : re35R a b d cL cH δ m false p₂ c₂ = re35R a b d cL cH δ m false p₁ c₁) :
+    2 * re35X a b d cL cH c₁ cL + (re35X a b d cL cH c₂ cL - re35X a b d cL cH c₁ cL) =
+      2 * b * ((p₂ - p₁) + 2 * (p₁ - saiBR a b d cL m)) := by
+  have hψ := re35_shared_psi_X hb hc m hL hH
+  have hI := re35_low_indiff_X hb m hL
+  have hmul : (p₂ - p₁) * (2 * b) * (2 * re35X a b d cL cH c₁ cL +
+      (re35X a b d cL cH c₂ cL - re35X a b d cL cH c₁ cL) -
+      2 * b * ((p₂ - p₁) + 2 * (p₁ - saiBR a b d cL m))) = 0 := by
+    linear_combination hI - (re35X a b d cL cH c₁ cL + re35X a b d cL cH c₂ cL) * hψ
+  rcases mul_eq_zero.1 hmul with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · exact absurd (by linarith : p₁ = p₂) hne
+    · linarith
+  · linarith
+
+/-- **Review Exercise 35(ii)**, at most two shared prices (pointwise). There are no three distinct
+prices `p₁ p₂ p₃` with reputations `c₁ c₂ c₃` between which both types are indifferent and at
+which the low type does at least as well as with its one-period best response and the worst
+reputation (`c_L < c_H`, nonnegative margins; no condition on `δ` or `d`). -/
+theorem re35_three_shared (hb : 0 < b) (hc : cL < cH)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) (m : ℝ) {p₁ p₂ p₃ c₁ c₂ c₃ : ℝ}
+    (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h23 : p₂ ≠ p₃)
+    (hL2 : re35R a b d cL cH δ m true p₂ c₂ = re35R a b d cL cH δ m true p₁ c₁)
+    (hL3 : re35R a b d cL cH δ m true p₃ c₃ = re35R a b d cL cH δ m true p₁ c₁)
+    (hH2 : re35R a b d cL cH δ m false p₂ c₂ = re35R a b d cL cH δ m false p₁ c₁)
+    (hH3 : re35R a b d cL cH δ m false p₃ c₃ = re35R a b d cL cH δ m false p₁ c₁)
+    (hB : re35R a b d cL cH δ m true (saiBR a b d cL m) cL ≤
+      re35R a b d cL cH δ m true p₁ c₁) : False := by
+  have E2 := re35_shared_pair hb hc m h12 hL2 hH2
+  have E3 := re35_shared_pair hb hc m h13 hL3 hH3
+  have P2 := re35_shared_psi_X hb hc m hL2 hH2
+  have P3 := re35_shared_psi_X hb hc m hL3 hH3
+  set X₁ := re35X a b d cL cH c₁ cL
+  set X₂ := re35X a b d cL cH c₂ cL
+  set X₃ := re35X a b d cL cH c₃ cL
+  set B := saiBR a b d cL m with hBdef
+  -- `δ = 1`
+  have hw : X₂ - X₃ = 2 * b * (p₂ - p₃) := by linarith
+  have hw0 : X₂ - X₃ ≠ 0 := by
+    rw [hw]; exact mul_ne_zero (by positivity) (sub_ne_zero.2 h23)
+  have hδ1 : δ = 1 := by
+    have : δ * (X₂ - X₃) = 1 * (X₂ - X₃) := by linarith
+    exact mul_right_cancel₀ hw0 this
+  subst hδ1
+  have hX1 : X₁ = 2 * b * (p₁ - B) := by linarith
+  -- the low type's bound
+  rw [re35R_sq hb, re35R_sq hb] at hB
+  simp only [saiCost, ↓reduceIte, ← hBdef, sub_self] at hB
+  have hX0 : 0 < re35X a b d cL cH cL cL := by
+    rw [re35X_true_false]
+    have : 0 < b * (cH - cL) := mul_pos hb (by linarith)
+    linarith
+  have h4b : 0 < 4 * b := by linarith
+  have hsq : re35X a b d cL cH cL cL ^ 2 / (4 * b) ≤ 0 := by
+    have e : X₁ ^ 2 / (4 * b) = b * (p₁ - B) ^ 2 := by rw [hX1]; field_simp; ring
+    have : (0:ℝ) ^ 2 = 0 := by norm_num
+    linarith
+  have := div_pos (pow_pos hX0 2) h4b
+  linarith
+
+/-- Three distinct reals are never at the same distance from a point. -/
+theorem re35_three_equidist {B p₁ p₂ p₃ : ℝ} (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h23 : p₂ ≠ p₃)
+    (e2 : (p₂ - B) ^ 2 = (p₁ - B) ^ 2) (e3 : (p₃ - B) ^ 2 = (p₁ - B) ^ 2) : False := by
+  have f2 : (p₂ - p₁) * (p₂ + p₁ - 2 * B) = 0 := by linear_combination e2
+  have f3 : (p₃ - p₁) * (p₃ + p₁ - 2 * B) = 0 := by linear_combination e3
+  rcases mul_eq_zero.1 f2 with h | h
+  · exact h12 (by linarith)
+  rcases mul_eq_zero.1 f3 with h' | h'
+  · exact h13 (by linarith)
+  exact h23 (by linarith)
+
+/-- A set without three distinct elements is contained in a finset with at most two
+elements. -/
+theorem re35_set_le_two {T : Set ℝ}
+    (h : ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x ≠ y → x ≠ z → y ≠ z → False) :
+    ∃ F : Finset ℝ, F.card ≤ 2 ∧ T ⊆ ↑F := by
+  classical
+  by_cases hT : T = ∅
+  · exact ⟨∅, by simp, by simp [hT]⟩
+  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.2 hT
+  by_cases hT' : T ⊆ {x}
+  · exact ⟨{x}, by simp, by simpa using hT'⟩
+  obtain ⟨y, hy, hyx⟩ := Set.not_subset.1 hT'
+  have hyx' : y ≠ x := hyx
+  refine ⟨{x, y}, (Finset.card_insert_le _ _).trans (by simp), fun z hz => ?_⟩
+  by_contra hzF
+  simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+    Set.mem_singleton_iff, not_or] at hzF
+  exact h x hx y hy z hz (Ne.symm hyx') (Ne.symm hzF.1) (Ne.symm hzF.2)
+
+/-- A set with at most one element is contained in a finset with at most one element. -/
+theorem re35_set_le_one {T : Set ℝ} {x₀ : ℝ} (h : ∀ x ∈ T, x = x₀) :
+    ∃ F : Finset ℝ, F.card ≤ 1 ∧ T ⊆ ↑F :=
+  ⟨{x₀}, by simp, fun x hx => by simp [h x hx]⟩
+
+/-- **Review Exercise 35(ii)**, support structure: a symmetric equilibrium has no three distinct
+prices played by both types. -/
+theorem review_exercise_35_ii_shared_le_two (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ)
+    {p₁ p₂ p₃ : ℝ} (h1 : p₁ ∈ S) (h2 : p₂ ∈ S) (h3 : p₃ ∈ S)
+    (hL1 : 0 < σ true p₁) (hL2 : 0 < σ true p₂) (hL3 : 0 < σ true p₃)
+    (hH1 : 0 < σ false p₁) (hH2 : 0 < σ false p₂) (hH3 : 0 < σ false p₃)
+    (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h23 : p₂ ≠ p₃) : False := by
+  obtain ⟨h, hIC⟩ := (isRE35MixPBE_iff hb hd S σ μ).1 hE
+  have hmem := re35ExpCost_mem hc.le (h.2.2.1 (saiBR a b d cL (re35MixMean S σ))).1
+    (h.2.2.1 (saiBR a b d cL (re35MixMean S σ))).2
+  have hB := (re35R_mono (δ := δ) hb hd hc.le hδ hm (re35MixMean S σ) true
+    (saiBR a b d cL (re35MixMean S σ)) le_rfl hmem.1).trans
+    (hIC true p₁ h1 hL1 (saiBR a b d cL (re35MixMean S σ)))
+  exact re35_three_shared hb hc hm _ h12 h13 h23
+    (re35Mix_indiff hb hd hE h2 hL2 h1 hL1) (re35Mix_indiff hb hd hE h3 hL3 h1 hL1)
+    (re35Mix_indiff hb hd hE h2 hH2 h1 hH1) (re35Mix_indiff hb hd hE h3 hH3 h1 hH1) hB
+
+/-- **Review Exercise 35(ii)**, support structure: a symmetric equilibrium has no three distinct
+prices played only by the high type. -/
+theorem review_exercise_35_ii_high_only_le_two (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2)
+    {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ)
+    {p₁ p₂ p₃ : ℝ} (h1 : p₁ ∈ S) (h2 : p₂ ∈ S) (h3 : p₃ ∈ S)
+    (hL1 : σ true p₁ = 0) (hL2 : σ true p₂ = 0) (hL3 : σ true p₃ = 0)
+    (hH1 : 0 < σ false p₁) (hH2 : 0 < σ false p₂) (hH3 : 0 < σ false p₃)
+    (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h23 : p₂ ≠ p₃) : False :=
+  re35_three_equidist h12 h13 h23
+    (review_exercise_35_ii_high_only hb hd hE h2 hL2 hH2 h1 hL1 hH1)
+    (review_exercise_35_ii_high_only hb hd hE h3 hL3 hH3 h1 hL1 hH1)
+
+/-- **Review Exercise 35(ii)**, the support of every symmetric equilibrium has at most five
+prices: at most one played only by the low type, at most two only by the high type and at most
+two by both (`c_L < c_H`, `δ ≥ 0`, nonnegative margins). -/
+theorem review_exercise_35_ii_support_card (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ) :
+    (S.filter fun p => 0 < σ true p ∨ 0 < σ false p).card ≤ 5 := by
+  classical
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  have hσ := hE.1.1
+  set SL := S.filter fun p => 0 < σ true p ∧ σ false p = 0
+  set SH := S.filter fun p => σ true p = 0 ∧ 0 < σ false p
+  set SS := S.filter fun p => 0 < σ true p ∧ 0 < σ false p
+  have hsub : (S.filter fun p => 0 < σ true p ∨ 0 < σ false p) ⊆ SL ∪ SH ∪ SS := by
+    intro p hp
+    simp only [Finset.mem_filter] at hp
+    obtain ⟨hpS, hp⟩ := hp
+    simp only [SL, SH, SS, Finset.mem_union, Finset.mem_filter]
+    rcases (hσ true p).lt_or_eq with hT | hT <;> rcases (hσ false p).lt_or_eq with hF | hF
+    · exact Or.inr ⟨hpS, hT, hF⟩
+    · exact Or.inl (Or.inl ⟨hpS, hT, hF.symm⟩)
+    · exact Or.inl (Or.inr ⟨hpS, hT.symm, hF⟩)
+    · rcases hp with hp | hp <;> linarith
+  have cL1 : SL.card ≤ 1 := by
+    rw [Finset.card_le_one]
+    intro x hx y hy
+    simp only [SL, Finset.mem_filter] at hx hy
+    rw [review_exercise_35_ii_low_only hb hd hc.le hδ hm hE hx.1 hx.2.1 hx.2.2,
+      review_exercise_35_ii_low_only hb hd hc.le hδ hm hE hy.1 hy.2.1 hy.2.2]
+  have cH2 : SH.card ≤ 2 := by
+    by_contra hlt
+    push Not at hlt
+    obtain ⟨x, hx, y, hy, z, hz, hxy, hxz, hyz⟩ := Finset.two_lt_card.1 hlt
+    simp only [SH, Finset.mem_filter] at hx hy hz
+    exact review_exercise_35_ii_high_only_le_two hb hd hE hx.1 hy.1 hz.1 hx.2.1 hy.2.1 hz.2.1
+      hx.2.2 hy.2.2 hz.2.2 hxy hxz hyz
+  have cS2 : SS.card ≤ 2 := by
+    by_contra hlt
+    push Not at hlt
+    obtain ⟨x, hx, y, hy, z, hz, hxy, hxz, hyz⟩ := Finset.two_lt_card.1 hlt
+    simp only [SS, Finset.mem_filter] at hx hy hz
+    exact review_exercise_35_ii_shared_le_two hb hd hc hδ hm hE hx.1 hy.1 hz.1 hx.2.1 hy.2.1
+      hz.2.1 hx.2.2 hy.2.2 hz.2.2 hxy hxz hyz
+  calc _ ≤ (SL ∪ SH ∪ SS).card := Finset.card_le_card hsub
+    _ ≤ (SL ∪ SH).card + SS.card := Finset.card_union_le _ _
+    _ ≤ SL.card + SH.card + SS.card := by
+        have := Finset.card_union_le SL SH; omega
+    _ ≤ 5 := by omega
+
+end TIO.InformationStrategicBehavior
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Review Exercise 35(ii): existence of hybrid equilibria
+
+Tirole, Review Exercise 35(ii), p. 470. A hybrid (semi-separating) equilibrium is a symmetric
+equilibrium (`IsRE35MixPBE`) with a price played by both types and a price played by one type
+only (`IsRE35Hybrid`).
+
+* **Exact characterisation** (`review_exercise_35_ii_hybrid_iff`, for `δ > 0`, `d ≠ 0`): a
+  hybrid equilibrium exists iff `RE35HybCond` holds: there are a high-type distortion `x` and an
+  interior reputation `c ∈ (c_L, c_H)` such that both types prefer the shared price (with
+  reputation `c`) to their one-period best responses with the worst reputation, and either
+  `c > c̄` and the low type is indifferent with its revealed best response (`re35HybEL`), or
+  `c < c̄` and a revealed high-type price exists that the high type finds as good and the low
+  type does not mimic (`re35HybHO`), or `c = c̄` and both. Necessity (no condition on `δ`, `d`)
+  uses the support structure and the martingale property of posteriors
+  (`re35Hybrid_necessary`); sufficiency builds a three-price equilibrium
+  (`re35_hyb3_pbe`, `re35Hybrid_sufficient`); the mean price is never an obstruction because
+  the fixed point `m = BR_H(m) + offset` always has a solution.
+* **Nonexistence.** If `2δ (ΔG_L + ΔG_H) < b ((c_H − c_L)/2)²` no equilibrium has a shared price
+  (`review_exercise_35_ii_no_shared`), so there is no hybrid and no pooling equilibrium; instance
+  `review_exercise_35_ii_no_hybrid_instance`. Existence instance:
+  `review_exercise_35_ii_hybrid_exists_instance`.
+-/
+
+namespace TIO.InformationStrategicBehavior
+
+open TIO.ShortRunPriceCompetition Finset
+
+variable {a b d cL cH δ : ℝ}
+
+/-- A hybrid (semi-separating) symmetric equilibrium: an equilibrium with a price played by both
+types and a price played by only one type. -/
+def IsRE35Hybrid (a b d cL cH δ : ℝ) (S : Finset ℝ) (σ : Bool → ℝ → ℝ) (μ : ℝ → ℝ) : Prop :=
+  IsRE35MixPBE a b d cL cH δ S σ μ ∧ (∃ p ∈ S, 0 < σ true p ∧ 0 < σ false p) ∧
+    ∃ p ∈ S, (0 < σ true p ∧ σ false p = 0) ∨ (σ true p = 0 ∧ 0 < σ false p)
+
+/-- The low type's second-period payoff at reputation `c` (rival at the prior mean). -/
+noncomputable def re35GL (a b d cL cH c : ℝ) : ℝ := re35G a b d cL c ((cL + cH) / 2)
+
+/-- The high type's second-period payoff at reputation `c` (rival at the prior mean). -/
+noncomputable def re35GH (a b d cL cH c : ℝ) : ℝ := re35G a b d cH c ((cL + cH) / 2)
+
+/-- The low type is indifferent between the shared price (distortion `x` of the high type,
+reputation `c`) and its revealed one-period best response. -/
+def re35HybEL (a b d cL cH δ x c : ℝ) : Prop :=
+  b * (x + (cH - cL) / 2) ^ 2 = δ * (re35GL a b d cL cH c - re35GL a b d cL cH cL)
+
+/-- A revealed price of the high type (distortion `y`) that the high type finds as good as the
+shared price and the low type does not mimic. -/
+def re35HybHO (a b d cL cH δ x c : ℝ) : Prop :=
+  ∃ y, b * y ^ 2 = b * x ^ 2 + δ * (re35GH a b d cL cH cH - re35GH a b d cL cH c) ∧
+    b * (x + (cH - cL) / 2) ^ 2 + δ * (re35GL a b d cL cH cH - re35GL a b d cL cH c) ≤
+      b * (y + (cH - cL) / 2) ^ 2
+
+/-- **The existence condition for hybrid equilibria.** -/
+def RE35HybCond (a b d cL cH δ : ℝ) : Prop :=
+  ∃ x c, cL < c ∧ c < cH ∧
+    b * x ^ 2 ≤ δ * (re35GH a b d cL cH c - re35GH a b d cL cH cL) ∧
+    b * (x + (cH - cL) / 2) ^ 2 ≤ δ * (re35GL a b d cL cH c - re35GL a b d cL cH cL) ∧
+    (((cL + cH) / 2 < c ∧ re35HybEL a b d cL cH δ x c) ∨
+      (c < (cL + cH) / 2 ∧ re35HybHO a b d cL cH δ x c) ∨
+      (c = (cL + cH) / 2 ∧ re35HybEL a b d cL cH δ x c ∧ re35HybHO a b d cL cH δ x c))
+
+/-- The reduced payoffs in terms of the distance to the high type's best response `B`. -/
+theorem re35R_offsets (hb : 0 < b) {m B : ℝ} (hB : saiBR a b d cH m = B) (q c : ℝ) :
+    re35R a b d cL cH δ m true q c = (a + d * m - b * cL) ^ 2 / (4 * b) -
+        b * (q - B + (cH - cL) / 2) ^ 2 + δ * re35GL a b d cL cH c ∧
+      re35R a b d cL cH δ m false q c = (a + d * m - b * cH) ^ 2 / (4 * b) -
+        b * (q - B) ^ 2 + δ * re35GH a b d cL cH c := by
+  have hL : saiBR a b d cL m = B - (cH - cL) / 2 := by
+    have := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb m; linarith
+  rw [re35R_sq' hb, re35R_sq' hb]
+  simp only [saiCost, ↓reduceIte, Bool.false_eq_true, hL, hB, re35GL, re35GH]
+  exact ⟨by ring, trivial⟩
+
+/-- The second-period payoffs are strictly increasing in the reputation on `[c_L, c_H]` when
+`d ≠ 0`. -/
+theorem re35G_strict_mono (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hd0 : d ≠ 0) (hc : cL ≤ cH)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) (t : Bool) {c₁ c₂ : ℝ} (h1 : cL ≤ c₁) (h12 : c₁ < c₂) :
+    re35G a b d (saiCost cL cH t) c₁ ((cL + cH) / 2) <
+      re35G a b d (saiCost cL cH t) c₂ ((cL + cH) / 2) := by
+  rw [re35G_eq_X hb, re35G_eq_X hb]
+  have hX := re35X_nonneg hb hd hc hm h1 t
+  have hs := re35X_sub (cL := cL) (cH := cH) (a := a) hd c₁ c₂ (saiCost cL cH t)
+  have he := mul_pos (re35E_pos hb hd hd0) (sub_pos.2 h12)
+  have hsq : re35X a b d cL cH c₁ (saiCost cL cH t) ^ 2 <
+      re35X a b d cL cH c₂ (saiCost cL cH t) ^ 2 := by nlinarith
+  exact div_lt_div_of_pos_right hsq (by linarith)
+
+/-! ### Necessity -/
+
+/-- In an equilibrium, a shared price gives the two worst-belief bounds of `RE35HybCond`. -/
+theorem re35Hyb_shared_bounds (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL < cH)
+    (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ} {σ : Bool → ℝ → ℝ}
+    {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ) {p : ℝ} (hp : p ∈ S)
+    (hL : 0 < σ true p) (hH : 0 < σ false p) :
+    cL < saiExpCost (μ p) cL cH ∧ saiExpCost (μ p) cL cH < cH ∧
+      b * (p - saiBR a b d cH (re35MixMean S σ)) ^ 2 ≤
+        δ * (re35GH a b d cL cH (saiExpCost (μ p) cL cH) - re35GH a b d cL cH cL) ∧
+      b * (p - saiBR a b d cH (re35MixMean S σ) + (cH - cL) / 2) ^ 2 ≤
+        δ * (re35GL a b d cL cH (saiExpCost (μ p) cL cH) - re35GL a b d cL cH cL) := by
+  have hμ := re35Mix_shared_mu hE.1 hp hL hH
+  have h1 := re35Mix_dev_bound (t := false) hb hd hc.le hδ hm hE hp hH
+  have h2 := re35Mix_dev_bound (t := true) hb hd hc.le hδ hm hE hp hL
+  have hBR := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb (re35MixMean S σ)
+  simp only [saiCost, ↓reduceIte, Bool.false_eq_true] at h1 h2
+  refine ⟨by unfold saiExpCost; nlinarith, by unfold saiExpCost; nlinarith, h1, ?_⟩
+  have e : p - saiBR a b d cH (re35MixMean S σ) + (cH - cL) / 2 =
+      p - saiBR a b d cL (re35MixMean S σ) := by rw [hBR]; ring
+  rw [e]
+  exact h2
+
+/-- If the low type has a revealed price, `re35HybEL` holds at every shared price. -/
+theorem re35Hyb_EL_of (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL < cH) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ}
+    (hE : IsRE35MixPBE a b d cL cH δ S σ μ) {p q : ℝ} (hp : p ∈ S) (hL : 0 < σ true p)
+    (hq : q ∈ S) (hqL : 0 < σ true q) (hqH : σ false q = 0) :
+    re35HybEL a b d cL cH δ (p - saiBR a b d cH (re35MixMean S σ)) (saiExpCost (μ p) cL cH) := by
+  have hq' := review_exercise_35_ii_low_only hb hd hc.le hδ hm hE hq hqL hqH
+  have hI := re35Mix_indiff hb hd hE hq hqL hp hL
+  rw [re35Mix_low_only_mu hE.1 hq hqL hqH, re35ExpCost_one] at hI
+  obtain ⟨o1, _⟩ := re35R_offsets (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb
+    (m := re35MixMean S σ) rfl q cL
+  obtain ⟨o2, _⟩ := re35R_offsets (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb
+    (m := re35MixMean S σ) rfl p (saiExpCost (μ p) cL cH)
+  have hBR := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb (re35MixMean S σ)
+  have e : q - saiBR a b d cH (re35MixMean S σ) + (cH - cL) / 2 = 0 := by rw [hq', hBR]; ring
+  rw [e] at o1
+  unfold re35HybEL
+  nlinarith
+
+/-- If the high type has a revealed price, `re35HybHO` holds at every shared price. -/
+theorem re35Hyb_HO_of (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ) {p q : ℝ}
+    (hp : p ∈ S) (hL : 0 < σ true p) (hH : 0 < σ false p) (hq : q ∈ S)
+    (hqL : σ true q = 0) (hqH : 0 < σ false q) :
+    re35HybHO a b d cL cH δ (p - saiBR a b d cH (re35MixMean S σ)) (saiExpCost (μ p) cL cH) := by
+  obtain ⟨_, hIC⟩ := (isRE35MixPBE_iff hb hd S σ μ).1 hE
+  have hμq := re35Mix_high_only_mu hE.1 hq hqL hqH
+  have hI := re35Mix_indiff hb hd hE hq hqH hp hH
+  have hN := hIC true p hp hL q
+  rw [hμq, re35ExpCost_zero] at hI hN
+  obtain ⟨o1, o2⟩ := re35R_offsets (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb
+    (m := re35MixMean S σ) rfl q cH
+  obtain ⟨o3, o4⟩ := re35R_offsets (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb
+    (m := re35MixMean S σ) rfl p (saiExpCost (μ p) cL cH)
+  refine ⟨q - saiBR a b d cH (re35MixMean S σ), by linarith, by linarith⟩
+
+/-- **Review Exercise 35(ii)**, necessity: every hybrid equilibrium satisfies `RE35HybCond`. If
+only the low type has a revealed price, posteriors average to the prior so some shared price
+has reputation above `c̄` (and symmetrically for the high type). -/
+theorem re35Hybrid_necessary (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b) (hc : cL < cH)
+    (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ} {σ : Bool → ℝ → ℝ}
+    {μ : ℝ → ℝ} (hH : IsRE35Hybrid a b d cL cH δ S σ μ) : RE35HybCond a b d cL cH δ := by
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨hE, ⟨ps, hps, hLs, hHs⟩, ⟨p0, hp0, hcase⟩⟩ := hH
+  have h := hE.1
+  set m := re35MixMean S σ
+  have hpos : ∀ t p, σ t p ≠ 0 → 0 < σ t p := fun t p hne =>
+    lt_of_le_of_ne (h.1 t p) (Ne.symm hne)
+  -- the combined martingale sum
+  have hmart : ∑ p ∈ S, (σ true p + σ false p) * (saiExpCost (μ p) cL cH - (cL + cH) / 2) = 0 := by
+    have := re35Mix_martingale (cL := cL) (cH := cH) h
+    rw [← Finset.sum_add_distrib] at this
+    rw [← this]
+    exact Finset.sum_congr rfl (fun p _ => by ring)
+  -- the conclusion from a shared price with the right side of `c̄`
+  have fin : ∀ p ∈ S, 0 < σ true p → 0 < σ false p →
+      (((cL + cH) / 2 < saiExpCost (μ p) cL cH ∧
+          re35HybEL a b d cL cH δ (p - saiBR a b d cH m) (saiExpCost (μ p) cL cH)) ∨
+        (saiExpCost (μ p) cL cH < (cL + cH) / 2 ∧
+          re35HybHO a b d cL cH δ (p - saiBR a b d cH m) (saiExpCost (μ p) cL cH)) ∨
+        (saiExpCost (μ p) cL cH = (cL + cH) / 2 ∧
+          re35HybEL a b d cL cH δ (p - saiBR a b d cH m) (saiExpCost (μ p) cL cH) ∧
+          re35HybHO a b d cL cH δ (p - saiBR a b d cH m) (saiExpCost (μ p) cL cH))) →
+      RE35HybCond a b d cL cH δ := by
+    intro p hp hL hH' hor
+    obtain ⟨b1, b2, b3, b4⟩ := re35Hyb_shared_bounds hb hd hc hδ hm hE hp hL hH'
+    exact ⟨_, _, b1, b2, b3, b4, hor⟩
+  by_cases hLo : ∃ q ∈ S, 0 < σ true q ∧ σ false q = 0
+  · obtain ⟨q, hq, hqL, hqH⟩ := hLo
+    by_cases hHo : ∃ q ∈ S, σ true q = 0 ∧ 0 < σ false q
+    · obtain ⟨q', hq', hq'L, hq'H⟩ := hHo
+      have eL := re35Hyb_EL_of hb hd hc hδ hm hE hps hLs hq hqL hqH
+      have eH := re35Hyb_HO_of hb hd hE hps hLs hHs hq' hq'L hq'H
+      refine fin ps hps hLs hHs ?_
+      rcases lt_trichotomy ((cL + cH) / 2) (saiExpCost (μ ps) cL cH) with h1 | h1 | h1
+      · exact Or.inl ⟨h1, eL⟩
+      · exact Or.inr (Or.inr ⟨h1.symm, eL, eH⟩)
+      · exact Or.inr (Or.inl ⟨h1, eH⟩)
+    · push Not at hHo
+      by_contra hno
+      -- every shared price has reputation at most `c̄`
+      have hle : ∀ p ∈ S, 0 < σ true p → 0 < σ false p → saiExpCost (μ p) cL cH ≤ (cL + cH) / 2 :=
+        fun p hp hL hH' => by
+          by_contra hgt
+          push Not at hgt
+          exact hno (fin p hp hL hH'
+            (Or.inl ⟨hgt, re35Hyb_EL_of hb hd hc hδ hm hE hp hL hq hqL hqH⟩))
+      have hlt : ∑ p ∈ S, (σ true p + σ false p) * (saiExpCost (μ p) cL cH - (cL + cH) / 2) <
+          ∑ p ∈ S, (0 : ℝ) := by
+        apply Finset.sum_lt_sum
+        · intro p hp
+          rcases (h.1 true p).lt_or_eq with hT | hT <;>
+            rcases (h.1 false p).lt_or_eq with hF | hF
+          · exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith [hle p hp hT hF])
+          · rw [re35Mix_low_only_mu h hp hT hF.symm, re35ExpCost_one]
+            exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
+          · exact absurd hF (not_lt.2 (hHo p hp hT.symm))
+          · rw [← hT, ← hF]; simp
+        · refine ⟨q, hq, ?_⟩
+          rw [re35Mix_low_only_mu h hq hqL hqH, re35ExpCost_one, hqH]
+          exact mul_neg_of_pos_of_neg (by linarith) (by linarith)
+      rw [hmart, Finset.sum_const_zero] at hlt
+      exact lt_irrefl _ hlt
+  · push Not at hLo
+    rcases hcase with ⟨h0L, h0H⟩ | ⟨h0L, h0H⟩
+    · exact absurd h0H (hLo p0 hp0 h0L)
+    by_contra hno
+    have hge : ∀ p ∈ S, 0 < σ true p → 0 < σ false p → (cL + cH) / 2 ≤ saiExpCost (μ p) cL cH :=
+      fun p hp hL hH' => by
+        by_contra hgt
+        push Not at hgt
+        exact hno (fin p hp hL hH'
+          (Or.inr (Or.inl ⟨hgt, re35Hyb_HO_of hb hd hE hp hL hH' hp0 h0L h0H⟩)))
+    have hlt : ∑ p ∈ S, (0 : ℝ) <
+        ∑ p ∈ S, (σ true p + σ false p) * (saiExpCost (μ p) cL cH - (cL + cH) / 2) := by
+      apply Finset.sum_lt_sum
+      · intro p hp
+        rcases (h.1 true p).lt_or_eq with hT | hT <;>
+          rcases (h.1 false p).lt_or_eq with hF | hF
+        · exact mul_nonneg (by linarith) (by linarith [hge p hp hT hF])
+        · exact absurd hF.symm (hLo p hp hT)
+        · rw [re35Mix_high_only_mu h hp hT.symm hF, re35ExpCost_zero]
+          exact mul_nonneg (by linarith) (by linarith)
+        · rw [← hT, ← hF]; simp
+      · refine ⟨p0, hp0, ?_⟩
+        rw [re35Mix_high_only_mu h hp0 h0L h0H, re35ExpCost_zero, h0L]
+        exact mul_pos (by linarith) (by linarith)
+    rw [hmart, Finset.sum_const_zero] at hlt
+    exact lt_irrefl _ hlt
+
+/-! ### Sufficiency -/
+
+/-- The three-price hybrid strategies: the low type charges `q₀` with probability `α` and the
+shared price `p` otherwise; the high type charges `q₁` with probability `β` and `p` otherwise. -/
+noncomputable def re35Hyb3Sigma (α β q₀ p q₁ : ℝ) : Bool → ℝ → ℝ := fun t r =>
+  if t then (if r = q₀ then α else if r = p then 1 - α else 0)
+  else (if r = q₁ then β else if r = p then 1 - β else 0)
+
+/-- The three-price hybrid beliefs: Bayes' rule `(1 − α)/(2 − α − β)` at `p`, high cost at `q₁`
+if the high type plays it, low cost otherwise. -/
+noncomputable def re35Hyb3Bel (α β p q₁ : ℝ) : ℝ → ℝ := fun r =>
+  if r = p then (1 - α) / (2 - α - β) else if r = q₁ then (if β = 0 then 1 else 0) else 1
+
+/-- **Sufficient conditions for a three-price hybrid equilibrium**, in the reduced problem at the
+mean price `m`: both types prefer the shared price `p` (reputation `c`) to their best responses
+with the worst reputation; if `α > 0`, `q₀` is the low type's best response and it is
+indifferent; if `β > 0`, the high type is indifferent between `q₁` (revealed) and `p` and the low
+type does not mimic `q₁`. -/
+theorem re35_hyb3_pbe (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) {α β q₀ p q₁ m : ℝ}
+    (h0p : q₀ ≠ p) (h01 : q₀ ≠ q₁) (hp1 : p ≠ q₁) (hα0 : 0 ≤ α) (hα1 : α < 1) (hβ0 : 0 ≤ β)
+    (hβ1 : β < 1) (hmean : m = (α * q₀ + (1 - α) * p + β * q₁ + (1 - β) * p) / 2)
+    (hBL : re35R a b d cL cH δ m true (saiBR a b d cL m) cL ≤
+      re35R a b d cL cH δ m true p (saiExpCost ((1 - α) / (2 - α - β)) cL cH))
+    (hBH : re35R a b d cL cH δ m false (saiBR a b d cH m) cL ≤
+      re35R a b d cL cH δ m false p (saiExpCost ((1 - α) / (2 - α - β)) cL cH))
+    (hEL : 0 < α → q₀ = saiBR a b d cL m ∧ re35R a b d cL cH δ m true q₀ cL =
+      re35R a b d cL cH δ m true p (saiExpCost ((1 - α) / (2 - α - β)) cL cH))
+    (hHO : 0 < β → re35R a b d cL cH δ m false q₁ cH =
+        re35R a b d cL cH δ m false p (saiExpCost ((1 - α) / (2 - α - β)) cL cH) ∧
+      re35R a b d cL cH δ m true q₁ cH ≤
+        re35R a b d cL cH δ m true p (saiExpCost ((1 - α) / (2 - α - β)) cL cH)) :
+    IsRE35MixPBE a b d cL cH δ {q₀, p, q₁} (re35Hyb3Sigma α β q₀ p q₁)
+      (re35Hyb3Bel α β p q₁) := by
+  have hp0 : p ≠ q₀ := fun e => h0p e.symm
+  have h10 : q₁ ≠ q₀ := fun e => h01 e.symm
+  have h1p : q₁ ≠ p := fun e => hp1 e.symm
+  have hden : 0 < 2 - α - β := by linarith
+  have hnot : q₀ ∉ ({p, q₁} : Finset ℝ) := by simp [h0p, h01]
+  have hsum : ∀ f : ℝ → ℝ, ∑ r ∈ ({q₀, p, q₁} : Finset ℝ), f r = f q₀ + f p + f q₁ := by
+    intro f
+    rw [Finset.sum_insert hnot, Finset.sum_pair hp1]
+    ring
+  set c := saiExpCost ((1 - α) / (2 - α - β)) cL cH
+  have hprof : RE35MixProfile {q₀, p, q₁} (re35Hyb3Sigma α β q₀ p q₁)
+      (re35Hyb3Bel α β p q₁) := by
+    refine ⟨fun t r => ?_, fun t => ?_, fun r => ?_, fun r hr => ?_⟩
+    · cases t <;> simp only [re35Hyb3Sigma, Bool.false_eq_true, ↓reduceIte] <;> split_ifs <;>
+        linarith
+    · rw [hsum]
+      cases t <;> simp [re35Hyb3Sigma, h0p, h01, hp1, hp0, h10, h1p]
+    · simp only [re35Hyb3Bel]
+      split_ifs
+      · exact ⟨div_nonneg (by linarith) hden.le, (div_le_one hden).2 (by linarith)⟩
+      · norm_num
+      · norm_num
+      · norm_num
+    · simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+      rcases hr with rfl | rfl | rfl
+      · simp [re35Hyb3Bel, re35Hyb3Sigma, h0p, h01]
+      · simp only [re35Hyb3Bel, re35Hyb3Sigma, hp0, hp1, ↓reduceIte, Bool.false_eq_true]
+        field_simp
+        ring
+      · by_cases hβ : β = 0
+        · simp [re35Hyb3Bel, re35Hyb3Sigma, h10, h1p, hβ]
+        · simp [re35Hyb3Bel, re35Hyb3Sigma, h10, h1p, hβ]
+  have hm : re35MixMean {q₀, p, q₁} (re35Hyb3Sigma α β q₀ p q₁) = m := by
+    unfold re35MixMean
+    rw [hsum, hsum, hmean]
+    simp [re35Hyb3Sigma, h0p, h01, hp1, hp0, h10, h1p]
+    ring
+  refine (isRE35MixPBE_iff hb hd _ _ _).2 ⟨hprof, ?_⟩
+  rw [hm]
+  have hbp : saiExpCost (re35Hyb3Bel α β p q₁ p) cL cH = c := by
+    simp only [re35Hyb3Bel, ↓reduceIte, c]
+  have hb1 : saiExpCost (re35Hyb3Bel α β p q₁ q₁) cL cH = if β = 0 then cL else cH := by
+    by_cases hβ : β = 0 <;> simp [re35Hyb3Bel, h1p, hβ, re35ExpCost_one, re35ExpCost_zero]
+  have hbo : ∀ r, r ≠ p → r ≠ q₁ → saiExpCost (re35Hyb3Bel α β p q₁ r) cL cH = cL := by
+    intro r h1 h2
+    simp [re35Hyb3Bel, h1, h2, re35ExpCost_one]
+  -- every deviation is bounded by the payoff at `p`
+  have hall : ∀ t q, re35R a b d cL cH δ m t q (saiExpCost (re35Hyb3Bel α β p q₁ q) cL cH) ≤
+      re35R a b d cL cH δ m t p c := by
+    intro t q
+    by_cases hqp : q = p
+    · rw [hqp, hbp]
+    by_cases hq1 : q = q₁
+    · rw [hq1, hb1]
+      by_cases hβ : β = 0
+      · simp only [hβ, ↓reduceIte]
+        cases t
+        · exact (re35R_le_BR hb m false q₁ cL).trans hBH
+        · exact (re35R_le_BR hb m true q₁ cL).trans hBL
+      · simp only [hβ, ↓reduceIte]
+        have hβp : 0 < β := lt_of_le_of_ne hβ0 (Ne.symm hβ)
+        cases t
+        · exact (hHO hβp).1.le
+        · exact (hHO hβp).2
+    · rw [hbo q hqp hq1]
+      cases t
+      · exact (re35R_le_BR hb m false q cL).trans hBH
+      · exact (re35R_le_BR hb m true q cL).trans hBL
+  intro t r hr hσ q
+  refine (hall t q).trans (le_of_eq ?_)
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+  rcases hr with rfl | rfl | rfl
+  · cases t
+    · simp [re35Hyb3Sigma, h01, h0p] at hσ
+    · have hα : 0 < α := by simpa [re35Hyb3Sigma] using hσ
+      rw [hbo r h0p h01]
+      exact (hEL hα).2.symm
+  · rw [hbp]
+  · cases t
+    · have hβ : 0 < β := by simpa [re35Hyb3Sigma] using hσ
+      rw [hb1]
+      simp only [hβ.ne', ↓reduceIte]
+      exact (hHO hβ).1.symm
+    · simp [re35Hyb3Sigma, h10, h1p] at hσ
+
+/-- The three-price construction in offsets: shared price `B + x`, revealed prices `B + z`
+(low type, weight `α`) and `B + y` (high type, weight `β`), with `B` chosen so that `B` is the
+high type's best response to the resulting mean price. -/
+theorem re35_hyb_build (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b) {α β x y z c : ℝ}
+    (hα0 : 0 ≤ α) (hα1 : α < 1) (hβ0 : 0 ≤ β) (hβ1 : β < 1) (hαβ : 0 < α ∨ 0 < β)
+    (hratio : saiExpCost ((1 - α) / (2 - α - β)) cL cH = c) (hzx : z ≠ x) (hzy : z ≠ y)
+    (hxy : x ≠ y)
+    (hBH : b * x ^ 2 ≤ δ * (re35GH a b d cL cH c - re35GH a b d cL cH cL))
+    (hBL : b * (x + (cH - cL) / 2) ^ 2 ≤ δ * (re35GL a b d cL cH c - re35GL a b d cL cH cL))
+    (hELc : 0 < α → z = -((cH - cL) / 2) ∧
+      b * (x + (cH - cL) / 2) ^ 2 = δ * (re35GL a b d cL cH c - re35GL a b d cL cH cL))
+    (hHOc : 0 < β → b * y ^ 2 = b * x ^ 2 + δ * (re35GH a b d cL cH cH - re35GH a b d cL cH c) ∧
+      b * (x + (cH - cL) / 2) ^ 2 + δ * (re35GL a b d cL cH cH - re35GL a b d cL cH c) ≤
+        b * (y + (cH - cL) / 2) ^ 2) :
+    ∃ S σ μ, IsRE35Hybrid a b d cL cH δ S σ μ := by
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨o, ho⟩ : ∃ o, o = (α * z + (2 - α - β) * x + β * y) / 2 := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E, E = 2 * b - d := ⟨_, rfl⟩
+  have hE0 : E ≠ 0 := by rw [hE]; linarith
+  obtain ⟨B, hBd⟩ : ∃ B, B = (a + d * o + b * cH) / E := ⟨_, rfl⟩
+  have hB : saiBR a b d cH (B + o) = B := by
+    unfold saiBR
+    rw [hBd]
+    field_simp
+    rw [hE]
+    ring
+  have hmean : B + o = (α * (B + z) + (1 - α) * (B + x) + β * (B + y) +
+      (1 - β) * (B + x)) / 2 := by rw [ho]; ring
+  have hBRL : saiBR a b d cL (B + o) = B - (cH - cL) / 2 := by
+    have := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb (B + o); linarith
+  have off := fun q c' => re35R_offsets (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb
+    hB q c'
+  rw [mul_sub] at hBH hBL
+  have c1 : re35R a b d cL cH δ (B + o) true (saiBR a b d cL (B + o)) cL ≤
+      re35R a b d cL cH δ (B + o) true (B + x) (saiExpCost ((1 - α) / (2 - α - β)) cL cH) := by
+    rw [hratio, (off _ _).1, (off _ _).1, hBRL]
+    have e1 : B - (cH - cL) / 2 - B + (cH - cL) / 2 = 0 := by ring
+    have e2 : B + x - B + (cH - cL) / 2 = x + (cH - cL) / 2 := by ring
+    rw [e1, e2]
+    linarith
+  have c2 : re35R a b d cL cH δ (B + o) false (saiBR a b d cH (B + o)) cL ≤
+      re35R a b d cL cH δ (B + o) false (B + x) (saiExpCost ((1 - α) / (2 - α - β)) cL cH) := by
+    rw [hratio, (off _ _).2, (off _ _).2, hB]
+    have e1 : B + x - B = x := by ring
+    rw [e1, sub_self]
+    linarith
+  have c3 : 0 < α → B + z = saiBR a b d cL (B + o) ∧
+      re35R a b d cL cH δ (B + o) true (B + z) cL =
+        re35R a b d cL cH δ (B + o) true (B + x)
+          (saiExpCost ((1 - α) / (2 - α - β)) cL cH) := by
+    intro hα
+    obtain ⟨hz, hel⟩ := hELc hα
+    rw [mul_sub] at hel
+    refine ⟨by rw [hBRL, hz]; ring, ?_⟩
+    rw [hratio, (off _ _).1, (off _ _).1, hz]
+    have e1 : B + -((cH - cL) / 2) - B + (cH - cL) / 2 = 0 := by ring
+    have e2 : B + x - B + (cH - cL) / 2 = x + (cH - cL) / 2 := by ring
+    rw [e1, e2]
+    linarith
+  have c4 : 0 < β → re35R a b d cL cH δ (B + o) false (B + y) cH =
+        re35R a b d cL cH δ (B + o) false (B + x)
+          (saiExpCost ((1 - α) / (2 - α - β)) cL cH) ∧
+      re35R a b d cL cH δ (B + o) true (B + y) cH ≤
+        re35R a b d cL cH δ (B + o) true (B + x)
+          (saiExpCost ((1 - α) / (2 - α - β)) cL cH) := by
+    intro hβ
+    obtain ⟨h1, h2⟩ := hHOc hβ
+    rw [mul_sub] at h1 h2
+    rw [hratio, (off _ _).1, (off _ _).1, (off _ _).2, (off _ _).2]
+    have e1 : B + y - B + (cH - cL) / 2 = y + (cH - cL) / 2 := by ring
+    have e2 : B + x - B + (cH - cL) / 2 = x + (cH - cL) / 2 := by ring
+    have e3 : B + y - B = y := by ring
+    have e4 : B + x - B = x := by ring
+    rw [e1, e2, e3, e4]
+    exact ⟨by linarith, by linarith⟩
+  have hzx' : B + z ≠ B + x := fun e => hzx (by linarith)
+  have hzy' : B + z ≠ B + y := fun e => hzy (by linarith)
+  have hxy' : B + x ≠ B + y := fun e => hxy (by linarith)
+  have hPBE := re35_hyb3_pbe hb hd hzx' hzy' hxy' hα0 hα1 hβ0 hβ1 hmean c1 c2 c3 c4
+  refine ⟨_, _, _, hPBE, ⟨B + x, by simp, ?_, ?_⟩, ?_⟩
+  · simp [re35Hyb3Sigma, hzx'.symm]; linarith
+  · simp [re35Hyb3Sigma, hxy']; linarith
+  · rcases hαβ with hα | hβ
+    · exact ⟨B + z, by simp, Or.inl ⟨by simpa [re35Hyb3Sigma] using hα,
+        by simp [re35Hyb3Sigma, hzy', hzx']⟩⟩
+    · exact ⟨B + y, by simp, Or.inr ⟨by simp [re35Hyb3Sigma, hzy'.symm, hxy'.symm],
+        by simpa [re35Hyb3Sigma] using hβ⟩⟩
+
+/-- **Review Exercise 35(ii)**, sufficiency: `RE35HybCond` gives a hybrid equilibrium
+(`δ > 0`, `d ≠ 0`). -/
+theorem re35Hybrid_sufficient (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b) (hc : cL < cH)
+    (hδ : 0 < δ) (hd0 : d ≠ 0) (hm : 0 ≤ re35X a b d cL cH cL cH)
+    (hC : RE35HybCond a b d cL cH δ) : ∃ S σ μ, IsRE35Hybrid a b d cL cH δ S σ μ := by
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨x, c, hc1, hc2, hBH, hBL, hcase⟩ := hC
+  have hh : 0 < (cH - cL) / 2 := by linarith
+  have gL := re35G_strict_mono hb hd hd0 hc.le hm true le_rfl hc1
+  have gL' := re35G_strict_mono hb hd hd0 hc.le hm true hc1.le hc2
+  have gH' := re35G_strict_mono hb hd hd0 hc.le hm false hc1.le hc2
+  simp only [saiCost, ↓reduceIte, Bool.false_eq_true] at gL gL' gH'
+  change re35GL a b d cL cH cL < re35GL a b d cL cH c at gL
+  change re35GL a b d cL cH c < re35GL a b d cL cH cH at gL'
+  change re35GH a b d cL cH c < re35GH a b d cL cH cH at gH'
+  have hxEL : re35HybEL a b d cL cH δ x c → x ≠ -((cH - cL) / 2) := by
+    intro hE hx
+    unfold re35HybEL at hE
+    rw [hx] at hE
+    have : 0 < δ * (re35GL a b d cL cH c - re35GL a b d cL cH cL) := mul_pos hδ (by linarith)
+    nlinarith
+  have hyHO : ∀ y, b * y ^ 2 = b * x ^ 2 + δ * (re35GH a b d cL cH cH - re35GH a b d cL cH c) →
+      b * (x + (cH - cL) / 2) ^ 2 + δ * (re35GL a b d cL cH cH - re35GL a b d cL cH c) ≤
+        b * (y + (cH - cL) / 2) ^ 2 →
+      y ≠ x ∧ y ≠ -((cH - cL) / 2) := by
+    intro y h1 h2
+    have p1 : 0 < δ * (re35GH a b d cL cH cH - re35GH a b d cL cH c) := mul_pos hδ (by linarith)
+    have p2 : 0 < δ * (re35GL a b d cL cH cH - re35GL a b d cL cH c) := mul_pos hδ (by linarith)
+    constructor
+    · intro e; rw [e] at h1; linarith
+    · intro e; rw [e] at h2; nlinarith [sq_nonneg (x + (cH - cL) / 2)]
+  set ν := (cH - c) / (cH - cL)
+  have hcc : cH - cL ≠ 0 := by linarith
+  have hν : saiExpCost ν cL cH = c := by
+    simp only [ν, saiExpCost]; field_simp; ring
+  have hcpos : 0 < cH - cL := by linarith
+  have hν0 : 0 < ν := div_pos (by linarith) hcpos
+  have hν1 : ν < 1 := (div_lt_one hcpos).2 (by linarith)
+  have hνc : (ν < 1 / 2 ↔ (cL + cH) / 2 < c) ∧ (1 / 2 < ν ↔ c < (cL + cH) / 2) := by
+    simp only [ν]
+    constructor
+    · rw [div_lt_iff₀ hcpos]; constructor <;> intro h' <;> linarith
+    · rw [lt_div_iff₀ hcpos]; constructor <;> intro h' <;> linarith
+  rcases hcase with ⟨hgt, hel⟩ | ⟨hlt, ⟨y, hy1, hy2⟩⟩ | ⟨heq, hel, ⟨y, hy1, hy2⟩⟩
+  · -- the low type mixes
+    have hνh : ν < 1 / 2 := hνc.1.2 hgt
+    have hx := hxEL hel
+    have h1ν : 1 - ν ≠ 0 := by linarith
+    refine re35_hyb_build hb hd1 hd2 (α := (1 - 2 * ν) / (1 - ν)) (β := 0)
+      (z := -((cH - cL) / 2)) (y := |x| + (cH - cL) / 2 + 1) (div_nonneg (by linarith)
+      (by linarith)) ((div_lt_one (by linarith)).2 (by linarith)) le_rfl one_pos
+      (Or.inl (div_pos (by linarith) (by linarith))) ?_ (Ne.symm hx) ?_ ?_ hBH hBL
+      (fun _ => ⟨rfl, hel⟩) (fun h0 => absurd h0 (lt_irrefl 0))
+    · rw [← hν]
+      congr 1
+      field_simp
+      ring
+    · intro e; linarith [abs_nonneg x]
+    · intro e; linarith [le_abs_self x]
+  · -- the high type mixes
+    have hνh : 1 / 2 < ν := hνc.2.2 hlt
+    obtain ⟨hyx, _⟩ := hyHO y hy1 hy2
+    refine re35_hyb_build hb hd1 hd2 (α := 0) (β := (2 * ν - 1) / ν)
+      (z := -(|x| + |y| + 1)) (y := y) le_rfl one_pos
+      (div_nonneg (by linarith) (by linarith)) ((div_lt_one (by linarith)).2 (by linarith))
+      (Or.inr (div_pos (by linarith) (by linarith))) ?_ ?_ ?_ (Ne.symm hyx) hBH hBL
+      (fun h0 => absurd h0 (lt_irrefl 0)) (fun _ => ⟨hy1, hy2⟩)
+    · rw [← hν]
+      congr 1
+      field_simp
+      ring
+    · intro e; linarith [abs_nonneg y, neg_abs_le x]
+    · intro e; linarith [abs_nonneg x, neg_abs_le y]
+  · -- both mix
+    have hν2 : ν = 1 / 2 := by
+      rcases lt_trichotomy ν (1 / 2) with h1 | h1 | h1
+      · exact absurd (hνc.1.1 h1) (by rw [heq]; exact lt_irrefl _)
+      · exact h1
+      · exact absurd (hνc.2.1 h1) (by rw [heq]; exact lt_irrefl _)
+    obtain ⟨hyx, hyh⟩ := hyHO y hy1 hy2
+    have hx := hxEL hel
+    refine re35_hyb_build hb hd1 hd2 (α := 1 / 2) (β := 1 / 2) (z := -((cH - cL) / 2)) (y := y)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+      (by rw [← hν, hν2]; norm_num) (Ne.symm hx) (Ne.symm hyh) (Ne.symm hyx) hBH hBL
+      (fun _ => ⟨rfl, hel⟩) (fun _ => ⟨hy1, hy2⟩)
+
+/-- **Review Exercise 35(ii)**, hybrid equilibria: exact characterisation. With `δ > 0` and
+`d ≠ 0`, a hybrid (semi-separating) symmetric equilibrium exists iff `RE35HybCond` holds. -/
+theorem review_exercise_35_ii_hybrid_iff (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 < δ) (hd0 : d ≠ 0) (hm : 0 ≤ re35X a b d cL cH cL cH) :
+    (∃ S σ μ, IsRE35Hybrid a b d cL cH δ S σ μ) ↔ RE35HybCond a b d cL cH δ :=
+  ⟨fun ⟨_, _, _, hH⟩ => re35Hybrid_necessary hb hd1 hd2 hc hδ.le hm hH,
+    re35Hybrid_sufficient hb hd1 hd2 hc hδ hd0 hm⟩
+
+/-- **Review Exercise 35(ii)**, nonexistence: if `2δ (ΔG_L + ΔG_H) < b ((c_H − c_L)/2)²`
+(reputation gains from `c_L` to `c_H`), no symmetric equilibrium has a price played by both
+types; in particular there is no hybrid and no pooling equilibrium. -/
+theorem review_exercise_35_ii_no_shared (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH)
+    (hsmall : 2 * δ * ((re35GL a b d cL cH cH - re35GL a b d cL cH cL) +
+      (re35GH a b d cL cH cH - re35GH a b d cL cH cL)) < b * ((cH - cL) / 2) ^ 2)
+    {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ)
+    {p : ℝ} (hp : p ∈ S) (hL : 0 < σ true p) (hH : 0 < σ false p) : False := by
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨b1, b2, b3, b4⟩ := re35Hyb_shared_bounds hb hd hc hδ hm hE hp hL hH
+  have m1 := re35G_mono hb hd hc.le hm true b1.le b2.le
+  have m2 := re35G_mono hb hd hc.le hm false b1.le b2.le
+  simp only [saiCost, ↓reduceIte, Bool.false_eq_true] at m1 m2
+  change re35GL a b d cL cH _ ≤ re35GL a b d cL cH cH at m1
+  change re35GH a b d cL cH _ ≤ re35GH a b d cL cH cH at m2
+  have k1 := mul_le_mul_of_nonneg_left m1 hδ
+  have k2 := mul_le_mul_of_nonneg_left m2 hδ
+  set x := p - saiBR a b d cH (re35MixMean S σ)
+  have : b * ((cH - cL) / 2) ^ 2 ≤ 2 * (b * x ^ 2 + b * (x + (cH - cL) / 2) ^ 2) := by
+    nlinarith [sq_nonneg (2 * x + (cH - cL) / 2), hb]
+  nlinarith
+
+/-- **Review Exercise 35(ii)**, an instance of existence: the semi-separating equilibrium of
+`review_exercise_35_ii_hybrid_instance` is a hybrid equilibrium. -/
+theorem review_exercise_35_ii_hybrid_exists_instance :
+    ∃ S σ μ, IsRE35Hybrid 1 1 (1 / 2) 0 (1 / 10) (2025 / 2428) S σ μ :=
+  ⟨_, _, _, review_exercise_35_ii_hybrid_instance.1,
+    ⟨35 / 48, by simp, by norm_num [re35HybSigma], by norm_num [re35HybSigma]⟩,
+    ⟨163 / 240, by simp, Or.inl ⟨by norm_num [re35HybSigma], by norm_num [re35HybSigma]⟩⟩⟩
+
+/-- **Review Exercise 35(ii)**, an instance of nonexistence: with `a = b = 1`, `d = 1/2`,
+`c_L = 0`, `c_H = 1/2`, `δ = 1/2` there is no hybrid equilibrium (and `RE35HybCond` fails). -/
+theorem review_exercise_35_ii_no_hybrid_instance :
+    (¬ ∃ S σ μ, IsRE35Hybrid 1 1 (1 / 2) 0 (1 / 2) (1 / 2) S σ μ) ∧
+      ¬ RE35HybCond 1 1 (1 / 2) 0 (1 / 2) (1 / 2) := by
+  have hno : ¬ ∃ S σ μ, IsRE35Hybrid 1 1 (1 / 2) 0 (1 / 2) (1 / 2) S σ μ := by
+    rintro ⟨S, σ, μ, hE, ⟨p, hp, hL, hH⟩, -⟩
+    exact review_exercise_35_ii_no_shared (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num [re35X, re35P2])
+      (by norm_num [re35GL, re35GH, re35G, saiProfit, saiBR, re35P2]) hE hp hL hH
+  exact ⟨hno, fun hC => hno ((review_exercise_35_ii_hybrid_iff (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num [re35X, re35P2])).2 hC)⟩
+
+end TIO.InformationStrategicBehavior
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Review Exercise 35(ii): asymmetric equilibria
+
+Tirole, Review Exercise 35(ii), p. 470, without the symmetry restriction: the two firms may use
+different (finitely supported, possibly mixed) first-period strategies (`IsRE35AsymPBE`).
+
+* The second-period continuation after arbitrary beliefs (`review_exercise_35_ii_stage2_beliefs`)
+  was already proved for two different beliefs, so it carries over unchanged.
+* **Reduction.** Each firm's incentives depend on the rival only through the rival's mean
+  first-period price (posterior means of the rival average to the prior): a pair of profiles is
+  an equilibrium iff each firm's profile solves the reduced problem `re35R` at the RIVAL's mean
+  price (`RE35RedEq`, `isRE35AsymPBE_iff`); symmetric equilibria are the diagonal
+  (`isRE35MixPBE_iff_asym`, `isRE35MixPBE_iff_redEq`).
+* **Carry-over.** Everything proved for the reduced problem at a given mean price holds for each
+  firm separately: indifference, the distortion bound, sorting, the revealed low-type price,
+  the revealed high-type prices, at most two shared prices (`re35RedEq_indiff`,
+  `re35RedEq_dev_bound`, `re35RedEq_sorting`, `re35RedEq_low_only`, `re35RedEq_high_only`,
+  `re35RedEq_shared_le_two`), and the characterisations of pooling (`re35RedEq_pool_iff`) and of
+  pure separation (`re35RedEq_sep_iff`).
+* **Characterisation.** The reduced problem is translation invariant: shifting the mean price
+  moves every reduced equilibrium by the change in the best responses (`re35RedEq_shift`), and for
+  any offsets of the two firms the mean prices are uniquely determined (`re35_asym_means`). So
+  the asymmetric equilibria are exactly the pairs of (translated) reduced equilibria, chosen
+  independently for the two firms.
+* **New outcomes.** Hence asymmetric equilibria with outcomes no symmetric equilibrium has exist
+  whenever two different reduced equilibria exist: one firm separates while the other pools
+  (`review_exercise_35_ii_asym_instance`).
+-/
+
+namespace TIO.InformationStrategicBehavior
+
+open TIO.ShortRunPriceCompetition Finset
+
+variable {a b d cL cH δ : ℝ}
+
+/-- **Review Exercise 35(ii)**, the dynamic game without symmetry: firm `i` uses the profile
+`(Sᵢ, σᵢ)` with beliefs `μᵢ` about it after its first-period price. Both profiles are consistent,
+the continuation equilibrium of `review_exercise_35_ii_stage2_beliefs` is played after every
+pair of prices, and no type of either firm gains by deviating, its payoff being evaluated against
+the RIVAL's profile (`re35MixPay` with the rival's data and the firm's own belief). -/
+def IsRE35AsymPBE (a b d cL cH δ : ℝ) (S₁ : Finset ℝ) (σ₁ : Bool → ℝ → ℝ) (μ₁ : ℝ → ℝ)
+    (S₂ : Finset ℝ) (σ₂ : Bool → ℝ → ℝ) (μ₂ : ℝ → ℝ) : Prop :=
+  RE35MixProfile S₁ σ₁ μ₁ ∧ RE35MixProfile S₂ σ₂ μ₂ ∧
+    (∀ t, ∀ p ∈ S₁, 0 < σ₁ t p → ∀ q,
+      re35MixPay a b d cL cH δ S₂ σ₂ μ₂ t q (μ₁ q) ≤ re35MixPay a b d cL cH δ S₂ σ₂ μ₂ t p (μ₁ p)) ∧
+    ∀ t, ∀ p ∈ S₂, 0 < σ₂ t p → ∀ q,
+      re35MixPay a b d cL cH δ S₁ σ₁ μ₁ t q (μ₂ q) ≤ re35MixPay a b d cL cH δ S₁ σ₁ μ₁ t p (μ₂ p)
+
+/-- The symmetric equilibria are the asymmetric equilibria in which both firms use the same
+profile. -/
+theorem isRE35MixPBE_iff_asym (S : Finset ℝ) (σ : Bool → ℝ → ℝ) (μ : ℝ → ℝ) :
+    IsRE35MixPBE a b d cL cH δ S σ μ ↔ IsRE35AsymPBE a b d cL cH δ S σ μ S σ μ :=
+  ⟨fun ⟨h, hIC⟩ => ⟨h, h, hIC, hIC⟩, fun ⟨h, _, hIC, _⟩ => ⟨h, hIC⟩⟩
+
+/-- A solution of the reduced first-period problem at an exogenous rival mean price `m`: a
+consistent profile in which no type gains in `re35R` at `m`. -/
+def RE35RedEq (a b d cL cH δ m : ℝ) (S : Finset ℝ) (σ : Bool → ℝ → ℝ) (μ : ℝ → ℝ) : Prop :=
+  RE35MixProfile S σ μ ∧ ∀ t, ∀ p ∈ S, 0 < σ t p → ∀ q,
+    re35R a b d cL cH δ m t q (saiExpCost (μ q) cL cH) ≤
+      re35R a b d cL cH δ m t p (saiExpCost (μ p) cL cH)
+
+/-- A symmetric equilibrium is a reduced equilibrium at its own mean price. -/
+theorem isRE35MixPBE_iff_redEq (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (S : Finset ℝ)
+    (σ : Bool → ℝ → ℝ) (μ : ℝ → ℝ) :
+    IsRE35MixPBE a b d cL cH δ S σ μ ↔ RE35RedEq a b d cL cH δ (re35MixMean S σ) S σ μ :=
+  isRE35MixPBE_iff hb hd S σ μ
+
+/-- **Review Exercise 35(ii)**, asymmetric equilibria, reduction: a pair of profiles is an
+equilibrium iff each firm's profile is a reduced equilibrium at the RIVAL's mean price. -/
+theorem isRE35AsymPBE_iff (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (S₁ : Finset ℝ)
+    (σ₁ : Bool → ℝ → ℝ) (μ₁ : ℝ → ℝ) (S₂ : Finset ℝ) (σ₂ : Bool → ℝ → ℝ) (μ₂ : ℝ → ℝ) :
+    IsRE35AsymPBE a b d cL cH δ S₁ σ₁ μ₁ S₂ σ₂ μ₂ ↔
+      RE35RedEq a b d cL cH δ (re35MixMean S₂ σ₂) S₁ σ₁ μ₁ ∧
+        RE35RedEq a b d cL cH δ (re35MixMean S₁ σ₁) S₂ σ₂ μ₂ := by
+  constructor
+  · rintro ⟨h₁, h₂, hIC₁, hIC₂⟩
+    refine ⟨⟨h₁, fun t p hp hσ q => ?_⟩, ⟨h₂, fun t p hp hσ q => ?_⟩⟩
+    · have := hIC₁ t p hp hσ q
+      rw [re35MixPay_eq hb hd h₂, re35MixPay_eq hb hd h₂] at this
+      linarith
+    · have := hIC₂ t p hp hσ q
+      rw [re35MixPay_eq hb hd h₁, re35MixPay_eq hb hd h₁] at this
+      linarith
+  · rintro ⟨⟨h₁, hR₁⟩, ⟨h₂, hR₂⟩⟩
+    refine ⟨h₁, h₂, fun t p hp hσ q => ?_, fun t p hp hσ q => ?_⟩
+    · rw [re35MixPay_eq hb hd h₂, re35MixPay_eq hb hd h₂]
+      linarith [hR₁ t p hp hσ q]
+    · rw [re35MixPay_eq hb hd h₁, re35MixPay_eq hb hd h₁]
+      linarith [hR₂ t p hp hσ q]
+
+/-! ### Carry-over to every reduced equilibrium -/
+
+/-- In a reduced equilibrium every type is indifferent among the prices it plays. -/
+theorem re35RedEq_indiff {m : ℝ} {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ}
+    (hE : RE35RedEq a b d cL cH δ m S σ μ) {t : Bool} {p p' : ℝ} (hp : p ∈ S)
+    (hσ : 0 < σ t p) (hp' : p' ∈ S) (hσ' : 0 < σ t p') :
+    re35R a b d cL cH δ m t p (saiExpCost (μ p) cL cH) =
+      re35R a b d cL cH δ m t p' (saiExpCost (μ p') cL cH) :=
+  le_antisymm (hE.2 t p' hp' hσ' p) (hE.2 t p hp hσ p')
+
+/-- In a reduced equilibrium at `m`, `b (p − BR_t(m))² ≤ δ (G_t(c(p)) − G_t(c_L))`. -/
+theorem re35RedEq_dev_bound (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL ≤ cH) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) {m : ℝ} {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ}
+    (hE : RE35RedEq a b d cL cH δ m S σ μ) {t : Bool} {p : ℝ} (hp : p ∈ S) (hσ : 0 < σ t p) :
+    b * (p - saiBR a b d (saiCost cL cH t) m) ^ 2 ≤
+      δ * (re35G a b d (saiCost cL cH t) (saiExpCost (μ p) cL cH) ((cL + cH) / 2) -
+        re35G a b d (saiCost cL cH t) cL ((cL + cH) / 2)) := by
+  set q := saiBR a b d (saiCost cL cH t) m
+  have h1 := hE.2 t p hp hσ q
+  have hq := re35ExpCost_mem hc (hE.1.2.2.1 q).1 (hE.1.2.2.1 q).2
+  have h2 := re35R_mono (δ := δ) hb hd hc hδ hm m t q le_rfl hq.1
+  rw [re35R_sq' hb, re35R_sq' hb] at h1 h2
+  simp only [q, sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    mul_zero, sub_zero] at h1 h2
+  linarith
+
+/-- Sorting in every reduced equilibrium (`review_exercise_35_ii_sorting` at an exogenous mean
+price). -/
+theorem re35RedEq_sorting (hb : 0 < b) (hc : cL < cH) {m : ℝ} {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : RE35RedEq a b d cL cH δ m S σ μ) {p p' : ℝ}
+    (hp : p ∈ S) (hL : 0 < σ true p) (hp' : p' ∈ S) (hH : 0 < σ false p') :
+    re35Psi a b d cL cH δ m p (saiExpCost (μ p) cL cH) ≤
+      re35Psi a b d cL cH δ m p' (saiExpCost (μ p') cL cH) := by
+  have h1 := hE.2 true p hp hL p'
+  have h2 := hE.2 false p' hp' hH p
+  have e1 := re35R_diff (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb m p
+    (saiExpCost (μ p) cL cH)
+  have e2 := re35R_diff (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb m p'
+    (saiExpCost (μ p') cL cH)
+  have : (cH - cL) * re35Psi a b d cL cH δ m p (saiExpCost (μ p) cL cH) ≤
+      (cH - cL) * re35Psi a b d cL cH δ m p' (saiExpCost (μ p') cL cH) := by linarith
+  exact le_of_mul_le_mul_left this (by linarith)
+
+/-- A price played only by the low type in a reduced equilibrium at `m` is `BR_L(m)`. -/
+theorem re35RedEq_low_only (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL ≤ cH) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) {m : ℝ} {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ}
+    (hE : RE35RedEq a b d cL cH δ m S σ μ) {p : ℝ} (hp : p ∈ S) (hL : 0 < σ true p)
+    (hH : σ false p = 0) : p = saiBR a b d cL m := by
+  have h := re35RedEq_dev_bound (t := true) hb hd hc hδ hm hE hp hL
+  rw [re35Mix_low_only_mu hE.1 hp hL hH, re35ExpCost_one] at h
+  simp only [saiCost, ↓reduceIte, sub_self, mul_zero] at h
+  have : (p - saiBR a b d cL m) ^ 2 = 0 := by nlinarith [sq_nonneg (p - saiBR a b d cL m)]
+  have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
+  linarith
+
+/-- The prices played only by the high type in a reduced equilibrium at `m` are equidistant
+from `BR_H(m)`. -/
+theorem re35RedEq_high_only (hb : 0 < b) {m : ℝ} {S : Finset ℝ} {σ : Bool → ℝ → ℝ}
+    {μ : ℝ → ℝ} (hE : RE35RedEq a b d cL cH δ m S σ μ) {p p' : ℝ} (hp : p ∈ S)
+    (hL : σ true p = 0) (hH : 0 < σ false p) (hp' : p' ∈ S) (hL' : σ true p' = 0)
+    (hH' : 0 < σ false p') :
+    (p - saiBR a b d cH m) ^ 2 = (p' - saiBR a b d cH m) ^ 2 := by
+  have h := re35RedEq_indiff hE hp hH hp' hH'
+  rw [re35Mix_high_only_mu hE.1 hp hL hH, re35Mix_high_only_mu hE.1 hp' hL' hH',
+    re35R_sq' hb, re35R_sq' hb] at h
+  simp only [saiCost, Bool.false_eq_true, ↓reduceIte] at h
+  nlinarith
+
+/-- No reduced equilibrium has three distinct prices played by both types. -/
+theorem re35RedEq_shared_le_two (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL < cH)
+    (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {m : ℝ} {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : RE35RedEq a b d cL cH δ m S σ μ)
+    {p₁ p₂ p₃ : ℝ} (h1 : p₁ ∈ S) (h2 : p₂ ∈ S) (h3 : p₃ ∈ S)
+    (hL1 : 0 < σ true p₁) (hL2 : 0 < σ true p₂) (hL3 : 0 < σ true p₃)
+    (hH1 : 0 < σ false p₁) (hH2 : 0 < σ false p₂) (hH3 : 0 < σ false p₃)
+    (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h23 : p₂ ≠ p₃) : False := by
+  have hmem := re35ExpCost_mem hc.le (hE.1.2.2.1 (saiBR a b d cL m)).1
+    (hE.1.2.2.1 (saiBR a b d cL m)).2
+  have hB := (re35R_mono (δ := δ) hb hd hc.le hδ hm m true (saiBR a b d cL m) le_rfl
+    hmem.1).trans (hE.2 true p₁ h1 hL1 (saiBR a b d cL m))
+  exact re35_three_shared hb hc hm m h12 h13 h23
+    (re35RedEq_indiff hE h2 hL2 h1 hL1) (re35RedEq_indiff hE h3 hL3 h1 hL1)
+    (re35RedEq_indiff hE h2 hH2 h1 hH1) (re35RedEq_indiff hE h3 hH3 h1 hH1) hB
+
+/-- Pooling at `p` against the rival mean price `m` is a reduced equilibrium for some beliefs
+iff it is one for the pessimistic beliefs iff `b (p − BR_t(m))² ≤ δ (G_t(c̄) − G_t(c_L))` for
+both types (`review_exercise_35_ii_pool_iff` with `m` exogenous). -/
+theorem re35RedEq_pool_iff (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL ≤ cH) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) (m p : ℝ) :
+    ((∃ μ, RE35RedEq a b d cL cH δ m {p} (fun _ _ => 1) μ) ↔
+      ∀ t, b * (p - saiBR a b d (saiCost cL cH t) m) ^ 2 ≤
+        δ * (re35G a b d (saiCost cL cH t) ((cL + cH) / 2) ((cL + cH) / 2) -
+          re35G a b d (saiCost cL cH t) cL ((cL + cH) / 2))) ∧
+    (RE35RedEq a b d cL cH δ m {p} (fun _ _ => 1) (re35PoolBel p) ↔
+      ∀ t, b * (p - saiBR a b d (saiCost cL cH t) m) ^ 2 ≤
+        δ * (re35G a b d (saiCost cL cH t) ((cL + cH) / 2) ((cL + cH) / 2) -
+          re35G a b d (saiCost cL cH t) cL ((cL + cH) / 2))) := by
+  have nec : ∀ μ, RE35RedEq a b d cL cH δ m {p} (fun _ _ => 1) μ →
+      ∀ t, b * (p - saiBR a b d (saiCost cL cH t) m) ^ 2 ≤
+        δ * (re35G a b d (saiCost cL cH t) ((cL + cH) / 2) ((cL + cH) / 2) -
+          re35G a b d (saiCost cL cH t) cL ((cL + cH) / 2)) := by
+    intro μ hE t
+    have h := re35RedEq_dev_bound (t := t) hb hd hc hδ hm hE (Finset.mem_singleton_self p)
+      zero_lt_one
+    rwa [re35Pool_mu hE.1, re35ExpCost_half] at h
+  have suf : (∀ t, b * (p - saiBR a b d (saiCost cL cH t) m) ^ 2 ≤
+        δ * (re35G a b d (saiCost cL cH t) ((cL + cH) / 2) ((cL + cH) / 2) -
+          re35G a b d (saiCost cL cH t) cL ((cL + cH) / 2))) →
+      RE35RedEq a b d cL cH δ m {p} (fun _ _ => 1) (re35PoolBel p) := by
+    intro h
+    have hp : re35PoolBel p p = 1 / 2 := by simp [re35PoolBel]
+    refine ⟨⟨fun _ _ => zero_le_one, fun t => by simp, fun q => ?_, fun q hq => ?_⟩, ?_⟩
+    · simp only [re35PoolBel]
+      split_ifs <;> norm_num
+    · rw [Finset.mem_singleton.1 hq, hp]
+      norm_num
+    · intro t p' hp' _ q
+      rw [Finset.mem_singleton.1 hp', hp, re35ExpCost_half]
+      by_cases hq : q = p
+      · rw [hq, hp, re35ExpCost_half]
+      · have h1 : re35PoolBel p q = 1 := by simp [re35PoolBel, hq]
+        rw [h1, re35ExpCost_one, re35R_sq' hb, re35R_sq' hb]
+        have := h t
+        nlinarith [sq_nonneg (q - saiBR a b d (saiCost cL cH t) m)]
+  exact ⟨⟨fun ⟨μ, hE⟩ => nec μ hE, fun h => ⟨_, suf h⟩⟩, ⟨nec _, suf⟩⟩
+
+/-- The pure separating strategies: the low type charges `qL`, the high type `qH`. -/
+noncomputable def re35SepSigma (qL qH : ℝ) : Bool → ℝ → ℝ := fun t p =>
+  if t then (if p = qL then 1 else 0) else (if p = qH then 1 else 0)
+
+/-- Pessimistic separating beliefs: high cost after `qH`, low cost otherwise. -/
+noncomputable def re35SepBel (qH : ℝ) : ℝ → ℝ := fun p => if p = qH then 0 else 1
+
+/-- Pure separation at `qL ≠ qH` against the rival mean price `m` is a reduced equilibrium for
+some beliefs iff it is one for the pessimistic beliefs iff the low type is undistorted
+(`qL = BR_L(m)`), does not mimic, and the high type prefers `qH` to its best response with the
+worst reputation. -/
+theorem re35RedEq_sep_iff (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (hc : cL ≤ cH) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ re35X a b d cL cH cL cH) (m : ℝ) {qL qH : ℝ} (hne : qL ≠ qH) :
+    ((∃ μ, RE35RedEq a b d cL cH δ m {qL, qH} (re35SepSigma qL qH) μ) ↔
+      qL = saiBR a b d cL m ∧ re35R a b d cL cH δ m true qH cH ≤ re35R a b d cL cH δ m true qL cL ∧
+        re35R a b d cL cH δ m false (saiBR a b d cH m) cL ≤ re35R a b d cL cH δ m false qH cH) ∧
+    ((qL = saiBR a b d cL m ∧
+        re35R a b d cL cH δ m true qH cH ≤ re35R a b d cL cH δ m true qL cL ∧
+        re35R a b d cL cH δ m false (saiBR a b d cH m) cL ≤ re35R a b d cL cH δ m false qH cH) →
+      RE35RedEq a b d cL cH δ m {qL, qH} (re35SepSigma qL qH) (re35SepBel qH)) := by
+  have hne' : qH ≠ qL := fun e => hne e.symm
+  have hσL : 0 < re35SepSigma qL qH true qL := by simp [re35SepSigma]
+  have hσH : 0 < re35SepSigma qL qH false qH := by simp [re35SepSigma]
+  have hHL : re35SepSigma qL qH false qL = 0 := by simp [re35SepSigma, hne]
+  have hLH : re35SepSigma qL qH true qH = 0 := by simp [re35SepSigma, hne']
+  have hqL : qL ∈ ({qL, qH} : Finset ℝ) := by simp
+  have hqH : qH ∈ ({qL, qH} : Finset ℝ) := by simp
+  have suf : (qL = saiBR a b d cL m ∧
+        re35R a b d cL cH δ m true qH cH ≤ re35R a b d cL cH δ m true qL cL ∧
+        re35R a b d cL cH δ m false (saiBR a b d cH m) cL ≤ re35R a b d cL cH δ m false qH cH) →
+      RE35RedEq a b d cL cH δ m {qL, qH} (re35SepSigma qL qH) (re35SepBel qH) := by
+    rintro ⟨h1, h2, h3⟩
+    have hbel : ∀ q, q ≠ qH → saiExpCost (re35SepBel qH q) cL cH = cL := by
+      intro q hq; simp [re35SepBel, hq, re35ExpCost_one]
+    have hbelH : saiExpCost (re35SepBel qH qH) cL cH = cH := by
+      simp [re35SepBel, re35ExpCost_zero]
+    refine ⟨⟨fun t p => ?_, fun t => ?_, fun p => ?_, fun p hp => ?_⟩, fun t p hp hσ q => ?_⟩
+    · cases t <;> simp only [re35SepSigma, Bool.false_eq_true, ↓reduceIte] <;> split_ifs <;>
+        norm_num
+    · rw [Finset.sum_pair hne]
+      cases t <;> simp [re35SepSigma, hne, hne']
+    · simp only [re35SepBel]
+      split_ifs <;> norm_num
+    · rcases Finset.mem_insert.1 hp with rfl | hp
+      · simp [re35SepBel, re35SepSigma, hne]
+      · rw [Finset.mem_singleton.1 hp]
+        simp [re35SepBel, re35SepSigma, hne']
+    · cases t
+      · have hp' : p = qH := by
+          by_contra hpne
+          simp [re35SepSigma, hpne] at hσ
+        rw [hp', hbelH]
+        by_cases hq : q = qH
+        · rw [hq, hbelH]
+        · rw [hbel q hq]
+          exact (re35R_le_BR hb m false q cL).trans h3
+      · have hp' : p = qL := by
+          by_contra hpne
+          simp [re35SepSigma, hpne] at hσ
+        rw [hp', hbel qL hne]
+        by_cases hq : q = qH
+        · rw [hq, hbelH]; exact h2
+        · rw [hbel q hq]
+          have := re35R_le_BR (δ := δ) (cL := cL) (cH := cH) (a := a) (d := d) hb m true q cL
+          simp only [saiCost, ↓reduceIte] at this
+          rwa [← h1] at this
+  refine ⟨⟨fun ⟨μ, hE⟩ => ?_, fun h => ⟨_, suf h⟩⟩, suf⟩
+  have hμL := re35Mix_low_only_mu hE.1 hqL hσL hHL
+  have hμH := re35Mix_high_only_mu hE.1 hqH hLH hσH
+  refine ⟨re35RedEq_low_only hb hd hc hδ hm hE hqL hσL hHL, ?_, ?_⟩
+  · have := hE.2 true qL hqL hσL qH
+    rwa [hμL, hμH, re35ExpCost_one, re35ExpCost_zero] at this
+  · have h1 := hE.2 false qH hqH hσH (saiBR a b d cH m)
+    have hmem := re35ExpCost_mem hc (hE.1.2.2.1 (saiBR a b d cH m)).1
+      (hE.1.2.2.1 (saiBR a b d cH m)).2
+    have h2 := re35R_mono (δ := δ) hb hd hc hδ hm m false (saiBR a b d cH m) le_rfl hmem.1
+    rw [hμH, re35ExpCost_zero] at h1
+    exact h2.trans h1
+
+/-! ### Translation invariance and the characterisation -/
+
+/-- Shifting the rival's mean price from `m` to `m'` shifts every reduced equilibrium by
+`k = BR_H(m') − BR_H(m)` (the same shift for both types' best responses). -/
+theorem re35RedEq_shift (hb : 0 < b) {m m' : ℝ} {S : Finset ℝ} {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ}
+    (hE : RE35RedEq a b d cL cH δ m S σ μ) :
+    RE35RedEq a b d cL cH δ m'
+      (S.map (Equiv.addRight (saiBR a b d cH m' - saiBR a b d cH m)).toEmbedding)
+      (fun t p => σ t (p - (saiBR a b d cH m' - saiBR a b d cH m)))
+      (fun p => μ (p - (saiBR a b d cH m' - saiBR a b d cH m))) := by
+  set k := saiBR a b d cH m' - saiBR a b d cH m with hk
+  have hkL : saiBR a b d cL m' - saiBR a b d cL m = k := by
+    have e1 := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb m'
+    have e2 := re35BR_sub (a := a) (d := d) (cL := cL) (cH := cH) hb m
+    rw [hk]; linarith
+  have hR : ∀ t q c, re35R a b d cL cH δ m' t (q + k) c =
+      re35R a b d cL cH δ m t q c + ((a + d * m' - b * saiCost cL cH t) ^ 2 / (4 * b) -
+        (a + d * m - b * saiCost cL cH t) ^ 2 / (4 * b)) := by
+    intro t q c
+    rw [re35R_sq' hb, re35R_sq' hb]
+    have : saiBR a b d (saiCost cL cH t) m' = saiBR a b d (saiCost cL cH t) m + k := by
+      cases t
+      · simp only [saiCost, Bool.false_eq_true, ↓reduceIte]; rw [hk]; ring
+      · simp only [saiCost, ↓reduceIte]; linarith
+    rw [this]
+    ring
+  obtain ⟨⟨h1, h2, h3, h4⟩, hIC⟩ := hE
+  refine ⟨⟨fun t p => h1 t _, fun t => ?_, fun p => h3 _, fun p hp => ?_⟩,
+    fun t p hp hσ q => ?_⟩
+  · rw [Finset.sum_map]
+    simpa using h2 t
+  · obtain ⟨p₀, hp₀, rfl⟩ := Finset.mem_map.1 hp
+    simpa using h4 p₀ hp₀
+  · obtain ⟨p₀, hp₀, rfl⟩ := Finset.mem_map.1 hp
+    simp only [Equiv.coe_toEmbedding, Equiv.coe_addRight, add_sub_cancel_right] at hσ ⊢
+    have := hIC t p₀ hp₀ hσ (q - k)
+    have e1 := hR t (q - k) (saiExpCost (μ (q - k)) cL cH)
+    have e2 := hR t p₀ (saiExpCost (μ p₀) cL cH)
+    rw [sub_add_cancel] at e1
+    linarith
+
+/-- For any offsets `o₁ o₂` of the two firms' mean prices from their high types' best
+responses, the mean prices are uniquely determined: `m₁ = BR_H(m₂) + o₁`,
+`m₂ = BR_H(m₁) + o₂` has exactly one solution (`|d| ≤ b`). -/
+theorem re35_asym_means (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b) (o₁ o₂ : ℝ) :
+    ∃! mm : ℝ × ℝ, mm.1 = saiBR a b d cH mm.2 + o₁ ∧ mm.2 = saiBR a b d cH mm.1 + o₂ := by
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨D, hD⟩ : ∃ D, D = 4 * b ^ 2 - d ^ 2 := ⟨_, rfl⟩
+  have hD0 : D ≠ 0 := by rw [hD]; linarith
+  set A := (a + b * cH) / (2 * b)
+  have hBR : ∀ m, saiBR a b d cH m = A + d / (2 * b) * m := by
+    intro m; unfold saiBR; simp only [A]; field_simp; ring
+  set k := d / (2 * b)
+  have hk : 1 - k ^ 2 ≠ 0 := by
+    have : k ^ 2 < 1 := by
+      simp only [k]; rw [div_pow, div_lt_one (by positivity)]; nlinarith
+    linarith
+  refine ⟨((A + o₁ + k * (A + o₂)) / (1 - k ^ 2), (A + o₂ + k * (A + o₁)) / (1 - k ^ 2)),
+    ⟨?_, ?_⟩, ?_⟩
+  · simp only [hBR]; field_simp; ring
+  · simp only [hBR]; field_simp; ring
+  · rintro ⟨x, y⟩ ⟨h1, h2⟩
+    simp only [hBR] at h1 h2
+    simp only [Prod.mk.injEq]
+    constructor
+    · rw [eq_div_iff hk]; linear_combination h1 + k * h2
+    · rw [eq_div_iff hk]; linear_combination h2 + k * h1
+
+/-! ### An asymmetric equilibrium with a new outcome -/
+
+/-- **Review Exercise 35(ii)**, asymmetric equilibria with outcomes no symmetric equilibrium
+has: `a = b = 1`, `d = 1/2`, `c_L = 0`, `c_H = 1/10`, `δ = 1`. Firm 1 SEPARATES (low type
+`203/300`, high type `233/300`, mean `109/150`) while firm 2 POOLS at `53/75`; in a symmetric
+equilibrium both firms would reveal the same information. -/
+theorem review_exercise_35_ii_asym_instance :
+    IsRE35AsymPBE 1 1 (1 / 2) 0 (1 / 10) 1 {203 / 300, 233 / 300}
+        (re35SepSigma (203 / 300) (233 / 300)) (re35SepBel (233 / 300)) {53 / 75}
+        (fun _ _ => 1) (re35PoolBel (53 / 75)) ∧ (203 / 300 : ℝ) ≠ 233 / 300 := by
+  have hne : (203 / 300 : ℝ) ≠ 233 / 300 := by norm_num
+  refine ⟨(isRE35AsymPBE_iff (by norm_num) (by norm_num) _ _ _ _ _ _).2 ⟨?_, ?_⟩, hne⟩
+  · rw [re35Pool_mean]
+    refine (re35RedEq_sep_iff (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [re35X, re35P2]) _ hne).2 ⟨?_, ?_, ?_⟩
+    · norm_num [saiBR]
+    · norm_num [re35R, re35G, saiProfit, saiBR, re35P2, saiCost]
+    · norm_num [re35R, re35G, saiProfit, saiBR, re35P2, saiCost]
+  · have hm : re35MixMean {203 / 300, 233 / 300} (re35SepSigma (203 / 300) (233 / 300)) =
+        109 / 150 := by
+      unfold re35MixMean re35SepSigma
+      rw [Finset.sum_pair hne, Finset.sum_pair hne]
+      norm_num
+    rw [hm]
+    refine (re35RedEq_pool_iff (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [re35X, re35P2]) _ _).2.2 (fun t => ?_)
+    cases t <;> norm_num [re35G, saiProfit, saiBR, re35P2, saiCost]
+
+end TIO.InformationStrategicBehavior
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Review Exercise 35(ii): first-period strategies that are arbitrary probability measures
+
+Tirole, Review Exercise 35(ii), p. 470. The symmetric dynamic game with first-period strategies
+given by arbitrary probability measures on prices (`RE35MeasProfile`, `IsRE35MeasPBE`):
+type `t` draws its price from `σ t`, and the belief `μ` after a price is a version of the
+conditional probability of low cost (Bayes' rule as a density,
+`σ L = (σ L + σ H).withDensity μ`). Optimality is required for almost every price of each
+type.
+
+* **Reduction.** Posterior means average to the prior also here (`re35Meas_expCost_sum`), so the
+  continuation is `re35G` against the prior mean plus a constant (`re35MeasCont_eq`,
+  `re35MeasPay_eq`), and an equilibrium is an a.e. solution of the reduced problem `re35R`
+  (`isRE35MeasPBE_iff`).
+* **Finite support.** Every such equilibrium is concentrated on at most five prices
+  (`review_exercise_35_ii_measure_finite`): at most one price at which the low type is
+  revealed, at most two at which the high type is, and at most two that are optimal for both
+  types (`re35_three_shared`); prices optimal for one type only but with an interior posterior
+  are null by Bayes' rule (`re35Meas_null_low`, `re35Meas_null_high`).
+* **Reduction to finite support.** Its atoms then form a finitely supported equilibrium
+  `IsRE35MixPBE` with the same mean price and the same payoffs
+  (`review_exercise_35_ii_measure_to_finite`), and conversely every finitely supported
+  equilibrium, as a sum of Dirac masses, is one (`review_exercise_35_ii_finite_to_measure`). So
+  allowing infinite support adds no equilibria.
+-/
+
+namespace TIO.InformationStrategicBehavior
+
+open TIO.ShortRunPriceCompetition MeasureTheory
+
+variable {a b d cL cH δ : ℝ}
+
+/-- A first-period profile with general probability measures: `σ t` is type `t`'s distribution
+of first-period prices (`true` = low cost), with a finite mean; `μ` is a measurable belief with
+values in `[0, 1]` that satisfies Bayes' rule in density form,
+`σ L = (σ L + σ H).withDensity μ` (the prior is `1/2`). -/
+def RE35MeasProfile (σ : Bool → Measure ℝ) (μ : ℝ → ℝ) : Prop :=
+  (∀ t, IsProbabilityMeasure (σ t)) ∧ (∀ t, Integrable (fun p : ℝ => p) (σ t)) ∧
+    Measurable μ ∧ (∀ p, 0 ≤ μ p ∧ μ p ≤ 1) ∧
+    σ true = (σ true + σ false).withDensity (fun p => ENNReal.ofReal (μ p))
+
+/-- The rival's expected first-period price. -/
+noncomputable def re35MeasMean (σ : Bool → Measure ℝ) : ℝ :=
+  (∫ p, p ∂σ true + ∫ p, p ∂σ false) / 2
+
+/-- The expected second-period payoff of a firm with cost `c` believed to have mean cost `ci`,
+averaged over the rival's type and first-period price. -/
+noncomputable def re35MeasCont (a b d cL cH : ℝ) (σ : Bool → Measure ℝ) (μ : ℝ → ℝ)
+    (c ci : ℝ) : ℝ :=
+  (∫ p, re35G a b d c ci (saiExpCost (μ p) cL cH) ∂σ true +
+    ∫ p, re35G a b d c ci (saiExpCost (μ p) cL cH) ∂σ false) / 2
+
+/-- The variance of the rival's posterior mean cost. -/
+noncomputable def re35MeasVar (cL cH : ℝ) (σ : Bool → Measure ℝ) (μ : ℝ → ℝ) : ℝ :=
+  (∫ p, (saiExpCost (μ p) cL cH - (cL + cH) / 2) ^ 2 ∂σ true +
+    ∫ p, (saiExpCost (μ p) cL cH - (cL + cH) / 2) ^ 2 ∂σ false) / 2
+
+/-- The two-period payoff of type `t` charging `q` when the rival then believes it has low cost
+with probability `ν`. -/
+noncomputable def re35MeasPay (a b d cL cH δ : ℝ) (σ : Bool → Measure ℝ) (μ : ℝ → ℝ) (t : Bool)
+    (q ν : ℝ) : ℝ :=
+  saiProfit a b d (saiCost cL cH t) q (re35MeasMean σ) +
+    δ * re35MeasCont a b d cL cH σ μ (saiCost cL cH t) (saiExpCost ν cL cH)
+
+/-- **Review Exercise 35(ii)** (Tirole, p. 470) with first-period strategies that are arbitrary
+probability measures: a symmetric perfect Bayesian equilibrium. The profile is consistent
+(`RE35MeasProfile`), the continuation equilibrium is played after every pair of prices, and for
+each type almost every price it charges is optimal against every deviation `q` (evaluated at
+the belief `μ q`). -/
+def IsRE35MeasPBE (a b d cL cH δ : ℝ) (σ : Bool → Measure ℝ) (μ : ℝ → ℝ) : Prop :=
+  RE35MeasProfile σ μ ∧ ∀ t, ∀ᵐ p ∂σ t, ∀ q,
+    re35MeasPay a b d cL cH δ σ μ t q (μ q) ≤ re35MeasPay a b d cL cH δ σ μ t p (μ p)
+
+/-! ### Reduction -/
+
+/-- Every continuous function of the belief is integrable. -/
+theorem re35Meas_integrable {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ)
+    (t : Bool) {F : ℝ → ℝ} (hF : Continuous F) : Integrable (fun p => F (μ p)) (σ t) := by
+  have := h.1 t
+  obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
+    hF.continuousOn
+  exact Integrable.of_bound (hF.measurable.comp h.2.2.1).aestronglyMeasurable C
+    (Filter.Eventually.of_forall fun p => hC _ ⟨(h.2.2.2.1 p).1, (h.2.2.2.1 p).2⟩)
+
+/-- Integrals of quadratic functions of the belief. -/
+theorem re35Meas_integral_poly {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ)
+    (t : Bool) (A B C : ℝ) :
+    ∫ p, (A + B * μ p + C * μ p ^ 2) ∂σ t =
+      A + B * ∫ p, μ p ∂σ t + C * ∫ p, μ p ^ 2 ∂σ t := by
+  have := h.1 t
+  have i1 := re35Meas_integrable h t (F := fun x => x) continuous_id
+  have i2 := re35Meas_integrable h t (F := fun x => x ^ 2) (continuous_pow 2)
+  have j0 : Integrable (fun _ : ℝ => A) (σ t) := integrable_const A
+  have j1 : Integrable (fun p => B * μ p) (σ t) := i1.const_mul B
+  have j2 : Integrable (fun p => C * μ p ^ 2) (σ t) := i2.const_mul C
+  have j01 : Integrable (fun p => A + B * μ p) (σ t) := j0.add j1
+  rw [integral_add j01 j2, integral_add j0 j1, integral_const, integral_const_mul,
+    integral_const_mul]
+  simp
+
+/-- Bayes' rule integrates to one: the expected posterior probability of low cost, summed over
+the two types, is `1`. -/
+theorem re35Meas_mu_sum {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ) :
+    ∫ p, μ p ∂σ true + ∫ p, μ p ∂σ false = 1 := by
+  have := h.1 true
+  have := h.1 false
+  have i1 := re35Meas_integrable h true (F := fun x => x) continuous_id
+  have i2 := re35Meas_integrable h false (F := fun x => x) continuous_id
+  rw [← integral_add_measure i1 i2, integral_eq_lintegral_of_nonneg_ae
+    (Filter.Eventually.of_forall fun p => (h.2.2.2.1 p).1) h.2.2.1.aestronglyMeasurable]
+  have hB := congrArg (fun ν : Measure ℝ => ν Set.univ) h.2.2.2.2
+  simp only [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, measure_univ] at hB
+  rw [← hB]
+  simp
+
+/-- Posterior means average to the prior mean. -/
+theorem re35Meas_expCost_sum {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ) :
+    ∫ p, saiExpCost (μ p) cL cH ∂σ true + ∫ p, saiExpCost (μ p) cL cH ∂σ false = cL + cH := by
+  have e : ∀ p, saiExpCost (μ p) cL cH = cH + (cL - cH) * μ p + 0 * μ p ^ 2 := by
+    intro p; unfold saiExpCost; ring
+  simp only [e, re35Meas_integral_poly h]
+  have := re35Meas_mu_sum h
+  linear_combination (cL - cH) * this
+
+/-- The continuation payoff is the payoff against a rival believed to have the prior mean cost
+plus a term proportional to the variance of the rival's posterior mean. -/
+theorem re35MeasCont_eq (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) {σ : Bool → Measure ℝ}
+    {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ) (c ci : ℝ) :
+    re35MeasCont a b d cL cH σ μ c ci = re35G a b d c ci ((cL + cH) / 2) +
+      (2 * b ^ 2 * d / (4 * b ^ 2 - d ^ 2)) ^ 2 / (4 * b) * re35MeasVar cL cH σ μ := by
+  set G₀ := re35G a b d c ci ((cL + cH) / 2)
+  set k₁ := 2 * (a + d * re35P2 a b d ((cL + cH) / 2) ci - b * c) *
+    (2 * b ^ 2 * d / (4 * b ^ 2 - d ^ 2)) / (4 * b)
+  set k₂ := (2 * b ^ 2 * d / (4 * b ^ 2 - d ^ 2)) ^ 2 / (4 * b)
+  set β := cL - cH
+  set γ := cH - (cL + cH) / 2
+  have eG : ∀ p, re35G a b d c ci (saiExpCost (μ p) cL cH) =
+      (G₀ + k₁ * γ + k₂ * γ ^ 2) + (k₁ * β + 2 * k₂ * β * γ) * μ p + (k₂ * β ^ 2) * μ p ^ 2 := by
+    intro p
+    rw [re35G_expand hb hd c ci _ ((cL + cH) / 2)]
+    unfold saiExpCost
+    simp only [G₀, k₁, k₂, β, γ]
+    ring
+  have eV : ∀ p, (saiExpCost (μ p) cL cH - (cL + cH) / 2) ^ 2 =
+      γ ^ 2 + (2 * β * γ) * μ p + β ^ 2 * μ p ^ 2 := by
+    intro p
+    unfold saiExpCost
+    simp only [β, γ]
+    ring
+  unfold re35MeasCont re35MeasVar
+  simp only [eG, eV, re35Meas_integral_poly h]
+  have hs := re35Meas_mu_sum h
+  have hγ : γ + β / 2 = 0 := by simp only [β, γ]; ring
+  linear_combination (k₁ * β / 2) * hs + k₁ * hγ
+
+/-- **Reduction.** The two-period payoff is the reduced payoff `re35R` at the rival's mean price
+plus a constant. -/
+theorem re35MeasPay_eq (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) {σ : Bool → Measure ℝ}
+    {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ) (t : Bool) (q ν : ℝ) :
+    re35MeasPay a b d cL cH δ σ μ t q ν =
+      re35R a b d cL cH δ (re35MeasMean σ) t q (saiExpCost ν cL cH) +
+        δ * ((2 * b ^ 2 * d / (4 * b ^ 2 - d ^ 2)) ^ 2 / (4 * b) * re35MeasVar cL cH σ μ) := by
+  unfold re35MeasPay re35R
+  rw [re35MeasCont_eq hb hd h]
+  ring
+
+/-- **Review Exercise 35(ii)**, reduction for measure strategies: a profile is an equilibrium
+iff it is consistent and, for each type, almost every price it charges solves the reduced
+problem `re35R` at the rival's mean price. -/
+theorem isRE35MeasPBE_iff (hb : 0 < b) (hd : d ^ 2 < 4 * b ^ 2) (σ : Bool → Measure ℝ)
+    (μ : ℝ → ℝ) :
+    IsRE35MeasPBE a b d cL cH δ σ μ ↔ RE35MeasProfile σ μ ∧ ∀ t, ∀ᵐ p ∂σ t, ∀ q,
+      re35R a b d cL cH δ (re35MeasMean σ) t q (saiExpCost (μ q) cL cH) ≤
+        re35R a b d cL cH δ (re35MeasMean σ) t p (saiExpCost (μ p) cL cH) := by
+  constructor
+  · rintro ⟨h, hIC⟩
+    refine ⟨h, fun t => (hIC t).mono fun p hp q => ?_⟩
+    have := hp q
+    rw [re35MeasPay_eq hb hd h, re35MeasPay_eq hb hd h] at this
+    linarith
+  · rintro ⟨h, hIC⟩
+    refine ⟨h, fun t => (hIC t).mono fun p hp q => ?_⟩
+    rw [re35MeasPay_eq hb hd h, re35MeasPay_eq hb hd h]
+    linarith [hp q]
+
+/-! ### Finite support -/
+
+/-- Bayes' rule, high side: a set that is null for the low type carries no mass of the high type
+where the posterior of low cost is positive. -/
+theorem re35Meas_null_high {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ)
+    {N : Set ℝ} (hN : σ true N = 0) : σ false (N ∩ {p | 0 < μ p}) = 0 := by
+  set N' := toMeasurable (σ true) N
+  have hN'm : MeasurableSet N' := measurableSet_toMeasurable _ _
+  have hN'0 : σ true N' = 0 := by rw [measure_toMeasurable]; exact hN
+  have hB := congrArg (fun ν : Measure ℝ => ν N') h.2.2.2.2
+  simp only [withDensity_apply _ hN'm] at hB
+  rw [hN'0, eq_comm] at hB
+  have hμm : Measurable fun p => ENNReal.ofReal (μ p) := ENNReal.measurable_ofReal.comp h.2.2.1
+  have hB' := (setLIntegral_eq_zero_iff hN'm hμm).1 hB
+  have hz : ∀ᵐ x ∂σ false, x ∈ N' → ENNReal.ofReal (μ x) = 0 :=
+    hB'.filter_mono (ae_mono (Measure.le_add_left le_rfl))
+  rw [ae_iff] at hz
+  refine measure_mono_null (fun x hx => ?_) hz
+  simp only [Set.mem_ofPred_eq, not_imp, ENNReal.ofReal_eq_zero, not_le]
+  exact ⟨subset_toMeasurable _ _ hx.1, hx.2⟩
+
+/-- Bayes' rule, low side: a set that is null for the high type carries no mass of the low type
+where the posterior of low cost is below one. -/
+theorem re35Meas_null_low {σ : Bool → Measure ℝ} {μ : ℝ → ℝ} (h : RE35MeasProfile σ μ)
+    {N : Set ℝ} (hN : σ false N = 0) : σ true (N ∩ {p | μ p < 1}) = 0 := by
+  have := h.1 true
+  set N' := toMeasurable (σ false) N
+  have hN'm : MeasurableSet N' := measurableSet_toMeasurable _ _
+  have hN'0 : σ false N' = 0 := by rw [measure_toMeasurable]; exact hN
+  set ν := σ true + σ false
+  have hμm : Measurable fun p => ENNReal.ofReal (μ p) := ENNReal.measurable_ofReal.comp h.2.2.1
+  have hB : σ true N' = ∫⁻ p in N', ENNReal.ofReal (μ p) ∂ν := by
+    have := congrArg (fun ν : Measure ℝ => ν N') h.2.2.2.2
+    simpa only [withDensity_apply _ hN'm] using this
+  have e2 : ν N' = ∫⁻ p in N', ENNReal.ofReal (μ p) ∂ν +
+      ∫⁻ p in N', ENNReal.ofReal (1 - μ p) ∂ν := by
+    rw [← lintegral_add_left hμm, ← setLIntegral_one]
+    congr 1
+    funext p
+    rw [← ENNReal.ofReal_add (h.2.2.2.1 p).1 (by linarith [(h.2.2.2.1 p).2])]
+    simp
+  have e3 : σ false N' = ∫⁻ p in N', ENNReal.ofReal (1 - μ p) ∂ν := by
+    have e4 : ν N' = σ true N' + σ false N' := Measure.add_apply _ _ _
+    rw [e4, hB] at e2
+    exact (ENNReal.add_right_inj (by rw [← hB]; exact measure_ne_top _ _)).1 e2
+  rw [hN'0, eq_comm] at e3
+  have hm1 : Measurable fun p => ENNReal.ofReal (1 - μ p) :=
+    ENNReal.measurable_ofReal.comp (measurable_const.sub h.2.2.1)
+  have e3' := (setLIntegral_eq_zero_iff hN'm hm1).1 e3
+  have hz : ∀ᵐ x ∂σ true, x ∈ N' → ENNReal.ofReal (1 - μ x) = 0 :=
+    e3'.filter_mono (ae_mono (Measure.le_add_right le_rfl))
+  rw [ae_iff] at hz
+  refine measure_mono_null (fun x hx => ?_) hz
+  simp only [Set.mem_ofPred_eq, not_imp, ENNReal.ofReal_eq_zero, not_le]
+  exact ⟨subset_toMeasurable _ _ hx.1, by linarith [hx.2.out]⟩
+
+/-- **Review Exercise 35(ii)**, infinite support adds nothing: every equilibrium with first-period
+strategies that are arbitrary probability measures is concentrated on a finite set of at most
+five prices (for both types). -/
+theorem review_exercise_35_ii_measure_finite (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {σ : Bool → Measure ℝ}
+    {μ : ℝ → ℝ} (hE : IsRE35MeasPBE a b d cL cH δ σ μ) :
+    ∃ F : Finset ℝ, F.card ≤ 5 ∧ σ true (↑F)ᶜ = 0 ∧ σ false (↑F)ᶜ = 0 := by
+  classical
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨h, hIC⟩ := (isRE35MeasPBE_iff hb hd σ μ).1 hE
+  set m := re35MeasMean σ
+  set A : Bool → Set ℝ := fun t => {p | ∀ q,
+    re35R a b d cL cH δ m t q (saiExpCost (μ q) cL cH) ≤
+      re35R a b d cL cH δ m t p (saiExpCost (μ p) cL cH)} with hAdef
+  have hA : ∀ t, σ t (A t)ᶜ = 0 := fun t => ae_iff.1 (hIC t)
+  have hmem : ∀ q, cL ≤ saiExpCost (μ q) cL cH :=
+    fun q => (re35ExpCost_mem hc.le (h.2.2.2.1 q).1 (h.2.2.2.1 q).2).1
+  have hval : ∀ t p p', p ∈ A t → p' ∈ A t →
+      re35R a b d cL cH δ m t p (saiExpCost (μ p) cL cH) =
+        re35R a b d cL cH δ m t p' (saiExpCost (μ p') cL cH) :=
+    fun t p p' hp hp' => le_antisymm (hp' p) (hp p')
+  have hBR : ∀ p ∈ A true, re35R a b d cL cH δ m true (saiBR a b d cL m) cL ≤
+      re35R a b d cL cH δ m true p (saiExpCost (μ p) cL cH) := fun p hp =>
+    (re35R_mono hb hd hc.le hδ hm m true _ le_rfl (hmem _)).trans (hp _)
+  -- revealed low type
+  obtain ⟨FL, hFL, hFLs⟩ := re35_set_le_one (T := {p | p ∈ A true ∧ μ p = 1})
+    (x₀ := saiBR a b d cL m) (fun p hp => by
+      have hh := hBR p hp.1
+      rw [hp.2, re35ExpCost_one, re35R_sq' hb, re35R_sq' hb] at hh
+      simp only [saiCost, ↓reduceIte, sub_self] at hh
+      have : (p - saiBR a b d cL m) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (p - saiBR a b d cL m)]
+      have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
+      linarith)
+  -- revealed high type
+  have hHeq : ∀ x y, x ∈ {p | p ∈ A false ∧ μ p = 0} → y ∈ {p | p ∈ A false ∧ μ p = 0} →
+      (y - saiBR a b d cH m) ^ 2 = (x - saiBR a b d cH m) ^ 2 := by
+    intro x y hx hy
+    have e := hval false y x hy.1 hx.1
+    rw [hx.2, hy.2, re35ExpCost_zero, re35R_sq' hb, re35R_sq' hb] at e
+    simp only [saiCost, Bool.false_eq_true, ↓reduceIte] at e
+    have : b * (y - saiBR a b d cH m) ^ 2 = b * (x - saiBR a b d cH m) ^ 2 := by linarith
+    exact mul_left_cancel₀ hb.ne' this
+  obtain ⟨FH, hFH, hFHs⟩ := re35_set_le_two (T := {p | p ∈ A false ∧ μ p = 0})
+    (fun x hx y hy z hz hxy hxz hyz =>
+      re35_three_equidist hxy hxz hyz (hHeq x y hx hy) (hHeq x z hx hz))
+  -- shared
+  obtain ⟨FS, hFS, hFSs⟩ := re35_set_le_two (T := A true ∩ A false)
+    (fun x hx y hy z hz hxy hxz hyz =>
+      re35_three_shared hb hc hm m hxy hxz hyz (hval true y x hy.1 hx.1)
+        (hval true z x hz.1 hx.1) (hval false y x hy.2 hx.2) (hval false z x hz.2 hx.2)
+        (hBR x hx.1))
+  refine ⟨FL ∪ FH ∪ FS, ?_, ?_, ?_⟩
+  · have h1 := Finset.card_union_le (FL ∪ FH) FS
+    have h2 := Finset.card_union_le FL FH
+    omega
+  · have hsub : (↑(FL ∪ FH ∪ FS) : Set ℝ)ᶜ ⊆ (A true)ᶜ ∪ ((A false)ᶜ ∩ {p | μ p < 1}) := by
+      intro p hp
+      simp only [Finset.coe_union, Set.compl_union, Set.mem_inter_iff, Set.mem_compl_iff,
+        Finset.mem_coe] at hp
+      by_cases hpA : p ∈ A true
+      · refine Or.inr ⟨fun hpH => hp.2 (hFSs ⟨hpA, hpH⟩), ?_⟩
+        exact lt_of_le_of_ne (h.2.2.2.1 p).2 (fun h1 => hp.1.1 (hFLs ⟨hpA, h1⟩))
+      · exact Or.inl hpA
+    exact measure_mono_null hsub (measure_union_null (hA true) (re35Meas_null_low h (hA false)))
+  · have hsub : (↑(FL ∪ FH ∪ FS) : Set ℝ)ᶜ ⊆ (A false)ᶜ ∪ ((A true)ᶜ ∩ {p | 0 < μ p}) := by
+      intro p hp
+      simp only [Finset.coe_union, Set.compl_union, Set.mem_inter_iff, Set.mem_compl_iff,
+        Finset.mem_coe] at hp
+      by_cases hpA : p ∈ A false
+      · refine Or.inr ⟨fun hpL => hp.2 (hFSs ⟨hpL, hpA⟩), ?_⟩
+        exact lt_of_le_of_ne (h.2.2.2.1 p).1 (fun h1 => hp.1.2 (hFHs ⟨hpA, h1.symm⟩))
+      · exact Or.inl hpA
+    exact measure_mono_null hsub
+      (measure_union_null (hA false) (re35Meas_null_high h (hA true)))
+
+/-! ### Reduction to finite support -/
+
+/-- The integral against a measure concentrated on a finite set is the sum over its atoms. -/
+theorem re35Meas_integral_finset {ν : Measure ℝ} {F : Finset ℝ} (hF : ν (↑F)ᶜ = 0)
+    {f : ℝ → ℝ} (hf : Integrable f ν) : ∫ p, f p ∂ν = ∑ p ∈ F, ν.real {p} * f p := by
+  have hr : ν.restrict ↑F = ν := Measure.restrict_eq_self_of_ae_mem (ae_iff.2 hF)
+  calc ∫ p, f p ∂ν = ∫ p in ↑F, f p ∂ν := by rw [hr]
+    _ = ∑ p ∈ F, ν.real {p} • f p := setIntegral_finset F hf.integrableOn
+    _ = ∑ p ∈ F, ν.real {p} * f p := by simp only [smul_eq_mul]
+
+/-- The second-period payoff is a continuous function of the belief. -/
+theorem re35G_continuous_belief (c ci : ℝ) :
+    Continuous fun x => re35G a b d c ci (saiExpCost x cL cH) := by
+  unfold re35G saiProfit saiBR re35P2 saiExpCost
+  fun_prop
+
+/-- **Review Exercise 35(ii)**, infinite support reduces to finite support: every equilibrium with
+measure strategies is concentrated on at most five prices, and its atoms (with the same beliefs)
+form a finitely supported equilibrium `IsRE35MixPBE` with the same mean price and the same
+two-period payoffs at every price and belief. -/
+theorem review_exercise_35_ii_measure_to_finite (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {σ : Bool → Measure ℝ}
+    {μ : ℝ → ℝ} (hE : IsRE35MeasPBE a b d cL cH δ σ μ) :
+    ∃ F : Finset ℝ, F.card ≤ 5 ∧ (∀ t, σ t (↑F)ᶜ = 0) ∧
+      IsRE35MixPBE a b d cL cH δ F (fun t p => (σ t).real {p}) μ ∧
+      re35MixMean F (fun t p => (σ t).real {p}) = re35MeasMean σ ∧
+      ∀ t q ν, re35MixPay a b d cL cH δ F (fun t p => (σ t).real {p}) μ t q ν =
+        re35MeasPay a b d cL cH δ σ μ t q ν := by
+  obtain ⟨F, hcard, hT, hF⟩ := review_exercise_35_ii_measure_finite hb hd1 hd2 hc hδ hm hE
+  have h := hE.1
+  have hFt : ∀ t, σ t (↑F)ᶜ = 0 := by
+    intro t
+    cases t
+    · exact hF
+    · exact hT
+  have hmean : re35MixMean F (fun t p => (σ t).real {p}) = re35MeasMean σ := by
+    unfold re35MixMean re35MeasMean
+    rw [re35Meas_integral_finset (hFt true) (h.2.1 true),
+      re35Meas_integral_finset (hFt false) (h.2.1 false)]
+  have hcont : ∀ c ci, re35MixCont a b d cL cH F (fun t p => (σ t).real {p}) μ c ci =
+      re35MeasCont a b d cL cH σ μ c ci := by
+    intro c ci
+    unfold re35MixCont re35MeasCont
+    rw [re35Meas_integral_finset (hFt true)
+        (re35Meas_integrable h true (re35G_continuous_belief c ci)),
+      re35Meas_integral_finset (hFt false)
+        (re35Meas_integrable h false (re35G_continuous_belief c ci))]
+  have hpay : ∀ t q ν, re35MixPay a b d cL cH δ F (fun t p => (σ t).real {p}) μ t q ν =
+      re35MeasPay a b d cL cH δ σ μ t q ν := by
+    intro t q ν
+    unfold re35MixPay re35MeasPay
+    rw [hmean, hcont]
+  refine ⟨F, hcard, hFt, ⟨⟨fun t p => measureReal_nonneg, fun t => ?_, h.2.2.2.1,
+    fun p _ => ?_⟩, fun t p _ hσ q => ?_⟩, hmean, hpay⟩
+  · have := h.1 t
+    have e := re35Meas_integral_finset (hFt t) (integrable_const (1 : ℝ))
+    simp only [integral_const, probReal_univ, smul_eq_mul, mul_one] at e
+    exact e.symm
+  · have hB := congrArg (fun ν : Measure ℝ => ν {p}) h.2.2.2.2
+    simp only [withDensity_apply _ (measurableSet_singleton p), lintegral_singleton,
+      Measure.add_apply] at hB
+    have := h.1 true
+    have := h.1 false
+    have hr : (σ true {p}).toReal =
+        μ p * ((σ true {p}).toReal + (σ false {p}).toReal) := by
+      conv_lhs => rw [hB]
+      rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (h.2.2.2.1 p).1,
+        ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)]
+    simp only [measureReal_def]
+    exact hr.symm
+  · have hP : ∀ q, re35MeasPay a b d cL cH δ σ μ t q (μ q) ≤
+        re35MeasPay a b d cL cH δ σ μ t p (μ p) := by
+      by_contra hneg
+      have h0 := ae_iff.1 (hE.2 t)
+      have : σ t {p} = 0 := measure_mono_null (fun x hx => by
+        rw [Set.mem_singleton_iff.1 hx]; exact hneg) h0
+      have : (σ t).real {p} = 0 := by simp [measureReal_def, this]
+      linarith
+    rw [hpay, hpay]
+    exact hP q
+
+/-- A finitely supported strategy as a measure: `∑_{p ∈ S} σ t p · δ_p`. -/
+noncomputable def re35DiracMeas (S : Finset ℝ) (σ : Bool → ℝ → ℝ) : Bool → Measure ℝ :=
+  fun t => ∑ p ∈ S, ENNReal.ofReal (σ t p) • Measure.dirac p
+
+/-- The beliefs `μ` on `S`, made measurable by setting them to `1` (low cost, the pessimistic
+belief) off `S`. -/
+noncomputable def re35PessBel (S : Finset ℝ) (μ : ℝ → ℝ) : ℝ → ℝ :=
+  fun x => 1 + ∑ p ∈ S, (μ p - 1) * Set.indicator {p} (fun _ => (1 : ℝ)) x
+
+/-- `re35PessBel` agrees with `μ` on `S`. -/
+theorem re35PessBel_mem {S : Finset ℝ} {μ : ℝ → ℝ} {x : ℝ} (hx : x ∈ S) :
+    re35PessBel S μ x = μ x := by
+  unfold re35PessBel
+  rw [Finset.sum_eq_single x (fun p _ hpx => by
+    rw [Set.indicator_of_notMem (by simpa using (Ne.symm hpx)), mul_zero])
+    (fun h => absurd hx h)]
+  simp
+
+/-- `re35PessBel` is `1` off `S`. -/
+theorem re35PessBel_not_mem {S : Finset ℝ} {μ : ℝ → ℝ} {x : ℝ} (hx : x ∉ S) :
+    re35PessBel S μ x = 1 := by
+  unfold re35PessBel
+  rw [Finset.sum_eq_zero (fun p hp => by
+    rw [Set.indicator_of_notMem (by
+      simp only [Set.mem_singleton_iff]; exact fun e => hx (e ▸ hp)), mul_zero])]
+  simp
+
+/-- Integrals against `re35DiracMeas` are weighted sums. -/
+theorem re35DiracMeas_integral {S : Finset ℝ} {σ : Bool → ℝ → ℝ} (hσ : ∀ t p, 0 ≤ σ t p)
+    (t : Bool) (f : ℝ → ℝ) : ∫ p, f p ∂re35DiracMeas S σ t = ∑ p ∈ S, σ t p * f p := by
+  unfold re35DiracMeas
+  rw [integral_finsetSum_measure (fun p _ =>
+    (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top)]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (hσ t p), smul_eq_mul]
+
+/-- `withDensity` commutes with finite sums of measures. -/
+theorem re35_withDensity_finsetSum (S : Finset ℝ) (ν : ℝ → Measure ℝ) (f : ℝ → ENNReal) :
+    (∑ p ∈ S, ν p).withDensity f = ∑ p ∈ S, (ν p).withDensity f := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert x S hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx,
+      withDensity_add_measure, ih]
+
+/-- **Review Exercise 35(ii)**, the converse of `review_exercise_35_ii_measure_to_finite`: every
+finitely supported equilibrium, written as sums of Dirac masses with the beliefs made
+pessimistic off its support, is an equilibrium with measure strategies, with the same mean
+price. -/
+theorem review_exercise_35_ii_finite_to_measure (hb : 0 < b) (hd1 : -b ≤ d) (hd2 : d ≤ b)
+    (hc : cL < cH) (hδ : 0 ≤ δ) (hm : 0 ≤ re35X a b d cL cH cL cH) {S : Finset ℝ}
+    {σ : Bool → ℝ → ℝ} {μ : ℝ → ℝ} (hE : IsRE35MixPBE a b d cL cH δ S σ μ) :
+    IsRE35MeasPBE a b d cL cH δ (re35DiracMeas S σ) (re35PessBel S μ) ∧
+      re35MeasMean (re35DiracMeas S σ) = re35MixMean S σ := by
+  classical
+  have hd : d ^ 2 < 4 * b ^ 2 := by nlinarith
+  obtain ⟨h, hIC⟩ := (isRE35MixPBE_iff hb hd S σ μ).1 hE
+  have hint := re35DiracMeas_integral (S := S) h.1
+  have hmean : re35MeasMean (re35DiracMeas S σ) = re35MixMean S σ := by
+    unfold re35MeasMean re35MixMean
+    rw [hint, hint]
+  have hcont : ∀ c ci, re35MeasCont a b d cL cH (re35DiracMeas S σ) (re35PessBel S μ) c ci =
+      re35MixCont a b d cL cH S σ μ c ci := by
+    intro c ci
+    unfold re35MeasCont re35MixCont
+    rw [hint, hint]
+    congr 2 <;> refine Finset.sum_congr rfl fun p hp => ?_ <;> rw [re35PessBel_mem hp]
+  have hpay : ∀ t q ν, re35MeasPay a b d cL cH δ (re35DiracMeas S σ) (re35PessBel S μ) t q ν =
+      re35MixPay a b d cL cH δ S σ μ t q ν := by
+    intro t q ν
+    unfold re35MeasPay re35MixPay
+    rw [hmean, hcont]
+  have hbel : ∀ q, 0 ≤ re35PessBel S μ q ∧ re35PessBel S μ q ≤ 1 := by
+    intro q
+    by_cases hq : q ∈ S
+    · rw [re35PessBel_mem hq]; exact h.2.2.1 q
+    · rw [re35PessBel_not_mem hq]; norm_num
+  have hmeas : Measurable (re35PessBel S μ) :=
+    measurable_const.add (Finset.measurable_sum _ fun p _ =>
+      measurable_const.mul (measurable_const.indicator (measurableSet_singleton p)))
+  have hprob : ∀ t, IsProbabilityMeasure (re35DiracMeas S σ t) := by
+    intro t
+    constructor
+    unfold re35DiracMeas
+    rw [Measure.finsetSum_apply]
+    simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul,
+      mul_one]
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun p _ => h.1 t p), h.2.1 t, ENNReal.ofReal_one]
+  have hBayes : re35DiracMeas S σ true =
+      (re35DiracMeas S σ true + re35DiracMeas S σ false).withDensity
+        (fun p => ENNReal.ofReal (re35PessBel S μ p)) := by
+    unfold re35DiracMeas
+    rw [withDensity_add_measure, re35_withDensity_finsetSum, re35_withDensity_finsetSum,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun p hp => ?_
+    rw [withDensity_smul_measure, withDensity_smul_measure, dirac_withDensity, smul_smul,
+      smul_smul, ← add_smul, re35PessBel_mem hp]
+    congr 1
+    rw [← ENNReal.ofReal_mul (h.1 true p), ← ENNReal.ofReal_mul (h.1 false p),
+      ← ENNReal.ofReal_add (mul_nonneg (h.1 true p) (h.2.2.1 p).1)
+        (mul_nonneg (h.1 false p) (h.2.2.1 p).1)]
+    congr 1
+    linear_combination -(h.2.2.2 p hp)
+  refine ⟨⟨⟨hprob, fun t => ?_, hmeas, hbel, hBayes⟩, fun t => ?_⟩, hmean⟩
+  · unfold re35DiracMeas
+    exact integrable_finsetSum_measure.2 (fun p _ =>
+      (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top)
+  · rw [ae_iff]
+    unfold re35DiracMeas
+    rw [Measure.finsetSum_apply]
+    refine Finset.sum_eq_zero fun p hp => ?_
+    rw [Measure.smul_apply, Measure.dirac_apply, smul_eq_mul]
+    rcases (h.1 t p).lt_or_eq with hσ | hσ
+    · have hP : ∀ q, re35MeasPay a b d cL cH δ (re35DiracMeas S σ) (re35PessBel S μ) t q
+          (re35PessBel S μ q) ≤
+          re35MeasPay a b d cL cH δ (re35DiracMeas S σ) (re35PessBel S μ) t p
+            (re35PessBel S μ p) := by
+        intro q
+        rw [hpay, hpay, re35PessBel_mem hp, re35MixPay_eq hb hd h, re35MixPay_eq hb hd h]
+        have hq' := hIC t p hp hσ q
+        have hmon : re35R a b d cL cH δ (re35MixMean S σ) t q
+            (saiExpCost (re35PessBel S μ q) cL cH) ≤
+            re35R a b d cL cH δ (re35MixMean S σ) t q (saiExpCost (μ q) cL cH) := by
+          by_cases hq : q ∈ S
+          · rw [re35PessBel_mem hq]
+          · rw [re35PessBel_not_mem hq, re35ExpCost_one]
+            exact re35R_mono hb hd hc.le hδ hm _ t q le_rfl
+              (re35ExpCost_mem hc.le (h.2.2.1 q).1 (h.2.2.1 q).2).1
+        linarith
+      rw [Set.indicator_of_notMem (by simp only [Set.mem_ofPred_eq, not_not]; exact hP),
+        mul_zero]
+    · rw [← hσ, ENNReal.ofReal_zero, zero_mul]
+
+end TIO.InformationStrategicBehavior
+
 set_option linter.style.longLine false
 #print axioms TIO.InformationStrategicBehavior.saiProfit
 #print axioms TIO.InformationStrategicBehavior.saiBR
@@ -11226,3 +13008,78 @@ set_option linter.style.longLine false
 #print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_hybrid_instance
 #print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_intuitive_instance
 #print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_intuitive_counter
+#print axioms TIO.InformationStrategicBehavior.re35_shared_psi_X
+#print axioms TIO.InformationStrategicBehavior.re35_low_indiff_X
+#print axioms TIO.InformationStrategicBehavior.re35_shared_pair
+#print axioms TIO.InformationStrategicBehavior.re35_three_shared
+#print axioms TIO.InformationStrategicBehavior.re35_three_equidist
+#print axioms TIO.InformationStrategicBehavior.re35_set_le_two
+#print axioms TIO.InformationStrategicBehavior.re35_set_le_one
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_shared_le_two
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_high_only_le_two
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_support_card
+#print axioms TIO.InformationStrategicBehavior.IsRE35Hybrid
+#print axioms TIO.InformationStrategicBehavior.re35GL
+#print axioms TIO.InformationStrategicBehavior.re35GH
+#print axioms TIO.InformationStrategicBehavior.re35HybEL
+#print axioms TIO.InformationStrategicBehavior.re35HybHO
+#print axioms TIO.InformationStrategicBehavior.RE35HybCond
+#print axioms TIO.InformationStrategicBehavior.re35R_offsets
+#print axioms TIO.InformationStrategicBehavior.re35G_strict_mono
+#print axioms TIO.InformationStrategicBehavior.re35Hyb_shared_bounds
+#print axioms TIO.InformationStrategicBehavior.re35Hyb_EL_of
+#print axioms TIO.InformationStrategicBehavior.re35Hyb_HO_of
+#print axioms TIO.InformationStrategicBehavior.re35Hybrid_necessary
+#print axioms TIO.InformationStrategicBehavior.re35Hyb3Sigma
+#print axioms TIO.InformationStrategicBehavior.re35Hyb3Bel
+#print axioms TIO.InformationStrategicBehavior.re35_hyb3_pbe
+#print axioms TIO.InformationStrategicBehavior.re35_hyb_build
+#print axioms TIO.InformationStrategicBehavior.re35Hybrid_sufficient
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_hybrid_iff
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_no_shared
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_hybrid_exists_instance
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_no_hybrid_instance
+#print axioms TIO.InformationStrategicBehavior.IsRE35AsymPBE
+#print axioms TIO.InformationStrategicBehavior.isRE35MixPBE_iff_asym
+#print axioms TIO.InformationStrategicBehavior.RE35RedEq
+#print axioms TIO.InformationStrategicBehavior.isRE35MixPBE_iff_redEq
+#print axioms TIO.InformationStrategicBehavior.isRE35AsymPBE_iff
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_indiff
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_dev_bound
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_sorting
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_low_only
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_high_only
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_shared_le_two
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_pool_iff
+#print axioms TIO.InformationStrategicBehavior.re35SepSigma
+#print axioms TIO.InformationStrategicBehavior.re35SepBel
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_sep_iff
+#print axioms TIO.InformationStrategicBehavior.re35RedEq_shift
+#print axioms TIO.InformationStrategicBehavior.re35_asym_means
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_asym_instance
+#print axioms TIO.InformationStrategicBehavior.RE35MeasProfile
+#print axioms TIO.InformationStrategicBehavior.re35MeasMean
+#print axioms TIO.InformationStrategicBehavior.re35MeasCont
+#print axioms TIO.InformationStrategicBehavior.re35MeasVar
+#print axioms TIO.InformationStrategicBehavior.re35MeasPay
+#print axioms TIO.InformationStrategicBehavior.IsRE35MeasPBE
+#print axioms TIO.InformationStrategicBehavior.re35Meas_integrable
+#print axioms TIO.InformationStrategicBehavior.re35Meas_integral_poly
+#print axioms TIO.InformationStrategicBehavior.re35Meas_mu_sum
+#print axioms TIO.InformationStrategicBehavior.re35Meas_expCost_sum
+#print axioms TIO.InformationStrategicBehavior.re35MeasCont_eq
+#print axioms TIO.InformationStrategicBehavior.re35MeasPay_eq
+#print axioms TIO.InformationStrategicBehavior.isRE35MeasPBE_iff
+#print axioms TIO.InformationStrategicBehavior.re35Meas_null_high
+#print axioms TIO.InformationStrategicBehavior.re35Meas_null_low
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_measure_finite
+#print axioms TIO.InformationStrategicBehavior.re35Meas_integral_finset
+#print axioms TIO.InformationStrategicBehavior.re35G_continuous_belief
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_measure_to_finite
+#print axioms TIO.InformationStrategicBehavior.re35DiracMeas
+#print axioms TIO.InformationStrategicBehavior.re35PessBel
+#print axioms TIO.InformationStrategicBehavior.re35PessBel_mem
+#print axioms TIO.InformationStrategicBehavior.re35PessBel_not_mem
+#print axioms TIO.InformationStrategicBehavior.re35DiracMeas_integral
+#print axioms TIO.InformationStrategicBehavior.re35_withDensity_finsetSum
+#print axioms TIO.InformationStrategicBehavior.review_exercise_35_ii_finite_to_measure
