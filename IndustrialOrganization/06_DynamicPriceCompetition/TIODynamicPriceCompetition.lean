@@ -16,3 +16,4 @@ import TIODynamicPriceCompetition.FolkTheorems
 import TIODynamicPriceCompetition.GreenPorterLimit
 import TIODynamicPriceCompetition.GreenPorterGaussian
 import TIODynamicPriceCompetition.GreenPorterFullSupport
+import TIODynamicPriceCompetition.MarketSharingRationing

@@ -12,7 +12,7 @@ Table 6.1, the Edgeworth cycle, profit bounds and the renegotiation-proof equili
 §6.7.2); reputation in the finitely repeated prisoner's dilemma (§6.5); secret price cuts
 (Green-Porter) with price and quantity competition (§6.7.1); and folk theorems (§6.7.3), with
 every in-text exercise (6.1-6.11). No Review Exercise has `[6]` as its first tag. The audit
-passed **530 theorems and 721 declarations across 13 modules**. Verbal, graphical and
+passed **534 theorems and 726 declarations across 14 modules**. Verbal, graphical and
 cited items are listed in the [source map](docs/source-map.md); departures and book errors are
 in [corrections](docs/corrections.md). OPEN: results Tirole only cites (Brock-Scheinkman, Abreu, Bernheim-Whinston, Maskin et al., Fudenberg-Levine-Maskin, Abreu-Pearce-Stacchetti, Maskin-Tirole's focal-price set, uniqueness and the value of excess capacity, Aumann-Shapley, Rubinstein, Fudenberg-Maskin, Benoit-Krishna, Fudenberg-Levine), finitely many descending auctions (footnote 44) and the tit-for-tat equilibrium claim of §6.5.2. Exercise 6.9(iii) is settled. Both "q⁺ > qᵐ" and "q⁺ → qᵐ as the noise vanishes" are false for the program of (ii) under uniform noise (optimal outputs tend to 1/6, not qᵐ; monopoly output is sustained at a kink trigger instead), and both are true for every full-support noise with a positive differentiable density, including Gaussian noise. In that class every optimum has q⁺ > qᵐ for small noise, near-optimal outputs and values converge to monopoly, and an optimum exists under the tail condition zφ(z) → 0.
 
@@ -28,6 +28,7 @@ principle) and Tirole Chapter 1 (`TIOMonopoly`: monopoly pricing). See
 | --- | ---: | --- |
 | [StaticApproaches](TIODynamicPriceCompetition/StaticApproaches.lean) | 27 | Chapter introduction, §6.1-§6.2: kinked conjecture, kinked demand curve (Figures 6.1-6.2), cost changes, conjectural variations and footnote 11 |
 | [MarketSharing](TIODynamicPriceCompetition/MarketSharing.lean) | 57 | §6.1.3: Exercise 6.1 (6.1), efficient market sharing with asymmetric costs, convex Pareto frontier, Figure 6.7 |
+| [MarketSharingRationing](TIODynamicPriceCompetition/MarketSharingRationing.lean) | 4 | §6.1.3: Exercise 6.1, rationed consumers buy from the other firm, rationing rules at a common price, the lump-sum transfer |
 | [Supergame](TIODynamicPriceCompetition/Supergame.lean) | 35 | §6.3.1: repeated Bertrand, finite horizon, trigger strategies, footnotes 13-14, the folk theorem for this game, Figure 6.3, Exercises 6.2-6.3 |
 | [SupergameApplications](TIODynamicPriceCompetition/SupergameApplications.lean) | 38 | §6.3.2.1-§6.3.2.3: n firms, two-period detection lag, Rotemberg-Saloner (6.2)-(6.7'), footnotes 17-18, Exercise 6.4 |
 | [MultimarketContact](TIODynamicPriceCompetition/MultimarketContact.lean) | 51 | §6.3.2.4-§6.3.4: Exercise 6.5, footnotes 21 and 54, multimarket contact (6.8)-(6.9), Exercise 6.6, random horizon |

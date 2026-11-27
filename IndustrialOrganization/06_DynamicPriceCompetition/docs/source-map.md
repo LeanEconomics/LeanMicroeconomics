@@ -49,8 +49,8 @@ or cited); OPEN items state what is missing; departures and book errors are in
 | Source | Claim | Lean |
 | --- | --- | --- |
 | p. 242, Exercise 6.1 | Model: costs `c₁ < c₂`, monopoly price `pᵐ(c)`, market-sharing allocation `(p, s₁, s₂)`, `qᵢ = sᵢD(p)`, target `Π̄² ∈ [0, Πᵐ(c₂)]`; concavity of `(p − c)D(p)` | `MsAlloc`, `msProfit`, `IsMsFeasible`, `IsMsEfficient`, `MsSetting`; instances `msSetting_linear`, `msSetting_linear_drastic` |
-| p. 242, Exercise 6.1 | With side payments: firm 1 produces all at `pᵐ(c₁)`, maximising industry profit; lump-sum transfer divides the pie | `exercise_6_1_contract` (transfer: verbal) |
-| p. 242, Exercise 6.1 | If `sᵢ < 1/2`, consumers rationed at firm `i` buy from `j` | verbal |
+| p. 242, Exercise 6.1 | With side payments: firm 1 produces all at `pᵐ(c₁)`, maximising industry profit; lump-sum transfer divides the pie | `exercise_6_1_contract`; transfer: `exercise_6_1_transfer` (every division of `Πᵐ(c₁)` is attained by a lump-sum transfer, and the transfer `t = Π²(x)` weakly Pareto-dominates every market-sharing allocation `x`) |
+| p. 242, Exercise 6.1 | If `sᵢ < 1/2`, consumers rationed at firm `i` buy from `j` | `msRationedAt`, `ms_rationing_consistent` (with consumers split equally at the common price, the consumers rationed at `i` plus `j`'s own visitors fill `j`'s quota exactly, `j` rations nobody, all demand is served), `ms_rationing_needed` (without redirection `j` cannot sell its quota and demand goes unserved), `ms_rationing_residual` (`j`'s residual demand under efficient or proportional rationing is `sⱼD(p)`); corrections item 80 |
 | p. 242, (6.1) | Efficient allocation: max `Π¹` s.t. `Π² ≥ Π̄²`, `s₁ + s₂ = 1`; substituting `s₁` gives `max_p Φ₁(p)(1 − Π̄²/Φ₂(p))` (p. 271) | `eq_6_1`, `msObjective`, `ms_feasible_bound`, `ms_feasible_of` |
 | p. 242, Exercise 6.1 (i) | Objective quasi-concave; an optimum exists (p. 271) | `exercise_6_1_i` (concave, hence quasi-concave), `exercise_6_1_i_exists` |
 | p. 242, Exercise 6.1 (i) | First-order condition `Φ₁'(1 − Π̄²/Φ₂) + Φ₁Π̄²Φ₂'/Φ₂² = 0` (p. 271) | `ms_objective_hasDerivAt`, `exercise_6_1_i_foc` |

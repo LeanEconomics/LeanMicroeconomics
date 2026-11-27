@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-27T02:24:49.560430+00:00",
-  "theorems": 530,
+  "checked_at_utc": "2026-11-27T05:35:18.606636+00:00",
+  "theorems": 534,
   "module_theorems": {
     "TIODynamicPriceCompetition/StaticApproaches.lean": 27,
     "TIODynamicPriceCompetition/MarketSharing.lean": 57,
@@ -14,9 +14,10 @@
     "TIODynamicPriceCompetition/FolkTheorems.lean": 28,
     "TIODynamicPriceCompetition/GreenPorterLimit.lean": 31,
     "TIODynamicPriceCompetition/GreenPorterGaussian.lean": 24,
-    "TIODynamicPriceCompetition/GreenPorterFullSupport.lean": 28
+    "TIODynamicPriceCompetition/GreenPorterFullSupport.lean": 28,
+    "TIODynamicPriceCompetition/MarketSharingRationing.lean": 4
   },
-  "audited_declarations": 721,
+  "audited_declarations": 726,
   "declarations": [
     {
       "name": "TIO.DynamicPriceCompetition.saIndustryProfit",
@@ -3622,6 +3623,31 @@
       "name": "TIO.DynamicPriceCompetition.gp_unif_not_fullsupport",
       "kind": "theorem",
       "module": "TIODynamicPriceCompetition/GreenPorterFullSupport.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.msRationedAt",
+      "kind": "def",
+      "module": "TIODynamicPriceCompetition/MarketSharingRationing.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.ms_rationing_consistent",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/MarketSharingRationing.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.ms_rationing_needed",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/MarketSharingRationing.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.ms_rationing_residual",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/MarketSharingRationing.lean"
+    },
+    {
+      "name": "TIO.DynamicPriceCompetition.exercise_6_1_transfer",
+      "kind": "theorem",
+      "module": "TIODynamicPriceCompetition/MarketSharingRationing.lean"
     }
   ],
   "full_build": "passed",
@@ -7178,6 +7204,31 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.msRationedAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.ms_rationing_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.ms_rationing_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.ms_rationing_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TIO.DynamicPriceCompetition.exercise_6_1_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -7194,15 +7245,16 @@
     "TIODynamicPriceCompetition/GreenPorterLimit.lean": "69aaa7ff9890c17d3df7ccfc3e5d11d9739fa36c7031ac72e2ce78ce993a67d4",
     "TIODynamicPriceCompetition/GreenPorterGaussian.lean": "d54a3535026152bf0d3f8a2cd9780e205b6fb91f9122da36f20121f164d5f468",
     "TIODynamicPriceCompetition/GreenPorterFullSupport.lean": "95d0d0b068c7817e6ff87333f1b7ee67a519dad5f9a52372fb20bcb507e8820e",
-    "TIODynamicPriceCompetition.lean": "2c0a63b4d0760cdb1570deab19cef45d7d781309fc946a43d6aa1983dac37c2b",
+    "TIODynamicPriceCompetition/MarketSharingRationing.lean": "477addda0e14a340c59ba521d9388a96170b43063cc01f6401f57f16b5d2e00e",
+    "TIODynamicPriceCompetition.lean": "eb61c3f4cf4796c13e0f380c3ca0da596fa2abbdd8fecba0b5f4dba478efab99",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "727944756800dc0d79e7baf680bf204bee0841289951f1c393ae3aaba256d46a",
     "lake-manifest.json": "f97ccc8b58c2325c2d0b8b59bee018ce9e96f6694bf826543b20d523d9f3f552",
-    "proof-manifest.json": "7d25a54dd258fbebcfcb5ab5f1970a3e9d66949c89fe3589ef9cf88d6b212879",
+    "proof-manifest.json": "1e50e78255cc2e385c30a6a6a20a7764d22266e265ff99213de0f4b5f1ee0c9e",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "0dc797268af5e263abce739f166ec7f23d69fa5a1d5ac3190fb07498af6995e3",
+  "fresh_audit_sha256": "c0985a7d39df8898924e6da764f5a35e67befbc26ca36be1db2ae5aaf9323498",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Tirole Chapter 6, Dynamic Price Competition and Tacit Collusion",
   "source": "Jean Tirole, The Theory of Industrial Organization (MIT Press, 1988), Chapter 6. Exact scope: docs/source-map.md."
