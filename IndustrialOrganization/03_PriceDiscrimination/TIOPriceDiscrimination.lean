@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import TIOPriceDiscrimination.PerfectDiscrimination
+import TIOPriceDiscrimination.ThirdDegree
+import TIOPriceDiscrimination.SpatialVertical
+import TIOPriceDiscrimination.TwoTypeModel
+import TIOPriceDiscrimination.TwoPartTariff
+import TIOPriceDiscrimination.TieIn
+import TIOPriceDiscrimination.NonlinearTwoType
+import TIOPriceDiscrimination.QualityDiscrimination
+import TIOPriceDiscrimination.NonlinearContinuum
+import TIOPriceDiscrimination.NonlinearTariffShape
+import TIOPriceDiscrimination.Bundling
+import TIOPriceDiscrimination.InsuranceScreening
+import TIOPriceDiscrimination.ReviewExercises

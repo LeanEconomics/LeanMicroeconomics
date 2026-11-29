@@ -82,6 +82,36 @@ Mathlib pin above. Each chapter audits only its own modules.
 
 MWG Chapters 1–23 are implemented.
 
+## Tirole, *The Theory of Industrial Organization*
+
+A third programme formalizes Jean Tirole, *The Theory of Industrial Organization* (MIT
+Press, 1988), chapter by chapter in book order, under `IndustrialOrganization/`. The
+[proposal](PROPOSAL-IndustrialOrganization.md) gives the chapter plan and decisions. Each
+chapter is an independent Lean/Mathlib project `IndustrialOrganization/NN_Project/`
+(`00` is the theory of the firm), with Lake library `TIO<Project>` and namespace
+`TIO.<Project>`. Tirole derives most results inside worked models rather than numbered
+propositions, so each chapter states the models' claims as theorems, together with every
+in-text exercise and the review exercises tagged with that chapter. Like MWG, Tirole
+chapters depend on earlier Kreps and MWG chapters through Lake requirements rather than
+copying them, and each audits only its own modules.
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
+| [IndustrialOrganization/00_TheoryOfTheFirm](IndustrialOrganization/00_TheoryOfTheFirm/README.md) | 0. The Theory of the Firm | 175 theorems / 242 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/00_TheoryOfTheFirm/README.md) |
+| [IndustrialOrganization/01_Monopoly](IndustrialOrganization/01_Monopoly/README.md) | 1. Monopoly | 202 theorems / 284 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/01_Monopoly/README.md) |
+| [IndustrialOrganization/02_ProductSelection](IndustrialOrganization/02_ProductSelection/README.md) | 2. Product Selection, Quality, and Advertising | 169 theorems / 301 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/02_ProductSelection/README.md) |
+| [IndustrialOrganization/03_PriceDiscrimination](IndustrialOrganization/03_PriceDiscrimination/README.md) | 3. Price Discrimination | 442 theorems / 630 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/03_PriceDiscrimination/README.md) |
+| [IndustrialOrganization/04_VerticalControl](IndustrialOrganization/04_VerticalControl/README.md) | 4. Vertical Control | 350 theorems / 512 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/04_VerticalControl/README.md) |
+| [IndustrialOrganization/05_ShortRunPriceCompetition](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) | 5. Short-Run Price Competition | 593 theorems / 754 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/05_ShortRunPriceCompetition/README.md) |
+| [IndustrialOrganization/06_DynamicPriceCompetition](IndustrialOrganization/06_DynamicPriceCompetition/README.md) | 6. Dynamic Price Competition and Tacit Collusion | 534 theorems / 726 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/06_DynamicPriceCompetition/README.md) |
+| [IndustrialOrganization/07_ProductDifferentiation](IndustrialOrganization/07_ProductDifferentiation/README.md) | 7. Product Differentiation: Price Competition and Non-Price Competition | 375 theorems / 473 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/07_ProductDifferentiation/README.md) |
+| [IndustrialOrganization/08_EntryAccommodationExit](IndustrialOrganization/08_EntryAccommodationExit/README.md) | 8. Entry, Accommodation, and Exit | 551 theorems / 813 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/08_EntryAccommodationExit/README.md) |
+| [IndustrialOrganization/09_InformationStrategicBehavior](IndustrialOrganization/09_InformationStrategicBehavior/README.md) | 9. Information and Strategic Behavior: Reputation, Limit Pricing, and Predation | 538 theorems / 863 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/09_InformationStrategicBehavior/README.md) |
+| [IndustrialOrganization/10_ResearchDevelopment](IndustrialOrganization/10_ResearchDevelopment/README.md) | 10. Research and Development and the Adoption of New Technologies | 317 theorems / 467 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/10_ResearchDevelopment/README.md) |
+| [IndustrialOrganization/11_GameTheoryManual](IndustrialOrganization/11_GameTheoryManual/README.md) | 11. Noncooperative Game Theory: A User's Manual | 786 theorems / 1288 declarations; fresh audit passed | [Chapter overview](IndustrialOrganization/11_GameTheoryManual/README.md) |
+
+Tirole Chapters 0–11 are implemented.
+
 ## Build and verify
 
 From an implemented chapter directory:
