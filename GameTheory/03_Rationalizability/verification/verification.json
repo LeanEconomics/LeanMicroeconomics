@@ -1,0 +1,4000 @@
+{
+  "checked_at_utc": "2026-12-02T12:31:00.145760+00:00",
+  "theorems": 281,
+  "module_theorems": {
+    "ORRationalizability/Rationalizable.lean": 45,
+    "ORRationalizability/Dominance.lean": 36,
+    "ORRationalizability/IteratedStrict.lean": 32,
+    "ORRationalizability/CorrelatedVsIndependent.lean": 20,
+    "ORRationalizability/FiniteExamples.lean": 30,
+    "ORRationalizability/InfiniteExamples.lean": 21,
+    "ORRationalizability/WeakDominance.lean": 44,
+    "ORRationalizability/WeakDominanceExercises.lean": 35,
+    "ORRationalizability/NonExpectedUtility.lean": 10,
+    "ORRationalizability/CournotMeasure.lean": 8
+  },
+  "audited_declarations": 402,
+  "declarations": [
+    {
+      "name": "OR.Rationalizability.Belief",
+      "kind": "abbrev",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefValue",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBRToBelief",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.othersSet",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.othersSet_mono",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_b",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefValue_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.summable_beliefValue",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefValue_eq_sum",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsRationalizingFamily",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsRationalizable",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.rationalizableSet",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_55_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_i",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_i_iUnion",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.subset_rationalizableSet",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizingFamily_rationalizableSet",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_j",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy",
+      "kind": "structure",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy.mk",
+      "kind": "constructor",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy.br_first",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy.supp_first",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy.br",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeakBeliefHierarchy.supp",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy",
+      "kind": "structure",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy.mk",
+      "kind": "constructor",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy.toIsWeakBeliefHierarchy",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy.first_self",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy.first_others",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBeliefHierarchy.later",
+      "kind": "projection",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsRationalizableHier",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_54_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.hierarchySets",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isBeliefHierarchy_hierarchySets",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizable_of_isWeakBeliefHierarchy",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizableHier_of_isRationalizable",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_56_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_e",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.zeroPayoffGame",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isBRToBelief_zeroPayoffGame",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_f",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_f_three",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_g",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_h",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.illustrationBelief",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.illustrationBelief_ne_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_h_disagree",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_h_no_A",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsProductBelief",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isProductBelief_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.support_subset_othersSet_iff_of_prod",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIndepRationalizingFamily",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsRationalizableIndep",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_p",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizable_of_isRationalizableIndep",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_b_correlated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isProductBelief_of_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_o",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.sum_profile_eq_sum_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.update_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.toFullBelief",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isBelief_toFullBelief",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefPayoff_pureMixed",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefPayoff_eq_sum_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefPayoff_toFullBelief",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.othersMarginal",
+      "kind": "def",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefPayoff_eq_beliefValue_othersMarginal",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isBRToBelief_iff_toFullBelief",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_isBRToBelief_iff_isBelief",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_isBRToBelief_iff_not_mixedStrictlyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedPayoff_marginal_eq_beliefPayoff",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.rationalizableConv_of_isRationalizable_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_a",
+      "kind": "theorem",
+      "module": "ORRationalizability/Rationalizable.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedValue",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedValue_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedValue_eq_sum",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.pmfToVec",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isMixedStrategy_pmfToVec",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.vecToPMF",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.vecToPMF_apply_toReal",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsNeverBestResponse",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_59_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_b",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_c",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsStrictlyDominated",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_59_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominated_of_lt",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedStrictlyDominated_pureMixed_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominated_iff_mixedStrictlyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_60_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_60_1_exists_belief",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isNeverBestResponse_of_isStrictlyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isRationalizable_of_isStrictlyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeaklyDominated",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_62_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsStrictlyDominated.isWeaklyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedWeaklyDominated_pureMixed_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isWeaklyDominated_iff_mixedWeaklyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeaklyDominatedBy",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_3_a",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_isWeaklyDominatedBy_iff_weaklyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_3_b",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsStrictlyDominatedIn",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWeaklyDominatedIn",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominatedIn_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isWeaklyDominatedIn_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsBRToBeliefIn",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isBRToBeliefIn_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.pmfComap",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.pmfComap_apply",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.map_apply_of_injective",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.support_map_subset_range",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.map_pmfComap",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.tsum_map_toReal_mul",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.restrictGame",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.othersVal",
+      "kind": "def",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.othersVal_injective",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.range_othersVal",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.restrictGame_payoff_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.beliefValue_restrictGame",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedValue_restrictGame",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_60_1_in",
+      "kind": "theorem",
+      "module": "ORRationalizability/Dominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAStep",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDATerminal",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain",
+      "kind": "structure",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain.mk",
+      "kind": "constructor",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain.start",
+      "kind": "projection",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain.step",
+      "kind": "projection",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain.terminal",
+      "kind": "projection",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.SurvivesIESDAFamily",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.SurvivesIESDA",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.definition_60_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIESDAChain.subset",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.subset_of_isIESDAChain",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizingFamily_of_isIESDAChain",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.proposition_61_2_family",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.proposition_61_2_set",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iesdaFullStep",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iesdaIter",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDAStep_iesdaFullStep",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_iesdaIter_succ_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_h",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_h_nonempty",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.survivesIESDA_rationalizableSet",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.rationalizableSet_nonempty",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.proposition_61_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_g",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.reflTransGen_iff_exists_chain",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominatedIn_iff_msd",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDAStep_iff_msdStep",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDATerminal_iff_msdTerminal",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.survivesIESDAFamily_iff_msd",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_o_rationalizableConv",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_o_two_players",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDATerminal_singleton",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bimatrix_payoff_combine_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bimatrix_payoff_combine_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bimatrix_mixedValue_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_zero_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_one_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61U\u2081",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61U\u2082",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61Game",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.sets2",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61Chain",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61Half",
+      "kind": "def",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig61Chain_three",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDAChain_fig61Chain",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.example_61_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_e",
+      "kind": "theorem",
+      "module": "ORRationalizability/IteratedStrict.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Actions",
+      "kind": "abbrev",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Table",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Game",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Prof",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Others",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Others_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Others_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58OthersEquiv",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58OthersEquiv_symm_apply",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Game_payoff_prof",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.update_fig58Prof_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.update_fig58Prof_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Game_payoff_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_beliefValue",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_sum_belief",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Z",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Diag",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58Diag_injective",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58CorrBelief",
+      "kind": "def",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_beliefValue_corr",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isBRToBelief_corr",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_br_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_br_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_br_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isRationalizable_M2",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_not_isBRToBelief_of_isProductBelief",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_not_isRationalizableIndep_M2",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_o_three_players_differ",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_o_three_players_exists",
+      "kind": "theorem",
+      "module": "ORRationalizability/CorrelatedVsIndependent.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizingFamily_of_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDATerminal_of_isRationalizingFamily",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.sum_filter_eq_sum_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizable_of_isObedient",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_56_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lemma_56_2_marginal",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_k",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.payoffTable_payoff_combine_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.payoffTable_payoff_combine_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.rationalizableSet_payoffTable_eq_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_l",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_m",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizingFamily_sets2",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_3_family",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exr563Chain",
+      "kind": "def",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIESDAChain_exr563Chain",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_3",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_3_iff_mwg",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_5_subset",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_5",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_5_one_player",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_5_printed_false",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isBRToBelief_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isBRToBelief_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_q",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_r",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_1_s",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_i",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isRationalizingFamily_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig58_isIESDATerminal_univ",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_j",
+      "kind": "theorem",
+      "module": "ORRationalizability/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.pmf_tsum_toReal",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.summable_pmf_toReal_mul",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.le_tsum_pmf",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.tsum_pmf_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.tsum_pmf_eq_of_support",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.UnitActions",
+      "kind": "abbrev",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_ne_fin_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56",
+      "kind": "def",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56Third",
+      "kind": "def",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56_payoff_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.tsum_pmf_cournot",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56_argmax",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56_br",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4_nash",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4_subset",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.location57",
+      "kind": "def",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.location57_payoff_combine",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_57_1_a",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_57_1_b",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsDistRationalizingFamily",
+      "kind": "def",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsDistRationalizable",
+      "kind": "def",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isRationalizable_of_isDistRationalizable",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.location57_descent",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_57_1_c",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_57_1_d",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_57_1_literal_vacuous",
+      "kind": "theorem",
+      "module": "ORRationalizability/InfiniteExamples.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAStep",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDATerminal",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain",
+      "kind": "structure",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain.mk",
+      "kind": "constructor",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain.start",
+      "kind": "projection",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain.step",
+      "kind": "projection",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain.terminal",
+      "kind": "projection",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.SurvivesIEWDAFamily",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.SurvivesIEWDA",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_3_d",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsIEWDAChain.subset",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaFullStep",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDAStep_iewdaFullStep",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaFullStep_eq_self",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDATerminal_of_succ_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDAChain_iewdaIter",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_add_of_succ_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_eq_of_succ_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_iewdaIter_succ_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_survivesIEWDA",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isWeaklyDominatedIn_of_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.sum_toReal_pmf",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedValue_le_of_support",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_of_forall_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_of_unique_best",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDATerminal_singleton",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.dominantChain",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.survivesIEWDAFamily_iff_of_dominant",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.survivesIEWDA_iff_of_dominant",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.others_pp_mem_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.others_pp_mem_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isWeaklyDominatedIn_bimatrix_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isWeaklyDominatedIn_bimatrix_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_zero",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_zero_unique",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_one_unique",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.sets2_singleton",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig63U\u2081",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig63U\u2082",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig63Game",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig63ChainTL",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fig63ChainBR",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDAChain_fig63ChainTL",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDAChain_fig63ChainBR",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_3_e",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsDominanceSolvable",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isDominanceSolvable_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isDominanceSolvable_of_singleton",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.ex632U\u2081",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.ex632U\u2082",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.ex632Game",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_ex632Game_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_ex632Game_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.ex632ChainR",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isIEWDAChain_ex632ChainR",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_63_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsMixedWeaklyDominated",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.isMixedWeaklyDominated_pure_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedBeliefValue",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mixedBeliefValue_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_2",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_2_converse",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_2_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_2_action",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_2_needs_nonempty",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_3_g",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominance.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locCount_eq_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locRank_le_three",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locRank_alone",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locRank_same",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locVotes_two_of_lt",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locRank_half_vs",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridPos",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridHalf",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridPos_eq_half_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridProfile",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locGridGame",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locGridGame_payoff_le_iff",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exists_other_fin_two",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridProfile_combine_self",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridProfile_combine_ne",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locGridGame_rank_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locGridGame_rank_lt",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_63_1",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_63_1_position",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.gridProfileForced",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.locGridGameForced",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_63_1_forced",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btGame",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.fin_two_rev_ne",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btGame_payoff_const",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bt_others_eq",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bt_weaklyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.bt_not_weaklyDominated",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_le_51",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_lt_51",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_lt_succ",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_lt_100",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_top_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btNat_top_lt",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btSet",
+      "kind": "def",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_btGame_one",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.mem_btSet_mk",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaFullStep_btSet",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_btGame",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.btSet_51",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.iewdaIter_btGame_fixed",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_1_a",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_64_1_b",
+      "kind": "theorem",
+      "module": "ORRationalizability/WeakDominanceExercises.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstOutcomeValue",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstOutcomeValue_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.le_worstOutcomeValue",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstOutcomeValue_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lotteryExpectedUtility",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.lotteryExpectedUtility_pure",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim42fU\u2081",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim42fU\u2082",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim42fGame",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstBeliefValue",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstMixedValue",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWorstCaseNeverBestResponse",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsWorstCaseStrictlyDominated",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstBeliefValue_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.le_worstBeliefValue",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstMixedValue_le",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_f",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim42fHalf",
+      "kind": "def",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.claim_4_2_f_vNM",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.worstOutcomeValue_not_expectedUtility",
+      "kind": "theorem",
+      "module": "ORRationalizability/NonExpectedUtility.lean"
+    },
+    {
+      "name": "OR.Rationalizability.oppProfile2",
+      "kind": "def",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.measureBeliefValue2",
+      "kind": "def",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsMeasureRationalizingFamily2",
+      "kind": "def",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.IsMeasureRationalizable2",
+      "kind": "def",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.integrable_unitActions_coe",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.integral_unitActions_mem",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56_measureBeliefValue",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56_measure_br",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4_measure_subset",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.cournot56Third_isMeasureRationalizable2",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4_measure",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    },
+    {
+      "name": "OR.Rationalizability.exercise_56_4_measure_eq_rationalizableSet",
+      "kind": "theorem",
+      "module": "ORRationalizability/CournotMeasure.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.Rationalizability.Belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBRToBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.othersSet": [],
+    "OR.Rationalizability.othersSet_mono": [],
+    "OR.Rationalizability.claim_4_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefValue_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.summable_beliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefValue_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsRationalizingFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.rationalizableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_55_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_i_iUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.subset_rationalizableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizingFamily_rationalizableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy.br_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy.supp_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy.br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeakBeliefHierarchy.supp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy.toIsWeakBeliefHierarchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy.first_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy.first_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBeliefHierarchy.later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsRationalizableHier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_54_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.hierarchySets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isBeliefHierarchy_hierarchySets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizable_of_isWeakBeliefHierarchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizableHier_of_isRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_56_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.zeroPayoffGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isBRToBelief_zeroPayoffGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_f_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.illustrationBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.illustrationBelief_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_h_disagree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_h_no_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsProductBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isProductBelief_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.support_subset_othersSet_iff_of_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIndepRationalizingFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsRationalizableIndep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizable_of_isRationalizableIndep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_b_correlated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isProductBelief_of_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.sum_profile_eq_sum_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.update_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.toFullBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isBelief_toFullBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefPayoff_pureMixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefPayoff_eq_sum_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefPayoff_toFullBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.othersMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefPayoff_eq_beliefValue_othersMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isBRToBelief_iff_toFullBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_isBRToBelief_iff_isBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_isBRToBelief_iff_not_mixedStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedPayoff_marginal_eq_beliefPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.rationalizableConv_of_isRationalizable_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedValue_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedValue_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.pmfToVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isMixedStrategy_pmfToVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.vecToPMF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.vecToPMF_apply_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsNeverBestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_59_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_59_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominated_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedStrictlyDominated_pureMixed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominated_iff_mixedStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_60_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_60_1_exists_belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isNeverBestResponse_of_isStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isRationalizable_of_isStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_62_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsStrictlyDominated.isWeaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedWeaklyDominated_pureMixed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isWeaklyDominated_iff_mixedWeaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeaklyDominatedBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_isWeaklyDominatedBy_iff_weaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsStrictlyDominatedIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWeaklyDominatedIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominatedIn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isWeaklyDominatedIn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsBRToBeliefIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isBRToBeliefIn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.pmfComap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.pmfComap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.map_apply_of_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.support_map_subset_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.map_pmfComap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.tsum_map_toReal_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.restrictGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.othersVal": [],
+    "OR.Rationalizability.othersVal_injective": [
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.range_othersVal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.restrictGame_payoff_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.beliefValue_restrictGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedValue_restrictGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_60_1_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDATerminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain.terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.SurvivesIESDAFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.SurvivesIESDA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.definition_60_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIESDAChain.subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.subset_of_isIESDAChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizingFamily_of_isIESDAChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.proposition_61_2_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.proposition_61_2_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iesdaFullStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iesdaIter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDAStep_iesdaFullStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_iesdaIter_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_h_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.survivesIESDA_rationalizableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.rationalizableSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.proposition_61_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.reflTransGen_iff_exists_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominatedIn_iff_msd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDAStep_iff_msdStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDATerminal_iff_msdTerminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.survivesIESDAFamily_iff_msd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_o_rationalizableConv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_o_two_players": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDATerminal_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bimatrix_payoff_combine_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bimatrix_payoff_combine_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bimatrix_mixedValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_zero_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isStrictlyDominatedIn_bimatrix_one_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig61U\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig61U\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig61Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.sets2": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig61Chain": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig61Half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig61Chain_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDAChain_fig61Chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.example_61_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Actions": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Prof": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Others": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Others_zero": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Others_one": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58OthersEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58OthersEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Game_payoff_prof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.update_fig58Prof_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.update_fig58Prof_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Game_payoff_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_beliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_sum_belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58Z": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Diag": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58Diag_injective": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig58CorrBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_beliefValue_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isBRToBelief_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_br_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_br_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_br_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isRationalizable_M2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_not_isBRToBelief_of_isProductBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_not_isRationalizableIndep_M2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_o_three_players_differ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_o_three_players_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizingFamily_of_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIESDATerminal_of_isRationalizingFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.sum_filter_eq_sum_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizable_of_isObedient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_56_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lemma_56_2_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.payoffTable_payoff_combine_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.payoffTable_payoff_combine_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.rationalizableSet_payoffTable_eq_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizingFamily_sets2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_3_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exr563Chain": [
+      "propext"
+    ],
+    "OR.Rationalizability.isIESDAChain_exr563Chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_3_iff_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_5_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_5_one_player": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isBRToBelief_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isBRToBelief_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_1_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isRationalizingFamily_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig58_isIESDATerminal_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.pmf_tsum_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.summable_pmf_toReal_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.le_tsum_pmf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.tsum_pmf_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.tsum_pmf_eq_of_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.UnitActions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_ne_fin_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56Third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56_payoff_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.tsum_pmf_cournot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.location57": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.location57_payoff_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_57_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_57_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsDistRationalizingFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsDistRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isRationalizable_of_isDistRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.location57_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_57_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_57_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_57_1_literal_vacuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDATerminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain.terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.SurvivesIEWDAFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.SurvivesIEWDA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsIEWDAChain.subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaFullStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIEWDAStep_iewdaFullStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaFullStep_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIEWDATerminal_of_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIEWDAChain_iewdaIter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_add_of_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_eq_of_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_iewdaIter_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_survivesIEWDA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isWeaklyDominatedIn_of_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.sum_toReal_pmf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedValue_le_of_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_of_forall_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_of_unique_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIEWDATerminal_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.dominantChain": [],
+    "OR.Rationalizability.survivesIEWDAFamily_iff_of_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.survivesIEWDA_iff_of_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.others_pp_mem_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.others_pp_mem_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isWeaklyDominatedIn_bimatrix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isWeaklyDominatedIn_bimatrix_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_zero_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.not_isWeaklyDominatedIn_bimatrix_one_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.sets2_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig63U\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig63U\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig63Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fig63ChainTL": [
+      "propext"
+    ],
+    "OR.Rationalizability.fig63ChainBR": [
+      "propext"
+    ],
+    "OR.Rationalizability.isIEWDAChain_fig63ChainTL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isIEWDAChain_fig63ChainBR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsDominanceSolvable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isDominanceSolvable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isDominanceSolvable_of_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.ex632U\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.ex632U\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.ex632Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_ex632Game_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_ex632Game_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.ex632ChainR": [
+      "propext"
+    ],
+    "OR.Rationalizability.isIEWDAChain_ex632ChainR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_63_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsMixedWeaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.isMixedWeaklyDominated_pure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedBeliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mixedBeliefValue_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_2_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_2_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_2_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_2_needs_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locCount_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locRank_le_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locRank_alone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locRank_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locVotes_two_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locRank_half_vs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridHalf": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridPos_eq_half_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locGridGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locGridGame_payoff_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exists_other_fin_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridProfile_combine_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridProfile_combine_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locGridGame_rank_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locGridGame_rank_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_63_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_63_1_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.gridProfileForced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.locGridGameForced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_63_1_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat": [],
+    "OR.Rationalizability.btGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.fin_two_rev_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btGame_payoff_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bt_others_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bt_weaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.bt_not_weaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_le_51": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_lt_51": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_lt_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_lt_100": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_top_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btNat_top_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btSet": [],
+    "OR.Rationalizability.iewdaIter_btGame_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.mem_btSet_mk": [],
+    "OR.Rationalizability.iewdaFullStep_btSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_btGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.btSet_51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.iewdaIter_btGame_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_64_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstOutcomeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstOutcomeValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.le_worstOutcomeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstOutcomeValue_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lotteryExpectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.lotteryExpectedUtility_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim42fU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim42fU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim42fGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstBeliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstMixedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWorstCaseNeverBestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsWorstCaseStrictlyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstBeliefValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.le_worstBeliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstMixedValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim42fHalf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.claim_4_2_f_vNM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.worstOutcomeValue_not_expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.oppProfile2": [],
+    "OR.Rationalizability.measureBeliefValue2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsMeasureRationalizingFamily2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.IsMeasureRationalizable2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.integrable_unitActions_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.integral_unitActions_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56_measureBeliefValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56_measure_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4_measure_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.cournot56Third_isMeasureRationalizable2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Rationalizability.exercise_56_4_measure_eq_rationalizableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORRationalizability/Rationalizable.lean": "285cc6f3c04fd87be662c30d0a4b61a4ac256145b2928784dd872775c78ce493",
+    "ORRationalizability/Dominance.lean": "374d97979794e5e7415929f7ba55be0766dbe65e07cd95fe770613a1358b58a8",
+    "ORRationalizability/IteratedStrict.lean": "49c0536942863afa1891668ee43479089495312ccd4ed463175aa88bed8e0a29",
+    "ORRationalizability/CorrelatedVsIndependent.lean": "0d9c49c4c1f7dc95e32b7b64fd032003905f317fff4a3fe49b67970ac391f47b",
+    "ORRationalizability/FiniteExamples.lean": "2693b7c02ae925154fb6fef86a46dbdcfafe4893e7094a704e6c22bf6f1227f3",
+    "ORRationalizability/InfiniteExamples.lean": "2ae50075abb9dcddde99153df2b52128d93ada8c92233d4074401eb793ece2ac",
+    "ORRationalizability/WeakDominance.lean": "b463a4de1219d4aa12c804f24060aafefe6f14607522e8074fb5e50d88d9b426",
+    "ORRationalizability/WeakDominanceExercises.lean": "13d515eaf211ea8e433b320d7bdce4096f162fc151523924f417d7f22609d4d2",
+    "ORRationalizability/NonExpectedUtility.lean": "b58b1f85eca85b9dcc7b539594ec5d4a609e583d3b1557b6a9809b3d8becc780",
+    "ORRationalizability/CournotMeasure.lean": "2c0431854045d1f8a32a45a1e8f2ff82f0160e7565e22de08d7da9ddfdb955e7",
+    "ORRationalizability.lean": "f4e10a913f2bf1c8cc2bcdeaf5aa7229542bbcaf2f48b695da7e6e0911651799",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "184f59f38f56dfe0cc10dcd199aa23c4eb624db0cf2b1dcce82a5f5e804b1fbf",
+    "lake-manifest.json": "448cb510dbeb4874b97edcd7d4a1ca6a579351a31bd3f284cdd2cca353ae6a4e",
+    "proof-manifest.json": "cb10c8db6265fc2df4ace7f8717684c5400a69a2a460881dde6c7af115d1d596",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "bad095e7d3c4b4f58b29358eaf32b7d719ea580ae07f2dd9abb50f0f1aaf147e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, Chapter 4: rationalizability and iterated elimination of strictly and weakly dominated actions.",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), Chapter 4. Exact scope: docs/source-map.md."
+}

@@ -127,8 +127,9 @@ requirements, bridging to their definitions rather than duplicating them.
 | --- | --- | --- | --- |
 | [GameTheory/01_StrategicGames](GameTheory/01_StrategicGames/README.md) | 1–2. Introduction; Nash Equilibrium | 413 theorems / 606 declarations; fresh audit passed | [Project overview](GameTheory/01_StrategicGames/README.md) |
 | [GameTheory/02_MixedCorrelatedEvolutionary](GameTheory/02_MixedCorrelatedEvolutionary/README.md) | 3. Mixed, Correlated, and Evolutionary Equilibrium | 397 theorems / 549 declarations; fresh audit passed | [Project overview](GameTheory/02_MixedCorrelatedEvolutionary/README.md) |
+| [GameTheory/03_Rationalizability](GameTheory/03_Rationalizability/README.md) | 4. Rationalizability and Iterated Elimination of Dominated Actions | 281 theorems / 402 declarations; fresh audit passed | [Project overview](GameTheory/03_Rationalizability/README.md) |
 
-Osborne and Rubinstein projects 01–02 are implemented.
+Osborne and Rubinstein projects 01–03 are implemented.
 
 ## Build and verify
 
