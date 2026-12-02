@@ -21,6 +21,10 @@ It also formalizes Tirole, *The Theory of Industrial Organization*, under
 [PROPOSAL-IndustrialOrganization.md](PROPOSAL-IndustrialOrganization.md). The MWG
 section applies to it, with the differences listed there.
 
+It also formalizes Osborne and Rubinstein, *A Course in Game Theory*, under `GameTheory/`;
+see the Osborne and Rubinstein section below and [PROPOSAL-GameTheory.md](PROPOSAL-GameTheory.md).
+The MWG section applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -143,6 +147,21 @@ Everything in the MWG section applies, with these differences:
   page is recorded as OPEN ("page not in source copy"), not reconstructed from other
   sources.
 - Cite as `Tirole, §5.3, p. 214` or `Tirole, Exercise 5.3, p. 216`.
+
+## Osborne and Rubinstein (`GameTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `GameTheory/NN_Project/` (`01`-`16`, the project plan is in the proposal).
+  The Lake package and library are `OR<Project>` and the namespace is `OR.<Project>`.
+- Osborne and Rubinstein number items by page. Declarations carry the book's number:
+  `proposition_20_3`, `lemma_33_2`, `definition_44_1`, `exercise_35_1` (subparts
+  `exercise_35_1_a`), `example_15_3`; an unnumbered claim is `claim_<section>_<letter>`
+  (`claim_2_4_a`). Docstrings cite the item and page: `**Proposition 20.3** (O&R, p. 20)`.
+- Preferences are the primitive where the book uses preference relations, with a bridge to
+  payoff representations; definitions shared with MWG are bridged, not duplicated.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- Cite as `O&R, Proposition 20.3, p. 20` or `O&R, Exercise 35.1, p. 35`.
 
 ## Attribution and reusable work
 

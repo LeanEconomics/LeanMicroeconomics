@@ -112,6 +112,22 @@ copying them, and each audits only its own modules.
 
 Tirole Chapters 0–11 are implemented.
 
+## Osborne and Rubinstein, *A Course in Game Theory*
+
+A fourth programme formalizes Martin J. Osborne and Ariel Rubinstein, *A Course in Game
+Theory* (MIT Press, 1994), under `GameTheory/`, in sixteen projects that follow the book's
+chapters in order. The [proposal](PROPOSAL-GameTheory.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project `GameTheory/NN_Project/`, with
+Lake library `OR<Project>` and namespace `OR.<Project>`. Declarations carry the book's own
+page-based numbers (`proposition_20_3`, `exercise_35_1`), and every exercise is formalised.
+Projects depend on MWG chapters, Tirole Chapter 11 and earlier projects through Lake
+requirements, bridging to their definitions rather than duplicating them.
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Osborne and Rubinstein project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:
