@@ -1,0 +1,5501 @@
+{
+  "checked_at_utc": "2026-12-02T10:48:34.659642+00:00",
+  "theorems": 397,
+  "module_theorems": {
+    "ORMixedCorrelatedEvolutionary/MixedExtension.lean": 51,
+    "ORMixedCorrelatedEvolutionary/FiniteExamples.lean": 35,
+    "ORMixedCorrelatedEvolutionary/AirStrike.lean": 24,
+    "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean": 29,
+    "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean": 40,
+    "ORMixedCorrelatedEvolutionary/Evolutionary.lean": 29,
+    "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean": 37,
+    "ORMixedCorrelatedEvolutionary/GuessAverage.lean": 19,
+    "ORMixedCorrelatedEvolutionary/InfiniteAction.lean": 38,
+    "ORMixedCorrelatedEvolutionary/Purification.lean": 27,
+    "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean": 60,
+    "ORMixedCorrelatedEvolutionary/Glicksberg.lean": 8
+  },
+  "audited_declarations": 549,
+  "declarations": [
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.MixedStrategy",
+      "kind": "abbrev",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.MixedProfile",
+      "kind": "abbrev",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.degenerate",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.degenerate_val",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.degenerate_apply_self",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.degenerate_injective",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedSupport",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mem_mixedSupport",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedSupport_eq_support",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedSupport_nonempty",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedSupport_degenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isEmpty_mixedStrategy",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.nonempty_mixedStrategy_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedVals",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedProfile_mixedVals",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedVals_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedVals_degenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedVals_mk",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.productLottery",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.productLottery_apply_toReal",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedExtGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.definition_32_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedExtGame_pref",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_degenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_degenerate_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.vnmPref",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedUtility_pure",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_d",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_update_eq_sum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsMixedNE",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.definition_32_3",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_isMixedNash",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNash_iff_isMixedNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_mixedExtensionGame",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_prof2_iff_mixedExt",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_e",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_e_subset",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_33_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_33_1_via_20_3",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_33_1_empty",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_33_1_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_33_1_printed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mem_bestResponse_mixedExtGame_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mem_bestResponse_mixedExtGame_iff_isBestResponse",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.degenerate_mem_bestResponse_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.lemma_33_2",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.lemma_33_2_pure",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.lemma_33_2_indifference",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_i",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsMixedNEBeliefs",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.definition_44_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_i",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_h",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_g_finite",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_notes_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/MixedExtension.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_degenerate_deviations",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixed_wsum_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.le_mixed_wsum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable_dev_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable_dev_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_payoffTable_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_of_isMixedNE_zeroSum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_payoffTable_zeroSum_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mix2",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mix2_apply_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_two_ext",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_two_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bosMixedNE",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_34_1_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedProfile_fin_two_eq_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_34_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_34_1_nondegenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bos_expectedPayoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bos_mixedNE_payoffs",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_l",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_l_two",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedExt_min_attained\u2081",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedExt_min_attained\u2082",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_m",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_m_zeroSum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.scMixU\u2081",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.scMixU\u2082",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.scMixPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.halfOneThree",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_n",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.guessU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.guessingRight",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformGuess",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformGuess_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_1_strictlyCompetitive",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.guessingRight_guarantee",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_1_value",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.matchingPennies_pay2",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.zeroTable",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_j",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_3",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_3_printed_false",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/FiniteExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_strictlyCompetitive",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_col",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_row",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_isMixedNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_value",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_low_q",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_low_p",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_mid_p",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_high_q",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_high_p",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeTheta",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeH",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeValue",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeLowA",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeLowB",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeHighA",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeHighB",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.forall_fin_three_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fin_three_funext_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_three_sum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeTheta_mul",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedStrategy_airStrikeLowB",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedStrategy_airStrikeLowA",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_a_value",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_c_value",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrikeValue_lt",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.airStrike_high_guarantee",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_36_2_b_value",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/AirStrike.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsInfoMeasurable",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.partition_exists_mem",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.partition_eq_of_mem",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsInfoMeasurable.comp",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure",
+      "kind": "structure",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.mk",
+      "kind": "constructor",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.prob",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.info",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isPartition",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.strategy",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.measurable",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcome",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.devPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.IsCE",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.update_outcome_self",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.devPayoff_self",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.definition_45_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsCEPayoffProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.comap",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_comap",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isCE_comap",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCEPayoffProfile_of_isCE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_d",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.mixture",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_mixture",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isCE_mixture",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_46_2",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_46_2_convex",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcomeDist",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcomeDist_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.sum_outcomeDist_mul",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_eq_sum_outcomeDist",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.marginal",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.canonical",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.canonical_prob",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.canonical_outcome",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.outcomeDist_canonical",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsObedient",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCE_canonical_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.obedient_outcomeDist",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_47_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_e",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.productDist",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.productDist_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.sum_filter_prod_mul",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_update_degenerate_eq_sum",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.proposition_45_3",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCEPayoffProfile_of_isMixedNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isPartitionOf_range_singleton",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_range_singleton",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isPartitionOf_univ",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_univ_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isPartitionOf_split12",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isPartitionOf_split01",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_split12_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_split01_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.payoff_payoffTable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCE_payoffTable_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coinStructure",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coinStructure_info",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coinStructure_isCE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coinStructure_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_46_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47U\u2081",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47U\u2082",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47_isMixedNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47_expectedPayoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_46_3_nash",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig47Structure",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_46_3_ce",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_46_3_outside",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.teamPrior",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.teamBayes",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.teamPlan",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_f",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_f_not_common",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_g_trivial",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsPartitionalInfo",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isPartitionalInfo_singleton",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.knowsEvent",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.iteratedKnows",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsCommonKnowledgeAt",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.condProbFin",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.condProbFin_tower",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_g_agreement",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_g",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCommonKnowledgeAt_univ",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_3_g_instance",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48Act",
+      "kind": "abbrev",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tuple3",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tuple3_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tuple3_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tuple3_two",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tuple3_eta",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48Payoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48_isNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48_isNE_tuple3_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_48_1_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48Strategy",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fig48Structure",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_48_1_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_48_1_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essPayoffTable",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essGame_eq_of_isPayoffRep",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essGame_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essGame_isNashEquilibrium_diag_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essGame_isSymmetricEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsESS",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.definition_49_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.definition_49_1_symmetric",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsESS.isNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMutantPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essIncumbentPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essSmallEps_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMutant_lt_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_d",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isESS_iff_invasion",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essNatU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_c_not_uniform",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_g",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_g_bestResponse",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essConst_noESS",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_h",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_left",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_right",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff_eq_sum_left",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff_eq_sum_right",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_e",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mixedExtGame_essPayoffTable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_essPayoffTable_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_essPayoffTable_symm_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_eq_of_mem_support",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_h_mixed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Evolutionary.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essFinTwo_ext_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essFinTwo_bounds",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essFinTwo_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveESSU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveESS_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveESS_dev",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveMixedESS",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveMixedESS_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essHawk_prob_hawk",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.essDove_prob_hawk",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.hawkDoveESS_symNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_i",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_ii",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_iii",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_iv",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_v",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.example_49_2_c_eq_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_f",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESSU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_degenerate_left",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_degenerate_right",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformGuess_three_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_uniform",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_uniform_degenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_uniform_symNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_pos_aux",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_full_aux",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_symNE_real",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_symNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_i",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_i_gamma_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_i_printed_false",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_j",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_degenerate_not_ess",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.rpsESS_noESS_real",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_k",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_4_k_gamma_gt_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_51_1_weak",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_51_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaNum",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaTot",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaDev",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaWinners",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaDev_eq_dist",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.mem_gtaWinners",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaPayoff_nonneg",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaPayoff_pos_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaPayoff_le_half",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaPayoff_eq_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaTot_eq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaNum_update_of_ne",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaTot_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gta_copy_wins",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gta_lower_gains",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gtaWeight",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gta_deviation_eq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_unique",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_isMixedNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_pure",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_one_player",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_printed_false",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_1_K_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/GuessAverage.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.MeasMixedProfile",
+      "kind": "abbrev",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.profileMeasure",
+      "kind": "abbrev",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measMixedExtGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsMeasMixedNE",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMeasMixedNE_iff_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.diracPM",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsBoundedMeasurablePayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ia_integrable_of_abs_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ia_pi_update_eq_map",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ia_integral_pi_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ia_integral_pi_update_dirac",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.profileMeasure_update",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev_eq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev_measurable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev_abs_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measPayoff_update_eq_integral",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measPayoff_eq_integral",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_j_core",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_j",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.natPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.natPayoff_bounded",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_f",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irWin",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irPayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2_payoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irUniform",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irUniformProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irWin_measurable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irWin_abs_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irWin_add_swap",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irWin_integrable_right",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.integral_irWin",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_abs_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_measurable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_integrable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coe_integrable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_volume",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_cross",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irW_self",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.irPayoff_bounded",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev_ir",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measDev_ir_uniform",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2_isMeasMixedNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2_payoff_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ir_eq_volume_of_bounds",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ir_ae_of_eqm",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2_unique",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_35_2_discontinuous",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/InfiniteAction.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.purif_sum_prod_comp",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.purif_mixedPayoff_update_smul_pure",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.purif_exists_profile",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.purif_productLottery_pos",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.purif_typeProb_pos",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.extendedGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_d",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.thirdMood",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.moodsProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bosMoodPlay",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bosMoodPlay_induces",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.perturbCube",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation",
+      "kind": "structure",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.mk",
+      "kind": "constructor",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.dist",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.isProbabilityMeasure_dist",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.ae_mem_cube",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile",
+      "kind": "structure",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile.mk",
+      "kind": "constructor",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile.act",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile.measurableSet_act",
+      "kind": "projection",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile.induced",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.PerturbedProfile.induced_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.perturbedForm",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.perturbedTypePayoff",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsPerturbedEq",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsStrictPerturbedEq",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsEveryTypeStrictPerturbedEq",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsApproachable",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.expectedPayoff_perturbedForm",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.abs_expected_perturbation_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_e",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_e_infinite",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exists_mem_perturbCube_of_ne_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tendsto_expectedPayoff_update_degenerate",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_g",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isMixedNE_of_isApproachable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsHarsanyiAdmissible",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.HarsanyiTheorems2And7",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.empiricalProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsFictitiousPlay",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.RobinsonTheorem",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.shapleyGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ShapleyNonConvergence",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpB",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpA",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpPlay",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fp_emp_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fp_emp_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpPlay_isFictitiousPlay",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpB_of_mem",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fp_card_add",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpB_odd_block",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpB_even_block",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fpA_lag",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fp_mem",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_notes_d",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Purification.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformPM",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb_of_le",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb_of_ge",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb_of_mem",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb_nonneg",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tailProb_le_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.half_le_tailProb",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformPM_apply",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isProbabilityMeasure_uniformPM",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformPM_singleton",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformPM_Ici",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.uniformPM_Ioi",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measure_sandwich_of_cutoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.pertDelta",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.pertDelta'",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurable_pertDelta",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurable_pertDelta'",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsDiffPerturbation",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gainOf",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fin_two_cases",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.perturbedForm_payoffTable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.perturbedTypePayoff_sub",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.cutoff_of_isPerturbedEq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.IsCutoffFixedPoint",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isCutoffFixedPoint_of_isPerturbedEq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.cutoffGap",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurable_cutoffGap",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.cutoffProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exists_strictEq_of_cutoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exists_strictEq_of_fixedPoint",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gammaSeq",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gammaSeq_pos",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gammaSeq_le_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.tendsto_gammaSeq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isApproachable_of_fixedPoints",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.fixedPoints_of_isApproachable",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.pertEmbed",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurable_pertEmbed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.pertDelta_pertEmbed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.pertEmbed_mem_perturbCube",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurableSet_perturbCube",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.diffPerturbation",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isDiffPerturbation_diffPerturbation",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ae_mem_Icc_uniformPM",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exr421Perturbation",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isDiffPerturbation_exr421",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.halfProfile",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.zeroTable_isMixedNE",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.zero_fixedPoint",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_c_eq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_c",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coordU",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coordGame",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gainOf_coord",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coordGame_isMixedNE_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.coord_fixedPoint_unique",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_b_eq",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_b",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gainOf_bos_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.gainOf_bos_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_bach",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_stravinsky",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_mixed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bosMixedNE_apply_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.bosMixedNE_apply_one",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_a",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_a_iff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.induced_pure_of_everyTypeStrict",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.exercise_42_1_a_every_type",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.shiftedLaw",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measurable_shift",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.shiftedLaw_Ici_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.shiftedLaw_zero",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.isProbabilityMeasure_shiftedLaw",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.ae_mem_Icc_shiftedLaw",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_2_h",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.glMix",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.integral_glMix",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.glEmbed",
+      "kind": "def",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.continuous_glEmbed",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.glEmbed_injective",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.glEmbed_glMix",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.measPayoff_update_glMix",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.continuous_measPayoff",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.glicksberg_compact",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    },
+    {
+      "name": "OR.MixedCorrelatedEvolutionary.claim_3_1_g",
+      "kind": "theorem",
+      "module": "ORMixedCorrelatedEvolutionary/Glicksberg.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.MixedCorrelatedEvolutionary.MixedStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.MixedProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.degenerate_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.degenerate_apply_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.degenerate_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mem_mixedSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedSupport_eq_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedSupport_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedSupport_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isEmpty_mixedStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.nonempty_mixedStrategy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedVals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedProfile_mixedVals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedVals_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedVals_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedVals_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.productLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.productLottery_apply_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedExtGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.definition_32_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedExtGame_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_degenerate_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.vnmPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedUtility_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_update_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.definition_32_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_isMixedNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNash_iff_isMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_mixedExtensionGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_prof2_iff_mixedExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_e_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_33_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_33_1_via_20_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_33_1_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_33_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_33_1_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mem_bestResponse_mixedExtGame_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mem_bestResponse_mixedExtGame_iff_isBestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.degenerate_mem_bestResponse_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.lemma_33_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.lemma_33_2_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.lemma_33_2_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsMixedNEBeliefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.definition_44_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_g_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_notes_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_iff_degenerate_deviations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixed_wsum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.le_mixed_wsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable_dev_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_payoffTable_dev_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_payoffTable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_of_isMixedNE_zeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_payoffTable_zeroSum_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mix2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mix2_apply_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_two_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_two_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bosMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_34_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedProfile_fin_two_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_34_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_34_1_nondegenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bos_expectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bos_mixedNE_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_l_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedExt_min_attained\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedExt_min_attained\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_m_zeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.scMixU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.scMixU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.scMixPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.halfOneThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.guessU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.guessingRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformGuess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformGuess_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_1_strictlyCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.guessingRight_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_1_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.matchingPennies_pay2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.zeroTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_strictlyCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_col": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_isMixedNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_low_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_low_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_mid_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_high_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_high_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeTheta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeLowA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeLowB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeHighA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeHighB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.forall_fin_three_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fin_three_funext_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedStrategy_fin_three_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeTheta_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedStrategy_airStrikeLowB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedStrategy_airStrikeLowA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_a_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_c_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrikeValue_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.airStrike_high_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_36_2_b_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsInfoMeasurable": [],
+    "OR.MixedCorrelatedEvolutionary.partition_exists_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.partition_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsInfoMeasurable.comp": [],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.devPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.IsCE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.update_outcome_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.devPayoff_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.definition_45_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsCEPayoffProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isCE_comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCEPayoffProfile_of_isCE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.isCE_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_46_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_46_2_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcomeDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.outcomeDist_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.sum_outcomeDist_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.payoff_eq_sum_outcomeDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.CorrelatedStructure.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.canonical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.canonical_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.canonical_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.outcomeDist_canonical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsObedient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCE_canonical_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.obedient_outcomeDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_47_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.productDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.productDist_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.sum_filter_prod_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_update_degenerate_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.proposition_45_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCEPayoffProfile_of_isMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isPartitionOf_range_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_range_singleton": [],
+    "OR.MixedCorrelatedEvolutionary.isPartitionOf_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_univ_iff": [],
+    "OR.MixedCorrelatedEvolutionary.isPartitionOf_split12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isPartitionOf_split01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_split12_iff": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isInfoMeasurable_split01_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.payoff_payoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCE_payoffTable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coinStructure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coinStructure_info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coinStructure_isCE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coinStructure_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_46_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47U\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47U\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47_isMixedNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47_expectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_46_3_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig47Structure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_46_3_ce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_46_3_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.teamPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.teamBayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.teamPlan": [],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_f_not_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_g_trivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsPartitionalInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isPartitionalInfo_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.knowsEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.iteratedKnows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsCommonKnowledgeAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.condProbFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.condProbFin_tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_g_agreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCommonKnowledgeAt_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_3_g_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48Act": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tuple3": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tuple3_zero": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tuple3_one": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tuple3_two": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tuple3_eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48Payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48_isNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48_isNE_tuple3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_48_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48Strategy": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fig48Structure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_48_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_48_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essPayoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essGame_eq_of_isPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essGame_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essGame_isNashEquilibrium_diag_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essGame_isSymmetricEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsESS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.definition_49_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.definition_49_1_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsESS.isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMutantPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essIncumbentPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essSmallEps_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMutant_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isESS_iff_invasion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essNatU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_c_not_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_g_bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essConst_noESS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff_eq_sum_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff_eq_sum_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mixedExtGame_essPayoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_essPayoffTable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_essPayoffTable_symm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essMixedPayoff_degenerate_eq_of_mem_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_h_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essFinTwo_ext_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essFinTwo_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essFinTwo_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveESSU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveESS_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveESS_dev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveMixedESS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveMixedESS_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essHawk_prob_hawk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.essDove_prob_hawk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.hawkDoveESS_symNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.example_49_2_c_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESSU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_degenerate_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_degenerate_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformGuess_three_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_payoff_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_uniform_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_uniform_symNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_pos_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_full_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_symNE_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_symNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_i_gamma_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_i_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_degenerate_not_ess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.rpsESS_noESS_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_4_k_gamma_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_51_1_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_51_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaNum": [],
+    "OR.MixedCorrelatedEvolutionary.gtaTot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaDev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaWinners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaDev_eq_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.mem_gtaWinners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaPayoff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaPayoff_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaPayoff_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaPayoff_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaTot_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaNum_update_of_ne": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaTot_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gta_copy_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gta_lower_gains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gtaWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gta_deviation_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_isMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_one_player": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_1_K_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.MeasMixedProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.profileMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measMixedExtGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsMeasMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMeasMixedNE_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.diracPM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsBoundedMeasurablePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ia_integrable_of_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ia_pi_update_eq_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ia_integral_pi_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ia_integral_pi_update_dirac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.profileMeasure_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measPayoff_update_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measPayoff_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_j_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.natPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.natPayoff_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irUniformProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irWin_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irWin_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irWin_add_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irWin_integrable_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.integral_irWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coe_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irW_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.irPayoff_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measDev_ir_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2_isMeasMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2_payoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ir_eq_volume_of_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ir_ae_of_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_35_2_discontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.purif_sum_prod_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.purif_mixedPayoff_update_smul_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.purif_exists_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.purif_productLottery_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.purif_typeProb_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.extendedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.thirdMood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.moodsProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bosMoodPlay": [
+      "propext"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bosMoodPlay_induces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.perturbCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.isProbabilityMeasure_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiPerturbation.ae_mem_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile.act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile.measurableSet_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile.induced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.PerturbedProfile.induced_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.perturbedForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.perturbedTypePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsPerturbedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsStrictPerturbedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsEveryTypeStrictPerturbedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsApproachable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.expectedPayoff_perturbedForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.abs_expected_perturbation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_e_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exists_mem_perturbCube_of_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tendsto_expectedPayoff_update_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isMixedNE_of_isApproachable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsHarsanyiAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.HarsanyiTheorems2And7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.empiricalProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsFictitiousPlay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.RobinsonTheorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.shapleyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ShapleyNonConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpPlay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fp_emp_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fp_emp_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpPlay_isFictitiousPlay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpB_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fp_card_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpB_odd_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpB_even_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fpA_lag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fp_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_notes_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformPM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tailProb_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.half_le_tailProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformPM_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isProbabilityMeasure_uniformPM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformPM_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformPM_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.uniformPM_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measure_sandwich_of_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.pertDelta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.pertDelta'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurable_pertDelta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurable_pertDelta'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsDiffPerturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gainOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fin_two_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.perturbedForm_payoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.perturbedTypePayoff_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.cutoff_of_isPerturbedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.IsCutoffFixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isCutoffFixedPoint_of_isPerturbedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.cutoffGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurable_cutoffGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.cutoffProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exists_strictEq_of_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exists_strictEq_of_fixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gammaSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gammaSeq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gammaSeq_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.tendsto_gammaSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isApproachable_of_fixedPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.fixedPoints_of_isApproachable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.pertEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurable_pertEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.pertDelta_pertEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.pertEmbed_mem_perturbCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurableSet_perturbCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.diffPerturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isDiffPerturbation_diffPerturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ae_mem_Icc_uniformPM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exr421Perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isDiffPerturbation_exr421": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.halfProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.zeroTable_isMixedNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.zero_fixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_c_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coordU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coordGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gainOf_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coordGame_isMixedNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.coord_fixedPoint_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_b_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gainOf_bos_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.gainOf_bos_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_bach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_stravinsky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bos_fixedPoint_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bosMixedNE_apply_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.bosMixedNE_apply_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_a_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.induced_pure_of_everyTypeStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.exercise_42_1_a_every_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.shiftedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measurable_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.shiftedLaw_Ici_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.shiftedLaw_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.isProbabilityMeasure_shiftedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.ae_mem_Icc_shiftedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.glMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.integral_glMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.glEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.continuous_glEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.glEmbed_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.glEmbed_glMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.measPayoff_update_glMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.continuous_measPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.glicksberg_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MixedCorrelatedEvolutionary.claim_3_1_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORMixedCorrelatedEvolutionary/MixedExtension.lean": "05bdd20cc9f614e46e8256fdfa095f5de8715ac47c2cf6a64c453cac8c8c9922",
+    "ORMixedCorrelatedEvolutionary/FiniteExamples.lean": "ac2ac175f8c254c1d6c0b2276af6672341c1146281bce37d7710438a7f889418",
+    "ORMixedCorrelatedEvolutionary/AirStrike.lean": "01c7378deb8a4d6fabfe9120c8b467b490356ffbef7234ed7b438ae4a7777789",
+    "ORMixedCorrelatedEvolutionary/CorrelatedEquilibrium.lean": "bf50415571543fa8444e4a81ac48f6b8bec1dc68860310cae41c47a635224ddb",
+    "ORMixedCorrelatedEvolutionary/CorrelatedExamples.lean": "221e1f956082a60b083a5dfeb6b63c901ff104966c6ec8bf3f2710d3d1fd6bb7",
+    "ORMixedCorrelatedEvolutionary/Evolutionary.lean": "87e20556db256d1e3085d2b06d14d1533e8924f2093d347a445b9fbbb6888572",
+    "ORMixedCorrelatedEvolutionary/EvolutionaryExamples.lean": "ef2b66fd7f195088dfa3be50d2a9624c79a1a74f0b82ff9b22bad92f4fd4b9cc",
+    "ORMixedCorrelatedEvolutionary/GuessAverage.lean": "73511e95adb2553b938e1668e4afde71d8542e477ac5fac9e3c1656f6d35f203",
+    "ORMixedCorrelatedEvolutionary/InfiniteAction.lean": "c1bf4f88b2e5a18b62b62acce35be27e402d1cfb81e0cea89a326e37c6a2cfe8",
+    "ORMixedCorrelatedEvolutionary/Purification.lean": "28fdb846fdadd3a89518b8d656e1d7fdfc200cdaf55d60a8cac52166df1ed03d",
+    "ORMixedCorrelatedEvolutionary/PerturbedExamples.lean": "0464a1e44a9b328155f7000948a013a89125bd1fd774146ca6e1eca1dc4c9ddc",
+    "ORMixedCorrelatedEvolutionary/Glicksberg.lean": "405cacb518b7f3c3378810c80be497f0578b190a5a01310db706815b566c162b",
+    "ORMixedCorrelatedEvolutionary.lean": "6cde730c64074bd35abd07741a90d7eb2f746ec94b2a0fb681ed37e4555ddc79",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "5f9744de497b152995cc5c929b5516b527bbabe30c8572526d2342aba0c9c536",
+    "lake-manifest.json": "9f597257fe31a89a8fd5d06fd37dddd2987b11d612df78dca9ff084a36b59ff9",
+    "proof-manifest.json": "f3e193011c9fcd6331f9a11c794eb8c3d1fc7b7fd3dc699230322e97fac35fc9",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "7e42a8bdc422f88f134c50f47cc41b34a25f20e4cc7b2a0a3e01d722664fb4fe",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, Chapter 3: mixed strategy Nash equilibrium and its interpretations, correlated equilibrium and evolutionarily stable strategies.",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), Chapter 3. Exact scope: docs/source-map.md."
+}

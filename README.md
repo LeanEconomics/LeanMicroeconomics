@@ -126,8 +126,9 @@ requirements, bridging to their definitions rather than duplicating them.
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
 | [GameTheory/01_StrategicGames](GameTheory/01_StrategicGames/README.md) | 1–2. Introduction; Nash Equilibrium | 413 theorems / 606 declarations; fresh audit passed | [Project overview](GameTheory/01_StrategicGames/README.md) |
+| [GameTheory/02_MixedCorrelatedEvolutionary](GameTheory/02_MixedCorrelatedEvolutionary/README.md) | 3. Mixed, Correlated, and Evolutionary Equilibrium | 397 theorems / 549 declarations; fresh audit passed | [Project overview](GameTheory/02_MixedCorrelatedEvolutionary/README.md) |
 
-Osborne and Rubinstein project 01 is implemented.
+Osborne and Rubinstein projects 01–02 are implemented.
 
 ## Build and verify
 
