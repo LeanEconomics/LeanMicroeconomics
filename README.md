@@ -125,8 +125,9 @@ requirements, bridging to their definitions rather than duplicating them.
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
+| [GameTheory/01_StrategicGames](GameTheory/01_StrategicGames/README.md) | 1–2. Introduction; Nash Equilibrium | 413 theorems / 606 declarations; fresh audit passed | [Project overview](GameTheory/01_StrategicGames/README.md) |
 
-No Osborne and Rubinstein project is implemented yet.
+Osborne and Rubinstein project 01 is implemented.
 
 ## Build and verify
 
