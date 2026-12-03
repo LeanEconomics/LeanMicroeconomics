@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T20:49:35.268770+00:00",
-  "theorems": 811,
+  "checked_at_utc": "2026-12-03T21:06:50.854366+00:00",
+  "theorems": 833,
   "module_theorems": {
     "Aggregation/ClassicalDemand/AppendixMC.lean": 29,
     "Aggregation/Consumer/Prerequisites.lean": 1,
@@ -64,9 +64,11 @@
     "Aggregation/EndowmentComparativeStatics.lean": 7,
     "Aggregation/AffineEngelCurves.lean": 11,
     "Aggregation/QuasilinearBundles.lean": 13,
-    "Aggregation/QuasilinearThreshold.lean": 9
+    "Aggregation/QuasilinearThreshold.lean": 9,
+    "Aggregation/AggregateIntegrability.lean": 17,
+    "Aggregation/GormanIndirectUtility.lean": 5
   },
-  "audited_declarations": 1077,
+  "audited_declarations": 1104,
   "declarations": [
     {
       "name": "Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt",
@@ -5452,6 +5454,141 @@
       "name": "Kreps.Aggregation.QuasilinearThreshold.no_finite_income_threshold",
       "kind": "theorem",
       "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.wealthScaleMap",
+      "kind": "def",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.wealthScaleMap_apply",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate",
+      "kind": "def",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregateDerivative",
+      "kind": "def",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_hasFDerivAt",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_priceEffect",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_wealthEffect",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.common_income_slutsky_sum",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.matrix_sum_negSemidef",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_walras_at",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_homogeneous_at",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_nonnegative_at",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_wealth_derivative",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.matrix_sum_symmetric",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.problem_13_2a_substitution",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_contDiffOn",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.demandSlutsky",
+      "kind": "def",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.problem_13_2a",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.shareAggregate_affine",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_aggregate_same_total",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.problem_13_2a_local",
+      "kind": "theorem",
+      "module": "Aggregation/AggregateIntegrability.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.roy_from_actual_indirect",
+      "kind": "theorem",
+      "module": "Aggregation/GormanIndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.gormanValueDerivative",
+      "kind": "def",
+      "module": "Aggregation/GormanIndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.gormanValue_hasFDerivAt",
+      "kind": "theorem",
+      "module": "Aggregation/GormanIndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.gorman_demand_affine",
+      "kind": "theorem",
+      "module": "Aggregation/GormanIndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.gorman_income_coefficient_pos",
+      "kind": "theorem",
+      "module": "Aggregation/GormanIndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.problem_13_2b",
+      "kind": "theorem",
+      "module": "Aggregation/GormanIndirectUtility.lean"
     }
   ],
   "full_build": "passed",
@@ -10652,6 +10789,141 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.Aggregation.wealthScaleMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.wealthScaleMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregateDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_priceEffect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_wealthEffect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.common_income_slutsky_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.matrix_sum_negSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_walras_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_homogeneous_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_nonnegative_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_wealth_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.matrix_sum_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.problem_13_2a_substitution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.demandSlutsky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.problem_13_2a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.shareAggregate_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_aggregate_same_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.problem_13_2a_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.roy_from_actual_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.gormanValueDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.gormanValue_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.gorman_demand_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.gorman_income_coefficient_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.problem_13_2b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10718,16 +10990,18 @@
     "Aggregation/AffineEngelCurves.lean": "1e044b3ad4f6bb39c2d440bb802969be1ffe4a8e762d44c326b0de57e9ee64c7",
     "Aggregation/QuasilinearBundles.lean": "ba269202c6da6f71dc7f4c20fc4336b762e2178f6b377f39bd1c78dce6a68cfb",
     "Aggregation/QuasilinearThreshold.lean": "5ac522937b8a9fface727330ee55d500723bbd18e627b5af1530fd74f9adfa4c",
-    "Aggregation.lean": "9a7b70cf38a0ff2cb34693149c636aa232d5df988456c741a420bff864f1ab30",
+    "Aggregation/AggregateIntegrability.lean": "a9a7dde99ee97ba96543ceac3dd2dd700ad4058bc695fdcb5ada4082f931479d",
+    "Aggregation/GormanIndirectUtility.lean": "6f84daed91dfa9bdb97dd110505de3fbce28dc254a9eeaa8d90485e929b148b2",
+    "Aggregation.lean": "5046180a83e42951c58802a0f10aa6aae279e80b50556d679446b406ef3581e2",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "ce5a04760a2f67870a892bf89db4bfe1a96ec88f846509c27924d64440be4785",
     "lake-manifest.json": "103c8917ab95a83d0a77337807354f00c74e8fff9523bb14180dbf8b15fb6872",
-    "proof-manifest.json": "97fbedd4017caa7697133034f36081764ff0397c86bc14f98b78043b43300527",
+    "proof-manifest.json": "2836fee9715a7f5737b9c8ae28d01c415f8c379023dfe54b33ddb2cde07cc4f5",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "b5d90033360176de33a705f6f4051a685c09c3fd68b7a0fb7564351830cf0490",
+  "fresh_audit_sha256": "7be14df1118a0e5878af22656d059d0a67e8878cf7e251375595f62f07fcc35e",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Chapter 13 checkpoint: Propositions 13.1, 13.2, 13.4, Definition 13.5, Proposition 13.6 and Corollary 13.7; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1, 13.3 and 13.5; the individual excess-demand revealed-preference restriction and a counterexample to endowment-value price antitonicity on p. 315. The source map enumerates remaining obligations; this is not a complete chapter. Problem 13.6 is proved with the necessary distinct-price qualification in part (c), together with a diagonal counterexample. Problem 13.7 has exact line and Euclidean-plane grid radii, with both upper and lower bounds. Proposition 13.3 and all parts of Problem 13.4 are proved from primitive utility/preference assumptions, with attained allocation maxima, exact income-allocation uniqueness at zero shares and zero income, full demand scaling and homothetic representative preferences. All explicit comparative-statics claims after Proposition 13.4 are settled: price quasiconvexity and weak/strict endowment monotonicity are proved, while price antitonicity has the existing counterexample. The distribution-independence argument in equation (13.1) is proved on open convex product income ranges, with common slopes, its converse, Walras normalization and the zero-income-limit intercept. The quasilinear high-income claim on p. 313 is corrected by a formal counterexample and proved for arbitrary strictly concave nonmoney utility with finite surplus attainment, yielding the printed common affine slope and aggregate distribution independence.",
+  "scope": "Chapter 13 checkpoint: Propositions 13.1, 13.2, 13.4, Definition 13.5, Proposition 13.6 and Corollary 13.7; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1, 13.3 and 13.5; the individual excess-demand revealed-preference restriction and a counterexample to endowment-value price antitonicity on p. 315. The source map enumerates remaining obligations; this is not a complete chapter. Problem 13.6 is proved with the necessary distinct-price qualification in part (c), together with a diagonal counterexample. Problem 13.7 has exact line and Euclidean-plane grid radii, with both upper and lower bounds. Proposition 13.3 and all parts of Problem 13.4 are proved from primitive utility/preference assumptions, with attained allocation maxima, exact income-allocation uniqueness at zero shares and zero income, full demand scaling and homothetic representative preferences. All explicit comparative-statics claims after Proposition 13.4 are settled: price quasiconvexity and weak/strict endowment monotonicity are proved, while price antitonicity has the existing counterexample. The distribution-independence argument in equation (13.1) is proved on open convex product income ranges, with common slopes, its converse, Walras normalization and the zero-income-limit intercept. The quasilinear high-income claim on p. 313 is corrected by a formal counterexample and proved for arbitrary strictly concave nonmoney utility with finite surplus attainment, yielding the printed common affine slope and aggregate distribution independence. Problem 13.2 preserves local integrability conditions under common affine income slopes and derives the full common-affine demand correspondence from locally Gorman actual indirect values; positivity of the common income coefficient is proved.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 13, pp. 306\u2013328."
 }

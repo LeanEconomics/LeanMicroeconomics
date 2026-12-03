@@ -51,7 +51,7 @@ their source inventories and full audits. Chapters 7, 11, 13, 14 and 16 have aud
 checkpoints; their source maps list all open results, examples and exercises.
 Chapter 7's main chapter is complete; its Appendix 6 inventory remains partial.
 The sixteen-chapter joint audit passed 291 copy checks, 69 compatibility theorems and
-11,994 declaration checks. This extends the verified interfaces while the chapter
+12,021 declaration checks. This extends the verified interfaces while the chapter
 agents continue closing their source inventories.
 
 ---

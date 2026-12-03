@@ -74,6 +74,9 @@ import Aggregation.AffineEngelCurves
 import Aggregation.QuasilinearBundles
 import Aggregation.QuasilinearThreshold
 
+import Aggregation.AggregateIntegrability
+import Aggregation.GormanIndirectUtility
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

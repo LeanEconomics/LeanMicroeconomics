@@ -25,6 +25,7 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | 100-consumer example, pp. 318–319 | Proved: exactly 101 aggregate bundles, the exact per-capita grid, and its nonconvexity. | `TwoPointReplication` |
 | Problem 13.6, p. 328 | Corrected and proved: compactness supplies positive coefficients; the prescribed components sum to excess demand, obey Walras' law and satisfy strict revealed preference at distinct prices. | `DebreuDecomposition` |
 | Problem 13.7, p. 328 | Proved: exact inner radii 1 for the real four-point grid and √5/2 for its Cartesian square, with explicit Euclidean-distance identification and both bounds. | `GridInnerRadius` |
+| Problem 13.2(a,b), pp. 326–327 | Proved: common affine income slopes preserve the local integrability conditions; locally Gorman actual indirect values imply singleton common-affine demand, with positive income coefficient derived. | `AggregateIntegrability`, `GormanIndirectUtility` |
 | Problem 13.1, p. 326 | Proved: identical continuous locally nonsatiated homothetic preferences can fail the demand-aggregation identity without convexity. | `HomotheticCounterexample` |
 
 The package uses the same pinned Lean 4.34.0 / Mathlib 4.34.0 environment as Chapters 1–12.
@@ -48,6 +49,7 @@ are formalized; see [corrections](docs/corrections.md). The proofs never assume 
 
 | Module or directory | Purpose |
 | --- | --- |
+| `AggregateIntegrability`, `GormanIndirectUtility` | Local aggregation of actual derivatives and Slutsky conditions; the Gorman formula derived through Roy identity. |
 | `AffineEngelCurves` | Distribution independence implies common affine Engel slopes on open convex income ranges. |
 | `QuasilinearBundles`, `QuasilinearThreshold` | Finite-target demand, common affine slopes, actual aggregate independence and the missing-threshold counterexample. |
 | `IncomeAllocation`, `RepresentativeAggregation` | Optimal income shares, attained representative utility, primitive demand aggregation and Problem 13.4. |
