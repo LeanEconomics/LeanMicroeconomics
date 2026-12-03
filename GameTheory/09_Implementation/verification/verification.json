@@ -1,0 +1,5439 @@
+{
+  "checked_at_utc": "2026-12-03T13:52:16.347683+00:00",
+  "theorems": 342,
+  "module_theorems": {
+    "ORImplementation/Basic.lean": 37,
+    "ORImplementation/RevelationDSE.lean": 19,
+    "ORImplementation/GibbardSatterthwaite.lean": 30,
+    "ORImplementation/Groves.lean": 45,
+    "ORImplementation/NashImplementation.lean": 30,
+    "ORImplementation/Maskin.lean": 21,
+    "ORImplementation/NashExamples.lean": 37,
+    "ORImplementation/SPEImplementation.lean": 39,
+    "ORImplementation/VirtualSPE.lean": 84
+  },
+  "audited_declarations": 588,
+  "declarations": [
+    {
+      "name": "OR.Implementation.PrefProfile",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsPrefProfile",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.allProfiles",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ChoiceRule",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsChoiceFunction",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_a",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.StrategicGameForm",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.inducedGame",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_b",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtGameForm",
+      "kind": "structure",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtGameForm.mk",
+      "kind": "constructor",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtGameForm.form",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtGameForm.outcome",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.inducedExtGame",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_c",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment",
+      "kind": "structure",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.mk",
+      "kind": "constructor",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.finite_players",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.two_le_card",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.profiles",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.isPrefProfile",
+      "kind": "projection",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.GameFormSet",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.allGameForms",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.SolutionConcept",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtSolutionConcept",
+      "kind": "abbrev",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsDSE",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_181_1",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isDSE_iff_isWeaklyDominantAction",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isDSE_iff_update",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_a",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicIndifferentGame",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_b",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.dseSet",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.nashSet",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_dseSet_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_nashSet_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_dseSet_iff_update",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_nashSet_iff_update",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.dseSet_subset_nashSet",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.dse",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.nash",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.speSet",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.extNashSet",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_speSet_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_extNashSet_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.spe",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.extNash",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.SImplements",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.SImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_179_1",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtSImplements",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.ExtSImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_179_1_ext",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsDSEImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsNashImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.constForm",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_179_1_const",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.truthProfile",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.TruthfullySImplements",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.TruthfullySImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_179_2",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsTruthfullyDSEImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsTruthfullyNashImplementable",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.inducedRule",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_1_a",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.sImplements_unique",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.Environment.full",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.indifferentProfile",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isPrefProfile_indifferentProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_d",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicPrefTrue",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicP",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicI",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicT",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicPrefTrue_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicP_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicPrefTrue_false_true",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicForm1",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicForm2",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicForm3",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.basicRule2",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_e_truthful_not_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_e_implements_not_truthful",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_e_unattained",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_2_e",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.IsDictatorial",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.dictatorTop",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_c",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.typeProfile",
+      "kind": "def",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isPrefProfile_typeProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isNashAt_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.fullyImplementsInNash_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.sImplements_nash_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isDominantStrategyEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.isDictatorial_iff_dictatorial",
+      "kind": "theorem",
+      "module": "ORImplementation/Basic.lean"
+    },
+    {
+      "name": "OR.Implementation.domSet",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_dseSet_iff_domSet",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_d",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.domSet_nonempty",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.outcome_mem_of_domSet",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.others_map_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_181_4_a",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.PrefRel",
+      "kind": "abbrev",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.reportProfile",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_181_4_b",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.xorForm",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.dseSet_xorForm",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_181_4_a_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_181_4_b_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_e",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.secondRule",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.top_unique",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.second_unique",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_f",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_f_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.basicRuleG",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.basicFormG",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.basicFormStar",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.prefTrueRel",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_g",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.dseSet_outcome_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_182_1",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.unanimousTopRule",
+      "kind": "def",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_183_1",
+      "kind": "theorem",
+      "module": "ORImplementation/RevelationDSE.lean"
+    },
+    {
+      "name": "OR.Implementation.IsStrategyProof",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.isPrefProfile_update",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.sp_single_change",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.sp_change_all",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topStrict",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topStrict_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topStrict_isPreference",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topStrict_top",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topStrict_strict",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lexRefine",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lexRefine_le",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lexRefine_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lexRefine_top_strict",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.noIncentive_of_isStrategyProof",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.gs_weak",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_182_2",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_182_2_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.IsProductSelection",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.selRule",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.selRule_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.selRule_isStrategyProof",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_productSelection",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_productSelection_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_h",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.dictatorForm",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.dictatorForm_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.boolPrefTrue",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.boolPrefFalse",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.badSelection",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_h_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topWeak",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.topWeak_isPreference",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.dictator_eq_of_agree_off",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_181_2",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_181_2_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.med3",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.medForm",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.medRule",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.natProfile",
+      "kind": "def",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.natProfile_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_dseSet_medForm",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.medRule_natProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.medRule_singleton",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_181_2_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "OR.Implementation.GrovesOutcome",
+      "kind": "abbrev",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesUtil",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfile",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfiles",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfile_apply",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.isPrefProfile_grovesProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfile_injective",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_i",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.reportedType",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfile_reportedType",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.reportedType_grovesProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesRule",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesRule_apply",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesRule_isChoiceFunction",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesDecision",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.othersSum",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesPayment",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesForm",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesDecision_eq_true_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.othersSum_update",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.sum_eq_add_othersSum",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesUtil_update",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_k",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesProfile_apply_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.othersSum_single",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.GrovesStrategyProof",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.OwnTypeTruthfullyDSE",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.IsGrovesRule",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_dseSet_of_grovesStrategyProof",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.ownTypeTruthfullyDSE_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesVal",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesEncode",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.qlU_grovesEncode",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.sum_grovesVal",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.sum_erase_grovesVal",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesVal_efficient",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesTransfer_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_mwg",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesStrategyProof_iff_mwg",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesDecision_eq_of_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesForm_outcome_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_ownType",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesTIOVal",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesTIOCost",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesTIO_optimal",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesUtil_eq_grovesUtility",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_tio",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesForm_dseSet_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_dse_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.selfReportForm",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.truthfullySImplements_selfReportForm",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_184_2_literal",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesValExt",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_185_1",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.isGrovesRule_iff_neg",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesStrategyProof_of_sImplements",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_j",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_3_l",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.literalOutcome",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.literalForm",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.literalRule",
+      "kind": "def",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesUtil_literalOutcome_zero",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.grovesUtil_literalOutcome_one",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.literalRule_not_groves",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_185_1_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/Groves.lean"
+    },
+    {
+      "name": "OR.Implementation.nashRevForm",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashRevForm_update",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_a",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_185_2",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_185_2_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashPennies",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashPennies_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashSet_xorForm_pennies",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lemma_185_2_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBoth",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBoth_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothP",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothRule",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothRule_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothForm",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_nashSet_nashBothForm",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothForm_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothSel",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBoth_true_cond",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBoth_false_cond",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.nashBothSel_spec",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_b",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.IsMonotonic",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_186_1",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_d",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.isMonotonic_range_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.weakPareto",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_e",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.weakPareto_typeProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.someFavourite",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_f",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_g",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_186_2",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_186_2_mwg",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.rankProfile",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.rankProfile_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonTheta",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonTheta'",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonP",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonRule",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonRule_theta",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solomonRule_theta'",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.example_186_3",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.HasNoVetoPower",
+      "kind": "def",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.definition_187_1",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.hasNoVetoPower_range_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/NashImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.RepulloMsg",
+      "kind": "abbrev",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repulloOutcome",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repulloForm",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repullo_rule1",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repulloForm_outcome",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repullo_rule2",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_h",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repullo_win",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_i",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_j",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_187_2",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.repulloForm_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_187_2_mwg",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.maskinIndiffP",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_i_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownTheta",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownTheta'",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownP",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownRule",
+      "kind": "def",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownRule_theta",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownRule_theta'",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownP_isPrefProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownRule_monotonic",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.ownRule_noVeto",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_c",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_187_2_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_l",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_k",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_k_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/Maskin.lean"
+    },
+    {
+      "name": "OR.Implementation.WantsObject",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ShunsObject",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoOutcome",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoForm",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoForm_outcome",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoOutcome_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoOutcome_all_false",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoOutcome_spec",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoOutcome_le",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoIndiff",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoP",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.wantsRule",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.wantsRule_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoProfile",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.yesNoProfile_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_m",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.NamedByAllBut",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumberOutcome",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumberForm",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumberForm_outcome",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.namedByAllBut_unique",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumberOutcome_consensus",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumberOutcome_number",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_ii_equilibrium",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.nameNumber_grab",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_ii_outcome",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privP",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_ii",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privEx",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privExAction",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privEx_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_189_1_ii_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privProfile",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.privProfile_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_m_not_implements",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.FineOutcome",
+      "kind": "abbrev",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.finePay",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineProfile",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineTable",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineForm",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_nashSet_fin_two",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fine_mem_nashSet_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_190_1_nash",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_n",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineProfile_ne",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineP",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineRule",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineRule_zero",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.fineRule_one",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_190_1_monotonic",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_4_o",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.example_190_1",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191Theta",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191Theta'",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191P",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191Rule",
+      "kind": "def",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191Rule_theta",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.ex191Rule_theta'",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_191_1_monotonic",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.exercise_191_1",
+      "kind": "theorem",
+      "module": "ORImplementation/NashExamples.lean"
+    },
+    {
+      "name": "OR.Implementation.solHistories",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solForm",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solOutcome",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solGameForm",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_mem_H",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_term_his",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_term_mine",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_nt_nil",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_nt_mine",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_mem_nil_append",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_mem_mine_append",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_nonterminal_cases",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_terminal_cases",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solGame",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solGame_pref",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solZhis",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.solZmine",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_outcomeFrom_mine",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_outcomeFrom_his",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_outcomeFrom_mineNode",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_outcomeFrom_nil",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_no_indiff",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sol_spe_outcome",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.example_191_2_spe",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.example_191_2",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.example_191_2_contrast",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery",
+      "kind": "structure",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.mk",
+      "kind": "constructor",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist",
+      "kind": "projection",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.nonneg",
+      "kind": "projection",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.mass",
+      "kind": "projection",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_eq_sum",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_affine",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_add_const",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.pure",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_pure",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.mix",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_mix",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist_mix",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist_pure_self",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.three",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.expect_three",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.LFOutcome",
+      "kind": "abbrev",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lfPay",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lfProfile",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.isPrefProfile_lfProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lfProfile_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lfProfile_add_const",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_a",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.lfProfile_not_injective",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.profileSet",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.IsVirtualSPEOutcome",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.VirtuallySPEImplementable",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_b",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.IsConstantOn",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.IsPosAffine",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.sep_arith",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_c",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_c_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.IsSeparating",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_isSeparating",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.Lstar",
+      "kind": "def",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.expect_Lstar_self",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_d",
+      "kind": "theorem",
+      "module": "ORImplementation/SPEImplementation.lean"
+    },
+    {
+      "name": "OR.Implementation.vspe_getD_mid",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspe_getD_mid_self",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VAct",
+      "kind": "abbrev",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData",
+      "kind": "structure",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.mk",
+      "kind": "constructor",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.n",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.e",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.npos",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.K",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Kpos",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.\u03b5",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.\u03b50",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.\u03b51",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.\u03b4",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.U",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.f",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.cstar",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.piece",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.sfine",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeW",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_vspeW",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspePiece",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.expect_vspePiece",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.T",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Valid",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.form",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.mem_H",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.player_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.e_player",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.append_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.valid_of_append_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.isNonterminal_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.length_lt_of_isNonterminal",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annP",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annW",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.stageProf",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.NearCons",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.OddOut",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_f",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeConsSet",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.stageCons",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.LastLiar",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.fine",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comps",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.compWeight",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.card_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.compWeight_nonneg",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.compWeight_sum",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.compLottery",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.lottery",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.outcomeFn",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.gameForm",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pay",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pay_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.truthAct",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.valid_truthAct",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.tailFrom",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comp",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.length_comp",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.getD_comp_ge",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.getD_comp_lt",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comp_append",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comp_eq_cons",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.mem_H_iff_getD",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comp_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.comp_isFiniteTerminal",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annP_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.stageCons_eq",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.stageCons_mem",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.nearCons_of_forall_ne",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pos_eq_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.symm_mod_last",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.length_eq_pos",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.game",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.game_form",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.game_pref",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.outcomeFrom_eq_comp",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspe_sum_eq_add_single",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annP_mid_ne",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annP_mid_self",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annW_mid_ne",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.annW_mid_self",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.stageCons_congr",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pos_lt",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pay_stageK1",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.pay_firstK",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated",
+      "kind": "structure",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.mk",
+      "kind": "constructor",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.three_le",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.\u03b4_pos",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.\u03b4_lt",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.gain",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.bound",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.Calibrated.K_large",
+      "kind": "projection",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.truth_better",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.lfPay_outcomeFn",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.U_nonempty",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.spe_truthful",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.truthProfile",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.act_truthProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.hasFiniteHorizon",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.truthProfile_isSubgamePerfect",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.eq_truthProfile",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.VSPEData.truthProfile_prob",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeGain",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspePiece_sub",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeGain_pos",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeB",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_e",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeS",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.mem_vspeS",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeS_nonempty",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeD",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.le_vspeD",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_g",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_calibrated",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_h",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_i",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_j",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.claim_10_5_k",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist_false_add_true",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeIndicator",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_printed_false",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeIndicator'",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist_le_one",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.DiffersByConst",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.not_differsByConst_of_not_isPosAffine",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFVal",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspe_exists_fineSep",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.IsFineSeparating",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_isFineSeparating",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeOstar",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeOstar_le",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeOstar_lt",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFPiece",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFFine",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFGain",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFPiece_sub",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFGain_pos",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFB",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeFB_spec",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.exists_calibrated_fines",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_sharp",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.Lottery.dist_add_le_one",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_sharp_converse",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_iff",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.vspeIndicatorTwo",
+      "kind": "def",
+      "module": "ORImplementation/VirtualSPE.lean"
+    },
+    {
+      "name": "OR.Implementation.proposition_193_1_sharp_instance",
+      "kind": "theorem",
+      "module": "ORImplementation/VirtualSPE.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.Implementation.PrefProfile": [],
+    "OR.Implementation.IsPrefProfile": [],
+    "OR.Implementation.allProfiles": [],
+    "OR.Implementation.ChoiceRule": [],
+    "OR.Implementation.IsChoiceFunction": [],
+    "OR.Implementation.claim_10_2_a": [
+      "Classical.choice"
+    ],
+    "OR.Implementation.StrategicGameForm": [],
+    "OR.Implementation.inducedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ExtGameForm": [],
+    "OR.Implementation.ExtGameForm.mk": [],
+    "OR.Implementation.ExtGameForm.form": [],
+    "OR.Implementation.ExtGameForm.outcome": [],
+    "OR.Implementation.inducedExtGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment.finite_players": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment.two_le_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment.profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Environment.isPrefProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.GameFormSet": [],
+    "OR.Implementation.allGameForms": [],
+    "OR.Implementation.SolutionConcept": [],
+    "OR.Implementation.ExtSolutionConcept": [],
+    "OR.Implementation.IsDSE": [],
+    "OR.Implementation.definition_181_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isDSE_iff_isWeaklyDominantAction": [],
+    "OR.Implementation.isDSE_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_a": [],
+    "OR.Implementation.basicIndifferentGame": [],
+    "OR.Implementation.claim_10_3_b": [
+      "propext"
+    ],
+    "OR.Implementation.dseSet": [],
+    "OR.Implementation.nashSet": [],
+    "OR.Implementation.mem_dseSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_nashSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_dseSet_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_nashSet_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.dseSet_subset_nashSet": [],
+    "OR.Implementation.dse": [],
+    "OR.Implementation.nash": [],
+    "OR.Implementation.speSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.extNashSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_speSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_extNashSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.extNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.SImplements": [],
+    "OR.Implementation.SImplementable": [],
+    "OR.Implementation.definition_179_1": [],
+    "OR.Implementation.ExtSImplements": [],
+    "OR.Implementation.ExtSImplementable": [],
+    "OR.Implementation.definition_179_1_ext": [],
+    "OR.Implementation.IsDSEImplementable": [],
+    "OR.Implementation.IsNashImplementable": [],
+    "OR.Implementation.constForm": [],
+    "OR.Implementation.definition_179_1_const": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.truthProfile": [],
+    "OR.Implementation.TruthfullySImplements": [],
+    "OR.Implementation.TruthfullySImplementable": [],
+    "OR.Implementation.definition_179_2": [],
+    "OR.Implementation.IsTruthfullyDSEImplementable": [],
+    "OR.Implementation.IsTruthfullyNashImplementable": [],
+    "OR.Implementation.inducedRule": [],
+    "OR.Implementation.claim_10_1_a": [],
+    "OR.Implementation.sImplements_unique": [],
+    "OR.Implementation.Environment.full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.indifferentProfile": [],
+    "OR.Implementation.isPrefProfile_indifferentProfile": [],
+    "OR.Implementation.claim_10_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.basicPrefTrue": [
+      "propext"
+    ],
+    "OR.Implementation.basicP": [
+      "propext"
+    ],
+    "OR.Implementation.basicI": [
+      "propext"
+    ],
+    "OR.Implementation.basicT": [
+      "propext"
+    ],
+    "OR.Implementation.basicPrefTrue_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.basicP_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.basicPrefTrue_false_true": [
+      "propext"
+    ],
+    "OR.Implementation.basicForm1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.basicForm2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.basicForm3": [
+      "propext"
+    ],
+    "OR.Implementation.basicRule2": [
+      "propext"
+    ],
+    "OR.Implementation.claim_10_2_e_truthful_not_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_2_e_implements_not_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_2_e_unattained": [
+      "propext"
+    ],
+    "OR.Implementation.claim_10_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsDictatorial": [],
+    "OR.Implementation.dictatorTop": [],
+    "OR.Implementation.claim_10_3_c": [],
+    "OR.Implementation.typeProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isPrefProfile_typeProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isNashAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fullyImplementsInNash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sImplements_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isDominantStrategyEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isDictatorial_iff_dictatorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.domSet": [],
+    "OR.Implementation.mem_dseSet_iff_domSet": [],
+    "OR.Implementation.claim_10_3_d": [],
+    "OR.Implementation.domSet_nonempty": [],
+    "OR.Implementation.outcome_mem_of_domSet": [],
+    "OR.Implementation.others_map_eq": [
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_181_4_a": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.PrefRel": [],
+    "OR.Implementation.reportProfile": [],
+    "OR.Implementation.lemma_181_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.xorForm": [
+      "propext"
+    ],
+    "OR.Implementation.dseSet_xorForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_181_4_a_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_181_4_b_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_e": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.secondRule": [],
+    "OR.Implementation.top_unique": [],
+    "OR.Implementation.second_unique": [],
+    "OR.Implementation.claim_10_3_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_f_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.basicRuleG": [
+      "propext"
+    ],
+    "OR.Implementation.basicFormG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.basicFormStar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.prefTrueRel": [
+      "propext"
+    ],
+    "OR.Implementation.claim_10_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.dseSet_outcome_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_182_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.unanimousTopRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_183_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsStrategyProof": [],
+    "OR.Implementation.isPrefProfile_update": [],
+    "OR.Implementation.sp_single_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sp_change_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topStrict_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topStrict_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topStrict_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topStrict_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lexRefine": [],
+    "OR.Implementation.lexRefine_le": [],
+    "OR.Implementation.lexRefine_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lexRefine_top_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.noIncentive_of_isStrategyProof": [
+      "propext"
+    ],
+    "OR.Implementation.gs_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_182_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_182_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsProductSelection": [],
+    "OR.Implementation.selRule": [],
+    "OR.Implementation.selRule_mem": [],
+    "OR.Implementation.selRule_isStrategyProof": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_productSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_productSelection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.dictatorForm": [],
+    "OR.Implementation.dictatorForm_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.boolPrefTrue": [],
+    "OR.Implementation.boolPrefFalse": [],
+    "OR.Implementation.badSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_h_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.topWeak": [],
+    "OR.Implementation.topWeak_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.dictator_eq_of_agree_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_181_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_181_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.med3": [
+      "propext"
+    ],
+    "OR.Implementation.medForm": [
+      "propext"
+    ],
+    "OR.Implementation.medRule": [
+      "propext"
+    ],
+    "OR.Implementation.natProfile": [],
+    "OR.Implementation.natProfile_mem": [
+      "propext"
+    ],
+    "OR.Implementation.mem_dseSet_medForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.medRule_natProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.medRule_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_181_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.GrovesOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesUtil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfile_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isPrefProfile_grovesProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfile_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.reportedType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfile_reportedType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.reportedType_grovesProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesRule_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesRule_isChoiceFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesDecision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.othersSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesDecision_eq_true_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.othersSum_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sum_eq_add_othersSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesUtil_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesProfile_apply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.othersSum_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.GrovesStrategyProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.OwnTypeTruthfullyDSE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsGrovesRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_dseSet_of_grovesStrategyProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ownTypeTruthfullyDSE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesEncode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.qlU_grovesEncode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sum_grovesVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sum_erase_grovesVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesVal_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesTransfer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesStrategyProof_iff_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesDecision_eq_of_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesForm_outcome_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_ownType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesTIOVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesTIOCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesTIO_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesUtil_eq_grovesUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_tio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesForm_dseSet_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_dse_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.selfReportForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.truthfullySImplements_selfReportForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_184_2_literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesValExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_185_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isGrovesRule_iff_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesStrategyProof_of_sImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_3_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.literalOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.literalForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.literalRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesUtil_literalOutcome_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.grovesUtil_literalOutcome_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.literalRule_not_groves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_185_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashRevForm": [],
+    "OR.Implementation.nashRevForm_update": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_a": [
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_185_2": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_185_2_iff": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashPennies": [
+      "propext"
+    ],
+    "OR.Implementation.nashPennies_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.nashSet_xorForm_pennies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lemma_185_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashBoth": [],
+    "OR.Implementation.nashBoth_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.nashBothP": [],
+    "OR.Implementation.nashBothRule": [
+      "propext"
+    ],
+    "OR.Implementation.nashBothRule_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashBothForm": [
+      "propext"
+    ],
+    "OR.Implementation.mem_nashSet_nashBothForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashBothForm_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashBothSel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nashBoth_true_cond": [
+      "propext"
+    ],
+    "OR.Implementation.nashBoth_false_cond": [
+      "propext"
+    ],
+    "OR.Implementation.nashBothSel_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsMonotonic": [],
+    "OR.Implementation.definition_186_1": [],
+    "OR.Implementation.claim_10_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isMonotonic_range_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.weakPareto": [],
+    "OR.Implementation.claim_10_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.weakPareto_typeProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.someFavourite": [],
+    "OR.Implementation.claim_10_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_g": [],
+    "OR.Implementation.proposition_186_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_186_2_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.rankProfile": [],
+    "OR.Implementation.rankProfile_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.solomonTheta": [
+      "propext"
+    ],
+    "OR.Implementation.solomonTheta'": [
+      "propext"
+    ],
+    "OR.Implementation.solomonP": [
+      "propext"
+    ],
+    "OR.Implementation.solomonRule": [
+      "propext"
+    ],
+    "OR.Implementation.solomonRule_theta": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solomonRule_theta'": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_186_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.HasNoVetoPower": [],
+    "OR.Implementation.definition_187_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.hasNoVetoPower_range_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.RepulloMsg": [],
+    "OR.Implementation.repulloOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repulloForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repullo_rule1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repulloForm_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repullo_rule2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repullo_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_187_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.repulloForm_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_187_2_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.maskinIndiffP": [],
+    "OR.Implementation.claim_10_4_i_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ownTheta": [
+      "propext"
+    ],
+    "OR.Implementation.ownTheta'": [
+      "propext"
+    ],
+    "OR.Implementation.ownP": [
+      "propext"
+    ],
+    "OR.Implementation.ownRule": [
+      "propext"
+    ],
+    "OR.Implementation.ownRule_theta": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ownRule_theta'": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ownP_isPrefProfile": [
+      "propext"
+    ],
+    "OR.Implementation.ownRule_monotonic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ownRule_noVeto": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_187_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_k_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.WantsObject": [],
+    "OR.Implementation.ShunsObject": [],
+    "OR.Implementation.yesNoOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoForm_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoOutcome_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoOutcome_all_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoOutcome_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoOutcome_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_189_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoIndiff": [
+      "propext"
+    ],
+    "OR.Implementation.example_189_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoP": [],
+    "OR.Implementation.wantsRule": [],
+    "OR.Implementation.wantsRule_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_189_1_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.yesNoProfile": [],
+    "OR.Implementation.yesNoProfile_mem": [
+      "propext"
+    ],
+    "OR.Implementation.claim_10_4_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.NamedByAllBut": [],
+    "OR.Implementation.nameNumberOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nameNumberForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nameNumberForm_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.namedByAllBut_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nameNumberOutcome_consensus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nameNumberOutcome_number": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_189_1_ii_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.nameNumber_grab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_189_1_ii_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.privP": [],
+    "OR.Implementation.example_189_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.privEx": [
+      "propext"
+    ],
+    "OR.Implementation.privExAction": [
+      "propext"
+    ],
+    "OR.Implementation.privEx_mem": [
+      "propext"
+    ],
+    "OR.Implementation.example_189_1_ii_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.privProfile": [],
+    "OR.Implementation.privProfile_mem": [
+      "propext"
+    ],
+    "OR.Implementation.claim_10_4_m_not_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.FineOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.finePay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_nashSet_fin_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fine_mem_nashSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_190_1_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineProfile_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineRule_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.fineRule_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_190_1_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_4_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_190_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ex191Theta": [
+      "propext"
+    ],
+    "OR.Implementation.ex191Theta'": [
+      "propext"
+    ],
+    "OR.Implementation.ex191P": [
+      "propext"
+    ],
+    "OR.Implementation.ex191Rule": [
+      "propext"
+    ],
+    "OR.Implementation.ex191Rule_theta": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.ex191Rule_theta'": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_191_1_monotonic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exercise_191_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solHistories": [],
+    "OR.Implementation.solForm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solGameForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_mem_H": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_term_his": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_term_mine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_nt_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_nt_mine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_mem_nil_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_mem_mine_append": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_nonterminal_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_terminal_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solGame_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solZhis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.solZmine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_outcomeFrom_mine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_outcomeFrom_his": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_outcomeFrom_mineNode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_outcomeFrom_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_no_indiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sol_spe_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_191_2_spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_191_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.example_191_2_contrast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist_pure_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.expect_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.LFOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lfPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lfProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.isPrefProfile_lfProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lfProfile_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lfProfile_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.lfProfile_not_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.profileSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsVirtualSPEOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VirtuallySPEImplementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsConstantOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsPosAffine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.sep_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_c_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsSeparating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_isSeparating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.expect_Lstar_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspe_getD_mid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspe_getD_mid_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.npos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.K": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Kpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.\u03b5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.\u03b50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.\u03b51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.cstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.piece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.sfine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_vspeW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspePiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.expect_vspePiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.mem_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.player_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.e_player": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.append_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.valid_of_append_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.isNonterminal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.length_lt_of_isNonterminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.stageProf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.NearCons": [],
+    "OR.Implementation.OddOut": [],
+    "OR.Implementation.claim_10_5_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeConsSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.stageCons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.LastLiar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.fine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.compWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.card_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.compWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.compWeight_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.compLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.outcomeFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.gameForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.pay_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.truthAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.valid_truthAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.tailFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.length_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.getD_comp_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.getD_comp_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comp_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comp_eq_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.mem_H_iff_getD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comp_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.comp_isFiniteTerminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annP_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.stageCons_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.stageCons_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.nearCons_of_forall_ne": [],
+    "OR.Implementation.VSPEData.pos_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.symm_mod_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.length_eq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.game_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.game_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.outcomeFrom_eq_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspe_sum_eq_add_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annP_mid_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annP_mid_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annW_mid_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.annW_mid_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.stageCons_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.pos_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.pay_stageK1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.pay_firstK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.three_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.\u03b4_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.\u03b4_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.Calibrated.K_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.truth_better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.lfPay_outcomeFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.U_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.spe_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.truthProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.act_truthProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.hasFiniteHorizon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.truthProfile_isSubgamePerfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.eq_truthProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.VSPEData.truthProfile_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspePiece_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeGain_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.mem_vspeS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeS_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.le_vspeD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_calibrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.claim_10_5_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist_false_add_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeIndicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeIndicator'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.DiffersByConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.not_differsByConst_of_not_isPosAffine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspe_exists_fineSep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.IsFineSeparating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_isFineSeparating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeOstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeOstar_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeOstar_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFPiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFFine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFPiece_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFGain_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeFB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.exists_calibrated_fines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.Lottery.dist_add_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_sharp_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.vspeIndicatorTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Implementation.proposition_193_1_sharp_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORImplementation/Basic.lean": "2e3f74edacef91915b89df1dcce650a46ae81d7eee88681ba4b67b3b1905472e",
+    "ORImplementation/RevelationDSE.lean": "4e957a1e7cc87160a507f66b3fc554a0218db2992c9a08f865d47526c4f3f829",
+    "ORImplementation/GibbardSatterthwaite.lean": "0a070ea48b2593d1a0abbeea34510b45f30cc5e82cf016e9edc85629deeb59ca",
+    "ORImplementation/Groves.lean": "4e29512c82c3e9d41f44831bfa58ee2604d959e77e97df99c622ee4ac2dc136b",
+    "ORImplementation/NashImplementation.lean": "1410779a2aad1d3970ca860d0d2e14181c8d78464a83843e34d9ddd9c7e09fa3",
+    "ORImplementation/Maskin.lean": "2e940dab59c18fb5e92a6ff0a41d26826a5d03e15ece7dd73f195d499aea4d63",
+    "ORImplementation/NashExamples.lean": "fa6e3878a7e02a548c2489d42f3196bd323b679a0d741aeffd8b7898d3aa378b",
+    "ORImplementation/SPEImplementation.lean": "b16918174892a7900dc5931f78d8e538821375e659293f55ec7e142d4ed502cd",
+    "ORImplementation/VirtualSPE.lean": "fe5212b7ac0a7010326590e0c16aef73730325945fa017245bc729f7ef638b75",
+    "ORImplementation.lean": "541e1027a99bc1104db9bb528877dad047fcc01fb53b46896cd88916bcd96db8",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "47f375cf3e5891ed7099120b63c9163cf356127bf4042d28aa8f1f707de9f6d3",
+    "lake-manifest.json": "f2e29c295768d59630519520aacca533fe82457c2fee2f1e1800c925f72dd4dd",
+    "proof-manifest.json": "11c82cb76d9f458102b2014922d4d7b1cf6c97428366d750b320fb8563da0b94",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "660dd7c932242f2dbfe33e5e880b9f387da4820341b5d1f8a64c3a2a99beeac9",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein Chapter 10, Implementation Theory",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 10. Exact scope: docs/source-map.md."
+}

@@ -133,8 +133,9 @@ requirements, bridging to their definitions rather than duplicating them.
 | [GameTheory/06_BargainingGames](GameTheory/06_BargainingGames/README.md) | 7. Bargaining Games | 819 theorems / 1082 declarations; fresh audit passed | [Project overview](GameTheory/06_BargainingGames/README.md) |
 | [GameTheory/07_RepeatedGames](GameTheory/07_RepeatedGames/README.md) | 8. Repeated Games | 570 theorems / 780 declarations; fresh audit passed | [Project overview](GameTheory/07_RepeatedGames/README.md) |
 | [GameTheory/08_MachineGames](GameTheory/08_MachineGames/README.md) | 9. Complexity Considerations in Repeated Games | 325 theorems / 481 declarations; fresh audit passed | [Project overview](GameTheory/08_MachineGames/README.md) |
+| [GameTheory/09_Implementation](GameTheory/09_Implementation/README.md) | 10. Implementation Theory | 342 theorems / 588 declarations; fresh audit passed | [Project overview](GameTheory/09_Implementation/README.md) |
 
-Osborne and Rubinstein projects 01–08 are implemented.
+Osborne and Rubinstein projects 01–09 are implemented.
 
 ## Build and verify
 
