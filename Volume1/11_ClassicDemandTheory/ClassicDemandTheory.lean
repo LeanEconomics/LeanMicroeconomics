@@ -78,3 +78,6 @@ import ClassicDemandTheory.SmoothExpenditure
 import ClassicDemandTheory.SmoothHicksian
 import ClassicDemandTheory.LiteralLogDemand
 import ClassicDemandTheory.ThreeGoodLogIncome
+import ClassicDemandTheory.ZeroIncomeEnvelope
+import ClassicDemandTheory.ContinuousEnvelope
+import ClassicDemandTheory.NonsmoothUtility

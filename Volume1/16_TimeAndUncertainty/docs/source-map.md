@@ -46,8 +46,8 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
 | Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
 | Complete-market firms meta-proposition, pp. 425–427 | OPEN: production/financing/dividend model, equity supply one, initial shareholder ownership and Modigliani–Miller statement. |
-| Alice–Bob destruction example, pp. 427–430; Table 16.2 | OPEN: exact logarithmic preferences, endowments, equity/loan trades, equilibrium and rigorously certified numerical values. |
-| Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | OPEN: formal incentive comparisons and qualifications. |
+| Alice–Bob destruction example, pp. 427–430; Table 16.2 | COMPLETE for the literal example and table: `aliceBob_shutdown_equilibrium` and `aliceBob_destruction_equilibrium` prove feasibility, global utility optimality and exact goods/savings/equity clearing. `aliceBob_regular` proves all maintained consumer assumptions. `aliceBob_complete_equilibrium` supplies the exact benchmark. `EquityCompleteness` derives terminal replication and the consolidated budget. Unanimous improvement and the failure of equity-value/profit maximization are proved. All Table 16.2 prices, positions, consumptions and utility entries have explicit rational error certificates. |
+| Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | COMPLETE for the literal Alice–Bob incentive comparison: `alice_postTrade_cancellation` proves Alice’s strict fixed-portfolio preference, while `bob_postTrade_cancellation_infeasible` proves Bob cannot meet his state-one debt. `aliceBob_negative_value_preferred` proves the ex-ante failure of equity-value maximization. General subsequent-owner qualifications remain part of the OPEN firms meta-proposition/Problem 16.15. |
 
 ## Problems
 
@@ -193,3 +193,34 @@ three periods later and takes its storage-cost input at issue. The scalable/free
 disposal technology is a concrete implementation, not a restriction imposed on
 every firm in Proposition 16.2. No-breach is stated as the maintained fulfillment
 assumption on p. 391, rather than inferred from the model’s accounting identities.
+
+## Alice–Bob financial and numerical verification
+
+The utility/endowment/shutdown calculation was checked visually on p. 428, and
+the exact consumption formulas and every Table 16.2 entry on p. 429.
+`EquityExchangeEquilibrium` fixes the firm’s dividend/output plan, as the example
+explicitly does, and preserves initial half-share ownership, zero net savings
+and total equity supply one. Feasibility permits disposal and all real long/short
+positions. Global consumer optimality follows from a proved logarithm tangent
+bound, rather than an assumed sufficiency of first-order conditions.
+
+The exact destructive prices are `4399/4398` and `−11/2199`. Consumption and all
+portfolios are exact rationals. `terminal_equity_replication` constructs portfolios
+from distinct terminal dividends; `equityFeasible_iff_consolidated` derives their
+full state-price budget, including initial equity wealth. The shutdown securities
+cannot equalize Alice’s terminal consumption.
+
+All displayed prices, savings holdings, consumptions and utilities are certified
+within `10⁻⁸`; the large equity holdings, printed to six decimal places, are
+certified within `10⁻⁶`. Utilities use Mathlib’s rigorous logarithm series bounds
+after binary range reduction, followed only by kernel-checked rational arithmetic.
+No rounded number is substituted for an exact equilibrium. The utility gap from
+the no-destruction complete-market benchmark is proved positive and below `10⁻³`.
+
+The negative orthant is the literal production set. Shutdown weakly maximizes
+profit at nonnegative prices; destruction has strictly negative discounted profit.
+Both initial shareholders nevertheless prefer the destructive equilibrium. Alice’s
+post-trade incentive to cancel is proved, together with Bob’s resulting inability
+to fulfill his promises. This last counterfactual is not presented as another
+feasible equilibrium. The no-levy, positive-equity variant in Problem 16.16 remains
+OPEN and is distinct from this completed example.

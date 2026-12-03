@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:49:28.873071+00:00",
-  "theorems": 406,
+  "checked_at_utc": "2026-12-03T17:05:00.477652+00:00",
+  "theorems": 444,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -51,9 +51,14 @@
     "GeneralEquilibrium/NonlinearProductionEconomy.lean": 6,
     "GeneralEquilibrium/NonlinearProductionCharacterization.lean": 6,
     "GeneralEquilibrium/NonlinearProductionCandidate.lean": 8,
-    "GeneralEquilibrium/NonlinearProductionEquilibrium.lean": 6
+    "GeneralEquilibrium/NonlinearProductionEquilibrium.lean": 6,
+    "GeneralEquilibrium/EdgeworthGeometry.lean": 13,
+    "GeneralEquilibrium/EdgeworthEfficiency.lean": 5,
+    "GeneralEquilibrium/EdgeworthWaste.lean": 5,
+    "GeneralEquilibrium/EdgeworthTangency.lean": 6,
+    "GeneralEquilibrium/EdgeworthEquilibrium.lean": 9
   },
-  "audited_declarations": 573,
+  "audited_declarations": 615,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -2919,6 +2924,216 @@
       "name": "Kreps.GeneralEquilibrium.nonlinearExample_ownership_changes_production",
       "kind": "theorem",
       "module": "GeneralEquilibrium/NonlinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworthEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworthTotal",
+      "kind": "def",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworthAllocation",
+      "kind": "def",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_reflection_involutive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_endowment_location",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_nonnegative_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_allocation_no_waste",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_no_waste_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_feasible_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_box_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_joint_budget_line",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_reflected_budget",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_both_budgets",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_budget_slope",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_opposite_excess",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_demand_separation",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthGeometry.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_update_sum",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEfficiency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_efficient_no_waste",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEfficiency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_efficient_in_box",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEfficiency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_core_individually_rational",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEfficiency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_core_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEfficiency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_small_disposal",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_wasteful_improvement",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.shiftedProductUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.shiftedProductUtility_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.shiftedProductUtility_strictMono",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_waste_example",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthWaste.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.positive_directional_improvement",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.interior_trade_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_no_common_improving_direction",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.two_coordinate_functional",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unequal_slopes_common_direction",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_interior_tangency",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthTangency.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_weak_preferred_cost",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_efficient",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_individually_rational",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_core",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_joint_line",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.interior_optimum_direction_nonpositive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.interior_optimum_budget_derivative",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.interior_optimum_price_slope",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_price_tangency",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
     }
   ],
   "full_build": "passed",
@@ -5774,6 +5989,216 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworthEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworthTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworthAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_reflection_involutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_endowment_location": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_nonnegative_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_allocation_no_waste": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_no_waste_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_box_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_joint_budget_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_reflected_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_both_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_budget_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_opposite_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_demand_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_update_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_efficient_no_waste": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_efficient_in_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_core_individually_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_small_disposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_wasteful_improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.shiftedProductUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.shiftedProductUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.shiftedProductUtility_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_waste_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.positive_directional_improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.interior_trade_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_no_common_improving_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.two_coordinate_functional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unequal_slopes_common_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_interior_tangency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_weak_preferred_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_equilibrium_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_equilibrium_individually_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_equilibrium_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_equilibrium_joint_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.interior_optimum_direction_nonpositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.interior_optimum_budget_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.interior_optimum_price_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.edgeworth_equilibrium_price_tangency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -5827,16 +6252,21 @@
     "GeneralEquilibrium/NonlinearProductionCharacterization.lean": "d0a255d31818a150430fd0d47839241df20a1b6ae986dbbc00db11b52a0bccce",
     "GeneralEquilibrium/NonlinearProductionCandidate.lean": "01fb0643d086569c22de58829b5c2c01c159effb82b42ed68b3e7e9457eebd22",
     "GeneralEquilibrium/NonlinearProductionEquilibrium.lean": "d3434f1922a24b907b94d29f8bf037f79801613102f3899bf5efe23e0cb7dee5",
-    "GeneralEquilibrium.lean": "3d5e31f3a48adef6453a340842076cd9f1510e4ab7527456e647c510311a5643",
+    "GeneralEquilibrium/EdgeworthGeometry.lean": "43ff5cb5f2c78ab0a64a6f757df3c30892a6971f20a020a726b6dfaff8e96913",
+    "GeneralEquilibrium/EdgeworthEfficiency.lean": "25fbba7d6098a2bcf8e3654c6cf0624f5c0f9fb3c315f11852ff941857d39951",
+    "GeneralEquilibrium/EdgeworthWaste.lean": "f7ac3fb1d50cde2d2c71b7677342b40e0b434a23f39eb564d0ecdabf1f5edd27",
+    "GeneralEquilibrium/EdgeworthTangency.lean": "2c3ab47675f136535adb8a3055eb8234cd9819bdd8b9baf997a403cefeeb28fa",
+    "GeneralEquilibrium/EdgeworthEquilibrium.lean": "86b67c86d93570033315ee45ac553f0214bbb1ef64ad3f4c99d8fd420b66909b",
+    "GeneralEquilibrium.lean": "c8d69c6f40044c759a562f4bab527adc58bbe618fca3671343643320fa0619ea",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "870c1d7e3eaa58feb93a8c292c33d35c8f07312740b7ceabb4d70f53528f4a4d",
+    "proof-manifest.json": "af52a4faf274d562a483900488dabf3d4704ac1bfe4914b93a469edc46024ab0",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "04274d4380be9d083a9e0d4e3b42a42d88a00fb79ed0955edd069e910cbce73b",
+  "fresh_audit_sha256": "3e9b7adfc52bedd2e6fe09e612a2da2d9c3590753fbdba0fea35b3a33ff05252",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.1\u201314.10 including full nonlinear production equilibrium and reversed ownership, unnormalized and normalized counterexamples to 14.14/Problem 14.11, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. Chapter 14 realization result 14.13, general Edgeworth geometry and production excess-demand assembly remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.1\u201314.10 including full nonlinear production equilibrium and reversed ownership, unnormalized and normalized counterexamples to 14.14/Problem 14.11, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. General Edgeworth geometry, efficiency, core and regular interior tangency are proved. Chapter 14 realization result 14.13 and production excess-demand assembly remain open; see docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }

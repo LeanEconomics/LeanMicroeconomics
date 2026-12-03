@@ -25,12 +25,12 @@ underscore, for example `import ChoicePreferenceUtility` for Chapter 1.
 | [Volume1/08_SocialChoiceEfficiency](Volume1/08_SocialChoiceEfficiency/README.md) | 8. Social Choice and Efficiency | 292 theorems / 417 declarations; fresh audit passed | [Chapter overview](Volume1/08_SocialChoiceEfficiency/README.md) |
 | [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms | 890 theorems / 1165 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
 | [Volume1/10_ExpenditureMinimization](Volume1/10_ExpenditureMinimization/README.md) | 10. The Expenditure-Minimization Problem | 746 theorems / 988 declarations; fresh audit passed | [Chapter overview](Volume1/10_ExpenditureMinimization/README.md) |
-| [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 819 theorems / 1103 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
+| [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 841 theorems / 1128 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
 | [Volume1/12_ProducerConsumerSurplus](Volume1/12_ProducerConsumerSurplus/README.md) | 12. Producer and Consumer Surplus | 787 theorems / 1053 declarations; fresh audit passed | [Chapter overview](Volume1/12_ProducerConsumerSurplus/README.md) |
 | [Volume1/13_Aggregation](Volume1/13_Aggregation/README.md) | 13. Aggregation (in progress) | 710 theorems / 953 declarations; fresh audit passed | [Chapter overview](Volume1/13_Aggregation/README.md) |
-| [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 406 theorems / 573 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
+| [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 444 theorems / 615 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
 | [Volume1/15_EfficiencyAndCore](Volume1/15_EfficiencyAndCore/README.md) | 15. General Equilibrium, Efficiency, and the Core | 310 theorems / 508 declarations; fresh audit passed | [Chapter overview](Volume1/15_EfficiencyAndCore/README.md) |
-| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 303 theorems / 509 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
+| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 357 theorems / 585 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
 
 Counts cover each complete independent project, including attributed local prerequisites.
 Declarations include theorems, definitions and generated structure constants. Chapter

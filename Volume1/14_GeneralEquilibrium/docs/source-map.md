@@ -3,7 +3,7 @@
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 14, printed pp. 329–357,
 and Appendix 8, pp. 535–542. This is a **partial checkpoint**, not chapter completion.
 The local PDF's page index is printed page plus 20; formulas on pp. 339, 342, 345, 348,
-349, 351, 354, 355, 356, 357, 536, 537, 538 and 540 were also inspected as rendered pages.
+337, 338, 349, 351, 354, 355, 356, 357, 536, 537, 538 and 540 were inspected as rendered pages.
 
 “Proved” refers to the statement in the named Lean declaration. “Open” means that
 no result is being claimed for that obligation. Auxiliary analytic results are
@@ -25,7 +25,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | Proposition 14.4(d) | Proved | `proposition_14_4d_consumer` and `proposition_14_4d_firm`; the latter also gives the individual-good free-disposal observation. The consumer statement uses monotonicity on the full orthant. |
 | Proposition 14.4(e) | Proved | `proposition_14_4e_walras`, `equilibrium_complementarity`, `proposition_14_4e_free_good`. |
 | Proposition 14.5, parts 1–2 | Proved | `proposition_14_5_part1` and `proposition_14_5_part2`; the incremental technology condition is quantified over every feasible plan. |
-| Section 14.3, Figures 14.1–14.2, pp. 335–338 | Open | Exact no-waste Edgeworth representation; joint budget line; interior tangency and boundary qualifications; excess-demand and efficient equilibrium diagrams; wasteful Pareto improvements. |
+| Section 14.3, Figures 14.1–14.2, pp. 335–338 | Proved with regular-interior qualification explicit | `EdgeworthGeometry` gives the exact no-waste representation for arbitrary nonnegative endowments, reflection, common budget line and slope, and the opposing excess demands shown in panel 14.2(c), including the illustrative price ratio 4:3 as a specialization. `edgeworth_core_iff` identifies the efficient individually rational set under monotonicity; `edgeworth_efficient_no_waste` uses the exact per-good desirability condition. `edgeworth_interior_tangency` derives equality of marginal rates from differentiability and positive second-good marginal utilities at interior allocations, without assuming first-order sufficiency. Boundary efficiency examples are in Problem 14.1(a). `edgeworth_equilibrium_efficient`, `edgeworth_equilibrium_core`, `edgeworth_equilibrium_joint_line` and `edgeworth_equilibrium_price_tangency` prove panel 14.2(d)'s implications with nonsatiability and regularity explicit. `edgeworth_wasteful_improvement` proves the continuity argument for small disposal, and `edgeworth_waste_example` supplies a continuous, strictly increasing example outside the no-waste diagram. |
 | Proposition 14.6 | Proved | `proposition_14_6`, via the fully proved local Kakutani theorem. |
 | Definition 14.7 | Formalized parameter form | `strategySet`, `GeneralizedNash`; own-action utility is `u i a b`. Dependence only on the opponents is a special case of the more general full-profile parameter used in the theorem. |
 | Heads/tails example, pp. 339–340 | Proved | `headsTails_no_feasible_profile` gives the literal equality/opposite-choice constraints; payoffs cannot repair infeasibility. |
@@ -79,7 +79,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 ## Verification boundary
 
-The manifest lists all 50 Lean modules; the root imports every one. The verifier and
+The manifest lists all 55 Lean modules; the root imports every one. The verifier and
 its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
 `fixed-point-provenance.json`; all declarations and proof terms are identical after
 namespace normalization and removal of imports/comments, with focused imports replacing

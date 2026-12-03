@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:49:56.450302+00:00",
-  "theorems": 303,
+  "checked_at_utc": "2026-12-03T17:08:19.999040+00:00",
+  "theorems": 357,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -48,9 +48,17 @@
     "TimeAndUncertainty/HypotheticalPreferences.lean": 8,
     "TimeAndUncertainty/HypotheticalDemand.lean": 6,
     "TimeAndUncertainty/ExpectedDynamicChoice.lean": 5,
-    "TimeAndUncertainty/DelayedProduction.lean": 14
+    "TimeAndUncertainty/DelayedProduction.lean": 14,
+    "TimeAndUncertainty/ShiftedLogUtility.lean": 7,
+    "TimeAndUncertainty/EquityExchange.lean": 4,
+    "TimeAndUncertainty/AliceBob.lean": 5,
+    "TimeAndUncertainty/AliceBobWelfare.lean": 8,
+    "TimeAndUncertainty/LogarithmBounds.lean": 3,
+    "TimeAndUncertainty/AliceBobNumerics.lean": 15,
+    "TimeAndUncertainty/AliceBobRegularity.lean": 7,
+    "TimeAndUncertainty/EquityCompleteness.lean": 5
   },
-  "audited_declarations": 509,
+  "audited_declarations": 585,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -2596,6 +2604,386 @@
       "name": "Kreps.TimeAndUncertainty.fulfilledPlan_unique",
       "kind": "theorem",
       "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogGradient",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.log_tangent_bound",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility_tangent",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility_optimal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility_monotone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogUtility_strict",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shiftedLogGradient_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ShiftedLogUtility.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobWeights",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.equityConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityFeasible",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.goods_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.savings_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.equity_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobUtility_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobWeights_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.equityConsumption_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.equityConsumption_optimal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityExchange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobEndowment",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionDividend",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionSavingsPrice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionEquityPrice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionSavings",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionEquity",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionConsumption_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_shutdown_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_destruction_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destruction_price_signs",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destructionConsumption_above_nine",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_noTradeUtility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_completeUtility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_nine_improves",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_destruction_unanimous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.alice_postTrade_cancellation",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bob_postTrade_cancellation_infeasible",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_negative_value_preferred",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_complete_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.logarithm_series_bounds",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/LogarithmBounds.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.log_two_rational_bounds",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/LogarithmBounds.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.log_binary_reduction",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/LogarithmBounds.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_eleven",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_twentyOne",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_aliceRoot",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_aliceState",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_bobRoot",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tableLog_bobState",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_noTrade_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_complete_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_alice_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_bob_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_security_numbers",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_consumption_numbers",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shutdown_price_approximation",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destruction_complete_utility_gap",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destruction_alice_ahead",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobNumerics.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobBundleUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobBundle_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobBundle_monotone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobBundle_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobBundle_contingency",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_regular",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBobTechnology",
+      "kind": "def",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_shutdown_profit",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.aliceBob_destruction_profit",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/AliceBobRegularity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminal_equity_replication",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityCompleteness.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.equityFeasible_iff_consolidated",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityCompleteness.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shutdown_terminal_difference",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityCompleteness.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.shutdown_cannot_equalize",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityCompleteness.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.destruction_completes",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquityCompleteness.lean"
     }
   ],
   "full_build": "passed",
@@ -5017,6 +5405,386 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.log_tangent_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogUtility_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shiftedLogGradient_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.equityConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.goods_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.savings_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.equity_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobUtility_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobWeights_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.equityConsumption_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.equityConsumption_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionDividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionSavingsPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionEquityPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionSavings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionEquity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionConsumption_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_shutdown_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_destruction_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destruction_price_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destructionConsumption_above_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_noTradeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_completeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_nine_improves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_destruction_unanimous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.alice_postTrade_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bob_postTrade_cancellation_infeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_negative_value_preferred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_complete_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.logarithm_series_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.log_two_rational_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.log_binary_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_eleven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_twentyOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_aliceRoot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_aliceState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_bobRoot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tableLog_bobState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_noTrade_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_complete_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_alice_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_bob_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_security_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_consumption_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shutdown_price_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destruction_complete_utility_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destruction_alice_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobBundleUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobBundle_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobBundle_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobBundle_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobBundle_contingency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBobTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_shutdown_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.aliceBob_destruction_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminal_equity_replication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.equityFeasible_iff_consolidated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shutdown_terminal_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.shutdown_cannot_equalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.destruction_completes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -5067,16 +5835,24 @@
     "TimeAndUncertainty/HypotheticalDemand.lean": "cb0df4a422fd3a6aa72a32c10d63f14d52ee732a0eef42db05b2d7463dcf1535",
     "TimeAndUncertainty/ExpectedDynamicChoice.lean": "9a4bcaa5becd62521aee4230a3bed58f69a3d6db73568f5858c42877918b98d4",
     "TimeAndUncertainty/DelayedProduction.lean": "8f32496a666d8f30368cfbf69910bab0f8ae9f8ce63e1c10b17708f7f30e2cc4",
-    "TimeAndUncertainty.lean": "ea3ab6c93b5e674eadc972c3177e37d0f5abeb54a8708bdf96471866b4f7a606",
+    "TimeAndUncertainty/ShiftedLogUtility.lean": "ee3b0337207fd92b24333dd5132c04c4c3c12ea22052cc1c9330eb3c6adcb6a1",
+    "TimeAndUncertainty/EquityExchange.lean": "5abc44bbc714bf0a5d1ca1b488c4537b4ff75b30de6648bc997a04d95b815379",
+    "TimeAndUncertainty/AliceBob.lean": "9ba2f903e1008f4bc96162eb9270097579563a1ba8e6ac6a29669ec933f5cacd",
+    "TimeAndUncertainty/AliceBobWelfare.lean": "f0fd97f51e008d60cbf824a3c882c2711f7ab47e71544eb35715bd63c8f6ef62",
+    "TimeAndUncertainty/LogarithmBounds.lean": "0cd57287329768d806c79ae55b906dd253cf45a31f9c8b218ffc86ed65d8e416",
+    "TimeAndUncertainty/AliceBobNumerics.lean": "4df8d9d365329e03b16a45c63df89e811ee566594f8427ffb30f5bd050053e4e",
+    "TimeAndUncertainty/AliceBobRegularity.lean": "c670a5e769fb18218a36e0c1073b29780e3cf6fa1e87090c06c239cb0f747183",
+    "TimeAndUncertainty/EquityCompleteness.lean": "de130dfd784edbeff62fbf431bf2cb3a6091c53665b5a04b4397f93e73f60eea",
+    "TimeAndUncertainty.lean": "eb10592da9f9c30ee6cba983e6f3ee426b2e30b3f6f5f58f84a6ad81cc86b665",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "3bd771ca7123d25b5679bb9ab870dc88f6d96be367ddf4861b407109f8f2571c",
+    "proof-manifest.json": "15f13b334b3512f79b3ccf531c77a215e13bac205ee55a521ae2dc3a7d08970b",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "564e4be2b08f2019046f0aed553bd09a728d9b4df198133c41759b3ccdacac6e",
+  "fresh_audit_sha256": "1b4be9e84340686df471d72b456128bfde715efb8154744608bd98dbdca9296a",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

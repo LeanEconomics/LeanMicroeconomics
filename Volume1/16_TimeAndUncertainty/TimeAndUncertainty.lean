@@ -60,6 +60,15 @@ import TimeAndUncertainty.HypotheticalDemand
 import TimeAndUncertainty.ExpectedDynamicChoice
 import TimeAndUncertainty.DelayedProduction
 
+import TimeAndUncertainty.ShiftedLogUtility
+import TimeAndUncertainty.EquityExchange
+import TimeAndUncertainty.AliceBob
+import TimeAndUncertainty.AliceBobWelfare
+import TimeAndUncertainty.LogarithmBounds
+import TimeAndUncertainty.AliceBobNumerics
+import TimeAndUncertainty.AliceBobRegularity
+import TimeAndUncertainty.EquityCompleteness
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

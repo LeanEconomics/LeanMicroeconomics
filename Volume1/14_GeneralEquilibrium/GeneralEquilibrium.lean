@@ -53,6 +53,11 @@ import GeneralEquilibrium.NonlinearProductionEconomy
 import GeneralEquilibrium.NonlinearProductionCharacterization
 import GeneralEquilibrium.NonlinearProductionCandidate
 import GeneralEquilibrium.NonlinearProductionEquilibrium
+import GeneralEquilibrium.EdgeworthGeometry
+import GeneralEquilibrium.EdgeworthEfficiency
+import GeneralEquilibrium.EdgeworthWaste
+import GeneralEquilibrium.EdgeworthTangency
+import GeneralEquilibrium.EdgeworthEquilibrium
 
 /-!
 # General equilibrium

@@ -11,6 +11,10 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | `HypotheticalPreferences`, `HypotheticalDemand` | Literal utility, regularity, marginal formulas and actual spot-demand comparative statics. |
 | `ExpectedDynamicChoice` | Realized-path conditional ranking, independence from unrealized plans and an ordinal nonseparability proof. |
 | `DelayedProduction` | Delayed and random production, storage costs/spoilage, scalable technologies and fulfillment on realized paths. |
+| `ShiftedLogUtility` | Global logarithmic supporting inequality, optimality certificates and boundary-safe consumer regularity. |
+| `EquityExchange`, `EquityCompleteness` | Exact initial equity wealth, zero-supply savings, unit-supply equity and derived consolidated budgets. |
+| `AliceBob`, `AliceBobWelfare`, `AliceBobRegularity` | Literal equilibria, production set, all maintained consumer hypotheses, welfare and shareholder incentives. |
+| `LogarithmBounds`, `AliceBobNumerics` | Rational series certificates for every printed Table 16.2 numerical entry. |
 | `Information`, `InformationTree`, `Figure16` |
 | Delayed production and storage, pp. 389–391 | Proved: input/output timing, state-dependent yields, three-period storage costs and exact spoilage; formalized the no-breach assumption on realized paths. | `DelayedProduction` |
 | Hypothetical preferences, pp. 401–402 | Proved: the literal utility is continuous, strictly increasing and concave; exact marginal utilities, existence of conditional demand and its weak comparative statics, preference reversal and incompatibility with expected-utility path rankings. | `HypotheticalPreferences`, `HypotheticalDemand`, `ExpectedDynamicChoice` |
@@ -38,6 +42,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Assumption 16.5; claim constructions, pp. 403–404, 413–414 | Proved: all primitive restrictions for literal full, state-based, rolling and fixed-date debt structures; all three claim families are complete at every viable quote vector. | `SecuritiesAssumptions`, `FullClaims`, `RollingClaims`, `StateClaims`, `DebtExamples` |
 | Problem 16.12, pp. 417–418, 436 | Proved: arbitrary positive full-claim prices support the original consumption allocation, with explicit spots, portfolios and a general EPPPE bridge. | `PriceIndeterminacy`, `FullClaims` |
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
+| Alice–Bob example; Table 16.2, pp. 427–430 | Proved: exact shutdown and destructive-plan equilibria, complete-market benchmark, all table entries with explicit numerical bounds, primitive consumer assumptions, market completion, unanimous welfare improvement and later shareholder conflict. | `EquityExchange`, `AliceBob`, `AliceBobWelfare`, `AliceBobNumerics`, `AliceBobRegularity`, `EquityCompleteness` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
 | Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
 
@@ -103,6 +108,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 509 declaration
-axiom audits: **303 theorems across 47 modules**, with all 14 verifier tests passing.
+The preceding checkpoint passed 509 declaration axiom audits (303 theorems across
+47 modules). The expanded checkpoint is undergoing its full verification.
 The observed checks are recorded in `verification/verification.json`.

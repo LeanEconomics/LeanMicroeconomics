@@ -8,8 +8,8 @@ Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 existence under boundary divergence (14.12) are proved. Resource-bounded existence
 (14.10) is proved with closed consumption sets explicit, together with a counterexample
 on the printed nonclosed domain. All exercises have proofs or explicit source corrections.
-Mas-Colell's realization theorem (14.13), general Edgeworth geometry and production
-excess-demand assembly remain open. The Appendix 8 inventory is complete, including
+Mas-Colell's realization theorem (14.13) and production excess-demand assembly remain
+open. The general Edgeworth geometry and Appendix 8 inventory are complete, including
 the literal rational interval and disk-ray constructions. The complete
 [source map](docs/source-map.md) separates the remaining economic obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
@@ -37,6 +37,11 @@ consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved cor
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
 | `ExchangeWelfare` | Proves that the pure-exchange core implies Pareto efficiency under the chapter's disposal convention. |
+| `EdgeworthGeometry` | Proves the exact general box representation, reflected budget line, relative-price slope and opposing excess demands. |
+| `EdgeworthEfficiency` | Proves that efficiency excludes waste of desirable goods and characterizes the two-consumer core. |
+| `EdgeworthWaste` | Proves that small disposal preserves strict improvements and supplies a continuous, strictly increasing explicit example. |
+| `EdgeworthTangency` | Proves the common marginal-rate condition at regular interior efficient allocations through feasible improving trades. |
+| `EdgeworthEquilibrium` | Proves equilibrium efficiency, individual rationality, core membership and regular interior price tangency. |
 | `ExponentialUtility` | Proves continuity, strict monotonicity, strict concavity and global support for the exponential preferences used in Problem 14.1(a). |
 | `UnitEdgeworthBox` | Proves the unit-box feasibility representation and global supporting-price certificates for efficient divisions. |
 | `BoundaryEfficientExchange` | Proves an explicit strictly increasing, strictly concave economy whose efficient divisions all lie on the box boundary. |
@@ -129,6 +134,15 @@ The only efficient or core allocation gives each consumer twenty units of her
 desired good. Equilibrium prices are precisely equal strictly positive prices.
 The native coalition definitions match Chapter 15's weak-blocking convention.
 
+The general Edgeworth results use arbitrary nonnegative initial endowments. Reflection
+in their sum gives Bob's coordinates, and both endowment budget lines coincide exactly.
+The core equals the efficient, individually rational set under monotonicity. Efficiency
+excludes waste if every good is strictly desirable to at least one consumer, whereas
+continuity permits small disposal from any strict Pareto improvement. Interior tangency
+is a necessary local condition with differentiability and the relevant positive marginal
+utilities explicit; it is not asserted at a box boundary. Equilibrium efficiency is proved
+from local insatiability and nonnegative prices, without a convexity assumption.
+
 Problem 14.1(a) supplies two distinct preference examples on the full nonnegative
 orthant. In the first, any division off the south and east edges permits an explicit
 trade that benefits both consumers. In the second, both the southeast corner and
@@ -173,7 +187,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 50 modules, and transitive-axiom audits of all 573 declarations (406 theorems).
+of all 55 modules, and transitive-axiom audits of all 615 declarations (444 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

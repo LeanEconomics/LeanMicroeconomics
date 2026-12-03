@@ -13,6 +13,8 @@ import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 set_option autoImplicit false
 
 /-
@@ -6164,6 +6166,885 @@ theorem fulfilledPlan_unique (I : InformationStructure Ω H)
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Shifted logarithmic utility and exact optimality certificates
+
+Kreps I, Alice–Bob example, pp. 427–430. Positive shifts make the logarithmic
+utility continuous on the full nonnegative consumption orthant, including zero
+consumption. The logarithm tangent inequality proves global budget optimality;
+first-order conditions are not assumed to be sufficient without proof.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N : Type*} [Fintype N]
+
+/-- Weighted logarithmic utility, with an explicit positive shift for boundary consumption. -/
+noncomputable def shiftedLogUtility (β : N → ℝ) (shift : ℝ) (x : N → ℝ) : ℝ :=
+  ∑ n, β n * Real.log (x n + shift)
+
+/-- The supporting price vector of the shifted logarithmic utility at a bundle. -/
+noncomputable def shiftedLogGradient (β : N → ℝ) (shift : ℝ) (x : N → ℝ) : N → ℝ :=
+  fun n => β n / (x n + shift)
+
+/-- The scalar logarithm lies below its tangent at every positive reference value. -/
+theorem log_tangent_bound {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    Real.log x - Real.log y ≤ (x - y) / y := by
+  have h := Real.log_le_sub_one_of_pos (div_pos hx hy)
+  rw [Real.log_div hx.ne' hy.ne'] at h
+  have he : x / y - 1 = (x - y) / y := by field_simp
+  rwa [he] at h
+
+/-- The finite weighted sum satisfies the exact supporting-hyperplane inequality. -/
+theorem shiftedLogUtility_tangent {β : N → ℝ} (hβ : ∀ n, 0 ≤ β n)
+    {shift : ℝ} {x y : N → ℝ} (hx : ∀ n, 0 < x n + shift)
+    (hy : ∀ n, 0 < y n + shift) :
+    shiftedLogUtility β shift x - shiftedLogUtility β shift y ≤
+      shiftedLogGradient β shift y ⬝ᵥ (x - y) := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun n _ =>
+    mul_le_mul_of_nonneg_left (log_tangent_bound (hx n) (hy n)) (hβ n))
+  calc
+    shiftedLogUtility β shift x - shiftedLogUtility β shift y =
+        ∑ n, β n * (Real.log (x n + shift) - Real.log (y n + shift)) := by
+      simp [shiftedLogUtility, mul_sub, Finset.sum_sub_distrib]
+    _ ≤ ∑ n, β n * ((x n + shift - (y n + shift)) / (y n + shift)) := h
+    _ = shiftedLogGradient β shift y ⬝ᵥ (x - y) := by
+      apply Finset.sum_congr rfl
+      intro n _
+      simp only [shiftedLogGradient, Pi.sub_apply]
+      ring
+
+/-- Affordability at the supporting prices implies global utility optimality. -/
+theorem shiftedLogUtility_optimal {β : N → ℝ} (hβ : ∀ n, 0 ≤ β n)
+    {shift : ℝ} {x y : N → ℝ} (hx : ∀ n, 0 < x n + shift)
+    (hy : ∀ n, 0 < y n + shift)
+    (hb : shiftedLogGradient β shift y ⬝ᵥ x ≤ shiftedLogGradient β shift y ⬝ᵥ y) :
+    shiftedLogUtility β shift x ≤ shiftedLogUtility β shift y := by
+  have ht := shiftedLogUtility_tangent hβ hx hy
+  rw [dotProduct_sub] at ht
+  linarith
+
+/-- Strictly positive shifts make the utility continuous on the whole nonnegative orthant. -/
+theorem shiftedLogUtility_continuous {β : N → ℝ} {shift : ℝ} (hs : 0 < shift) :
+    ContinuousOn (shiftedLogUtility β shift) (Set.Ici 0) := by
+  apply continuousOn_finsetSum
+  intro n _
+  apply ContinuousOn.const_mul
+  apply ContinuousOn.log
+  · exact (continuous_apply n).continuousOn.add continuousOn_const
+  · intro x hx
+    have hx0 : 0 ≤ x n := hx n
+    exact (by linarith : 0 < x n + shift).ne'
+
+/-- Nonnegative weights give nondecreasing utility on positive shifted consumption. -/
+theorem shiftedLogUtility_monotone {β : N → ℝ} (hβ : ∀ n, 0 ≤ β n)
+    {shift : ℝ} (hs : 0 < shift) :
+    MonotoneOn (shiftedLogUtility β shift) (Set.Ici 0) := by
+  intro x hx y _ hxy
+  apply Finset.sum_le_sum
+  intro n _
+  apply mul_le_mul_of_nonneg_left _ (hβ n)
+  apply Real.log_le_log
+  · have hx0 : 0 ≤ x n := hx n
+    linarith
+  · linarith [hxy n]
+
+/-- Positive weights make any coordinatewise increase with one strict coordinate improve utility. -/
+theorem shiftedLogUtility_strict {β : N → ℝ} (hβ : ∀ n, 0 < β n)
+    {shift : ℝ} (hs : 0 < shift) {x y : N → ℝ}
+    (hx : ∀ n, 0 ≤ x n) (hxy : x ≤ y) {j : N} (hj : x j < y j) :
+    shiftedLogUtility β shift x < shiftedLogUtility β shift y := by
+  apply Finset.sum_lt_sum
+  · intro n _
+    apply mul_le_mul_of_nonneg_left _ (hβ n).le
+    exact Real.log_le_log (by linarith [hx n]) (by linarith [hxy n])
+  · refine ⟨j, Finset.mem_univ _, ?_⟩
+    apply mul_lt_mul_of_pos_left _ (hβ j)
+    exact Real.log_lt_log (by linarith [hx j]) (by linarith)
+
+omit [Fintype N] in
+/-- Supporting prices are strictly positive when the utility weights and shifted bundle are. -/
+theorem shiftedLogGradient_positive {β : N → ℝ} (hβ : ∀ n, 0 < β n)
+    {shift : ℝ} {x : N → ℝ} (hx : ∀ n, 0 < x n + shift) :
+    ∀ n, 0 < shiftedLogGradient β shift x n := fun n => div_pos (hβ n) (hx n)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The two-date savings and equity market
+
+Kreps I, Alice–Bob example, pp. 428–429. The sole firm's prescribed output equals
+its terminal dividend, possibly a shareholder levy. Consumers initially own half
+a share each. Savings have zero total supply; equity has total supply one. These
+are conditional equilibria for the specified firm plan, as in the example, not
+an assumption that the destructive plan maximizes profit.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- The common log weights in the literal Alice–Bob economy. -/
+noncomputable def aliceBobWeights : Fin 3 → ℝ := ![1, 1 / 2, 1 / 2]
+
+/-- The exact common utility, well-defined and continuous at zero consumption. -/
+noncomputable def aliceBobUtility : (Fin 3 → ℝ) → ℝ := shiftedLogUtility aliceBobWeights 1
+
+/-- Holdings purchase at date zero and pay the savings dividend and equity dividend at date one. -/
+noncomputable def equityConsumption (e : Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (q equityPrice saving equity : ℝ) : Fin 3 → ℝ :=
+  ![e 0 - saving * q - (equity - 1 / 2) * equityPrice,
+    e 1 + saving + equity * d 0, e 2 + saving + equity * d 1]
+
+/-- Literal consumer feasibility permits disposal as well as unrestricted long/short positions. -/
+def EquityFeasible (e : Fin 3 → ℝ) (d : Fin 2 → ℝ) (q equityPrice : ℝ)
+    (x : Fin 3 → ℝ) (saving equity : ℝ) : Prop :=
+  (∀ n, 0 ≤ x n) ∧ x ≤ equityConsumption e d q equityPrice saving equity
+
+variable (e : Fin 2 → Fin 3 → ℝ) (d : Fin 2 → ℝ) (q equityPrice : ℝ)
+  (x : Fin 2 → Fin 3 → ℝ) (saving equity : Fin 2 → ℝ)
+
+/-- Conditional EPPPE for the firm's specified output/dividend plan and unit spot prices. -/
+structure EquityExchangeEquilibrium : Prop where
+  feasible : ∀ h, EquityFeasible (e h) d q equityPrice (x h) (saving h) (equity h)
+  optimal : ∀ h z a b, EquityFeasible (e h) d q equityPrice z a b →
+    aliceBobUtility z ≤ aliceBobUtility (x h)
+  goods_clearing : ∀ n, (∑ h, x h n) = (∑ h, e h n) + (![0, d 0, d 1] : Fin 3 → ℝ) n
+  savings_clearing : ∑ h, saving h = 0
+  equity_clearing : ∑ h, equity h = 1
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- The exact printed utility formula follows from its finite weighted-sum implementation. -/
+theorem aliceBobUtility_formula (x : Fin 3 → ℝ) :
+    aliceBobUtility x = Real.log (x 0 + 1) + Real.log (x 1 + 1) / 2 +
+      Real.log (x 2 + 1) / 2 := by
+  simp [aliceBobUtility, shiftedLogUtility, aliceBobWeights, Fin.sum_univ_succ]
+  ring
+
+/-- Both consumers' three utility weights are strictly positive. -/
+theorem aliceBobWeights_positive : ∀ n, 0 < aliceBobWeights n := by
+  intro n
+  fin_cases n <;> norm_num [aliceBobWeights]
+
+/-- Discounted value of a portfolio includes the half share owned before date-zero trade. -/
+theorem equityConsumption_value (p e : Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (q equityPrice saving equity : ℝ)
+    (hq : p 0 * q = p 1 + p 2)
+    (he : p 0 * equityPrice = p 1 * d 0 + p 2 * d 1) :
+    p ⬝ᵥ equityConsumption e d q equityPrice saving equity =
+      p ⬝ᵥ e + p 0 * equityPrice / 2 := by
+  simp only [dotProduct, Fin.sum_univ_succ]
+  simp [equityConsumption]
+  linear_combination -saving * hq - equity * he
+
+/-- Exact supporting-price identities certify global utility maximization for a portfolio. -/
+theorem equityConsumption_optimal (e : Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (q equityPrice saving equity : ℝ)
+    (hx : ∀ n, 0 ≤ equityConsumption e d q equityPrice saving equity n)
+    (hq : shiftedLogGradient aliceBobWeights 1
+      (equityConsumption e d q equityPrice saving equity) 0 * q =
+      shiftedLogGradient aliceBobWeights 1 (equityConsumption e d q equityPrice saving equity) 1 +
+        shiftedLogGradient aliceBobWeights 1 (equityConsumption e d q equityPrice saving equity) 2)
+    (he : shiftedLogGradient aliceBobWeights 1
+      (equityConsumption e d q equityPrice saving equity) 0 * equityPrice =
+      shiftedLogGradient aliceBobWeights 1 (equityConsumption e d q equityPrice saving equity) 1 *
+        d 0 + shiftedLogGradient aliceBobWeights 1
+          (equityConsumption e d q equityPrice saving equity) 2 * d 1)
+    (z : Fin 3 → ℝ) (a b : ℝ) (hz : EquityFeasible e d q equityPrice z a b) :
+    aliceBobUtility z ≤ aliceBobUtility (equityConsumption e d q equityPrice saving equity) := by
+  let p := shiftedLogGradient aliceBobWeights 1 (equityConsumption e d q equityPrice saving equity)
+  have hp : ∀ n, 0 < p n :=
+    shiftedLogGradient_positive aliceBobWeights_positive (fun n => by linarith [hx n])
+  apply shiftedLogUtility_optimal (fun n => (aliceBobWeights_positive n).le)
+    (fun n => by linarith [hz.1 n]) (fun n => by linarith [hx n])
+  change p ⬝ᵥ z ≤ p ⬝ᵥ equityConsumption e d q equityPrice saving equity
+  calc
+    p ⬝ᵥ z ≤ p ⬝ᵥ equityConsumption e d q equityPrice a b := by
+      apply Finset.sum_le_sum
+      intro n _
+      exact mul_le_mul_of_nonneg_left (hz.2 n) (hp n).le
+    _ = p ⬝ᵥ e + p 0 * equityPrice / 2 :=
+      equityConsumption_value p e d q equityPrice a b hq he
+    _ = p ⬝ᵥ equityConsumption e d q equityPrice saving equity :=
+      (equityConsumption_value p e d q equityPrice saving equity hq he).symm
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Exact Alice–Bob equilibria
+
+Kreps I, pp. 427–430 and Table 16.2. The shutdown and destructive-output plans
+have fully checked equilibria. All prices, holdings and consumption quantities are
+exact rationals. Consumer optimality follows from the global logarithm inequality,
+not solely the displayed first-order conditions or numerical optimization.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- Alice owns `(10,20,0)` and Bob owns `(10,0,20)`, as printed. -/
+def aliceBobEndowment : Fin 2 → Fin 3 → ℝ := ![![10, 20, 0], ![10, 0, 20]]
+
+/-- Destructive output and shareholder levy: one hundredth of the good in state one. -/
+noncomputable def destructionDividend : Fin 2 → ℝ := ![-1 / 100, 0]
+
+/-- Exact savings price corresponding to the decimal in Table 16.2. -/
+noncomputable def destructionSavingsPrice : ℝ := 4399 / 4398
+
+/-- Exact negative equity price corresponding to the decimal in Table 16.2. -/
+noncomputable def destructionEquityPrice : ℝ := -11 / 2199
+
+/-- Exact savings holdings; Alice lends and Bob borrows. -/
+noncomputable def destructionSavings : Fin 2 → ℝ := ![43985 / 4398, -43985 / 4398]
+
+/-- Exact equity holdings, with initial holdings one half each and final total holdings one. -/
+noncomputable def destructionEquity : Fin 2 → ℝ := ![193560383 / 96756, -193463627 / 96756]
+
+/-- Actual consumption generated by the exact portfolios and quoted security prices. -/
+noncomputable def destructionConsumption (h : Fin 2) : Fin 3 → ℝ :=
+  equityConsumption (aliceBobEndowment h) destructionDividend
+    destructionSavingsPrice destructionEquityPrice (destructionSavings h) (destructionEquity h)
+
+/-- The exact consumption values underlying Table 16.2. -/
+theorem destructionConsumption_formula :
+    destructionConsumption =
+      ![![43985 / 4398, 43983 / 4400, 43985 / 4398],
+        ![43975 / 4398, 43973 / 4400, 43975 / 4398]] := by
+  funext h n
+  fin_cases h <;> fin_cases n <;>
+    norm_num [destructionConsumption, equityConsumption, aliceBobEndowment, destructionDividend,
+      destructionSavingsPrice, destructionEquityPrice, destructionSavings, destructionEquity]
+
+/-- With shutdown, the literal savings price is `121/21`, and both consumers consume endowments. -/
+theorem aliceBob_shutdown_equilibrium :
+    EquityExchangeEquilibrium aliceBobEndowment 0 (121 / 21) 0 aliceBobEndowment
+      0 (fun _ => 1 / 2) := by
+  have he : ∀ h, equityConsumption (aliceBobEndowment h) 0 (121 / 21) 0 0 (1 / 2) =
+      aliceBobEndowment h := by
+    intro h
+    funext n
+    fin_cases n <;> simp [equityConsumption]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    constructor
+    · intro n
+      fin_cases h <;> fin_cases n <;> norm_num [aliceBobEndowment]
+    · change aliceBobEndowment h ≤
+        equityConsumption (aliceBobEndowment h) 0 (121 / 21) 0 0 (1 / 2)
+      rw [he]
+  · intro h z a b hz
+    rw [← he h]
+    apply equityConsumption_optimal (aliceBobEndowment h) 0 (121 / 21) 0 0 (1 / 2)
+      ?_ ?_ ?_ z a b hz
+    · rw [he]
+      intro n
+      fin_cases h <;> fin_cases n <;> norm_num [aliceBobEndowment]
+    · fin_cases h <;>
+        norm_num [shiftedLogGradient, aliceBobWeights, equityConsumption, aliceBobEndowment]
+    · simp [shiftedLogGradient, equityConsumption]
+  · intro n
+    fin_cases n <;> simp
+  · simp
+  · norm_num [Fin.sum_univ_succ]
+
+/-- The exact destructive-output equilibrium, with all budget, optimality and clearing clauses. -/
+theorem aliceBob_destruction_equilibrium :
+    EquityExchangeEquilibrium aliceBobEndowment destructionDividend
+      destructionSavingsPrice destructionEquityPrice destructionConsumption
+        destructionSavings destructionEquity := by
+  have hx : ∀ h n, 0 ≤ destructionConsumption h n := by
+    rw [destructionConsumption_formula]
+    intro h n
+    fin_cases h <;> fin_cases n <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact ⟨hx h, le_rfl⟩
+  · intro h z a b hz
+    apply equityConsumption_optimal (aliceBobEndowment h) destructionDividend
+      destructionSavingsPrice destructionEquityPrice (destructionSavings h) (destructionEquity h)
+      (hx h) ?_ ?_ z a b hz
+    · fin_cases h <;>
+        norm_num [shiftedLogGradient, aliceBobWeights, equityConsumption, aliceBobEndowment,
+          destructionDividend, destructionSavingsPrice, destructionEquityPrice,
+          destructionSavings, destructionEquity]
+    · fin_cases h <;>
+        norm_num [shiftedLogGradient, aliceBobWeights, equityConsumption, aliceBobEndowment,
+          destructionDividend, destructionSavingsPrice, destructionEquityPrice,
+          destructionSavings, destructionEquity]
+  · rw [destructionConsumption_formula]
+    intro n
+    fin_cases n <;>
+      norm_num [Fin.sum_univ_succ, aliceBobEndowment, destructionDividend]
+  · norm_num [Fin.sum_univ_succ, destructionSavings]
+  · norm_num [Fin.sum_univ_succ, destructionEquity]
+
+/-- Destruction makes equity strictly negative in value and savings slightly dearer than one. -/
+theorem destruction_price_signs : destructionEquityPrice < 0 ∧ 1 < destructionSavingsPrice := by
+  norm_num [destructionEquityPrice, destructionSavingsPrice]
+
+/-- Both consumers remain strictly above nine units of every commodity despite the destruction. -/
+theorem destructionConsumption_above_nine : ∀ h n, 9 < destructionConsumption h n := by
+  rw [destructionConsumption_formula]
+  intro h n
+  fin_cases h <;> fin_cases n <;> norm_num
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Welfare and shareholder incentives in the Alice–Bob example
+
+Kreps I, pp. 428–430. Both original shareholders strictly prefer the destructive
+plan's equilibrium to shutdown, despite negative equity value. After trade, Alice
+prefers cancellation of the levy at her fixed position. Bob's resulting negative
+state-one resources are checked, so this is not misrepresented as a second feasible
+equilibrium without breach.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- The shutdown/no-trade utility is the same for Alice and Bob. -/
+theorem aliceBob_noTradeUtility (h : Fin 2) :
+    aliceBobUtility (aliceBobEndowment h) = Real.log 11 + Real.log 21 / 2 := by
+  rw [aliceBobUtility_formula]
+  fin_cases h <;> norm_num [aliceBobEndowment]
+
+/-- The complete-market consumption bundle gives exactly twice the logarithm of eleven. -/
+theorem aliceBob_completeUtility : aliceBobUtility (fun _ => 10) = 2 * Real.log 11 := by
+  rw [aliceBobUtility_formula]
+  norm_num
+  ring
+
+/-- Nine in all three contingencies already improves strictly on the no-trade outcome. -/
+theorem aliceBob_nine_improves (h : Fin 2) :
+    aliceBobUtility (aliceBobEndowment h) < aliceBobUtility (fun _ => 9) := by
+  have hl := Real.log_lt_log (by norm_num : (0 : ℝ) < 11 ^ 2 * 21)
+    (by norm_num : (11 : ℝ) ^ 2 * 21 < 10 ^ 4)
+  rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at hl
+  rw [aliceBob_noTradeUtility, aliceBobUtility_formula]
+  norm_num at hl ⊢
+  linarith
+
+/-- Both original shareholders strictly prefer the destructive-plan equilibrium to shutdown. -/
+theorem aliceBob_destruction_unanimous (h : Fin 2) :
+    aliceBobUtility (aliceBobEndowment h) < aliceBobUtility (destructionConsumption h) := by
+  have hx := destructionConsumption_above_nine h
+  have hu := shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1)
+    (x := fun _ : Fin 3 => (9 : ℝ)) (y := destructionConsumption h)
+    (fun _ => by norm_num) (fun n => (hx n).le) (hx 0)
+  exact (aliceBob_nine_improves h).trans hu
+
+/-- At fixed post-trade holdings, cancelling the levy gives Alice strictly more in state one. -/
+theorem alice_postTrade_cancellation :
+    aliceBobUtility (destructionConsumption 0) <
+      aliceBobUtility (equityConsumption (aliceBobEndowment 0) 0
+        destructionSavingsPrice destructionEquityPrice (destructionSavings 0)
+          (destructionEquity 0)) := by
+  apply shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1)
+    (j := 1)
+  · intro n
+    exact (destructionConsumption_above_nine 0 n).le.trans' (by norm_num)
+  · intro n
+    fin_cases n <;>
+      norm_num [destructionConsumption, equityConsumption, aliceBobEndowment, destructionDividend,
+        destructionSavingsPrice, destructionEquityPrice, destructionSavings, destructionEquity]
+  · norm_num [destructionConsumption, equityConsumption, aliceBobEndowment, destructionDividend,
+      destructionSavingsPrice, destructionEquityPrice, destructionSavings, destructionEquity]
+
+/-- Cancelling the levy at unchanged portfolios leaves Bob unable to deliver his state-one debt. -/
+theorem bob_postTrade_cancellation_infeasible :
+    equityConsumption (aliceBobEndowment 1) 0 destructionSavingsPrice destructionEquityPrice
+      (destructionSavings 1) (destructionEquity 1) 1 < 0 := by
+  norm_num [equityConsumption, aliceBobEndowment, destructionSavings]
+
+/-- Negative equity value is nevertheless strictly preferred ex ante by both original owners. -/
+theorem aliceBob_negative_value_preferred :
+    destructionEquityPrice < 0 ∧
+      ∀ h, aliceBobUtility (aliceBobEndowment h) < aliceBobUtility (destructionConsumption h) :=
+  ⟨destruction_price_signs.1, aliceBob_destruction_unanimous⟩
+
+/-- The all-markets-at-once benchmark has prices `(1,1/2,1/2)` and consumption ten each. -/
+theorem aliceBob_complete_equilibrium :
+    WalrasianExchange (fun _ : Fin 2 => fun x : Fin 3 → Unit → ℝ =>
+      aliceBobUtility (fun n => x n ())) (fun h n _ => aliceBobEndowment h n)
+      (fun n _ => (![1, 1 / 2, 1 / 2] : Fin 3 → ℝ) n) (fun _ _ _ => 10) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro n _
+    fin_cases n <;> norm_num
+  · intro _ _ _
+    norm_num
+  · intro h
+    fin_cases h <;> norm_num [contingentValue, dotProduct, Fin.sum_univ_succ, aliceBobEndowment]
+  · intro h z hz hb
+    apply shiftedLogUtility_optimal (fun n => (aliceBobWeights_positive n).le)
+      (fun n => by linarith [hz n ()]) (fun _ => by norm_num)
+    fin_cases h <;>
+      norm_num [contingentValue, dotProduct, Fin.sum_univ_succ, aliceBobEndowment] at hb <;>
+      norm_num [shiftedLogGradient, aliceBobWeights, dotProduct, Fin.sum_univ_succ] <;> linarith
+  · intro n _
+    fin_cases n <;> norm_num [Fin.sum_univ_succ, aliceBobEndowment]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Rational certificates for logarithmic numerical values
+
+Kreps I, Table 16.2, p. 429. Mathlib's rigorous logarithm series bounds reduce each
+numerical enclosure to finite rational arithmetic checked by Lean. No floating-point
+computation or unchecked numerical decision procedure is used in the certificates.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- Lower and upper rational series certificates enclose the corresponding logarithm. -/
+theorem logarithm_series_bounds (x y lo hi : ℝ) (n : ℕ) (hx : 0 ≤ x) (hx' : x < 1)
+    (hy : y = (1 + x) / (1 - x))
+    (hl : lo ≤ 2 * ∑ i ∈ Finset.range n, x ^ (2 * i + 1) / (2 * i + 1))
+    (hu : 2 * ((∑ i ∈ Finset.range n, x ^ (2 * i + 1) / (2 * i + 1)) +
+      x ^ (2 * n + 1) / (1 - x ^ 2)) ≤ hi) : lo ≤ Real.log y ∧ Real.log y ≤ hi := by
+  have hlow := Real.sum_range_le_log_div hx hx' n
+  have hupp := Real.log_div_le_sum_range_add hx hx' n
+  rw [← hy] at hlow hupp
+  constructor <;> linarith
+
+/-- A twelve-decimal enclosure of log two, proved from fourteen rational series terms. -/
+theorem log_two_rational_bounds :
+    (693147180559 : ℝ) / 10 ^ 12 ≤ Real.log 2 ∧
+      Real.log 2 ≤ (693147180560 : ℝ) / 10 ^ 12 := by
+  apply logarithm_series_bounds (1 / 3) 2 _ _ 14 <;>
+    norm_num [Finset.sum_range_succ]
+
+/-- Range reduction by a power of two preserves exact logarithmic values. -/
+theorem log_binary_reduction (y : ℝ) (hy : 0 < y) (k : ℕ) :
+    Real.log (y * 2 ^ k) = Real.log y + k * Real.log 2 := by
+  rw [Real.log_mul hy.ne' (by positivity), Real.log_pow]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Certified numerical entries of Table 16.2
+
+Kreps I, p. 429. Exact rational prices, portfolios and consumptions are compared
+with the printed decimal entries. Utility enclosures use the rigorous logarithm
+series remainder and exact finite rational arithmetic, after binary range reduction.
+The decimal tolerance is stated explicitly rather than treating rounded values as exact.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- A rational enclosure of the logarithm used in the `eleven` table entry. -/
+theorem tableLog_eleven :
+    (23978952727 : ℝ) / 10 ^ 10 ≤ Real.log ((11 : ℝ) / 1) ∧
+      Real.log ((11 : ℝ) / 1) ≤ (23978952728 : ℝ) / 10 ^ 10 := by
+  have hy : (318453731118 : ℝ) / 10 ^ 12 ≤ Real.log ((11 : ℝ) / 8) ∧
+      Real.log ((11 : ℝ) / 8) ≤ (318453731119 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((3 : ℝ) / 19) ((11 : ℝ) / 8) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((11 : ℝ) / 8) (by norm_num) 3
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- A rational enclosure of the logarithm used in the `twentyOne` table entry. -/
+theorem tableLog_twentyOne :
+    (30445224377 : ℝ) / 10 ^ 10 ≤ Real.log ((21 : ℝ) / 1) ∧
+      Real.log ((21 : ℝ) / 1) ≤ (30445224378 : ℝ) / 10 ^ 10 := by
+  have hy : (271933715483 : ℝ) / 10 ^ 12 ≤ Real.log ((21 : ℝ) / 16) ∧
+      Real.log ((21 : ℝ) / 16) ≤ (271933715484 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((5 : ℝ) / 37) ((21 : ℝ) / 16) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((21 : ℝ) / 16) (by norm_num) 4
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- A rational enclosure of the logarithm used in the `aliceRoot` table entry. -/
+theorem tableLog_aliceRoot :
+    (23979986202 : ℝ) / 10 ^ 10 ≤ Real.log ((48383 : ℝ) / 4398) ∧
+      Real.log ((48383 : ℝ) / 4398) ≤ (23979986203 : ℝ) / 10 ^ 10 := by
+  have hy : (318557078541 : ℝ) / 10 ^ 12 ≤ Real.log ((48383 : ℝ) / 35184) ∧
+      Real.log ((48383 : ℝ) / 35184) ≤ (318557078542 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((13199 : ℝ) / 83567) ((48383 : ℝ) / 35184) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((48383 : ℝ) / 35184) (by norm_num) 3
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- A rational enclosure of the logarithm used in the `aliceState` table entry. -/
+theorem tableLog_aliceState :
+    (23975439714 : ℝ) / 10 ^ 10 ≤ Real.log ((48383 : ℝ) / 4400) ∧
+      Real.log ((48383 : ℝ) / 4400) ≤ (23975439715 : ℝ) / 10 ^ 10 := by
+  have hy : (318102429750 : ℝ) / 10 ^ 12 ≤ Real.log ((48383 : ℝ) / 35200) ∧
+      Real.log ((48383 : ℝ) / 35200) ≤ (318102429751 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((13183 : ℝ) / 83583) ((48383 : ℝ) / 35200) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((48383 : ℝ) / 35200) (by norm_num) 3
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- A rational enclosure of the logarithm used in the `bobRoot` table entry. -/
+theorem tableLog_bobRoot :
+    (23977919146 : ℝ) / 10 ^ 10 ≤ Real.log ((48373 : ℝ) / 4398) ∧
+      Real.log ((48373 : ℝ) / 4398) ≤ (23977919147 : ℝ) / 10 ^ 10 := by
+  have hy : (318350373013 : ℝ) / 10 ^ 12 ≤ Real.log ((48373 : ℝ) / 35184) ∧
+      Real.log ((48373 : ℝ) / 35184) ≤ (318350373014 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((13189 : ℝ) / 83557) ((48373 : ℝ) / 35184) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((48373 : ℝ) / 35184) (by norm_num) 3
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- A rational enclosure of the logarithm used in the `bobState` table entry. -/
+theorem tableLog_bobState :
+    (23973372658 : ℝ) / 10 ^ 10 ≤ Real.log ((48373 : ℝ) / 4400) ∧
+      Real.log ((48373 : ℝ) / 4400) ≤ (23973372660 : ℝ) / 10 ^ 10 := by
+  have hy : (317895724221 : ℝ) / 10 ^ 12 ≤ Real.log ((48373 : ℝ) / 35200) ∧
+      Real.log ((48373 : ℝ) / 35200) ≤ (317895724222 : ℝ) / 10 ^ 12 := by
+    apply logarithm_series_bounds ((13173 : ℝ) / 83573) ((48373 : ℝ) / 35200) _ _ 9 <;>
+      norm_num [Finset.sum_range_succ]
+  have he := log_binary_reduction ((48373 : ℝ) / 35200) (by norm_num) 3
+  norm_num at he
+  have htwo := log_two_rational_bounds
+  constructor <;> linarith [hy.1, hy.2, htwo.1, htwo.2]
+
+/-- The printed no-trade utility is accurate within one hundred-millionth. -/
+theorem table_noTrade_utility : ∀ h,
+    |aliceBobUtility (aliceBobEndowment h) - 3.92015649| ≤ 1 / 10 ^ 8 := by
+  intro h
+  rw [aliceBob_noTradeUtility]
+  have h1 := tableLog_eleven
+  have h2 := tableLog_twentyOne
+  norm_num at h1 h2
+  rw [abs_le]
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+/-- The printed complete-market utility is accurate within one hundred-millionth. -/
+theorem table_complete_utility :
+    |aliceBobUtility (fun _ => 10) - 4.79579055| ≤ 1 / 10 ^ 8 := by
+  rw [aliceBob_completeUtility]
+  have h := tableLog_eleven
+  norm_num at h
+  rw [abs_le]
+  constructor <;> linarith [h.1, h.2]
+
+/-- Alice's printed destructive-equilibrium utility is accurate within one hundred-millionth. -/
+theorem table_alice_utility :
+    |aliceBobUtility (destructionConsumption 0) - 4.79576992| ≤ 1 / 10 ^ 8 := by
+  rw [aliceBobUtility_formula, destructionConsumption_formula]
+  norm_num
+  have h1 := tableLog_aliceRoot
+  have h2 := tableLog_aliceState
+  rw [abs_le]
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+/-- Bob's printed destructive-equilibrium utility is accurate within one hundred-millionth. -/
+theorem table_bob_utility :
+    |aliceBobUtility (destructionConsumption 1) - 4.7953565| ≤ 1 / 10 ^ 8 := by
+  rw [aliceBobUtility_formula, destructionConsumption_formula]
+  norm_num
+  have h1 := tableLog_bobRoot
+  have h2 := tableLog_bobState
+  rw [abs_le]
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+/-- All six prices/portfolios printed in the table have the stated uniform decimal accuracy. -/
+theorem table_security_numbers :
+    |destructionSavingsPrice - 1.000227376| ≤ 1 / 10 ^ 8 ∧
+    |destructionEquityPrice - (-0.005002274)| ≤ 1 / 10 ^ 8 ∧
+    |destructionSavings 0 - 10.00113688| ≤ 1 / 10 ^ 8 ∧
+    |destructionSavings 1 - (-10.00113688)| ≤ 1 / 10 ^ 8 ∧
+    |destructionEquity 0 - 2000.500052| ≤ 1 / 10 ^ 6 ∧
+    |destructionEquity 1 - (-1999.500052)| ≤ 1 / 10 ^ 6 := by
+  norm_num [destructionSavingsPrice, destructionEquityPrice, destructionSavings, destructionEquity]
+
+/-- All six printed consumption quantities agree with the exact equilibrium within `10⁻⁸`. -/
+theorem table_consumption_numbers :
+    ∀ h n, |destructionConsumption h n -
+      (![![10.00113688, 9.99613636, 10.00113688],
+         ![9.998863121, 9.99386364, 9.998863121]] : Fin 2 → Fin 3 → ℝ) h n| ≤ 1 / 10 ^ 8 := by
+  rw [destructionConsumption_formula]
+  intro h n
+  fin_cases h <;> fin_cases n <;> norm_num
+
+/-- The shutdown savings price printed on p. 428 has the stated decimal accuracy. -/
+theorem shutdown_price_approximation : |(121 : ℝ) / 21 - 5.76190476| ≤ 1 / 10 ^ 8 := by
+  norm_num
+
+/-- The destructive outcome falls less than one thousandth below the complete-market utility. -/
+theorem destruction_complete_utility_gap (h : Fin 2) :
+    0 < aliceBobUtility (fun _ => 10) - aliceBobUtility (destructionConsumption h) ∧
+      aliceBobUtility (fun _ => 10) - aliceBobUtility (destructionConsumption h) < 1 / 1000 := by
+  have hc := table_complete_utility
+  have ha := table_alice_utility
+  have hb := table_bob_utility
+  rw [abs_le] at hc ha hb
+  fin_cases h <;> norm_num at * <;>
+    constructor <;> linarith [hc.1, hc.2, ha.1, ha.2, hb.1, hb.2]
+
+/-- Alice's destruction-equilibrium utility is slightly larger than Bob's, as stated on p. 430. -/
+theorem destruction_alice_ahead :
+    aliceBobUtility (destructionConsumption 1) < aliceBobUtility (destructionConsumption 0) := by
+  have ha := table_alice_utility
+  have hb := table_bob_utility
+  rw [abs_le] at ha hb
+  linarith [ha.1, hb.2]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Consumer assumptions and the useless firm's technology
+
+Kreps I, pp. 427–430. The exact utility satisfies all maintained consumer
+assumptions, including at the boundary. The sole firm's technology is the negative
+orthant: shutdown maximizes profit at positive prices, and the proposed destruction
+is strictly worse for profit, despite the separately proved shareholder welfare gain.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- The literal utility in the common one-good contingent-bundle convention. -/
+noncomputable def aliceBobBundleUtility (x : Fin 3 → Unit → ℝ) : ℝ :=
+  aliceBobUtility (fun n => x n ())
+
+/-- The literal consumer's preferences are continuous on all nonnegative contingent bundles. -/
+theorem aliceBobBundle_continuous :
+    ContinuousOn aliceBobBundleUtility {x | NonnegativeBundle x} := by
+  have hc : Continuous (fun x : Fin 3 → Unit → ℝ => fun n => x n ()) := by fun_prop
+  exact (shiftedLogUtility_continuous (β := aliceBobWeights) (by norm_num : (0 : ℝ) < 1)).comp
+    hc.continuousOn (fun x hx n => hx n ())
+
+/-- The literal consumer is nondecreasing in every contingent commodity. -/
+theorem aliceBobBundle_monotone :
+    MonotoneOn aliceBobBundleUtility {x | NonnegativeBundle x} := by
+  intro x hx y hy hxy
+  exact shiftedLogUtility_monotone (fun n => (aliceBobWeights_positive n).le)
+    (by norm_num : (0 : ℝ) < 1) (fun n => hx n ()) (fun n => hy n ()) (fun n => hxy n ())
+
+/-- Arbitrarily small positive commodity additions improve the literal consumer's utility. -/
+theorem aliceBobBundle_lns : BundleLNS aliceBobBundleUtility := by
+  intro x hx ε hε
+  let z : Fin 3 → Unit → ℝ := fun n k => x n k + ε / 2
+  refine ⟨z, fun n k => by dsimp [z]; linarith [hx n k], ?_, ?_⟩
+  · apply (dist_pi_lt_iff hε).mpr
+    intro n
+    apply (dist_pi_lt_iff hε).mpr
+    intro k
+    simp only [z, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+    linarith
+  · change shiftedLogUtility aliceBobWeights 1 (fun m => x m ()) <
+      shiftedLogUtility aliceBobWeights 1 (fun m => z m ())
+    apply shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1)
+      (fun n => hx n ()) (j := 0)
+    · intro n
+      dsimp [z]
+      linarith
+    · dsimp [z]
+      linarith
+
+/-- One extra unit in any contingency proves global insatiability there. -/
+theorem aliceBobBundle_contingency (n : Fin 3) : ContingencyInsatiable aliceBobBundleUtility n := by
+  classical
+  intro x hx
+  let z : Fin 3 → Unit → ℝ := fun m k => x m k + if m = n then 1 else 0
+  refine ⟨z, ?_, ?_, ?_⟩
+  · intro m k
+    dsimp [z]
+    split_ifs <;> linarith [hx m k]
+  · intro m hm
+    funext k
+    simp [z, hm]
+  · change shiftedLogUtility aliceBobWeights 1 (fun m => x m ()) <
+      shiftedLogUtility aliceBobWeights 1 (fun m => z m ())
+    apply shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1)
+      (fun m => hx m ()) (j := n)
+    · intro m
+      dsimp [z]
+      split_ifs <;> linarith
+    · simp [z]
+
+/-- Both consumers satisfy all maintained regularity and contingency-insatiability assumptions. -/
+theorem aliceBob_regular : RegularConsumers (fun _ : Fin 2 => aliceBobBundleUtility) :=
+  ⟨fun _ => ⟨aliceBobBundle_continuous, aliceBobBundle_monotone, aliceBobBundle_lns⟩,
+    fun n => ⟨0, aliceBobBundle_contingency n⟩⟩
+
+/-- The sole firm's literal production set permits only destruction or shutdown. -/
+def aliceBobTechnology : Set (Fin 3 → ℝ) := Set.Iic 0
+
+/-- Nonnegative prices make shutdown weakly more profitable than every feasible production plan. -/
+theorem aliceBob_shutdown_profit {p z : Fin 3 → ℝ} (hp : ∀ n, 0 ≤ p n)
+    (hz : z ∈ aliceBobTechnology) : p ⬝ᵥ z ≤ p ⬝ᵥ 0 := by
+  simp only [dotProduct_zero]
+  apply Finset.sum_nonpos
+  intro n _
+  exact mul_nonpos_of_nonneg_of_nonpos (hp n) (hz n)
+
+/-- The proposed plan is feasible destruction and has strictly negative discounted profit. -/
+theorem aliceBob_destruction_profit :
+    (![0, -1 / 100, 0] : Fin 3 → ℝ) ∈ aliceBobTechnology ∧
+      (![1, 1100 / 2199, 1 / 2] : Fin 3 → ℝ) ⬝ᵥ ![0, -1 / 100, 0] =
+        destructionEquityPrice ∧ destructionEquityPrice < 0 := by
+  refine ⟨?_, ?_, destruction_price_signs.1⟩
+  · intro n
+    fin_cases n <;> norm_num
+  · norm_num [dotProduct, Fin.sum_univ_succ, destructionEquityPrice]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Independent equity payouts complete the two-state market
+
+Kreps I, pp. 428–430. Distinct equity dividends in the two terminal states make
+savings and equity span all terminal transfers. The portfolio is constructed from
+the desired consumption vector. Its date-zero budget is exactly the state-price
+budget, including initial half-share ownership. Identical payouts at shutdown
+cannot move wealth between the two terminal states.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Savings and distinct equity dividends replicate any desired terminal transfer vector. -/
+theorem terminal_equity_replication (d : Fin 2 → ℝ) (hd : d 0 ≠ d 1) (v : Fin 2 → ℝ) :
+    ∃ saving equity : ℝ, ∀ n, saving + equity * d n = v n := by
+  let equity := (v 0 - v 1) / (d 0 - d 1)
+  refine ⟨v 1 - equity * d 1, equity, ?_⟩
+  intro n
+  fin_cases n
+  · dsimp [equity]
+    field_simp [sub_ne_zero.mpr hd]
+    ring
+  · change v 1 - equity * d 1 + equity * d 1 = v 1
+    ring
+
+/-- Distinct dividends give the exact consolidated budget, with actual portfolios constructed. -/
+theorem equityFeasible_iff_consolidated (e : Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (hd : d 0 ≠ d 1) (p₁ p₂ : ℝ) (h₁ : 0 ≤ p₁) (h₂ : 0 ≤ p₂) (x : Fin 3 → ℝ) :
+    (∃ saving equity : ℝ,
+      EquityFeasible e d (p₁ + p₂) (p₁ * d 0 + p₂ * d 1) x saving equity) ↔
+      (∀ n, 0 ≤ x n) ∧
+        x 0 + p₁ * x 1 + p₂ * x 2 ≤
+          e 0 + p₁ * e 1 + p₂ * e 2 + (p₁ * d 0 + p₂ * d 1) / 2 := by
+  constructor
+  · rintro ⟨saving, equity, hx, hb⟩
+    refine ⟨hx, ?_⟩
+    have hb0 := hb 0
+    have hb1 := mul_le_mul_of_nonneg_left (hb 1) h₁
+    have hb2 := mul_le_mul_of_nonneg_left (hb 2) h₂
+    norm_num [equityConsumption] at hb0 hb1 hb2
+    nlinarith
+  · rintro ⟨hx, hb⟩
+    obtain ⟨saving, equity, hp⟩ := terminal_equity_replication d hd
+      ![x 1 - e 1, x 2 - e 2]
+    have hp0 := hp 0
+    have hp1 := hp 1
+    norm_num at hp0 hp1
+    refine ⟨saving, equity, hx, ?_⟩
+    intro n
+    fin_cases n
+    · norm_num [equityConsumption]
+      nlinarith [congrArg (fun z => p₁ * z) hp0, congrArg (fun z => p₂ * z) hp1]
+    · norm_num [equityConsumption]
+      linarith
+    · norm_num [equityConsumption]
+      linarith
+
+/-- At shutdown, every portfolio leaves the terminal consumption difference unchanged. -/
+theorem shutdown_terminal_difference (e : Fin 3 → ℝ) (q equityPrice saving equity : ℝ) :
+    equityConsumption e 0 q equityPrice saving equity 1 -
+      equityConsumption e 0 q equityPrice saving equity 2 = e 1 - e 2 := by
+  simp [equityConsumption]
+
+/-- Alice cannot attain the desired equal terminal quantities using only the shutdown securities. -/
+theorem shutdown_cannot_equalize :
+    ¬ ∃ saving equity : ℝ,
+      equityConsumption (aliceBobEndowment 0) 0 (121 / 21) 0 saving equity 1 = 10 ∧
+      equityConsumption (aliceBobEndowment 0) 0 (121 / 21) 0 saving equity 2 = 10 := by
+  rintro ⟨saving, equity, h1, h2⟩
+  have he := shutdown_terminal_difference (aliceBobEndowment 0) (121 / 21) 0 saving equity
+  rw [h1, h2] at he
+  norm_num [aliceBobEndowment] at he
+
+/-- The destructive equity payout has the distinct dividends needed for completeness. -/
+theorem destruction_completes :
+    ∀ x : Fin 3 → ℝ,
+      (∃ saving equity : ℝ,
+        EquityFeasible (aliceBobEndowment 0) destructionDividend
+          destructionSavingsPrice destructionEquityPrice x saving equity) ↔
+        (∀ n, 0 ≤ x n) ∧
+          x 0 + (1100 / 2199) * x 1 + (1 / 2) * x 2 ≤
+            10 + (1100 / 2199) * 20 + destructionEquityPrice / 2 := by
+  intro x
+  convert equityFeasible_iff_consolidated (aliceBobEndowment 0) destructionDividend
+    (by norm_num [destructionDividend]) (1100 / 2199) (1 / 2)
+    (by norm_num) (by norm_num) x using 1 <;>
+    norm_num [aliceBobEndowment, destructionDividend,
+      destructionSavingsPrice, destructionEquityPrice]
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -6674,3 +7555,79 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.FulfilledPlan
 #print axioms Kreps.TimeAndUncertainty.fulfilledPlan_common_information
 #print axioms Kreps.TimeAndUncertainty.fulfilledPlan_unique
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility
+#print axioms Kreps.TimeAndUncertainty.shiftedLogGradient
+#print axioms Kreps.TimeAndUncertainty.log_tangent_bound
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility_tangent
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility_optimal
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility_continuous
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility_monotone
+#print axioms Kreps.TimeAndUncertainty.shiftedLogUtility_strict
+#print axioms Kreps.TimeAndUncertainty.shiftedLogGradient_positive
+#print axioms Kreps.TimeAndUncertainty.aliceBobWeights
+#print axioms Kreps.TimeAndUncertainty.aliceBobUtility
+#print axioms Kreps.TimeAndUncertainty.equityConsumption
+#print axioms Kreps.TimeAndUncertainty.EquityFeasible
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.mk
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.feasible
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.optimal
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.goods_clearing
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.savings_clearing
+#print axioms Kreps.TimeAndUncertainty.EquityExchangeEquilibrium.equity_clearing
+#print axioms Kreps.TimeAndUncertainty.aliceBobUtility_formula
+#print axioms Kreps.TimeAndUncertainty.aliceBobWeights_positive
+#print axioms Kreps.TimeAndUncertainty.equityConsumption_value
+#print axioms Kreps.TimeAndUncertainty.equityConsumption_optimal
+#print axioms Kreps.TimeAndUncertainty.aliceBobEndowment
+#print axioms Kreps.TimeAndUncertainty.destructionDividend
+#print axioms Kreps.TimeAndUncertainty.destructionSavingsPrice
+#print axioms Kreps.TimeAndUncertainty.destructionEquityPrice
+#print axioms Kreps.TimeAndUncertainty.destructionSavings
+#print axioms Kreps.TimeAndUncertainty.destructionEquity
+#print axioms Kreps.TimeAndUncertainty.destructionConsumption
+#print axioms Kreps.TimeAndUncertainty.destructionConsumption_formula
+#print axioms Kreps.TimeAndUncertainty.aliceBob_shutdown_equilibrium
+#print axioms Kreps.TimeAndUncertainty.aliceBob_destruction_equilibrium
+#print axioms Kreps.TimeAndUncertainty.destruction_price_signs
+#print axioms Kreps.TimeAndUncertainty.destructionConsumption_above_nine
+#print axioms Kreps.TimeAndUncertainty.aliceBob_noTradeUtility
+#print axioms Kreps.TimeAndUncertainty.aliceBob_completeUtility
+#print axioms Kreps.TimeAndUncertainty.aliceBob_nine_improves
+#print axioms Kreps.TimeAndUncertainty.aliceBob_destruction_unanimous
+#print axioms Kreps.TimeAndUncertainty.alice_postTrade_cancellation
+#print axioms Kreps.TimeAndUncertainty.bob_postTrade_cancellation_infeasible
+#print axioms Kreps.TimeAndUncertainty.aliceBob_negative_value_preferred
+#print axioms Kreps.TimeAndUncertainty.aliceBob_complete_equilibrium
+#print axioms Kreps.TimeAndUncertainty.logarithm_series_bounds
+#print axioms Kreps.TimeAndUncertainty.log_two_rational_bounds
+#print axioms Kreps.TimeAndUncertainty.log_binary_reduction
+#print axioms Kreps.TimeAndUncertainty.tableLog_eleven
+#print axioms Kreps.TimeAndUncertainty.tableLog_twentyOne
+#print axioms Kreps.TimeAndUncertainty.tableLog_aliceRoot
+#print axioms Kreps.TimeAndUncertainty.tableLog_aliceState
+#print axioms Kreps.TimeAndUncertainty.tableLog_bobRoot
+#print axioms Kreps.TimeAndUncertainty.tableLog_bobState
+#print axioms Kreps.TimeAndUncertainty.table_noTrade_utility
+#print axioms Kreps.TimeAndUncertainty.table_complete_utility
+#print axioms Kreps.TimeAndUncertainty.table_alice_utility
+#print axioms Kreps.TimeAndUncertainty.table_bob_utility
+#print axioms Kreps.TimeAndUncertainty.table_security_numbers
+#print axioms Kreps.TimeAndUncertainty.table_consumption_numbers
+#print axioms Kreps.TimeAndUncertainty.shutdown_price_approximation
+#print axioms Kreps.TimeAndUncertainty.destruction_complete_utility_gap
+#print axioms Kreps.TimeAndUncertainty.destruction_alice_ahead
+#print axioms Kreps.TimeAndUncertainty.aliceBobBundleUtility
+#print axioms Kreps.TimeAndUncertainty.aliceBobBundle_continuous
+#print axioms Kreps.TimeAndUncertainty.aliceBobBundle_monotone
+#print axioms Kreps.TimeAndUncertainty.aliceBobBundle_lns
+#print axioms Kreps.TimeAndUncertainty.aliceBobBundle_contingency
+#print axioms Kreps.TimeAndUncertainty.aliceBob_regular
+#print axioms Kreps.TimeAndUncertainty.aliceBobTechnology
+#print axioms Kreps.TimeAndUncertainty.aliceBob_shutdown_profit
+#print axioms Kreps.TimeAndUncertainty.aliceBob_destruction_profit
+#print axioms Kreps.TimeAndUncertainty.terminal_equity_replication
+#print axioms Kreps.TimeAndUncertainty.equityFeasible_iff_consolidated
+#print axioms Kreps.TimeAndUncertainty.shutdown_terminal_difference
+#print axioms Kreps.TimeAndUncertainty.shutdown_cannot_equalize
+#print axioms Kreps.TimeAndUncertainty.destruction_completes

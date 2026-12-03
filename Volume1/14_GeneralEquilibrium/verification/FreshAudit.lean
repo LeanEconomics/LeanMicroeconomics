@@ -26,6 +26,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Slope
 set_option autoImplicit false
 
 /-
@@ -8104,6 +8107,668 @@ theorem nonlinearExample_ownership_changes_production :
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The general Edgeworth-box coordinates and joint budget line
+
+Kreps I, §14.3, Figures 14.1--14.2, pp. 335--338. The box represents precisely
+nonnegative divisions without waste. Reflection in the aggregate endowment gives
+Bob's coordinates. The two endowment budget lines coincide under this reflection;
+opposite excess demands follow from budget exhaustion at positive prices.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- A general two-person, two-good pure-exchange economy on the full orthant. -/
+def edgeworthEconomy (e : Fin 2 → Fin 2 → ℝ) (he : ∀ h, 0 ≤ e h)
+    (u : Fin 2 → (Fin 2 → ℝ) → ℝ) : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => Set.Ici 0
+  utility := u
+  endowment := e
+  endowment_mem := he
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The aggregate endowment, locating Bob's origin in Alice's coordinates. -/
+def edgeworthTotal (e : Fin 2 → Fin 2 → ℝ) : Fin 2 → ℝ := e 0 + e 1
+
+/-- Reflection gives the second consumer everything not assigned to the first. -/
+def edgeworthAllocation (e : Fin 2 → Fin 2 → ℝ) (q : Fin 2 → ℝ) : Fin 2 → Fin 2 → ℝ :=
+  ![q, edgeworthTotal e - q]
+
+/-- Reflection through the aggregate endowment is its own inverse. -/
+theorem edgeworth_reflection_involutive (e : Fin 2 → Fin 2 → ℝ) (q : Fin 2 → ℝ) :
+    edgeworthTotal e - (edgeworthTotal e - q) = q := by abel
+
+/-- Both initial endowments have the same location in the superimposed coordinate systems. -/
+theorem edgeworth_endowment_location (e : Fin 2 → Fin 2 → ℝ) :
+    edgeworthTotal e - e 1 = e 0 ∧ edgeworthAllocation e (e 0) = e := by
+  constructor
+  · simp [edgeworthTotal]
+  · funext h
+    fin_cases h <;> simp [edgeworthAllocation, edgeworthTotal]
+
+/-- The reflected allocation is nonnegative exactly when its first bundle lies in the box. -/
+theorem edgeworth_nonnegative_iff (e : Fin 2 → Fin 2 → ℝ) (q : Fin 2 → ℝ) :
+    (∀ h, 0 ≤ edgeworthAllocation e q h) ↔ q ∈ Set.Icc 0 (edgeworthTotal e) := by
+  constructor
+  · intro hh
+    exact ⟨hh 0, sub_nonneg.mp (hh 1)⟩
+  · rintro ⟨h0, h1⟩ h
+    fin_cases h
+    · exact h0
+    · exact sub_nonneg.mpr h1
+
+/-- Reflection allocates every unit of every good without waste. -/
+theorem edgeworth_allocation_no_waste (e : Fin 2 → Fin 2 → ℝ) (q : Fin 2 → ℝ) :
+    edgeworthAllocation e q 0 + edgeworthAllocation e q 1 = edgeworthTotal e := by
+  change q + (edgeworthTotal e - q) = _
+  abel
+
+/-- Every allocation without waste is represented by its first consumer's bundle. -/
+theorem edgeworth_no_waste_iff (e : Fin 2 → Fin 2 → ℝ) (x : Fin 2 → Fin 2 → ℝ) :
+    x 0 + x 1 = edgeworthTotal e ↔ x = edgeworthAllocation e (x 0) := by
+  constructor
+  · intro hh
+    funext h
+    fin_cases h
+    · rfl
+    · change x 1 = edgeworthTotal e - x 0
+      rw [← hh]
+      abel
+  · intro hh
+    calc
+      x 0 + x 1 = edgeworthAllocation e (x 0) 0 + edgeworthAllocation e (x 0) 1 :=
+        congrArg (fun y : Fin 2 → Fin 2 → ℝ => y 0 + y 1) hh
+      _ = _ := edgeworth_allocation_no_waste e (x 0)
+
+/-- General social feasibility permits disposal and therefore is larger than the box diagram. -/
+theorem edgeworth_feasible_iff (e : Fin 2 → Fin 2 → ℝ) (he : ∀ h, 0 ≤ e h)
+    (u : Fin 2 → (Fin 2 → ℝ) → ℝ) (x : Fin 2 → Fin 2 → ℝ) :
+    SociallyFeasible (edgeworthEconomy e he u) x ↔
+      (∀ h, 0 ≤ x h) ∧ x 0 + x 1 ≤ edgeworthTotal e := by
+  constructor
+  · rintro ⟨hm, z, hz, hc⟩
+    refine ⟨hm, fun i => ?_⟩
+    simpa [edgeworthEconomy, edgeworthTotal, Fin.sum_univ_two] using hc i
+  · rintro ⟨hm, hc⟩
+    refine ⟨hm, Empty.elim, (fun f => nomatch f), fun i => ?_⟩
+    simpa [edgeworthEconomy, edgeworthTotal, Fin.sum_univ_two] using hc i
+
+/-- Every box point is a socially feasible allocation with exact resource exhaustion. -/
+theorem edgeworth_box_feasible (e : Fin 2 → Fin 2 → ℝ) (he : ∀ h, 0 ≤ e h)
+    (u : Fin 2 → (Fin 2 → ℝ) → ℝ) {q : Fin 2 → ℝ}
+    (hq : q ∈ Set.Icc 0 (edgeworthTotal e)) :
+    SociallyFeasible (edgeworthEconomy e he u) (edgeworthAllocation e q) :=
+  (edgeworth_feasible_iff e he u _).mpr
+    ⟨(edgeworth_nonnegative_iff e q).mpr hq, (edgeworth_allocation_no_waste e q).le⟩
+
+/-- The first and reflected second endowment iso-cost lines coincide exactly. -/
+theorem edgeworth_joint_budget_line (e : Fin 2 → Fin 2 → ℝ) (p q : Fin 2 → ℝ) :
+    p ⬝ᵥ q = p ⬝ᵥ e 0 ↔ p ⬝ᵥ (edgeworthTotal e - q) = p ⬝ᵥ e 1 := by
+  rw [dotProduct_sub, edgeworthTotal, dotProduct_add]
+  constructor <;> intro hh <;> linarith
+
+/-- In the common box coordinates, Bob's affordable half-plane faces the opposite direction. -/
+theorem edgeworth_reflected_budget (e : Fin 2 → Fin 2 → ℝ) (p q : Fin 2 → ℝ) :
+    p ⬝ᵥ (edgeworthTotal e - q) ≤ p ⬝ᵥ e 1 ↔ p ⬝ᵥ e 0 ≤ p ⬝ᵥ q := by
+  rw [dotProduct_sub, edgeworthTotal, dotProduct_add]
+  constructor <;> intro hh <;> linarith
+
+/-- A no-waste division is affordable to both consumers exactly on the common budget line. -/
+theorem edgeworth_both_budgets (e : Fin 2 → Fin 2 → ℝ) (p q : Fin 2 → ℝ) :
+    (∀ h, p ⬝ᵥ edgeworthAllocation e q h ≤ p ⬝ᵥ e h) ↔ p ⬝ᵥ q = p ⬝ᵥ e 0 := by
+  constructor
+  · intro hh
+    exact le_antisymm (hh 0) ((edgeworth_reflected_budget e p q).mp (hh 1))
+  · intro hh h
+    fin_cases h
+    · exact hh.le
+    · exact ((edgeworth_joint_budget_line e p q).mp hh).le
+
+/-- The common budget line has slope minus the relative price when the second price is nonzero. -/
+theorem edgeworth_budget_slope (e : Fin 2 → Fin 2 → ℝ) (p q : Fin 2 → ℝ)
+    (hp1 : p 1 ≠ 0) :
+    p ⬝ᵥ q = p ⬝ᵥ e 0 ↔ q 1 = e 0 1 - (p 0 / p 1) * (q 0 - e 0 0) := by
+  simp only [dotProduct, Fin.sum_univ_two]
+  constructor
+  · intro hh
+    field_simp [hp1]
+    nlinarith [hh]
+  · intro hh
+    field_simp [hp1] at hh
+    nlinarith [hh]
+
+/-- Budget exhaustion makes excess demand for one good accompany excess supply of the other. -/
+theorem edgeworth_opposite_excess (e : Fin 2 → Fin 2 → ℝ) (p : Fin 2 → ℝ)
+    (x : Fin 2 → Fin 2 → ℝ) (hp : ∀ i, 0 < p i)
+    (hb : ∀ h, p ⬝ᵥ x h = p ⬝ᵥ e h) :
+    edgeworthTotal e 0 < x 0 0 + x 1 0 ↔ x 0 1 + x 1 1 < edgeworthTotal e 1 := by
+  have h0 := hb 0
+  have h1 := hb 1
+  simp only [dotProduct, Fin.sum_univ_two] at h0 h1
+  change e 0 0 + e 1 0 < x 0 0 + x 1 0 ↔ x 0 1 + x 1 1 < e 0 1 + e 1 1
+  constructor
+  · intro hh
+    have hm := mul_pos (hp 0) (sub_pos.mpr hh)
+    by_contra hn
+    have hm' := mul_nonneg (hp 1).le (sub_nonneg.mpr (le_of_not_gt hn))
+    nlinarith
+  · intro hh
+    have hm := mul_pos (hp 1) (sub_pos.mpr hh)
+    by_contra hn
+    have hm' := mul_nonneg (hp 0).le (sub_nonneg.mpr (le_of_not_gt hn))
+    nlinarith
+
+/-- In Figure 14.2(c), horizontal separation of the two reflected demands is excess demand. -/
+theorem edgeworth_demand_separation (e : Fin 2 → Fin 2 → ℝ)
+    (x : Fin 2 → Fin 2 → ℝ) :
+    edgeworthTotal e 0 < x 0 0 + x 1 0 ↔ x 0 0 > (edgeworthTotal e - x 1) 0 := by
+  change _ ↔ edgeworthTotal e 0 - x 1 0 < x 0 0
+  constructor <;> intro hh <;> linarith
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Efficiency, individual rationality and waste in the Edgeworth box
+
+Kreps I, §14.3, pp. 336--338. If each good is strictly desirable to at least one
+consumer, efficiency excludes waste. For monotone preferences the two-person core
+is precisely the efficient, individually rational set. The diagram of no-waste
+divisions still need not depict every Pareto improvement on the initial endowment.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Giving discarded goods to one household changes the aggregate by exactly that amount. -/
+theorem edgeworth_update_sum (x : Fin 2 → Fin 2 → ℝ) (h : Fin 2) (v : Fin 2 → ℝ) :
+    Function.update x h (x h + v) 0 + Function.update x h (x h + v) 1 = x 0 + x 1 + v := by
+  fin_cases h <;> simp [Function.update] <;> abel
+
+/-- Desirability by either consumer suffices to rule out waste of each commodity at efficiency. -/
+theorem edgeworth_efficient_no_waste {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hx : ExchangeEfficient (edgeworthEconomy e he u) x)
+    (hd : ∀ i, ∃ h, StrictlyDesirableGood (Set.Ici 0) (u h) i) :
+    x 0 + x 1 = edgeworthTotal e := by
+  classical
+  have hf := (edgeworth_feasible_iff e he u x).mp hx.1
+  funext i
+  apply le_antisymm (hf.2 i)
+  by_contra hn
+  have ht : 0 < edgeworthTotal e i - (x 0 i + x 1 i) := sub_pos.mpr (lt_of_not_ge hn)
+  let t := edgeworthTotal e i - (x 0 i + x 1 i)
+  obtain ⟨h, hd⟩ := hd i
+  obtain ⟨hm, hg⟩ := hd (x h) (hf.1 h) t ht
+  let y := Function.update x h (x h + t • Pi.single i 1)
+  have hy : SociallyFeasible (edgeworthEconomy e he u) y := by
+    apply (edgeworth_feasible_iff e he u y).mpr
+    constructor
+    · intro j
+      by_cases hj : j = h
+      · subst j
+        simpa [y] using hm
+      · simpa [y, hj] using hf.1 j
+    · rw [show y 0 + y 1 = x 0 + x 1 + t • Pi.single i 1 from edgeworth_update_sum x h _]
+      intro j
+      by_cases hj : j = i
+      · subst j
+        simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, t]
+      · simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hj] using hf.2 j
+  have hw : ∀ j, (edgeworthEconomy e he u).utility j (x j) ≤
+      (edgeworthEconomy e he u).utility j (y j) := by
+    intro j
+    by_cases hj : j = h
+    · subst j
+      simpa [edgeworthEconomy, y] using hg.le
+    · simp [edgeworthEconomy, y, hj]
+  have hh := hx.2 y hy hw h
+  exact not_lt_of_ge hh (by simpa [edgeworthEconomy, y] using hg)
+
+/-- Efficient allocations therefore appear in the box whenever each good is desirable. -/
+theorem edgeworth_efficient_in_box {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hx : ExchangeEfficient (edgeworthEconomy e he u) x)
+    (hd : ∀ i, ∃ h, StrictlyDesirableGood (Set.Ici 0) (u h) i) :
+    x = edgeworthAllocation e (x 0) ∧ x 0 ∈ Set.Icc 0 (edgeworthTotal e) := by
+  have heq := (edgeworth_no_waste_iff e x).mp (edgeworth_efficient_no_waste hx hd)
+  refine ⟨heq, (edgeworth_nonnegative_iff e (x 0)).mp ?_⟩
+  rw [← heq]
+  exact (edgeworth_feasible_iff e he u x).mp hx.1 |>.1
+
+/-- A singleton can retain its endowment, so every core allocation is individually rational. -/
+theorem edgeworth_core_individually_rational {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hx : ExchangeCore (edgeworthEconomy e he u) x) (h : Fin 2) : u h (e h) ≤ u h (x h) := by
+  by_contra hn
+  have hg : u h (x h) < u h (e h) := lt_of_not_ge hn
+  have hf : ExchangeCoalitionFeasible (edgeworthEconomy e he u) {h} e := by
+    constructor
+    · intro j hj
+      exact he j
+    · intro i
+      rfl
+  have hh := hx.2 {h} (Finset.singleton_nonempty h) e hf (fun j hj => by
+    have hj' := Finset.mem_singleton.mp hj
+    subst j
+    exact hg.le) h (Finset.mem_singleton_self h)
+  exact not_lt_of_ge hh hg
+
+/-- With two consumers and monotone preferences, efficiency and individual rationality exhaust
+all coalition constraints: the core is the individually rational part of the efficient set. -/
+theorem edgeworth_core_iff {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} (hm : ∀ h, MonotoneOn (u h) (Set.Ici 0))
+    (x : Fin 2 → Fin 2 → ℝ) :
+    ExchangeCore (edgeworthEconomy e he u) x ↔
+      ExchangeEfficient (edgeworthEconomy e he u) x ∧ ∀ h, u h (e h) ≤ u h (x h) := by
+  constructor
+  · intro hx
+    exact ⟨exchangeCore_efficient hx, edgeworth_core_individually_rational hx⟩
+  · rintro ⟨hx, hir⟩
+    refine ⟨hx.1, fun S hS y hy hg h hh => ?_⟩
+    have hcases : S = ∅ ∨ S = {0} ∨ S = {1} ∨ S = Finset.univ := by
+      exact (show ∀ T : Finset (Fin 2),
+        T = ∅ ∨ T = {0} ∨ T = {1} ∨ T = Finset.univ from by decide) S
+    rcases hcases with rfl | rfl | rfl | rfl
+    · exact False.elim (Finset.notMem_empty h hh)
+    · have heq : h = 0 := Finset.mem_singleton.mp hh
+      subst h
+      have hbound : y 0 ≤ e 0 := by
+        intro i
+        simpa [edgeworthEconomy] using hy.2 i
+      exact (hm 0 (hy.1 0 (by simp)) (he 0) hbound).trans (hir 0)
+    · have heq : h = 1 := Finset.mem_singleton.mp hh
+      subst h
+      have hbound : y 1 ≤ e 1 := by
+        intro i
+        simpa [edgeworthEconomy] using hy.2 i
+      exact (hm 1 (hy.1 1 (by simp)) (he 1) hbound).trans (hir 1)
+    · apply hx.2 y _ (fun j => hg j (Finset.mem_univ j)) h
+      exact ⟨fun j => hy.1 j (Finset.mem_univ j), Empty.elim, (fun f => nomatch f), by
+        simpa using hy.2⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Pareto improvements with disposal
+
+Kreps I, §14.3, p. 338. By continuity, a small proportional disposal from any
+strict improvement preserves both consumers' gains. An explicit continuous,
+strictly increasing utility example shows why the no-waste box alone cannot
+depict every Pareto improvement.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A sufficiently small proportional disposal preserves both strict utility gains. -/
+theorem edgeworth_small_disposal {e x : Fin 2 → Fin 2 → ℝ}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} (hu : ∀ h, Continuous (u h))
+    (hg : ∀ h, u h (e h) < u h (x h)) :
+    ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ h, u h (e h) < u h (t • x h) := by
+  have hc (h : Fin 2) : Continuous (fun t : ℝ => u h (t • x h)) :=
+    (hu h).comp (by fun_prop)
+  have he (h : Fin 2) : ∀ᶠ t : ℝ in 𝓝 (1 : ℝ), u h (e h) < u h (t • x h) :=
+    (hc h).continuousAt.eventually (lt_mem_nhds (by simpa using hg h))
+  have hall : ∀ᶠ t : ℝ in 𝓝[<] (1 : ℝ),
+      (0 < t ∧ u 0 (e 0) < u 0 (t • x 0)) ∧ u 1 (e 1) < u 1 (t • x 1) :=
+    ((eventually_gt_nhds zero_lt_one).and (he 0) |>.and (he 1)).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨t, ht, hlt⟩ := (hall.and self_mem_nhdsWithin).exists
+  refine ⟨t, ht.1.1, hlt, fun h => ?_⟩
+  fin_cases h
+  · exact ht.1.2
+  · exact ht.2
+
+/-- From a strict no-waste improvement, continuity produces a feasible strict improvement
+that discards a positive amount of each initially available good. -/
+theorem edgeworth_wasteful_improvement {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hu : ∀ h, Continuous (u h)) (hx : ∀ h, 0 ≤ x h)
+    (hclear : x 0 + x 1 = edgeworthTotal e)
+    (hT : ∀ i, 0 < edgeworthTotal e i) (hg : ∀ h, u h (e h) < u h (x h)) :
+    ∃ y : Fin 2 → Fin 2 → ℝ, SociallyFeasible (edgeworthEconomy e he u) y ∧
+      (∀ h, u h (e h) < u h (y h)) ∧ ∀ i, y 0 i + y 1 i < edgeworthTotal e i := by
+  obtain ⟨t, ht, ht1, hg⟩ := edgeworth_small_disposal hu hg
+  let y : Fin 2 → Fin 2 → ℝ := fun h => t • x h
+  have hsum : y 0 + y 1 = t • edgeworthTotal e := by
+    change t • x 0 + t • x 1 = _
+    rw [← smul_add, hclear]
+  have hlt : ∀ i, y 0 i + y 1 i < edgeworthTotal e i := by
+    intro i
+    have hh := congrFun hsum i
+    change y 0 i + y 1 i = t * edgeworthTotal e i at hh
+    rw [hh]
+    exact mul_lt_of_lt_one_left (hT i) ht1
+  refine ⟨y, (edgeworth_feasible_iff e he u y).mpr ⟨?_, fun i => (hlt i).le⟩, hg, hlt⟩
+  intro h i
+  exact mul_nonneg ht.le (hx h i)
+
+/-- A simple utility strictly increasing in both nonnegative coordinates. -/
+def shiftedProductUtility (q : Fin 2 → ℝ) : ℝ := q 0 * q 1 + q 0 + q 1
+
+/-- The explicit waste example uses continuous preferences. -/
+theorem shiftedProductUtility_continuous : Continuous shiftedProductUtility := by
+  unfold shiftedProductUtility
+  fun_prop
+
+/-- Raising any coordinate of a nonnegative bundle strictly improves the example utility. -/
+theorem shiftedProductUtility_strictMono : StrictMonoOn shiftedProductUtility (Set.Ici 0) := by
+  intro x hx y hy hxy
+  obtain ⟨i, hi⟩ := Pi.lt_def.mp hxy |>.2
+  have hm := mul_le_mul (hxy.le 0) (hxy.le 1) (hx 1) (hy 0)
+  unfold shiftedProductUtility
+  fin_cases i
+  · change x 0 < y 0 at hi
+    linarith [hxy.le 1]
+  · change x 1 < y 1 at hi
+    linarith [hxy.le 0]
+
+/-- The literal final warning has a concrete witness: both consumers gain while both goods
+are discarded, even though utility is continuous and strictly increasing. -/
+theorem edgeworth_waste_example :
+    ∃ (e y : Fin 2 → Fin 2 → ℝ) (he : ∀ h, 0 ≤ e h),
+      SociallyFeasible (edgeworthEconomy e he (fun _ => shiftedProductUtility)) y ∧
+      (∀ h, shiftedProductUtility (e h) < shiftedProductUtility (y h)) ∧
+      ∀ i, y 0 i + y 1 i < edgeworthTotal e i := by
+  let e : Fin 2 → Fin 2 → ℝ := ![![0, 1], ![1, 0]]
+  let y : Fin 2 → Fin 2 → ℝ := fun _ => ![9 / 20, 9 / 20]
+  have he : ∀ h, 0 ≤ e h := by intro h i; fin_cases h <;> fin_cases i <;> norm_num [e]
+  refine ⟨e, y, he, (edgeworth_feasible_iff e he _ y).mpr ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro h i
+    fin_cases i <;> norm_num [y]
+  · intro i
+    fin_cases i <;> norm_num [y, e, edgeworthTotal]
+  · intro h
+    fin_cases h <;> norm_num [shiftedProductUtility, e, y]
+  · intro i
+    fin_cases i <;> norm_num [y, e, edgeworthTotal]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Interior tangency in the Edgeworth box
+
+Kreps I, §14.3, pp. 336--338. At an interior efficient allocation, unequal regular
+indifference-curve slopes would permit a small trade improving both consumers.
+The result explicitly requires interior consumption and nonzero marginal utility
+in the coordinate used to express the slope. It asserts no tangency at box edges.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A positive directional derivative gives strict utility improvement for small positive trades. -/
+theorem positive_directional_improvement {u : (Fin 2 → ℝ) → ℝ} {x d : Fin 2 → ℝ}
+    {g : (Fin 2 → ℝ) →L[ℝ] ℝ} (hu : HasFDerivAt u g x) (hg : 0 < g d) :
+    ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), u x < u (x + t • d) := by
+  have hl : HasDerivAt (fun t : ℝ => x + t • d) d 0 := by
+    convert! (hasDerivAt_const (0 : ℝ) x).add
+      ((hasDerivAt_id (0 : ℝ)).smul_const d) using 1
+    simp
+  have hh : HasDerivAt (fun t : ℝ => u (x + t • d)) (g d) 0 := by
+    simpa only [Function.comp_def] using hu.comp_hasDerivAt_of_eq 0 hl (by simp)
+  have hs := hh.tendsto_slope_zero_right.eventually_const_lt hg
+  filter_upwards [hs, self_mem_nhdsWithin] with t ht ht0
+  simp only [zero_add, zero_smul, add_zero, smul_eq_mul] at ht
+  have ht0' : 0 < t := ht0
+  by_contra hn
+  have hn' : u (x + t • d) - u x ≤ 0 := sub_nonpos.mpr (le_of_not_gt hn)
+  exact not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr ht0').le hn') ht
+
+/-- Interior bundles stay nonnegative along every sufficiently small signed trade. -/
+theorem interior_trade_feasible {x : Fin 2 → ℝ} (hx : ∀ i, 0 < x i) (d : Fin 2 → ℝ) :
+    ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), 0 ≤ x + t • d := by
+  apply eventually_all.mpr
+  intro i
+  have hc : Continuous (fun t : ℝ => x i + t * d i) := by fun_prop
+  have hh : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), 0 < x i + t * d i :=
+    hc.continuousAt.eventually (lt_mem_nhds (by simpa using hx i))
+  exact hh.mono fun _ ht => ht.le
+
+/-- At an interior efficient allocation, no trade has positive marginal gain for both consumers. -/
+theorem edgeworth_no_common_improving_direction {e : Fin 2 → Fin 2 → ℝ}
+    {he : ∀ h, 0 ≤ e h} {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hx : ExchangeEfficient (edgeworthEconomy e he u) x) (hi : ∀ h i, 0 < x h i)
+    {gA gB : (Fin 2 → ℝ) →L[ℝ] ℝ} (hA : HasFDerivAt (u 0) gA (x 0))
+    (hB : HasFDerivAt (u 1) gB (x 1)) (d : Fin 2 → ℝ) : ¬ (0 < gA d ∧ 0 < gB (-d)) := by
+  rintro ⟨hgA, hgB⟩
+  have ha := positive_directional_improvement hA hgA
+  have hb := positive_directional_improvement hB hgB
+  have hfa : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 ≤ x 0 + t • d :=
+    (interior_trade_feasible (hi 0) d).filter_mono nhdsWithin_le_nhds
+  have hfb : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 ≤ x 1 + t • (-d) :=
+    (interior_trade_feasible (hi 1) (-d)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, hgain, hfeas⟩ := ((ha.and hb).and (hfa.and hfb)).exists
+  let y : Fin 2 → Fin 2 → ℝ := ![x 0 + t • d, x 1 + t • (-d)]
+  have hy : SociallyFeasible (edgeworthEconomy e he u) y := by
+    apply (edgeworth_feasible_iff e he u y).mpr
+    constructor
+    · intro h
+      fin_cases h
+      · exact hfeas.1
+      · exact hfeas.2
+    · have hh : y 0 + y 1 = x 0 + x 1 := by
+        change (x 0 + t • d) + (x 1 + t • (-d)) = _
+        rw [smul_neg]
+        abel
+      rw [hh]
+      exact (edgeworth_feasible_iff e he u x).mp hx.1 |>.2
+  have hg : ∀ h, (edgeworthEconomy e he u).utility h (x h) ≤
+      (edgeworthEconomy e he u).utility h (y h) := by
+    intro h
+    fin_cases h
+    · exact hgain.1.le
+    · exact hgain.2.le
+  exact not_lt_of_ge (hx.2 y hy hg 0) hgain.1
+
+/-- A two-coordinate linear functional is determined by its marginal values. -/
+theorem two_coordinate_functional (g : (Fin 2 → ℝ) →L[ℝ] ℝ) (a b : ℝ) :
+    g ![a, b] = a * g ![1, 0] + b * g ![0, 1] := by
+  have hh : (![a, b] : Fin 2 → ℝ) = a • ![1, 0] + b • ![0, 1] := by
+    funext i
+    fin_cases i <;> simp
+  rw [hh, map_add, map_smul, map_smul]
+  rfl
+
+/-- Unequal regular marginal rates yield a direction improving the first consumer and its
+opposite improving the second. -/
+theorem unequal_slopes_common_direction {gA gB : (Fin 2 → ℝ) →L[ℝ] ℝ}
+    (hA : 0 < gA ![0, 1]) (hB : 0 < gB ![0, 1])
+    (hne : gA ![1, 0] / gA ![0, 1] ≠ gB ![1, 0] / gB ![0, 1]) :
+    ∃ d : Fin 2 → ℝ, 0 < gA d ∧ 0 < gB (-d) := by
+  let m := (gA ![1, 0] / gA ![0, 1] + gB ![1, 0] / gB ![0, 1]) / 2
+  rcases lt_or_gt_of_ne hne with hh | hh
+  · have hmA : gA ![1, 0] / gA ![0, 1] < m := by dsimp [m]; linarith
+    have hmB : m < gB ![1, 0] / gB ![0, 1] := by dsimp [m]; linarith
+    have ha := (div_lt_iff₀ hA).mp hmA
+    have hb := (lt_div_iff₀ hB).mp hmB
+    refine ⟨![-1, m], ?_, ?_⟩
+    · rw [two_coordinate_functional]
+      linarith
+    · rw [map_neg, two_coordinate_functional]
+      linarith
+  · have hmA : m < gA ![1, 0] / gA ![0, 1] := by dsimp [m]; linarith
+    have hmB : gB ![1, 0] / gB ![0, 1] < m := by dsimp [m]; linarith
+    have ha := (lt_div_iff₀ hA).mp hmA
+    have hb := (div_lt_iff₀ hB).mp hmB
+    refine ⟨![1, -m], ?_, ?_⟩
+    · rw [two_coordinate_functional]
+      linarith
+    · rw [map_neg, two_coordinate_functional]
+      linarith
+
+/-- The two regular indifference-curve slopes coincide at interior efficient allocations.
+Quasi-concavity is unnecessary for this necessary local condition. -/
+theorem edgeworth_interior_tangency {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {x : Fin 2 → Fin 2 → ℝ}
+    (hx : ExchangeEfficient (edgeworthEconomy e he u) x) (hi : ∀ h i, 0 < x h i)
+    {gA gB : (Fin 2 → ℝ) →L[ℝ] ℝ} (hA : HasFDerivAt (u 0) gA (x 0))
+    (hB : HasFDerivAt (u 1) gB (x 1)) (hA1 : 0 < gA ![0, 1]) (hB1 : 0 < gB ![0, 1]) :
+    gA ![1, 0] / gA ![0, 1] = gB ![1, 0] / gB ![0, 1] := by
+  by_contra hn
+  obtain ⟨d, hd⟩ := unequal_slopes_common_direction hA1 hB1 hn
+  exact edgeworth_no_common_improving_direction hx hi hA hB d hd
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Equilibrium and supporting slopes in the Edgeworth box
+
+Kreps I, §14.3, Figure 14.2(d), pp. 337--338. Local insatiability rules out a
+cheaper weakly preferred bundle, proving efficiency of equilibrium allocations.
+At a regular interior optimum the budget slope equals the indifference slope.
+No assertion of sufficiency for arbitrary stationary points is made.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A weakly preferred bundle costs at least endowment wealth under local insatiability. -/
+theorem edgeworth_weak_preferred_cost {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z) {h : Fin 2}
+    (hu : LocallyInsatiableOn (Set.Ici 0) (u h)) {y : Fin 2 → ℝ}
+    (hy : 0 ≤ y) (hg : u h (x h) ≤ u h y) : p ⬝ᵥ e h ≤ p ⬝ᵥ y := by
+  by_contra hn
+  have ho : IsOpen {v : Fin 2 → ℝ | p ⬝ᵥ v < p ⬝ᵥ e h} :=
+    isOpen_lt (by fun_prop) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho y (lt_of_not_ge hn)
+  obtain ⟨v, hv, hd, hbetter⟩ := hu y hy ε hε
+  have hcost : p ⬝ᵥ v < p ⬝ᵥ e h := hb hd
+  have hvb : p ⬝ᵥ v ≤ wealth (edgeworthEconomy e he u) p z h := by
+    simpa [wealth, edgeworthEconomy] using hcost.le
+  exact not_lt_of_ge (hw.consumer_optimal h v hv hvb) (hg.trans_lt hbetter)
+
+/-- Figure 14.2(d): equilibrium is efficient with locally insatiable consumers and
+nonnegative prices; this conclusion does not require convex preferences. -/
+theorem edgeworth_equilibrium_efficient {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (Set.Ici 0) (u h)) :
+    ExchangeEfficient (edgeworthEconomy e he u) x := by
+  refine ⟨hw.sociallyFeasible, fun y hy hg h => ?_⟩
+  have hf := (edgeworth_feasible_iff e he u y).mp hy
+  have hc0 := edgeworth_weak_preferred_cost hw (hu 0) (hf.1 0) (hg 0)
+  have hc1 := edgeworth_weak_preferred_cost hw (hu 1) (hf.1 1) (hg 1)
+  have htotal : p ⬝ᵥ y 0 + p ⬝ᵥ y 1 ≤ p ⬝ᵥ e 0 + p ⬝ᵥ e 1 := by
+    rw [← dotProduct_add, ← dotProduct_add]
+    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hf.2 i) (hp i)
+  apply hw.consumer_optimal h (y h) (hf.1 h)
+  simp only [wealth, edgeworthEconomy, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+  fin_cases h
+  · change p ⬝ᵥ y 0 ≤ p ⬝ᵥ e 0
+    linarith
+  · change p ⬝ᵥ y 1 ≤ p ⬝ᵥ e 1
+    linarith
+
+/-- Each consumer can retain her endowment, so equilibrium lies in the individually rational set. -/
+theorem edgeworth_equilibrium_individually_rational {e : Fin 2 → Fin 2 → ℝ}
+    {he : ∀ h, 0 ≤ e h} {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z) (h : Fin 2) :
+    u h (e h) ≤ u h (x h) :=
+  hw.consumer_optimal h (e h) (he h) (by simp [wealth, edgeworthEconomy])
+
+/-- Under monotonicity and local insatiability, the equilibrium belongs to the depicted core arc. -/
+theorem edgeworth_equilibrium_core {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (Set.Ici 0) (u h))
+    (hm : ∀ h, MonotoneOn (u h) (Set.Ici 0)) : ExchangeCore (edgeworthEconomy e he u) x :=
+  (edgeworth_core_iff hm x).mpr
+    ⟨edgeworth_equilibrium_efficient hw hp hu, edgeworth_equilibrium_individually_rational hw⟩
+
+/-- Exhausting wealth puts the equilibrium box point on the common endowment budget line. -/
+theorem edgeworth_equilibrium_joint_line {e : Fin 2 → Fin 2 → ℝ} {he : ∀ h, 0 ≤ e h}
+    {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z)
+    (hu : LocallyInsatiableOn (Set.Ici 0) (u 0)) : p ⬝ᵥ x 0 = p ⬝ᵥ e 0 := by
+  simpa [wealth, edgeworthEconomy] using proposition_14_4b hw hu
+
+/-- At an interior consumer optimum, a budget-neutral direction cannot have positive derivative. -/
+theorem interior_optimum_direction_nonpositive {u : (Fin 2 → ℝ) → ℝ}
+    {p x d : Fin 2 → ℝ} {w : ℝ} {g : (Fin 2 → ℝ) →L[ℝ] ℝ}
+    (hu : HasFDerivAt u g x) (hx : ∀ i, 0 < x i) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y, 0 ≤ y → p ⬝ᵥ y ≤ w → u y ≤ u x) (hd : p ⬝ᵥ d = 0) : g d ≤ 0 := by
+  by_contra hn
+  have hg := positive_directional_improvement hu (lt_of_not_ge hn)
+  have hf : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 ≤ x + t • d :=
+    (interior_trade_feasible hx d).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, hgain, hfeas⟩ := (hg.and hf).exists
+  have hbudget : p ⬝ᵥ (x + t • d) ≤ w := by
+    simpa [dotProduct_add, dotProduct_smul, hd] using hb
+  exact not_lt_of_ge (ho _ hfeas hbudget) hgain
+
+/-- The derivative vanishes in a budget-neutral direction because both trade signs are feasible. -/
+theorem interior_optimum_budget_derivative {u : (Fin 2 → ℝ) → ℝ}
+    {p x d : Fin 2 → ℝ} {w : ℝ} {g : (Fin 2 → ℝ) →L[ℝ] ℝ}
+    (hu : HasFDerivAt u g x) (hx : ∀ i, 0 < x i) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y, 0 ≤ y → p ⬝ᵥ y ≤ w → u y ≤ u x) (hd : p ⬝ᵥ d = 0) : g d = 0 := by
+  have hpos := interior_optimum_direction_nonpositive hu hx hb ho hd
+  have hneg := interior_optimum_direction_nonpositive hu hx hb ho
+    (d := -d) (by simp [hd])
+  rw [map_neg] at hneg
+  linarith
+
+/-- At a regular interior optimum, the marginal rate of substitution equals the price ratio. -/
+theorem interior_optimum_price_slope {u : (Fin 2 → ℝ) → ℝ}
+    {p x : Fin 2 → ℝ} {w : ℝ} {g : (Fin 2 → ℝ) →L[ℝ] ℝ}
+    (hu : HasFDerivAt u g x) (hx : ∀ i, 0 < x i) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y, 0 ≤ y → p ⬝ᵥ y ≤ w → u y ≤ u x)
+    (hp1 : p 1 ≠ 0) (hg1 : g ![0, 1] ≠ 0) :
+    g ![1, 0] / g ![0, 1] = p 0 / p 1 := by
+  have hh := interior_optimum_budget_derivative hu hx hb ho
+    (d := ![p 1, -p 0]) (by simp [dotProduct, Fin.sum_univ_two]; ring)
+  rw [two_coordinate_functional] at hh
+  apply (div_eq_div_iff hg1 hp1).mpr
+  nlinarith [hh]
+
+/-- Figure 14.2(d)'s price line is tangent to each regular interior consumer indifference curve. -/
+theorem edgeworth_equilibrium_price_tangency {e : Fin 2 → Fin 2 → ℝ}
+    {he : ∀ h, 0 ≤ e h} {u : Fin 2 → (Fin 2 → ℝ) → ℝ} {p x z}
+    (hw : WalrasianEquilibrium (edgeworthEconomy e he u) p x z) {h : Fin 2}
+    {g : (Fin 2 → ℝ) →L[ℝ] ℝ} (hu : HasFDerivAt (u h) g (x h))
+    (hx : ∀ i, 0 < x h i) (hp1 : p 1 ≠ 0) (hg1 : g ![0, 1] ≠ 0) :
+    g ![1, 0] / g ![0, 1] = p 0 / p 1 :=
+  interior_optimum_price_slope hu hx (hw.budget h) (hw.consumer_optimal h) hp1 hg1
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -8678,3 +9343,45 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.nonlinearExample_equilibrium_iff
 #print axioms Kreps.GeneralEquilibrium.problem_14_5
 #print axioms Kreps.GeneralEquilibrium.nonlinearExample_ownership_changes_production
+#print axioms Kreps.GeneralEquilibrium.edgeworthEconomy
+#print axioms Kreps.GeneralEquilibrium.edgeworthTotal
+#print axioms Kreps.GeneralEquilibrium.edgeworthAllocation
+#print axioms Kreps.GeneralEquilibrium.edgeworth_reflection_involutive
+#print axioms Kreps.GeneralEquilibrium.edgeworth_endowment_location
+#print axioms Kreps.GeneralEquilibrium.edgeworth_nonnegative_iff
+#print axioms Kreps.GeneralEquilibrium.edgeworth_allocation_no_waste
+#print axioms Kreps.GeneralEquilibrium.edgeworth_no_waste_iff
+#print axioms Kreps.GeneralEquilibrium.edgeworth_feasible_iff
+#print axioms Kreps.GeneralEquilibrium.edgeworth_box_feasible
+#print axioms Kreps.GeneralEquilibrium.edgeworth_joint_budget_line
+#print axioms Kreps.GeneralEquilibrium.edgeworth_reflected_budget
+#print axioms Kreps.GeneralEquilibrium.edgeworth_both_budgets
+#print axioms Kreps.GeneralEquilibrium.edgeworth_budget_slope
+#print axioms Kreps.GeneralEquilibrium.edgeworth_opposite_excess
+#print axioms Kreps.GeneralEquilibrium.edgeworth_demand_separation
+#print axioms Kreps.GeneralEquilibrium.edgeworth_update_sum
+#print axioms Kreps.GeneralEquilibrium.edgeworth_efficient_no_waste
+#print axioms Kreps.GeneralEquilibrium.edgeworth_efficient_in_box
+#print axioms Kreps.GeneralEquilibrium.edgeworth_core_individually_rational
+#print axioms Kreps.GeneralEquilibrium.edgeworth_core_iff
+#print axioms Kreps.GeneralEquilibrium.edgeworth_small_disposal
+#print axioms Kreps.GeneralEquilibrium.edgeworth_wasteful_improvement
+#print axioms Kreps.GeneralEquilibrium.shiftedProductUtility
+#print axioms Kreps.GeneralEquilibrium.shiftedProductUtility_continuous
+#print axioms Kreps.GeneralEquilibrium.shiftedProductUtility_strictMono
+#print axioms Kreps.GeneralEquilibrium.edgeworth_waste_example
+#print axioms Kreps.GeneralEquilibrium.positive_directional_improvement
+#print axioms Kreps.GeneralEquilibrium.interior_trade_feasible
+#print axioms Kreps.GeneralEquilibrium.edgeworth_no_common_improving_direction
+#print axioms Kreps.GeneralEquilibrium.two_coordinate_functional
+#print axioms Kreps.GeneralEquilibrium.unequal_slopes_common_direction
+#print axioms Kreps.GeneralEquilibrium.edgeworth_interior_tangency
+#print axioms Kreps.GeneralEquilibrium.edgeworth_weak_preferred_cost
+#print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_efficient
+#print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_individually_rational
+#print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_core
+#print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_joint_line
+#print axioms Kreps.GeneralEquilibrium.interior_optimum_direction_nonpositive
+#print axioms Kreps.GeneralEquilibrium.interior_optimum_budget_derivative
+#print axioms Kreps.GeneralEquilibrium.interior_optimum_price_slope
+#print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_price_tangency

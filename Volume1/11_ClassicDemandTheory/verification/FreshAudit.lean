@@ -15471,6 +15471,502 @@ theorem problem111_multiplier_conditions {y : ℝ} (hy : 0 < y) :
 
 end Kreps.ClassicDemandTheory
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The zero-income envelope on the economic parameter domain
+
+Kreps I, Problem 11.2, p. 287 and the zero-income observation on p. 264.
+Utility is continuous on the orthant and has a within-domain derivative at the
+origin. The optimized value has a joint derivative within positive prices and
+nonnegative income. Local nonsatiation and uniqueness are unnecessary here.
+
+The income coefficient is the value of the linearized utility at income one;
+`origin_slope_isLUB` identifies it with the maximum of zero and the marginal
+utility/price ratios. All price components are zero. Every affordable bundle
+is bounded by a constant times income near the base prices. This transfers the
+utility remainder to optimizing selections without assuming they are differentiable;
+the actual and linearized optima then bound the value remainder on both sides.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology Asymptotics
+
+/-- Any selection of nearby affordable bundles is bounded in norm by the price-income
+displacement. -/
+theorem budget_selection_isBigO {k : ℕ} {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    {x : ((Fin k → ℝ) × ℝ) → Fin k → ℝ}
+    (hx : ∀ᶠ q in 𝓝[NonnegativeIncomeDomain k] (p, 0), x q ∈ budgetSet q.1 q.2) :
+    x =O[𝓝[NonnegativeIncomeDomain k] (p, 0)]
+      (fun q : (Fin k → ℝ) × ℝ => q - (p, 0)) := by
+  let C : ℝ := 1 + ∑ i, 2 / p i
+  have hC : 0 ≤ C := add_nonneg zero_le_one
+    (Finset.sum_nonneg fun i _ => (div_pos (by norm_num) (hp i)).le)
+  have hci (i : Fin k) : 2 / p i ≤ C := by
+    have h := Finset.single_le_sum (f := fun i : Fin k => 2 / p i)
+      (fun i _ => (div_pos (by norm_num) (hp i)).le) (Finset.mem_univ i)
+    dsimp [C]
+    linarith
+  have hnear : ∀ᶠ q : (Fin k → ℝ) × ℝ in 𝓝 (p, 0), ∀ i, p i / 2 < q.1 i := by
+    rw [eventually_all]
+    intro i
+    exact (((continuous_apply i).comp continuous_fst).continuousAt.eventually
+      (eventually_gt_nhds (half_lt_self (hp i))))
+  apply IsBigO.of_bound C
+  filter_upwards [hx, self_mem_nhdsWithin, hnear.filter_mono nhdsWithin_le_nhds] with q hq hdom hqp
+  have hy : 0 ≤ q.2 := hdom.2
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg hC (norm_nonneg _))).mpr
+  intro i
+  have hterm : q.1 i * x q i ≤ q.2 :=
+    (Finset.single_le_sum (f := fun j => q.1 j * x q j)
+      (fun j _ => mul_nonneg (hdom.1 j).le (hq.1 j)) (Finset.mem_univ i)).trans hq.2
+  have hxi : x q i ≤ (2 / p i) * q.2 := by
+    have hmul := mul_le_mul_of_nonneg_right (hqp i).le (hq.1 i)
+    have hdiv : x q i ≤ (2 * q.2) / p i := (le_div_iff₀ (hp i)).mpr (by nlinarith)
+    exact hdiv.trans_eq (by ring)
+  have hn : q.2 ≤ ‖q - (p, 0)‖ := by
+    have h := norm_snd_le (q - (p, (0 : ℝ)))
+    simpa [Real.norm_eq_abs, abs_of_nonneg hy] using h
+  rw [Real.norm_eq_abs, abs_of_nonneg (hq.1 i)]
+  exact hxi.trans ((mul_le_mul_of_nonneg_right (hci i) hy).trans
+    (mul_le_mul_of_nonneg_left hn hC))
+
+/-- The optimized value of a continuous linear utility scales linearly with nonnegative income. -/
+theorem linear_indirect_scale {k : ℕ} (D : (Fin k → ℝ) →L[ℝ] ℝ)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
+    indirectUtility D p y = y * indirectUtility D p 1 := by
+  rcases hy.eq_or_lt with he | hy
+  · subst y
+    simp [exp_indirectUtility_zero_wealth D hp]
+  · obtain ⟨x, hx⟩ := proposition_3_D_1 D.continuous.continuousOn hp (by norm_num : (0 : ℝ) ≤ 1)
+    have hscaled : y • x ∈ walrasianDemand D p y := by
+      refine ⟨⟨fun i => mul_nonneg hy.le (hx.1.1 i), ?_⟩, ?_⟩
+      · rw [dotProduct_smul, smul_eq_mul]
+        nlinarith [hx.1.2]
+      · intro z hz
+        have hzb : y⁻¹ • z ∈ budgetSet p 1 := by
+          refine ⟨fun i => mul_nonneg (inv_nonneg.mpr hy.le) (hz.1 i), ?_⟩
+          rw [dotProduct_smul, smul_eq_mul]
+          exact (inv_mul_le_iff₀ hy).mpr (by simpa using hz.2)
+        have he := hx.2 (y⁻¹ • z) hzb
+        simp only [map_smul, smul_eq_mul] at he ⊢
+        exact (inv_mul_le_iff₀ hy).mp he
+    rw [indirectUtility_eq_of_mem hscaled, indirectUtility_eq_of_mem hx,
+      map_smul, smul_eq_mul]
+
+/-- The linear utility value has only an income derivative at zero wealth. -/
+theorem linear_indirect_origin_derivative {k : ℕ} (D : (Fin k → ℝ) →L[ℝ] ℝ)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    HasFDerivWithinAt (fun q : (Fin k → ℝ) × ℝ => indirectUtility D q.1 q.2)
+      ((indirectUtility D p 1) • ContinuousLinearMap.snd ℝ (Fin k → ℝ) ℝ)
+      (NonnegativeIncomeDomain k) (p, 0) := by
+  have hc : ContinuousAt (fun q : (Fin k → ℝ) × ℝ => indirectUtility D q.1 1) (p, 0) :=
+    by
+      have hφ : ContinuousAt (fun q : Fin k → ℝ => indirectUtility D q 1) p :=
+        exp_continuousAt_indirectUtility_prices D.continuous.continuousOn hp (by norm_num)
+      change ContinuousAt ((fun q : Fin k → ℝ => indirectUtility D q 1) ∘ Prod.fst) (p, 0)
+      exact hφ.comp continuousAt_fst
+  have h := hasFDerivAt_mul_continuous_zero
+    (hasFDerivAt_snd (p := (p, (0 : ℝ)))) rfl hc
+  apply h.hasFDerivWithinAt.congr ?_ ?_
+  · intro q hq
+    exact linear_indirect_scale D hq.1 hq.2
+  · exact linear_indirect_scale D hp le_rfl
+
+/-- The utility linearization remains little-o along every budget-feasible moving selection. -/
+theorem origin_moving_remainder {k : ℕ} {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    {u : (Fin k → ℝ) → ℝ} {D : (Fin k → ℝ) →L[ℝ] ℝ}
+    (hu : HasFDerivWithinAt u D (nonnegOrthant k) 0)
+    {x : ((Fin k → ℝ) × ℝ) → Fin k → ℝ}
+    (hx : ∀ᶠ q in 𝓝[NonnegativeIncomeDomain k] (p, 0), x q ∈ budgetSet q.1 q.2) :
+    (fun q => u (x q) - u 0 - D (x q)) =o[𝓝[NonnegativeIncomeDomain k] (p, 0)]
+      (fun q : (Fin k → ℝ) × ℝ => q - (p, 0)) := by
+  have hb := budget_selection_isBigO hp hx
+  have ht0 : Tendsto (fun q : (Fin k → ℝ) × ℝ => q - (p, 0))
+      (𝓝[NonnegativeIncomeDomain k] (p, 0)) (𝓝 0) := by
+    have h : Continuous (fun q : (Fin k → ℝ) × ℝ => q - (p, 0)) :=
+      continuous_id.sub continuous_const
+    simpa only [sub_self] using (h.tendsto (p, 0)).mono_left nhdsWithin_le_nhds
+  have ht : Tendsto x (𝓝[NonnegativeIncomeDomain k] (p, 0)) (𝓝[nonnegOrthant k] 0) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hb.trans_tendsto ht0, hx.mono fun _ h => h.1⟩
+  have h := hu.isLittleO.comp_tendsto ht
+  simp only [Function.comp_def, sub_zero] at h
+  exact h.trans_isBigO hb
+
+/-- Choose an actual consumer optimum when one exists, with zero as a harmless default
+elsewhere. -/
+noncomputable def selectedDemand {k : ℕ} (u : (Fin k → ℝ) → ℝ)
+    (q : (Fin k → ℝ) × ℝ) : Fin k → ℝ := by
+  classical
+  exact if h : ∃ x, x ∈ walrasianDemand u q.1 q.2 then h.choose else 0
+
+/-- Continuity and the economic price-income domain guarantee the selected bundle is an actual
+optimum. -/
+theorem selectedDemand_mem {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {q : (Fin k → ℝ) × ℝ}
+    (hq : q ∈ NonnegativeIncomeDomain k) : selectedDemand u q ∈ walrasianDemand u q.1 q.2 := by
+  have h : ∃ x, x ∈ walrasianDemand u q.1 q.2 := proposition_3_D_1 hu hq.1 hq.2
+  simpa only [selectedDemand, dite_eq_left h] using h.choose_spec
+
+/-- Continuity and a primitive utility derivative at the origin imply a joint within-domain
+value derivative. -/
+theorem indirect_zeroIncome_derivative {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {D : (Fin k → ℝ) →L[ℝ] ℝ}
+    (hD : HasFDerivWithinAt u D (nonnegOrthant k) 0)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    HasFDerivWithinAt (fun q : (Fin k → ℝ) × ℝ => indirectUtility u q.1 q.2)
+      ((indirectUtility D p 1) • ContinuousLinearMap.snd ℝ (Fin k → ℝ) ℝ)
+      (NonnegativeIncomeDomain k) (p, 0) := by
+  let x := selectedDemand u
+  let z := selectedDemand D
+  have hx : ∀ q ∈ NonnegativeIncomeDomain k, x q ∈ walrasianDemand u q.1 q.2 :=
+    fun _ hq => selectedDemand_mem hu hq
+  have hz : ∀ q ∈ NonnegativeIncomeDomain k, z q ∈ walrasianDemand D q.1 q.2 :=
+    fun _ hq => selectedDemand_mem D.continuous.continuousOn hq
+  have hxB : ∀ᶠ q in 𝓝[NonnegativeIncomeDomain k] (p, 0), x q ∈ budgetSet q.1 q.2 := by
+    filter_upwards [self_mem_nhdsWithin] with q hq
+    exact (hx q hq).1
+  have hzB : ∀ᶠ q in 𝓝[NonnegativeIncomeDomain k] (p, 0), z q ∈ budgetSet q.1 q.2 := by
+    filter_upwards [self_mem_nhdsWithin] with q hq
+    exact (hz q hq).1
+  have hrx := origin_moving_remainder hp hD hxB
+  have hrz := origin_moving_remainder hp hD hzB
+  have hl := linear_indirect_origin_derivative D hp
+  have hu0 := exp_indirectUtility_zero_wealth u hp
+  have hD0 : indirectUtility D p 0 = 0 := by
+    rw [exp_indirectUtility_zero_wealth D hp, map_zero]
+  rw [hasFDerivWithinAt_iff_isLittleO, isLittleO_iff]
+  intro ε hε
+  have hhalf : 0 < ε / 2 := half_pos hε
+  filter_upwards [hrx.bound hhalf, hrz.bound hhalf, hl.isLittleO.bound hhalf,
+    self_mem_nhdsWithin] with q hxr hzr hlr hq
+  have hxq := hx q hq
+  have hzq := hz q hq
+  have hxu : indirectUtility u q.1 q.2 = u (x q) := indirectUtility_eq_of_mem hxq
+  have hzd : indirectUtility D q.1 q.2 = D (z q) := indirectUtility_eq_of_mem hzq
+  have hule : u (z q) ≤ u (x q) := hxq.2 _ hzq.1
+  have hDle : D (x q) ≤ D (z q) := hzq.2 _ hxq.1
+  rw [Real.norm_eq_abs, abs_le] at hxr hzr hlr ⊢
+  rw [hD0, hzd] at hlr
+  rw [hu0, hxu]
+  constructor <;> linarith
+
+/-- Problem 11.2: C¹ utility gives the zero-income derivative, even without unique demand or
+local insatiability. -/
+theorem problem_11_2_zeroIncome {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContDiffOn ℝ 1 u (nonnegOrthant k))
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    let D := fderivWithin ℝ u (nonnegOrthant k) 0
+    HasFDerivWithinAt (fun q : (Fin k → ℝ) × ℝ => indirectUtility u q.1 q.2)
+      ((indirectUtility D p 1) • ContinuousLinearMap.snd ℝ (Fin k → ℝ) ℝ)
+      (NonnegativeIncomeDomain k) (p, 0) := by
+  apply indirect_zeroIncome_derivative hu.continuousOn ?_ hp
+  exact (hu.differentiableOn (by norm_num) 0 (fun _ => le_rfl)).hasFDerivWithinAt
+
+/-- The income derivative is the greatest marginal utility per price, including the zero-
+spending option. -/
+theorem origin_slope_isLUB {k : ℕ} (D : (Fin k → ℝ) →L[ℝ] ℝ)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    IsLUB (insert 0 (Set.range fun i : Fin k => D (Pi.single i 1) / p i))
+      (indirectUtility D p 1) := by
+  have hzero : 0 ≤ indirectUtility D p 1 := by
+    have h := le_indirectUtility D.continuous.continuousOn hp
+      (zero_mem_budgetSet p (by norm_num : (0 : ℝ) ≤ 1))
+    simpa only [map_zero] using h
+  have hi (i : Fin k) : D (Pi.single i 1) / p i ≤ indirectUtility D p 1 := by
+    have hfeas : (p i)⁻¹ • (Pi.single i 1 : Fin k → ℝ) ∈ budgetSet p 1 := by
+      refine ⟨fun j => mul_nonneg (inv_nonneg.mpr (hp i).le) ?_, ?_⟩
+      · by_cases h : j = i <;> simp [h]
+      · simp [dotProduct_smul, dotProduct_single, (hp i).ne']
+    have h := le_indirectUtility D.continuous.continuousOn hp hfeas
+    simpa only [map_smul, smul_eq_mul, div_eq_mul_inv, mul_comm] using h
+  refine ⟨?_, ?_⟩
+  · intro t ht
+    rcases ht with rfl | ⟨i, rfl⟩
+    · exact hzero
+    · exact hi i
+  · intro t ht
+    have ht0 : 0 ≤ t := ht (Set.mem_insert _ _)
+    have hti (i : Fin k) : D (Pi.single i 1) ≤ t * p i :=
+      (div_le_iff₀ (hp i)).mp (ht (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
+    obtain ⟨x, hx⟩ := proposition_3_D_1 D.continuous.continuousOn hp
+      (by norm_num : (0 : ℝ) ≤ 1)
+    rw [indirectUtility_eq_of_mem hx, fderiv_apply_eq_gradient_dot]
+    have hb : gradientVec D ⬝ᵥ x ≤ t * (p ⬝ᵥ x) := by
+      simp only [dotProduct, Finset.mul_sum]
+      exact Finset.sum_le_sum fun i _ => by
+        have h := mul_le_mul_of_nonneg_right (hti i) (hx.1.1 i)
+        simpa only [gradientVec_apply, mul_assoc] using h
+    exact hb.trans (by nlinarith [hx.1.2])
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuous envelope derivatives and joint expenditure smoothness
+
+Kreps I, Proposition 11.1 and Problem 11.2, pp. 262 and 287.
+C¹ primitive utility and locally unique demand imply C¹ indirect utility.
+Berge continuity, continuity of the within-orthant gradient, and a locally
+positive consumed good make the envelope derivative continuous. No derivative
+of demand is needed. A nonzero marginal utility on that consumed good then
+gives C¹ expenditure jointly in prices and utility through the implicit income
+inverse and the exact duality identities.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- The envelope derivative selected using a fixed positively consumed good. -/
+noncomputable def indirectDerivativeField {k : ℕ} (u : (Fin k → ℝ) → ℝ)
+    (s : ((Fin k → ℝ) × ℝ) → Fin k → ℝ) (j : Fin k)
+    (q : (Fin k → ℝ) × ℝ) : ((Fin k → ℝ) × ℝ) →L[ℝ] ℝ :=
+  (fderivWithin ℝ u (nonnegOrthant k) (s q)).comp
+    (((q.1 j)⁻¹ • BudgetDiscrepancy (s q)).smulRight (Pi.single j 1 : Fin k → ℝ))
+
+/-- The envelope derivative equals marginal utility per price times the budget discrepancy. -/
+theorem indirectDerivativeField_eq {k : ℕ} (u : (Fin k → ℝ) → ℝ)
+    (s : ((Fin k → ℝ) × ℝ) → Fin k → ℝ) (j : Fin k) (q : (Fin k → ℝ) × ℝ) :
+    indirectDerivativeField u s j q =
+      (fderivWithin ℝ u (nonnegOrthant k) (s q) (Pi.single j 1) / q.1 j) •
+        BudgetDiscrepancy (s q) := by
+  apply ContinuousLinearMap.ext
+  intro v
+  simp [indirectDerivativeField, ContinuousLinearMap.comp_apply, map_smul,
+    ContinuousLinearMap.smulRight_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  ring
+
+/-- C¹ primitive utility and a continuous feasible selection give a continuous envelope
+derivative field. -/
+theorem indirectDerivativeField_continuousAt {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContDiffOn ℝ 1 u (nonnegOrthant k))
+    {s : ((Fin k → ℝ) × ℝ) → Fin k → ℝ} {a : (Fin k → ℝ) × ℝ}
+    (hsc : ContinuousAt s a) (hs : ∀ᶠ q in 𝓝 a, s q ∈ nonnegOrthant k)
+    (j : Fin k) (hp : a.1 j ≠ 0) : ContinuousAt (indirectDerivativeField u s j) a := by
+  have hg : ContinuousAt (fun q => fderivWithin ℝ u (nonnegOrthant k) (s q)) a := by
+    exact (hu.continuousOn_fderivWithin (uniqueDiffOn_nonnegOrthant k) le_rfl
+      (s a) hs.self_of_nhds).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hsc, hs⟩)
+  have hd : ContinuousAt (fun q => dualityDotCLM (s q)) a := by
+    simpa only [Function.comp_def, dualityDotLin_apply] using
+      dualityDotLin.continuous.continuousAt.comp hsc
+  have hb : ContinuousAt (fun q => BudgetDiscrepancy (s q)) a := by
+    unfold BudgetDiscrepancy
+    fun_prop
+  have hcoef : ContinuousAt
+      (fun q => fderivWithin ℝ u (nonnegOrthant k) (s q) (Pi.single j 1)) a := by fun_prop
+  have hp' : ContinuousAt (fun q : (Fin k → ℝ) × ℝ => q.1 j) a := by fun_prop
+  change ContinuousAt (fun q => indirectDerivativeField u s j q) a
+  simp_rw [indirectDerivativeField_eq]
+  exact (hcoef.div hp' hp).smul hb
+
+/-- C¹ utility, local nonsatiation and locally unique demand imply C¹ indirect utility at
+positive prices and income. -/
+theorem indirectUtility_contDiffAt_of_unique {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContDiffOn ℝ 1 u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {a : (Fin k → ℝ) × ℝ} (ha : PWDomain a.1 a.2)
+    {s : ((Fin k → ℝ) × ℝ) → Fin k → ℝ}
+    (hs : ∀ᶠ q in 𝓝 a, walrasianDemand u q.1 q.2 = {s q}) :
+    ContDiffAt ℝ 1 (fun q : (Fin k → ℝ) × ℝ => indirectUtility u q.1 q.2) a := by
+  have hx : s a ∈ walrasianDemand u a.1 a.2 := by rw [hs.self_of_nhds]; rfl
+  obtain ⟨j, hj⟩ := exists_positive_consumption hl ha hx
+  have hsc := local_demand_continuousAt hu.continuousOn ha hs
+  have hpos : ∀ᶠ q in 𝓝 a, 0 < s q j :=
+    ((continuous_apply j).continuousAt.comp hsc).eventually (eventually_gt_nhds hj)
+  have hp := positive_near (f := fun q : (Fin k → ℝ) × ℝ => q.1) continuousAt_fst ha.1
+  have hy : ∀ᶠ q in 𝓝 a, 0 < q.2 := continuousAt_snd.eventually (eventually_gt_nhds ha.2)
+  have hnear : ∀ᶠ q in 𝓝 a,
+      PWDomain q.1 q.2 ∧ walrasianDemand u q.1 q.2 = {s q} ∧ 0 < s q j := by
+    filter_upwards [hp, hy, hs, hpos] with q hqp hqy hqs hqpos
+    exact ⟨⟨hqp, hqy⟩, hqs, hqpos⟩
+  obtain ⟨U, hUsub, hUopen, haU⟩ := mem_nhds_iff.mp hnear
+  have hloc (q) (hq : q ∈ U) : ∀ᶠ r in 𝓝 q, walrasianDemand u r.1 r.2 = {s r} := by
+    filter_upwards [hUopen.mem_nhds hq] with r hr
+    exact (hUsub hr).2.1
+  rw [contDiffAt_one_iff]
+  refine ⟨indirectDerivativeField u s j, U, hUopen.mem_nhds haU, ?_, ?_⟩
+  · intro q hq
+    apply ContinuousAt.continuousWithinAt
+    apply indirectDerivativeField_continuousAt hu
+      (local_demand_continuousAt hu.continuousOn (hUsub hq).1 (hloc q hq)) ?_ j
+      ((hUsub hq).1.1 j).ne'
+    filter_upwards [hloc q hq] with r hr
+    exact (show s r ∈ walrasianDemand u r.1 r.2 by rw [hr]; rfl).1.1
+  · intro q hq
+    exact proposition_11_1 hu hl (hUsub hq).1 (hloc q hq) j (hUsub hq).2.2
+
+/-- Problem 11.2: primitive C¹ utility gives jointly C¹ expenditure when a consumed good has
+nonzero marginal utility. -/
+theorem problem_11_2_jointExpenditure {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContDiffOn ℝ 1 u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {a : (Fin k → ℝ) × ℝ} (ha : PWDomain a.1 a.2)
+    {s : ((Fin k → ℝ) × ℝ) → Fin k → ℝ}
+    (hs : ∀ᶠ q in 𝓝 a, walrasianDemand u q.1 q.2 = {s q})
+    (j : Fin k) (hj : 0 < s a j)
+    (hgrad : fderivWithin ℝ u (nonnegOrthant k) (s a) (Pi.single j 1) ≠ 0) :
+    ContDiffAt ℝ 1 (fun q : (Fin k → ℝ) × ℝ => expenditure u q.1 q.2)
+      (a.1, indirectUtility u a.1 a.2) := by
+  apply problem_11_3_joint hu.continuousOn hl ha
+    (indirectUtility_contDiffAt_of_unique hu hl ha hs)
+  rw [(proposition_11_1_partials hu hl ha hs j hj).1]
+  exact div_ne_zero hgrad (ha.1 j).ne'
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A one-good nonsmooth-utility counterexample
+
+Kreps I, Problem 11.2, p. 287 asks for an example, with the hint to use one good.
+The utility constructed here is `t + max 0 (t - 1)`. It is continuous and
+strictly increasing, hence locally nonsatiated, and has unique actual demand
+`y/p` at every positive price and nonnegative income. Despite this simple
+demand, actual indirect utility is nondifferentiable both in income and in
+price at unit price and income. An absolute-value identity proves the kink;
+the price result uses the reciprocal change of variable. This is a constructed
+solution to the exercise, not a utility formula printed in the book.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- Every strictly increasing one-good utility has the unique affordable maximum y/p. -/
+theorem oneGood_demand {f : ℝ → ℝ} (hf : StrictMono f)
+    {p : Fin 1 → ℝ} {y : ℝ} (hp : 0 < p 0) (hy : 0 ≤ y) :
+    walrasianDemand (fun x => f (x 0)) p y = {fun _ => y / p 0} := by
+  have hx : (fun _ : Fin 1 => y / p 0) ∈ budgetSet p y := by
+    constructor
+    · intro i; exact div_nonneg hy hp.le
+    · simp [dotProduct, mul_div_cancel₀ _ hp.ne']
+  have hz (z : Fin 1 → ℝ) (hz : z ∈ budgetSet p y) : z 0 ≤ y / p 0 := by
+    apply (le_div_iff₀ hp).mpr
+    simpa [dotProduct, mul_comm] using hz.2
+  ext z
+  constructor
+  · intro hm
+    have he : z 0 = y / p 0 := le_antisymm (hz z hm.1) (hf.le_iff_le.mp (hm.2 _ hx))
+    apply Set.mem_singleton_iff.mpr
+    funext i
+    have hi : i = 0 := Subsingleton.elim _ _
+    simpa [hi] using he
+  · rintro rfl
+    exact ⟨hx, fun z hz' => hf.monotone (hz z hz')⟩
+
+/-- The actual optimized value of a strictly increasing one-good utility is f(y/p). -/
+theorem oneGood_indirect {f : ℝ → ℝ} (hf : StrictMono f)
+    {p : Fin 1 → ℝ} {y : ℝ} (hp : 0 < p 0) (hy : 0 ≤ y) :
+    indirectUtility (fun x => f (x 0)) p y = f (y / p 0) := by
+  apply indirectUtility_eq_of_mem (x := fun _ => y / p 0)
+  rw [oneGood_demand hf hp hy]
+  rfl
+
+/-- Strictly increasing one-good utility is locally nonsatiated, including at the origin. -/
+theorem oneGood_locallyNonsatiated {f : ℝ → ℝ} (hf : StrictMono f) :
+    LocallyNonsatiated (nonnegOrthant 1) (utilityPref (fun x => f (x 0))) := by
+  intro x hx ε hε
+  refine ⟨fun _ => x 0 + ε, ?_, ?_, ?_⟩
+  · intro i; exact add_nonneg (hx 0) hε.le
+  · unfold euclidDist
+    rw [Real.sqrt_le_iff]
+    refine ⟨hε.le, ?_⟩
+    simp
+  · have h := hf (show x 0 < x 0 + ε by linarith)
+    exact ⟨h.le, not_le.mpr h⟩
+
+/-- A continuous increasing utility with a kink at one, constructed for Problem 11.2. -/
+noncomputable def kinkValue (t : ℝ) : ℝ := t + max 0 (t - 1)
+
+/-- The constructed kinked utility is strictly increasing on the real line. -/
+theorem kinkValue_strictMono : StrictMono kinkValue := by
+  intro a b hab
+  have hm : max 0 (a - 1) ≤ max 0 (b - 1) := max_le_max le_rfl (by linarith)
+  unfold kinkValue
+  linarith
+
+/-- The constructed kinked utility is continuous. -/
+theorem kinkValue_continuous : Continuous kinkValue := by unfold kinkValue; fun_prop
+
+/-- An absolute-value identity isolates the kink at one. -/
+theorem kinkValue_abs (t : ℝ) : 2 * kinkValue t - 3 * t + 1 = |t - 1| := by
+  unfold kinkValue
+  by_cases h : t ≤ 1
+  · rw [max_eq_left (by linarith), abs_of_nonpos (by linarith)]; ring
+  · rw [max_eq_right (by linarith), abs_of_pos (by linarith)]; ring
+
+/-- The constructed utility is not differentiable at its positive kink. -/
+theorem kinkValue_not_differentiable : ¬ DifferentiableAt ℝ kinkValue 1 := by
+  intro h
+  have hh : DifferentiableAt ℝ (fun t : ℝ => |t - 1|) 1 := by
+    simpa only [Pi.sub_apply, id_eq, kinkValue_abs] using
+      ((h.const_mul 2).sub (differentiableAt_id.const_mul 3)).add_const 1
+  have hh' : DifferentiableAt ℝ (fun t : ℝ => |t - 1|) (0 + 1) := by simpa using hh
+  have ha := hh'.comp 0 (differentiableAt_id.add_const 1)
+  simp only [Function.comp_def, add_sub_cancel_right] at ha
+  exact not_differentiableAt_abs_zero ha
+
+/-- Actual indirect utility is not differentiable in income at unit price and income. -/
+theorem kink_indirect_income :
+    ¬ DifferentiableAt ℝ (fun y => indirectUtility (fun x : Fin 1 → ℝ => kinkValue (x 0))
+      (fun _ => 1) y) 1 := by
+  intro h
+  apply kinkValue_not_differentiable
+  apply h.congr_of_eventuallyEq
+  filter_upwards [eventually_gt_nhds (show (0 : ℝ) < 1 by norm_num)] with y hy
+  symm
+  simpa using oneGood_indirect kinkValue_strictMono (p := fun _ => 1)
+    (by norm_num : (0 : ℝ) < 1) hy.le
+
+/-- Actual indirect utility is not differentiable in price at unit price and income. -/
+theorem kink_indirect_price :
+    ¬ DifferentiableAt ℝ (fun p => indirectUtility (fun x : Fin 1 → ℝ => kinkValue (x 0))
+      (fun _ => p) 1) 1 := by
+  intro h
+  have hi : DifferentiableAt ℝ (fun t : ℝ => t⁻¹) 1 :=
+    differentiableAt_id.inv (by norm_num)
+  have h' : DifferentiableAt ℝ
+      (fun p => indirectUtility (fun x : Fin 1 → ℝ => kinkValue (x 0))
+        (fun _ => p) 1) ((1 : ℝ)⁻¹) := by simpa using h
+  have hc := h'.comp 1 hi
+  apply kinkValue_not_differentiable
+  apply hc.congr_of_eventuallyEq
+  filter_upwards [eventually_gt_nhds (show (0 : ℝ) < 1 by norm_num)] with t ht
+  symm
+  simpa using oneGood_indirect kinkValue_strictMono (p := fun _ => t⁻¹)
+    (inv_pos.mpr ht) (by norm_num : (0 : ℝ) ≤ 1)
+
+/-- Problem 11.2: continuous locally nonsatiated utility and unique demand coexist with both
+value-function kinks. -/
+theorem problem_11_2_counterexample :
+    Continuous (fun x : Fin 1 → ℝ => kinkValue (x 0)) ∧
+    LocallyNonsatiated (nonnegOrthant 1) (utilityPref (fun x => kinkValue (x 0))) ∧
+    (∀ (p : Fin 1 → ℝ) (y : ℝ), 0 < p 0 → 0 ≤ y →
+      walrasianDemand (fun x => kinkValue (x 0)) p y = {fun _ => y / p 0}) ∧
+    ¬ DifferentiableAt ℝ (fun y => indirectUtility (fun x : Fin 1 → ℝ => kinkValue (x 0))
+      (fun _ => 1) y) 1 ∧
+    ¬ DifferentiableAt ℝ (fun p => indirectUtility (fun x : Fin 1 → ℝ => kinkValue (x 0))
+      (fun _ => p) 1) 1 :=
+  ⟨kinkValue_continuous.comp (continuous_apply 0),
+    oneGood_locallyNonsatiated kinkValue_strictMono,
+    fun _ _ hp hy => oneGood_demand kinkValue_strictMono hp hy,
+    kink_indirect_income, kink_indirect_price⟩
+
+end Kreps.ClassicDemandTheory
+
 set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.Complete
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.TransitivePref
@@ -16575,3 +17071,28 @@ set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.problem_11_1_envelope
 #print axioms Kreps.ClassicDemandTheory.problem111_utility_derivative
 #print axioms Kreps.ClassicDemandTheory.problem111_multiplier_conditions
+#print axioms Kreps.ClassicDemandTheory.budget_selection_isBigO
+#print axioms Kreps.ClassicDemandTheory.linear_indirect_scale
+#print axioms Kreps.ClassicDemandTheory.linear_indirect_origin_derivative
+#print axioms Kreps.ClassicDemandTheory.origin_moving_remainder
+#print axioms Kreps.ClassicDemandTheory.selectedDemand
+#print axioms Kreps.ClassicDemandTheory.selectedDemand_mem
+#print axioms Kreps.ClassicDemandTheory.indirect_zeroIncome_derivative
+#print axioms Kreps.ClassicDemandTheory.problem_11_2_zeroIncome
+#print axioms Kreps.ClassicDemandTheory.origin_slope_isLUB
+#print axioms Kreps.ClassicDemandTheory.indirectDerivativeField
+#print axioms Kreps.ClassicDemandTheory.indirectDerivativeField_eq
+#print axioms Kreps.ClassicDemandTheory.indirectDerivativeField_continuousAt
+#print axioms Kreps.ClassicDemandTheory.indirectUtility_contDiffAt_of_unique
+#print axioms Kreps.ClassicDemandTheory.problem_11_2_jointExpenditure
+#print axioms Kreps.ClassicDemandTheory.oneGood_demand
+#print axioms Kreps.ClassicDemandTheory.oneGood_indirect
+#print axioms Kreps.ClassicDemandTheory.oneGood_locallyNonsatiated
+#print axioms Kreps.ClassicDemandTheory.kinkValue
+#print axioms Kreps.ClassicDemandTheory.kinkValue_strictMono
+#print axioms Kreps.ClassicDemandTheory.kinkValue_continuous
+#print axioms Kreps.ClassicDemandTheory.kinkValue_abs
+#print axioms Kreps.ClassicDemandTheory.kinkValue_not_differentiable
+#print axioms Kreps.ClassicDemandTheory.kink_indirect_income
+#print axioms Kreps.ClassicDemandTheory.kink_indirect_price
+#print axioms Kreps.ClassicDemandTheory.problem_11_2_counterexample

@@ -81,3 +81,13 @@ The remaining construction and example obligations are listed in `source-map.md`
   comparison, and an exact zero-wealth boundary witness.
 - The no-breach assumption is explicit. Neither feasibility nor common information
   is reported as proving a legal enforcement mechanism.
+
+- The Alice–Bob example permits shareholder levies and negative equity prices,
+  explicitly departing from the earlier nonnegative-dividend restriction. Its
+  conditional firm-plan equilibrium keeps initial equity wealth and total equity
+  supply one; no profit-maximization premise is imposed on the destructive plan.
+- Table 16.2 is approximate. Exact rational equilibrium values are proved first,
+  and every printed entry has an explicit error certificate. Utility certificates
+  derive from rigorous logarithm series bounds, with no numerical axioms.
+- Alice’s post-trade wish to cancel the levy is a fixed-portfolio counterfactual.
+  Bob’s resulting infeasibility is proved and retained, as discussed on p. 430.
