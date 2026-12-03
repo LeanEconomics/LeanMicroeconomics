@@ -90,6 +90,13 @@ import TimeAndUncertainty.SevenLogEconomy
 import TimeAndUncertainty.SevenSecurities
 import TimeAndUncertainty.SevenDynamicEquilibria
 
+import TimeAndUncertainty.PolynomialNull
+import TimeAndUncertainty.GenericMatrixRank
+import TimeAndUncertainty.TerminalDividendMarkets
+import TimeAndUncertainty.GenericFinancialMarkets
+import TimeAndUncertainty.SecurityCurrencyChange
+import TimeAndUncertainty.GenericRealMarkets
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

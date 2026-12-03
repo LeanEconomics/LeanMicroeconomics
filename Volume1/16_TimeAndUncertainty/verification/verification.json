@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T22:33:50.988142+00:00",
-  "theorems": 504,
+  "checked_at_utc": "2026-12-03T22:53:33.036056+00:00",
+  "theorems": 531,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -69,9 +69,15 @@
     "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean": 12,
     "TimeAndUncertainty/SevenLogEconomy.lean": 20,
     "TimeAndUncertainty/SevenSecurities.lean": 10,
-    "TimeAndUncertainty/SevenDynamicEquilibria.lean": 7
+    "TimeAndUncertainty/SevenDynamicEquilibria.lean": 7,
+    "TimeAndUncertainty/PolynomialNull.lean": 4,
+    "TimeAndUncertainty/GenericMatrixRank.lean": 4,
+    "TimeAndUncertainty/TerminalDividendMarkets.lean": 6,
+    "TimeAndUncertainty/GenericFinancialMarkets.lean": 8,
+    "TimeAndUncertainty/SecurityCurrencyChange.lean": 3,
+    "TimeAndUncertainty/GenericRealMarkets.lean": 2
   },
-  "audited_declarations": 796,
+  "audited_declarations": 827,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -4052,6 +4058,161 @@
       "name": "Kreps.TimeAndUncertainty.seven_epppe_log_optimal",
       "kind": "theorem",
       "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.polynomial_ae_ne_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PolynomialNull.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.mvPolynomial_fin_ae_ne_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PolynomialNull.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.mvPolynomial_ae_ne_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PolynomialNull.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.scaled_draws_ae",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PolynomialNull.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.blockMinorPolynomial",
+      "kind": "def",
+      "module": "TimeAndUncertainty/GenericMatrixRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.blockMinorPolynomial_eval",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericMatrixRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.blockMinorPolynomial_ne_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericMatrixRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.block_minor_ae_nonsingular",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericMatrixRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.block_minors_ae_full_rank",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericMatrixRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket",
+      "kind": "def",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_weighted_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_bookSecurities",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.successor_count_bound_of_nonterminal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.complete_market_security_count",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TerminalDividendMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalBranch",
+      "kind": "def",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalBranch_eq_some",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalBranch_nonempty",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_ae_rank",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalDividendMarket_ae_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_8_financial",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.independent_draws_ae_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_8_iid",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_8_uniform",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericFinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.securityCurrencyChange",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SecurityCurrencyChange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.securityCurrencyChange_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityCurrencyChange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.securityCurrencyChange_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityCurrencyChange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.securityCurrencyChange_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityCurrencyChange.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_8_real",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericRealMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_8_real_iid",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GenericRealMarkets.lean"
     }
   ],
   "full_build": "passed",
@@ -7902,6 +8063,161 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.polynomial_ae_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.mvPolynomial_fin_ae_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.mvPolynomial_ae_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.scaled_draws_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.blockMinorPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.blockMinorPolynomial_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.blockMinorPolynomial_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.block_minor_ae_nonsingular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.block_minors_ae_full_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_weighted_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_bookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.successor_count_bound_of_nonterminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.complete_market_security_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalBranch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalBranch_eq_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalBranch_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_ae_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalDividendMarket_ae_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_8_financial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.independent_draws_ae_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_8_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_8_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.securityCurrencyChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.securityCurrencyChange_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.securityCurrencyChange_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.securityCurrencyChange_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_8_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_8_real_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -7973,16 +8289,22 @@
     "TimeAndUncertainty/SevenLogEconomy.lean": "2b28720e4640f149eb6b881d75617559624545539901f3a82a305669a46f0329",
     "TimeAndUncertainty/SevenSecurities.lean": "9d959d7adc5f3d01b41fa5d011265db53c3d5e801c75891a532cf1239b0ed71f",
     "TimeAndUncertainty/SevenDynamicEquilibria.lean": "df3d689be0c297a06049f143b96143c89a1897392a71146dfae72439d39c9ec4",
-    "TimeAndUncertainty.lean": "249c876b2766d0d5d9d4fe3d7ecfdf2f487227e4a6b5dbd4161a60947aaad2f9",
+    "TimeAndUncertainty/PolynomialNull.lean": "b833f00d01910de057485d21af6f1f16b27e714d95ce11d904b9954410da093f",
+    "TimeAndUncertainty/GenericMatrixRank.lean": "7b6515272a2f66c5f2d0eef5ce2e27b65737d9e8a535c0a195de56928a534c4c",
+    "TimeAndUncertainty/TerminalDividendMarkets.lean": "9bcf731d050063f09b6fc6e840441e6be4570de53d3b4c1ca31930498957ff40",
+    "TimeAndUncertainty/GenericFinancialMarkets.lean": "a1bcf2bcc5351b5e8eb19e44e42d65f91b36b0ac18eac5c7fe4261b6567cc6e0",
+    "TimeAndUncertainty/SecurityCurrencyChange.lean": "1ea88407d594197706f40401b054f0a494c3cd3fa76bf61e162316a0aa75de1f",
+    "TimeAndUncertainty/GenericRealMarkets.lean": "23b5ed72d1c91d927d34c4a95a6f2590e0476e2128606c84f283be77db8469ba",
+    "TimeAndUncertainty.lean": "56506a06f4e8d4f75f318d2de00418bf991ae39976bf5a124336020628d65f13",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "b36dd1e1e219c34998fa35139a3fa242fea3681603afec355d7c79573f9ccdcc",
+    "proof-manifest.json": "8d9dc9c103abb8fc233d864485f2a5d65c24d0c4bd174206d68e6d874bb140be",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "c66eed36c62577b1ddbe9ad13d3013547af02c34083a0d54bfc98d27d8b8c105",
+  "fresh_audit_sha256": "f44c11afc0c036a72a4b26f1ff495941ee1dfdecd7c01abbd08220525eb7ca2f",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain. Problem 16.8 is proved, including the optional generic matrix-rank fact from polynomial null sets, all square minors simultaneously, local-rank-to-dynamic-completeness, the literal i.i.d. absolutely continuous and uniform-[0,1] laws, Assumption 16.5, the sharp security-count comparison, and real-dividend implementation for each fixed Walrasian equilibrium with wheat normalization.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

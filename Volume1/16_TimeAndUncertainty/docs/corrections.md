@@ -154,3 +154,19 @@ positive equilibrium bundle. Global optimality is proved for this full domain,
 then `seven_epppe_log_optimal` explicitly recovers the source log comparison for
 all strictly positive alternatives. Mathlib's totalized value log(0) is never
 used to rank boundary bundles economically, nor is boundary insatiability assumed.
+
+## Probability and normalization in Problem 16.8
+
+The source's uniform-[0,1] law is consistent with strictly positive dividends
+almost surely: the zero endpoint has probability zero. `problem_16_8_uniform`
+proves this and verifies that the restricted Lebesgue measure has mass one.
+The generic matrix result needs only independent laws with null singletons;
+absolute continuity and identical laws are recovered in the literal wrapper.
+No correction of the displayed weak count inequalities is required.
+
+Real dividends require contingent wheat prices as state prices and unit wheat
+spot prices. The formal theorem first fixes the Walrasian price vector and then
+proves almost-sure implementation. Its exceptional set may depend on that vector.
+An uncountable interchange between "every price vector" and "almost surely"
+would require another argument and is not claimed. Neither financial nor real
+generic existence implies completeness at all viable security prices.

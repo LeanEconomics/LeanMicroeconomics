@@ -20,6 +20,13 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Fintype.Sort
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 set_option autoImplicit false
 
 /-
@@ -9715,6 +9722,720 @@ theorem seven_epppe_log_optimal {S : Type*} [Fintype S] (A : Securities (Fin 7) 
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Polynomial zero sets under independent real draws
+
+Kreps I, Problem 16.8, pp. 433–434. The book permits assuming generic rank;
+this module proves its probability foundation. A nonzero polynomial is nonzero
+almost surely under a finite product of sigma-finite real laws with null singletons.
+Induction uses finite univariate roots, a nonzero coefficient polynomial, Fubini,
+and the measure-preserving split of a finite product. Reindexing handles arbitrary
+finite labels. Coordinate scaling supplies the real-dividend specialization.
+No density, genericity, rank conclusion or additional axiom is assumed.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open MeasureTheory MeasureTheory.Measure
+
+/-- A nonzero real polynomial vanishes only on a null set for any measure with null singletons. -/
+theorem polynomial_ae_ne_zero (μ : Measure ℝ) [NullSingletonClass μ]
+    (p : Polynomial ℝ) (hp : p ≠ 0) : ∀ᵐ x ∂μ, p.eval x ≠ 0 := by
+  exact (Polynomial.finite_setOfPred_isRoot hp).countable.ae_notMem μ
+
+/-- Induction in the number of variables proves almost-sure nonvanishing under independent
+sigma-finite laws with null singletons. -/
+theorem mvPolynomial_fin_ae_ne_zero (n : ℕ) (μ : Fin n → Measure ℝ)
+    [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (p : MvPolynomial (Fin n) ℝ) (hp : p ≠ 0) :
+    ∀ᵐ x ∂Measure.pi μ, MvPolynomial.eval x p ≠ 0 := by
+  induction n with
+  | zero =>
+    apply Filter.Eventually.of_forall
+    intro x hx
+    have he : p = MvPolynomial.C ((MvPolynomial.isEmptyRingEquiv ℝ (Fin 0)) p) := by
+      exact ((MvPolynomial.isEmptyRingEquiv ℝ (Fin 0)).symm_apply_apply p).symm
+    apply hp
+    rw [he] at hx ⊢
+    simpa using hx
+  | succ n ih =>
+    obtain ⟨j, hj⟩ := MvPolynomial.nonempty_support_finSuccEquiv hp
+    have hc : ((MvPolynomial.finSuccEquiv ℝ n) p).coeff j ≠ 0 :=
+      Polynomial.mem_support_iff.mp hj
+    have hrest := ih (fun i => μ i.succ) _ hc
+    have hiter : ∀ᵐ y ∂Measure.pi (fun i : Fin n => μ i.succ),
+        ∀ᵐ z ∂μ 0, MvPolynomial.eval (Fin.cons z y) p ≠ 0 := by
+      filter_upwards [hrest] with y hy
+      have hmap : Polynomial.map (MvPolynomial.eval y)
+          ((MvPolynomial.finSuccEquiv ℝ n) p) ≠ 0 := by
+        intro hz
+        apply hy
+        have := congrArg (fun q : Polynomial ℝ => q.coeff j) hz
+        simpa using this
+      simpa only [MvPolynomial.eval_eq_eval_mv_eval'] using
+        polynomial_ae_ne_zero (μ 0) _ hmap
+    have hm : MeasurableSet {w : ℝ × (Fin n → ℝ) |
+        MvPolynomial.eval (Fin.cons w.1 w.2) p ≠ 0} := by
+      apply MeasurableSet.compl
+      apply measurableSet_eq_fun _ measurable_const
+      apply p.continuous_eval.measurable.comp
+      apply measurable_pi_iff.mpr
+      intro i
+      refine Fin.cases ?_ (fun j => ?_) i
+      · exact measurable_fst
+      · exact (measurable_pi_apply j).comp measurable_snd
+    have hprod := (ae_prod_iff_ae_ae hm).mpr ((ae_ae_comm hm).mpr hiter)
+    have hpres := measurePreserving_piFinSuccAbove μ 0
+    have hback := hpres.quasiMeasurePreserving.ae hprod
+    simpa [MeasurableEquiv.piFinSuccAbove] using hback
+
+/-- The polynomial null-set theorem for an arbitrary finite coordinate type, via measure-
+preserving reindexing. -/
+theorem mvPolynomial_ae_ne_zero {ι : Type*} [Fintype ι] (μ : ι → Measure ℝ)
+    [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (p : MvPolynomial ι ℝ) (hp : p ≠ 0) :
+    ∀ᵐ x ∂Measure.pi μ, MvPolynomial.eval x p ≠ 0 := by
+  classical
+  let e := Fintype.equivFin ι
+  have hr : MvPolynomial.rename e p ≠ 0 := by
+    exact fun h => hp ((MvPolynomial.renameEquiv ℝ e).injective (by simpa using h))
+  have h := mvPolynomial_fin_ae_ne_zero _ (fun j => μ (e.symm j)) _ hr
+  have ht := (measurePreserving_piCongrLeft μ e.symm).symm.quasiMeasurePreserving.ae h
+  simpa [MvPolynomial.eval_rename, Function.comp_def, MeasurableEquiv.piCongrLeft] using ht
+
+/-- Independent nonzero coordinate scaling preserves every property valid for all finite laws
+with null singletons; neither identical laws nor densities are required. -/
+theorem scaled_draws_ae {ι : Type*} [Fintype ι] (μ : ι → Measure ℝ)
+    [∀ i, IsFiniteMeasure (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (a : ι → ℝ) (ha : ∀ i, a i ≠ 0) {P : (ι → ℝ) → Prop}
+    (hP : ∀ ν : ι → Measure ℝ, (∀ i, IsFiniteMeasure (ν i)) →
+      (∀ i, NullSingletonClass (ν i)) → ∀ᵐ d ∂Measure.pi ν, P d) :
+    ∀ᵐ d ∂Measure.pi μ, P (fun i => a i * d i) := by
+  let ν := fun i => (μ i).map (fun z => a i * z)
+  have hfinite (i : ι) : IsFiniteMeasure (ν i) := Measure.isFiniteMeasure_map _ _
+  have hnull (i : ι) : NullSingletonClass (ν i) := by
+    constructor
+    intro z
+    rw [show ν i = (μ i).map (fun x => a i * x) from rfl,
+      Measure.map_apply (by fun_prop) (measurableSet_singleton z)]
+    apply measure_mono_null (t := {z / a i}) _ (measure_singleton _)
+    intro x hx
+    change x = z / a i
+    change a i * x = z at hx
+    exact (eq_div_iff (ha i)).mpr (by simpa only [mul_comm] using hx)
+  have h := hP ν hfinite hnull
+  rw [← pi_map_pi (fun i => (show Measurable (fun z : ℝ => a i * z) by
+    fun_prop).aemeasurable)] at h
+  exact ae_of_ae_map (measurable_pi_iff.mpr
+    (fun i => measurable_const.mul (measurable_pi_apply i))).aemeasurable h
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Generic full rank of block-sum matrices
+
+Kreps I, Problem 16.8, pp. 433–434. Matrix entries are independently drawn;
+columns are grouped in nonempty disjoint fibers. Each minor determinant is a
+nonzero polynomial: assign one entry in each selected fiber to obtain the identity.
+The polynomial null-set theorem and a countable intersection prove simultaneously
+that every square minor has full Mathlib rank. The selected-fiber theorem also
+allows an unused outside block, needed for subtrees that omit some terminal states.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open MeasureTheory MeasureTheory.Measure
+
+open Classical in
+/-- The determinant polynomial of a selected minor after summing original matrix columns in
+prescribed blocks. -/
+noncomputable def blockMinorPolynomial {M N K J : Type*}
+    [Fintype N] [Fintype J] [DecidableEq J] (b : N → K) (r : J → M) (c : J → K) :
+    MvPolynomial (M × N) ℝ :=
+  Matrix.det (fun i j => ∑ k : N, if b k = c j then MvPolynomial.X (r i, k) else 0)
+
+open Classical in
+/-- Evaluating the determinant polynomial gives exactly the selected block-sum minor. -/
+theorem blockMinorPolynomial_eval {M N K J : Type*} [Fintype N] [Fintype J] [DecidableEq J]
+    (b : N → K) (r : J → M) (c : J → K) (x : M × N → ℝ) :
+    MvPolynomial.eval x (blockMinorPolynomial b r c) =
+      Matrix.det (fun i j => ∑ k : N, if b k = c j then x (r i, k) else 0) := by
+  refine ((MvPolynomial.eval x).map_det
+    (fun i j => ∑ k : N, if b k = c j then MvPolynomial.X (r i, k) else 0)).trans ?_
+  apply congrArg Matrix.det
+  ext i j
+  change MvPolynomial.eval x (∑ k : N,
+    if b k = c j then MvPolynomial.X (r i, k) else 0) = _
+  rw [_root_.map_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  split_ifs <;> simp
+
+open Classical in
+/-- One representative from each selected nonempty block yields an explicit identity-matrix
+evaluation, proving the determinant polynomial is nonzero. -/
+theorem blockMinorPolynomial_ne_zero {M N K J : Type*} [Fintype N] [Fintype J] [DecidableEq J]
+    (b : N → K) (r : J → M) (hr : Function.Injective r)
+    (c : J → K) (hc : Function.Injective c)
+    (hb : ∀ j, ∃ k, b k = c j) : blockMinorPolynomial b r c ≠ 0 := by
+  choose q hq using hb
+  let x : M × N → ℝ := fun w =>
+    if h : ∃ i, r i = w.1 then if w.2 = q h.choose then 1 else 0 else 0
+  have hx (i : J) (k : N) : x (r i, k) = if k = q i then 1 else 0 := by
+    have hi : ∃ j, r j = r i := ⟨i, rfl⟩
+    have he : hi.choose = i := hr hi.choose_spec
+    simp [x, hi, he]
+  have hm : (fun i j => ∑ k : N, if b k = c j then x (r i, k) else 0) =
+      (1 : Matrix J J ℝ) := by
+    ext i j
+    rw [Finset.sum_eq_single (q i)]
+    · simp [hx, hq, hc.eq_iff, Matrix.one_apply]
+    · intro k _ hk
+      simp [hx, hk]
+    · simp
+  intro hp
+  have hz := congrArg (MvPolynomial.eval x) hp
+  rw [blockMinorPolynomial_eval, hm, Matrix.det_one, map_zero] at hz
+  exact one_ne_zero hz
+
+open Classical in
+/-- Every specified block-sum minor has nonzero determinant almost surely under independent laws
+with null singletons. -/
+theorem block_minor_ae_nonsingular {M N K J : Type*}
+    [Fintype M] [Fintype N] [Fintype J] [DecidableEq J]
+    (μ : M × N → Measure ℝ) [∀ i, SigmaFinite (μ i)]
+    [∀ i, NullSingletonClass (μ i)]
+    (b : N → K) (r : J → M) (hr : Function.Injective r)
+    (c : J → K) (hc : Function.Injective c) (hb : ∀ j, ∃ k, b k = c j) :
+    ∀ᵐ x ∂Measure.pi μ,
+      Matrix.det (fun i j => ∑ k : N, if b k = c j then x (r i, k) else 0) ≠ 0 := by
+  simpa only [blockMinorPolynomial_eval] using
+    mvPolynomial_ae_ne_zero μ _ (blockMinorPolynomial_ne_zero b r hr c hc hb)
+
+open Classical in
+/-- Problem 16.8 mathematical fact, pp. 433–434: all square submatrices have full Mathlib matrix
+rank simultaneously almost surely, including arbitrary finite labels and nonempty blocks. -/
+theorem block_minors_ae_full_rank {M N K : Type*}
+    [Fintype M] [Fintype N] [Finite K]
+    (μ : M × N → Measure ℝ) [∀ i, SigmaFinite (μ i)]
+    [∀ i, NullSingletonClass (μ i)] (b : N → K) (hb : Function.Surjective b) :
+    ∀ᵐ x ∂Measure.pi μ, ∀ j : ℕ, ∀ r : Fin j ↪ M, ∀ c : Fin j ↪ K,
+      Matrix.rank (fun i l => ∑ k : N, if b k = c l then x (r i, k) else 0) = j := by
+  classical
+  let := Fintype.ofFinite K
+  apply ae_all_iff.mpr
+  intro j
+  apply ae_all_iff.mpr
+  intro r
+  apply ae_all_iff.mpr
+  intro c
+  filter_upwards [block_minor_ae_nonsingular μ b r r.injective c c.injective
+    (fun l => hb (c l))] with x hx
+  simpa using Matrix.rank_of_det_ne_zero hx
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Local rank and dynamic completeness for terminal dividends
+
+Kreps I, Problem 16.8, p. 434. Securities trade at every nonterminal node and
+pay only at maturity. Unweighted subtree sums give viable quotes at unit state
+prices. Nonsingular selected successor matrices force equal pricing weights
+between every parent and child. Tree induction and the existing annihilator
+criterion prove full dynamic completeness, even with fewer securities than
+terminal states. The security restrictions and the necessary count bound from
+Proposition 16.13 are checked against the existing definitions.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Matrix
+
+open Classical in
+/-- All securities trade before maturity, pay the given terminal dividends, and have quotes
+equal to unweighted sums of descendant terminal dividends. -/
+noncomputable def terminalDividendMarket {N S : Type*} [Fintype N]
+    (T : EventTree N) (d : S × TerminalState T → ℝ) : Securities N S where
+  predecessor := T.predecessor
+  trades n _ := ¬ Terminal T n
+  dividend n s := if h : Terminal T n then d (s, ⟨n, h⟩) else 0
+  price n s := if Terminal T n then 0 else terminalSum T (fun t => d (s, t)) n
+
+/-- The all-ones vector prices every legitimate transfer of the constructed market. -/
+theorem terminalDividendMarket_pricing {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (d : S × TerminalState T → ℝ) :
+    (fun _ => (1 : ℝ)) ∈ PricingVectors (transferSpace (terminalDividendMarket T d)) := by
+  classical
+  apply presentValue_pricing T _ rfl (fun _ => zero_lt_one)
+  intro n s hn
+  change ¬ Terminal T n at hn
+  rw [presentValuePrice, futureDividendValue_terminal T _
+    (fun m hm s => by simp [terminalDividendMarket, hm]) _ hn s]
+  simp only [terminalDividendMarket, ite_eq_right hn, one_mul, div_one]
+  congr 1
+  funext t
+  simp [t.property]
+
+/-- Every pricing vector equates each quoted subtree value to its state-price-weighted terminal
+dividends. -/
+theorem terminalDividendMarket_weighted_value {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (d : S × TerminalState T → ℝ) {σ : N → ℝ}
+    (hσ : σ ∈ PricingVectors (transferSpace (terminalDividendMarket T d))) (n : N) (s : S) :
+    σ n * terminalSum T (fun t => d (s, t)) n =
+      terminalSum T (fun t => σ t.val * d (s, t)) n := by
+  classical
+  by_cases hn : Terminal T n
+  · rw [terminalSum_at_terminal T _ ⟨n, hn⟩, terminalSum_at_terminal T _ ⟨n, hn⟩]
+  · have he := lemma_16_11a_formula T (terminalDividendMarket T d) rfl hσ
+      (s := s) hn
+    rw [presentValuePrice, futureDividendValue_terminal T _
+      (fun m hm s => by simp [terminalDividendMarket, hm]) _ hn s] at he
+    have he' := (eq_div_iff (hσ.1 n).ne').mp he
+    have hd (t : TerminalState T) : (terminalDividendMarket T d).dividend t.val s =
+        d (s, t) := by simp [terminalDividendMarket, t.property]
+    simp only [hd] at he'
+    simpa only [terminalDividendMarket, ite_eq_right hn, mul_comm] using he'
+
+open Classical in
+/-- Nonsingular selected successor-payoff matrices force all pricing vectors to be proportional
+and therefore give full transfer-space completeness. -/
+theorem terminalDividendMarket_complete {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (d : S × TerminalState T → ℝ)
+    (hrank : ∀ n, ¬ Terminal T n → ∃ r : ImmediateSuccessor T n ↪ S,
+      Matrix.det (fun i j => terminalSum T (fun t => d (r i, t)) j.val) ≠ 0) :
+    Module.finrank ℝ (transferSpace (terminalDividendMarket T d)) = Fintype.card N - 1 := by
+  classical
+  apply complete_of_pricing_proportional (terminalDividendMarket_pricing T d) T.root
+  intro σ hσ
+  have hstep {n : N} (hn : ¬ Terminal T n) (j : ImmediateSuccessor T n) : σ j.val = σ n := by
+    obtain ⟨r, hr⟩ := hrank n hn
+    let M : Matrix (ImmediateSuccessor T n) (ImmediateSuccessor T n) ℝ :=
+      fun i j => terminalSum T (fun t => d (r i, t)) j.val
+    have hz : M *ᵥ (fun j => σ j.val - σ n) = 0 := by
+      funext i
+      have he := terminalSum_successors T (fun t => σ t.val * d (r i, t)) hn
+      simp_rw [← terminalDividendMarket_weighted_value T d hσ] at he
+      rw [← terminalSum_successors T (fun t => d (r i, t)) hn, Finset.mul_sum] at he
+      change (∑ j, M i j * (σ j.val - σ n)) = 0
+      simp only [mul_sub, Finset.sum_sub_distrib]
+      have he' : (∑ j, M i j * σ j.val) = ∑ j, M i j * σ n := by
+        simpa [M, mul_comm] using he
+      exact sub_eq_zero.mpr he'
+    have hinj := Matrix.mulVec_injective_of_isUnit (Matrix.isUnit_iff_isUnit_det _ |>.mpr
+      (isUnit_iff_ne_zero.mpr hr))
+    have hv : (fun j : ImmediateSuccessor T n => σ j.val - σ n) = 0 :=
+      hinj (hz.trans (Matrix.mulVec_zero M).symm)
+    exact sub_eq_zero.mp (congrFun hv j)
+  have he (n : N) : σ n = σ T.root := by
+    induction n using (measure T.date).wf.induction with
+    | h n ih =>
+      cases hp : T.predecessor n with
+      | none => rw [T.root_unique n hp]
+      | some p =>
+        have hnt : ¬ Terminal T p := fun h => h n
+          ((strictDescendant_step T hp p).mpr (self_mem_ancestry T p))
+        exact (hstep hnt ⟨n, hp⟩).trans (ih p (T.earlier n p hp))
+  funext n
+  simpa using he n
+
+/-- Nonnegative terminal dividends satisfy Assumption 16.5 on a nontrivial horizon, with earlier
+trading before each nonzero payout. -/
+theorem terminalDividendMarket_bookSecurities {N S : Type*} [Fintype N]
+    (T : EventTree N) (d : S × TerminalState T → ℝ)
+    (hd : ∀ i, 0 ≤ d i) (hr : ¬ Terminal T T.root) :
+    BookSecurities T (terminalDividendMarket T d) := by
+  classical
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    by_cases hn : Terminal T n <;> simp [terminalDividendMarket, hn, hd]
+  · intro n s hn
+    change ¬ Terminal T n at hn
+    simpa only [Terminal, not_forall, Classical.not_not] using hn
+  · intro n s hn
+    have ht : Terminal T n := by
+      by_contra ht
+      simp [terminalDividendMarket, ht] at hn
+    exact ⟨T.root, ⟨root_mem_ancestry T n, fun he => hr (he.symm ▸ ht)⟩, hr⟩
+
+open Classical in
+/-- The source security-count condition at preterminal contingencies extends automatically to
+terminal nodes, whose successor type is empty. -/
+theorem successor_count_bound_of_nonterminal {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N)
+    (h : ∀ n, ¬ Terminal T n → Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S) :
+    ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S := by
+  intro n
+  by_cases hn : Terminal T n
+  · have : IsEmpty (ImmediateSuccessor T n) := ⟨fun j => hn j.val
+      ((strictDescendant_step T j.property n).mpr (self_mem_ancestry T n))⟩
+    simp
+  · exact h n hn
+
+open Classical in
+/-- Proposition 16.13 implies the necessary total-security bound, showing that the bound in
+Problem 16.8 is sharp for generic sufficiency. -/
+theorem complete_market_security_count {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (A : Securities N S) (ht : A.predecessor = T.predecessor)
+    (hv : Viable A) (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (n : N) :
+    Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S := by
+  exact (nondefunct_security_bound T A ht hv hd n).trans
+    (Fintype.card_le_of_injective _ Subtype.val_injective)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Generic financial-market implementation of Walrasian allocations
+
+Kreps I, Problem 16.8, pp. 433–434. Terminal states are partitioned by immediate
+successor subtrees, with an explicit outside block. All selected successor
+matrices have full rank simultaneously almost surely when the number of securities
+meets the source bound. Completeness and unit state prices feed directly into
+the existing Walrasian-to-EPPPE theorem, proving global optimality and clearing.
+
+Product measures express independence. General laws need not be identical or
+absolutely continuous; the literal i.i.d. absolutely continuous nonnegative law
+and uniform-[0,1] wrappers are supplied. Strictly positive dividends are derived
+almost surely, including exclusion of the uniform law's zero endpoint.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open MeasureTheory MeasureTheory.Measure
+
+open Classical in
+/-- Assign a terminal state to its unique immediate-successor subtree, or to the outside block
+when it is not below the node. -/
+noncomputable def terminalBranch {N : Type*} (T : EventTree N) (n : N)
+    (t : TerminalState T) : Option (ImmediateSuccessor T n) :=
+  if h : StrictDescendant T n t.val then
+    some ⟨(first_successor_unique T h).choose, (first_successor_unique T h).choose_spec.1.1⟩
+  else none
+
+/-- A terminal state is in a successor block exactly when that successor is its ancestor. -/
+theorem terminalBranch_eq_some {N : Type*} (T : EventTree N) (n : N)
+    (t : TerminalState T) (j : ImmediateSuccessor T n) :
+    terminalBranch T n t = some j ↔ j.val ∈ ancestry T t.val := by
+  classical
+  by_cases hn : StrictDescendant T n t.val
+  · have hq := (first_successor_unique T hn).choose_spec
+    simp only [terminalBranch, dite_eq_left hn, Option.some.injEq, Subtype.ext_iff]
+    constructor
+    · intro he
+      simpa only [← he] using hq.1.2
+    · intro hj
+      exact (hq.2 j.val ⟨j.property, hj⟩).symm
+  · simp only [terminalBranch, dite_eq_right hn, reduceCtorEq, false_iff]
+    intro hj
+    apply hn
+    refine ⟨ancestry_trans T
+      ((strictDescendant_step T j.property n).mpr (self_mem_ancestry T n)).1 hj, ?_⟩
+    intro he
+    rw [← he] at hj
+    exact not_mem_predecessor_ancestry T j.property hj
+
+/-- Every immediate-successor block contains at least one terminal state. -/
+theorem terminalBranch_nonempty {N : Type*} [Finite N] (T : EventTree N) (n : N)
+    (j : ImmediateSuccessor T n) : ∃ t, terminalBranch T n t = some j := by
+  let := Fintype.ofFinite N
+  obtain ⟨t, ht⟩ := terminal_descendant T j.val
+  exact ⟨t, (terminalBranch_eq_some T n t j).mpr ht⟩
+
+open Classical in
+/-- Independent random terminal dividends give nonsingular selected successor matrices at every
+node simultaneously almost surely. -/
+theorem terminalDividendMarket_ae_rank {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (μ : S × TerminalState T → Measure ℝ)
+    [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S) :
+    ∀ᵐ d ∂Measure.pi μ, ∀ n, ∃ r : ImmediateSuccessor T n ↪ S,
+      Matrix.det (fun i j => terminalSum T (fun t => d (r i, t)) j.val) ≠ 0 := by
+  classical
+  apply ae_all_iff.mpr
+  intro n
+  obtain ⟨r⟩ := Function.Embedding.nonempty_of_card_le (hc n)
+  have h := block_minor_ae_nonsingular μ (terminalBranch T n) r r.injective
+    (fun j => some j) (Option.some_injective _) (terminalBranch_nonempty T n)
+  filter_upwards [h] with d hd
+  refine ⟨r, ?_⟩
+  simpa only [terminalSum, terminalBranch_eq_some] using hd
+
+open Classical in
+/-- The source count bound implies actual dynamic transfer-space completeness almost surely;
+full terminal spanning is not assumed. -/
+theorem terminalDividendMarket_ae_complete {N S : Type*} [Fintype N] [Fintype S]
+    (T : EventTree N) (μ : S × TerminalState T → Measure ℝ)
+    [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S) :
+    ∀ᵐ d ∂Measure.pi μ,
+      Module.finrank ℝ (transferSpace (terminalDividendMarket T d)) = Fintype.card N - 1 := by
+  filter_upwards [terminalDividendMarket_ae_rank T μ hc] with d hd
+  exact terminalDividendMarket_complete T d (fun n _ => hd n)
+
+open Classical in
+/-- Problem 16.8, p. 434: construct a financial EPPPE implementing the specified Walrasian
+allocation almost surely, using the existing global-optimality and clearing theorem. -/
+theorem problem_16_8_financial {N S H K : Type*}
+    [Fintype N] [Fintype S] [Fintype H] [Fintype K] [Nonempty H]
+    (T : EventTree N) (μ : S × TerminalState T → Measure ℝ)
+    [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ} {p : N → K → ℝ}
+    (he : WalrasianExchange u e p x) (hl : ∀ h, BundleLNS (u h)) :
+    ∀ᵐ d ∂Measure.pi μ, ∃ y, EPPPE (terminalDividendMarket T d) u e p x y := by
+  let : Nonempty N := ⟨T.root⟩
+  filter_upwards [terminalDividendMarket_ae_complete T μ hc] with d hd
+  apply walrasian_to_epppe (terminalDividendMarket_pricing T d) hd he.price_nonnegative
+    (by simpa only [one_mul] using he) hl
+
+/-- Independent nonnegative draws with null singletons are simultaneously strictly positive
+almost surely. -/
+theorem independent_draws_ae_positive {ι : Type*} [Fintype ι]
+    (μ : ι → Measure ℝ) [∀ i, SigmaFinite (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (hμ : ∀ i, ∀ᵐ x ∂μ i, 0 ≤ x) : ∀ᵐ d ∂Measure.pi μ, ∀ i, 0 < d i := by
+  apply ae_all_iff.mpr
+  intro i
+  apply tendsto_eval_ae_ae.eventually
+  filter_upwards [hμ i, (μ i).ae_ne 0] with x hx hne
+  exact lt_of_le_of_ne hx (Ne.symm hne)
+
+open Classical in
+/-- Problem 16.8 with the literal i.i.d. absolutely continuous law on nonnegative dividends:
+positivity, Assumption 16.5 and full equilibrium implementation all hold almost surely. -/
+theorem problem_16_8_iid {N S H K : Type*}
+    [Fintype N] [Fintype S] [Fintype H] [Fintype K] [Nonempty H]
+    (T : EventTree N) (ν : Measure ℝ) [IsProbabilityMeasure ν]
+    (hac : ν ≪ volume) (hν : ∀ᵐ z ∂ν, 0 ≤ z) (ht : ¬ Terminal T T.root)
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ} {p : N → K → ℝ}
+    (he : WalrasianExchange u e p x) (hl : ∀ h, BundleLNS (u h)) :
+    ∀ᵐ d ∂Measure.pi (fun _ : S × TerminalState T => ν),
+      (∀ i, 0 < d i) ∧ BookSecurities T (terminalDividendMarket T d) ∧
+      ∃ y, EPPPE (terminalDividendMarket T d) u e p x y := by
+  have : NullSingletonClass ν := ⟨fun z => hac (measure_singleton z)⟩
+  filter_upwards [independent_draws_ae_positive (fun _ : S × TerminalState T => ν)
+    (fun _ => hν), problem_16_8_financial T (fun _ => ν) hc he hl] with d hd hE
+  exact ⟨hd, terminalDividendMarket_bookSecurities T d (fun i => (hd i).le) ht, hE⟩
+
+open Classical in
+/-- The literal independent uniform-[0,1] specialization, with total probability one and the
+zero endpoint handled explicitly. -/
+theorem problem_16_8_uniform {N S H K : Type*}
+    [Fintype N] [Fintype S] [Fintype H] [Fintype K] [Nonempty H]
+    (T : EventTree N) (ht : ¬ Terminal T T.root)
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ} {p : N → K → ℝ}
+    (he : WalrasianExchange u e p x) (hl : ∀ h, BundleLNS (u h)) :
+    ∀ᵐ d ∂Measure.pi (fun _ : S × TerminalState T =>
+      volume.restrict (Set.Icc (0 : ℝ) 1)),
+      (∀ i, 0 < d i) ∧ BookSecurities T (terminalDividendMarket T d) ∧
+      ∃ y, EPPPE (terminalDividendMarket T d) u e p x y := by
+  have : IsProbabilityMeasure (volume.restrict (Set.Icc (0 : ℝ) 1)) :=
+    ⟨by simp [Real.volume_Icc]⟩
+  exact problem_16_8_iid T _ (Measure.restrict_le_self.absolutelyContinuous)
+    ((ae_restrict_mem measurableSet_Icc).mono fun _ hz => hz.1) ht hc he hl
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Changing the monetary unit at each contingency
+
+Kreps I, Problem 16.8, p. 434, and the normalization discussion on p. 419.
+Dividing quotes and dividends by positive node factors divides actual transfers
+by those factors and transforms pricing vectors reciprocally. The existing
+proportional-pricing criterion proves completeness is preserved. These identities
+retain the original securities, legitimate portfolios and transfer-space model.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Matrix
+
+/-- Change the monetary unit at each node by dividing both quotes and dividends by the same
+factor. -/
+noncomputable def securityCurrencyChange {N S : Type*} (A : Securities N S) (a : N → ℝ) :
+    Securities N S :=
+  { A with price := fun n s => A.price n s / a n,
+           dividend := fun n s => A.dividend n s / a n }
+
+/-- A currency change divides each actual portfolio cash flow by that node's factor. -/
+theorem securityCurrencyChange_transfer {N S : Type*} [Fintype S]
+    (A : Securities N S) (a : N → ℝ) (y : N → S → ℝ) (n : N) :
+    transfer (securityCurrencyChange A a) y n = transfer A y n / a n := by
+  simp only [transfer, securityCurrencyChange, inherited, Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro s _
+  ring
+
+/-- Positive currency changes transform pricing vectors by the exact reciprocal factors. -/
+theorem securityCurrencyChange_pricing {N S : Type*} [Fintype N] [Fintype S]
+    (A : Securities N S) (a : N → ℝ) (ha : ∀ n, 0 < a n) (σ : N → ℝ) :
+    σ ∈ PricingVectors (transferSpace (securityCurrencyChange A a)) ↔
+      (fun n => σ n / a n) ∈ PricingVectors (transferSpace A) := by
+  have hpos : (∀ n, 0 < σ n) ↔ ∀ n, 0 < σ n / a n := by
+    simp only [div_pos_iff_of_pos_right (ha _)]
+  have hdot (y : N → S → ℝ) :
+      σ ⬝ᵥ transfer (securityCurrencyChange A a) y =
+        (fun n => σ n / a n) ⬝ᵥ transfer A y := by
+    simp only [dotProduct, securityCurrencyChange_transfer]
+    apply Finset.sum_congr rfl
+    intro n _
+    ring
+  constructor
+  · intro h
+    refine ⟨hpos.mp h.1, ?_⟩
+    intro z hz
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace A z).mp hz
+    rw [← hdot]
+    exact h.2 _ ((mem_transferSpace _ _).mpr ⟨y, hy, rfl⟩)
+  · intro h
+    refine ⟨hpos.mpr h.1, ?_⟩
+    intro z hz
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace _ z).mp hz
+    rw [hdot]
+    exact h.2 _ ((mem_transferSpace _ _).mpr ⟨y, hy, rfl⟩)
+
+/-- A positive currency change preserves completeness and replaces unit state prices by the
+given positive factors. -/
+theorem securityCurrencyChange_complete {N S : Type*} [Fintype N] [Fintype S]
+    (A : Securities N S) (a : N → ℝ) (ha : ∀ n, 0 < a n)
+    (hπ : (fun _ => (1 : ℝ)) ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (root : N) :
+    a ∈ PricingVectors (transferSpace (securityCurrencyChange A a)) ∧
+    Module.finrank ℝ (transferSpace (securityCurrencyChange A a)) = Fintype.card N - 1 := by
+  have hpa : a ∈ PricingVectors (transferSpace (securityCurrencyChange A a)) := by
+    apply (securityCurrencyChange_pricing A a ha a).mpr
+    simpa only [div_self (ha _).ne'] using hπ
+  refine ⟨hpa, complete_of_pricing_proportional hpa root ?_⟩
+  intro σ hσ
+  have he := complete_pricing_proportional hπ
+    ((securityCurrencyChange_pricing A a ha σ).mp hσ) hd root
+  funext n
+  have hn := congrFun he n
+  simp only [Pi.smul_apply, smul_eq_mul, div_one, mul_one] at hn
+  exact (div_eq_iff (ha n).ne').mp hn
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Generic implementation with real dividends
+
+Kreps I, Problem 16.8, p. 434. For each fixed Walrasian equilibrium, positive
+contingent wheat prices weight the random terminal dividends. Independence and
+null singletons survive this scaling. A currency change gives the original real
+dividends and the correct state prices; spot wheat prices are normalized to one.
+The existing RealEPPPE bridge supplies all budgets, global optima and clearing.
+
+The exceptional null set may depend on the fixed equilibrium prices. There is
+no interchange of an uncountable price quantifier with almost-sure validity and
+no assertion of completeness at every viable quote vector. The primitive wheat
+consumer wrapper derives positive prices rather than assuming them.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open MeasureTheory MeasureTheory.Measure
+
+open Classical in
+/-- Problem 16.8 real-dividend question: each fixed Walrasian equilibrium with positive
+contingent wheat prices is implemented almost surely at unit wheat spot prices, using
+weighted terminal draws and a currency change. -/
+theorem problem_16_8_real {N S H K : Type*}
+    [Fintype N] [Fintype S] [Fintype H] [Fintype K] [Nonempty H]
+    (T : EventTree N) (μ : S × TerminalState T → Measure ℝ)
+    [∀ i, IsFiniteMeasure (μ i)] [∀ i, NullSingletonClass (μ i)]
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ} {p : N → K → ℝ} (w : K)
+    (he : WalrasianExchange u e p x) (hl : ∀ h, BundleLNS (u h))
+    (hw : ∀ n, 0 < p n w) :
+    ∀ᵐ d ∂Measure.pi μ, ∃ q y, RealEPPPE (reprice (terminalDividendMarket T d) q)
+      w u e (fun n k => p n k / p n w) x y := by
+  classical
+  let : Nonempty N := ⟨T.root⟩
+  have hgeneric := scaled_draws_ae μ (fun i => p i.2.val w) (fun i => (hw i.2.val).ne')
+    (fun ν hf hn => terminalDividendMarket_ae_complete T ν hc)
+  filter_upwards [hgeneric] with d hd
+  let A := terminalDividendMarket T (fun i => p i.2.val w * d i)
+  let B := securityCurrencyChange A (fun n => p n w)
+  have hB := securityCurrencyChange_complete A (fun n => p n w) hw
+    (terminalDividendMarket_pricing T _) hd T.root
+  have hp : (fun n k => p n w * (p n k / p n w)) = p := by
+    funext n k
+    exact mul_div_cancel₀ _ (hw n).ne'
+  obtain ⟨y, hy⟩ := walrasian_to_epppe hB.1 hB.2
+    (fun n k => div_nonneg (he.price_nonnegative n k) (hw n).le)
+    (by rw [hp]; exact he) hl
+  have hmarket : B = reprice (terminalDividendMarket T d) B.price := by
+    dsimp [B, A, securityCurrencyChange, reprice, terminalDividendMarket]
+    congr 1
+    funext n s
+    by_cases hn : Terminal T n
+    · simp [hn, (hw n).ne']
+    · simp [hn]
+  refine ⟨B.price, y, (realEPPPE_iff _ _ _ _ _ _ _).mpr ⟨?_, ?_⟩⟩
+  · intro n
+    exact div_self (hw n).ne'
+  · rw [← hmarket]
+    exact hy
+
+open Classical in
+/-- The i.i.d. absolutely continuous real-dividend wrapper derives positive wheat prices from
+the existing primitive consumer assumptions. -/
+theorem problem_16_8_real_iid {N S H K : Type*}
+    [Fintype N] [Fintype S] [Fintype H] [Fintype K] [Nonempty H]
+    (T : EventTree (Option N)) (ν : Measure ℝ) [IsProbabilityMeasure ν]
+    (hac : ν ≪ volume)
+    (hc : ∀ n, Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card S)
+    {u : H → (Option N → K → ℝ) → ℝ} {e x : H → Option N → K → ℝ}
+    {p : Option N → K → ℝ} (w : K) (hu : WheatRegularConsumers w u)
+    (he : WalrasianExchange u e p x) :
+    ∀ᵐ d ∂Measure.pi (fun _ : S × TerminalState T => ν), ∃ q y,
+      RealEPPPE (reprice (terminalDividendMarket T d) q) w u e
+        (fun n k => p n k / p n w) x y := by
+  have : NullSingletonClass ν := ⟨fun z => hac (measure_singleton z)⟩
+  apply problem_16_8_real T (fun _ => ν) ?_ w he (fun h => (hu.1 h).2.2)
+    (walrasian_wheat_positive he hu.2)
+  intro n
+  convert hc n using 1
+  congr! 8
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -10512,3 +11233,34 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.problem_16_9c
 #print axioms Kreps.TimeAndUncertainty.seven_different_allocation
 #print axioms Kreps.TimeAndUncertainty.seven_epppe_log_optimal
+#print axioms Kreps.TimeAndUncertainty.polynomial_ae_ne_zero
+#print axioms Kreps.TimeAndUncertainty.mvPolynomial_fin_ae_ne_zero
+#print axioms Kreps.TimeAndUncertainty.mvPolynomial_ae_ne_zero
+#print axioms Kreps.TimeAndUncertainty.scaled_draws_ae
+#print axioms Kreps.TimeAndUncertainty.blockMinorPolynomial
+#print axioms Kreps.TimeAndUncertainty.blockMinorPolynomial_eval
+#print axioms Kreps.TimeAndUncertainty.blockMinorPolynomial_ne_zero
+#print axioms Kreps.TimeAndUncertainty.block_minor_ae_nonsingular
+#print axioms Kreps.TimeAndUncertainty.block_minors_ae_full_rank
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_pricing
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_weighted_value
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_complete
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.successor_count_bound_of_nonterminal
+#print axioms Kreps.TimeAndUncertainty.complete_market_security_count
+#print axioms Kreps.TimeAndUncertainty.terminalBranch
+#print axioms Kreps.TimeAndUncertainty.terminalBranch_eq_some
+#print axioms Kreps.TimeAndUncertainty.terminalBranch_nonempty
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_ae_rank
+#print axioms Kreps.TimeAndUncertainty.terminalDividendMarket_ae_complete
+#print axioms Kreps.TimeAndUncertainty.problem_16_8_financial
+#print axioms Kreps.TimeAndUncertainty.independent_draws_ae_positive
+#print axioms Kreps.TimeAndUncertainty.problem_16_8_iid
+#print axioms Kreps.TimeAndUncertainty.problem_16_8_uniform
+#print axioms Kreps.TimeAndUncertainty.securityCurrencyChange
+#print axioms Kreps.TimeAndUncertainty.securityCurrencyChange_transfer
+#print axioms Kreps.TimeAndUncertainty.securityCurrencyChange_pricing
+#print axioms Kreps.TimeAndUncertainty.securityCurrencyChange_complete
+#print axioms Kreps.TimeAndUncertainty.problem_16_8_real
+#print axioms Kreps.TimeAndUncertainty.problem_16_8_real_iid

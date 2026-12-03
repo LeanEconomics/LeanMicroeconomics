@@ -60,7 +60,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.5, p. 433 | COMPLETE: full Lemma 16.11, `transfer_presentValue_identity`, and the buy-and-hold proof of the converse and price-positivity criterion. |
 | 16.6, p. 433 | COMPLETE: `problem_16_6_rolling` uses legitimate local unit transfers and a derived root-to-node spanning argument. `problem_16_6_state` derives proportionality of all positive pricing vectors from actual viable security prices and uses the proved annihilator characterization. `problem_16_6_information` specializes to the exact original finite information structure. |
 | 16.7, p. 433 | COMPLETE: `local_dividend_unit_claim` constructs legitimate portfolios from the basis derived from cardinality and linear independence of immediate-successor dividend vectors. Positive state prices force negative purchase costs; `problem_16_7` chains the actual edge transfers and proves completeness at every viable price system. |
-| 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |
+| 16.8, pp. 433–434 | COMPLETE: `block_minors_ae_full_rank` proves the optional mathematical fact, with all minors simultaneously and actual Mathlib rank. `problem_16_8_iid` and `problem_16_8_uniform` prove the literal financial conclusion, positive dividends and Assumption 16.5. Local successor rank, viability and full transfer-space completeness are derived. `complete_market_security_count` gives the Proposition 16.13 comparison. `problem_16_8_real` and `problem_16_8_real_iid` implement each fixed Walrasian equilibrium with real dividends and wheat normalization; the latter derives positive wheat prices from the existing primitive consumer assumptions. |
 | 16.9(a–d), pp. 434–435 | COMPLETE with logarithmic domain and price normalization explicit: the literal seven-node economy has the unique Walrasian allocation (1,4,4,9,9,9,9) per consumer and prices proportional to (1,1/8,1/8,1/36,1/36,1/36,1/36). The two financial price vectors have explicit full EPPPE certificates, including all portfolios and global optimality; part (d) is incomplete and supports a different allocation. Part (c) is proved in the existing RealEPPPE model. All securities satisfy 16.5 and all three quote systems are viable. Exact utility-order bridges preserve the book’s expected-log preferences and handle nonnegative boundary alternatives. |
 | 16.10, p. 435 | COMPLETE with positive terminal payments explicit: `problem_16_10` proves dimension N−1 for the exact primary security plus calls at all nonmaximal strikes. Increasing enumeration is derived from distinct dividends, so no sorted-label premise remains. The payoff matrix is nonsingular; actual terminal replication yields proportional pricing vectors and full event-tree completeness. `callOptionMarket_viable_quotes` and `callOptionMarket_bookSecurities` provide viability and 16.5 witnesses. A separate viable two-state example with primary dividends (0,1) satisfies 16.5 but is incomplete, documenting why zero payment cannot be added to the result. |
 | 16.11, pp. 435–436 | COMPLETE with full support and all-nonterminal trading explicit: viability iff martingale probabilities, and uniqueness iff completeness under viability; uniqueness alone implies viability and completeness. Original-state information-cell wrappers derive cell masses and next-date conditioning from the primitive partitions. Mathlib PMF preserves all weights and has full support. Bond-only and bond-plus-Arrow examples verify incomplete and complete viable cases. A free Arrow claim satisfies the equations under probabilities (0,1) but is an arbitrage, proving the full-support qualification necessary. |
@@ -327,3 +327,50 @@ there is identical. Every nonnegative boundary bundle has utility zero, while
 the constructed interior allocations have positive utility. Consequently the
 proof handles all existing-model alternatives and explicitly implies optimality
 for the source logarithmic problem. No regularity assertion at log(0) is made.
+
+## Generic random terminal dividends
+
+Problem 16.8 was checked against pp. 433–434, including the displayed weak
+inequalities J ≤ min(M,K) and L ≥ the number of immediate successors. Its optional
+mathematical fact is proved rather than assumed. `mvPolynomial_ae_ne_zero` uses
+finite univariate roots, induction in the number of variables, Fubini, and
+measure-preserving finite-product decompositions. A selected block-minor
+polynomial is nonzero because one coordinate in each selected fiber can be set
+to produce the identity matrix. `block_minors_ae_full_rank` concludes actual
+Mathlib matrix rank for every square minor simultaneously, on one probability-one
+event. Finite labels and arbitrary nonempty fibers include the printed contiguous
+column partition. The empty minor also has determinant one and rank zero.
+
+`terminalBranch` partitions terminal states into successor subtrees, retaining
+an outside block for leaves not below the current node. Every selected successor
+block is nonempty. The source security-count condition permits selection of one
+security per immediate successor. Generic local nonsingularity forces every
+pricing vector to have equal parent/child weights at the constructed quotes;
+tree induction gives proportionality and the existing annihilator theorem gives
+full transfer-space dimension. No full terminal-spanning assumption is imposed.
+Unit state prices price actual legitimate portfolios and imply economic viability.
+The existing Walrasian-to-EPPPE theorem supplies portfolios, global consumer
+optimality, all contingency budgets and clearing, with spot prices equal to the
+given all-at-once prices.
+
+Product measures represent the independent draws. The general foundation works
+for nonidentical sigma-finite real laws with null singletons. The economic wrappers
+include the literal i.i.d. absolutely continuous law on the nonnegative reals and
+the uniform probability measure on [0,1]. Strict positivity is proved almost
+surely, and the constructed market satisfies Assumption 16.5 on a nontrivial
+horizon. Local nonsatiation is explicit in the financial implementation theorem,
+as in the existing reverse-equilibrium theorem and the chapter's maintained
+consumer assumptions. Terminal nodes have zero immediate successors, so extending
+the count condition to all nodes adds no restriction. Proposition 16.13 proves
+the same count bound necessary; Problem 16.8 proves its generic sufficiency.
+
+For real dividends, fix a Walrasian equilibrium with positive contingent wheat
+prices. Multiply each terminal dividend draw by its contingent wheat price.
+Independent nonzero scaling preserves null singletons and generic completeness.
+An exact currency change then divides cash flows at each node by its wheat price,
+restoring the original real dividends. State prices are contingent wheat prices;
+spot prices are commodity/wheat price ratios. `problem_16_8_real_iid` derives
+strict wheat prices from `WheatRegularConsumers` using the existing theorem.
+The exceptional null set may depend on the fixed equilibrium prices. These
+results assert neither simultaneous implementation at every price vector nor
+completeness at every viable quote vector for a particular dividend draw.

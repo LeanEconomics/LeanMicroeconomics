@@ -180,3 +180,17 @@ distribution independence. A broader functional-equation search and review of
 weaker regularity assumptions are needed before any upstream proposal. The weighted
 income-product proof uses Mathlib's existing AM–GM inequality and equality criterion;
 those results are reused, not claimed as new. No upstream submission has been made.
+
+Chapter 16 proves that a nonzero real multivariate polynomial has a null zero set
+under a finite product of sigma-finite laws with null singletons. See
+[PolynomialNull](Volume1/16_TimeAndUncertainty/TimeAndUncertainty/PolynomialNull.lean)
+and [GenericMatrixRank](Volume1/16_TimeAndUncertainty/TimeAndUncertainty/GenericMatrixRank.lean).
+The pinned Mathlib revision `5ed2965256430c3649e86755f9576b54eca72435` was searched
+for polynomial zero-set, measure and analytic-function results. The proof uses
+`Polynomial.finite_setOfPred_isRoot`, `MvPolynomial.finSuccEquiv`,
+`MvPolynomial.continuous_eval`, product-measure Fubini and measure-preserving
+finite-product reindexing. No existing multivariate polynomial null-set theorem
+was located in that search. The block-minor application provides an explicit
+identity-matrix evaluation and simultaneous almost-sure full rank. An upstream
+review should check broader existing zero-set APIs and the appropriate generality
+and namespace; this is a reuse candidate, not a novelty claim or submission.
