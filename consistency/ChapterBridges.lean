@@ -677,4 +677,30 @@ theorem contingent_production_welfare_agrees {H F : Type*}
       EfficiencyAndCore.ParetoEfficient (welfareEconomy E) x := Iff.rfl
 
 
+/-- Production aggregation uses precisely the Chapter 3 consumer optimizer. -/
+theorem production_household_demand_agrees {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} {E : GeneralEquilibrium.Economy H F k}
+    (hE : GeneralEquilibrium.ProductionAggregationHyp E)
+    (p : ConsumerDemand.PositivePrices k) (h : H) :
+    GeneralEquilibrium.householdChoice E p.val h = Subtype.val ''
+      ConsumerDemand.MarshallianDemand (fun x => E.utility h x.val) p
+        (GeneralEquilibrium.householdIncome hE p h) :=
+  GeneralEquilibrium.householdChoice_eq_image hE p h
+
+/-- Chapter 14's production recession condition is the existing Chapter 9 condition. -/
+theorem production_recession_agrees {k : ℕ} (Z : Set (Fin k → ℝ)) :
+    GeneralEquilibrium.Production.RecessionProperty Z ↔
+      CompetitiveFirms.RecessionProperty Z := Iff.rfl
+
+/-- The production aggregate also characterizes the economy transported to Chapter 16. -/
+theorem production_aggregate_contingent_equilibrium {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} (E : GeneralEquilibrium.Economy H F k)
+    (p : Fin k → ℝ) :
+    (∃ v ∈ GeneralEquilibrium.productionExcessDemand E p, v ≤ 0) ↔
+      ∃ x z, TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium
+        (contingentProductionEconomy E) p x z := by
+  rw [GeneralEquilibrium.productionExcessDemand_equilibrium]
+  exact exists_congr fun x => exists_congr fun z =>
+    (contingent_production_equilibrium_agrees E p x z).symm
+
 end Kreps.Compatibility

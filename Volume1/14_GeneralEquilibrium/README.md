@@ -8,8 +8,8 @@ Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 existence under boundary divergence (14.12) are proved. Resource-bounded existence
 (14.10) is proved with closed consumption sets explicit, together with a counterexample
 on the printed nonclosed domain. All exercises have proofs or explicit source corrections.
-Mas-Colell's realization theorem (14.13) and production excess-demand assembly remain
-open. The general Edgeworth geometry and Appendix 8 inventory are complete, including
+Mas-Colell's realization theorem (14.13) remains open. Production excess-demand
+assembly is proved with zero production as an explicit sufficient budget-viability hypothesis. The general Edgeworth geometry and Appendix 8 inventory are complete, including
 the literal rational interval and disk-ray constructions. The complete
 [source map](docs/source-map.md) separates the remaining economic obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
@@ -19,6 +19,10 @@ consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved cor
 
 | Module | Checked result |
 | --- | --- |
+| `ProductionExcessDemand` | Proves nonempty convex homogeneous aggregate excess demand, exact Walras law, both upper-continuity conventions, and equivalence to the original equilibrium definition with distributed profits. |
+| `ProductionRecession`, `ProductionProfit`, `ProductionSupply` | Proves finite continuous profits, actual supply attainment and local compact bounds from recession hypotheses. |
+| `ProductionAggregationTopology`, `Consumer/` | Reuses attributed Chapter 13 aggregation topology and Chapter 3 consumer foundations. |
+| `ProductionAggregationExample` | Proves all hypotheses and equilibrium for an explicit household/firm economy with positive profits. |
 | `Basic` | Proves equilibrium feasibility, price homogeneity, budget exhaustion, nonzero prices, and aggregate Walras' law. |
 | `PriceProperties` | Proves nonnegative and strictly positive price conditions and complementary slackness. |
 | `GeneralizedGames` | Proves generalized-game existence, the product-correspondence construction, and the heads/tails pathology. |
@@ -187,7 +191,12 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 55 modules, and transitive-axiom audits of all 615 declarations (444 theorems).
+of the manifest-listed modules, and transitive-axiom audits of every declaration.
+The current counts and source hashes are recorded in `verification/verification.json`.
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.
+
+The production aggregation proof reuses the same budget and Marshallian-demand definitions
+as Chapter 3 and the finite-product/image arguments from Chapter 13. See
+[third-party notices](THIRD_PARTY_NOTICES.md) for precise source revisions.

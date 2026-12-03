@@ -29,6 +29,12 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Basic.NNReal.Basic
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Semicontinuity.Hemicontinuity
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.Convex.Continuous
 set_option autoImplicit false
 
 /-
@@ -8769,6 +8775,1915 @@ theorem edgeworth_equilibrium_price_tangency {e : Fin 2 → Fin 2 → ℝ}
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/Prerequisites.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# Preference and consumption-domain prerequisites
+
+Selected definitions and elementary results copied or adapted from Chapter 2,
+commit `7d496c5`: `Basic`, `OrthantRepresentation`, `Monotonicity`,
+`ConvexPreference`, and `ConcaveUtility`. Their economic conventions are unchanged.
+Only the ingredients used by consumer demand are included in this independent
+chapter package. The mathematical source is Kreps I, Chapters 1-2, pp. 1-44.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+variable {X : Type*}
+
+/-- Every pair of alternatives can be compared, including an alternative with itself. -/
+def Complete (r : X → X → Prop) : Prop := ∀ x y, r x y ∨ r y x
+
+/-- Weak preference is transitive. -/
+def TransitivePref (r : X → X → Prop) : Prop :=
+  ∀ x y z, r x y → r y z → r x z
+
+/-- The book's standing rationality assumption: complete and transitive preference. -/
+def Rational (r : X → X → Prop) : Prop := Complete r ∧ TransitivePref r
+
+/-- Alternatives at least as good as every feasible alternative. -/
+def PrefChoice (r : X → X → Prop) (A : Set X) : Set X :=
+  {x | x ∈ A ∧ ∀ y ∈ A, r x y}
+
+/-- Preference induced by utility, oriented with the preferred alternative first. -/
+def UtilityPref (u : X → ℝ) (x y : X) : Prop := u y ≤ u x
+
+/-- A utility represents exactly the given weak preference. -/
+def Represents (u : X → ℝ) (r : X → X → Prop) : Prop :=
+  ∀ x y, r x y ↔ u y ≤ u x
+
+/-- Strict preference is weak preference without its reverse. -/
+def Strict (r : X → X → Prop) (x y : X) : Prop := r x y ∧ ¬r y x
+
+/-- Indifference is weak preference in both directions. -/
+def Indifferent (r : X → X → Prop) (x y : X) : Prop := r x y ∧ r y x
+
+/-- Utility-induced preferences satisfy the chapter's rationality assumption. -/
+theorem utilityPref_rational (u : X → ℝ) : Rational (UtilityPref u) :=
+  ⟨fun x y => le_total (u y) (u x), fun _ _ _ hxy hyz => hyz.trans hxy⟩
+
+/-- The consumption domain includes every boundary bundle and the origin. -/
+abbrev NonnegativeOrthant (k : ℕ) := {x : Fin k → ℝ // 0 ≤ x}
+
+/-- Local insatiability uses the book's closed-ball inequality. -/
+def LocallyInsatiable [PseudoMetricSpace X] (r : X → X → Prop) : Prop :=
+  ∀ x, ∀ ε > 0, ∃ y, dist y x ≤ ε ∧ Strict r y x
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] {S : Set E}
+
+/-- A convex combination as a point of its convex consumption domain. -/
+def Mix (hS : Convex ℝ S) (x y : S) (a : ℝ) (ha : a ∈ Set.Icc 0 1) : S :=
+  ⟨a • x.val + (1 - a) • y.val,
+    hS x.property y.property ha.1 (sub_nonneg.mpr ha.2) (by ring)⟩
+
+/-- Internal convexity of a feasible menu agrees with closure under mixtures. -/
+def ConvexMenu (hS : Convex ℝ S) (A : Set S) : Prop :=
+  ∀ x ∈ A, ∀ y ∈ A, ∀ a, ∀ ha : a ∈ Set.Icc 0 1, Mix hS x y a ha ∈ A
+
+/-- Mixtures are weakly better than the worse endpoint. -/
+def ConvexPreference (hS : Convex ℝ S) (r : S → S → Prop) : Prop :=
+  ∀ x y, r x y → ∀ a, ∀ ha : a ∈ Set.Icc 0 1, r (Mix hS x y a ha) y
+
+/-- Distinct endpoints give strictly better interior mixtures than the worse endpoint. -/
+def StrictlyConvexPreference (hS : Convex ℝ S) (r : S → S → Prop) : Prop :=
+  ∀ x y, x ≠ y → r x y → ∀ a, ∀ ha : a ∈ Set.Ioo 0 1,
+    Strict r (Mix hS x y a ⟨ha.1.le, ha.2.le⟩) y
+
+/-- Jensen's concavity inequality, on the actual consumption domain. -/
+def ConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y a, ∀ ha : a ∈ Set.Icc 0 1,
+    a * u x + (1 - a) * u y ≤ u (Mix hS x y a ha)
+
+/-- The mixture's utility is at least the lesser endpoint utility. -/
+def QuasiConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y a, ∀ ha : a ∈ Set.Icc 0 1, min (u x) (u y) ≤ u (Mix hS x y a ha)
+
+/-- Distinct endpoints give a strict utility improvement over the worse one. -/
+def StrictlyQuasiConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y, x ≠ y → u y ≤ u x → ∀ a, ∀ ha : a ∈ Set.Ioo 0 1,
+    u y < u (Mix hS x y a ⟨ha.1.le, ha.2.le⟩)
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/BudgetSets.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# Budget sets at positive prices
+
+Kreps I, Section 3.1 and the budget-set arguments in Proposition 3.1, pp. 50-54.
+Income is nonnegative and every commodity price is strictly positive. Feasibility
+uses weak inequalities, so zero consumption and spending exactly the available
+income are included. Nonemptiness, coordinate bounds, closedness and convexity
+are established before optimizing any utility.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+open scoped NNReal
+
+/-- The strictly positive finite-dimensional price vectors of Section 3.1. -/
+abbrev PositivePrices (k : ℕ) := {p : Fin k → ℝ // ∀ j, 0 < p j}
+
+/-- The zero consumption bundle, feasible at every nonnegative income. -/
+def ZeroBundle (k : ℕ) : NonnegativeOrthant k := ⟨0, le_rfl⟩
+
+/-- Expenditure at constant unit prices, the finite scalar product `p · x`. -/
+def Expenditure {k : ℕ} (p : PositivePrices k) (x : NonnegativeOrthant k) : ℝ :=
+  ∑ j, p.val j * x.val j
+
+/-- The budget-feasible bundles at a strictly positive price vector and nonnegative income. -/
+def BudgetSet {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) : Set (NonnegativeOrthant k) :=
+  {x | Expenditure p x ≤ (y : ℝ)}
+
+/-- The zero bundle costs nothing. -/
+theorem expenditure_zero {k : ℕ} (p : PositivePrices k) :
+    Expenditure p (ZeroBundle k) = 0 := by simp [Expenditure, ZeroBundle]
+
+/-- Every feasible consumption expenditure is nonnegative. -/
+theorem expenditure_nonneg {k : ℕ} (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    0 ≤ Expenditure p x :=
+  Finset.sum_nonneg (fun j _ => mul_nonneg (p.property j).le (x.property j))
+
+/-- Every nonnegative-income budget set is nonempty. -/
+theorem budgetSet_nonempty {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    (BudgetSet p y).Nonempty := by
+  refine ⟨ZeroBundle k, ?_⟩
+  change Expenditure p (ZeroBundle k) ≤ (y : ℝ)
+  rw [expenditure_zero]
+  exact y.property
+
+/-- Spending on one good cannot exceed the total nonnegative expenditure. -/
+theorem commodity_expenditure_le {k : ℕ} (p : PositivePrices k)
+    (x : NonnegativeOrthant k) (j : Fin k) : p.val j * x.val j ≤ Expenditure p x :=
+  Finset.single_le_sum (fun i _ => mul_nonneg (p.property i).le (x.property i))
+    (Finset.mem_univ j)
+
+/-- Each budget-feasible coordinate is bounded by income divided by its price. -/
+theorem budgetSet_coordinate_bound {k : ℕ} (p : PositivePrices k) (y : ℝ≥0)
+    {x : NonnegativeOrthant k} (hx : x ∈ BudgetSet p y) (j : Fin k) :
+    x.val j ≤ (y : ℝ) / p.val j := by
+  apply (le_div_iff₀ (p.property j)).mpr
+  simpa only [mul_comm] using (commodity_expenditure_le p x j).trans hx
+
+/-- At zero income the zero bundle is the only feasible consumption. -/
+theorem budgetSet_zero {k : ℕ} (p : PositivePrices k) :
+    BudgetSet p 0 = {ZeroBundle k} := by
+  ext x
+  constructor
+  · intro hx
+    apply Set.mem_singleton_iff.mpr
+    apply Subtype.ext
+    funext j
+    apply le_antisymm
+    · change x.val j ≤ 0
+      simpa only [NNReal.coe_zero, zero_div] using budgetSet_coordinate_bound p 0 hx j
+    · exact x.property j
+  · rintro rfl
+    change Expenditure p (ZeroBundle k) ≤ 0
+    exact (expenditure_zero p).le
+
+/-- Expenditure is continuous in the consumption bundle. -/
+theorem expenditure_continuous {k : ℕ} (p : PositivePrices k) : Continuous (Expenditure p) := by
+  unfold Expenditure
+  apply continuous_finsetSum
+  intro j _
+  exact continuous_const.mul ((continuous_apply j).comp continuous_subtype_val)
+
+/-- Feasibility is a closed condition inside the nonnegative orthant. -/
+theorem budgetSet_isClosed {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    IsClosed (BudgetSet p y) := isClosed_le (expenditure_continuous p) continuous_const
+
+/-- Positive prices put the closed budget set inside a compact coordinate box. -/
+theorem budgetSet_isCompact {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    IsCompact (BudgetSet p y) := by
+  let b : Fin k → ℝ := fun j => (y : ℝ) / p.val j
+  have hbox : IsCompact ((Subtype.val : NonnegativeOrthant k → Fin k → ℝ) ⁻¹'
+      Set.Icc 0 b) :=
+    (isClosed_Ici (a := (0 : Fin k → ℝ))).isClosedEmbedding_subtypeVal.isCompact_preimage
+      isCompact_Icc
+  apply hbox.of_isClosed_subset (budgetSet_isClosed p y)
+  intro x hx
+  exact ⟨x.property, fun j => budgetSet_coordinate_bound p y hx j⟩
+
+/-- Expenditure of a mixture is the corresponding mixture of expenditures. -/
+theorem expenditure_mix {k : ℕ} (p : PositivePrices k) (x z : NonnegativeOrthant k)
+    (a : ℝ) (ha : a ∈ Set.Icc 0 1) :
+    Expenditure p (Mix (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) x z a ha) =
+      a * Expenditure p x + (1 - a) * Expenditure p z := by
+  change (∑ j, p.val j * (a * x.val j + (1 - a) * z.val j)) = _
+  calc
+    _ = ∑ j, (a * (p.val j * x.val j) + (1 - a) * (p.val j * z.val j)) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      rfl
+
+/-- Budget sets are convex, without any assumption on the consumer's utility. -/
+theorem budgetSet_convex {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    ConvexMenu (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (BudgetSet p y) := by
+  intro x hx z hz a ha
+  have he := expenditure_mix p x z a ha
+  change Expenditure p (Mix (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) x z a ha) ≤ (y : ℝ)
+  rw [he]
+  have hx' := mul_le_mul_of_nonneg_left hx ha.1
+  have hz' := mul_le_mul_of_nonneg_left hz (sub_nonneg.mpr ha.2)
+  linarith
+
+/-- Multiply every commodity price by the same strictly positive factor. -/
+def ScalePrices {k : ℕ} (a : ℝ) (ha : 0 < a) (p : PositivePrices k) : PositivePrices k :=
+  ⟨fun j => a * p.val j, fun j => mul_pos ha (p.property j)⟩
+
+/-- Scaling all unit prices scales expenditure by the same factor. -/
+theorem expenditure_scalePrices {k : ℕ} (a : ℝ) (ha : 0 < a)
+    (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    Expenditure (ScalePrices a ha p) x = a * Expenditure p x := by
+  simp only [Expenditure, ScalePrices, mul_assoc, Finset.mul_sum]
+
+/-- Simultaneous positive scaling of prices and income leaves the entire budget set unchanged. -/
+theorem budgetSet_scale {k : ℕ} (a : ℝ) (ha : 0 < a) (p : PositivePrices k) (y : ℝ≥0) :
+    BudgetSet (ScalePrices a ha p) (⟨a, ha.le⟩ * y) = BudgetSet p y := by
+  ext x
+  change Expenditure (ScalePrices a ha p) x ≤ a * (y : ℝ) ↔ _
+  rw [expenditure_scalePrices, mul_le_mul_iff_right₀ ha]
+  rfl
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/ConsumerProblem.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# The consumer's problem and its basic properties
+
+Kreps I, Proposition 3.1 and Definition 3.2, pp. 52-54. Demand is the full set
+of utility-maximizing budget-feasible bundles. Continuous utility guarantees
+existence; quasi-concavity gives a convex solution set and strict quasi-concavity
+gives uniqueness. Local insatiability implies exhaustion of the budget.
+All results permit zero income; none assumes a maximizer as an existence premise.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+open scoped NNReal
+
+/-- **Definition 3.2:** Marshallian demand is the full solution set of the consumer's problem. -/
+def MarshallianDemand {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (y : ℝ≥0) : Set (NonnegativeOrthant k) :=
+  PrefChoice (UtilityPref u) (BudgetSet p y)
+
+/-- Demand membership consists precisely of budget feasibility and utility optimality. -/
+theorem mem_marshallianDemand_iff {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (y : ℝ≥0) (x : NonnegativeOrthant k) :
+    x ∈ MarshallianDemand u p y ↔
+      x ∈ BudgetSet p y ∧ ∀ z ∈ BudgetSet p y, u z ≤ u x := Iff.rfl
+
+/-- The alternative Mathlib formulation identifies demand with feasible global maximizers. -/
+theorem mem_marshallianDemand_iff_isMaxOn {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (y : ℝ≥0) (x : NonnegativeOrthant k) :
+    x ∈ MarshallianDemand u p y ↔ x ∈ BudgetSet p y ∧ IsMaxOn u (BudgetSet p y) x := Iff.rfl
+
+/-- **Proposition 3.1(a):** positive joint scaling of prices and income preserves all solutions. -/
+theorem proposition_3_1a {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (a : ℝ) (ha : 0 < a) (p : PositivePrices k) (y : ℝ≥0) :
+    MarshallianDemand u (ScalePrices a ha p) (⟨a, ha.le⟩ * y) = MarshallianDemand u p y := by
+  simp only [MarshallianDemand, budgetSet_scale]
+
+/-- **Proposition 3.1(b):** a continuous utility attains its maximum on every budget set. -/
+theorem proposition_3_1b {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u)
+    (p : PositivePrices k) (y : ℝ≥0) : (MarshallianDemand u p y).Nonempty := by
+  obtain ⟨x, hx, hm⟩ := (budgetSet_isCompact p y).exists_isMaxOn
+    (budgetSet_nonempty p y) hu.continuousOn
+  exact ⟨x, hx, hm⟩
+
+/-- At zero income, every utility has the unique feasible bundle as its unique demand. -/
+theorem marshallianDemand_zero {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) : MarshallianDemand u p 0 = {ZeroBundle k} := by
+  ext x
+  simp only [MarshallianDemand, PrefChoice, UtilityPref, budgetSet_zero, Set.mem_ofPred_eq,
+    Set.mem_singleton_iff, forall_eq]
+  exact ⟨And.left, fun h => ⟨h, by rw [h]⟩⟩
+
+/-- **Proposition 3.1(c):** quasi-concavity makes the entire demand set convex. -/
+theorem proposition_3_1c_convex {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : QuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (y : ℝ≥0) :
+    ConvexMenu (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (MarshallianDemand u p y) := by
+  intro x hx z hz a ha
+  refine ⟨budgetSet_convex p y x hx.1 z hz.1 a ha, fun w hw => ?_⟩
+  exact (le_min (hx.2 w hw) (hz.2 w hw)).trans (hu x z a ha)
+
+/-- Strict quasi-concavity permits at most one budget-feasible maximizer. -/
+theorem marshallianDemand_subsingleton {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (y : ℝ≥0) : (MarshallianDemand u p y).Subsingleton := by
+  intro x hx z hz
+  by_contra hne
+  have hbetter := hu x z hne (hx.2 z hz.1) (1 / 2) (by constructor <;> norm_num)
+  have hfeasible := budgetSet_convex p y x hx.1 z hz.1 (1 / 2)
+    (by constructor <;> norm_num)
+  exact not_lt_of_ge (hz.2 _ hfeasible) hbetter
+
+/-- **Proposition 3.1(c):** continuous strictly quasi-concave utility has exactly one solution. -/
+theorem proposition_3_1c_unique {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : Continuous u)
+    (hu : StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (y : ℝ≥0) : ∃! x, x ∈ MarshallianDemand u p y := by
+  obtain ⟨x, hx⟩ := proposition_3_1b hc p y
+  exact ⟨x, hx, fun z hz => marshallianDemand_subsingleton hu p y hz hx⟩
+
+/-- Local insatiability excludes a preference-best point with strictly slack expenditure. -/
+theorem preferenceChoice_exhausts_budget {k : ℕ}
+    {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop} (hr : LocallyInsatiable r)
+    (p : PositivePrices k) (y : ℝ≥0) {x : NonnegativeOrthant k}
+    (hx : x ∈ PrefChoice r (BudgetSet p y)) : Expenditure p x = (y : ℝ) := by
+  apply le_antisymm hx.1
+  by_contra hnot
+  have hslack : Expenditure p x < (y : ℝ) := lt_of_not_ge hnot
+  have hopen : IsOpen {z : NonnegativeOrthant k | Expenditure p z < (y : ℝ)} :=
+    isOpen_lt (expenditure_continuous p) continuous_const
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen x hslack
+  obtain ⟨z, hzx, hbetter⟩ := hr x (ε / 2) (by positivity)
+  have hzlt : Expenditure p z < (y : ℝ) :=
+    hball (show z ∈ Metric.ball x ε from by change dist z x < ε; linarith)
+  have hz : z ∈ BudgetSet p y := hzlt.le
+  exact hbetter.2 (hx.2 z hz)
+
+/-- **Proposition 3.1(d):** locally insatiable consumers spend their entire income at a solution. -/
+theorem proposition_3_1d {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : LocallyInsatiable (UtilityPref u)) (p : PositivePrices k) (y : ℝ≥0)
+    {x : NonnegativeOrthant k} (hx : x ∈ MarshallianDemand u p y) :
+    Expenditure p x = (y : ℝ) := preferenceChoice_exhausts_budget hu p y hx
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/CorrespondenceMaximum.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# Correspondences and parametric maxima
+
+Kreps I, Appendix 4, pp. 471-477. The book's upper semicontinuity is the
+sequential closed-graph condition. It must not be confused with open-set upper
+hemicontinuity in the absence of a local compact bound. These general lemmas
+provide the existence and limit steps used in the maximum theorem.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+open Filter Set
+open scoped Topology
+
+variable {P X : Type*} [TopologicalSpace P] [TopologicalSpace X]
+
+/-- Definition A4.2a: membership is preserved under simultaneous sequential limits. -/
+def SequentialUpper (A : P → Set X) : Prop :=
+  ∀ (p : ℕ → P) (x : ℕ → X) (p₀ : P) (x₀ : X),
+    Tendsto p atTop (𝓝 p₀) → Tendsto x atTop (𝓝 x₀) →
+    (∀ n, x n ∈ A (p n)) → x₀ ∈ A p₀
+
+/-- Definition A4.2b: every feasible limit point has a feasible companion sequence. -/
+def SequentialLower (A : P → Set X) : Prop :=
+  ∀ (p : ℕ → P) (p₀ : P), Tendsto p atTop (𝓝 p₀) →
+    ∀ x₀ ∈ A p₀, ∃ x : ℕ → X, (∀ᶠ n in atTop, x n ∈ A (p n)) ∧
+      Tendsto x atTop (𝓝 x₀)
+
+/-- The maximizing correspondence for an objective depending on the parameter. -/
+def ParametricMaxima (A : P → Set X) (F : P → X → ℝ) (p : P) : Set X :=
+  {x | x ∈ A p ∧ ∀ y ∈ A p, F p y ≤ F p x}
+
+omit [TopologicalSpace P] in
+/-- Compact, nonempty feasible sets give nonempty maximizing sets. -/
+theorem parametricMaxima_nonempty {A : P → Set X} {F : P → X → ℝ} {p : P}
+    (hA : IsCompact (A p)) (hne : (A p).Nonempty) (hF : Continuous (F p)) :
+    (ParametricMaxima A F p).Nonempty := by
+  obtain ⟨x, hx, hm⟩ := hA.exists_isMaxOn hne hF.continuousOn
+  exact ⟨x, hx, hm⟩
+
+/-- The closed-graph step of Berge's theorem, using the book's sequential conventions. -/
+theorem parametricMaxima_sequentialUpper {A : P → Set X} {F : P → X → ℝ}
+    (hA : SequentialUpper A) (hL : SequentialLower A)
+    (hF : Continuous (fun q : P × X => F q.1 q.2)) :
+    SequentialUpper (ParametricMaxima A F) := by
+  intro p x p₀ x₀ hp hx hm
+  refine ⟨hA p x p₀ x₀ hp hx (fun n => (hm n).1), ?_⟩
+  intro y hy
+  obtain ⟨z, hz, hzy⟩ := hL p p₀ hp y hy
+  exact le_of_tendsto_of_tendsto (hF.continuousAt.tendsto.comp (hp.prodMk_nhds hzy))
+    (hF.continuousAt.tendsto.comp (hp.prodMk_nhds hx))
+    (hz.mono fun n hn => (hm n).2 (z n) hn)
+
+/-- A compact local bound converts the book's upper condition to Mathlib hemicontinuity. -/
+theorem sequentialUpper_upperHemicontinuousAt {A : P → Set X} {p₀ : P}
+    [(𝓝 p₀).IsCountablyGenerated] (hA : SequentialUpper A)
+    {K : Set X} (hK : IsSeqCompact K) (hb : ∀ᶠ p in 𝓝 p₀, A p ⊆ K) :
+    UpperHemicontinuousAt A p₀ := by
+  apply UpperHemicontinuousAt.of_sequences hK hb
+  intro p hp x hx x₀ hlim
+  exact hA p x p₀ x₀ hp hlim hx
+
+/-- Continuous feasible selections through each point imply the book's lower condition. -/
+theorem sequentialLower_of_continuous_selections {A : P → Set X}
+    (h : ∀ p x, x ∈ A p → ∃ s : P → X,
+      Continuous s ∧ s p = x ∧ ∀ q, s q ∈ A q) : SequentialLower A := by
+  intro p p₀ hp x₀ hx₀
+  obtain ⟨s, hs, hsp, hmem⟩ := h p₀ x₀ hx₀
+  refine ⟨s ∘ p, Eventually.of_forall (fun n => hmem (p n)), ?_⟩
+  simpa only [hsp] using hs.continuousAt.tendsto.comp hp
+
+/-- A local compact container for all nearby feasible sets (Appendix 4). -/
+def LocalCompactBound (A : P → Set X) : Prop :=
+  ∀ p, ∃ K : Set X, IsCompact K ∧ ∀ᶠ q in 𝓝 p, A q ⊆ K
+
+/-- The supremum value of a parameterized optimization problem. -/
+noncomputable def ParametricValue (A : P → Set X) (F : P → X → ℝ) (p : P) : ℝ :=
+  sSup (F p '' A p)
+
+omit [TopologicalSpace P] [TopologicalSpace X] in
+/-- An attained maximum evaluates the supremum without any choice of maximizer. -/
+theorem parametricValue_eq_of_maximum {A : P → Set X} {F : P → X → ℝ} {p : P} {x : X}
+    (hx : x ∈ ParametricMaxima A F p) : ParametricValue A F p = F p x := by
+  apply csSup_eq_of_is_forall_le_of_forall_le_imp_ge
+  · exact ⟨F p x, x, hx.1, rfl⟩
+  · rintro v ⟨y, hy, rfl⟩
+    exact hx.2 y hy
+  · intro b hb
+    exact hb _ ⟨x, hx.1, rfl⟩
+
+/-- The maximum-value continuity step, with existence separated from the limit argument. -/
+theorem parametricValue_continuous [SequentialSpace P] [FirstCountableTopology X]
+    {A : P → Set X} {F : P → X → ℝ}
+    (hupper : SequentialUpper (ParametricMaxima A F))
+    (hne : ∀ p, (ParametricMaxima A F p).Nonempty)
+    (hbound : LocalCompactBound (ParametricMaxima A F))
+    (hF : Continuous (fun q : P × X => F q.1 q.2)) :
+    Continuous (ParametricValue A F) := by
+  classical
+  choose s hs using hne
+  rw [continuous_iff_seqContinuous]
+  intro p p₀ hp
+  apply Filter.tendsto_of_subseq_tendsto
+  intro ns hns
+  have hpn := hp.comp hns
+  obtain ⟨K, hK, hb⟩ := hbound p₀
+  have hev : ∀ᶠ n in atTop, s (p (ns n)) ∈ K := by
+    filter_upwards [hpn hb] with n hn
+    exact hn (hs _)
+  obtain ⟨x, _, ms, hms, hlim⟩ := hK.tendsto_subseq' hev.frequently
+  have hpm := hpn.comp hms.tendsto_atTop
+  have hx : x ∈ ParametricMaxima A F p₀ :=
+    hupper (fun n => p (ns (ms n))) (fun n => s (p (ns (ms n))))
+      p₀ x hpm hlim (fun n => hs _)
+  refine ⟨ms, ?_⟩
+  have ht := hF.continuousAt.tendsto.comp (hpm.prodMk_nhds hlim)
+  have heq : (fun n => ParametricValue A F (p (ns (ms n)))) =
+      (fun n => F (p (ns (ms n))) (s (p (ns (ms n))))) := by
+    funext n
+    exact parametricValue_eq_of_maximum (hs _)
+  change Tendsto (fun n => ParametricValue A F (p (ns (ms n)))) atTop
+    (𝓝 (ParametricValue A F p₀))
+  rw [heq, parametricValue_eq_of_maximum hx]
+  exact ht
+
+/-- Local compact containment passes to every pointwise smaller correspondence. -/
+theorem LocalCompactBound.mono {A B : P → Set X} (h : LocalCompactBound B)
+    (hab : ∀ p, A p ⊆ B p) : LocalCompactBound A := by
+  intro p
+  obtain ⟨K, hK, hb⟩ := h p
+  exact ⟨K, hK, hb.mono (fun q hq => (hab q).trans hq)⟩
+
+/-- Closed-graph fibers are closed in first-countable spaces. -/
+theorem SequentialUpper.isClosed [FirstCountableTopology X] {A : P → Set X}
+    (h : SequentialUpper A) (p : P) : IsClosed (A p) := by
+  apply isSeqClosed_iff_isClosed.mp
+  intro x x₀ hx ht
+  exact h (fun _ => p) x p x₀ tendsto_const_nhds ht hx
+
+/-- The book's closed-graph condition and a local compact bound imply compact values. -/
+theorem SequentialUpper.isCompact [FirstCountableTopology X] {A : P → Set X}
+    (h : SequentialUpper A) (hb : LocalCompactBound A) (p : P) : IsCompact (A p) := by
+  obtain ⟨K, hK, hlocal⟩ := hb p
+  exact hK.of_isClosed_subset (h.isClosed p) hlocal.self_of_nhds
+
+/-- Corollary A4.8's singleton step, without needing a utility function. -/
+theorem continuous_of_singleton_correspondence [FirstCountableTopology P]
+    [FirstCountableTopology X] {s : P → X}
+    (hu : SequentialUpper (fun p => {s p}))
+    (hb : LocalCompactBound (fun p => {s p})) : Continuous s := by
+  apply upperHemicontinuous_singleton_iff.mp
+  intro p
+  obtain ⟨K, hK, hk⟩ := hb p
+  exact sequentialUpper_upperHemicontinuousAt hu hK.isSeqCompact hk
+
+/-- Equality of objective suprema expressed by equality of all real upper bounds.
+This avoids assigning a real value to the supremum of an unbounded set. -/
+def SameObjectiveUpperBounds (A B : P → Set X) (F : P → X → ℝ) : Prop :=
+  ∀ p r, (∀ x ∈ A p, F p x ≤ r) ↔ (∀ x ∈ B p, F p x ≤ r)
+
+/-- Berge's auxiliary-correspondence form: the feasible set itself need not be compact.
+The nonempty auxiliary fibers make the convention used in the source proof explicit. -/
+theorem maximum_theorem_auxiliary [FirstCountableTopology P] [FirstCountableTopology X]
+    {A B : P → Set X} {F : P → X → ℝ}
+    (hF : Continuous (fun q : P × X => F q.1 q.2))
+    (hl : SequentialLower A) (hu : SequentialUpper B) (hb : LocalCompactBound B)
+    (hne : ∀ p, (B p).Nonempty) (hba : ∀ p, B p ⊆ A p)
+    (hzb : ∀ p, ParametricMaxima A F p ⊆ B p)
+    (hsup : SameObjectiveUpperBounds A B F) :
+    (∀ p, (ParametricMaxima A F p).Nonempty) ∧
+      SequentialUpper (ParametricMaxima A F) ∧
+      LocalCompactBound (ParametricMaxima A F) ∧ Continuous (ParametricValue A F) := by
+  have hn (p) : (ParametricMaxima A F p).Nonempty := by
+    have hc : Continuous (F p) := hF.comp (continuous_const.prodMk continuous_id)
+    obtain ⟨x, hx, hmax⟩ := parametricMaxima_nonempty (hu.isCompact hb p) (hne p) hc
+    exact ⟨x, hba p hx, (hsup p (F p x)).mpr hmax⟩
+  have hz : SequentialUpper (ParametricMaxima A F) := by
+    intro p x p₀ x₀ hp hx hm
+    have hxB : x₀ ∈ B p₀ := hu p x p₀ x₀ hp hx (fun n => hzb _ (hm n))
+    refine ⟨hba _ hxB, ?_⟩
+    intro y hy
+    obtain ⟨z, hz, hzy⟩ := hl p p₀ hp y hy
+    exact le_of_tendsto_of_tendsto (hF.continuousAt.tendsto.comp (hp.prodMk_nhds hzy))
+      (hF.continuousAt.tendsto.comp (hp.prodMk_nhds hx))
+      (hz.mono fun n hn => (hm n).2 (z n) hn)
+  have hbound := hb.mono hzb
+  exact ⟨hn, hz, hbound, parametricValue_continuous hz hn hbound hF⟩
+
+/-- The compact-feasible-set version used for consumer budgets, including zero income. -/
+theorem maximum_theorem [FirstCountableTopology P] [FirstCountableTopology X]
+    {A : P → Set X} {F : P → X → ℝ}
+    (hF : Continuous (fun q : P × X => F q.1 q.2))
+    (hl : SequentialLower A) (hu : SequentialUpper A) (hb : LocalCompactBound A)
+    (hne : ∀ p, (A p).Nonempty) :
+    (∀ p, (ParametricMaxima A F p).Nonempty) ∧
+      SequentialUpper (ParametricMaxima A F) ∧
+      LocalCompactBound (ParametricMaxima A F) ∧ Continuous (ParametricValue A F) :=
+  maximum_theorem_auxiliary hF hl hu hb hne (fun _ => Subset.rfl)
+    (fun _ _ hx => hx.1) (fun _ _ => Iff.rfl)
+
+omit [TopologicalSpace P] [TopologicalSpace X] in
+/-- For nonempty objectives with finite upper bounds, the auxiliary theorem's upper-bound
+formulation is exactly equality of the printed real suprema. -/
+theorem sameObjectiveUpperBounds_iff_value_eq {A B : P → Set X} {F : P → X → ℝ}
+    (ha : ∀ p, (A p).Nonempty) (hb : ∀ p, (B p).Nonempty)
+    (hba : ∀ p, BddAbove (F p '' A p)) (hbb : ∀ p, BddAbove (F p '' B p)) :
+    SameObjectiveUpperBounds A B F ↔ ∀ p, ParametricValue A F p = ParametricValue B F p := by
+  have hA (p : P) (r : ℝ) : ParametricValue A F p ≤ r ↔ ∀ x ∈ A p, F p x ≤ r := by
+    rw [ParametricValue, csSup_le_iff (hba p) ((ha p).image (F p))]
+    simp
+  have hB (p : P) (r : ℝ) : ParametricValue B F p ≤ r ↔ ∀ x ∈ B p, F p x ≤ r := by
+    rw [ParametricValue, csSup_le_iff (hbb p) ((hb p).image (F p))]
+    simp
+  constructor
+  · intro h p
+    apply le_antisymm
+    · exact (hA p _).mpr ((h p _).mpr ((hB p _).mp le_rfl))
+    · exact (hB p _).mpr ((h p _).mp ((hA p _).mp le_rfl))
+  · intro h p r
+    rw [← hA, ← hB, h p]
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/BudgetContinuity.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# Continuity and local boundedness of the budget correspondence
+
+Kreps I, the proof of Proposition 3.3, pp. 55-56. The graph is closed and nearby
+budgets lie in a common compact coordinate box. For lower semicontinuity we use
+the printed recovery formula `(y'/y) * (p · x)/(p' · x) * x`, with the zero
+bundle handled separately. The formula supplies a continuous feasible selection
+through every feasible bundle, including the zero-income case.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+open scoped NNReal Topology
+
+/-- The full parameter domain, including zero income but excluding zero prices. -/
+abbrev PriceIncome (k : ℕ) := PositivePrices k × ℝ≥0
+
+/-- Scale a nonnegative bundle by a nonnegative scalar. -/
+def ScaleBundle {k : ℕ} (a : ℝ≥0) (x : NonnegativeOrthant k) : NonnegativeOrthant k :=
+  ⟨fun j => (a : ℝ) * x.val j, fun j => mul_nonneg a.property (x.property j)⟩
+
+/-- Scaling zero consumption leaves it unchanged. -/
+theorem scaleBundle_zero {k : ℕ} (a : ℝ≥0) : ScaleBundle a (ZeroBundle k) = ZeroBundle k := by
+  apply Subtype.ext
+  funext j
+  simp [ScaleBundle, ZeroBundle]
+
+/-- Scaling by one leaves the whole bundle unchanged. -/
+theorem scaleBundle_one {k : ℕ} (x : NonnegativeOrthant k) : ScaleBundle 1 x = x := by
+  apply Subtype.ext
+  funext j
+  simp [ScaleBundle]
+
+/-- Expenditure scales linearly in consumption. -/
+theorem expenditure_scaleBundle {k : ℕ} (p : PositivePrices k) (a : ℝ≥0)
+    (x : NonnegativeOrthant k) : Expenditure p (ScaleBundle a x) = a * Expenditure p x := by
+  simp only [Expenditure, ScaleBundle, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- Every nonzero nonnegative bundle costs strictly more than zero at strictly positive prices. -/
+theorem expenditure_pos {k : ℕ} (p : PositivePrices k) {x : NonnegativeOrthant k}
+    (hx : x ≠ ZeroBundle k) : 0 < Expenditure p x := by
+  have hn : Expenditure p x ≠ 0 := by
+    intro he
+    apply hx
+    apply Subtype.ext
+    funext j
+    have h := commodity_expenditure_le p x j
+    have hp := p.property j
+    have hxj : 0 ≤ x.val j := x.property j
+    change x.val j = 0
+    rw [he] at h
+    nlinarith
+  exact lt_of_le_of_ne (expenditure_nonneg p x) hn.symm
+
+/-- For a fixed bundle, expenditure varies continuously with the price vector. -/
+theorem expenditure_price_continuous {k : ℕ} (x : NonnegativeOrthant k) :
+    Continuous (fun p : PositivePrices k => Expenditure p x) := by
+  unfold Expenditure
+  apply continuous_finsetSum
+  intro j _
+  exact ((continuous_apply j).comp continuous_subtype_val).mul continuous_const
+
+/-- Joint continuity in prices and consumption gives closed budget graphs. -/
+theorem expenditure_joint_continuous {k : ℕ} :
+    Continuous (fun z : PositivePrices k × NonnegativeOrthant k => Expenditure z.1 z.2) := by
+  unfold Expenditure
+  apply continuous_finsetSum
+  intro j _
+  exact ((continuous_apply j).comp (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_apply j).comp (continuous_subtype_val.comp continuous_snd))
+
+/-- The exact nonnegative multiplier in the book's recovery sequence. -/
+noncomputable def BudgetAdjustmentFactor {k : ℕ} (θ : PriceIncome k)
+    (x : NonnegativeOrthant k) (η : PriceIncome k) : ℝ≥0 :=
+  ⟨(η.2 : ℝ) / θ.2 * (Expenditure θ.1 x / Expenditure η.1 x),
+    mul_nonneg (div_nonneg η.2.property θ.2.property)
+      (div_nonneg (expenditure_nonneg θ.1 x) (expenditure_nonneg η.1 x))⟩
+
+/-- Adjust the reference bundle to the new prices and income by the printed scaling formula. -/
+noncomputable def BudgetAdjustment {k : ℕ} (θ : PriceIncome k)
+    (x : NonnegativeOrthant k) (η : PriceIncome k) : NonnegativeOrthant k :=
+  ScaleBundle (BudgetAdjustmentFactor θ x η) x
+
+/-- The recovery multiplier equals one at its positive-income, nonzero reference point. -/
+theorem budgetAdjustment_self {k : ℕ} (θ : PriceIncome k) {x : NonnegativeOrthant k}
+    (hy : 0 < (θ.2 : ℝ)) (hx : x ≠ ZeroBundle k) : BudgetAdjustment θ x θ = x := by
+  have hf : BudgetAdjustmentFactor θ x θ = 1 := by
+    apply NNReal.coe_injective
+    change (θ.2 : ℝ) / θ.2 * (Expenditure θ.1 x / Expenditure θ.1 x) = 1
+    rw [div_self hy.ne', div_self (expenditure_pos θ.1 hx).ne', one_mul]
+  rw [BudgetAdjustment, hf, scaleBundle_one]
+
+/-- Every adjusted bundle remains feasible at its new prices and income. -/
+theorem budgetAdjustment_feasible {k : ℕ} (θ : PriceIncome k) {x : NonnegativeOrthant k}
+    (hy : 0 < (θ.2 : ℝ)) (hx : x ∈ BudgetSet θ.1 θ.2) (η : PriceIncome k) :
+    BudgetAdjustment θ x η ∈ BudgetSet η.1 η.2 := by
+  by_cases hx0 : x = ZeroBundle k
+  · subst x
+    change Expenditure η.1 (ScaleBundle _ (ZeroBundle k)) ≤ (η.2 : ℝ)
+    rw [scaleBundle_zero, expenditure_zero]
+    exact η.2.property
+  change Expenditure η.1 (ScaleBundle _ x) ≤ (η.2 : ℝ)
+  rw [expenditure_scaleBundle]
+  change ((η.2 : ℝ) / θ.2 * (Expenditure θ.1 x / Expenditure η.1 x)) *
+    Expenditure η.1 x ≤ (η.2 : ℝ)
+  rw [mul_assoc, div_mul_cancel₀ _ (expenditure_pos η.1 hx0).ne']
+  calc
+    _ ≤ ((η.2 : ℝ) / θ.2) * θ.2 :=
+      mul_le_mul_of_nonneg_left hx (div_nonneg η.2.property θ.2.property)
+    _ = _ := div_mul_cancel₀ _ hy.ne'
+
+/-- The recovery bundle is continuous in the new parameters when the reference is nonzero. -/
+theorem budgetAdjustment_continuous {k : ℕ} (θ : PriceIncome k) {x : NonnegativeOrthant k}
+    (hx : x ≠ ZeroBundle k) : Continuous (BudgetAdjustment θ x) := by
+  have hf : Continuous (fun η : PriceIncome k => (BudgetAdjustmentFactor θ x η : ℝ)) :=
+    ((continuous_subtype_val.comp continuous_snd).div_const (θ.2 : ℝ)).mul
+      (continuous_const.div ((expenditure_price_continuous x).comp continuous_fst)
+        (fun η => (expenditure_pos η.1 hx).ne'))
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro j
+  exact hf.mul continuous_const
+
+/-- Every feasible reference bundle admits a global continuous feasible recovery selection. -/
+theorem budgetSet_continuous_selection {k : ℕ} (θ : PriceIncome k)
+    (x : NonnegativeOrthant k) (hx : x ∈ BudgetSet θ.1 θ.2) :
+    ∃ s : PriceIncome k → NonnegativeOrthant k, Continuous s ∧ s θ = x ∧
+      ∀ η, s η ∈ BudgetSet η.1 η.2 := by
+  by_cases hx0 : x = ZeroBundle k
+  · subst x
+    exact ⟨fun _ => ZeroBundle k, continuous_const, rfl,
+      fun η => by change Expenditure η.1 (ZeroBundle k) ≤ (η.2 : ℝ)
+                  rw [expenditure_zero]; exact η.2.property⟩
+  have hy : 0 < (θ.2 : ℝ) := (expenditure_pos θ.1 hx0).trans_le hx
+  exact ⟨BudgetAdjustment θ x, budgetAdjustment_continuous θ hx0,
+    budgetAdjustment_self θ hy hx0, budgetAdjustment_feasible θ hy hx⟩
+
+/-- The budget correspondence is lower semicontinuous, including at zero income. -/
+theorem budgetSet_sequentialLower {k : ℕ} :
+    SequentialLower (fun θ : PriceIncome k => BudgetSet θ.1 θ.2) :=
+  sequentialLower_of_continuous_selections budgetSet_continuous_selection
+
+/-- Limits of feasible bundles are feasible at the limiting prices and income. -/
+theorem budgetSet_sequentialUpper {k : ℕ} :
+    SequentialUpper (fun θ : PriceIncome k => BudgetSet θ.1 θ.2) := by
+  intro θ x θ₀ x₀ hθ hx hm
+  have he := expenditure_joint_continuous.continuousAt.tendsto.comp
+    ((continuous_fst.continuousAt.tendsto.comp hθ).prodMk_nhds hx)
+  have hy := (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp hθ
+  exact le_of_tendsto_of_tendsto he hy (Filter.Eventually.of_forall hm)
+
+/-- All nearby budgets fit in one compact coordinate box. -/
+theorem budgetSet_localCompactBound {k : ℕ} :
+    LocalCompactBound (fun θ : PriceIncome k => BudgetSet θ.1 θ.2) := by
+  intro θ
+  let b : Fin k → ℝ := fun j => ((θ.2 : ℝ) + 1) / (θ.1.val j / 2)
+  let K := (Subtype.val : NonnegativeOrthant k → Fin k → ℝ) ⁻¹' Set.Icc 0 b
+  have hK : IsCompact K :=
+    (isClosed_Ici (a := (0 : Fin k → ℝ))).isClosedEmbedding_subtypeVal.isCompact_preimage
+      isCompact_Icc
+  refine ⟨K, hK, ?_⟩
+  have hyc : Continuous (fun η : PriceIncome k => (η.2 : ℝ)) :=
+    continuous_subtype_val.comp continuous_snd
+  have hy : ∀ᶠ η : PriceIncome k in 𝓝 θ, (η.2 : ℝ) < (θ.2 : ℝ) + 1 :=
+    (hyc.continuousAt (x := θ)).eventually
+      (isOpen_Iio.mem_nhds (show (θ.2 : ℝ) < (θ.2 : ℝ) + 1 by linarith))
+  have hp : ∀ᶠ η : PriceIncome k in 𝓝 θ, ∀ j, θ.1.val j / 2 < η.1.val j := by
+    apply Filter.eventually_all.mpr
+    intro j
+    have hjc : Continuous (fun η : PriceIncome k => η.1.val j) :=
+      (continuous_apply j).comp (continuous_subtype_val.comp continuous_fst)
+    have hj : θ.1.val j / 2 < θ.1.val j := by have h := θ.1.property j; linarith
+    exact hjc.continuousAt.eventually (isOpen_Ioi.mem_nhds hj)
+  filter_upwards [hy, hp] with η hy hp
+  intro x hx
+  refine ⟨x.property, fun j => ?_⟩
+  apply (le_div_iff₀ (by have h := θ.1.property j; positivity)).mpr
+  have h₁ := commodity_expenditure_le η.1 x j
+  have h₂ := mul_le_mul_of_nonneg_right (hp j).le (x.property j)
+  change Expenditure η.1 x ≤ (η.2 : ℝ) at hx
+  change x.val j * (θ.1.val j / 2) ≤ (θ.2 : ℝ) + 1
+  nlinarith
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from `Volume1/03_ConsumerDemand/ConsumerDemand/IndirectUtility.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`; imports and namespace adapted for Chapter 14.
+
+# Marshallian demand and indirect utility
+
+Kreps I, Definition 3.2 and Proposition 3.3, pp. 54-56. The budget correspondence
+satisfies all hypotheses of the maximum theorem, so demand is nonempty, locally
+bounded and upper semicontinuous, and indirect utility is continuous. The domain
+includes zero income. On every subset where demand is singleton-valued its
+selection is relatively continuous, which includes the book's open subsets.
+-/
+
+namespace Kreps.GeneralEquilibrium.Consumer
+
+open scoped NNReal Topology
+
+/-- **Definition 3.2:** the value of the consumer's problem, attained for continuous utility. -/
+noncomputable def IndirectUtility {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (y : ℝ≥0) : ℝ := sSup (u '' BudgetSet p y)
+
+/-- Every demanded bundle gives exactly the indirect utility value. -/
+theorem indirectUtility_eq_of_mem {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    {p : PositivePrices k} {y : ℝ≥0} {x : NonnegativeOrthant k}
+    (hx : x ∈ MarshallianDemand u p y) : IndirectUtility u p y = u x :=
+  parametricValue_eq_of_maximum (A := fun θ : PriceIncome k => BudgetSet θ.1 θ.2)
+    (F := fun _ z => u z) (p := (p, y)) hx
+
+/-- At zero income, indirect utility equals the utility of consuming nothing. -/
+theorem indirectUtility_zero {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) : IndirectUtility u p 0 = u (ZeroBundle k) := by
+  apply indirectUtility_eq_of_mem
+  rw [marshallianDemand_zero]
+  exact Set.mem_singleton _
+
+/-- **Proposition 3.3(a):** demand and indirect utility are homogeneous of degree zero. -/
+theorem proposition_3_3a {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (a : ℝ) (ha : 0 < a) (p : PositivePrices k) (y : ℝ≥0) :
+    MarshallianDemand u (ScalePrices a ha p) (⟨a, ha.le⟩ * y) = MarshallianDemand u p y ∧
+      IndirectUtility u (ScalePrices a ha p) (⟨a, ha.le⟩ * y) = IndirectUtility u p y := by
+  refine ⟨proposition_3_1a u a ha p y, ?_⟩
+  simp only [IndirectUtility, budgetSet_scale]
+
+/-- Berge's theorem applies with every budget-continuity and compactness hypothesis discharged. -/
+theorem consumer_maximum_theorem {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) :
+    (∀ θ : PriceIncome k, (MarshallianDemand u θ.1 θ.2).Nonempty) ∧
+      SequentialUpper (fun θ : PriceIncome k => MarshallianDemand u θ.1 θ.2) ∧
+      LocalCompactBound (fun θ : PriceIncome k => MarshallianDemand u θ.1 θ.2) ∧
+      Continuous (fun θ : PriceIncome k => IndirectUtility u θ.1 θ.2) :=
+  maximum_theorem (A := fun θ : PriceIncome k => BudgetSet θ.1 θ.2)
+    (F := fun _ x => u x) (hu.comp continuous_snd) budgetSet_sequentialLower
+    budgetSet_sequentialUpper budgetSet_localCompactBound (fun θ => budgetSet_nonempty θ.1 θ.2)
+
+/-- **Proposition 3.3(b):** demand is upper semicontinuous in the book's closed-graph convention. -/
+theorem proposition_3_3b {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u) :
+    SequentialUpper (fun θ : PriceIncome k => MarshallianDemand u θ.1 θ.2) :=
+  (consumer_maximum_theorem hu).2.1
+
+/-- The same demand correspondence has a common compact bound around each parameter. -/
+theorem marshallianDemand_localCompactBound {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) :
+    LocalCompactBound (fun θ : PriceIncome k => MarshallianDemand u θ.1 θ.2) :=
+  (consumer_maximum_theorem hu).2.2.1
+
+/-- Each complete set of demanded bundles is compact. -/
+theorem marshallianDemand_isCompact {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p : PositivePrices k) (y : ℝ≥0) :
+    IsCompact (MarshallianDemand u p y) :=
+  (proposition_3_3b hu).isCompact (marshallianDemand_localCompactBound hu) (p, y)
+
+/-- Demand also satisfies Mathlib's open-set definition of upper hemicontinuity. -/
+theorem marshallianDemand_upperHemicontinuous {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) :
+    UpperHemicontinuous (fun θ : PriceIncome k => MarshallianDemand u θ.1 θ.2) := by
+  intro θ
+  obtain ⟨K, hK, hlocal⟩ := marshallianDemand_localCompactBound hu θ
+  exact sequentialUpper_upperHemicontinuousAt (proposition_3_3b hu) hK.isSeqCompact hlocal
+
+/-- **Proposition 3.3(c):** indirect utility is continuous even at zero income. -/
+theorem proposition_3_3c {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u) :
+    Continuous (fun θ : PriceIncome k => IndirectUtility u θ.1 θ.2) :=
+  (consumer_maximum_theorem hu).2.2.2
+
+/-- **Proposition 3.3(b):** a unique demand selection is continuous on its parameter subset. -/
+theorem proposition_3_3b_unique {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (S : Set (PriceIncome k)) (s : S → NonnegativeOrthant k)
+    (hs : ∀ θ : S, MarshallianDemand u θ.val.1 θ.val.2 = {s θ}) : Continuous s := by
+  apply continuous_of_singleton_correspondence
+  · intro θ x θ₀ x₀ hθ hx hm
+    have hmem : x₀ ∈ MarshallianDemand u θ₀.val.1 θ₀.val.2 :=
+      proposition_3_3b hu (fun n => (θ n).val) x θ₀.val x₀
+        (continuous_subtype_val.continuousAt.tendsto.comp hθ) hx
+        (fun n => by
+          change x n ∈ MarshallianDemand u (θ n).val.1 (θ n).val.2
+          rw [hs (θ n)]
+          exact hm n)
+    rwa [hs θ₀] at hmem
+  · intro θ
+    obtain ⟨K, hK, hlocal⟩ := marshallianDemand_localCompactBound hu θ.val
+    refine ⟨K, hK, ?_⟩
+    have hrestricted := (continuous_subtype_val.continuousAt (x := θ)).eventually hlocal
+    filter_upwards [hrestricted] with η hη
+    rwa [hs η] at hη
+
+end Kreps.GeneralEquilibrium.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Recession and finite profits for aggregate excess demand
+
+Kreps I, §14.4, pp. 346--348; Chapter 9, pp. 204--207. Adapted from Chapter 9's
+`Recession`, `ProductionProperties` and `ClassicalDemand/DualitySupport`, commit
+`7c3d95a251897b82025e82046b896ea5808e1e04`. Only the required recession and dot-product
+arguments are included; the large unrelated production library is not copied.
+-/
+
+namespace Kreps.GeneralEquilibrium.Production
+
+open Filter Topology
+
+variable {k : ℕ}
+
+/-- The open positive orthant of prices used for the production correspondence. -/
+def StrictlyPositive (p : Fin k → ℝ) : Prop := ∀ i, 0 < p i
+
+/-- The dot product is bounded by `L` times the product of the sup norms. -/
+theorem duality_abs_dotProduct_le (a b : Fin k → ℝ) : |a ⬝ᵥ b| ≤ k * (‖a‖ * ‖b‖) := by
+  unfold dotProduct
+  calc |∑ i, a i * b i| ≤ ∑ i, |a i * b i| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _i : Fin k, ‖a‖ * ‖b‖ := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        rw [abs_mul]
+        have h1 := norm_le_pi_norm a i
+        have h2 := norm_le_pi_norm b i
+        rw [Real.norm_eq_abs] at h1 h2
+        exact mul_le_mul h1 h2 (abs_nonneg _) (norm_nonneg _)
+    _ = k * (‖a‖ * ‖b‖) := by simp
+
+/-- Strictly positive prices value every nonzero nonnegative vector strictly positively. -/
+theorem dot_pos_of_nonneg_ne_zero {p d : Fin k → ℝ} (hp : StrictlyPositive p)
+    (hd : 0 ≤ d) (hne : d ≠ 0) : 0 < p ⬝ᵥ d := by
+  have hex : ∃ i, 0 < d i := by
+    by_contra h
+    push Not at h
+    exact hne (funext fun i => le_antisymm (h i) (hd i))
+  obtain ⟨i, hi⟩ := hex
+  exact Finset.sum_pos' (fun j _ => mul_nonneg (hp j).le (hd j))
+    ⟨i, Finset.mem_univ _, mul_pos (hp i) hi⟩
+
+/-- The normalized production plan used in the recession-cone condition. -/
+noncomputable def normalizedPlan (z : Fin k → ℝ) : Fin k → ℝ := ‖z‖⁻¹ • z
+
+/-- Kreps's recession-cone condition, expressed using all convergent subsequences. -/
+def RecessionProperty (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ (z : ℕ → Fin k → ℝ) (v : Fin k → ℝ), (∀ n, z n ∈ Z) →
+    Tendsto (fun n => ‖z n‖) atTop atTop →
+    Tendsto (fun n => normalizedPlan (z n)) atTop (𝓝 v) → v ≤ 0
+
+/-- Finiteness of profit at every strictly positive price. -/
+def FinitePositiveProfit (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ p : Fin k → ℝ, StrictlyPositive p → BddAbove ((fun z => p ⬝ᵥ z) '' Z)
+
+/-- Positive linear tests characterize the nonpositive orthant. -/
+theorem nonpos_of_positive_tests {v : Fin k → ℝ}
+    (h : ∀ p : Fin k → ℝ, StrictlyPositive p → p ⬝ᵥ v ≤ 0) : v ≤ 0 := by
+  intro i
+  by_contra hv
+  have hi : 0 < v i := lt_of_not_ge hv
+  let t : ℝ := (|((1 : Fin k → ℝ) ⬝ᵥ v)| + 1) / v i
+  have ht : 0 < t := div_pos (by positivity) hi
+  have hp : StrictlyPositive ((1 : Fin k → ℝ) + t • Pi.single i 1) := by
+    intro j
+    have hj : 0 ≤ (Pi.single i (1 : ℝ) : Fin k → ℝ) j := by
+      simp only [Pi.single_apply]
+      split_ifs <;> norm_num
+    simp only [Pi.add_apply, Pi.one_apply, Pi.smul_apply, smul_eq_mul]
+    nlinarith
+  have hb := h _ hp
+  rw [add_dotProduct, smul_dotProduct, single_dotProduct, one_mul, smul_eq_mul] at hb
+  have htval : t * v i = |((1 : Fin k → ℝ) ⬝ᵥ v)| + 1 := by
+    exact div_mul_cancel₀ _ hi.ne'
+  rw [htval] at hb
+  linarith [neg_abs_le ((1 : Fin k → ℝ) ⬝ᵥ v)]
+
+/-- Finite profits imply the recession condition, without requiring closedness. -/
+theorem recession_of_finitePositiveProfit {Z : Set (Fin k → ℝ)}
+    (hfin : FinitePositiveProfit Z) : RecessionProperty Z := by
+  intro z v hz hn hv
+  apply nonpos_of_positive_tests
+  intro p hp
+  obtain ⟨M, hM⟩ := hfin p hp
+  have hinv : Tendsto (fun n => ‖z n‖⁻¹) atTop (𝓝 (0 : ℝ)) :=
+    tendsto_inv_atTop_zero.comp hn
+  have hdot : Tendsto (fun n => p ⬝ᵥ normalizedPlan (z n)) atTop (𝓝 (p ⬝ᵥ v)) :=
+    (by fun_prop : Continuous fun x => p ⬝ᵥ x).continuousAt.tendsto.comp hv
+  have hbound : ∀ n, p ⬝ᵥ normalizedPlan (z n) ≤ ‖z n‖⁻¹ * M := by
+    intro n
+    rw [normalizedPlan, dotProduct_smul, smul_eq_mul]
+    exact mul_le_mul_of_nonneg_left (hM ⟨z n, hz n, rfl⟩) (inv_nonneg.mpr (norm_nonneg _))
+  have := le_of_tendsto_of_tendsto hdot (hinv.mul_const M) (Eventually.of_forall hbound)
+  simpa using this
+
+/-- Every nonzero production plan normalizes to the unit sphere. -/
+theorem norm_normalizedPlan {z : Fin k → ℝ} (hz : z ≠ 0) : ‖normalizedPlan z‖ = 1 := by
+  rw [normalizedPlan, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _))]
+  exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)
+
+/-- The recession condition rules out unbounded profit at every positive price. -/
+theorem finitePositiveProfit_of_recession {Z : Set (Fin k → ℝ)}
+    (hrec : RecessionProperty Z) : FinitePositiveProfit Z := by
+  intro p hp
+  by_contra hb
+  rw [not_bddAbove_iff] at hb
+  have hex : ∀ n : ℕ, ∃ z ∈ Z, 0 < p ⬝ᵥ z ∧ (n : ℝ) + 1 < ‖z‖ := by
+    intro n
+    obtain ⟨_, ⟨z, hz, rfl⟩, hbig⟩ := hb (((n : ℝ) + 1) * (k * ‖p‖ + 1))
+    have hbnd := duality_abs_dotProduct_le p z
+    have hcoef : 0 ≤ (k : ℝ) * ‖p‖ := mul_nonneg (Nat.cast_nonneg _) (norm_nonneg _)
+    have hprofit : 0 < p ⬝ᵥ z := by nlinarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+    refine ⟨z, hz, hprofit, ?_⟩
+    rw [abs_of_pos hprofit] at hbnd
+    nlinarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+  choose z hz hprof hnorm using hex
+  have hz0 : ∀ n, z n ≠ 0 := by
+    intro n h
+    have := hnorm n
+    simp only [h, norm_zero] at this
+    linarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+  have hball : ∀ n, normalizedPlan (z n) ∈ Metric.closedBall (0 : Fin k → ℝ) 1 := by
+    intro n
+    rw [Metric.mem_closedBall, dist_zero_right, norm_normalizedPlan (hz0 n)]
+  obtain ⟨v, _, s, hs, hv⟩ := (isCompact_closedBall (0 : Fin k → ℝ) 1).tendsto_subseq hball
+  have hn : Tendsto (fun n => ‖z n‖) atTop atTop := by
+    apply tendsto_atTop.2
+    intro R
+    obtain ⟨N, hN⟩ := exists_nat_gt R
+    filter_upwards [eventually_ge_atTop N] with n hn
+    have hcast : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
+    exact le_of_lt (by linarith [hnorm n])
+  have hv0 : v ≤ 0 := hrec (fun n => z (s n)) v (fun n => hz (s n))
+    (hn.comp hs.tendsto_atTop) hv
+  have hnormv : ‖v‖ = 1 := by
+    have heq : (fun n => ‖normalizedPlan (z (s n))‖) = fun _ => (1 : ℝ) :=
+      funext fun n => norm_normalizedPlan (hz0 (s n))
+    have ht := hv.norm
+    change Tendsto (fun n => ‖normalizedPlan (z (s n))‖) atTop (𝓝 ‖v‖) at ht
+    rw [heq] at ht
+    exact tendsto_nhds_unique ht tendsto_const_nhds
+  have hvne : v ≠ 0 := by intro h; simp [h] at hnormv
+  have hneg : p ⬝ᵥ v < 0 := by
+    have h := dot_pos_of_nonneg_ne_zero hp (neg_nonneg.mpr hv0) (neg_ne_zero.mpr hvne)
+    rw [dotProduct_neg] at h
+    linarith
+  have hdot := (by fun_prop : Continuous fun x : Fin k → ℝ => p ⬝ᵥ x).continuousAt.tendsto.comp hv
+  have hnonneg : 0 ≤ p ⬝ᵥ v := le_of_tendsto_of_tendsto tendsto_const_nhds hdot
+    (Eventually.of_forall fun n => by
+    change 0 ≤ p ⬝ᵥ normalizedPlan (z (s n))
+    rw [normalizedPlan, dotProduct_smul, smul_eq_mul]
+    exact mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (hprof _).le)
+  exact (not_lt_of_ge hnonneg) hneg
+
+/-- The recession property is equivalent to finiteness of every positive-price profit. -/
+theorem recession_iff_finitePositiveProfit (Z : Set (Fin k → ℝ)) :
+    RecessionProperty Z ↔ FinitePositiveProfit Z :=
+  ⟨finitePositiveProfit_of_recession, recession_of_finitePositiveProfit⟩
+
+end Kreps.GeneralEquilibrium.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite profit functions on the positive-price domain
+
+Kreps I, §14.4, pp. 346--348; Chapter 9, pp. 204--207. The recession condition
+provides finite profits. Their supremum is convex, hence continuous on the open
+positive-price domain. These proofs use the actual unbounded technologies.
+-/
+
+namespace Kreps.GeneralEquilibrium.Production
+
+open Filter Topology
+
+variable {k : ℕ}
+
+/-- Maximal profit, meaningful on the nonempty finite-profit domain. -/
+noncomputable def profit (Z : Set (Fin k → ℝ)) (p : Fin k → ℝ) : ℝ :=
+  sSup ((fun z => p ⬝ᵥ z) '' Z)
+
+/-- The native set of globally profit-maximizing netputs. -/
+def supply (Z : Set (Fin k → ℝ)) (p : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {z | z ∈ Z ∧ ∀ y ∈ Z, p ⬝ᵥ y ≤ p ⬝ᵥ z}
+
+/-- Attainment identifies the supremum with the maximizing plan's profit. -/
+theorem profit_eq_of_supply {Z : Set (Fin k → ℝ)} {p z : Fin k → ℝ}
+    (hz : z ∈ supply Z p) : profit Z p = p ⬝ᵥ z :=
+  IsGreatest.csSup_eq ⟨⟨z, hz.1, rfl⟩, by rintro _ ⟨y, hy, rfl⟩; exact hz.2 y hy⟩
+
+/-- The positive-price orthant is open. -/
+theorem positive_prices_open : IsOpen {p : Fin k → ℝ | StrictlyPositive p} := by
+  have heq : {p : Fin k → ℝ | StrictlyPositive p} = ⋂ i, {p | 0 < p i} := by
+    ext p
+    simp [StrictlyPositive]
+  rw [heq]
+  exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
+
+/-- The positive-price orthant is convex, including mixtures with a zero coefficient. -/
+theorem positive_prices_convex : Convex ℝ {p : Fin k → ℝ | StrictlyPositive p} := by
+  intro p hp q hq a b ha hb hab i
+  by_cases ha0 : a = 0
+  · have hb1 : b = 1 := by linarith
+    simpa [ha0, hb1] using hq i
+  · exact add_pos_of_pos_of_nonneg (mul_pos (lt_of_le_of_ne ha (Ne.symm ha0)) (hp i))
+      (mul_nonneg hb (hq i).le)
+
+/-- Finite positive-price profits remain finite throughout a neighborhood of each positive price. -/
+theorem finite_profit_eventually {Z : Set (Fin k → ℝ)} (hfin : FinitePositiveProfit Z)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z) := by
+  filter_upwards [positive_prices_open.mem_nhds hp] with q hq
+  exact hfin q hq
+
+/-- Supremum profit is convex on every convex region where it is finite. -/
+theorem profit_convexOn {Z S : Set (Fin k → ℝ)} (hne : Z.Nonempty) (hS : Convex ℝ S)
+    (hfin : ∀ p ∈ S, BddAbove ((fun z => p ⬝ᵥ z) '' Z)) : ConvexOn ℝ S (profit Z) := by
+  refine ⟨hS, ?_⟩
+  intro p hp q hq a b ha hb hab
+  apply csSup_le (hne.image _)
+  rintro _ ⟨z, hz, rfl⟩
+  have hpz : p ⬝ᵥ z ≤ profit Z p := le_csSup (hfin p hp) ⟨z, hz, rfl⟩
+  have hqz : q ⬝ᵥ z ≤ profit Z q := le_csSup (hfin q hq) ⟨z, hz, rfl⟩
+  simpa only [add_dotProduct, smul_dotProduct, smul_eq_mul] using
+    add_le_add (mul_le_mul_of_nonneg_left hpz ha) (mul_le_mul_of_nonneg_left hqz hb)
+
+/-- Convex finite profits are continuous on the entire open positive-price orthant. -/
+theorem profit_continuousOn_of_finite {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    (hfin : FinitePositiveProfit Z) :
+    ContinuousOn (profit Z) {p : Fin k → ℝ | StrictlyPositive p} :=
+  (profit_convexOn hne positive_prices_convex hfin).continuousOn positive_prices_open
+
+/-- Finiteness in a neighborhood implies continuity at its center. -/
+theorem profit_continuousAt_of_locally_finite {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    {p : Fin k → ℝ} (hb : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) :
+    ContinuousAt (profit Z) p := by
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hb
+  have hc : ConvexOn ℝ (Metric.ball p ε) (profit Z) :=
+    profit_convexOn hne (convex_ball p ε) (fun _ hq => hball hq)
+  exact (hc.continuousOn Metric.isOpen_ball).continuousAt (Metric.ball_mem_nhds p hε)
+
+end Kreps.GeneralEquilibrium.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Production choices from primitive recession hypotheses
+
+Kreps I, §14.4, pp. 346--348; Chapter 9, Lemma 9.8 and Proposition 9.9.
+The uniform upper-section bound adapts `CompetitiveFirms/ProfitContinuity.lean`
+at commit `7c3d95a251897b82025e82046b896ea5808e1e04`. The remaining native
+wrappers derive attainment, closed graphs and local compact bounds for supply.
+-/
+
+namespace Kreps.GeneralEquilibrium.Production
+
+open Consumer Filter Topology
+
+variable {k : ℕ}
+
+/-- An upper section contains the feasible plans that weakly improve on a baseline plan. -/
+def ProfitUpperSection (Z : Set (Fin k → ℝ)) (z₀ p : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  Z ∩ {z | p ⬝ᵥ z₀ ≤ p ⬝ᵥ z}
+
+/-- A fixed feasible baseline makes nearby profit upper sections uniformly bounded. -/
+theorem locally_bounded_profit_upper_sections_of_locally_finite {Z : Set (Fin k → ℝ)}
+    {z₀ : Fin k → ℝ} (hz₀ : z₀ ∈ Z) {p : Fin k → ℝ}
+    (hfin : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) :
+    ∃ R : ℝ, ∀ᶠ q in 𝓝 p, ∀ z ∈ ProfitUpperSection Z z₀ q, ‖z‖ ≤ R := by
+  have hcont : ContinuousAt (profit Z) p :=
+    profit_continuousAt_of_locally_finite ⟨z₀, hz₀⟩ hfin
+  have hevent : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z) ∧
+      profit Z q < profit Z p + 1 ∧
+      p ⬝ᵥ z₀ - 1 < q ⬝ᵥ z₀ := by
+    have hd : ContinuousAt (fun q : Fin k → ℝ => q ⬝ᵥ z₀) p := by fun_prop
+    filter_upwards [hfin,
+      hcont.eventually (eventually_lt_nhds (show profit Z p < profit Z p + 1 by linarith)),
+      hd.eventually (eventually_gt_nhds (show p ⬝ᵥ z₀ - 1 < p ⬝ᵥ z₀ by linarith))]
+      with q hq hval hbase
+    exact ⟨hq, hval, hbase⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hevent
+  let d : ℝ := ε / 4
+  have hd : 0 < d := by dsimp [d]; positivity
+  let R : ℝ := (profit Z p + 1 - (p ⬝ᵥ z₀ - 1)) / d
+  refine ⟨max R 0, ?_⟩
+  filter_upwards [Metric.ball_mem_nhds p (show 0 < ε / 2 by positivity)] with q hq
+  intro z hz
+  have hqball : dist q p < ε := lt_trans hq (by linarith)
+  have hlow : p ⬝ᵥ z₀ - 1 < q ⬝ᵥ z := (hball hqball).2.2.trans_le hz.2
+  have hshift : ∀ i : Fin k, ∀ a : ℝ, |a| = d →
+      dist (q + a • Pi.single i 1) p < ε := by
+    intro i a ha
+    rw [dist_eq_norm]
+    calc ‖q + a • Pi.single i 1 - p‖ ≤ ‖q - p‖ + ‖a • Pi.single i 1‖ := by
+          rw [show q + a • Pi.single i 1 - p = (q - p) + a • Pi.single i 1 by abel]
+          exact norm_add_le _ _
+      _ < ε := by
+          rw [norm_smul, Real.norm_eq_abs, ha, Pi.norm_single, Real.norm_eq_abs, abs_one, mul_one]
+          rw [Metric.mem_ball, dist_eq_norm] at hq
+          dsimp [d]
+          linarith
+  apply (pi_norm_le_iff_of_nonneg (le_max_right R 0)).mpr
+  intro i
+  have hcoord : ∀ a : ℝ, |a| = d → a * z i < profit Z p + 1 - (p ⬝ᵥ z₀ - 1) := by
+    intro a ha
+    have hprice := hball (hshift i a ha)
+    have hub : (q + a • Pi.single i 1) ⬝ᵥ z ≤ profit Z (q + a • Pi.single i 1) :=
+      le_csSup hprice.1 ⟨z, hz.1, rfl⟩
+    rw [add_dotProduct, smul_dotProduct, single_dotProduct, one_mul, smul_eq_mul] at hub
+    linarith [hprice.2.1]
+  have hplus := hcoord d (abs_of_pos hd)
+  have hminus := hcoord (-d) (by rw [abs_neg, abs_of_pos hd])
+  have hzbound : |z i| ≤ R := by
+    rw [abs_le]
+    dsimp [R]
+    constructor
+    · apply neg_le.mp
+      apply (le_div_iff₀ hd).mpr
+      nlinarith
+    · apply (le_div_iff₀ hd).mpr
+      nlinarith
+  exact (by simpa only [Real.norm_eq_abs] using hzbound.trans (le_max_left R 0))
+
+/-- A fixed upper profit section is compact at a locally finite price. -/
+theorem upper_section_compact {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    {z₀ p : Fin k → ℝ} (hz₀ : z₀ ∈ Z)
+    (hfin : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) :
+    IsCompact (ProfitUpperSection Z z₀ p) := by
+  obtain ⟨R, hR⟩ := locally_bounded_profit_upper_sections_of_locally_finite hz₀ hfin
+  have hb : ∀ z ∈ ProfitUpperSection Z z₀ p, ‖z‖ ≤ R := mem_of_mem_nhds hR
+  apply (isCompact_closedBall (0 : Fin k → ℝ) R).of_isClosed_subset
+  · exact hcl.inter (isClosed_le continuous_const (by fun_prop))
+  · intro z hz
+    simpa [Metric.mem_closedBall, dist_zero_right] using hb z hz
+
+/-- Closed nonempty technologies with the recession property attain every positive-price profit. -/
+theorem supply_nonempty {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z) (hne : Z.Nonempty)
+    (hrec : RecessionProperty Z) (p : Consumer.PositivePrices k) : (supply Z p.val).Nonempty := by
+  obtain ⟨z₀, hz₀⟩ := hne
+  have hK := upper_section_compact hcl hz₀
+    (finite_profit_eventually (finitePositiveProfit_of_recession hrec) p.property)
+  have hneK : (ProfitUpperSection Z z₀ p.val).Nonempty :=
+    ⟨z₀, hz₀, show p.val ⬝ᵥ z₀ ≤ p.val ⬝ᵥ z₀ from le_rfl⟩
+  obtain ⟨z, hz, hmax⟩ := hK.exists_isMaxOn hneK
+    (by fun_prop : Continuous fun z : Fin k → ℝ => p.val ⬝ᵥ z).continuousOn
+  refine ⟨z, hz.1, fun y hy => ?_⟩
+  by_cases hh : p.val ⬝ᵥ z₀ ≤ p.val ⬝ᵥ y
+  · exact hmax ⟨hy, hh⟩
+  · exact (not_le.mp hh).le.trans hz.2
+
+/-- The native supply correspondence has a sequentially closed graph. -/
+theorem supply_sequentialUpper {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z) :
+    SequentialUpper (fun p : Consumer.PositivePrices k => supply Z p.val) := by
+  apply parametricMaxima_sequentialUpper (A := fun _ : Consumer.PositivePrices k => Z)
+    (F := fun p z => p.val ⬝ᵥ z)
+  · intro p z p₀ zlim _ hz hm
+    exact hcl.mem_of_tendsto hz (Eventually.of_forall hm)
+  · intro p p₀ _ z hz
+    exact ⟨fun _ => z, Eventually.of_forall fun _ => hz, tendsto_const_nhds⟩
+  · fun_prop
+
+/-- The recession property supplies a common compact container for all nearby optimal plans. -/
+theorem supply_localCompactBound {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    (hrec : RecessionProperty Z) :
+    LocalCompactBound (fun p : Consumer.PositivePrices k => supply Z p.val) := by
+  obtain ⟨z₀, hz₀⟩ := hne
+  intro p
+  obtain ⟨R, hR⟩ := locally_bounded_profit_upper_sections_of_locally_finite hz₀
+    (finite_profit_eventually (finitePositiveProfit_of_recession hrec) p.property)
+  refine ⟨Metric.closedBall 0 R, isCompact_closedBall _ _, ?_⟩
+  have ht := continuous_subtype_val.continuousAt.tendsto (x := p)
+  filter_upwards [ht.eventually hR] with q hq z hz
+  simpa only [Metric.mem_closedBall, dist_zero_right] using hq z ⟨hz.1, hz.2 z₀ hz₀⟩
+
+/-- Maximized profit is continuous on the subtype of positive prices. -/
+theorem profit_continuous {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    (hrec : RecessionProperty Z) :
+    Continuous (fun p : Consumer.PositivePrices k => profit Z p.val) :=
+  (profit_continuousOn_of_finite hne (finitePositiveProfit_of_recession hrec)).domRestrict
+
+/-- Convex technologies have convex profit-maximizing sets. -/
+theorem supply_convex {Z : Set (Fin k → ℝ)} (hZ : Convex ℝ Z) (p : Fin k → ℝ) :
+    Convex ℝ (supply Z p) := by
+  intro z hz w hw a b ha hb hab
+  refine ⟨hZ hz.1 hw.1 ha hb hab, fun y hy => ?_⟩
+  calc
+    p ⬝ᵥ y = a * (p ⬝ᵥ y) + b * (p ⬝ᵥ y) := by rw [← add_mul, hab, one_mul]
+    _ ≤ a * (p ⬝ᵥ z) + b * (p ⬝ᵥ w) :=
+      add_le_add (mul_le_mul_of_nonneg_left (hz.2 y hy) ha)
+        (mul_le_mul_of_nonneg_left (hw.2 y hy) hb)
+    _ = _ := by simp only [dotProduct_add, dotProduct_smul, smul_eq_mul]
+
+/-- Supply is homogeneous of degree zero on its full price domain. -/
+theorem supply_homogeneous (Z : Set (Fin k → ℝ)) (p : Fin k → ℝ) {a : ℝ} (ha : 0 < a) :
+    supply Z (a • p) = supply Z p := by
+  ext z
+  simp only [supply, Set.mem_ofPred_eq, smul_dotProduct, smul_eq_mul,
+    mul_le_mul_iff_right₀ ha]
+
+/-- At an attained maximum, positive price scaling scales the profit value by the same factor. -/
+theorem profit_homogeneous {Z : Set (Fin k → ℝ)} {p : Fin k → ℝ}
+    (hne : (supply Z p).Nonempty) {a : ℝ} (ha : 0 < a) :
+    profit Z (a • p) = a * profit Z p := by
+  obtain ⟨z, hz⟩ := hne
+  have hz' : z ∈ supply Z (a • p) := by rwa [supply_homogeneous Z p ha]
+  rw [profit_eq_of_supply hz', profit_eq_of_supply hz, smul_dotProduct, smul_eq_mul]
+
+end Kreps.GeneralEquilibrium.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite aggregation of correspondences
+
+Local copy from Chapter 13, CorrespondenceAggregation.lean, at commit
+56b88880da7dbd3f63473c45e5674ce0a554405. Imports and namespace adapted.
+
+The topology needed for Proposition 13.6 and Problem 13.5. Finite products preserve
+the sequential closed-graph property and local compact bounds. A continuous image
+preserves the former property when the preimage correspondence has a local compact bound;
+this compactness hypothesis is essential and is not inferred from a closed graph alone.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Consumer Filter
+open scoped Topology
+
+/-- Finite products preserve sequential upper semicontinuity. -/
+theorem sequentialUpper_pi {P ι X : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    (A : ι → P → Set X) (hA : ∀ i, SequentialUpper (A i)) :
+    SequentialUpper (fun p => {x : ι → X | ∀ i, x i ∈ A i p}) := by
+  intro p x p₀ x₀ hp hx hm i
+  exact hA i p (fun n => x n i) p₀ (x₀ i) hp ((tendsto_pi_nhds.mp hx) i)
+    (fun n => hm n i)
+
+/-- A finite family of locally compact-bounded correspondences has a product bound. -/
+theorem localCompactBound_pi {P ι X : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    [Finite ι] (A : ι → P → Set X) (hA : ∀ i, LocalCompactBound (A i)) :
+    LocalCompactBound (fun p => {x : ι → X | ∀ i, x i ∈ A i p}) := by
+  intro p
+  choose K hK hlocal using fun i => hA i p
+  refine ⟨{x : ι → X | ∀ i, x i ∈ K i}, isCompact_pi_infinite hK, ?_⟩
+  filter_upwards [Filter.eventually_all.mpr hlocal] with q hq x hx i
+  exact hq i (hx i)
+
+/-- Continuous images preserve local compact bounds. -/
+theorem localCompactBound_image {P X Y : Type*} [TopologicalSpace P]
+    [TopologicalSpace X] [TopologicalSpace Y] {A : P → Set X}
+    (hA : LocalCompactBound A) {f : X → Y} (hf : Continuous f) :
+    LocalCompactBound (fun p => f '' A p) := by
+  intro p
+  obtain ⟨K, hK, hlocal⟩ := hA p
+  refine ⟨f '' K, hK.image hf, ?_⟩
+  filter_upwards [hlocal] with q hq
+  exact Set.image_mono hq
+
+/-- The compact-preimage argument for upper semicontinuity of an aggregate. -/
+theorem sequentialUpper_image {P X Y : Type*} [TopologicalSpace P]
+    [TopologicalSpace X] [FirstCountableTopology X] [TopologicalSpace Y] [T2Space Y]
+    {A : P → Set X} (hA : SequentialUpper A) (hB : LocalCompactBound A)
+    {f : X → Y} (hf : Continuous f) : SequentialUpper (fun p => f '' A p) := by
+  intro p y p₀ y₀ hp hy hm
+  choose x hx hxy using hm
+  obtain ⟨K, hK, hlocal⟩ := hB p₀
+  have hev : ∀ᶠ n in atTop, x n ∈ K := by
+    filter_upwards [hp hlocal] with n hn
+    exact hn (hx n)
+  obtain ⟨x₀, _, ns, hns, hlim⟩ := hK.tendsto_subseq' hev.frequently
+  have hx₀ : x₀ ∈ A p₀ := hA (fun n => p (ns n)) (fun n => x (ns n)) p₀ x₀
+    (hp.comp hns.tendsto_atTop) hlim (fun n => hx (ns n))
+  refine ⟨x₀, hx₀, ?_⟩
+  have hfx := hf.continuousAt.tendsto.comp hlim
+  have hfy : Tendsto (fun n => f (x (ns n))) atTop (𝓝 y₀) := by
+    simpa only [Function.comp_def, hxy] using hy.comp hns.tendsto_atTop
+  exact tendsto_nhds_unique hfx hfy
+
+/-- Adding the current parameter to a correspondence preserves its closed graph. -/
+theorem sequentialUpper_parameterGraph {P X : Type*} [TopologicalSpace P] [T2Space P]
+    [TopologicalSpace X] {A : P → Set X} (hA : SequentialUpper A) :
+    SequentialUpper (fun p => {q : P × X | q.1 = p ∧ q.2 ∈ A p}) := by
+  intro p q p₀ q₀ hp hq hm
+  have hfirst : q₀.1 = p₀ := tendsto_nhds_unique
+    (continuous_fst.continuousAt.tendsto.comp hq)
+    (by simpa only [Function.comp_def, show (fun n => (q n).1) = p from
+      funext fun n => (hm n).1] using hp)
+  exact ⟨hfirst, hA p (fun n => (q n).2) p₀ q₀.2 hp
+    (continuous_snd.continuousAt.tendsto.comp hq) (fun n => (hm n).2)⟩
+
+/-- A compact neighborhood of the parameter and a local compact bound give a compact
+bound for the parameterized graph. -/
+theorem localCompactBound_parameterGraph {P X : Type*} [TopologicalSpace P]
+    [WeaklyLocallyCompactSpace P] [TopologicalSpace X] {A : P → Set X}
+    (hA : LocalCompactBound A) :
+    LocalCompactBound (fun p => {q : P × X | q.1 = p ∧ q.2 ∈ A p}) := by
+  intro p
+  obtain ⟨C, hC, hCp⟩ := exists_compact_mem_nhds p
+  obtain ⟨K, hK, hlocal⟩ := hA p
+  refine ⟨C ×ˢ K, hC.prod hK, ?_⟩
+  filter_upwards [hCp, hlocal] with q hq hlocal z hz
+  exact ⟨hz.1.symm ▸ hq, hlocal hz.2⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Aggregate excess demand with firms and distributed profits
+
+Kreps I, pp. 346–347. Households use the endogenous wealth of Definition 14.2:
+endowment value plus distributed maximized profits. The signed Minkowski sum
+subtracts optimal firm netputs. All optimizers, continuity, local compact bounds,
+convexity, homogeneity and Walras law are derived from primitive assumptions.
+Nonpositive aggregate excess demand is equivalent to the existing equilibrium
+definition. Consumer definitions are attributed local copies of Chapter 3;
+finite-product/image topology is copied from Chapter 13.
+
+Zero production is an explicit sufficient budget-viability hypothesis. No
+strictly positive income is required: the proof includes zero endowments and
+zero wealth. This theorem concerns positive prices; it does not extend the
+recession-based existence of supply to prices on the boundary of the simplex.
+-/
+
+namespace Kreps.GeneralEquilibrium
+open Consumer Filter Topology
+open scoped NNReal
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Primitive sufficient hypotheses for production excess demand on the positive-price domain.
+Zero production ensures nonnegative household wealth; this assumption is explicit. -/
+structure ProductionAggregationHyp (E : Economy H F k) : Prop where
+  consumption_orthant : ∀ h, E.consumption h = Set.Ici 0
+  utility_continuous : ∀ h, ContinuousOn (E.utility h) (E.consumption h)
+  utility_quasiconcave : ∀ h, QuasiconcaveOn ℝ (E.consumption h) (E.utility h)
+  utility_insatiable : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)
+  production_closed : ∀ f, IsClosed (E.production f)
+  production_convex : ∀ f, Convex ℝ (E.production f)
+  production_zero : ∀ f, 0 ∈ E.production f
+  production_recession : ∀ f, Production.RecessionProperty (E.production f)
+
+/-- Household wealth includes endowment value and ownership shares of maximized firm profits. -/
+noncomputable def profitWealth (E : Economy H F k) (p : Fin k → ℝ) (h : H) : ℝ :=
+  p ⬝ᵥ E.endowment h + ∑ f, E.share h f * Production.profit (E.production f) p
+
+/-- The full optimizing household correspondence at profit-funded wealth. -/
+def householdChoice (E : Economy H F k) (p : Fin k → ℝ) (h : H) : Set (Fin k → ℝ) :=
+  {x | x ∈ E.consumption h ∧ p ⬝ᵥ x ≤ profitWealth E p h ∧
+    ∀ y ∈ E.consumption h, p ⬝ᵥ y ≤ profitWealth E p h → E.utility h y ≤ E.utility h x}
+
+/-- The literal signed Minkowski aggregation on pp. 346–347: household net demands minus firms'
+optimal netputs. -/
+def productionExcessDemand (E : Economy H F k) (p : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {v | ∃ x : H → Fin k → ℝ, ∃ z : F → Fin k → ℝ,
+    (∀ h, x h ∈ householdChoice E p h) ∧
+    (∀ f, z f ∈ Production.supply (E.production f) p) ∧
+    v = (∑ h, (x h - E.endowment h)) - ∑ f, z f}
+
+/-- Every optimal firm profile gives the wealth used in Definition 14.2. -/
+theorem profitWealth_eq_wealth (E : Economy H F k) {p : Fin k → ℝ}
+    {z : F → Fin k → ℝ} (hz : ∀ f, z f ∈ Production.supply (E.production f) p) (h : H) :
+    profitWealth E p h = wealth E p z h := by
+  simp only [profitWealth, wealth, Production.profit_eq_of_supply (hz _)]
+
+/-- Nonnegative endowments and feasible zero production ensure affordable household budgets. -/
+theorem profitWealth_nonneg {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) (h : H) : 0 ≤ profitWealth E p.val h := by
+  have hend : 0 ≤ E.endowment h := by
+    have := E.endowment_mem h
+    rwa [hE.consumption_orthant] at this
+  apply add_nonneg
+  · exact Finset.sum_nonneg fun j _ => mul_nonneg (p.property j).le (hend j)
+  · apply Finset.sum_nonneg
+    intro f _
+    apply mul_nonneg (E.share_nonneg h f)
+    obtain ⟨z, hz⟩ := Production.supply_nonempty (hE.production_closed f)
+      (E.production_nonempty f) (hE.production_recession f) p
+    rw [Production.profit_eq_of_supply hz]
+    simpa only [dotProduct_zero] using hz.2 0 (hE.production_zero f)
+
+/-- Profit-funded income as a nonnegative scalar for the Chapter 3 consumer problem. -/
+noncomputable def householdIncome {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) (h : H) : ℝ≥0 := ⟨profitWealth E p.val h, profitWealth_nonneg hE p h⟩
+
+/-- The economy's utility restricted to the same orthant subtype used in Chapter 3. -/
+def householdUtility (E : Economy H F k) (h : H) (x : NonnegativeOrthant k) : ℝ :=
+  E.utility h x.val
+
+/-- Continuous primitive utilities remain continuous on the orthant subtype. -/
+theorem householdUtility_continuous {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (h : H) : Continuous (householdUtility E h) := by
+  have hc := hE.utility_continuous h
+  rw [hE.consumption_orthant] at hc
+  exact hc.domRestrict
+
+/-- The native household correspondence is exactly the image of Chapter 3 Marshallian demand. -/
+theorem householdChoice_eq_image {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) (h : H) :
+    householdChoice E p.val h = Subtype.val ''
+      MarshallianDemand (householdUtility E h) p (householdIncome hE p h) := by
+  ext x
+  constructor
+  · intro hx
+    have hnon : 0 ≤ x := by simpa only [hE.consumption_orthant, Set.mem_Ici] using hx.1
+    refine ⟨⟨x, hnon⟩, ⟨hx.2.1, ?_⟩, rfl⟩
+    intro y hy
+    exact hx.2.2 y.val (by simpa only [hE.consumption_orthant, Set.mem_Ici] using y.property) hy
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨by simpa only [hE.consumption_orthant, Set.mem_Ici] using x.property, hx.1, ?_⟩
+    intro y hy hb
+    have hnon : 0 ≤ y := by simpa only [hE.consumption_orthant, Set.mem_Ici] using hy
+    exact hx.2 ⟨y, hnon⟩ hb
+
+/-- Continuous utility and nonnegative profit-funded income give actual household optimizers. -/
+theorem householdChoice_nonempty {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) (h : H) : (householdChoice E p.val h).Nonempty := by
+  rw [householdChoice_eq_image hE]
+  exact (proposition_3_1b (householdUtility_continuous hE h) p _).image _
+
+/-- All consumer and firm optimization problems attain solutions, giving nonempty aggregate
+excess demand. -/
+theorem productionExcessDemand_nonempty {E : Economy H F k}
+    (hE : ProductionAggregationHyp E) (p : PositivePrices k) :
+    (productionExcessDemand E p.val).Nonempty := by
+  choose x hx using householdChoice_nonempty hE p
+  choose z hz using fun f => Production.supply_nonempty (hE.production_closed f)
+    (E.production_nonempty f) (hE.production_recession f) p
+  exact ⟨_, x, z, hx, hz, rfl⟩
+
+/-- Nonpositive aggregate excess demand is equivalent to the original Walrasian equilibrium
+definition, with the same endogenous wealth. -/
+theorem productionExcessDemand_equilibrium {E : Economy H F k} {p : Fin k → ℝ} :
+    (∃ v ∈ productionExcessDemand E p, v ≤ 0) ↔
+      ∃ x z, WalrasianEquilibrium E p x z := by
+  constructor
+  · rintro ⟨v, ⟨x, z, hx, hz, rfl⟩, hv⟩
+    refine ⟨x, z, ⟨fun h => (hx h).1, ?_, ?_, fun f => (hz f).1,
+      fun f => (hz f).2, ?_⟩⟩
+    · intro h
+      rw [← profitWealth_eq_wealth E hz]
+      exact (hx h).2.1
+    · intro h y hy hb
+      apply (hx h).2.2 y hy
+      rwa [profitWealth_eq_wealth E hz]
+    · intro j
+      have hh := hv j
+      simp only [Pi.sub_apply, Finset.sum_apply, Finset.sum_sub_distrib, Pi.zero_apply] at hh
+      linarith
+  · rintro ⟨x, z, he⟩
+    have hz : ∀ f, z f ∈ Production.supply (E.production f) p :=
+      fun f => ⟨he.production_mem f, he.firm_optimal f⟩
+    refine ⟨_, ⟨x, z, ?_, hz, rfl⟩, ?_⟩
+    · intro h
+      rw [householdChoice, Set.mem_ofPred_eq, profitWealth_eq_wealth E hz]
+      exact ⟨he.consumption_mem h, he.budget h, he.consumer_optimal h⟩
+    · intro j
+      simp only [Pi.sub_apply, Finset.sum_apply, Finset.sum_sub_distrib, Pi.zero_apply]
+      linarith [he.clearing j]
+
+/-- The economy's open-ball local insatiability implies the Chapter 3 closed-ball convention. -/
+theorem householdUtility_insatiable {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (h : H) : LocallyInsatiable (UtilityPref (householdUtility E h)) := by
+  intro x ε hε
+  have hx : x.val ∈ E.consumption h := by
+    simpa only [hE.consumption_orthant, Set.mem_Ici] using x.property
+  obtain ⟨y, hy, hd, hu⟩ := hE.utility_insatiable h x.val hx ε hε
+  have hy0 : 0 ≤ y := by simpa only [hE.consumption_orthant, Set.mem_Ici] using hy
+  exact ⟨⟨y, hy0⟩, hd.le, hu.le, not_le.mpr hu⟩
+
+/-- Local insatiability forces each household to spend all profit-funded wealth. -/
+theorem householdChoice_spends {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) {h : H} {x : Fin k → ℝ} (hx : x ∈ householdChoice E p.val h) :
+    p.val ⬝ᵥ x = profitWealth E p.val h := by
+  rw [householdChoice_eq_image hE] at hx
+  obtain ⟨x, hx, rfl⟩ := hx
+  exact proposition_3_1d (householdUtility_insatiable hE h) p _ hx
+
+/-- Ownership shares summing to one distribute every firm's entire profit. -/
+theorem sum_profitWealth (E : Economy H F k) (p : Fin k → ℝ) :
+    (∑ h, profitWealth E p h) = (∑ h, p ⬝ᵥ E.endowment h) +
+      ∑ f, Production.profit (E.production f) p := by
+  simp only [profitWealth, Finset.sum_add_distrib]
+  rw [Finset.sum_comm]
+  simp only [← Finset.sum_mul, E.share_sum, one_mul]
+
+/-- Budget exhaustion and full distribution of profits give the exact aggregate Walras equality. -/
+theorem productionExcessDemand_walras {E : Economy H F k}
+    (hE : ProductionAggregationHyp E) (p : PositivePrices k)
+    {v : Fin k → ℝ} (hv : v ∈ productionExcessDemand E p.val) : p.val ⬝ᵥ v = 0 := by
+  obtain ⟨x, z, hx, hz, rfl⟩ := hv
+  simp only [dotProduct_sub, dotProduct_sum, Finset.sum_sub_distrib,
+    householdChoice_spends hE p (hx _), sum_profitWealth,
+    Production.profit_eq_of_supply (hz _)]
+  ring
+
+/-- Quasi-concave utility makes the entire optimizing household correspondence convex. -/
+theorem householdChoice_convex {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : Fin k → ℝ) (h : H) : Convex ℝ (householdChoice E p h) := by
+  intro x hx y hy a b ha hb hab
+  obtain ⟨hC, hq⟩ := quasiconcaveOn_iff_min_le.mp (hE.utility_quasiconcave h)
+  refine ⟨hC hx.1 hy.1 ha hb hab, ?_, ?_⟩
+  · simp only [dotProduct_add, dotProduct_smul, smul_eq_mul]
+    calc
+      a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤
+          a * profitWealth E p h + b * profitWealth E p h :=
+        add_le_add (mul_le_mul_of_nonneg_left hx.2.1 ha)
+          (mul_le_mul_of_nonneg_left hy.2.1 hb)
+      _ = profitWealth E p h := by rw [← add_mul, hab, one_mul]
+  · intro w hw hbw
+    exact (le_min (hx.2.2 w hw hbw) (hy.2.2 w hw hbw)).trans
+      (hq hx.1 hy.1 ha hb hab)
+
+/-- Recession hypotheses imply continuous finite profits, hence continuous household wealth. -/
+theorem profitWealth_continuous {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (h : H) : Continuous (fun p : PositivePrices k => profitWealth E p.val h) := by
+  apply Continuous.add (by fun_prop)
+  apply continuous_finsetSum
+  intro f _
+  exact (Production.profit_continuous (E.production_nonempty f)
+    (hE.production_recession f)).const_mul (E.share h f)
+
+/-- The nonnegative-income parameter varies continuously, including zero wealth. -/
+theorem householdIncome_continuous {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (h : H) : Continuous (fun p : PositivePrices k => householdIncome hE p h) :=
+  (profitWealth_continuous hE h).subtype_mk _
+
+/-- Chapter 3 Berge results give a sequentially closed graph and a local compact bound. -/
+theorem householdChoice_topology {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (h : H) : SequentialUpper (fun p : PositivePrices k => householdChoice E p.val h) ∧
+      LocalCompactBound (fun p : PositivePrices k => householdChoice E p.val h) := by
+  let θ : PositivePrices k → PriceIncome k := fun p => (p, householdIncome hE p h)
+  have ht : Continuous θ := continuous_id.prodMk (householdIncome_continuous hE h)
+  let D := fun p : PositivePrices k =>
+    MarshallianDemand (householdUtility E h) p (householdIncome hE p h)
+  have hs : SequentialUpper D := by
+    intro p x p₀ x₀ hp hx hm
+    exact proposition_3_3b (householdUtility_continuous hE h) (θ ∘ p) x (θ p₀) x₀
+      (ht.continuousAt.tendsto.comp hp) hx hm
+  have hb : LocalCompactBound D := by
+    intro p
+    obtain ⟨K, hK, hnear⟩ := marshallianDemand_localCompactBound
+      (householdUtility_continuous hE h) (θ p)
+    exact ⟨K, hK, (ht.tendsto p).eventually hnear⟩
+  have he : (fun p : PositivePrices k => householdChoice E p.val h) =
+      fun p => Subtype.val '' D p := funext fun p => householdChoice_eq_image hE p h
+  rw [he]
+  exact ⟨sequentialUpper_image hs hb continuous_subtype_val,
+    localCompactBound_image hb continuous_subtype_val⟩
+
+/-- Scaling positive prices scales maximized profits and household wealth by the same factor. -/
+theorem profitWealth_scale {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) {a : ℝ} (ha : 0 < a) (h : H) :
+    profitWealth E (a • p.val) h = a * profitWealth E p.val h := by
+  simp only [profitWealth, smul_dotProduct, smul_eq_mul, mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro f _
+  rw [Production.profit_homogeneous (Production.supply_nonempty (hE.production_closed f)
+    (E.production_nonempty f) (hE.production_recession f) p) ha]
+  ring
+
+/-- The complete household demand set is homogeneous of degree zero. -/
+theorem householdChoice_scale {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) {a : ℝ} (ha : 0 < a) (h : H) :
+    householdChoice E (a • p.val) h = householdChoice E p.val h := by
+  ext x
+  simp only [householdChoice, Set.mem_ofPred_eq, smul_dotProduct, smul_eq_mul,
+    profitWealth_scale hE p ha, mul_le_mul_iff_right₀ ha]
+
+/-- The signed aggregate correspondence is homogeneous of degree zero. -/
+theorem productionExcessDemand_scale {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : PositivePrices k) {a : ℝ} (ha : 0 < a) :
+    productionExcessDemand E (a • p.val) = productionExcessDemand E p.val := by
+  simp only [productionExcessDemand, householdChoice_scale hE p ha,
+    Production.supply_homogeneous _ _ ha]
+
+/-- Convex individual optimizing sets give a convex signed aggregate. -/
+theorem productionExcessDemand_convex {E : Economy H F k} (hE : ProductionAggregationHyp E)
+    (p : Fin k → ℝ) : Convex ℝ (productionExcessDemand E p) := by
+  rintro v ⟨x, z, hx, hz, rfl⟩ w ⟨x', z', hx', hz', rfl⟩ a b ha hb hab
+  refine ⟨a • x + b • x', a • z + b • z',
+    fun h => householdChoice_convex hE p h (hx h) (hx' h) ha hb hab,
+    fun f => Production.supply_convex (hE.production_convex f) p
+      (hz f) (hz' f) ha hb hab, ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, Finset.sum_sub_distrib,
+    Finset.sum_add_distrib, ← Finset.smul_sum]
+  have hb1 : b = 1 - a := by linarith
+  rw [hb1]
+  module
+
+/-- The finite product of household and firm optimizing correspondences. -/
+def optimizingProfiles (E : Economy H F k) (p : Fin k → ℝ) :
+    Set ((H → Fin k → ℝ) × (F → Fin k → ℝ)) :=
+  {q | (∀ h, q.1 h ∈ householdChoice E p h) ∧
+    (∀ f, q.2 f ∈ Production.supply (E.production f) p)}
+
+/-- The signed summation map from optimizing profiles to net market demand. -/
+def profileNetDemand (E : Economy H F k)
+    (q : (H → Fin k → ℝ) × (F → Fin k → ℝ)) : Fin k → ℝ :=
+  (∑ h, (q.1 h - E.endowment h)) - ∑ f, q.2 f
+
+/-- The existential Minkowski definition equals the continuous image of optimizing profiles. -/
+theorem productionExcessDemand_image (E : Economy H F k) (p : Fin k → ℝ) :
+    productionExcessDemand E p = profileNetDemand E '' optimizingProfiles E p := by
+  ext v
+  constructor
+  · rintro ⟨x, z, hx, hz, he⟩
+    exact ⟨(x, z), ⟨hx, hz⟩, he.symm⟩
+  · rintro ⟨⟨x, z⟩, ⟨hx, hz⟩, he⟩
+    exact ⟨x, z, hx, hz, he.symm⟩
+
+/-- Finite products preserve closed graphs and local compact bounds for optimizing profiles. -/
+theorem optimizingProfiles_topology {E : Economy H F k} (hE : ProductionAggregationHyp E) :
+    SequentialUpper (fun p : PositivePrices k => optimizingProfiles E p.val) ∧
+      LocalCompactBound (fun p : PositivePrices k => optimizingProfiles E p.val) := by
+  have hsC := sequentialUpper_pi
+    (fun h (p : PositivePrices k) => householdChoice E p.val h)
+    (fun h => (householdChoice_topology hE h).1)
+  have hbC := localCompactBound_pi
+    (fun h (p : PositivePrices k) => householdChoice E p.val h)
+    (fun h => (householdChoice_topology hE h).2)
+  have hsF := sequentialUpper_pi
+    (fun f (p : PositivePrices k) => Production.supply (E.production f) p.val)
+    (fun f => Production.supply_sequentialUpper (hE.production_closed f))
+  have hbF := localCompactBound_pi
+    (fun f (p : PositivePrices k) => Production.supply (E.production f) p.val)
+    (fun f => Production.supply_localCompactBound (E.production_nonempty f)
+      (hE.production_recession f))
+  constructor
+  · intro p q p₀ q₀ hp hq hm
+    exact ⟨hsC p (fun n => (q n).1) p₀ q₀.1 hp
+      (continuous_fst.continuousAt.tendsto.comp hq) (fun n => (hm n).1),
+      hsF p (fun n => (q n).2) p₀ q₀.2 hp
+        (continuous_snd.continuousAt.tendsto.comp hq) (fun n => (hm n).2)⟩
+  · intro p
+    obtain ⟨C, hC, hnearC⟩ := hbC p
+    obtain ⟨Z, hZ, hnearZ⟩ := hbF p
+    refine ⟨C ×ˢ Z, hC.prod hZ, ?_⟩
+    filter_upwards [hnearC, hnearZ] with q hqC hqZ v hv
+    exact ⟨hqC hv.1, hqZ hv.2⟩
+
+/-- Compact-preimage subsequences transfer the closed graph to the aggregate correspondence. -/
+theorem productionExcessDemand_topology {E : Economy H F k} (hE : ProductionAggregationHyp E) :
+    SequentialUpper (fun p : PositivePrices k => productionExcessDemand E p.val) ∧
+      LocalCompactBound (fun p : PositivePrices k => productionExcessDemand E p.val) := by
+  have he : (fun p : PositivePrices k => productionExcessDemand E p.val) =
+      fun p => profileNetDemand E '' optimizingProfiles E p.val :=
+    funext fun p => productionExcessDemand_image E p.val
+  rw [he]
+  have hc : Continuous (profileNetDemand E) := by unfold profileNetDemand; fun_prop
+  have ht := optimizingProfiles_topology hE
+  exact ⟨sequentialUpper_image ht.1 ht.2 hc, localCompactBound_image ht.2 hc⟩
+
+/-- The local compact bound also gives Mathlib's open-set upper hemicontinuity. -/
+theorem productionExcessDemand_upperHemicontinuous {E : Economy H F k}
+    (hE : ProductionAggregationHyp E) :
+    UpperHemicontinuous (fun p : PositivePrices k => productionExcessDemand E p.val) := by
+  intro p
+  obtain ⟨K, hK, hb⟩ := (productionExcessDemand_topology hE).2 p
+  exact sequentialUpper_upperHemicontinuousAt (productionExcessDemand_topology hE).1
+    hK.isSeqCompact hb
+
+/-- The four properties on p. 347, plus nonemptiness, follow from primitive household and firm
+hypotheses. -/
+theorem productionExcessDemand_properties {E : Economy H F k}
+    (hE : ProductionAggregationHyp E) :
+    (∀ p : PositivePrices k, (productionExcessDemand E p.val).Nonempty ∧
+      Convex ℝ (productionExcessDemand E p.val) ∧
+      ∀ v ∈ productionExcessDemand E p.val, p.val ⬝ᵥ v = 0) ∧
+    (∀ (p : PositivePrices k) (a : ℝ), 0 < a →
+      productionExcessDemand E (a • p.val) = productionExcessDemand E p.val) ∧
+    SequentialUpper (fun p : PositivePrices k => productionExcessDemand E p.val) ∧
+    UpperHemicontinuous (fun p : PositivePrices k => productionExcessDemand E p.val) :=
+  ⟨fun p => ⟨productionExcessDemand_nonempty hE p,
+    productionExcessDemand_convex hE p.val, fun _ => productionExcessDemand_walras hE p⟩,
+    fun p a ha => productionExcessDemand_scale hE p (a := a) ha,
+    (productionExcessDemand_topology hE).1, productionExcessDemand_upperHemicontinuous hE⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A positive-profit witness for production aggregation
+
+An explicit one-good household/firm economy satisfies every hypothesis of
+the pp. 346–347 construction. At unit price, the firm earns one, household wealth
+is two, and consuming two while producing one is a Walrasian equilibrium.
+This verifies the distributed-profit term rather than only pure exchange.
+-/
+
+namespace Kreps.GeneralEquilibrium
+open Consumer Filter Topology
+
+/-- A one-good economy with one household, one firm, unit endowment and production between zero
+and one. -/
+def profitAggregationExample : Economy Unit Unit 1 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun _ x => x 0
+  endowment := fun _ => 1
+  endowment_mem := fun _ => by intro j; norm_num
+  production := fun _ => Set.Icc 0 1
+  production_nonempty := fun _ => ⟨0, le_rfl, by intro j; norm_num⟩
+  share := fun _ _ => 1
+  share_nonneg := fun _ _ => zero_le_one
+  share_sum := fun _ => by simp
+
+/-- The positive-profit example satisfies every primitive aggregation hypothesis. -/
+theorem profitAggregationExample_hyp : ProductionAggregationHyp profitAggregationExample := by
+  constructor
+  · intro h; rfl
+  · intro h; exact (continuous_apply 0).continuousOn
+  · intro h
+    change QuasiconcaveOn ℝ (Set.Ici (0 : Fin 1 → ℝ)) (fun x => x 0)
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul] using
+      dotProduct_quasiconcave (convex_Ici (0 : Fin 1 → ℝ)) (fun _ => 1)
+  · intro h x hx ε hε
+    refine ⟨x + (fun _ => ε / 2), ?_, ?_, ?_⟩
+    · intro j
+      exact add_nonneg (hx j) (half_pos hε).le
+    · rw [dist_eq_norm, add_sub_cancel_left, pi_norm_const, Real.norm_eq_abs,
+        abs_of_pos (half_pos hε)]
+      linarith
+    · change x 0 < x 0 + ε / 2
+      linarith
+  · intro f; exact isClosed_Icc
+  · intro f; exact convex_Icc 0 1
+  · intro f; exact ⟨le_rfl, by intro j; norm_num⟩
+  · intro f
+    apply Production.recession_of_finitePositiveProfit
+    intro p hp
+    refine ⟨p 0, ?_⟩
+    rintro _ ⟨z, hz, rfl⟩
+    simp only [dotProduct, Fin.sum_univ_one]
+    exact (mul_le_mul_of_nonneg_left (hz.2 0) (hp 0).le).trans_eq (mul_one _)
+
+/-- The firm optimally produces one unit at unit price. -/
+theorem profitAggregationExample_supply :
+    (1 : Fin 1 → ℝ) ∈ Production.supply (profitAggregationExample.production ()) 1 := by
+  refine ⟨⟨by intro j; norm_num, le_rfl⟩, ?_⟩
+  intro y hy
+  simpa only [dotProduct, Fin.sum_univ_one, Pi.one_apply, one_mul] using hy.2 0
+
+/-- Profit is one and household wealth is two, explicitly including ownership income. -/
+theorem profitAggregationExample_profit_wealth :
+    Production.profit (profitAggregationExample.production ()) 1 = 1 ∧
+      profitWealth profitAggregationExample 1 () = 2 := by
+  have hp := Production.profit_eq_of_supply profitAggregationExample_supply
+  have hv : Production.profit (profitAggregationExample.production ()) 1 = 1 := by
+    simpa only [dotProduct, Fin.sum_univ_one, Pi.one_apply, one_mul] using hp
+  refine ⟨hv, ?_⟩
+  simp only [profitWealth, profitAggregationExample, Finset.univ_unique,
+    Finset.sum_singleton, dotProduct, Pi.one_apply, one_mul] at hv ⊢
+  linarith
+
+/-- Consuming two units and producing one is an equilibrium of the original economy definition. -/
+theorem profitAggregationExample_equilibrium :
+    WalrasianEquilibrium profitAggregationExample 1 (fun _ => 2) (fun _ => 1) := by
+  have hw : wealth profitAggregationExample 1 (fun _ => 1) () = 2 := by
+    rw [← profitWealth_eq_wealth _ (fun _ => profitAggregationExample_supply)]
+    exact profitAggregationExample_profit_wealth.2
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h j; norm_num
+  · intro h
+    cases h
+    rw [hw]
+    norm_num [dotProduct, Fin.sum_univ_one]
+  · intro h y _ hb
+    cases h
+    rw [hw] at hb
+    change y 0 ≤ 2
+    simpa only [dotProduct, Fin.sum_univ_one, Pi.one_apply, one_mul] using hb
+  · intro f; exact profitAggregationExample_supply.1
+  · intro f; exact profitAggregationExample_supply.2
+  · intro j
+    norm_num [profitAggregationExample]
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -9385,3 +11300,179 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.interior_optimum_budget_derivative
 #print axioms Kreps.GeneralEquilibrium.interior_optimum_price_slope
 #print axioms Kreps.GeneralEquilibrium.edgeworth_equilibrium_price_tangency
+#print axioms Kreps.GeneralEquilibrium.Consumer.Complete
+#print axioms Kreps.GeneralEquilibrium.Consumer.TransitivePref
+#print axioms Kreps.GeneralEquilibrium.Consumer.Rational
+#print axioms Kreps.GeneralEquilibrium.Consumer.PrefChoice
+#print axioms Kreps.GeneralEquilibrium.Consumer.UtilityPref
+#print axioms Kreps.GeneralEquilibrium.Consumer.Represents
+#print axioms Kreps.GeneralEquilibrium.Consumer.Strict
+#print axioms Kreps.GeneralEquilibrium.Consumer.Indifferent
+#print axioms Kreps.GeneralEquilibrium.Consumer.utilityPref_rational
+#print axioms Kreps.GeneralEquilibrium.Consumer.NonnegativeOrthant
+#print axioms Kreps.GeneralEquilibrium.Consumer.LocallyInsatiable
+#print axioms Kreps.GeneralEquilibrium.Consumer.Mix
+#print axioms Kreps.GeneralEquilibrium.Consumer.ConvexMenu
+#print axioms Kreps.GeneralEquilibrium.Consumer.ConvexPreference
+#print axioms Kreps.GeneralEquilibrium.Consumer.StrictlyConvexPreference
+#print axioms Kreps.GeneralEquilibrium.Consumer.ConcaveUtility
+#print axioms Kreps.GeneralEquilibrium.Consumer.QuasiConcaveUtility
+#print axioms Kreps.GeneralEquilibrium.Consumer.StrictlyQuasiConcaveUtility
+#print axioms Kreps.GeneralEquilibrium.Consumer.PositivePrices
+#print axioms Kreps.GeneralEquilibrium.Consumer.ZeroBundle
+#print axioms Kreps.GeneralEquilibrium.Consumer.Expenditure
+#print axioms Kreps.GeneralEquilibrium.Consumer.BudgetSet
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_zero
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_nonneg
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_nonempty
+#print axioms Kreps.GeneralEquilibrium.Consumer.commodity_expenditure_le
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_coordinate_bound
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_zero
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_continuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_isClosed
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_isCompact
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_mix
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_convex
+#print axioms Kreps.GeneralEquilibrium.Consumer.ScalePrices
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_scalePrices
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_scale
+#print axioms Kreps.GeneralEquilibrium.Consumer.MarshallianDemand
+#print axioms Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff
+#print axioms Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff_isMaxOn
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_1a
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_1b
+#print axioms Kreps.GeneralEquilibrium.Consumer.marshallianDemand_zero
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_convex
+#print axioms Kreps.GeneralEquilibrium.Consumer.marshallianDemand_subsingleton
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_unique
+#print axioms Kreps.GeneralEquilibrium.Consumer.preferenceChoice_exhausts_budget
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_1d
+#print axioms Kreps.GeneralEquilibrium.Consumer.SequentialUpper
+#print axioms Kreps.GeneralEquilibrium.Consumer.SequentialLower
+#print axioms Kreps.GeneralEquilibrium.Consumer.ParametricMaxima
+#print axioms Kreps.GeneralEquilibrium.Consumer.parametricMaxima_nonempty
+#print axioms Kreps.GeneralEquilibrium.Consumer.parametricMaxima_sequentialUpper
+#print axioms Kreps.GeneralEquilibrium.Consumer.sequentialUpper_upperHemicontinuousAt
+#print axioms Kreps.GeneralEquilibrium.Consumer.sequentialLower_of_continuous_selections
+#print axioms Kreps.GeneralEquilibrium.Consumer.LocalCompactBound
+#print axioms Kreps.GeneralEquilibrium.Consumer.ParametricValue
+#print axioms Kreps.GeneralEquilibrium.Consumer.parametricValue_eq_of_maximum
+#print axioms Kreps.GeneralEquilibrium.Consumer.parametricValue_continuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.LocalCompactBound.mono
+#print axioms Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isClosed
+#print axioms Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isCompact
+#print axioms Kreps.GeneralEquilibrium.Consumer.continuous_of_singleton_correspondence
+#print axioms Kreps.GeneralEquilibrium.Consumer.SameObjectiveUpperBounds
+#print axioms Kreps.GeneralEquilibrium.Consumer.maximum_theorem_auxiliary
+#print axioms Kreps.GeneralEquilibrium.Consumer.maximum_theorem
+#print axioms Kreps.GeneralEquilibrium.Consumer.sameObjectiveUpperBounds_iff_value_eq
+#print axioms Kreps.GeneralEquilibrium.Consumer.PriceIncome
+#print axioms Kreps.GeneralEquilibrium.Consumer.ScaleBundle
+#print axioms Kreps.GeneralEquilibrium.Consumer.scaleBundle_zero
+#print axioms Kreps.GeneralEquilibrium.Consumer.scaleBundle_one
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_scaleBundle
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_pos
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_price_continuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.expenditure_joint_continuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.BudgetAdjustmentFactor
+#print axioms Kreps.GeneralEquilibrium.Consumer.BudgetAdjustment
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_self
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_feasible
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_continuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_continuous_selection
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialLower
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialUpper
+#print axioms Kreps.GeneralEquilibrium.Consumer.budgetSet_localCompactBound
+#print axioms Kreps.GeneralEquilibrium.Consumer.IndirectUtility
+#print axioms Kreps.GeneralEquilibrium.Consumer.indirectUtility_eq_of_mem
+#print axioms Kreps.GeneralEquilibrium.Consumer.indirectUtility_zero
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_3a
+#print axioms Kreps.GeneralEquilibrium.Consumer.consumer_maximum_theorem
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_3b
+#print axioms Kreps.GeneralEquilibrium.Consumer.marshallianDemand_localCompactBound
+#print axioms Kreps.GeneralEquilibrium.Consumer.marshallianDemand_isCompact
+#print axioms Kreps.GeneralEquilibrium.Consumer.marshallianDemand_upperHemicontinuous
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_3c
+#print axioms Kreps.GeneralEquilibrium.Consumer.proposition_3_3b_unique
+#print axioms Kreps.GeneralEquilibrium.Production.StrictlyPositive
+#print axioms Kreps.GeneralEquilibrium.Production.duality_abs_dotProduct_le
+#print axioms Kreps.GeneralEquilibrium.Production.dot_pos_of_nonneg_ne_zero
+#print axioms Kreps.GeneralEquilibrium.Production.normalizedPlan
+#print axioms Kreps.GeneralEquilibrium.Production.RecessionProperty
+#print axioms Kreps.GeneralEquilibrium.Production.FinitePositiveProfit
+#print axioms Kreps.GeneralEquilibrium.Production.nonpos_of_positive_tests
+#print axioms Kreps.GeneralEquilibrium.Production.recession_of_finitePositiveProfit
+#print axioms Kreps.GeneralEquilibrium.Production.norm_normalizedPlan
+#print axioms Kreps.GeneralEquilibrium.Production.finitePositiveProfit_of_recession
+#print axioms Kreps.GeneralEquilibrium.Production.recession_iff_finitePositiveProfit
+#print axioms Kreps.GeneralEquilibrium.Production.profit
+#print axioms Kreps.GeneralEquilibrium.Production.supply
+#print axioms Kreps.GeneralEquilibrium.Production.profit_eq_of_supply
+#print axioms Kreps.GeneralEquilibrium.Production.positive_prices_open
+#print axioms Kreps.GeneralEquilibrium.Production.positive_prices_convex
+#print axioms Kreps.GeneralEquilibrium.Production.finite_profit_eventually
+#print axioms Kreps.GeneralEquilibrium.Production.profit_convexOn
+#print axioms Kreps.GeneralEquilibrium.Production.profit_continuousOn_of_finite
+#print axioms Kreps.GeneralEquilibrium.Production.profit_continuousAt_of_locally_finite
+#print axioms Kreps.GeneralEquilibrium.Production.ProfitUpperSection
+#print axioms Kreps.GeneralEquilibrium.Production.locally_bounded_profit_upper_sections_of_locally_finite
+#print axioms Kreps.GeneralEquilibrium.Production.upper_section_compact
+#print axioms Kreps.GeneralEquilibrium.Production.supply_nonempty
+#print axioms Kreps.GeneralEquilibrium.Production.supply_sequentialUpper
+#print axioms Kreps.GeneralEquilibrium.Production.supply_localCompactBound
+#print axioms Kreps.GeneralEquilibrium.Production.profit_continuous
+#print axioms Kreps.GeneralEquilibrium.Production.supply_convex
+#print axioms Kreps.GeneralEquilibrium.Production.supply_homogeneous
+#print axioms Kreps.GeneralEquilibrium.Production.profit_homogeneous
+#print axioms Kreps.GeneralEquilibrium.sequentialUpper_pi
+#print axioms Kreps.GeneralEquilibrium.localCompactBound_pi
+#print axioms Kreps.GeneralEquilibrium.localCompactBound_image
+#print axioms Kreps.GeneralEquilibrium.sequentialUpper_image
+#print axioms Kreps.GeneralEquilibrium.sequentialUpper_parameterGraph
+#print axioms Kreps.GeneralEquilibrium.localCompactBound_parameterGraph
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.mk
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.consumption_orthant
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_continuous
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_quasiconcave
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_insatiable
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_closed
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_convex
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_zero
+#print axioms Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_recession
+#print axioms Kreps.GeneralEquilibrium.profitWealth
+#print axioms Kreps.GeneralEquilibrium.householdChoice
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand
+#print axioms Kreps.GeneralEquilibrium.profitWealth_eq_wealth
+#print axioms Kreps.GeneralEquilibrium.profitWealth_nonneg
+#print axioms Kreps.GeneralEquilibrium.householdIncome
+#print axioms Kreps.GeneralEquilibrium.householdUtility
+#print axioms Kreps.GeneralEquilibrium.householdUtility_continuous
+#print axioms Kreps.GeneralEquilibrium.householdChoice_eq_image
+#print axioms Kreps.GeneralEquilibrium.householdChoice_nonempty
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_nonempty
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_equilibrium
+#print axioms Kreps.GeneralEquilibrium.householdUtility_insatiable
+#print axioms Kreps.GeneralEquilibrium.householdChoice_spends
+#print axioms Kreps.GeneralEquilibrium.sum_profitWealth
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_walras
+#print axioms Kreps.GeneralEquilibrium.householdChoice_convex
+#print axioms Kreps.GeneralEquilibrium.profitWealth_continuous
+#print axioms Kreps.GeneralEquilibrium.householdIncome_continuous
+#print axioms Kreps.GeneralEquilibrium.householdChoice_topology
+#print axioms Kreps.GeneralEquilibrium.profitWealth_scale
+#print axioms Kreps.GeneralEquilibrium.householdChoice_scale
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_scale
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_convex
+#print axioms Kreps.GeneralEquilibrium.optimizingProfiles
+#print axioms Kreps.GeneralEquilibrium.profileNetDemand
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_image
+#print axioms Kreps.GeneralEquilibrium.optimizingProfiles_topology
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_topology
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_upperHemicontinuous
+#print axioms Kreps.GeneralEquilibrium.productionExcessDemand_properties
+#print axioms Kreps.GeneralEquilibrium.profitAggregationExample
+#print axioms Kreps.GeneralEquilibrium.profitAggregationExample_hyp
+#print axioms Kreps.GeneralEquilibrium.profitAggregationExample_supply
+#print axioms Kreps.GeneralEquilibrium.profitAggregationExample_profit_wealth
+#print axioms Kreps.GeneralEquilibrium.profitAggregationExample_equilibrium

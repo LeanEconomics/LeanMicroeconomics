@@ -59,6 +59,19 @@ import GeneralEquilibrium.EdgeworthWaste
 import GeneralEquilibrium.EdgeworthTangency
 import GeneralEquilibrium.EdgeworthEquilibrium
 
+import GeneralEquilibrium.Consumer.BudgetContinuity
+import GeneralEquilibrium.Consumer.BudgetSets
+import GeneralEquilibrium.Consumer.ConsumerProblem
+import GeneralEquilibrium.Consumer.CorrespondenceMaximum
+import GeneralEquilibrium.Consumer.IndirectUtility
+import GeneralEquilibrium.Consumer.Prerequisites
+import GeneralEquilibrium.ProductionAggregationExample
+import GeneralEquilibrium.ProductionAggregationTopology
+import GeneralEquilibrium.ProductionExcessDemand
+import GeneralEquilibrium.ProductionProfit
+import GeneralEquilibrium.ProductionRecession
+import GeneralEquilibrium.ProductionSupply
+
 /-!
 # General equilibrium
 

@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 291 complete-copy checks, 69 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 12,021 named declarations passed
+The 2026-12-03 audit passed 298 complete-copy checks, 72 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 12,200 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -46,7 +46,7 @@ checks the implemented interfaces and copied foundations in every chapter.
 Five additional fixed-point proof files from the pinned external LeanEconomics repository
 have separately verified original/adapted hashes and normalized proof bodies, documented
 in Chapter 14's provenance ledger. They are included in the fresh declaration audit but
-not counted among the 291 in-repository copies.
+not counted among the 298 in-repository copies.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in
@@ -94,3 +94,10 @@ to Chapter 15, using the existing economy transport and its coalition-blocking c
 Four further bridges identify Chapter 16 production wealth, equilibrium, feasibility
 and Pareto efficiency with the original Chapters 14–15 definitions. The two additional
 whole-module copies preserve Chapter 14 production primitives and price properties.
+
+The production aggregation checkpoint explicitly connects Chapters 3, 9, 13, 14 and 16.
+Six Chapter 3 consumer modules and Chapter 13's finite aggregation topology are copied
+without changing their mathematical bodies. Additional compatibility theorems check
+the exact Marshallian correspondence, the Chapter 9 recession condition, and the
+equivalence of nonpositive production excess demand with the economy transported to
+Chapter 16, preserving ownership and distributed profits.

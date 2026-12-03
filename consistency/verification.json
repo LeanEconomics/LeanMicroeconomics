@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-03T21:10:12.550410+00:00",
+  "checked_at_utc": "2026-12-03T21:23:15.834543+00:00",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "copied_modules_checked": 291,
-  "chapter_theorems": 8701,
-  "bridge_theorems": 69,
-  "audited_declarations": 12021,
+  "copied_modules_checked": 298,
+  "chapter_theorems": 8818,
+  "bridge_theorems": 72,
+  "audited_declarations": 12200,
   "joint_fresh_compilation": "passed",
   "axioms_used": [
     "Classical.choice",
@@ -331,6 +331,21 @@
       "Quot.sound"
     ],
     "Kreps.Compatibility.contingent_production_welfare_agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Compatibility.production_household_demand_agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Compatibility.production_recession_agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Compatibility.production_aggregate_contingent_equilibrium": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -1314,8 +1329,20 @@
     "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/EdgeworthWaste.lean": "f7ac3fb1d50cde2d2c71b7677342b40e0b434a23f39eb564d0ecdabf1f5edd27",
     "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/EdgeworthTangency.lean": "2c3ab47675f136535adb8a3055eb8234cd9819bdd8b9baf997a403cefeeb28fa",
     "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/EdgeworthEquilibrium.lean": "86b67c86d93570033315ee45ac553f0214bbb1ef64ad3f4c99d8fd420b66909b",
-    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium.lean": "c8d69c6f40044c759a562f4bab527adc58bbe618fca3671343643320fa0619ea",
-    "Volume1/14_GeneralEquilibrium/proof-manifest.json": "af52a4faf274d562a483900488dabf3d4704ac1bfe4914b93a469edc46024ab0",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/Prerequisites.lean": "3018f99ad54f5266fdd5318e7461dc05bbbe18210a79294ab24d438d23e26fa1",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/BudgetSets.lean": "d0d415755c3a504de51a53107b68626d15e6b47e71e73f5c3036f85210135dab",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/ConsumerProblem.lean": "dd6064b99e98699a970e9593aeba9dc53bd0aed469e363a9b7581aea245a9d4d",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean": "f18feddae0b97c97ec70a5a5ffb934d91a80285fdabead915c18192fea284d52",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/BudgetContinuity.lean": "566b83b360cc2e05e330cac4f887787994b64049f11cda59a16f07ab609e3deb",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Consumer/IndirectUtility.lean": "0c02ad08da8389ff87a7ef8bf3eaac2ec6669ebe6346f975985b919cc31233d8",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionRecession.lean": "839df39c2420a87d897828e653603378d68bd9f0dc004cfef60f0f71599e1249",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionProfit.lean": "d454b97dda4fe12db2b072f5c9e085ab5331ee10861f8532be964c7f5e31e3b1",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionSupply.lean": "659d40a5d6a4c76e4fdcc1dd2334bf469aea090dc5685a22997c3eba68af7d43",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionAggregationTopology.lean": "9520ed02fba2623f559542d061bb8641e36b3f2b84e7d87f63ea4f6702f3d284",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionExcessDemand.lean": "f60286760c2d63ee6cd636147ec769b5ea111f68a5baf4c97d71ba6d0218c0c2",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium/ProductionAggregationExample.lean": "5516e651e64606c81d7171f2cd962a9a188d83c75d6f6d7dbfe06fab05ed7737",
+    "Volume1/14_GeneralEquilibrium/GeneralEquilibrium.lean": "4d486b5a95c9b133bd9a53dde52f97a45ef0aa9160f0122f07b90963c7d4e4dc",
+    "Volume1/14_GeneralEquilibrium/proof-manifest.json": "9bf02b16709ec4f7690cba1d8aab19a8b3504db9e5e5c65c83e5979f8a016789",
     "Volume1/14_GeneralEquilibrium/lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
     "Volume1/14_GeneralEquilibrium/lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "Volume1/14_GeneralEquilibrium/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -1431,10 +1458,10 @@
     "Volume1/16_TimeAndUncertainty/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "Volume1/16_TimeAndUncertainty/scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "Volume1/16_TimeAndUncertainty/scripts/test_verify.py": "3edbe360ed0a2d9071d2d3402ef2205e116f466f8af213ab241840cd9255666c",
-    "consistency/ChapterBridges.lean": "ce742a973b61aa1e8223cb13305fdd0dc1e1339605317b1a3ab0602e6a4dc1ec",
-    "consistency/copies.json": "31f26296f61365726485f02088ad629d769381b9164d86cdd36f9871f47c4b67",
+    "consistency/ChapterBridges.lean": "9003b4577d002ebac7502d63e3a82516b77653ba977bb9abe3039266b70145e7",
+    "consistency/copies.json": "18a00723059e7f959bd8720687530f10bb7ce6bc272eec68c1e01d405fc318cf",
     "scripts/verify_consistency.py": "3f698a44996d2ff5211364f0d7bbcdd40cab3991132d679254b70aa8bddadae5",
-    "scripts/test_consistency.py": "ad358a84210e728b754c9a2742c27dcf2c788a12eaac62fa3732c1ad8e93b6a9",
+    "scripts/test_consistency.py": "1884a2b0953a0b22f5c5d1412846e5949d6264a385f7491facb3893a2229f68b",
     "MicroeconomicTheory/21_SocialChoice/MWGSocialChoice/Aggregation.lean": "d74ae097bd957da663a1086afa7bde334a5f34429fad390bec9359a518f0683e",
     "MicroeconomicTheory/21_SocialChoice/MWGSocialChoice/Arrow.lean": "fb593769a8b400c38b263e95c8c8e3bc3f9ced1e45a3bd17c116a1912aa4d1cc",
     "MicroeconomicTheory/21_SocialChoice/MWGSocialChoice/Borda.lean": "53047d39f7b5c6fee4eb0463c88a209a4d7a768e157d26ac854d70edb27bb82c",
@@ -1469,5 +1496,5 @@
     "MicroeconomicTheory/05_Production/MWGProduction/Aggregation.lean": "741afdcb2dce1bff8af4df6c233f948de016fe8109bd8f5931f2fe3a6e394add",
     "MicroeconomicTheory/17_PositiveEquilibriumTheory/MWGPositiveEquilibriumTheory/ShapleyFolkman.lean": "f0d4dc717297a4bd965a0fb681f6dcf017e0a7a6cd570d36de72e0a5a3012213"
   },
-  "fresh_audit_sha256": "46e45645f76762cbd67ef40b16761fbfc45cefc87b43d678d36cc6f770c17e10"
+  "fresh_audit_sha256": "6aee4ff08c4ea59e4c9509fb1489fa820924f6bbd7b33c0a32cf759036b57562"
 }

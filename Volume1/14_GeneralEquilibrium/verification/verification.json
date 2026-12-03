@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T17:05:00.477652+00:00",
-  "theorems": 444,
+  "checked_at_utc": "2026-12-03T21:20:02.124491+00:00",
+  "theorems": 561,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -56,9 +56,21 @@
     "GeneralEquilibrium/EdgeworthEfficiency.lean": 5,
     "GeneralEquilibrium/EdgeworthWaste.lean": 5,
     "GeneralEquilibrium/EdgeworthTangency.lean": 6,
-    "GeneralEquilibrium/EdgeworthEquilibrium.lean": 9
+    "GeneralEquilibrium/EdgeworthEquilibrium.lean": 9,
+    "GeneralEquilibrium/Consumer/Prerequisites.lean": 1,
+    "GeneralEquilibrium/Consumer/BudgetSets.lean": 13,
+    "GeneralEquilibrium/Consumer/ConsumerProblem.lean": 10,
+    "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean": 13,
+    "GeneralEquilibrium/Consumer/BudgetContinuity.lean": 13,
+    "GeneralEquilibrium/Consumer/IndirectUtility.lean": 10,
+    "GeneralEquilibrium/ProductionRecession.lean": 7,
+    "GeneralEquilibrium/ProductionProfit.lean": 7,
+    "GeneralEquilibrium/ProductionSupply.lean": 9,
+    "GeneralEquilibrium/ProductionAggregationTopology.lean": 6,
+    "GeneralEquilibrium/ProductionExcessDemand.lean": 24,
+    "GeneralEquilibrium/ProductionAggregationExample.lean": 4
   },
-  "audited_declarations": 615,
+  "audited_declarations": 791,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -3134,6 +3146,886 @@
       "name": "Kreps.GeneralEquilibrium.edgeworth_equilibrium_price_tangency",
       "kind": "theorem",
       "module": "GeneralEquilibrium/EdgeworthEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Complete",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.TransitivePref",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Rational",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.PrefChoice",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.UtilityPref",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Represents",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Strict",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Indifferent",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.utilityPref_rational",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.NonnegativeOrthant",
+      "kind": "abbrev",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.LocallyInsatiable",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Mix",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ConvexMenu",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ConvexPreference",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.StrictlyConvexPreference",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ConcaveUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.QuasiConcaveUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.StrictlyQuasiConcaveUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.PositivePrices",
+      "kind": "abbrev",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ZeroBundle",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.Expenditure",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.BudgetSet",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_nonneg",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.commodity_expenditure_le",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_coordinate_bound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_isClosed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_isCompact",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_mix",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ScalePrices",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_scalePrices",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_scale",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.MarshallianDemand",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff_isMaxOn",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_1a",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_1b",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_subsingleton",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_unique",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.preferenceChoice_exhausts_budget",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_1d",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/ConsumerProblem.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.SequentialUpper",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.SequentialLower",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ParametricMaxima",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.parametricMaxima_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.parametricMaxima_sequentialUpper",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.sequentialUpper_upperHemicontinuousAt",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.sequentialLower_of_continuous_selections",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.LocalCompactBound",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ParametricValue",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.parametricValue_eq_of_maximum",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.parametricValue_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.LocalCompactBound.mono",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isClosed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isCompact",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.continuous_of_singleton_correspondence",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.SameObjectiveUpperBounds",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.maximum_theorem_auxiliary",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.maximum_theorem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.sameObjectiveUpperBounds_iff_value_eq",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.PriceIncome",
+      "kind": "abbrev",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.ScaleBundle",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.scaleBundle_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.scaleBundle_one",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_scaleBundle",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_pos",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_price_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.expenditure_joint_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.BudgetAdjustmentFactor",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.BudgetAdjustment",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_self",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_continuous_selection",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialLower",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialUpper",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.budgetSet_localCompactBound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/BudgetContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.IndirectUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.indirectUtility_eq_of_mem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.indirectUtility_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_3a",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.consumer_maximum_theorem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_3b",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_localCompactBound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_isCompact",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_upperHemicontinuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_3c",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Consumer.proposition_3_3b_unique",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/Consumer/IndirectUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.StrictlyPositive",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.duality_abs_dotProduct_le",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.dot_pos_of_nonneg_ne_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.normalizedPlan",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.RecessionProperty",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.FinitePositiveProfit",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.nonpos_of_positive_tests",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.recession_of_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.norm_normalizedPlan",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.finitePositiveProfit_of_recession",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.recession_iff_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionRecession.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_eq_of_supply",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.positive_prices_open",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.positive_prices_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.finite_profit_eventually",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_convexOn",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_continuousOn_of_finite",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_continuousAt_of_locally_finite",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionProfit.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.ProfitUpperSection",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.locally_bounded_profit_upper_sections_of_locally_finite",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.upper_section_compact",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply_sequentialUpper",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply_localCompactBound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.supply_homogeneous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.Production.profit_homogeneous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionSupply.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.sequentialUpper_pi",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.localCompactBound_pi",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.localCompactBound_image",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.sequentialUpper_image",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.sequentialUpper_parameterGraph",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.localCompactBound_parameterGraph",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationTopology.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp",
+      "kind": "structure",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.mk",
+      "kind": "constructor",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.consumption_orthant",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_continuous",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_quasiconcave",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_insatiable",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_closed",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_convex",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_zero",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_recession",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitWealth",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitWealth_eq_wealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitWealth_nonneg",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdIncome",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdUtility_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_eq_image",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdUtility_insatiable",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_spends",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.sum_profitWealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_walras",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitWealth_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdIncome_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_topology",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitWealth_scale",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.householdChoice_scale",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_scale",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.optimizingProfiles",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profileNetDemand",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_image",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.optimizingProfiles_topology",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_topology",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_upperHemicontinuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionExcessDemand_properties",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitAggregationExample",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionAggregationExample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitAggregationExample_hyp",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationExample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitAggregationExample_supply",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationExample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitAggregationExample_profit_wealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationExample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.profitAggregationExample_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionAggregationExample.lean"
     }
   ],
   "full_build": "passed",
@@ -6199,6 +7091,858 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.Complete": [],
+    "Kreps.GeneralEquilibrium.Consumer.TransitivePref": [],
+    "Kreps.GeneralEquilibrium.Consumer.Rational": [],
+    "Kreps.GeneralEquilibrium.Consumer.PrefChoice": [],
+    "Kreps.GeneralEquilibrium.Consumer.UtilityPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.Represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.Strict": [],
+    "Kreps.GeneralEquilibrium.Consumer.Indifferent": [],
+    "Kreps.GeneralEquilibrium.Consumer.utilityPref_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.NonnegativeOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.LocallyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.Mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ConvexMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ConvexPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.StrictlyConvexPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.QuasiConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.StrictlyQuasiConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.PositivePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ZeroBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.Expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.BudgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.commodity_expenditure_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_coordinate_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ScalePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_scalePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.MarshallianDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.mem_marshallianDemand_iff_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_1a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_1b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_1c_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.preferenceChoice_exhausts_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_1d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.SequentialUpper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.SequentialLower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ParametricMaxima": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.parametricMaxima_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.parametricMaxima_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.sequentialUpper_upperHemicontinuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.sequentialLower_of_continuous_selections": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.LocalCompactBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ParametricValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.parametricValue_eq_of_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.parametricValue_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.LocalCompactBound.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.SequentialUpper.isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.continuous_of_singleton_correspondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.SameObjectiveUpperBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.maximum_theorem_auxiliary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.maximum_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.sameObjectiveUpperBounds_iff_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.PriceIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.ScaleBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.scaleBundle_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.scaleBundle_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_scaleBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_price_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.expenditure_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.BudgetAdjustmentFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.BudgetAdjustment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetAdjustment_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_continuous_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.budgetSet_localCompactBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.IndirectUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.indirectUtility_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.indirectUtility_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_3a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.consumer_maximum_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_3b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_localCompactBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.marshallianDemand_upperHemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_3c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Consumer.proposition_3_3b_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.StrictlyPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.duality_abs_dotProduct_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.dot_pos_of_nonneg_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.RecessionProperty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.FinitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.nonpos_of_positive_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.recession_of_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.norm_normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.finitePositiveProfit_of_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.recession_iff_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_eq_of_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.positive_prices_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.positive_prices_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.finite_profit_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_continuousOn_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_continuousAt_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.ProfitUpperSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.locally_bounded_profit_upper_sections_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.upper_section_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply_localCompactBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.supply_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.Production.profit_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.sequentialUpper_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.localCompactBound_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.localCompactBound_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.sequentialUpper_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.sequentialUpper_parameterGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.localCompactBound_parameterGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.consumption_orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.utility_insatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductionAggregationHyp.production_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitWealth_eq_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitWealth_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdUtility_insatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_spends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.sum_profitWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitWealth_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdIncome_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_topology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitWealth_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.householdChoice_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.optimizingProfiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profileNetDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.optimizingProfiles_topology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_topology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_upperHemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionExcessDemand_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitAggregationExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitAggregationExample_hyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitAggregationExample_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitAggregationExample_profit_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.profitAggregationExample_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -6257,16 +8001,28 @@
     "GeneralEquilibrium/EdgeworthWaste.lean": "f7ac3fb1d50cde2d2c71b7677342b40e0b434a23f39eb564d0ecdabf1f5edd27",
     "GeneralEquilibrium/EdgeworthTangency.lean": "2c3ab47675f136535adb8a3055eb8234cd9819bdd8b9baf997a403cefeeb28fa",
     "GeneralEquilibrium/EdgeworthEquilibrium.lean": "86b67c86d93570033315ee45ac553f0214bbb1ef64ad3f4c99d8fd420b66909b",
-    "GeneralEquilibrium.lean": "c8d69c6f40044c759a562f4bab527adc58bbe618fca3671343643320fa0619ea",
+    "GeneralEquilibrium/Consumer/Prerequisites.lean": "3018f99ad54f5266fdd5318e7461dc05bbbe18210a79294ab24d438d23e26fa1",
+    "GeneralEquilibrium/Consumer/BudgetSets.lean": "d0d415755c3a504de51a53107b68626d15e6b47e71e73f5c3036f85210135dab",
+    "GeneralEquilibrium/Consumer/ConsumerProblem.lean": "dd6064b99e98699a970e9593aeba9dc53bd0aed469e363a9b7581aea245a9d4d",
+    "GeneralEquilibrium/Consumer/CorrespondenceMaximum.lean": "f18feddae0b97c97ec70a5a5ffb934d91a80285fdabead915c18192fea284d52",
+    "GeneralEquilibrium/Consumer/BudgetContinuity.lean": "566b83b360cc2e05e330cac4f887787994b64049f11cda59a16f07ab609e3deb",
+    "GeneralEquilibrium/Consumer/IndirectUtility.lean": "0c02ad08da8389ff87a7ef8bf3eaac2ec6669ebe6346f975985b919cc31233d8",
+    "GeneralEquilibrium/ProductionRecession.lean": "839df39c2420a87d897828e653603378d68bd9f0dc004cfef60f0f71599e1249",
+    "GeneralEquilibrium/ProductionProfit.lean": "d454b97dda4fe12db2b072f5c9e085ab5331ee10861f8532be964c7f5e31e3b1",
+    "GeneralEquilibrium/ProductionSupply.lean": "659d40a5d6a4c76e4fdcc1dd2334bf469aea090dc5685a22997c3eba68af7d43",
+    "GeneralEquilibrium/ProductionAggregationTopology.lean": "9520ed02fba2623f559542d061bb8641e36b3f2b84e7d87f63ea4f6702f3d284",
+    "GeneralEquilibrium/ProductionExcessDemand.lean": "f60286760c2d63ee6cd636147ec769b5ea111f68a5baf4c97d71ba6d0218c0c2",
+    "GeneralEquilibrium/ProductionAggregationExample.lean": "5516e651e64606c81d7171f2cd962a9a188d83c75d6f6d7dbfe06fab05ed7737",
+    "GeneralEquilibrium.lean": "4d486b5a95c9b133bd9a53dde52f97a45ef0aa9160f0122f07b90963c7d4e4dc",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "af52a4faf274d562a483900488dabf3d4704ac1bfe4914b93a469edc46024ab0",
+    "proof-manifest.json": "9bf02b16709ec4f7690cba1d8aab19a8b3504db9e5e5c65c83e5979f8a016789",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "3e9b7adfc52bedd2e6fe09e612a2da2d9c3590753fbdba0fea35b3a33ff05252",
+  "fresh_audit_sha256": "cc1f0cf24278b5180c7c2b9efd14dd1432f96f5062c15f54522c8023b4e19656",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.1\u201314.10 including full nonlinear production equilibrium and reversed ownership, unnormalized and normalized counterexamples to 14.14/Problem 14.11, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. General Edgeworth geometry, efficiency, core and regular interior tangency are proved. Chapter 14 realization result 14.13 and production excess-demand assembly remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.1\u201314.10 including full nonlinear production equilibrium and reversed ownership, unnormalized and normalized counterexamples to 14.14/Problem 14.11, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. General Edgeworth geometry, efficiency, core and regular interior tangency are proved. Chapter 14 realization result 14.13 and production excess-demand assembly remain open; see docs/source-map.md. The production excess-demand construction on pp. 346\u2013347 is derived from primitive household and recession hypotheses with explicit zero-production budget viability, full profit distribution, both upper-continuity conventions, and equivalence to the original equilibrium definition; a positive-profit economy supplies a witness.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }
