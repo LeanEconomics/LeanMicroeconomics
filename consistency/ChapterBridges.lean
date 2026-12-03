@@ -9,6 +9,13 @@ import ConsumerDemand
 import RevealedPreference
 import ChoiceUnderUncertainty
 import UtilityForMoney
+import DynamicChoice
+import SocialChoiceEfficiency
+import CompetitiveFirms
+import ExpenditureMinimization
+import ClassicDemandTheory
+import ProducerConsumerSurplus
+import Aggregation
 
 /-!
 # Compatibility of the independent chapter libraries
@@ -300,5 +307,118 @@ theorem bundle_axioms_give_income_utility {k : ℕ}
           ChoiceUnderUncertainty.MixtureAxioms (UtilityForMoney.InducedIncomePreference r f)) := by
   obtain ⟨U, hU⟩ := ChoiceUnderUncertainty.proposition_5_3.mp hr
   exact ⟨U, hU, fun hc p => UtilityForMoney.proposition_6_16 hc hU p⟩
+
+/-- Menu and social preferences use Chapter 1's original completeness and transitivity. -/
+theorem rationality_agrees_dynamic_social (r : X → X → Prop) :
+    ChoicePreferenceUtility.Rational r = DynamicChoice.Rational r ∧
+      ChoicePreferenceUtility.Rational r = SocialChoiceEfficiency.Rational r := ⟨rfl, rfl⟩
+
+/-- Chapter 7's menu representation applies directly to Chapter 1's rational preference. -/
+theorem standard_menu_model_from_chapter1 [Finite X]
+    {r : DynamicChoice.Menu X → DynamicChoice.Menu X → Prop}
+    (hr : ChoicePreferenceUtility.Rational r) :
+    DynamicChoice.StandardMenuModel r ↔ DynamicChoice.StandardMenuAxiom r :=
+  DynamicChoice.proposition_7_1 hr
+
+/-- Chapter 8's efficient frontier exists from Chapter 1's rational individual relations. -/
+theorem pareto_frontier_from_chapter1 {H : Type*} {p : H → X → X → Prop}
+    (hp : ∀ h, ChoicePreferenceUtility.Rational (p h)) {A : Set X}
+    (hA : A.Finite) (hne : A.Nonempty) : (SocialChoiceEfficiency.ParetoFrontier p A).Nonempty :=
+  SocialChoiceEfficiency.proposition_8_8_finite hp hA hne
+
+/-- Firm input requirements and expenditure upper contours minimize exactly the same cost. -/
+theorem expenditure_cost_agrees {k : ℕ} (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ) (v : ℝ) :
+    ExpenditureMinimization.ExpenditureFunction u p v =
+      CompetitiveFirms.ClassicalDemand.supportFn
+        (ExpenditureMinimization.ClassicalDemand.empConstraintSet u v) p ∧
+      ExpenditureMinimization.HicksianDemand u p v =
+        CompetitiveFirms.ClassicalDemand.supportArgmin
+          (ExpenditureMinimization.ClassicalDemand.empConstraintSet u v) p := ⟨rfl, rfl⟩
+
+/-- The actual Chapter 9 nonconvex cost theorem supplies the Chapter 10 expenditure gradient. -/
+theorem hicksian_gradient_from_firm_cost {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k))
+    {p : Fin k → ℝ} (hp : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p)
+    {v : ℝ} {x : Fin k → ℝ} (hx : ExpenditureMinimization.HicksianDemand u p v = {x}) :
+    HasFDerivAt (fun q => ExpenditureMinimization.ExpenditureFunction u q v)
+      (ExpenditureMinimization.ClassicalDemand.dualityDotCLM x) p :=
+  CompetitiveFirms.proposition_9_24_j
+    (ExpenditureMinimization.ClassicalDemand.isClosed_empConstraintSet hu v)
+    (fun _ hz => hz.1) hp hx
+
+/-- Chapter 10's indirect utility is the original Chapter 3 value function. -/
+theorem expenditure_indirectUtility_agrees {k : ℕ} (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ)
+    (hp : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p) (y : ℝ) (hy : 0 ≤ y) :
+    ExpenditureMinimization.ClassicalDemand.indirectUtility u p y =
+      ConsumerDemand.IndirectUtility (fun x => u x.val) ⟨p, hp⟩ ⟨y, hy⟩ :=
+  ExpenditureMinimization.ClassicalDemand.indirectUtility_eq_kreps u p hp y hy
+
+/-- Spending to attain Chapter 3's actual indirect utility recovers the original income. -/
+theorem expenditure_at_chapter3_indirectUtility {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k))
+    (hl : ExpenditureMinimization.ClassicalDemand.LocallyNonsatiated
+      (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k)
+      (ExpenditureMinimization.ClassicalDemand.utilityPref u))
+    {p : Fin k → ℝ} (hp : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p)
+    {y : ℝ} (hy : 0 ≤ y) :
+    ExpenditureMinimization.ExpenditureFunction u p
+      (ConsumerDemand.IndirectUtility (fun x => u x.val) ⟨p, hp⟩ ⟨y, hy⟩) = y := by
+  rw [← expenditure_indirectUtility_agrees u p hp y hy]
+  exact (ExpenditureMinimization.proposition_10_18_consumer hu hl hp hy).2
+
+/-- Chapter 11's local derivative uses exactly Chapter 10's nonconvex expenditure theorem. -/
+theorem classic_demand_gradient_from_expenditure {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ClassicDemandTheory.ConsumerChoice.nonnegOrthant k))
+    {p : Fin k → ℝ} (hp : ClassicDemandTheory.ConsumerChoice.StrictlyPositive p)
+    {v : ℝ} {x : Fin k → ℝ}
+    (hx : ClassicDemandTheory.ClassicalDemand.hicksianDemand u p v = {x}) :
+    HasFDerivAt (fun q => ClassicDemandTheory.ClassicalDemand.expenditure u q v)
+      (ClassicDemandTheory.ClassicalDemand.dualityDotCLM x) p :=
+  ExpenditureMinimization.proposition_10_6 hu hp hx
+
+/-- Chapter 12's variation identities follow from the actual Chapter 10 duality theorem. -/
+theorem surplus_variations_from_expenditure_duality {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k))
+    (hl : ExpenditureMinimization.ClassicalDemand.LocallyNonsatiated
+      (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k)
+      (ExpenditureMinimization.ClassicalDemand.utilityPref u))
+    {p₀ p₁ : Fin k → ℝ} (hp₀ : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p₀)
+    (hp₁ : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p₁)
+    {y : ℝ} (hy : 0 ≤ y) :
+    ProducerConsumerSurplus.EquivalentVariation u p₀ p₁ y =
+      ExpenditureMinimization.ExpenditureFunction u p₀
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p₁ y) -
+      ExpenditureMinimization.ExpenditureFunction u p₁
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p₁ y) ∧
+    ProducerConsumerSurplus.CompensatingVariation u p₀ p₁ y =
+      ExpenditureMinimization.ExpenditureFunction u p₀
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p₀ y) -
+      ExpenditureMinimization.ExpenditureFunction u p₁
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p₀ y) := by
+  have h₀ := (ExpenditureMinimization.proposition_10_18_consumer hu hl hp₀ hy).2
+  have h₁ := (ExpenditureMinimization.proposition_10_18_consumer hu hl hp₁ hy).2
+  change ExpenditureMinimization.ExpenditureFunction u p₀
+      (ExpenditureMinimization.ClassicalDemand.indirectUtility u p₁ y) - y = _ ∧
+    y - ExpenditureMinimization.ExpenditureFunction u p₁
+      (ExpenditureMinimization.ClassicalDemand.indirectUtility u p₀ y) = _
+  constructor
+  · exact congrArg (fun z => ExpenditureMinimization.ExpenditureFunction u p₀
+      (ExpenditureMinimization.ClassicalDemand.indirectUtility u p₁ y) - z) h₁.symm
+  · exact congrArg (fun z => z - ExpenditureMinimization.ExpenditureFunction u p₁
+      (ExpenditureMinimization.ClassicalDemand.indirectUtility u p₀ y)) h₀.symm
+
+/-- Chapter 13 aggregation applies to the actual Chapter 9 supply correspondence. -/
+theorem aggregate_attainment_from_firm_supply {k n : ℕ}
+    (Y : Fin n → Set (Fin k → ℝ)) (p : Fin k → ℝ) :
+    (CompetitiveFirms.supply (Aggregation.Production.aggSet Y) p).Nonempty ↔
+      ∀ j, (CompetitiveFirms.supply (Y j) p).Nonempty :=
+  Aggregation.proposition_13_1_attainment Y p
+
+/-- Finite industry profits in Chapter 13 use Chapter 9's extended-real supremum. -/
+theorem aggregate_profit_from_firm_profit {k n : ℕ}
+    {Y : Fin n → Set (Fin k → ℝ)} (hne : ∀ j, (Y j).Nonempty) (p : Fin k → ℝ) :
+    CompetitiveFirms.profitFn (Aggregation.Production.aggSet Y) p =
+      ∑ j, CompetitiveFirms.profitFn (Y j) p :=
+  Aggregation.proposition_13_1_a hne p
 
 end Kreps.Compatibility

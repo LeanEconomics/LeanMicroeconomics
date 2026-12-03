@@ -133,3 +133,18 @@ finite minimum of affine functions already used in Chapter 4. A reuse review sho
 compare the probability and convex-order APIs and the existing Hahn–Banach interfaces
 before proposing any generalization. See the [separation theorem](Volume1/06_UtilityForMoney/UtilityForMoney/CouplingSeparation.lean)
 and [coupling construction](Volume1/06_UtilityForMoney/UtilityForMoney/SupermartingaleCoupling.lean).
+
+## Candidates from the continuing Kreps chapters
+
+Chapter 12 proves that a real correspondence ordered across distinct arguments has
+at most countably many nontrivial fibers, without continuity or single-valuedness
+assumptions. The proof reduces the exceptional arguments to disjoint nonempty open
+intervals and uses Mathlib's second-countability theorem. See
+[CountableExceptions](Volume1/12_ProducerConsumerSurplus/ProducerConsumerSurplus/CountableExceptions.lean).
+A possible upstream API should be checked against the existing monotone-function and
+ordered-correspondence results before proposing a generalization.
+
+Chapter 10's comprehensive convex hull and closedness counterexamples separate the
+roles of upward comprehensiveness and a nonnegative domain. Its cost-envelope and
+separation support reuse the existing MWG formalization; those proofs are attributed
+prerequisites, not new upstream candidates. No submission has been made.

@@ -8,7 +8,8 @@ mathematical appendices, in a 584-page PDF. Printed page `p` is PDF page `p + 20
 layer; mathematical statements and numbering must be checked against the page images.
 
 **Target.** `LeanEconomics/KrepsFoundations`, with one independent Lean/Mathlib project
-per chapter under `Volume1/`, completed one chapter at a time in book order.
+per chapter under `Volume1/`, integrated in mathematical dependency order. Since
+2026-12-03, the user requests parallel development with a dedicated owner per chapter.
 
 **Reference.** [LeanEconomics/DynamicProgramming](https://github.com/LeanEconomics/DynamicProgramming),
 inspected at commit [`d39805f553dfb9619271b32bbf858d3162ca7e4e`](https://github.com/LeanEconomics/DynamicProgramming/tree/d39805f553dfb9619271b32bbf858d3162ca7e4e).
@@ -43,7 +44,13 @@ has 458 theorems and 629 audited declarations in 78 modules. The source maps
 record Problems 5.1–5.6 and 6.1–6.14, the Borel and subjective expected-utility
 representations, the stochastic-dominance constructions and the optional stopped
 gamble. The six-chapter verification includes 48 full-copy checks and 36 compatibility
-theorems. Chapters 7–16 remain planned.
+theorems.
+
+On 2026-12-03, parallel work began on Chapters 7–16. Chapters 7–13 now have audited
+partial checkpoints. Their source maps list all open results, examples and exercises.
+The thirteen-chapter joint audit passed 253 copy checks, 47 compatibility theorems and
+7,991 declaration checks. This extends the verified interfaces while the chapter
+agents continue closing their source inventories.
 
 ---
 
@@ -240,7 +247,8 @@ They do not change a source theorem's hypotheses.
 ## 3. Chapter projects
 
 This table preserves the original roadmap. Chapters 1–6 are implemented and audited
-as recorded above. Chapters 7–16 remain planned. Printed page ranges include
+as recorded above. Chapters 7–10 have audited partial checkpoints and Chapters 11–16
+are in development. Printed page ranges include
 bibliographic notes and problems.
 The scope column specifies the main development; the coverage rule in section 2 applies
 to all sections and problems, including material not individually named in this table.
@@ -306,10 +314,19 @@ Record exact reusable declarations and any missing proof work at that chapter's 
 
 ## 5. Execution order and chapter workflow
 
-**Order.** Complete Chapters 1-16 in printed order. Appendix prerequisites are developed
-when first needed, with the ownership schedule above. No later economic chapter needs to
-be formalized merely to provide a missing mathematical lemma. If the book postpones a
-proof, bring the necessary supporting argument forward and document its source.
+**Parallel work.** Following the user's 2026-12-03 instruction, develop the remaining
+Chapters 7–16 with one responsible agent per chapter. The coordinator also develops a
+chapter while managing shared integration. Run as many chapter agents as the session's
+concurrency limit permits, rotating at documented, compiling checkpoints. A checkpoint
+records its remaining obligations and does not establish completion of a chapter.
+
+Each chapter agent owns its package and source inventory. The coordinator owns the root
+README, CI, provenance inventory and cross-chapter checks. Agree on shared mathematical
+interfaces before a dependent chapter copies them. Record the source revision of every
+copy and recheck all copies after an upstream change. Develop appendix prerequisites
+according to the ownership schedule above. If the book postpones a proof, bring the
+supporting argument forward and document its source. Final integration follows the
+mathematical dependency order and includes source review and fresh proof audits.
 
 For each chapter:
 

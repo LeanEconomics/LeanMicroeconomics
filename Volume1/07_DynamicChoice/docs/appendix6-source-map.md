@@ -1,0 +1,49 @@
+# Appendix 6 source inventory
+
+Appendix 6, printed pp. 485–533, belongs to Chapter 7. Its full formalization is
+pending at this checkpoint. The entries distinguish its general, potentially unbounded
+theory from the stationary discounted applications.
+
+| Source | Required development | Status |
+| --- | --- | --- |
+| A6.1, pp. 485–489 | Examples 1–7, listed below | Pending |
+| A6.2, pp. 489–494 | Finite and infinite horizons, histories, feasible contingent strategies, transition laws, induced path probabilities and conditional expected values, including quasi-integrable extended values | Pending |
+| Proposition A6.1, pp. 494–495 | Bellman's equation for the optimal value and the contingent epsilon-optimal strategy construction | Pending |
+| Definitions A6.2–A6.3, p. 496 | Conserving and unimprovable strategies | Pending |
+| Equations A6.3–A6.4, pp. 496–497 | Iterated preservation and iterated no-improvement inequalities | Pending |
+| Proposition A6.4, p. 497 | Every everywhere-optimal strategy is conserving and unimprovable | Pending |
+| Proposition A6.5, p. 497 | Both converse implications in finite-horizon problems | Pending |
+| Counterexamples, pp. 497–499 | Waiting for reward `(t+1)/(t+2)` versus never taking, and taking reward `-1` versus waiting forever | Pending |
+| Definition A6.6 and Proposition A6.7, pp. 499–501 | Upper/lower history envelopes and convergence, conserving optimality under upper convergence and unimprovable optimality under lower convergence | Pending |
+| Proposition A6.8, pp. 501–504 | Positive, negative and bounded discounted rewards, extended values, geometric envelope bounds and continuation-value bookkeeping | Pending |
+| A6.6, pp. 504–506 | State reduction and laws of motion conditional on the current state and action | Pending |
+| A6.7, pp. 506–509 | Finite-horizon backward induction and the literal consumption/parking examples | Pending |
+| A6.8, pp. 509–512 | Stationary environments and strategies, stationary Bellman equation, bounded fixed-point uniqueness | Pending |
+| A6.9, pp. 512–516 | Unimprovability method for infinite-horizon solutions, job search, consumption and the button machine | Pending |
+| Definition A6.9 and Proposition A6.10(a–d), pp. 516–518 | Upper/lower transience, policy improvement, comparison against lower-transient alternatives and optimality of conserving upper-transient strategies | Pending |
+| Proposition A6.11, pp. 519–520 | Convergence of truncated strategy values under the one-sided uniform bound on the positive or negative total reward | Pending |
+| Counterexample, p. 520 | Delayed unavoidable loss, failure of interchange of optimization and horizon limits | Pending |
+| Proposition A6.12(a–b), pp. 520–521 | Lower bound on limiting optimal truncated values and convergence under positive or bounded discounted rewards | Pending |
+| A6.12, pp. 521–527 | Literal applications, especially television purchase and Bayesian bandit | Pending |
+| A6.13, pp. 527–528 | Other optimality criteria, nonstandard preference and continuous-time extensions | Expository scope discussion. No assertion that the preceding theorems establish these extensions. |
+| A6.14, pp. 528–530 | Multi-armed bandits, index comparison claims, applicability restrictions and complexity | Pending mathematical claims. Expository comparisons need explicit source qualifications. |
+| A6.15, pp. 530–533 | Problems 8–11, listed below | Pending |
+
+## Literal applications and concluding problems
+
+| Item | Required mathematical content | Status |
+| --- | --- | --- |
+| 1, p. 486 | Four-period log consumption, initial wealth 1000, interest 5%, discount 0.9 | Pending |
+| 2, pp. 486 and 150–153 | Infinite-horizon square-root consumption, discount 0.9, equiprobable returns 1.05 and 1.12, exact policy and certified printed approximations | Pending |
+| 3, pp. 486–487 | Parking, occupancy probabilities 0.9 and 0.7, and unknown occupancy parameter with prior 0.5 | Pending |
+| 4, p. 487 | Uniform job offers on `[0,100]`, reservation wage as a function of discount, with and without recall | Pending |
+| 5, pp. 487–488 | Television prices uniform on `[2000,3000]`, search cost 100, no recall, free recall and costly recall | Pending |
+| 6, p. 488 | Two-button machine, exact four payoffs and transition probabilities, discount 0.98 | Pending |
+| 7, pp. 488–489 | Bayesian bandit, payout 12, fee 1, good-type success probability 1/3, initial good-type probability 0.8, discount 0.9 | Pending |
+| 8(a–b), p. 530 | Button machine with action-based versus action-and-signal-based transitions, policy as a function of discount | Pending |
+| 9, pp. 530–531 | Two-state control problem, rewards 1 and 2, return probability 0.9, discount 0.8 | Pending |
+| 10, pp. 531–532 | Sequential cost-reducing research, unknown best cost in `{7,4,1}`, success probability 1/2, monopoly production and irreversible research stopping | Pending |
+| 11(a–d), pp. 532–533 | Forest harvesting with deterministic growth, random wood prices, irreversible growth cessation and partially observed growth state | Pending |
+
+The reference and existing repository offer useful bounded deterministic and finite-state
+Markov infrastructure. Each use requires checking the actual scope against this inventory.

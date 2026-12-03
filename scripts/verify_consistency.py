@@ -18,7 +18,9 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = (
     "ChoicePreferenceUtility", "PreferenceProperties", "ConsumerDemand", "RevealedPreference",
-    "ChoiceUnderUncertainty", "UtilityForMoney"
+    "ChoiceUnderUncertainty", "UtilityForMoney", "DynamicChoice", "SocialChoiceEfficiency",
+    "CompetitiveFirms", "ExpenditureMinimization", "ClassicDemandTheory",
+    "ProducerConsumerSurplus", "Aggregation"
 )
 CHAPTER_DIRS = {name: f"{number:02d}_{name}" for number, name in enumerate(LIBRARIES, start=1)}
 BASELINE = ROOT / "Volume1" / CHAPTER_DIRS["ChoicePreferenceUtility"] / "scripts/verify.py"
@@ -170,6 +172,11 @@ def collect_joint_sources(root=ROOT):
     for name in ("consistency/ChapterBridges.lean", "consistency/copies.json",
                  "scripts/verify_consistency.py", "scripts/test_consistency.py"):
         hashes[name] = verifier.digest(root / name)
+    inventory = json.loads((root / "consistency/copies.json").read_text(encoding="utf-8"))
+    for entry in inventory["copies"]:
+        for field in ("source", "destination"):
+            name = entry[field]
+            hashes[name] = verifier.digest(root / name)
     fresh = "\n".join("import " + item for item in imports)
     fresh += "\nset_option autoImplicit false\nset_option relaxedAutoImplicit false\n"
     fresh += "set_option maxSynthPendingDepth 3\n\n" + "\n\n".join(bodies)
@@ -184,8 +191,8 @@ def main():
     parser.add_argument("--generate-only", action="store_true")
     args = parser.parse_args()
     toolchain = check_environment()
-    copies = check_copies()
     fresh, declarations, hashes, total, bridge_count, bridges = collect_joint_sources()
+    copies = check_copies()
     output = ROOT / "consistency"
     audit = output / "FreshAudit.lean"
     audit.write_text(fresh, encoding="utf-8", newline="\n")

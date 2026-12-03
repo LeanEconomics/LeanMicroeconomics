@@ -1,14 +1,14 @@
 # Cross-chapter consistency
 
-Chapters 1–6 form a mathematical dependency chain while remaining independent Lake
+Chapters 1–13 form a mathematical dependency chain while remaining independent Lake
 projects, following the DynamicProgramming structure. Later chapters contain attributed
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-11-07 audit passed 48 complete-copy checks, 36 compatibility theorems and
-joint fresh compilation of all six libraries. All 3,652 named declarations passed
-the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All eight
-consistency regression tests passed. These counts include the chapter declarations
+The 2026-12-03 audit passed 253 complete-copy checks, 47 compatibility theorems and
+joint fresh compilation of thirteen libraries. All 7,991 named declarations passed
+the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
+consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
 
 ## What is checked
@@ -24,7 +24,16 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Chapter 2 convexity → Chapter 3 choice | The independent Chapter 3 API derives convex choice sets and uniqueness from primitive preference assumptions, using budget convexity and proved existence. |
 | Chapter 3 budgets → Chapter 4 observations | Lean proves equality of the budgets after packaging Chapter 4's sign proofs, and equivalence of rationalization with observed membership in Marshallian demand. |
 | Chapter 4 → Chapter 3 consumer theory | The actual Afriat construction supplies utility that rationalizes observations and gives nonempty convex demand on every budget, upper semicontinuity, local compact bounds and continuous indirect utility. |
-| Environment and proof policy | All six projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
+| Chapter 1 → Chapters 7–8 | Rationality has the same definition. The original rationality hypothesis supplies Chapter 7's menu representation and Chapter 8's finite efficient-frontier theorem. |
+| Chapter 9 → Chapter 10 | Firm input costs and consumer expenditure use identical minimization definitions. Chapter 9's actual nonconvex Shephard theorem supplies the Chapter 10 gradient. |
+| Chapter 3 → Chapter 10 | The indirect utility in the expenditure chapter equals Chapter 3's original value function. Spending to attain that utility recovers the original income, including zero income. |
+| Chapter 10 → Chapter 11 | The actual nonconvex expenditure theorem provides the derivative used in classical demand theory. |
+| Chapters 10–11 → Chapter 12 | Expenditure duality proves both surplus variation identities using the same indirect utility, including zero income. |
+| Chapter 9 → Chapter 13 | Industry profit aggregation and simultaneous attainment apply directly to the original firm profit and supply definitions. |
+| Environment and proof policy | All thirteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
+
+Chapters 7–13 are partial developments. Their source maps record the remaining source
+coverage. Their inclusion here checks the implemented interfaces and copied foundations.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in
@@ -41,7 +50,7 @@ only in the results that require it, such as local insatiability.
 
 ## Reproduce
 
-First fetch the union of the six chapters' external Mathlib imports in the
+First fetch the union of the thirteen chapters' external Mathlib imports in the
 `Volume1/04_RevealedPreference` dependency environment, as the CI workflow does. Then run
 from the repository root:
 
@@ -55,7 +64,8 @@ there is no root Lake package or added chapter-to-chapter Lake dependency. `--la
 select the pinned Lake executable explicitly. `--generate-only` prepares the ignored
 joint source for inspection without claiming a successful audit.
 
-The [verification record](verification.json) stores the checked source hashes, copy count,
+The [verification record](verification.json) stores the checked source hashes, including
+MWG originals used for attributed copies, the copy count,
 joint declaration count and bridge axiom results. Generated `FreshAudit.lean` and the raw
 log are ignored and reproducible. Individual chapter builds and audits remain required;
 the joint check supplements them. CI runs both the regression tests (including deliberate

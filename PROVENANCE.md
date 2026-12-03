@@ -109,6 +109,23 @@ LeanEconomics through those chapters at the same pin, and the same Mathlib-famil
 revisions. Phase 0 tested it with the Chapter 0 scaffold project itself, which requires
 MWG Chapter 14.
 
+## Kreps Chapters 7–16 continuation (2026-12-03)
+
+At the user's request, the remaining Kreps chapters are developed by dedicated chapter
+agents in parallel, with joint integration and source review. The independent-package
+arrangement and Lean/Mathlib pins are unchanged. Reuse now also includes attributed local
+copies of the existing MWG formalization at repository commit
+`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`. These are copies within the receiving Kreps
+namespace, not additional Lake dependencies. Selected proofs retain their originating
+file and revision in module headers and chapter third-party notices.
+
+The root copy inventory records complete-file mappings and the exact namespace/import
+adaptations. Joint verification hashes both originals and copies, including MWG originals
+outside the jointly compiled Kreps libraries. It also checks substantive compositions
+between the independently defined chapter interfaces. The chapter source maps distinguish
+audited partial results from complete source coverage; copied theorem counts do not count
+as newly formalized Kreps results.
+
 ## Authorship, licenses and review
 
 The original formalization and supporting documentation are developed with OpenAI Codex,
