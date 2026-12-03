@@ -117,3 +117,13 @@ third quantity may be zero. `problem111Demand` restricts the economic menu
 accordingly, as in Chapter 3's logarithmic examples. It is empty at zero income;
 Lean's total-function value for `Real.log 0` is never used as economic utility.
 All positive incomes, both sides of 120, and the threshold itself are covered.
+
+## The domain in the Hessian characterization
+
+The mathematical facts following Definition 11.11 (p. 280) mention an open domain.
+The global concavity characterization also needs the domain to be convex, as in
+the standard definition of a concave function on a set. Our theorem states this
+assumption explicitly. `open_domain_needs_convexity` proves that constant utility
+on the punctured real line is smooth with zero second derivative, while it is
+not concave on that nonconvex domain. Symmetry of the Hessian only requires
+openness; the convexity assumption is used for global concavity.

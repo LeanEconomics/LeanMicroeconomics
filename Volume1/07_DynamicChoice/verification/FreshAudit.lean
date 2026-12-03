@@ -28,6 +28,8 @@ import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+import Mathlib.Probability.Distributions.Geometric
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 set_option autoImplicit false
 
 /-
@@ -7682,6 +7684,806 @@ theorem problem_7_4_additive_iff [Finite X] (r : Menu X → Menu X → Prop)
 
 end Kreps.DynamicChoice
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Almost-sure one-sided extended convergence
+
+Kreps I, Proposition A6.10, pp. 517–518. Pointwise convergence can be weakened to
+almost-sure convergence. The common one-sided bound on the approximating functions
+is retained: a bound on the limiting function alone cannot replace it.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped ENNReal NNReal Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- Increasing utility with a common finite lower bound satisfies monotone convergence. -/
+theorem extendedExpectation_tendsto_monotone_ae (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : ℕ → Ω → EReal} {u : Ω → EReal}
+    (hf : ∀ n, Measurable (f n)) (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ n ω, -((K : ℝ) : EReal) ≤ f n ω)
+    (hbu : ∀ ω, -((K : ℝ) : EReal) ≤ u ω)
+    (hm : ∀ ω, Monotone (fun n => f n ω))
+    (ht : ∀ᵐ ω ∂μ, Tendsto (fun n => f n ω) atTop (𝓝 (u ω))) :
+    Tendsto (fun n => extendedExpectation μ (f n)) atTop
+      (𝓝 (extendedExpectation μ u)) := by
+  have hshift : ∀ᵐ ω ∂μ,
+      Tendsto (fun n => f n ω + ((K : ℝ) : EReal)) atTop
+        (𝓝 (u ω + ((K : ℝ) : EReal))) := by
+    filter_upwards [ht] with ω hω
+    exact (EReal.continuousAt_add (p := (u ω, ((K : ℝ) : EReal))) (Or.inr (by simp))
+      (Or.inr (by simp))).tendsto.comp
+        (by rw [nhds_prod_eq]; exact hω.prodMk tendsto_const_nhds)
+  have hi := lintegral_tendsto_of_tendsto_of_monotone
+    (fun n => (EReal.continuous_toENNReal.measurable.comp
+      ((hf n).add measurable_const)).aemeasurable)
+    (Eventually.of_forall (fun ω i j hij =>
+      EReal.toENNReal_le_toENNReal (add_le_add (hm ω hij) le_rfl)))
+    (hshift.mono fun ω hω => EReal.continuous_toENNReal.tendsto _ |>.comp hω) (μ := μ)
+  simp_rw [extendedExpectation_lower_shift μ (hf _) K (hb _)]
+  rw [extendedExpectation_lower_shift μ hu K hbu]
+  exact (EReal.continuousAt_add (p :=
+    (((∫⁻ ω, (u ω + ((K : ℝ) : EReal)).toENNReal ∂μ) : EReal), -((K : ℝ) : EReal)))
+    (Or.inr (by simp))
+    (Or.inr (by simp))).tendsto.comp
+      (by rw [nhds_prod_eq]
+          exact (continuous_coe_ennreal_ereal.tendsto _ |>.comp hi).prodMk
+            tendsto_const_nhds)
+
+/-- Decreasing utility with a common finite upper bound satisfies monotone convergence. -/
+theorem extendedExpectation_tendsto_antitone_ae (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : ℕ → Ω → EReal} {u : Ω → EReal}
+    (hf : ∀ n, Measurable (f n)) (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ n ω, f n ω ≤ ((K : ℝ) : EReal))
+    (hbu : ∀ ω, u ω ≤ ((K : ℝ) : EReal))
+    (hm : ∀ ω, Antitone (fun n => f n ω))
+    (ht : ∀ᵐ ω ∂μ, Tendsto (fun n => f n ω) atTop (𝓝 (u ω))) :
+    Tendsto (fun n => extendedExpectation μ (f n)) atTop
+      (𝓝 (extendedExpectation μ u)) := by
+  have hl n ω := EReal.neg_le_neg_iff.mpr (hb n ω)
+  have hlu ω := EReal.neg_le_neg_iff.mpr (hbu ω)
+  have hc := extendedExpectation_tendsto_monotone_ae μ (fun n => (hf n).neg) hu.neg K
+    hl hlu (fun ω i j hij => EReal.neg_le_neg_iff.mpr (hm ω hij)) (ht.mono fun _ hω => hω.neg)
+  have he n : extendedExpectation μ (f n) =
+      -extendedExpectation μ (fun ω => -f n ω) := by
+    have h := extendedExpectation_neg μ (quasiIntegrable_of_lower_bound μ K (hl n))
+    simpa only [neg_neg] using h
+  have heu : extendedExpectation μ u = -extendedExpectation μ (fun ω => -u ω) := by
+    have h := extendedExpectation_neg μ (quasiIntegrable_of_lower_bound μ K hlu)
+    simpa only [neg_neg] using h
+  simp_rw [he]
+  rw [heu]
+  exact hc.neg
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Almost-sure transience and signed policy improvement
+
+Kreps I, Definition A6.9 and Proposition A6.10, pp. 517–518. The definitions retain
+the book's strategy-specific full-probability qualification. The theorems below
+require a global upper bound for upper transience, or a global lower bound for
+lower transience. These are explicit repairs: the source's bound on the limiting
+utility only on the strategy's full-probability set does not bound its envelopes.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped NNReal Topology
+
+variable {Ω : Type*} {H : ℕ → Type*} {P : Type*}
+  [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+  [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
+
+/-- Definition A6.9: upper envelopes converge on a strategy-specific full-probability set. -/
+def UpperTransient (D : SignedPathProblem Ω H P) (u : Ω → EReal) (σ : P) : Prop :=
+  ∀ t h, ∃ K : ℝ≥0, ∀ᵐ ω ∂D.path σ t h,
+    u ω ≤ ((K : ℝ) : EReal) ∧
+      Tendsto (fun n => upperHistoryEnvelope D.record u n ω) atTop (𝓝 (u ω))
+
+/-- Definition A6.9: lower envelopes converge on a strategy-specific full-probability set. -/
+def LowerTransient (D : SignedPathProblem Ω H P) (u : Ω → EReal) (σ : P) : Prop :=
+  ∀ t h, ∃ K : ℝ≥0, ∀ᵐ ω ∂D.path σ t h,
+    -((K : ℝ) : EReal) ≤ u ω ∧
+      Tendsto (fun n => lowerHistoryEnvelope D.record u n ω) atTop (𝓝 (u ω))
+
+/-- One-step improvement iterates through every finite block of deviations. -/
+theorem signed_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
+    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0)
+    (hb : (∀ t h, -((K : ℝ) : EReal) ≤ v t h) ∨ (∀ t h, v t h ≤ ((K : ℝ) : EReal)))
+    (hc : ∀ t h, v t h ≤ extendedExpectation (D.next π t h) (v (t + 1)))
+    (n t : ℕ) (h : H t) :
+    v t h ≤ extendedExpectation (D.path π t h) (fun ω => v (t + n) (D.history (t + n) ω)) := by
+  induction n generalizing t h with
+  | zero => exact (observed_expectation D π t h (v t)).ge
+  | succ n ih =>
+      let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
+      have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
+      have ht : extendedExpectation ((D.path π (t + 1) ∘ₖ D.next π t) h) f =
+          extendedExpectation (D.next π t h) (fun k =>
+            extendedExpectation (D.path π (t + 1) k) f) := by
+        rcases hb with hl | hu
+        · exact extendedExpectation_comp_lower _ _ _ hm K (fun ω => hl _ _)
+        · exact extendedExpectation_comp_upper _ _ _ hm K (fun ω => hu _ _)
+      rw [D.tower] at ht
+      rw [ht]
+      apply le_trans (hc t h) (extendedExpectation_mono _ ?_)
+      intro k
+      have he : f = fun ω => v ((t + 1) + n) (D.history ((t + 1) + n) ω) :=
+        congrArg (fun m => fun ω => v m (D.history m ω)) (by omega)
+      rw [he]
+      exact ih (t + 1) k
+
+/-- A6.10(a), with a global upper utility bound supporting reverse monotone convergence. -/
+theorem proposition_A6_10a_of_upper_bound (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, u ω ≤ ((K : ℝ) : EReal)) {σ π : P} (ht : UpperTransient D u π)
+    (hi : ∀ t h, signedPathValue D u σ t h ≤
+      extendedExpectation (D.next π t h) (signedPathValue D u σ (t + 1)))
+    (t : ℕ) (h : H t) : signedPathValue D u σ t h ≤ signedPathValue D u π t h := by
+  have hv : ∀ s k, signedPathValue D u σ s k ≤ ((K : ℝ) : EReal) := by
+    intro s k
+    have hp := extendedExpectation_mono (D.path σ s k) hb
+    simpa only [signedPathValue, extendedExpectation_const] using hp
+  obtain ⟨_, htr⟩ := ht t h
+  have hlim := extendedExpectation_tendsto_antitone_ae (D.path π t h)
+    (fun n => upperEnvelope_measurable D u (t + n)) hu K
+    (fun n ω => upperHistoryEnvelope_le D.record u hb (t + n) ω) hb
+    (fun ω i j hij => upperHistoryEnvelope_antitone D.record hh u ω
+      (Nat.add_le_add_left hij t)) (htr.mono fun ω hω => by
+        simpa only [Function.comp_def, Nat.add_comm] using
+          hω.2.comp (tendsto_add_atTop_nat t))
+  apply ge_of_tendsto hlim
+  apply Eventually.of_forall
+  intro n
+  exact (signed_improvement_iterates D π (signedPathValue D u σ) K (Or.inr hv)
+    hi n t h).trans (extendedExpectation_mono _ fun ω =>
+      signedPathValue_le_upperEnvelope D u σ (t + n) ω)
+
+/-- A6.10(b), with a global lower utility bound supporting monotone convergence. -/
+theorem proposition_A6_10b_of_lower_bound (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ u ω) {σ π : P} (ht : LowerTransient D u π)
+    (hi : ∀ t h, extendedExpectation (D.next π t h) (signedPathValue D u σ (t + 1)) ≤
+      signedPathValue D u σ t h)
+    (t : ℕ) (h : H t) : signedPathValue D u π t h ≤ signedPathValue D u σ t h := by
+  have hv : ∀ s k, -((K : ℝ) : EReal) ≤ signedPathValue D u σ s k := by
+    intro s k
+    have hp := extendedExpectation_mono (D.path σ s k) hb
+    simpa only [signedPathValue, ← EReal.coe_neg, extendedExpectation_const] using hp
+  obtain ⟨_, htr⟩ := ht t h
+  have hlim := extendedExpectation_tendsto_monotone_ae (D.path π t h)
+    (fun n => lowerEnvelope_measurable D u (t + n)) hu K
+    (fun _ _ => le_iInf fun η => le_iInf fun _ => hb η) hb
+    (fun ω i j hij => lowerHistoryEnvelope_monotone D.record hh u ω
+      (Nat.add_le_add_left hij t)) (htr.mono fun ω hω => by
+        simpa only [Function.comp_def, Nat.add_comm] using
+          hω.2.comp (tendsto_add_atTop_nat t))
+  apply le_of_tendsto hlim
+  apply Eventually.of_forall
+  intro n
+  exact (extendedExpectation_mono _ fun ω =>
+    lowerEnvelope_le_signedPathValue D u σ (t + n) ω).trans
+      (signed_no_improvement_iterates D π (signedPathValue D u σ) K (Or.inl hv) hi n t h)
+
+/-- A6.10(c), under the same global lower bound, compares every lower-transient alternative. -/
+theorem proposition_A6_10c_of_lower_bound (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ u ω) {σ π : P} (hσ : SignedUnimprovable D u σ)
+    (ht : LowerTransient D u π) (t : ℕ) (h : H t) :
+    signedPathValue D u π t h ≤ signedPathValue D u σ t h :=
+  proposition_A6_10b_of_lower_bound D hh hu K hb ht (hσ π) t h
+
+/-- A6.10(d), with a global upper bound: conserving upper-transient strategies are optimal. -/
+theorem proposition_A6_10d_of_upper_bound (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, u ω ≤ ((K : ℝ) : EReal)) {σ : P} (ht : UpperTransient D u σ)
+    (hσ : SignedConserving D u σ) (t : ℕ) (h : H t) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have hv : ∀ s k, signedOptimalValue D u s k ≤ ((K : ℝ) : EReal) := by
+    intro s k
+    apply iSup_le
+    intro π
+    have hp := extendedExpectation_mono (D.path π s k) hb
+    simpa only [signedPathValue, extendedExpectation_const] using hp
+  obtain ⟨_, htr⟩ := ht t h
+  have hlim := extendedExpectation_tendsto_antitone_ae (D.path σ t h)
+    (fun n => upperEnvelope_measurable D u (t + n)) hu K
+    (fun n ω => upperHistoryEnvelope_le D.record u hb (t + n) ω) hb
+    (fun ω i j hij => upperHistoryEnvelope_antitone D.record hh u ω
+      (Nat.add_le_add_left hij t)) (htr.mono fun ω hω => by
+        simpa only [Function.comp_def, Nat.add_comm] using
+          hω.2.comp (tendsto_add_atTop_nat t))
+  apply le_antisymm (le_iSup (fun π => signedPathValue D u π t h) σ)
+  change signedOptimalValue D u t h ≤ extendedExpectation (D.path σ t h) u
+  apply ge_of_tendsto hlim
+  apply Eventually.of_forall
+  intro n
+  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K (Or.inr hv) hσ n t h]
+  exact extendedExpectation_mono _ fun ω =>
+    iSup_le fun π => signedPathValue_le_upperEnvelope D u π (t + n) ω
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The missing envelope bound in the transience argument
+
+Kreps I, Definition A6.9 and the proof of A6.10, pp. 517–518. This countable
+history model has nonnegative utility, zero utility on a probability-one set, and
+upper envelopes converging to zero there. Nevertheless every expected upper
+envelope is positive infinity. Thus the proof's reverse monotone-convergence step
+cannot follow from the printed transience hypotheses alone. This is a counterexample
+to that analytic step, not a fully specified strategic counterexample to A6.10.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped ENNReal NNReal Topology
+
+/-- A terminal time and an outcome: false pays zero, true pays positive infinity. -/
+noncomputable def envelopeGapUtility (ω : ℕ × Bool) : EReal := if ω.2 then ⊤ else 0
+
+/-- A terminal outcome is observed strictly after its terminal time. -/
+def envelopeGapHistory (t : ℕ) (ω : ℕ × Bool) : Option (ℕ × Bool) :=
+  if ω.1 < t then some ω else none
+
+/-- Observations in the countable counterexample have perfect recall. -/
+theorem envelopeGapHistory_refines : HistoryRefines envelopeGapHistory := by
+  intro s t hst ω η he
+  by_cases hw : ω.1 < s
+  · have hwt : ω.1 < t := hw.trans_le hst
+    have heq : ω = η := by
+      unfold envelopeGapHistory at he
+      rw [ite_eq_left hwt] at he
+      split_ifs at he with hηt
+      exact Option.some.inj he
+    rw [heq]
+  · by_cases hη : η.1 < s
+    · have hηt : η.1 < t := hη.trans_le hst
+      have heq : η = ω := by
+        unfold envelopeGapHistory at he
+        rw [ite_eq_left hηt] at he
+        split_ifs at he with hwt
+        exact (Option.some.inj he).symm
+      rw [← heq]
+    · simp [envelopeGapHistory, hw, hη]
+
+/-- The upper envelope is known utility after termination, and infinity beforehand. -/
+theorem envelopeGap_upper (t : ℕ) (ω : ℕ × Bool) :
+    upperHistoryEnvelope envelopeGapHistory envelopeGapUtility t ω =
+      if ω.1 < t then envelopeGapUtility ω else ⊤ := by
+  by_cases hw : ω.1 < t
+  · rw [ite_eq_left hw]
+    apply le_antisymm
+    · apply iSup_le
+      intro η
+      apply iSup_le
+      intro he
+      have hη : η = ω := by
+        unfold envelopeGapHistory at he
+        rw [ite_eq_left hw] at he
+        split_ifs at he with hη
+        exact Option.some.inj he
+      rw [hη]
+    · exact utility_le_upperHistoryEnvelope _ _ _ _
+  · rw [ite_eq_right hw]
+    apply top_le_iff.mp
+    apply le_iSup_of_le (t, true)
+    have he : envelopeGapHistory t (t, true) = envelopeGapHistory t ω := by
+      simp [envelopeGapHistory, hw]
+    exact le_iSup_of_le he (by simp [envelopeGapUtility])
+
+/-- The law assigns geometric terminal times to zero-payoff histories. -/
+noncomputable def envelopeGapLaw : Measure (ℕ × Bool) :=
+  (geometricMeasure ⟨1 / 2, by norm_num⟩).map (fun n => (n, false))
+
+/-- The counterexample law is a probability law. -/
+theorem envelopeGapLaw_probability : IsProbabilityMeasure envelopeGapLaw :=
+  by unfold envelopeGapLaw; infer_instance
+
+attribute [instance] envelopeGapLaw_probability
+
+/-- Utility has a global lower bound, as allowed in the footnote on p. 517. -/
+theorem envelopeGapUtility_nonneg (ω : ℕ × Bool) : 0 ≤ envelopeGapUtility ω := by
+  simp only [envelopeGapUtility]
+  split <;> simp
+
+/-- On every history in the law's support the upper envelopes eventually equal zero. -/
+theorem envelopeGap_upper_tendsto (m : ℕ) :
+    Tendsto (fun n => upperHistoryEnvelope envelopeGapHistory envelopeGapUtility n (m, false))
+      atTop (𝓝 (0 : EReal)) := by
+  apply tendsto_const_nhds.congr'
+  filter_upwards [eventually_gt_atTop m] with n hn
+  simp [envelopeGap_upper, hn, envelopeGapUtility]
+
+/-- The utility and convergence requirements hold almost surely, with upper bound zero. -/
+theorem envelopeGap_full_probability :
+    ∀ᵐ ω ∂envelopeGapLaw, envelopeGapUtility ω = 0 ∧
+      Tendsto (fun n => upperHistoryEnvelope envelopeGapHistory envelopeGapUtility n ω)
+        atTop (𝓝 (envelopeGapUtility ω)) := by
+  rw [envelopeGapLaw, ae_map_iff (measurable_of_countable _).aemeasurable
+    (Set.to_countable _).measurableSet]
+  exact Eventually.of_forall fun m => by
+    constructor
+    · simp [envelopeGapUtility]
+    · simpa only [envelopeGapUtility, Bool.false_eq_true, ite_eq_right, not_false_eq_true]
+        using envelopeGap_upper_tendsto m
+
+/-- Every expected upper envelope is infinite, despite almost-sure convergence to zero. -/
+theorem envelopeGap_expectation (t : ℕ) :
+    extendedExpectation envelopeGapLaw
+      (upperHistoryEnvelope envelopeGapHistory envelopeGapUtility t) = ⊤ := by
+  let μ := geometricMeasure (⟨1 / 2, by norm_num⟩ : unitInterval)
+  have hp : μ {t} ≠ 0 := by
+    have hhalf : (⟨1 / 2, by norm_num⟩ : unitInterval) ≠ 0 := by
+      intro he
+      have := congrArg Subtype.val he
+      norm_num at this
+    rw [geometricMeasure_singleton hhalf]
+    positivity
+  have hi : (∫⁻ m, (upperHistoryEnvelope envelopeGapHistory envelopeGapUtility t
+      (m, false)).toENNReal ∂μ) = ∞ := by
+    rw [lintegral_countable']
+    apply top_le_iff.mp
+    have h := ENNReal.le_tsum (f := fun m =>
+      (upperHistoryEnvelope envelopeGapHistory envelopeGapUtility t (m, false)).toENNReal *
+        μ {m}) t
+    simpa [envelopeGap_upper, hp] using h
+  have hn : ∀ m, (-upperHistoryEnvelope envelopeGapHistory envelopeGapUtility t
+      (m, false)).toENNReal = 0 := by
+    intro m
+    rw [envelopeGap_upper]
+    split <;> simp [envelopeGapUtility]
+  unfold extendedExpectation envelopeGapLaw
+  rw [lintegral_map (measurable_of_countable _) (measurable_of_countable _),
+    lintegral_map (measurable_of_countable _) (measurable_of_countable _)]
+  rw [hi]
+  simp only [hn, lintegral_zero, EReal.coe_ennreal_top, EReal.coe_ennreal_zero, sub_zero]
+
+/-- The actual expected utility is zero. -/
+theorem envelopeGap_value : extendedExpectation envelopeGapLaw envelopeGapUtility = 0 := by
+  calc
+    _ = extendedExpectation envelopeGapLaw (fun _ => (0 : EReal)) :=
+      extendedExpectation_congr_ae _ (envelopeGap_full_probability.mono fun _ h => h.1)
+    _ = _ := by simpa using extendedExpectation_const envelopeGapLaw 0
+
+/-- The convergence of upper-envelope expectations asserted in the proof is false here. -/
+theorem envelopeGap_no_expectation_convergence :
+    ¬ Tendsto (fun n => extendedExpectation envelopeGapLaw
+      (upperHistoryEnvelope envelopeGapHistory envelopeGapUtility n)) atTop
+        (𝓝 (extendedExpectation envelopeGapLaw envelopeGapUtility)) := by
+  simp only [envelopeGap_expectation, envelopeGap_value]
+  intro h
+  have he : (⊤ : EReal) = 0 := tendsto_nhds_unique tendsto_const_nhds h
+  exact EReal.top_ne_zero he
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal deterministic stopping history model
+
+Kreps I, Appendix 6, pp. 497–499. There is one live history at each date. A pure
+strategy specifies take or wait at every live history; after taking there are no
+choices. Complete histories are the first decision index at which take occurs,
+or never. Decision index n produces the book's take in period n + 1. Conditional
+path laws, one-step transitions and their consistency are constructed explicitly.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory
+
+/-- The first live decision at or after t at which the strategy takes, if there is one. -/
+noncomputable def firstTake (σ : ℕ → Bool) (t : ℕ) : Option ℕ := by
+  classical
+  exact if h : ∃ n, t ≤ n ∧ σ n = true then some (Nat.find h) else none
+
+/-- A realized first-take index is no earlier than the current decision. -/
+theorem firstTake_ge (σ : ℕ → Bool) (t n : ℕ) (h : firstTake σ t = some n) : t ≤ n := by
+  classical
+  unfold firstTake at h
+  split_ifs at h with he
+  · have hn := Option.some.inj h
+    subst n
+    exact (Nat.find_spec he).1
+
+/-- Choosing take now makes the current date the first-take index. -/
+theorem firstTake_now (σ : ℕ → Bool) (t : ℕ) (hσ : σ t = true) :
+    firstTake σ t = some t := by
+  classical
+  have he : ∃ n, t ≤ n ∧ σ n = true := ⟨t, le_rfl, hσ⟩
+  rw [firstTake, dite_eq_left he]
+  congr 1
+  exact le_antisymm (Nat.find_min' he ⟨le_rfl, hσ⟩) (Nat.find_spec he).1
+
+/-- Waiting now leaves exactly the first-take outcome of the next decision. -/
+theorem firstTake_wait (σ : ℕ → Bool) (t : ℕ) (hσ : σ t = false) :
+    firstTake σ t = firstTake σ (t + 1) := by
+  classical
+  have he : (∃ n, t ≤ n ∧ σ n = true) ↔ ∃ n, t + 1 ≤ n ∧ σ n = true := by
+    constructor
+    · rintro ⟨n, hn, hs⟩
+      refine ⟨n, ?_, hs⟩
+      have hne : t ≠ n := by intro h; subst n; simp [hσ] at hs
+      omega
+    · rintro ⟨n, hn, hs⟩
+      exact ⟨n, by omega, hs⟩
+  by_cases h : ∃ n, t ≤ n ∧ σ n = true
+  · have h' := he.mp h
+    rw [firstTake, dite_eq_left h, firstTake, dite_eq_left h']
+    congr 1
+    apply le_antisymm
+    · exact Nat.find_min' h ⟨by have := (Nat.find_spec h').1; omega, (Nat.find_spec h').2⟩
+    · apply Nat.find_min' h'
+      refine ⟨?_, (Nat.find_spec h).2⟩
+      have hn := (Nat.find_spec h).1
+      have hs := (Nat.find_spec h).2
+      have hne : t ≠ Nat.find h := by intro hh; rw [← hh, hσ] at hs; contradiction
+      omega
+  · have h' : ¬ ∃ n, t + 1 ≤ n ∧ σ n = true := fun hh => h (he.mpr hh)
+    rw [firstTake, dite_eq_right h, firstTake, dite_eq_right h']
+
+/-- The never-take strategy has the never-take complete history at every live date. -/
+theorem firstTake_never (t : ℕ) : firstTake (fun _ => false) t = none := by
+  classical
+  simp [firstTake]
+
+/-- Taking at a prescribed future decision realizes that exact complete history. -/
+theorem firstTake_prescribed (t n : ℕ) (hn : t ≤ n) :
+    firstTake (fun k => decide (k = n)) t = some n := by
+  classical
+  have he : ∃ k, t ≤ k ∧ decide (k = n) = true := ⟨n, hn, by simp⟩
+  rw [firstTake, dite_eq_left he]
+  congr 1
+  simpa only [decide_eq_true_eq] using (Nat.find_spec he).2
+
+/-- Before date t the observation is either still waiting or an earlier take index. -/
+def stopObservation (t : ℕ) : Option ℕ → Option (Fin t)
+  | none => none
+  | some n => if h : n < t then some ⟨n, h⟩ else none
+
+/-- An outcome chosen from a live history preserves that history's earlier waits. -/
+theorem stopObservation_firstTake (σ : ℕ → Bool) (t : ℕ) :
+    stopObservation t (firstTake σ t) = none := by
+  cases he : firstTake σ t with
+  | none => rfl
+  | some n =>
+      have hn := firstTake_ge σ t n he
+      simp [stopObservation, Nat.not_lt.mpr hn]
+
+/-- The conditional complete history after a live or previously stopped observation. -/
+noncomputable def stoppingOutcome (σ : ℕ → Bool) (t : ℕ) : Option (Fin t) → Option ℕ
+  | none => firstTake σ t
+  | some n => some n.val
+
+/-- Conditional complete histories agree with the current observation. -/
+theorem stoppingOutcome_support (σ : ℕ → Bool) (t : ℕ) (h : Option (Fin t)) :
+    stopObservation t (stoppingOutcome σ t h) = h := by
+  cases h with
+  | none => exact stopObservation_firstTake σ t
+  | some n => simp [stoppingOutcome, stopObservation, n.isLt]
+
+/-- Taking now records the current take index at the next date. -/
+theorem stopObservation_next_take (σ : ℕ → Bool) (t : ℕ) (hσ : σ t = true) :
+    stopObservation (t + 1) (firstTake σ t) = some ⟨t, by omega⟩ := by
+  rw [firstTake_now σ t hσ]
+  simp [stopObservation]
+
+/-- Waiting now leaves the next observation live. -/
+theorem stopObservation_next_wait (σ : ℕ → Bool) (t : ℕ) (hσ : σ t = false) :
+    stopObservation (t + 1) (firstTake σ t) = none := by
+  rw [firstTake_wait σ t hσ]
+  exact stopObservation_firstTake σ (t + 1)
+
+/-- Recomputing a strategy's path after one realized transition gives the same complete history. -/
+theorem stoppingOutcome_consistent (σ : ℕ → Bool) (t : ℕ) (h : Option (Fin t)) :
+    stoppingOutcome σ (t + 1) (stopObservation (t + 1) (stoppingOutcome σ t h)) =
+      stoppingOutcome σ t h := by
+  cases h with
+  | none =>
+      change stoppingOutcome σ (t + 1) (stopObservation (t + 1) (firstTake σ t)) = _
+      cases hs : σ t with
+      | false => rw [stopObservation_next_wait σ t hs]; exact (firstTake_wait σ t hs).symm
+      | true =>
+          rw [stopObservation_next_take σ t hs]
+          exact (firstTake_now σ t hs).symm
+  | some n =>
+      simp only [stoppingOutcome]
+      simp [stopObservation, show n.val < t + 1 by omega]
+
+variable [MeasurableSpace (Option ℕ)] [MeasurableSingletonClass (Option ℕ)]
+  [∀ t, MeasurableSpace (Option (Fin t))]
+  [∀ t, MeasurableSingletonClass (Option (Fin t))]
+
+/-- The stopping problem's actual deterministic path and transition probability kernels. -/
+noncomputable def stoppingProblem :
+    SignedPathProblem (Option ℕ) (fun t => Option (Fin t)) (ℕ → Bool) where
+  path := fun σ t => Kernel.deterministic (stoppingOutcome σ t) (measurable_of_countable _)
+  next := fun σ t => Kernel.deterministic
+    (fun h => stopObservation (t + 1) (stoppingOutcome σ t h)) (measurable_of_countable _)
+  path_probability := fun _ _ => inferInstance
+  next_probability := fun _ _ => inferInstance
+  history := stopObservation
+  history_measurable := fun _ => measurable_of_countable _
+  support := fun σ t h => by
+    rw [Kernel.deterministic_apply]
+    exact (ae_eq_dirac (a := stoppingOutcome σ t h) (stopObservation t)).mono
+      fun _ he => he.trans (stoppingOutcome_support σ t h)
+  tower := fun σ t => by
+    rw [Kernel.deterministic_comp_deterministic]
+    congr 1
+    funext h
+    exact stoppingOutcome_consistent σ t h
+
+omit [MeasurableSpace (Option ℕ)] [MeasurableSingletonClass (Option ℕ)]
+  [∀ t, MeasurableSpace (Option (Fin t))]
+  [∀ t, MeasurableSingletonClass (Option (Fin t))] in
+/-- A Dirac law evaluates every extended payoff exactly, including infinite endpoints. -/
+theorem extendedExpectation_dirac {Ω : Type*} [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] (u : Ω → EReal) (ω : Ω) :
+    extendedExpectation (Measure.dirac ω) u = u ω := by
+  calc
+    _ = extendedExpectation (Measure.dirac ω) (fun _ => u ω) :=
+      extendedExpectation_congr_ae _ (ae_eq_dirac (a := ω) u)
+    _ = _ := extendedExpectation_const_ereal _ _
+
+/-- The conditional stopping value is the utility of its explicitly constructed complete history. -/
+theorem stoppingProblem_value (u : Option ℕ → EReal) (σ : ℕ → Bool) (t : ℕ)
+    (h : Option (Fin t)) :
+    signedPathValue stoppingProblem u σ t h = u (stoppingOutcome σ t h) := by
+  unfold signedPathValue stoppingProblem
+  rw [Kernel.deterministic_apply, extendedExpectation_dirac]
+
+/-- One-step expected continuation values are evaluated at the actual next history. -/
+theorem stoppingProblem_next (t : ℕ) (v : Option (Fin (t + 1)) → EReal)
+    (σ : ℕ → Bool) (h : Option (Fin t)) :
+    extendedExpectation (stoppingProblem.next σ t h) v =
+      v (stopObservation (t + 1) (stoppingOutcome σ t h)) := by
+  change extendedExpectation (Measure.dirac _) v = _
+  exact extendedExpectation_dirac v _
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The two literal stopping counterexamples
+
+Kreps I, Appendix 6, pp. 497–499. `StoppingPaths` constructs actual conditional
+path laws for every pure take/wait strategy, including choices after every live
+history. Decision index n is the book's take in period n+1, so the first payoff
+is `(n+2)/(n+3)`; never taking gives zero. The optimal value is one, approached
+but never attained. Never taking is the unique conserving strategy, yet is
+neither optimal nor unimprovable.
+
+In the second example every take gives minus one and never taking gives zero.
+Never taking is optimal at every history. Always taking is unimprovable and
+strictly suboptimal at every live history. The even-date policy supplies a
+distinct unimprovable example, through a general cofinal-taking result.
+-/
+
+namespace Kreps.DynamicChoice
+open MeasureTheory ProbabilityTheory Filter Topology
+
+/-- The literal increasing finite take payoff, with zero utility for never taking. -/
+noncomputable def risingStopUtility : Option ℕ → EReal
+  | none => 0
+  | some n => (((n : ℝ) + 2) / ((n : ℝ) + 3) : ℝ)
+
+/-- The literal loss of one upon any take, with zero utility for never taking. -/
+noncomputable def lossStopUtility : Option ℕ → EReal
+  | none => 0
+  | some _ => -1
+
+/-- Every complete history gives strictly less than the supremal utility one. -/
+theorem risingStopUtility_lt_one (ω : Option ℕ) : risingStopUtility ω < 1 := by
+  cases ω with
+  | none => norm_num [risingStopUtility]
+  | some n =>
+      change ((((n : ℝ) + 2) / ((n : ℝ) + 3) : ℝ) : EReal) < ((1 : ℝ) : EReal)
+      apply EReal.coe_lt_coe_iff.mpr
+      apply (div_lt_one (by positivity)).mpr
+      linarith
+
+variable [MeasurableSpace (Option ℕ)] [MeasurableSingletonClass (Option ℕ)]
+  [∀ t, MeasurableSpace (Option (Fin t))]
+  [∀ t, MeasurableSingletonClass (Option (Fin t))]
+
+/-- After stopping, all strategies have the same fixed value. -/
+theorem stopping_optimal_stopped (u : Option ℕ → EReal) (t : ℕ) (n : Fin t) :
+    signedOptimalValue stoppingProblem u t (some n) = u (some n.val) := by
+  simp [signedOptimalValue, stoppingProblem_value, stoppingOutcome]
+
+/-- No actual strategy attains one from a live history. -/
+theorem rising_stopping_value_lt_one (σ : ℕ → Bool) (t : ℕ) :
+    signedPathValue stoppingProblem risingStopUtility σ t none < 1 := by
+  rw [stoppingProblem_value]
+  exact risingStopUtility_lt_one _
+
+/-- Taking sufficiently late approaches one, so the actual supremal conditional value is one. -/
+theorem rising_stopping_optimal_value (t : ℕ) :
+    signedOptimalValue stoppingProblem risingStopUtility t none = 1 := by
+  apply le_antisymm
+  · exact iSup_le fun σ => (rising_stopping_value_lt_one σ t).le
+  · have hlim : Tendsto (fun n : ℕ => (((n : ℝ) + 2) / ((n : ℝ) + 3) : ℝ))
+        atTop (𝓝 1) := by
+      have h := (tendsto_natCast_div_add_atTop (1 : ℝ)).comp (tendsto_add_atTop_nat 2)
+      simpa only [Function.comp_def, Nat.cast_add, Nat.cast_ofNat, add_assoc,
+        show (2 : ℝ) + 1 = 3 from by norm_num] using h
+    have he : Tendsto (fun n => risingStopUtility (some n)) atTop (𝓝 (1 : EReal)) := by
+      simpa only [risingStopUtility, EReal.coe_one] using EReal.tendsto_coe.mpr hlim
+    apply le_of_tendsto he
+    filter_upwards [eventually_ge_atTop t] with n hn
+    have hv := le_iSup (fun σ => signedPathValue stoppingProblem risingStopUtility σ t none)
+      (fun k => decide (k = n))
+    simpa only [signedOptimalValue, stoppingProblem_value, stoppingOutcome,
+      firstTake_prescribed t n hn] using hv
+
+/-- Never taking conserves the optimal continuation value at every history. -/
+theorem rising_never_conserving :
+    SignedConserving stoppingProblem risingStopUtility (fun _ => false) := by
+  intro t h
+  rw [stoppingProblem_next]
+  cases h with
+  | none => simp [stoppingOutcome, firstTake_never, stopObservation, rising_stopping_optimal_value]
+  | some n =>
+      simp [stopping_optimal_stopped, stoppingOutcome, stopObservation,
+        show n.val < t + 1 by omega]
+
+/-- The unique conserving strategy receives zero at every live history. -/
+theorem rising_never_value (t : ℕ) :
+    signedPathValue stoppingProblem risingStopUtility (fun _ => false) t none = 0 := by
+  rw [stoppingProblem_value]
+  simp [stoppingOutcome, firstTake_never, risingStopUtility]
+
+/-- Never taking is the only conserving strategy in the first example. -/
+theorem rising_conserving_iff (σ : ℕ → Bool) :
+    SignedConserving stoppingProblem risingStopUtility σ ↔ σ = fun _ => false := by
+  constructor
+  · intro hs
+    funext t
+    cases ht : σ t with
+    | false => rfl
+    | true =>
+        have hh := hs t none
+        rw [rising_stopping_optimal_value, stoppingProblem_next] at hh
+        change 1 = signedOptimalValue stoppingProblem risingStopUtility (t + 1)
+          (stopObservation (t + 1) (firstTake σ t)) at hh
+        rw [stopObservation_next_take σ t ht, stopping_optimal_stopped] at hh
+        exact False.elim ((ne_of_lt (risingStopUtility_lt_one (some t))) hh.symm)
+  · rintro rfl; exact rising_never_conserving
+
+/-- No strategy is optimal from any live history in the first example. -/
+theorem rising_no_optimum (σ : ℕ → Bool) (t : ℕ) :
+    signedPathValue stoppingProblem risingStopUtility σ t none ≠
+      signedOptimalValue stoppingProblem risingStopUtility t none := by
+  rw [rising_stopping_optimal_value]
+  exact (rising_stopping_value_lt_one σ t).ne
+
+/-- Taking immediately improves upon the never-take strategy in one step. -/
+theorem rising_never_not_unimprovable :
+    ¬ SignedUnimprovable stoppingProblem risingStopUtility (fun _ => false) := by
+  intro hs
+  have h := hs (fun _ => true) 0 none
+  rw [stoppingProblem_next, stoppingProblem_value] at h
+  simp only [stoppingOutcome, firstTake_never, risingStopUtility] at h
+  rw [stopObservation_next_take (fun _ => true) 0 rfl] at h
+  norm_num [stoppingProblem_value, stoppingOutcome, firstTake_never, risingStopUtility] at h
+
+/-- In the second example the optimal value at every live history is zero. -/
+theorem loss_stopping_optimal_value (t : ℕ) :
+    signedOptimalValue stoppingProblem lossStopUtility t none = 0 := by
+  apply le_antisymm
+  · apply iSup_le
+    intro σ
+    rw [stoppingProblem_value]
+    cases stoppingOutcome σ t none <;> norm_num [lossStopUtility]
+  · have h := le_iSup (fun σ => signedPathValue stoppingProblem lossStopUtility σ t none)
+      (fun _ => false)
+    simpa [signedOptimalValue, stoppingProblem_value, stoppingOutcome,
+      firstTake_never, lossStopUtility] using h
+
+/-- Never taking attains the optimal value at all live and stopped histories. -/
+theorem loss_never_optimal (t : ℕ) (h : Option (Fin t)) :
+    signedPathValue stoppingProblem lossStopUtility (fun _ => false) t h =
+      signedOptimalValue stoppingProblem lossStopUtility t h := by
+  cases h with
+  | none => simp [stoppingProblem_value, stoppingOutcome, firstTake_never,
+      lossStopUtility, loss_stopping_optimal_value]
+  | some n => simp [stoppingProblem_value, stoppingOutcome, stopping_optimal_stopped]
+
+/-- Always taking admits no profitable one-period deviation followed by that same plan. -/
+theorem loss_always_unimprovable :
+    SignedUnimprovable stoppingProblem lossStopUtility (fun _ => true) := by
+  intro π t h
+  rw [stoppingProblem_next, stoppingProblem_value]
+  cases h with
+  | none =>
+      simp only [stoppingOutcome, lossStopUtility]
+      cases ht : π t with
+      | false =>
+          rw [stopObservation_next_wait π t ht, stoppingProblem_value]
+          simp [stoppingOutcome, firstTake_now, lossStopUtility]
+      | true =>
+          rw [stopObservation_next_take π t ht, stoppingProblem_value]
+          simp [stoppingOutcome, firstTake_now, lossStopUtility]
+  | some n =>
+      simp [stoppingOutcome, stopObservation, show n.val < t + 1 by omega,
+        stoppingProblem_value, lossStopUtility]
+
+/-- The always-take strategy is strictly worse than the optimum at every live history. -/
+theorem loss_always_not_optimal (t : ℕ) :
+    signedPathValue stoppingProblem lossStopUtility (fun _ => true) t none <
+      signedOptimalValue stoppingProblem lossStopUtility t none := by
+  rw [loss_stopping_optimal_value, stoppingProblem_value]
+  simp [stoppingOutcome, firstTake_now, lossStopUtility]
+
+/-- Any plan that prescribes takes arbitrarily late incurs the loss at every live history. -/
+theorem loss_cofinal_value {σ : ℕ → Bool}
+    (hs : ∀ t, ∃ n, t ≤ n ∧ σ n = true) (t : ℕ) :
+    signedPathValue stoppingProblem lossStopUtility σ t none = -1 := by
+  rw [stoppingProblem_value]
+  simp [stoppingOutcome, firstTake, hs t, lossStopUtility]
+
+/-- Every cofinal-taking plan is unimprovable in the second example. -/
+theorem loss_cofinal_unimprovable {σ : ℕ → Bool}
+    (hs : ∀ t, ∃ n, t ≤ n ∧ σ n = true) :
+    SignedUnimprovable stoppingProblem lossStopUtility σ := by
+  have hv (t : ℕ) (h : Option (Fin t)) :
+      signedPathValue stoppingProblem lossStopUtility σ t h = -1 := by
+    cases h with
+    | none => exact loss_cofinal_value hs t
+    | some n => simp [stoppingProblem_value, stoppingOutcome, lossStopUtility]
+  intro π t h
+  rw [stoppingProblem_next, hv, hv]
+
+/-- Taking on even decision indices is another unimprovable strategy, distinct from always
+taking. -/
+theorem loss_even_unimprovable :
+    SignedUnimprovable stoppingProblem lossStopUtility (fun n => decide (n % 2 = 0)) ∧
+      (fun n : ℕ => decide (n % 2 = 0)) ≠ (fun _ => true) := by
+  constructor
+  · apply loss_cofinal_unimprovable
+    intro t
+    exact ⟨2 * t, by omega, by simp⟩
+  · intro he
+    have hh := congrFun he 1
+    norm_num at hh
+
+end Kreps.DynamicChoice
+
 set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.FullMenus
 #print axioms Kreps.DynamicChoice.ChoiceRule
@@ -8356,3 +9158,59 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.problem_7_4_additive
 #print axioms Kreps.DynamicChoice.finite_sum_strictMono
 #print axioms Kreps.DynamicChoice.problem_7_4_additive_iff
+#print axioms Kreps.DynamicChoice.extendedExpectation_tendsto_monotone_ae
+#print axioms Kreps.DynamicChoice.extendedExpectation_tendsto_antitone_ae
+#print axioms Kreps.DynamicChoice.UpperTransient
+#print axioms Kreps.DynamicChoice.LowerTransient
+#print axioms Kreps.DynamicChoice.signed_improvement_iterates
+#print axioms Kreps.DynamicChoice.proposition_A6_10a_of_upper_bound
+#print axioms Kreps.DynamicChoice.proposition_A6_10b_of_lower_bound
+#print axioms Kreps.DynamicChoice.proposition_A6_10c_of_lower_bound
+#print axioms Kreps.DynamicChoice.proposition_A6_10d_of_upper_bound
+#print axioms Kreps.DynamicChoice.envelopeGapUtility
+#print axioms Kreps.DynamicChoice.envelopeGapHistory
+#print axioms Kreps.DynamicChoice.envelopeGapHistory_refines
+#print axioms Kreps.DynamicChoice.envelopeGap_upper
+#print axioms Kreps.DynamicChoice.envelopeGapLaw
+#print axioms Kreps.DynamicChoice.envelopeGapLaw_probability
+#print axioms Kreps.DynamicChoice.envelopeGapUtility_nonneg
+#print axioms Kreps.DynamicChoice.envelopeGap_upper_tendsto
+#print axioms Kreps.DynamicChoice.envelopeGap_full_probability
+#print axioms Kreps.DynamicChoice.envelopeGap_expectation
+#print axioms Kreps.DynamicChoice.envelopeGap_value
+#print axioms Kreps.DynamicChoice.envelopeGap_no_expectation_convergence
+#print axioms Kreps.DynamicChoice.firstTake
+#print axioms Kreps.DynamicChoice.firstTake_ge
+#print axioms Kreps.DynamicChoice.firstTake_now
+#print axioms Kreps.DynamicChoice.firstTake_wait
+#print axioms Kreps.DynamicChoice.firstTake_never
+#print axioms Kreps.DynamicChoice.firstTake_prescribed
+#print axioms Kreps.DynamicChoice.stopObservation
+#print axioms Kreps.DynamicChoice.stopObservation_firstTake
+#print axioms Kreps.DynamicChoice.stoppingOutcome
+#print axioms Kreps.DynamicChoice.stoppingOutcome_support
+#print axioms Kreps.DynamicChoice.stopObservation_next_take
+#print axioms Kreps.DynamicChoice.stopObservation_next_wait
+#print axioms Kreps.DynamicChoice.stoppingOutcome_consistent
+#print axioms Kreps.DynamicChoice.stoppingProblem
+#print axioms Kreps.DynamicChoice.extendedExpectation_dirac
+#print axioms Kreps.DynamicChoice.stoppingProblem_value
+#print axioms Kreps.DynamicChoice.stoppingProblem_next
+#print axioms Kreps.DynamicChoice.risingStopUtility
+#print axioms Kreps.DynamicChoice.lossStopUtility
+#print axioms Kreps.DynamicChoice.risingStopUtility_lt_one
+#print axioms Kreps.DynamicChoice.stopping_optimal_stopped
+#print axioms Kreps.DynamicChoice.rising_stopping_value_lt_one
+#print axioms Kreps.DynamicChoice.rising_stopping_optimal_value
+#print axioms Kreps.DynamicChoice.rising_never_conserving
+#print axioms Kreps.DynamicChoice.rising_never_value
+#print axioms Kreps.DynamicChoice.rising_conserving_iff
+#print axioms Kreps.DynamicChoice.rising_no_optimum
+#print axioms Kreps.DynamicChoice.rising_never_not_unimprovable
+#print axioms Kreps.DynamicChoice.loss_stopping_optimal_value
+#print axioms Kreps.DynamicChoice.loss_never_optimal
+#print axioms Kreps.DynamicChoice.loss_always_unimprovable
+#print axioms Kreps.DynamicChoice.loss_always_not_optimal
+#print axioms Kreps.DynamicChoice.loss_cofinal_value
+#print axioms Kreps.DynamicChoice.loss_cofinal_unimprovable
+#print axioms Kreps.DynamicChoice.loss_even_unimprovable

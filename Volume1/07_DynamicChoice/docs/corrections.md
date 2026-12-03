@@ -103,3 +103,20 @@ these masses are nonnegative. Their conservation identity gives the additive max
 representation of `ε^rank(empty) - ε^rank(menu)`. The state space is finite subsets,
 with zero masses allowed. No ties are broken, and the argument includes empty outcome
 spaces without assuming an outcome exists.
+
+## The envelope-integral step in A6.10
+
+Definition A6.9 (p. 517) bounds the limiting utility on a strategy-specific
+probability-one set. Footnote 11 retains either a global upper or a global lower
+bound, without requiring the direction to match the transience condition. The
+proof on p. 518 passes from monotone history envelopes to their expected limit.
+The almost-sure bound on the limit alone does not justify this step.
+
+`TransienceGap` gives a countable history model. Utility is globally nonnegative
+and zero on a probability-one set; its upper history envelopes converge to zero
+on that set. Nevertheless each envelope has expectation positive infinity.
+`envelopeGap_no_expectation_convergence` disproves the asserted analytic step.
+This is not a full decision-problem counterexample to Proposition A6.10, and the
+source inventory keeps that distinction explicit. `PolicyImprovement` proves the
+four claims with global bounds in the matching direction, stated in each theorem.
+The printed definition, proposition and footnote were checked on rendered p. 517.

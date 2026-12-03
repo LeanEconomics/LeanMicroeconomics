@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:56:16.064127+00:00",
-  "theorems": 470,
+  "checked_at_utc": "2026-12-03T19:56:15.338628+00:00",
+  "theorems": 515,
   "module_theorems": {
     "DynamicChoice/Basic.lean": 5,
     "DynamicChoice/Rationalization.lean": 12,
@@ -52,9 +52,14 @@
     "DynamicChoice/BinaryPathLaw.lean": 9,
     "DynamicChoice/MenuClosure.lean": 8,
     "DynamicChoice/AdditiveWeights.lean": 11,
-    "DynamicChoice/AdditiveFlexibility.lean": 6
+    "DynamicChoice/AdditiveFlexibility.lean": 6,
+    "DynamicChoice/AlmostSureConvergence.lean": 2,
+    "DynamicChoice/PolicyImprovement.lean": 5,
+    "DynamicChoice/TransienceGap.lean": 9,
+    "DynamicChoice/StoppingPaths.lean": 13,
+    "DynamicChoice/StoppingExamples.lean": 16
   },
-  "audited_declarations": 673,
+  "audited_declarations": 729,
   "declarations": [
     {
       "name": "Kreps.DynamicChoice.FullMenus",
@@ -3420,6 +3425,286 @@
       "name": "Kreps.DynamicChoice.problem_7_4_additive_iff",
       "kind": "theorem",
       "module": "DynamicChoice/AdditiveFlexibility.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_tendsto_monotone_ae",
+      "kind": "theorem",
+      "module": "DynamicChoice/AlmostSureConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_tendsto_antitone_ae",
+      "kind": "theorem",
+      "module": "DynamicChoice/AlmostSureConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.UpperTransient",
+      "kind": "def",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.LowerTransient",
+      "kind": "def",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_improvement_iterates",
+      "kind": "theorem",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_10a_of_upper_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_10b_of_lower_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_10c_of_lower_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_10d_of_upper_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/PolicyImprovement.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapUtility",
+      "kind": "def",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapHistory",
+      "kind": "def",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapHistory_refines",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapLaw",
+      "kind": "def",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapLaw_probability",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGapUtility_nonneg",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_upper_tendsto",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_full_probability",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.envelopeGap_no_expectation_convergence",
+      "kind": "theorem",
+      "module": "DynamicChoice/TransienceGap.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake_ge",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake_now",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake_wait",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake_never",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.firstTake_prescribed",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stopObservation",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stopObservation_firstTake",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingOutcome",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingOutcome_support",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stopObservation_next_take",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stopObservation_next_wait",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingOutcome_consistent",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingProblem",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_dirac",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingProblem_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stoppingProblem_next",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.risingStopUtility",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.lossStopUtility",
+      "kind": "def",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.risingStopUtility_lt_one",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.stopping_optimal_stopped",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_stopping_value_lt_one",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_stopping_optimal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_never_conserving",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_never_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_conserving_iff",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_no_optimum",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.rising_never_not_unimprovable",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_stopping_optimal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_never_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_always_unimprovable",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_always_not_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_cofinal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_cofinal_unimprovable",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.loss_even_unimprovable",
+      "kind": "theorem",
+      "module": "DynamicChoice/StoppingExamples.lean"
     }
   ],
   "full_build": "passed",
@@ -6672,6 +6957,276 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_tendsto_monotone_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_tendsto_antitone_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.UpperTransient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.LowerTransient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_improvement_iterates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_10a_of_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_10b_of_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_10c_of_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_10d_of_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGapUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGapHistory": [],
+    "Kreps.DynamicChoice.envelopeGapHistory_refines": [
+      "propext"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGapLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGapLaw_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGapUtility_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_upper_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_full_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.envelopeGap_no_expectation_convergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake_now": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake_wait": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake_never": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.firstTake_prescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stopObservation": [],
+    "Kreps.DynamicChoice.stopObservation_firstTake": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingOutcome_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stopObservation_next_take": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stopObservation_next_wait": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingOutcome_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_dirac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingProblem_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stoppingProblem_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.risingStopUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.lossStopUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.risingStopUtility_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.stopping_optimal_stopped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_stopping_value_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_stopping_optimal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_never_conserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_never_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_conserving_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_no_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.rising_never_not_unimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_stopping_optimal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_never_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_always_unimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_always_not_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_cofinal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_cofinal_unimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.loss_even_unimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -6726,16 +7281,21 @@
     "DynamicChoice/MenuClosure.lean": "9071b7f78812389f8c9c897ad32ba24873c3f5bad54d6dfe62c1eabb897f4628",
     "DynamicChoice/AdditiveWeights.lean": "949a8efc3ee8f8e22f7dee2b078807a3c875951b46d101a47be582b47a1135fc",
     "DynamicChoice/AdditiveFlexibility.lean": "3bb04a9eeadbcd9a6c4a91c1d19aa82c41e0b467eed209293660a2a235b5a9e6",
-    "DynamicChoice.lean": "661408f47ffd5d995eaa5d6005b8bb2f3f47de584dd9365d0a6b18926a365ef5",
+    "DynamicChoice/AlmostSureConvergence.lean": "edb04742722fe39989356c47cdd7716a4517f8ba4963bef94347fa5122d81651",
+    "DynamicChoice/PolicyImprovement.lean": "6ba4ca28edbe8eba21c302f09f3e7c86bccadad9189710b897c092086379d8a8",
+    "DynamicChoice/TransienceGap.lean": "4f0ffcc5bdab8ad5b921a751d23049b7516a6eac1ca4615fb626e92730dc1e93",
+    "DynamicChoice/StoppingPaths.lean": "e24727e10c701538ebdf9472dbba265c72e8e1a8c5f8c9218877b3e1bb502424",
+    "DynamicChoice/StoppingExamples.lean": "b899ee2807beff36bf5141a29db87f67d309a93790779b2c575e14ea787e1b5c",
+    "DynamicChoice.lean": "a9289a952af20431c5aa38f4797eb529041cf7096e2833a8033060559b617741",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "2d2b738babd1b12d29d97d3b77f7d93fb8a13eecdec2e3fb3075bdf8af83d761",
     "lake-manifest.json": "ba20e4e91d280fc955eced0655059da0adc0bbbc6b5517a0d23e9b996815c8a5",
-    "proof-manifest.json": "e8aebf53ab7107ed94f35a6019306219a6c3f99420342d3dea2247b2a4587e56",
+    "proof-manifest.json": "dca17bcdb3eba95b342ea8b471df3bb9a3217153a871ee32e8e58e8eddc9aa6e",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "8e9f429da952c003db75a17c98557e79181453411465f666f5105b6b7fd3dcee",
+  "fresh_audit_sha256": "67826db88b868f790b1975dd658b3426ce01bfed20d55529eb37e5c1af440b0c",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Main Chapter 7 source coverage complete; Appendix 6 partial. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and both main and additive representations in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample; general Ionescu-Tulcea conditional path laws and signed tower laws; one-sided signed monotone convergence and A6.7/A6.8 strategy verification with date-indexed countable partial histories, directly instantiated by constructed path laws. Signed Bellman from constructed feasible strategy pasting, both one-sided selection arguments, optimality implies conservation and unimprovability, signed finite-horizon converses, and finite-action existence under upper convergence. A common full-probability subset adapter preserves these bounds and conclusions. Primitive action-labelled transitions feed the constructed laws through a surjective pure-strategy adapter. A zero-discount counterexample qualifies the source continuation-optimality equivalence. Literal Example 1 has exact global optimality, sequential-budget equivalence and full backward Bellman induction including zero-wealth boundaries. Literal Example 2 has exact square-root Bellman iteration, certified printed decimals, constructed fair-return infinite path laws and an optimal fixed-fraction plan compared against every feasible contingent return-history plan. Further Appendix 6 foundations and literal applications remain pending as recorded in the source maps.",
+  "scope": "Main Chapter 7 source coverage complete; Appendix 6 partial. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and both main and additive representations in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample; general Ionescu-Tulcea conditional path laws and signed tower laws; one-sided signed monotone convergence and A6.7/A6.8 strategy verification with date-indexed countable partial histories, directly instantiated by constructed path laws. Signed Bellman from constructed feasible strategy pasting, both one-sided selection arguments, optimality implies conservation and unimprovability, signed finite-horizon converses, and finite-action existence under upper convergence. A common full-probability subset adapter preserves these bounds and conclusions. Primitive action-labelled transitions feed the constructed laws through a surjective pure-strategy adapter. A zero-discount counterexample qualifies the source continuation-optimality equivalence. Literal Example 1 has exact global optimality, sequential-budget equivalence and full backward Bellman induction including zero-wealth boundaries. Literal Example 2 has exact square-root Bellman iteration, certified printed decimals, constructed fair-return infinite path laws and an optimal fixed-fraction plan compared against every feasible contingent return-history plan. Further Appendix 6 foundations and literal applications remain pending as recorded in the source maps. Literal stopping counterexamples include actual conditional kernels, all-history strategy values, the unique conserving but nonoptimal strategy, unattained supremal values and unimprovable nonoptimal strategies. Definition A6.9 retains strategy-specific almost-sure bounds and convergence. A6.10(a\u2013d) are proved with explicit matching global bounds; a countable probability model refutes the printed envelope-integral convergence step. This is a proof-gap counterexample, not a fully specified strategic counterexample to the proposition; the unqualified source claim remains open.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 7, pp. 148\u2013165; Appendix 6 inventory, pp. 485\u2013533."
 }

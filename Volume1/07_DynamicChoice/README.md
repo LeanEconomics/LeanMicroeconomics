@@ -19,12 +19,12 @@ probability-one subset suffices for the one-sided bound and convergence conditio
 The [source map](docs/source-map.md) records the main chapter coverage and the substantial
 outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 470 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 443 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 515 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 488 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 673 named declarations across 51 modules.
+compilation and the transitive-axiom audit of all 729 named declarations across 56 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -80,6 +80,11 @@ The generated verification record identifies the checked source snapshot.
 | [MenuClosure](DynamicChoice/MenuClosure.lean) | 8 | Rank-preserving closure under valueless additions, monotonicity and strict ranks of larger closed menus. |
 | [AdditiveWeights](DynamicChoice/AdditiveWeights.lean) | 11 | Constructed nonnegative residual masses, conservation over supersets and additive statewise maxima. |
 | [AdditiveFlexibility](DynamicChoice/AdditiveFlexibility.lean) | 6 | Full additive Problem 7.4 representation in both directions from the primitive rationality and menu axioms. |
+| [AlmostSureConvergence](DynamicChoice/AlmostSureConvergence.lean) | 2 | Almost-sure one-sided extended monotone convergence with common envelope bounds |
+| [PolicyImprovement](DynamicChoice/PolicyImprovement.lean) | 5 | Strategy-specific transience and A6.10(a–d) with explicit matching global bounds |
+| [TransienceGap](DynamicChoice/TransienceGap.lean) | 9 | Countable counterexample to the printed envelope-integral limit interchange |
+| [StoppingPaths](DynamicChoice/StoppingPaths.lean) | 13 | Actual conditional path and transition laws for every deterministic stopping plan |
+| [StoppingExamples](DynamicChoice/StoppingExamples.lean) | 16 | Both literal stopping examples, unattained optimal value and nonoptimal conserving/unimprovable plans |
 
 The signed Bellman implementation allows unbounded utility on one side and retains infinite
 expectations. `SignedSelection` proves contingent selection separately for each direction

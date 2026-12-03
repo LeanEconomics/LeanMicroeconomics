@@ -54,6 +54,11 @@ import DynamicChoice.BinaryPathLaw
 import DynamicChoice.MenuClosure
 import DynamicChoice.AdditiveWeights
 import DynamicChoice.AdditiveFlexibility
+import DynamicChoice.AlmostSureConvergence
+import DynamicChoice.PolicyImprovement
+import DynamicChoice.TransienceGap
+import DynamicChoice.StoppingPaths
+import DynamicChoice.StoppingExamples
 
 /-!
 # Dynamic choice

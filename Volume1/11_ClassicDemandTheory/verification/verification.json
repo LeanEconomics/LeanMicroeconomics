@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T19:35:45.492004+00:00",
-  "theorems": 841,
+  "checked_at_utc": "2026-12-03T19:59:43.784353+00:00",
+  "theorems": 874,
   "module_theorems": {
     "ClassicDemandTheory/ConsumerDemand/Prerequisites.lean": 1,
     "ClassicDemandTheory/ConsumerDemand/BudgetSets.lean": 13,
@@ -79,9 +79,13 @@
     "ClassicDemandTheory/ThreeGoodLogIncome.lean": 15,
     "ClassicDemandTheory/ZeroIncomeEnvelope.lean": 8,
     "ClassicDemandTheory/ContinuousEnvelope.lean": 4,
-    "ClassicDemandTheory/NonsmoothUtility.lean": 10
+    "ClassicDemandTheory/NonsmoothUtility.lean": 10,
+    "ClassicDemandTheory/CrossPriceEffects.lean": 3,
+    "ClassicDemandTheory/AsymmetricCrossEffects.lean": 12,
+    "ClassicDemandTheory/FiniteCompensation.lean": 7,
+    "ClassicDemandTheory/HessianConcavity.lean": 11
   },
-  "audited_declarations": 1128,
+  "audited_declarations": 1170,
   "declarations": [
     {
       "name": "Kreps.ClassicDemandTheory.ConsumerDemand.Complete",
@@ -5722,6 +5726,216 @@
       "name": "Kreps.ClassicDemandTheory.problem_11_2_counterexample",
       "kind": "theorem",
       "module": "ClassicDemandTheory/NonsmoothUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.HicksianSubstitutes",
+      "kind": "def",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.HicksianComplements",
+      "kind": "def",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.MarshallianSubstitutes",
+      "kind": "def",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.MarshallianComplements",
+      "kind": "def",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hicksian_cross_symmetry",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.cross_price_income_decomposition",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.cross_price_sign_threshold",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/CrossPriceEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricUtility",
+      "kind": "def",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.negativeExp_support",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.negativeExp_support_strict",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricUtility_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricDemand",
+      "kind": "def",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricDemand_optimal",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricDemand_base",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricUtility_smooth",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricUtility_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricDemand_continuous",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetricDemand_local_optimal",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetric_price_one",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetric_price_zero",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.asymmetric_cross_effects",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/AsymmetricCrossEffects.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.SlutskyCompensatedDemand",
+      "kind": "def",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.slutsky_compensation_wealth",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.slutsky_compensation_utility",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hicks_compensation_le_slutsky",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.compensation_strict_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.compensated_derivatives_agree",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.figure_11_1",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.figure_11_1_witness",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/FiniteCompensation.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hessianMatrix",
+      "kind": "def",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hessianMatrix_quad",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.mj_line_second_deriv",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.mj_line_deriv_eventually",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.mc_line_second_deriv_at",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.mc_eventually_gt_of_quad_pos",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.theorem_M_C_2",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.theorem_M_C_2_strict",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.utilityHessian",
+      "kind": "def",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.utilityHessian_symmetric",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.concave_iff_hessian_nonpositive",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.strictlyConcave_of_hessian_negative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.open_domain_needs_convexity",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/HessianConcavity.lean"
     }
   ],
   "full_build": "passed",
@@ -11139,6 +11353,216 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.HicksianSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.HicksianComplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.MarshallianSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.MarshallianComplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hicksian_cross_symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.cross_price_income_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.cross_price_sign_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.negativeExp_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.negativeExp_support_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricUtility_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricDemand_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricDemand_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricUtility_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricUtility_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricDemand_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetricDemand_local_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetric_price_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetric_price_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.asymmetric_cross_effects": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.SlutskyCompensatedDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.slutsky_compensation_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.slutsky_compensation_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hicks_compensation_le_slutsky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.compensation_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.compensated_derivatives_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.figure_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.figure_11_1_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hessianMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hessianMatrix_quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.mj_line_second_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.mj_line_deriv_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.mc_line_second_deriv_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.mc_eventually_gt_of_quad_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.theorem_M_C_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.theorem_M_C_2_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.utilityHessian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.utilityHessian_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.concave_iff_hessian_nonpositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.strictlyConcave_of_hessian_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.open_domain_needs_convexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -11220,16 +11644,20 @@
     "ClassicDemandTheory/ZeroIncomeEnvelope.lean": "e76f5622f1268037f05dfdfb33233e1c1ca5fb5eba294bc932fec4d34bb3c91b",
     "ClassicDemandTheory/ContinuousEnvelope.lean": "b0d6e9820a2f71196c38a577ed7b7b21f23948e48086e9c35d46f797cd687c4e",
     "ClassicDemandTheory/NonsmoothUtility.lean": "e0c310081c482a688952fedacbfa4604d1fd2ded204e7b16211c3de1f81a37fd",
-    "ClassicDemandTheory.lean": "7abcb470f9cfc40d58268f24a5bfa713e27271a2ebeb95116c326cd8b86a2a29",
+    "ClassicDemandTheory/CrossPriceEffects.lean": "1b89914aeebb40bfda0be2922a9212fef81bdaddf82e28746eb7201f0aa0b0ab",
+    "ClassicDemandTheory/AsymmetricCrossEffects.lean": "8fd57e053bb773f0078399ece46baac1d93b319a19e6ff5832e2b699048d85bd",
+    "ClassicDemandTheory/FiniteCompensation.lean": "3bc16d6ccb96f92cf629f4bea2548395fe90855f0008c5b4efc2fdcc087f809c",
+    "ClassicDemandTheory/HessianConcavity.lean": "b99132a02652811112d4f45b2d430e4231339ae3ab3627ff559871d7d65f268f",
+    "ClassicDemandTheory.lean": "139582756cdb398ad95d63248844c473117d1f0e050d30daff822eda4372a94e",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "c6336a6b4c43863c73ad929b58d7f67b38f1b129d88b9b9785fb4e49c363ba12",
     "lake-manifest.json": "d3d3a5bf15d00af7bbb635dc7d75d92c771dc0492d5ba7a477f20af4e0455e4f",
-    "proof-manifest.json": "1075b4ab2046b390463ea13646aade6c688c96a8166c5f0a8d25170e9d615046",
+    "proof-manifest.json": "771488e9ae51d760ec3a11bdcd72f37f968d8bf12c3e8f3a4af356d64856e8df",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "f5063e90621c092885c8ee5ec1bc483f192792efbed9df3c1bf6a42530fd64f2",
+  "fresh_audit_sha256": "cc79211164264cbd27e3109d26853f15a7d37506cf59b11b675d65266e2cf455",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.10, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability and exercises. Copied prerequisites are included in audit totals, not new chapter coverage. Proposition 11.10 is proved from primitive C\u00b2 utility on the orthant, local unique actual demand, fixed active goods and the exact bordered Hessian; continuity, multipliers and the implicit-branch identification are derived. Problem 11.3 applies the implicit-function theorem to indirect utility and identifies the local branch with actual joint expenditure by duality. Problem 11.6 supplies necessary EMP conditions with constraint qualification, global concave sufficiency and a primitive interior C1 Hicksian demand theorem. The literal p275 shifted-log utility is smooth and strictly concave; exact singleton demands and failure of differentiability at both printed income/price switches are proved. Problem 11.1 proves exact demand, budget multipliers, attained indirect utility and its derivative at every positive income including the corner/interior threshold120. Problem 11.2 zero-income relative differentiability follows from continuous utility with a within-orthant derivative at the origin, without uniqueness or local insatiability; its income slope is the maximum of zero and marginal utility/price ratios. Problem 11.2 is covered by primitive zero-income relative differentiability, a one-good nonsmooth-utility counterexample for both income and price derivatives, and joint C\u00b9 expenditure from primitive C\u00b9 utility with locally unique demand and nonzero consumed-good marginal utility.",
+  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.10, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability and exercises. Copied prerequisites are included in audit totals, not new chapter coverage. Proposition 11.10 is proved from primitive C\u00b2 utility on the orthant, local unique actual demand, fixed active goods and the exact bordered Hessian; continuity, multipliers and the implicit-branch identification are derived. Problem 11.3 applies the implicit-function theorem to indirect utility and identifies the local branch with actual joint expenditure by duality. Problem 11.6 supplies necessary EMP conditions with constraint qualification, global concave sufficiency and a primitive interior C1 Hicksian demand theorem. The literal p275 shifted-log utility is smooth and strictly concave; exact singleton demands and failure of differentiability at both printed income/price switches are proved. Problem 11.1 proves exact demand, budget multipliers, attained indirect utility and its derivative at every positive income including the corner/interior threshold120. Problem 11.2 zero-income relative differentiability follows from continuous utility with a within-orthant derivative at the origin, without uniqueness or local insatiability; its income slope is the maximum of zero and marginal utility/price ratios. Problem 11.2 is covered by primitive zero-income relative differentiability, a one-good nonsmooth-utility counterexample for both income and price derivatives, and joint C\u00b9 expenditure from primitive C\u00b9 utility with locally unique demand and nonzero consumed-good marginal utility. Section 11.6 defines substitutes and complements with actual Hicksian and Marshallian derivatives, derives cross-price symmetry and income-effect sign thresholds, and supplies a smooth locally nonsatiated utility with globally optimized demand and opposite uncompensated cross-price signs. Figure 11.1 and finite compensation are proved for actual optimal bundles, including exact strictness criteria, a smooth witness with a second-price rise, and equality of the Hicks and Slutsky derivatives at the original prices. Definition 11.11 and the Hessian discussion have primitive C\u00b2 symmetry, the concavity/negative-semidefinite equivalence on open convex domains, strict sufficiency and an explicit open-nonconvex-domain counterexample.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 11, pp. 258\u2013288; Appendix 7, p. 534."
 }

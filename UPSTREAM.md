@@ -152,3 +152,21 @@ the roles of upward comprehensiveness and a nonnegative domain. See
 [ClosedHull](Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClosedHull.lean). Its cost-envelope and
 separation support reuse the existing MWG formalization; those proofs are attributed
 prerequisites, not new upstream candidates. No submission has been made.
+
+Chapter 11 derives a constrained value derivative at a degenerate feasible set:
+at zero income, budget-feasible selections are bounded by the parameter displacement,
+so the primitive utility remainder stays little-o along optimizing selections. The
+value derivative is the optimized linearized utility. See
+[ZeroIncomeEnvelope](Volume1/11_ClassicDemandTheory/ClassicDemandTheory/ZeroIncomeEnvelope.lean).
+The proof uses the pinned Mathlib's asymptotic composition and constrained derivative
+APIs. A reusable result should first separate the budget-specific bound from a general
+moving-set envelope theorem and compare existing optimization envelope interfaces.
+
+Chapter 7 extends the project's one-sided extended-expectation convergence to
+almost-sure limits in
+[AlmostSureConvergence](Volume1/07_DynamicChoice/DynamicChoice/AlmostSureConvergence.lean).
+The pinned Mathlib already provides almost-sure monotone convergence for nonnegative
+integrals; the addition transports it through signed extended utility and explicit
+one-sided bounds. An upstream review should assess whether a general extended-integral
+interface would subsume these wrappers. The economic transience counterexample and
+the Hessian proofs copied from the MWG formalization are not novelty claims.

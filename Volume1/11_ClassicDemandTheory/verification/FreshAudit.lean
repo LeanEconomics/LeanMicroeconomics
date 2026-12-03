@@ -15967,6 +15967,788 @@ theorem problem_11_2_counterexample :
 
 end Kreps.ClassicDemandTheory
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Hicksian and Marshallian substitutes and complements
+
+Kreps I, §11.6, pp. 283–284. Definitions use the derivatives of the actual
+demand functions. Locally unique Hicksian demand has symmetric cross effects,
+including their magnitudes. The primitive-demand Slutsky equation then identifies
+the income effect responsible for differences between the uncompensated cross
+effects, and gives exact sign thresholds.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- A positive cross-price derivative of Hicksian demand defines compensated substitutes. -/
+def HicksianSubstitutes {k : ℕ} (h : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) (i j : Fin k) : Prop := 0 < jacobian (fderiv ℝ h p) i j
+
+/-- A negative cross-price derivative of Hicksian demand defines compensated complements. -/
+def HicksianComplements {k : ℕ} (h : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) (i j : Fin k) : Prop := jacobian (fderiv ℝ h p) i j < 0
+
+/-- A positive uncompensated cross-price derivative defines gross substitutes. -/
+def MarshallianSubstitutes {k : ℕ} (d : DemandFunction k)
+    (p : Fin k → ℝ) (y : ℝ) (i j : Fin k) : Prop :=
+  0 < priceEffect (fderiv ℝ (Function.uncurry d) (p, y)) i j
+
+/-- A negative uncompensated cross-price derivative defines gross complements. -/
+def MarshallianComplements {k : ℕ} (d : DemandFunction k)
+    (p : Fin k → ℝ) (y : ℝ) (i j : Fin k) : Prop :=
+  priceEffect (fderiv ℝ (Function.uncurry d) (p, y)) i j < 0
+
+/-- Actual Hicksian cross derivatives agree in magnitude, and both compensated sign relations
+are symmetric. -/
+theorem hicksian_cross_symmetry {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {v : ℝ} {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {h : (Fin k → ℝ) → (Fin k → ℝ)}
+    (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q v = {h q})
+    (hD : DifferentiableAt ℝ h p) (i j : Fin k) :
+    jacobian (fderiv ℝ h p) i j = jacobian (fderiv ℝ h p) j i ∧
+      (HicksianSubstitutes h p i j ↔ HicksianSubstitutes h p j i) ∧
+      (HicksianComplements h p i j ↔ HicksianComplements h p j i) := by
+  have he := hicksian_derivative_symmetric hu hp hh hD.hasFDerivAt i j
+  exact ⟨he, by unfold HicksianSubstitutes; rw [he],
+    by unfold HicksianComplements; rw [he]⟩
+
+/-- The difference between actual uncompensated cross effects is exactly their difference in
+income effects. -/
+theorem cross_price_income_decomposition {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} {y : ℝ} (hpy : PWDomain p y)
+    {d : DemandFunction k} {h : (Fin k → ℝ) → (Fin k → ℝ)}
+    (hd : ∀ᶠ q : (Fin k → ℝ) × ℝ in 𝓝 (p, y),
+      walrasianDemand u q.1 q.2 = {d q.1 q.2})
+    (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q (indirectUtility u p y) = {h q})
+    (hD : DifferentiableAt ℝ (Function.uncurry d) (p, y)) (i j : Fin k) :
+    let D := fderiv ℝ (Function.uncurry d) (p, y)
+    let H := jacobian (fderiv ℝ h p)
+    priceEffect D i j = H i j - wealthEffect D i * d p y j ∧
+      priceEffect D i j - priceEffect D j i =
+        wealthEffect D j * d p y i - wealthEffect D i * d p y j := by
+  dsimp only
+  have he := (slutsky_equation_local hu hl hpy hd hh hD.hasFDerivAt).fderiv
+  have hm := congrArg jacobian he
+  rw [jacobian_slutsky_comp] at hm
+  have hs := (proposition_11_12 hu hl hpy hd hh hD.hasFDerivAt).2 i j
+  rw [hm]
+  simp only [slutskyMatrix, Matrix.of_apply] at hs ⊢
+  constructor <;> linarith
+
+/-- Gross substitution or complementarity depends on the compensated cross effect relative to
+the income effect. -/
+theorem cross_price_sign_threshold {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} {y : ℝ} (hpy : PWDomain p y)
+    {d : DemandFunction k} {h : (Fin k → ℝ) → (Fin k → ℝ)}
+    (hd : ∀ᶠ q : (Fin k → ℝ) × ℝ in 𝓝 (p, y),
+      walrasianDemand u q.1 q.2 = {d q.1 q.2})
+    (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q (indirectUtility u p y) = {h q})
+    (hD : DifferentiableAt ℝ (Function.uncurry d) (p, y)) (i j : Fin k) :
+    let income := wealthEffect (fderiv ℝ (Function.uncurry d) (p, y)) i * d p y j
+    (MarshallianSubstitutes d p y i j ↔ income < jacobian (fderiv ℝ h p) i j) ∧
+      (MarshallianComplements d p y i j ↔ jacobian (fderiv ℝ h p) i j < income) := by
+  dsimp only
+  unfold MarshallianSubstitutes MarshallianComplements
+  rw [(cross_price_income_decomposition hu hl hpy hd hh hD i j).1]
+  exact ⟨sub_pos, sub_neg⟩
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Opposite uncompensated cross-price signs
+
+Kreps I, §11.6, p. 283 notes that Marshallian cross effects may have opposite
+signs. The constructed witness is `u(x) = -exp(-x₁) + x₂`, a smooth locally
+nonsatiated utility on the entire nonnegative orthant. The exact unique demand
+formula is proved by a global exponential supporting inequality. Its quantities
+stay positive near prices `(1,exp 2)` and income `2+exp 2`, so this formula is
+actual demand on a full parameter neighborhood. The two uncompensated cross
+derivatives there are `exp(-2)` and `-exp(-2)`. This utility is a constructed
+witness of the discussion, not a literal utility printed in Kreps.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- A smooth quasilinear utility giving opposite uncompensated cross-price effects. -/
+noncomputable def asymmetricUtility (x : Fin 2 → ℝ) : ℝ := -Real.exp (-x 0) + x 1
+
+/-- The negative exponential lies below its tangent. -/
+theorem negativeExp_support (a b : ℝ) :
+    -Real.exp (-b) + Real.exp (-a) ≤ Real.exp (-a) * (b - a) := by
+  have h := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (a - b))
+    (Real.exp_pos (-a)).le
+  rw [← Real.exp_add] at h
+  have he : -a + (a - b) = -b := by ring
+  rw [he] at h
+  nlinarith
+
+/-- The negative exponential lies strictly below its tangent away from contact. -/
+theorem negativeExp_support_strict {a b : ℝ} (hab : b ≠ a) :
+    -Real.exp (-b) + Real.exp (-a) < Real.exp (-a) * (b - a) := by
+  have h := mul_lt_mul_of_pos_left
+    (Real.add_one_lt_exp (show a - b ≠ 0 by exact sub_ne_zero.mpr (Ne.symm hab)))
+    (Real.exp_pos (-a))
+  rw [← Real.exp_add] at h
+  have he : -a + (a - b) = -b := by ring
+  rw [he] at h
+  nlinarith
+
+/-- Budget exhaustion and the exponential marginal ratio characterize the unique global optimum. -/
+theorem asymmetricUtility_demand {p x : Fin 2 → ℝ} {y : ℝ}
+    (hp : StrictlyPositive p) (hx : x ∈ nonnegOrthant 2) (hb : p ⬝ᵥ x = y)
+    (hf : Real.exp (-x 0) = p 0 / p 1) :
+    walrasianDemand asymmetricUtility p y = {x} := by
+  have hbudget (z : Fin 2 → ℝ) (hz : z ∈ budgetSet p y) :
+      (p 0 / p 1) * (z 0 - x 0) + z 1 - x 1 ≤ 0 := by
+    have h := hz.2
+    rw [← hb] at h
+    simp only [dotProduct, Fin.sum_univ_two] at h
+    have hdiv := div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) (hp 1).le
+    convert hdiv using 1
+    field_simp [(hp 1).ne']
+    ring
+  have hbest (z : Fin 2 → ℝ) (hz : z ∈ budgetSet p y) :
+      asymmetricUtility z ≤ asymmetricUtility x := by
+    have hs := negativeExp_support (x 0) (z 0)
+    rw [hf] at hs
+    have hb' := hbudget z hz
+    unfold asymmetricUtility
+    linarith
+  ext z
+  constructor
+  · intro hm
+    have he : z 0 = x 0 := by
+      by_contra hn
+      have hs := negativeExp_support_strict hn
+      rw [hf] at hs
+      have hb' := hbudget z hm.1
+      have hh := hm.2 x ⟨hx, hb.le⟩
+      unfold asymmetricUtility at hh
+      linarith
+    have he1 : z 1 = x 1 := by
+      have hh := hm.2 x ⟨hx, hb.le⟩
+      have hb' := hbudget z hm.1
+      rw [he] at hb'
+      unfold asymmetricUtility at hh
+      rw [he] at hh
+      linarith
+    apply Set.mem_singleton_iff.mpr
+    funext i
+    fin_cases i
+    · exact he
+    · exact he1
+  · rintro rfl
+    exact ⟨⟨hx, hb.le⟩, hbest⟩
+
+/-- The interior demand formula of the exponential quasilinear utility. -/
+noncomputable def asymmetricDemand (p : Fin 2 → ℝ) (y : ℝ) : Fin 2 → ℝ :=
+  ![Real.log (p 1 / p 0), (y - p 0 * Real.log (p 1 / p 0)) / p 1]
+
+/-- Where its coordinates are nonnegative, the formula is the complete actual demand
+correspondence. -/
+theorem asymmetricDemand_optimal {p : Fin 2 → ℝ} {y : ℝ} (hp : StrictlyPositive p)
+    (hx : asymmetricDemand p y ∈ nonnegOrthant 2) :
+    walrasianDemand asymmetricUtility p y = {asymmetricDemand p y} := by
+  apply asymmetricUtility_demand hp hx
+  · simp only [asymmetricDemand, dotProduct, Fin.sum_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp [(hp 1).ne']
+    ring
+  · simp only [asymmetricDemand, Matrix.cons_val_zero, Real.exp_neg]
+    rw [Real.exp_log (div_pos (hp 1) (hp 0)), inv_div]
+
+/-- At the selected price-income point, both demanded quantities are strictly positive. -/
+theorem asymmetricDemand_base :
+    asymmetricDemand ![1, Real.exp 2] (2 + Real.exp 2) = ![2, 1] := by
+  ext i
+  fin_cases i <;> simp [asymmetricDemand, Real.exp_ne_zero]
+
+/-- The counterexample utility is smooth on the entire commodity space. -/
+theorem asymmetricUtility_smooth : ContDiff ℝ ⊤ asymmetricUtility := by
+  unfold asymmetricUtility
+  fun_prop
+
+/-- Increasing the second good slightly establishes local nonsatiation everywhere in the
+orthant. -/
+theorem asymmetricUtility_locallyNonsatiated :
+    LocallyNonsatiated (nonnegOrthant 2) (utilityPref asymmetricUtility) := by
+  intro x hx ε hε
+  refine ⟨![x 0, x 1 + ε], ?_, ?_, ?_⟩
+  · intro i
+    fin_cases i
+    · exact hx 0
+    · exact add_nonneg (hx 1) hε.le
+  · unfold euclidDist
+    rw [Real.sqrt_le_iff]
+    refine ⟨hε.le, ?_⟩
+    simp [Fin.sum_univ_two]
+  · change asymmetricUtility x ≤ asymmetricUtility ![x 0, x 1 + ε] ∧
+      ¬ asymmetricUtility ![x 0, x 1 + ε] ≤ asymmetricUtility x
+    dsimp [asymmetricUtility]
+    constructor <;> linarith
+
+/-- The interior demand formula is continuous at the selected positive price-income point. -/
+theorem asymmetricDemand_continuous :
+    ContinuousAt (fun q : (Fin 2 → ℝ) × ℝ => asymmetricDemand q.1 q.2)
+      (![1, Real.exp 2], 2 + Real.exp 2) := by
+  apply continuousAt_pi.mpr
+  intro i
+  fin_cases i
+  · change ContinuousAt (fun q : (Fin 2 → ℝ) × ℝ => Real.log (q.1 1 / q.1 0)) _
+    fun_prop (disch := norm_num [Real.exp_ne_zero])
+  · change ContinuousAt (fun q : (Fin 2 → ℝ) × ℝ =>
+      (q.2 - q.1 0 * Real.log (q.1 1 / q.1 0)) / q.1 1) _
+    fun_prop (disch := norm_num [Real.exp_ne_zero])
+
+/-- The formula is actual unique demand throughout a full price-income neighborhood. -/
+theorem asymmetricDemand_local_optimal :
+    ∀ᶠ q : (Fin 2 → ℝ) × ℝ in 𝓝 (![1, Real.exp 2], 2 + Real.exp 2),
+      walrasianDemand asymmetricUtility q.1 q.2 = {asymmetricDemand q.1 q.2} := by
+  have hp : StrictlyPositive (![1, Real.exp 2] : Fin 2 → ℝ) := by
+    intro i; fin_cases i <;> simp [Real.exp_pos]
+  have hpn : ∀ᶠ q : (Fin 2 → ℝ) × ℝ in 𝓝 (![1, Real.exp 2], 2 + Real.exp 2),
+      StrictlyPositive q.1 := positive_near continuousAt_fst hp
+  have hx : ∀ i, ∀ᶠ q : (Fin 2 → ℝ) × ℝ in 𝓝 (![1, Real.exp 2], 2 + Real.exp 2),
+      0 < asymmetricDemand q.1 q.2 i := by
+    intro i
+    apply ((continuous_apply i).continuousAt.comp asymmetricDemand_continuous).eventually
+    apply eventually_gt_nhds
+    change 0 < asymmetricDemand ![1, Real.exp 2] (2 + Real.exp 2) i
+    rw [asymmetricDemand_base]
+    fin_cases i <;> norm_num
+  filter_upwards [hpn, eventually_all.mpr hx] with q hq hqx
+  exact asymmetricDemand_optimal hq (fun i => (hqx i).le)
+
+/-- The first good has a positive response to the second price. -/
+theorem asymmetric_price_one :
+    HasDerivAt (fun t => asymmetricDemand ![1, t] (2 + Real.exp 2) 0)
+      (Real.exp 2)⁻¹ (Real.exp 2) := by
+  simpa [asymmetricDemand] using Real.hasDerivAt_log (Real.exp_ne_zero 2)
+
+/-- The second good has a negative response to the first price. -/
+theorem asymmetric_price_zero :
+    HasDerivAt (fun t => asymmetricDemand ![t, Real.exp 2] (2 + Real.exp 2) 1)
+      (-(Real.exp 2)⁻¹) 1 := by
+  have hl : HasDerivAt (fun t : ℝ => Real.log (Real.exp 2 / t)) (-1) 1 := by
+    have hd := (hasDerivAt_const (1 : ℝ) (Real.exp 2)).div
+      (hasDerivAt_id (1 : ℝ)) (by norm_num)
+    have hh := hd.log (by simp)
+    simpa [Pi.div_apply, id_eq, Real.exp_ne_zero] using hh
+  have hm := (hasDerivAt_id (1 : ℝ)).mul hl
+  have hd := ((hasDerivAt_const (1 : ℝ) (2 + Real.exp 2)).sub hm).div_const (Real.exp 2)
+  convert hd using 1
+  · ext t; simp [asymmetricDemand]
+  · norm_num [Real.log_exp, div_eq_mul_inv]
+
+/-- Section 11.6: actual locally unique demand has opposite uncompensated cross-price signs. -/
+theorem asymmetric_cross_effects :
+    (∀ᶠ q : (Fin 2 → ℝ) × ℝ in 𝓝 (![1, Real.exp 2], 2 + Real.exp 2),
+      walrasianDemand asymmetricUtility q.1 q.2 = {asymmetricDemand q.1 q.2}) ∧
+    0 < deriv (fun t => asymmetricDemand ![1, t] (2 + Real.exp 2) 0) (Real.exp 2) ∧
+      deriv (fun t => asymmetricDemand ![t, Real.exp 2] (2 + Real.exp 2) 1) 1 < 0 := by
+  refine ⟨asymmetricDemand_local_optimal, ?_, ?_⟩
+  · rw [asymmetric_price_one.deriv]
+    positivity
+  · rw [asymmetric_price_zero.deriv]
+    exact neg_neg_of_pos (inv_pos.mpr (Real.exp_pos 2))
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite Hicks and Slutsky compensation
+
+Kreps I, §11.1 and Figure 11.1, pp. 259–261. The old bundle remains affordable
+under Slutsky compensation, and utility increases strictly exactly when that
+bundle ceases to be optimal. Hicks compensation costs weakly less, with strict
+inequality exactly when Slutsky compensation raises utility. The figure's A,
+B and C are actual optimal bundles. A smooth utility witness realizes the
+strict configuration after a rise in the second price. The book supplies no
+utility formula for the drawing, so the witness is explicitly constructed here.
+
+Despite differing finite compensation, Hicks and Slutsky demand derivatives
+agree at the original price-income point, proved directly by the chain rule
+and actual demand duality. No global unique demand assumption is added.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- The complete demand correspondence when new income exactly purchases the original bundle. -/
+def SlutskyCompensatedDemand {k : ℕ} (u : (Fin k → ℝ) → ℝ)
+    (x q : Fin k → ℝ) : Set (Fin k → ℝ) := walrasianDemand u q (q ⬝ᵥ x)
+
+/-- A one-good price change changes the income needed to repurchase the old bundle by price
+change times old quantity. -/
+theorem slutsky_compensation_wealth {k : ℕ} {p x : Fin k → ℝ} {y t : ℝ}
+    (hb : p ⬝ᵥ x = y) (i : Fin k) :
+    (p + t • Pi.single i 1) ⬝ᵥ x = y + t * x i := by
+  simp [add_dotProduct, smul_dotProduct, hb]
+
+/-- Slutsky compensation weakly improves utility, strictly exactly when the original bundle is
+no longer optimal. -/
+theorem slutsky_compensation_utility {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    {x q s : Fin k → ℝ} (hx : x ∈ nonnegOrthant k)
+    (hs : s ∈ SlutskyCompensatedDemand u x q) :
+    u x ≤ u s ∧ (u x < u s ↔ x ∉ SlutskyCompensatedDemand u x q) := by
+  have hg := hs.2 x ⟨hx, le_rfl⟩
+  refine ⟨hg, ?_⟩
+  constructor
+  · intro h hxopt
+    exact not_lt_of_ge (hxopt.2 s hs.1) h
+  · intro hn
+    by_contra h
+    have he := le_antisymm (le_of_not_gt h) hg
+    exact hn ⟨⟨hx, le_rfl⟩, fun z hz => (hs.2 z hz).trans he.le⟩
+
+/-- Hicks compensation costs weakly less, strictly exactly when the original bundle does not
+minimize the new cost. -/
+theorem hicks_compensation_le_slutsky {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    {x q h : Fin k → ℝ} (hx : x ∈ nonnegOrthant k)
+    (hh : h ∈ hicksianDemand u q (u x)) :
+    expenditure u q (u x) ≤ q ⬝ᵥ x ∧
+      (expenditure u q (u x) < q ⬝ᵥ x ↔ x ∉ hicksianDemand u q (u x)) := by
+  rw [expenditure_eq_of_mem hh]
+  have he := hh.2 x ⟨hx, le_rfl⟩
+  refine ⟨he, ?_⟩
+  constructor
+  · intro ht hxopt
+    exact not_lt_of_ge (hxopt.2 h hh.1) ht
+  · intro hn
+    by_contra ht
+    have heq := le_antisymm he (le_of_not_gt ht)
+    exact hn ⟨⟨hx, le_rfl⟩, fun z hz => heq ▸ hh.2 z hz⟩
+
+/-- With continuous locally nonsatiated utility, strictly higher Slutsky utility is equivalent
+to strictly higher compensation cost. -/
+theorem compensation_strict_iff {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {x q h s : Fin k → ℝ} (hq : StrictlyPositive q)
+    (hux : u 0 ≤ u x) (hh : h ∈ hicksianDemand u q (u x))
+    (hs : s ∈ SlutskyCompensatedDemand u x q) :
+    expenditure u q (u x) < q ⬝ᵥ x ↔ u x < u s := by
+  rw [expenditure_eq_of_mem hh]
+  constructor
+  · intro hcost
+    obtain ⟨z, hz, hzb, hbetter⟩ := exists_better_affordable hl q hh.1.1 hcost
+    have hg : u h < u z := (representsOn_utilityPref _ u).strict_iff hz hh.1.1 |>.mp hbetter
+    exact hh.1.2.trans_lt (hg.trans_le (hs.2 z ⟨hz, hzb.le⟩))
+  · intro hg
+    obtain ⟨a, ha, ha1, hau⟩ := exp_exists_scale_down hu hs.1.1 hg
+    have hne : s ≠ 0 := by intro he; rw [he] at hg; linarith
+    have hpos := exp_dotProduct_pos hq hs.1.1 hne
+    have hc := hh.2 (a • s) ⟨fun i => mul_nonneg ha.le (hs.1.1 i), hau.le⟩
+    rw [dotProduct_smul, smul_eq_mul] at hc
+    exact (hc.trans_lt (mul_lt_of_lt_one_left hpos ha1)).trans_le hs.1.2
+
+/-- The actual Hicks and Slutsky compensated demand functions have the same derivative at the
+original prices. -/
+theorem compensated_derivatives_agree {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} {y : ℝ} (hpy : PWDomain p y)
+    {d : DemandFunction k} {h : (Fin k → ℝ) → (Fin k → ℝ)}
+    (hd : ∀ᶠ q : (Fin k → ℝ) × ℝ in 𝓝 (p, y),
+      walrasianDemand u q.1 q.2 = {d q.1 q.2})
+    (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q (indirectUtility u p y) = {h q})
+    (hD : DifferentiableAt ℝ (Function.uncurry d) (p, y)) :
+    fderiv ℝ (fun q => d q (q ⬝ᵥ d p y)) p = fderiv ℝ h p := by
+  have hx : d p y ∈ walrasianDemand u p y := by rw [hd.self_of_nhds]; rfl
+  have hb : p ⬝ᵥ d p y = y :=
+    proposition_3_D_2_ii (representsOn_utilityPref _ u) hl hx
+  have hm : HasFDerivAt (fun q => q ⬝ᵥ d p y) (dualityDotCLM (d p y)) p :=
+    by
+      convert (dualityDotCLM (d p y)).hasFDerivAt (x := p) using 1
+      funext q
+      rw [dualityDotCLM_apply]
+      exact dotProduct_comm q (d p y)
+  have hd' : HasFDerivAt (Function.uncurry d) (fderiv ℝ (Function.uncurry d) (p, y))
+      (p, p ⬝ᵥ d p y) := by rw [hb]; exact hD.hasFDerivAt
+  exact (hd'.comp p ((hasFDerivAt_id p).prodMk hm)).fderiv.trans
+    (slutsky_equation_local hu hl hpy hd hh hD.hasFDerivAt).fderiv.symm
+
+/-- Figure 11.1: actual bundles A and B are indifferent, C is strictly preferred, and the Hicks
+budget is strictly smaller. -/
+theorem figure_11_1 {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p q A B C : Fin k → ℝ} {y : ℝ} (hy : 0 < y) (hq : StrictlyPositive q)
+    (hA : A ∈ walrasianDemand u p y) (hB : B ∈ hicksianDemand u q (u A))
+    (hC : C ∈ SlutskyCompensatedDemand u A q)
+    (hchange : A ∉ SlutskyCompensatedDemand u A q) :
+    u B = u A ∧ u A < u C ∧
+      expenditure u q (u A) < q ⬝ᵥ A ∧
+      B ∈ walrasianDemand u q (expenditure u q (u A)) := by
+  obtain ⟨z, hz, hzb, hbetter⟩ := exists_better_affordable hl p
+    (show (0 : Fin k → ℝ) ∈ nonnegOrthant k from fun _ => le_rfl)
+    (show p ⬝ᵥ 0 < y by simpa using hy)
+  have hg : u 0 < u z :=
+    (representsOn_utilityPref _ u).strict_iff hz (fun _ => le_rfl) |>.mp hbetter
+  have hu0 : u 0 < u A := hg.trans_le (hA.2 z ⟨hz, hzb.le⟩)
+  have hgain := (slutsky_compensation_utility hA.1.1 hC).2.mpr hchange
+  refine ⟨proposition_3_E_3_ii hu hq hu0.le hB, hgain,
+    (compensation_strict_iff hu hl hq hu0.le hB hC).mpr hgain, ?_⟩
+  rw [← equation_3_E_4_left (representsOn_utilityPref _ u) hu hl hq]
+  · exact hB
+  · exact hu0
+  · exact ⟨A, hA.1.1, le_rfl⟩
+
+/-- A smooth locally nonsatiated utility realizes the strict A–B–C configuration following a
+second-price rise. -/
+theorem figure_11_1_witness :
+    let p : Fin 2 → ℝ := ![1, Real.exp 2]
+    let q : Fin 2 → ℝ := ![1, Real.exp 3]
+    let A : Fin 2 → ℝ := ![2, 1]
+    A ∈ walrasianDemand asymmetricUtility p (2 + Real.exp 2) ∧
+      p 1 < q 1 ∧ ∃ B C : Fin 2 → ℝ,
+        B ∈ hicksianDemand asymmetricUtility q (asymmetricUtility A) ∧
+        C ∈ SlutskyCompensatedDemand asymmetricUtility A q ∧
+        asymmetricUtility B = asymmetricUtility A ∧
+        asymmetricUtility A < asymmetricUtility C ∧
+        expenditure asymmetricUtility q (asymmetricUtility A) < q ⬝ᵥ A := by
+  dsimp only
+  have hp : StrictlyPositive (![1, Real.exp 2] : Fin 2 → ℝ) := by
+    intro i; fin_cases i <;> simp [Real.exp_pos]
+  have hq : StrictlyPositive (![1, Real.exp 3] : Fin 2 → ℝ) := by
+    intro i; fin_cases i <;> simp [Real.exp_pos]
+  have hA0 : (![2, 1] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i; fin_cases i <;> norm_num
+  have hA : (![2, 1] : Fin 2 → ℝ) ∈
+      walrasianDemand asymmetricUtility ![1, Real.exp 2] (2 + Real.exp 2) := by
+    have h := asymmetricDemand_optimal hp (by rw [asymmetricDemand_base]; exact hA0)
+    rw [h, asymmetricDemand_base]
+    rfl
+  have hcost : (![1, Real.exp 3] : Fin 2 → ℝ) ⬝ᵥ ![2, 1] = 2 + Real.exp 3 := by
+    simp [dotProduct, Fin.sum_univ_two]
+  let C := asymmetricDemand ![1, Real.exp 3] (2 + Real.exp 3)
+  have hC0 : C ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · norm_num [C, asymmetricDemand]
+    · change 0 ≤ (2 + Real.exp 3 - 1 * Real.log (Real.exp 3 / 1)) / Real.exp 3
+      simp only [div_one, Real.log_exp, one_mul]
+      apply div_nonneg _ (Real.exp_pos 3).le
+      linarith [Real.one_le_exp (show (0 : ℝ) ≤ 3 by norm_num)]
+  have hopt := asymmetricDemand_optimal hq hC0
+  have hC : C ∈ SlutskyCompensatedDemand asymmetricUtility ![2, 1] ![1, Real.exp 3] := by
+    unfold SlutskyCompensatedDemand
+    rw [hcost, hopt]
+    rfl
+  have hchange : (![2, 1] : Fin 2 → ℝ) ∉
+      SlutskyCompensatedDemand asymmetricUtility ![2, 1] ![1, Real.exp 3] := by
+    unfold SlutskyCompensatedDemand
+    rw [hcost, hopt]
+    intro he
+    have he0 := congrFun (Set.mem_singleton_iff.mp he) 0
+    norm_num [asymmetricDemand] at he0
+  have hu := asymmetricUtility_smooth.continuous.continuousOn (s := nonnegOrthant 2)
+  obtain ⟨B, hB⟩ := exercise_3_E_3 hu hq ⟨![2, 1], hA0, le_rfl⟩
+  have hf := figure_11_1 hu asymmetricUtility_locallyNonsatiated
+    (by positivity : 0 < 2 + Real.exp 2) hq hA hB hC hchange
+  exact ⟨hA, Real.exp_lt_exp.mpr (by norm_num), B, C, hB, hC, hf.1, hf.2.1, hf.2.2.1⟩
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Hessians, symmetry and concavity
+
+Kreps I, Definition 11.11 and the accompanying mathematical facts, p. 280.
+The Hessian is the matrix of the derivative of the utility derivative. Primitive
+C² smoothness on an open convex domain yields symmetry and the equivalence
+between concavity and a negative semidefinite Hessian. Negative definiteness
+suffices for strict concavity. Convexity of the domain is explicit: the zero
+function on the punctured line is smooth with zero Hessian but is not concave
+on that nonconvex domain in Mathlib's standard sense.
+
+The matrix definition and seven supporting calculus proofs are selected adapted
+copies from `MWGClassicalDemand/AppendixMJ.lean` and `AppendixMCHessian.lean`,
+under `MicroeconomicTheory/03_ClassicalDemand/`, revision
+`9fa10bffa67d6e9286dd41d9274a5539799bb1f7`. Their proofs and names are retained
+with the receiving namespace and focused imports. The C² wrappers, source
+definition and open-domain counterexample are new. These are selected excerpts,
+not additional whole-module copies.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+variable {N : ℕ}
+
+/-- **Section M.J** (MWG, p. 955). The Hessian matrix `D²f(x)` of a second derivative
+`D2 = D(∇f)(x)`: entries `∂²f/∂xₙ∂xₘ = D2 eₙ eₘ`. -/
+def hessianMatrix (D2 : (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ) : Matrix (Fin N) (Fin N) ℝ :=
+  fun n m => D2 (Pi.single n 1) (Pi.single m 1)
+
+/-- The quadratic form of the Hessian matrix is `z·D²f(x)z = D2 z z`. -/
+theorem hessianMatrix_quad (D2 : (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ) (z : Fin N → ℝ) :
+    z ⬝ᵥ (hessianMatrix D2).mulVec z = D2 z z := by
+  have hz : z = ∑ n, z n • (Pi.single n 1 : Fin N → ℝ) := by
+    conv_lhs => rw [← Finset.univ_sum_single z]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  conv_rhs => rw [hz]
+  simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
+    FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, dotProduct, Matrix.mulVec,
+    hessianMatrix, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun n _ => Finset.sum_congr rfl fun m _ => ?_
+  ring
+
+/-- Along the line `t ↦ x + tz`, the derivative of `t ↦ ∇f(x + tz)·z` at `0` is `D2 z z`. -/
+theorem mj_line_second_deriv {f : (Fin N → ℝ) → ℝ}
+    {D2 : (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ} {x : Fin N → ℝ}
+    (h2 : HasFDerivAt (fderiv ℝ f) D2 x) (z : Fin N → ℝ) :
+    HasDerivAt (fun t : ℝ => fderiv ℝ f (x + t • z) z) (D2 z z) 0 := by
+  have h1 : HasDerivAt (fun t : ℝ => x + t • z) z 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const z).const_add x
+  have h2' : HasFDerivAt (fderiv ℝ f) D2 (x + (0 : ℝ) • z) := by simpa using h2
+  have hc := h2'.comp_hasDerivAt (0 : ℝ) h1
+  have := hc.clm_apply (hasDerivAt_const (0 : ℝ) z)
+  simpa using this
+
+/-- If `f` is differentiable near `x`, then near `t = 0` the line restriction has derivative
+`∇f(x + tz)·z`. -/
+theorem mj_line_deriv_eventually {f : (Fin N → ℝ) → ℝ} {x : Fin N → ℝ}
+    (hdiff : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (z : Fin N → ℝ) :
+    ∀ᶠ t in 𝓝 (0 : ℝ), HasDerivAt (fun s : ℝ => f (x + s • z)) (fderiv ℝ f (x + t • z) z) t := by
+  have hpath : Tendsto (fun t : ℝ => x + t • z) (𝓝 0) (𝓝 x) := by
+    have : Continuous (fun t : ℝ => x + t • z) := by fun_prop
+    simpa using this.tendsto 0
+  filter_upwards [hpath.eventually hdiff] with t ht
+  exact mc_line_hasDerivAt_at ht.hasFDerivAt
+
+/-- The derivative of `t ↦ ∇f(x + tz)·z` at any `s`, from the second derivative at `x + sz`. -/
+theorem mc_line_second_deriv_at {f : (Fin N → ℝ) → ℝ}
+    {D2 : (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ} {x z : Fin N → ℝ} {s : ℝ}
+    (h2 : HasFDerivAt (fderiv ℝ f) D2 (x + s • z)) :
+    HasDerivAt (fun t : ℝ => fderiv ℝ f (x + t • z) z) (D2 z z) s := by
+  have h1 : HasDerivAt (fun t : ℝ => x + t • z) z s := by
+    simpa using ((hasDerivAt_id s).smul_const z).const_add x
+  have hc := h2.comp_hasDerivAt s h1
+  have := hc.clm_apply (hasDerivAt_const s z)
+  simpa using this
+
+/-- A positive second directional derivative at `x` puts `f` strictly above its tangent line
+along `z`, just to the right of `0`. -/
+theorem mc_eventually_gt_of_quad_pos {f : (Fin N → ℝ) → ℝ}
+    {D2 : (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ} {x z : Fin N → ℝ}
+    (hdiff : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y) (h2 : HasFDerivAt (fderiv ℝ f) D2 x)
+    (hpos : 0 < D2 z z) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), f x + t * fderiv ℝ f x z < f (x + t • z) := by
+  have hψ := mj_line_second_deriv h2 z
+  have hright : ∀ᶠ t in 𝓝[>] (0 : ℝ), fderiv ℝ f x z < fderiv ℝ f (x + t • z) z := by
+    filter_upwards [hψ.tendsto_slope_zero_right.eventually (lt_mem_nhds hpos),
+      self_mem_nhdsWithin] with t ht ht0
+    simp only [zero_add, zero_smul, add_zero, smul_eq_mul] at ht
+    have := (mul_pos_iff_of_pos_left (inv_pos.mpr ht0)).mp ht
+    linarith
+  obtain ⟨δ, hδ, hδset⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hright
+  obtain ⟨ε, hε, hεset⟩ := Metric.eventually_nhds_iff.mp (mj_line_deriv_eventually hdiff z)
+  filter_upwards [Ioo_mem_nhdsGT (lt_min hδ hε)] with t ht
+  have htδ : t < δ := ht.2.trans_le (min_le_left _ _)
+  have htε : t < ε := ht.2.trans_le (min_le_right _ _)
+  have hder : ∀ s ∈ Set.Icc (0 : ℝ) t, HasDerivAt (fun s : ℝ => f (x + s • z) - s * fderiv ℝ f x z)
+      (fderiv ℝ f (x + s • z) z - fderiv ℝ f x z) s := by
+    intro s hs
+    have hd := hεset (show dist s 0 < ε by
+      rw [Real.dist_eq, sub_zero, abs_of_nonneg hs.1]; linarith [hs.2])
+    exact (hd.sub ((hasDerivAt_id s).mul_const (fderiv ℝ f x z))).congr_deriv (by simp)
+  obtain ⟨c, hc, hcs⟩ := exists_hasDerivAt_eq_slope
+    (fun s : ℝ => f (x + s • z) - s * fderiv ℝ f x z)
+    (fun s => fderiv ℝ f (x + s • z) z - fderiv ℝ f x z) ht.1
+    (fun s hs => (hder s hs).continuousAt.continuousWithinAt)
+    (fun s hs => hder s ⟨hs.1.le, hs.2.le⟩)
+  have hcpos : 0 < fderiv ℝ f (x + c • z) z - fderiv ℝ f x z := by
+    exact sub_pos.mpr (hδset ⟨hc.1, hc.2.trans htδ⟩)
+  rw [hcs, sub_zero, lt_div_iff₀ ht.1, zero_mul] at hcpos
+  simp only [zero_smul, add_zero, zero_mul, sub_zero] at hcpos
+  linarith
+
+/-- **Theorem M.C.2** (MWG, p. 933). On an open convex set, `f` is concave if and only if
+`D²f(y)` is negative semidefinite at every `y ∈ A`. -/
+theorem theorem_M_C_2 {A : Set (Fin N → ℝ)} (hAo : IsOpen A) (hA : Convex ℝ A)
+    {f : (Fin N → ℝ) → ℝ} {D2 : (Fin N → ℝ) → (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ}
+    (hf : ∀ y ∈ A, DifferentiableAt ℝ f y) (h2 : ∀ y ∈ A, HasFDerivAt (fderiv ℝ f) (D2 y) y) :
+    ConcaveOn ℝ A f ↔ ∀ y ∈ A, NegSemidef (hessianMatrix (D2 y)) := by
+  have hf' : ∀ y ∈ A, HasFDerivAt f (fderiv ℝ f y) y := fun y hy => (hf y hy).hasFDerivAt
+  constructor
+  · intro hc y hy z
+    rw [hessianMatrix_quad]
+    by_contra hpos
+    push Not at hpos
+    have hdiff : ∀ᶠ w in 𝓝 y, DifferentiableAt ℝ f w :=
+      Filter.mem_of_superset (hAo.mem_nhds hy) fun w hw => hf w hw
+    have hev := mc_eventually_gt_of_quad_pos hdiff (h2 y hy) hpos
+    have hmem : ∀ᶠ t in 𝓝[>] (0 : ℝ), y + t • z ∈ A := by
+      have hpath : Tendsto (fun t : ℝ => y + t • z) (𝓝 0) (𝓝 y) := by
+        have : Continuous (fun t : ℝ => y + t • z) := by fun_prop
+        simpa using this.tendsto 0
+      exact (hpath.eventually (hAo.mem_nhds hy)).filter_mono nhdsWithin_le_nhds
+    obtain ⟨t, ht, htA⟩ := (hev.and hmem).exists
+    have := theorem_M_C_1_necessity hf' hc hy htA
+    rw [map_smul, smul_eq_mul] at this
+    linarith
+  · intro hnsd
+    apply theorem_M_C_1_sufficiency (f' := fun y => fderiv ℝ f y) hA
+    intro x hx z hxz
+    have hseg : ∀ t ∈ Set.Icc (0 : ℝ) 1, x + t • z ∈ A := by
+      intro t ht
+      have : x + t • z = t • (x + z) + (1 - t) • x := by module
+      rw [this]
+      exact hA hxz hx ht.1 (by linarith [ht.2]) (by ring)
+    have hψ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivAt (fun s : ℝ => fderiv ℝ f (x + s • z) z) (D2 (x + t • z) z z) t :=
+      fun t ht => mc_line_second_deriv_at (h2 _ (hseg t ht))
+    have hψle : ∀ t ∈ Set.Icc (0 : ℝ) 1, fderiv ℝ f (x + t • z) z ≤ fderiv ℝ f x z := by
+      intro t ht
+      rcases ht.1.lt_or_eq with ht0 | ht0
+      · obtain ⟨c, hc, hcs⟩ := exists_hasDerivAt_eq_slope
+          (fun s : ℝ => fderiv ℝ f (x + s • z) z) (fun s => D2 (x + s • z) z z) ht0
+          (fun s hs => (hψ s ⟨hs.1, hs.2.trans ht.2⟩).continuousAt.continuousWithinAt)
+          (fun s hs => hψ s ⟨hs.1.le, hs.2.le.trans ht.2⟩)
+        have hneg : D2 (x + c • z) z z ≤ 0 := by
+          have := hnsd _ (hseg c ⟨hc.1.le, hc.2.le.trans ht.2⟩) z
+          rwa [hessianMatrix_quad] at this
+        rw [hcs, div_nonpos_iff] at hneg
+        simp only [zero_smul, add_zero, sub_zero] at hneg
+        rcases hneg with h | h <;> linarith [h.1, h.2]
+      · rw [← ht0, zero_smul, add_zero]
+    obtain ⟨c, hc, hcs⟩ := exists_hasDerivAt_eq_slope
+      (fun s : ℝ => f (x + s • z) - s * fderiv ℝ f x z)
+      (fun s => fderiv ℝ f (x + s • z) z - fderiv ℝ f x z) one_pos
+      (fun s hs => ((mc_line_hasDerivAt_at (hf' _ (hseg s hs))).sub
+        ((hasDerivAt_id s).mul_const _)).continuousAt.continuousWithinAt)
+      (fun s hs => ((mc_line_hasDerivAt_at (hf' _ (hseg s ⟨hs.1.le, hs.2.le⟩))).sub
+          ((hasDerivAt_id s).mul_const (fderiv ℝ f x z))).congr_deriv (by simp))
+    have := hψle c ⟨hc.1.le, hc.2.le⟩
+    simp only [one_smul, zero_smul, add_zero, one_mul, zero_mul, sub_zero, div_one] at hcs
+    linarith
+
+/-- **Theorem M.C.2** (MWG, p. 933), strict part. If `D²f(y)` is negative definite at every
+`y ∈ A`, then `f` is strictly concave on `A`. -/
+theorem theorem_M_C_2_strict {A : Set (Fin N → ℝ)} (hA : Convex ℝ A)
+    {f : (Fin N → ℝ) → ℝ} {D2 : (Fin N → ℝ) → (Fin N → ℝ) →L[ℝ] (Fin N → ℝ) →L[ℝ] ℝ}
+    (hf : ∀ y ∈ A, DifferentiableAt ℝ f y) (h2 : ∀ y ∈ A, HasFDerivAt (fderiv ℝ f) (D2 y) y)
+    (hnd : ∀ y ∈ A, NegDef (hessianMatrix (D2 y))) : StrictConcaveOn ℝ A f := by
+  have hf' : ∀ y ∈ A, HasFDerivAt f (fderiv ℝ f y) y := fun y hy => (hf y hy).hasFDerivAt
+  apply theorem_M_C_1_strict (f' := fun y => fderiv ℝ f y) hA
+  intro x hx z hz hxz
+  have hseg : ∀ t ∈ Set.Icc (0 : ℝ) 1, x + t • z ∈ A := by
+    intro t ht
+    have : x + t • z = t • (x + z) + (1 - t) • x := by module
+    rw [this]
+    exact hA hxz hx ht.1 (by linarith [ht.2]) (by ring)
+  have hψ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivAt (fun s : ℝ => fderiv ℝ f (x + s • z) z) (D2 (x + t • z) z z) t :=
+    fun t ht => mc_line_second_deriv_at (h2 _ (hseg t ht))
+  have hψlt : ∀ t ∈ Set.Ioc (0 : ℝ) 1, fderiv ℝ f (x + t • z) z < fderiv ℝ f x z := by
+    intro t ht
+    obtain ⟨c, hc, hcs⟩ := exists_hasDerivAt_eq_slope
+      (fun s : ℝ => fderiv ℝ f (x + s • z) z) (fun s => D2 (x + s • z) z z) ht.1
+      (fun s hs => (hψ s ⟨hs.1, hs.2.trans ht.2⟩).continuousAt.continuousWithinAt)
+      (fun s hs => hψ s ⟨hs.1.le, hs.2.le.trans ht.2⟩)
+    have hneg : D2 (x + c • z) z z < 0 := by
+      have := hnd _ (hseg c ⟨hc.1.le, hc.2.le.trans ht.2⟩) z hz
+      rwa [hessianMatrix_quad] at this
+    rw [hcs, div_neg_iff] at hneg
+    simp only [zero_smul, add_zero, sub_zero] at hneg
+    rcases hneg with h | h
+    · linarith [h.2, ht.1]
+    · linarith [h.1]
+  obtain ⟨c, hc, hcs⟩ := exists_hasDerivAt_eq_slope
+    (fun s : ℝ => f (x + s • z) - s * fderiv ℝ f x z)
+    (fun s => fderiv ℝ f (x + s • z) z - fderiv ℝ f x z) one_pos
+    (fun s hs => ((mc_line_hasDerivAt_at (hf' _ (hseg s hs))).sub
+      ((hasDerivAt_id s).mul_const _)).continuousAt.continuousWithinAt)
+    (fun s hs => ((mc_line_hasDerivAt_at (hf' _ (hseg s ⟨hs.1.le, hs.2.le⟩))).sub
+        ((hasDerivAt_id s).mul_const (fderiv ℝ f x z))).congr_deriv (by simp))
+  have := hψlt c ⟨hc.1, hc.2.le⟩
+  simp only [one_smul, zero_smul, add_zero, one_mul, zero_mul, sub_zero, div_one] at hcs
+  linarith
+
+
+/-- Definition 11.11(a): the matrix of second partial derivatives of utility. -/
+noncomputable def utilityHessian (f : (Fin N → ℝ) → ℝ) (x : Fin N → ℝ) :
+    Matrix (Fin N) (Fin N) ℝ := hessianMatrix (fderiv ℝ (fderiv ℝ f) x)
+
+/-- On an open domain, C² utility has symmetric second partial derivatives. -/
+theorem utilityHessian_symmetric {A : Set (Fin N → ℝ)} (hA : IsOpen A)
+    {f : (Fin N → ℝ) → ℝ} (hf : ContDiffOn ℝ 2 f A) {x : Fin N → ℝ}
+    (hx : x ∈ A) (i j : Fin N) : utilityHessian f x i j = utilityHessian f x j i := by
+  have hg : ContDiffOn ℝ 1 (fderiv ℝ f) A := hf.fderiv_of_isOpen hA (by norm_num)
+  have he : ∀ᶠ y in 𝓝 x, HasFDerivAt f (fderiv ℝ f y) y := by
+    filter_upwards [hA.mem_nhds hx] with y hy
+    exact ((hf.differentiableOn (by norm_num) y hy).differentiableAt
+      (hA.mem_nhds hy)).hasFDerivAt
+  exact second_derivative_symmetric_of_eventually he
+    ((hg.differentiableOn_one x hx).differentiableAt (hA.mem_nhds hx)).hasFDerivAt
+    (Pi.single i 1) (Pi.single j 1)
+
+/-- On an open convex domain, C² utility is concave exactly when its Hessian is negative
+semidefinite everywhere. -/
+theorem concave_iff_hessian_nonpositive {A : Set (Fin N → ℝ)} (hAo : IsOpen A)
+    (hAc : Convex ℝ A) {f : (Fin N → ℝ) → ℝ} (hf : ContDiffOn ℝ 2 f A) :
+    ConcaveOn ℝ A f ↔ ∀ x ∈ A, NegSemidef (utilityHessian f x) := by
+  have hg : ContDiffOn ℝ 1 (fderiv ℝ f) A := hf.fderiv_of_isOpen hAo (by norm_num)
+  exact theorem_M_C_2 hAo hAc
+    (fun x hx => (hf.differentiableOn (by norm_num) x hx).differentiableAt (hAo.mem_nhds hx))
+    (fun x hx => ((hg.differentiableOn_one x hx).differentiableAt
+      (hAo.mem_nhds hx)).hasFDerivAt)
+
+/-- A negative definite Hessian gives strict concavity on the open convex domain. -/
+theorem strictlyConcave_of_hessian_negative {A : Set (Fin N → ℝ)} (hAo : IsOpen A)
+    (hAc : Convex ℝ A) {f : (Fin N → ℝ) → ℝ} (hf : ContDiffOn ℝ 2 f A)
+    (hn : ∀ x ∈ A, NegDef (utilityHessian f x)) : StrictConcaveOn ℝ A f := by
+  have hg : ContDiffOn ℝ 1 (fderiv ℝ f) A := hf.fderiv_of_isOpen hAo (by norm_num)
+  exact theorem_M_C_2_strict hAc
+    (fun x hx => (hf.differentiableOn (by norm_num) x hx).differentiableAt (hAo.mem_nhds hx))
+    (fun x hx => ((hg.differentiableOn_one x hx).differentiableAt
+      (hAo.mem_nhds hx)).hasFDerivAt) hn
+
+/-- An open domain alone is insufficient: constant utility on the punctured line has zero
+curvature but its domain is not convex. -/
+theorem open_domain_needs_convexity :
+    IsOpen {x : ℝ | x ≠ 0} ∧ ContDiff ℝ 2 (fun _ : ℝ => (0 : ℝ)) ∧
+      (∀ x : ℝ, deriv (deriv (fun _ : ℝ => (0 : ℝ))) x = 0) ∧
+      ¬ ConcaveOn ℝ {x : ℝ | x ≠ 0} (fun _ : ℝ => (0 : ℝ)) := by
+  refine ⟨isOpen_ne, contDiff_const, ?_, ?_⟩
+  · intro x; simp
+  · intro h
+    have hh := h.1 (show (-1 : ℝ) ∈ {x : ℝ | x ≠ 0} by norm_num)
+      (show (1 : ℝ) ∈ {x : ℝ | x ≠ 0} by norm_num)
+      (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num)
+    norm_num at hh
+
+end Kreps.ClassicDemandTheory
+
 set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.Complete
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.TransitivePref
@@ -17096,3 +17878,45 @@ set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.kink_indirect_income
 #print axioms Kreps.ClassicDemandTheory.kink_indirect_price
 #print axioms Kreps.ClassicDemandTheory.problem_11_2_counterexample
+#print axioms Kreps.ClassicDemandTheory.HicksianSubstitutes
+#print axioms Kreps.ClassicDemandTheory.HicksianComplements
+#print axioms Kreps.ClassicDemandTheory.MarshallianSubstitutes
+#print axioms Kreps.ClassicDemandTheory.MarshallianComplements
+#print axioms Kreps.ClassicDemandTheory.hicksian_cross_symmetry
+#print axioms Kreps.ClassicDemandTheory.cross_price_income_decomposition
+#print axioms Kreps.ClassicDemandTheory.cross_price_sign_threshold
+#print axioms Kreps.ClassicDemandTheory.asymmetricUtility
+#print axioms Kreps.ClassicDemandTheory.negativeExp_support
+#print axioms Kreps.ClassicDemandTheory.negativeExp_support_strict
+#print axioms Kreps.ClassicDemandTheory.asymmetricUtility_demand
+#print axioms Kreps.ClassicDemandTheory.asymmetricDemand
+#print axioms Kreps.ClassicDemandTheory.asymmetricDemand_optimal
+#print axioms Kreps.ClassicDemandTheory.asymmetricDemand_base
+#print axioms Kreps.ClassicDemandTheory.asymmetricUtility_smooth
+#print axioms Kreps.ClassicDemandTheory.asymmetricUtility_locallyNonsatiated
+#print axioms Kreps.ClassicDemandTheory.asymmetricDemand_continuous
+#print axioms Kreps.ClassicDemandTheory.asymmetricDemand_local_optimal
+#print axioms Kreps.ClassicDemandTheory.asymmetric_price_one
+#print axioms Kreps.ClassicDemandTheory.asymmetric_price_zero
+#print axioms Kreps.ClassicDemandTheory.asymmetric_cross_effects
+#print axioms Kreps.ClassicDemandTheory.SlutskyCompensatedDemand
+#print axioms Kreps.ClassicDemandTheory.slutsky_compensation_wealth
+#print axioms Kreps.ClassicDemandTheory.slutsky_compensation_utility
+#print axioms Kreps.ClassicDemandTheory.hicks_compensation_le_slutsky
+#print axioms Kreps.ClassicDemandTheory.compensation_strict_iff
+#print axioms Kreps.ClassicDemandTheory.compensated_derivatives_agree
+#print axioms Kreps.ClassicDemandTheory.figure_11_1
+#print axioms Kreps.ClassicDemandTheory.figure_11_1_witness
+#print axioms Kreps.ClassicDemandTheory.hessianMatrix
+#print axioms Kreps.ClassicDemandTheory.hessianMatrix_quad
+#print axioms Kreps.ClassicDemandTheory.mj_line_second_deriv
+#print axioms Kreps.ClassicDemandTheory.mj_line_deriv_eventually
+#print axioms Kreps.ClassicDemandTheory.mc_line_second_deriv_at
+#print axioms Kreps.ClassicDemandTheory.mc_eventually_gt_of_quad_pos
+#print axioms Kreps.ClassicDemandTheory.theorem_M_C_2
+#print axioms Kreps.ClassicDemandTheory.theorem_M_C_2_strict
+#print axioms Kreps.ClassicDemandTheory.utilityHessian
+#print axioms Kreps.ClassicDemandTheory.utilityHessian_symmetric
+#print axioms Kreps.ClassicDemandTheory.concave_iff_hessian_nonpositive
+#print axioms Kreps.ClassicDemandTheory.strictlyConcave_of_hessian_negative
+#print axioms Kreps.ClassicDemandTheory.open_domain_needs_convexity

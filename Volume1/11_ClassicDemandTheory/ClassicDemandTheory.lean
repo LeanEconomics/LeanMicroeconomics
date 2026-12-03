@@ -81,3 +81,7 @@ import ClassicDemandTheory.ThreeGoodLogIncome
 import ClassicDemandTheory.ZeroIncomeEnvelope
 import ClassicDemandTheory.ContinuousEnvelope
 import ClassicDemandTheory.NonsmoothUtility
+import ClassicDemandTheory.CrossPriceEffects
+import ClassicDemandTheory.AsymmetricCrossEffects
+import ClassicDemandTheory.FiniteCompensation
+import ClassicDemandTheory.HessianConcavity

@@ -34,7 +34,7 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 
 ## Library map
 
-The [chapter README](../README.md) lists all 51 modules and their checked theorem counts.
+The [chapter README](../README.md) lists all 56 modules and their checked theorem counts.
 The consumption problems build on the reusable logarithmic and square-root allocation
 lemmas. Menu representations use the same local `Rational`, `Represents` and finite
 utility definitions as the initial chapter material.

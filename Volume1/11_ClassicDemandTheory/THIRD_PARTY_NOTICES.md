@@ -139,3 +139,14 @@ proofs `log_sub_log_le_tangent` and `log_sub_log_lt_tangent` from
 and KrepsFoundations contributors attribution. These are selected proofs, not
 additional whole-module copies. The ambient-domain optimizer and literal
 income/second-price examples are new.
+
+`HessianConcavity` includes selected excerpts from
+`MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/AppendixMJ.lean`
+(`hessianMatrix`, `hessianMatrix_quad`, `mj_line_second_deriv`,
+`mj_line_deriv_eventually`) and `AppendixMCHessian.lean`
+(`mc_line_second_deriv_at`, `mc_eventually_gt_of_quad_pos`, `theorem_M_C_2`,
+`theorem_M_C_2_strict`) at revision
+`9fa10bffa67d6e9286dd41d9274a5539799bb1f7`. The Apache 2.0 license and
+KrepsFoundations contributors attribution are preserved. These seven proofs and
+one definition are selected excerpts, not whole-module copies. The C² wrappers
+and nonconvex-domain counterexample are new.

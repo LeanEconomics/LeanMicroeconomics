@@ -5,7 +5,7 @@ Appendix 7, p. 534. This is an independent Lean/Mathlib `v4.34.0` project.
 [Return to the library index](../../README.md).
 
 **This is a partial checkpoint.** The current proofs establish numbered results
-11.1–11.10 and 11.12–11.13, the local Slutsky equation, Problems 11.1–11.7,
+11.1–11.13, the local Slutsky equation, Problems 11.1–11.7,
 and Appendix A7.1. They include the primitive boundary-safe indirect-utility envelope,
 attained candidate recovery, the exact Jackson condition, and demand-system GARP,
 WARP and SARP arguments. The [source map](docs/source-map.md) retains the outstanding
@@ -13,12 +13,13 @@ integrability, geometric-example and rationalization obligations. The smooth-dem
 uses the exact bordered Hessian and derives actual demand continuity and multipliers. Copied
 results from other books are prerequisites, not additional completed Kreps results.
 
-The manifest contains **841 theorems in 78 modules**,
+The manifest contains **874 theorems in 82 modules**,
 including **644 theorems in 53 attributed whole-module copies**
 and five selected envelope proofs in `NonconvexEnvelope`, plus two selected
-Chapter 3 tangent inequalities in `LiteralLogDemand`.
+Chapter 3 tangent inequalities in `LiteralLogDemand`, and seven selected calculus
+proofs with their matrix definition in `HessianConcavity`.
 All 14 verifier tests, the complete build, fresh source elaboration and the
-**1128 declaration axiom audits passed**. The
+**1170 declaration axiom audits passed**. The
 [verification record](verification/verification.json) records the checked source hashes.
 See [conventions and qualifications](docs/corrections.md).
 
@@ -97,7 +98,6 @@ See [conventions and qualifications](docs/corrections.md).
 | [RevealedDemand](ClassicDemandTheory/RevealedDemand.lean) | 11 | Corollary 11.13, demand WARP/SARP, homogeneity and compensated Slutsky negativity |
 | [SatiationExample](ClassicDemandTheory/SatiationExample.lean) | 5 | Strictly convex satiated preference satisfies SARP while violating Walras’ law |
 | [SmoothDemand](ClassicDemandTheory/SmoothDemand.lean) | 25 | Proposition 11.10: fixed active goods, bordered Hessian and actual C¹ demand |
-
 | [SmoothExpenditure](ClassicDemandTheory/SmoothExpenditure.lean) | 4 | Problem 11.3: implicit income inverse and actual joint C¹ expenditure |
 | [SmoothHicksian](ClassicDemandTheory/SmoothHicksian.lean) | 8 | Problem 11.6: necessary and sufficient EMP conditions and primitive interior C¹ demand |
 | [LiteralLogDemand](ClassicDemandTheory/LiteralLogDemand.lean) | 17 | Literal p. 275 logarithmic utility, complete demand and both active-good kinks |
@@ -105,6 +105,11 @@ See [conventions and qualifications](docs/corrections.md).
 | [ZeroIncomeEnvelope](ClassicDemandTheory/ZeroIncomeEnvelope.lean) | 8 | Problem 11.2: zero-income derivative and maximal marginal utility per price |
 | [ContinuousEnvelope](ClassicDemandTheory/ContinuousEnvelope.lean) | 4 | Problem 11.2: primitive C¹ indirect utility and joint C¹ expenditure |
 | [NonsmoothUtility](ClassicDemandTheory/NonsmoothUtility.lean) | 10 | Problem 11.2: actual one-good demand and both indirect-utility kinks |
+| [CrossPriceEffects](ClassicDemandTheory/CrossPriceEffects.lean) | 3 | Section 11.6: actual demand derivatives, symmetry and income-effect sign thresholds |
+| [AsymmetricCrossEffects](ClassicDemandTheory/AsymmetricCrossEffects.lean) | 12 | Smooth locally nonsatiated utility with actual demand and opposite gross cross-price signs |
+| [FiniteCompensation](ClassicDemandTheory/FiniteCompensation.lean) | 7 | Figure 11.1: finite compensation, strict utility/cost ordering and equal derivatives |
+
+| [HessianConcavity](ClassicDemandTheory/HessianConcavity.lean) | 11 | Definition 11.11: C² symmetry, concavity characterization and strict sufficiency |
 
 ## Verification
 
