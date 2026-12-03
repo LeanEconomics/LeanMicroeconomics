@@ -60,6 +60,10 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 set_option autoImplicit false
 
 /-
@@ -12678,6 +12682,1043 @@ theorem problem_13_6 {k : ℕ} {ε : ℝ} (hε : 0 < ε)
 
 end Kreps.Aggregation
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Exact inner radii of the four-point grids
+
+Kreps I, Problem 13.7, p. 328. The real grid has inner radius one. Its Cartesian
+square has inner radius `sqrt 5 / 2` in the Euclidean metric. The complex plane
+is used as the real Euclidean plane; the distance identity and an explicit bridge
+to `EuclideanSpace ℝ (Fin 2)` are proved. The upper bound expresses each point as
+a convex combination of a nearest grid corner and its two neighbors. Points just
+above an edge midpoint prove that every smaller radius fails. Both finite sets
+attain their scalar radii, so the infimum convention introduces no discrepancy.
+-/
+
+namespace Kreps.Aggregation
+open scoped ENNReal NNReal
+
+/-- The literal one-dimensional set in Problem 13.7. -/
+def fourPointGrid : Set ℝ := {1, 2, 3, 4}
+
+/-- The convex hull of the four-point grid lies between its endpoints. -/
+theorem fourPointGrid_hull_bounds {x : ℝ} (hx : x ∈ convexHull ℝ fourPointGrid) :
+    1 ≤ x ∧ x ≤ 4 := by
+  apply convexHull_min (t := Set.Icc (1 : ℝ) 4) ?_ (convex_Icc _ _) hx
+  intro y hy
+  simp only [fourPointGrid, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+  rcases hy with rfl | rfl | rfl | rfl <;> norm_num
+
+/-- Every point between one and four lies between adjacent grid points. -/
+theorem fourPointGrid_bracket {x : ℝ} (hx : 1 ≤ x ∧ x ≤ 4) :
+    ∃ a : ℝ, a ∈ fourPointGrid ∧ a + 1 ∈ fourPointGrid ∧ a ≤ x ∧ x ≤ a + 1 := by
+  by_cases h2 : x ≤ 2
+  · exact ⟨1, by simp [fourPointGrid], by norm_num [fourPointGrid], hx.1, by linarith⟩
+  by_cases h3 : x ≤ 3
+  · exact ⟨2, by simp [fourPointGrid], by norm_num [fourPointGrid], by linarith, by linarith⟩
+  exact ⟨3, by simp [fourPointGrid], by norm_num [fourPointGrid], by linarith, by linarith [hx.2]⟩
+
+/-- Adjacent grid points give a radius-one certificate for the line grid. -/
+theorem fourPointGrid_radius_bound : InnerRadiusBound fourPointGrid 1 := by
+  intro x hx
+  obtain ⟨a, ha, hb, hax, hxb⟩ := fourPointGrid_bracket (fourPointGrid_hull_bounds hx)
+  have ha' : a ∈ fourPointGrid ∩ Metric.closedBall x 1 :=
+    ⟨ha, by rw [Metric.mem_closedBall, Real.dist_eq, abs_le]; constructor <;> linarith⟩
+  have hb' : a + 1 ∈ fourPointGrid ∩ Metric.closedBall x 1 :=
+    ⟨hb, by rw [Metric.mem_closedBall, Real.dist_eq, abs_le]; constructor <;> linarith⟩
+  have hh := (convex_convexHull ℝ (fourPointGrid ∩ Metric.closedBall x 1))
+    (subset_convexHull ℝ _ ha') (subset_convexHull ℝ _ hb')
+    (show 0 ≤ a + 1 - x by linarith) (show 0 ≤ x - a by linarith)
+    (show a + 1 - x + (x - a) = 1 by ring)
+  convert hh using 1
+  simp only [smul_eq_mul]
+  ring
+
+/-- Points immediately to the right of one rule out every radius below one. -/
+theorem fourPointGrid_radius_lower {r : ℝ} (hr : 0 ≤ r)
+    (h : InnerRadiusBound fourPointGrid r) : 1 ≤ r := by
+  by_contra hn
+  have hr1 : r < 1 := lt_of_not_ge hn
+  let x : ℝ := 1 + (1 - r) / 2
+  have hx1 : 1 < x := by dsimp [x]; linarith
+  have hx2 : x < 2 := by dsimp [x]; linarith
+  have hx : x ∈ convexHull ℝ fourPointGrid := by
+    have hh := (convex_convexHull ℝ fourPointGrid)
+      (subset_convexHull ℝ _ (by simp [fourPointGrid] : (1 : ℝ) ∈ fourPointGrid))
+      (subset_convexHull ℝ _ (by simp [fourPointGrid] : (2 : ℝ) ∈ fourPointGrid))
+      (show 0 ≤ 2 - x by linarith) (show 0 ≤ x - 1 by linarith)
+      (show 2 - x + (x - 1) = 1 by ring)
+    convert hh using 1
+    simp
+    ring
+  have hs : fourPointGrid ∩ Metric.closedBall x r ⊆ Set.Iic (1 : ℝ) := by
+    rintro y ⟨hy, hyr⟩
+    rw [Metric.mem_closedBall, Real.dist_eq, abs_le] at hyr
+    simp only [fourPointGrid, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    dsimp [x] at hyr
+    rcases hy with rfl | rfl | rfl | rfl <;> simp only [Set.mem_Iic] <;> linarith
+  have := convexHull_min hs (convex_Iic (1 : ℝ)) (h x hx)
+  exact (not_le_of_gt hx1) this
+
+/-- Problem 13.7, first part: the exact inner radius of the real four-point grid is one. -/
+theorem problem_13_7_line : innerRadius fourPointGrid = 1 := by
+  apply le_antisymm
+  · simpa using innerRadius_le_of_bound (by norm_num : (0 : ℝ) ≤ 1) fourPointGrid_radius_bound
+  · have hf : fourPointGrid.Finite := by simp [fourPointGrid]
+    have h := fourPointGrid_radius_lower ENNReal.toReal_nonneg (innerRadius_attained_of_finite hf)
+    have hn := (innerRadius_lt_top_of_isBounded hf.isBounded).ne
+    exact_mod_cast (ENNReal.toReal_le_toReal (by norm_num) hn).mp (by simpa using h)
+
+/-- The literal Cartesian square of the four-point grid, in the Euclidean complex plane. -/
+def fourPointSquare : Set ℂ := {z | z.re ∈ fourPointGrid ∧ z.im ∈ fourPointGrid}
+
+/-- Choose a nearest grid point and a neighboring point toward the given coordinate. -/
+theorem fourPointGrid_nearest {x : ℝ} (hx : 1 ≤ x ∧ x ≤ 4) :
+    ∃ a u t : ℝ, a ∈ fourPointGrid ∧ a + u ∈ fourPointGrid ∧
+      u ^ 2 = 1 ∧ 0 ≤ t ∧ t ≤ 1 / 2 ∧ x = a + t * u := by
+  obtain ⟨b, hb, hb1, hbx, hxb⟩ := fourPointGrid_bracket hx
+  by_cases ht : x - b ≤ 1 / 2
+  · refine ⟨b, 1, x - b, hb, hb1, by norm_num, by linarith, ht, ?_⟩
+    ring
+  · refine ⟨b + 1, -1, b + 1 - x, hb1, ?_, by norm_num, by linarith,
+      by linarith, ?_⟩
+    · simpa using hb
+    · ring
+
+/-- The complex plane uses the ordinary sum of squared coordinate differences. -/
+theorem complex_dist_sq (x y : ℂ) :
+    dist x y ^ 2 = (x.re - y.re) ^ 2 + (x.im - y.im) ^ 2 := by
+  rw [dist_eq_norm, ← Complex.normSq_eq_norm_sq]
+  simp [Complex.normSq_apply, pow_two]
+
+/-- The real/imaginary coordinate map preserves Euclidean distance exactly. -/
+theorem complex_dist_euclidean (z w : ℂ) :
+    dist z w = dist (WithLp.toLp 2 ![z.re, z.im] : EuclideanSpace ℝ (Fin 2))
+      (WithLp.toLp 2 ![w.re, w.im]) := by
+  have he := EuclideanSpace.real_norm_sq_eq
+    ((WithLp.toLp 2 ![z.re, z.im] : EuclideanSpace ℝ (Fin 2)) -
+      WithLp.toLp 2 ![w.re, w.im])
+  simp only [Fin.sum_univ_succ, Fin.isValue, Fin.succ_zero_eq_one, Finset.univ_eq_empty,
+    Finset.sum_empty, add_zero] at he
+  change ‖(WithLp.toLp 2 ![z.re, z.im] : EuclideanSpace ℝ (Fin 2)) -
+    WithLp.toLp 2 ![w.re, w.im]‖ ^ 2 =
+      (z.re - w.re) ^ 2 + (z.im - w.im) ^ 2 at he
+  rw [← dist_eq_norm] at he
+  nlinarith [complex_dist_sq z w, dist_nonneg (x := z) (y := w),
+    dist_nonneg (x := (WithLp.toLp 2 ![z.re, z.im] : EuclideanSpace ℝ (Fin 2)))
+      (y := WithLp.toLp 2 ![w.re, w.im])]
+
+/-- A nonnegative three-point combination with total weight one belongs to the convex hull. -/
+theorem triangle_mem_convexHull {S : Set ℂ} {a b c : ℂ} {s t : ℝ}
+    (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t ≤ 1) :
+    (1 - s - t) • a + s • b + t • c ∈ convexHull ℝ S := by
+  have h := (convex_convexHull ℝ S).sum_mem (t := Finset.univ)
+    (w := ![1 - s - t, s, t]) (z := ![a, b, c])
+    (by intro i _; fin_cases i <;> simp <;> linarith)
+    (by simp [Fin.sum_univ_succ])
+    (by
+      intro i _
+      fin_cases i
+      · exact subset_convexHull ℝ S ha
+      · exact subset_convexHull ℝ S hb
+      · exact subset_convexHull ℝ S hc)
+  simpa [Fin.sum_univ_succ, add_assoc] using h
+
+/-- A point in a quarter of a unit cell is a convex combination of three grid points at distance
+at most sqrt(5)/2. -/
+theorem square_corner_radius {a b u v s t : ℝ}
+    (ha : a ∈ fourPointGrid) (hau : a + u ∈ fourPointGrid)
+    (hb : b ∈ fourPointGrid) (hbv : b + v ∈ fourPointGrid)
+    (hu : u ^ 2 = 1) (hv : v ^ 2 = 1)
+    (hs : 0 ≤ s) (hs' : s ≤ 1 / 2) (ht : 0 ≤ t) (ht' : t ≤ 1 / 2) :
+    (⟨a + s * u, b + t * v⟩ : ℂ) ∈
+      convexHull ℝ (fourPointSquare ∩
+        Metric.closedBall (⟨a + s * u, b + t * v⟩ : ℂ) (Real.sqrt 5 / 2)) := by
+  let x : ℂ := ⟨a + s * u, b + t * v⟩
+  let A : ℂ := ⟨a, b⟩
+  let B : ℂ := ⟨a + u, b⟩
+  let C : ℂ := ⟨a, b + v⟩
+  have hr : 0 ≤ Real.sqrt 5 / 2 := by positivity
+  have hr2 : (Real.sqrt 5 / 2) ^ 2 = 5 / 4 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  have hss : s ^ 2 ≤ 1 / 4 := by nlinarith
+  have htt : t ^ 2 ≤ 1 / 4 := by nlinarith
+  have hs1 : (1 - s) ^ 2 ≤ 1 := by nlinarith
+  have ht1 : (1 - t) ^ 2 ≤ 1 := by nlinarith
+  have hA : A ∈ fourPointSquare ∩ Metric.closedBall x (Real.sqrt 5 / 2) := by
+    refine ⟨⟨ha, hb⟩, ?_⟩
+    rw [Metric.mem_closedBall]
+    have he : dist A x ^ 2 = s ^ 2 + t ^ 2 := by
+      rw [complex_dist_sq]
+      change (a - (a + s * u)) ^ 2 + (b - (b + t * v)) ^ 2 = _
+      calc
+        _ = s ^ 2 * u ^ 2 + t ^ 2 * v ^ 2 := by ring
+        _ = _ := by rw [hu, hv]; ring
+    nlinarith [dist_nonneg (x := A) (y := x)]
+  have hB : B ∈ fourPointSquare ∩ Metric.closedBall x (Real.sqrt 5 / 2) := by
+    refine ⟨⟨hau, hb⟩, ?_⟩
+    rw [Metric.mem_closedBall]
+    have he : dist B x ^ 2 = (1 - s) ^ 2 + t ^ 2 := by
+      rw [complex_dist_sq]
+      change (a + u - (a + s * u)) ^ 2 + (b - (b + t * v)) ^ 2 = _
+      calc
+        _ = (1 - s) ^ 2 * u ^ 2 + t ^ 2 * v ^ 2 := by ring
+        _ = _ := by rw [hu, hv]; ring
+    nlinarith [dist_nonneg (x := B) (y := x)]
+  have hC : C ∈ fourPointSquare ∩ Metric.closedBall x (Real.sqrt 5 / 2) := by
+    refine ⟨⟨ha, hbv⟩, ?_⟩
+    rw [Metric.mem_closedBall]
+    have he : dist C x ^ 2 = s ^ 2 + (1 - t) ^ 2 := by
+      rw [complex_dist_sq]
+      change (a - (a + s * u)) ^ 2 + (b + v - (b + t * v)) ^ 2 = _
+      calc
+        _ = s ^ 2 * u ^ 2 + (1 - t) ^ 2 * v ^ 2 := by ring
+        _ = _ := by rw [hu, hv]; ring
+    nlinarith [dist_nonneg (x := C) (y := x)]
+  have h := triangle_mem_convexHull hA hB hC hs ht (by linarith)
+  convert h using 1
+  apply Complex.ext <;> simp [A, B, C, Complex.add_re, Complex.add_im] <;> ring
+
+/-- The planar grid hull lies in the coordinate square from one to four. -/
+theorem fourPointSquare_hull_bounds {x : ℂ} (hx : x ∈ convexHull ℝ fourPointSquare) :
+    (1 ≤ x.re ∧ x.re ≤ 4) ∧ (1 ≤ x.im ∧ x.im ≤ 4) := by
+  have hc : Convex ℝ {z : ℂ | (1 ≤ z.re ∧ z.re ≤ 4) ∧ (1 ≤ z.im ∧ z.im ≤ 4)} := by
+    intro a ha b hb s t hs ht hst
+    simp only [Set.mem_ofPred_eq, Complex.add_re, Complex.add_im,
+      Complex.smul_re, Complex.smul_im, smul_eq_mul] at *
+    constructor <;> constructor <;> nlinarith [mul_nonneg hs (sub_nonneg.mpr ha.1.1),
+      mul_nonneg ht (sub_nonneg.mpr hb.1.1), mul_nonneg hs (sub_nonneg.mpr ha.1.2),
+      mul_nonneg ht (sub_nonneg.mpr hb.1.2), mul_nonneg hs (sub_nonneg.mpr ha.2.1),
+      mul_nonneg ht (sub_nonneg.mpr hb.2.1), mul_nonneg hs (sub_nonneg.mpr ha.2.2),
+      mul_nonneg ht (sub_nonneg.mpr hb.2.2)]
+  apply convexHull_min ?_ hc hx
+  intro z hz
+  exact ⟨fourPointGrid_hull_bounds (subset_convexHull ℝ _ hz.1),
+    fourPointGrid_hull_bounds (subset_convexHull ℝ _ hz.2)⟩
+
+/-- Nearest-corner triangles supply the planar radius certificate sqrt(5)/2. -/
+theorem fourPointSquare_radius_bound :
+    InnerRadiusBound fourPointSquare (Real.sqrt 5 / 2) := by
+  intro x hx
+  obtain ⟨hxr, hxi⟩ := fourPointSquare_hull_bounds hx
+  obtain ⟨a, u, s, ha, hau, hu, hs, hs', hxe⟩ := fourPointGrid_nearest hxr
+  obtain ⟨b, v, t, hb, hbv, hv, ht, ht', hye⟩ := fourPointGrid_nearest hxi
+  have he : x = (⟨a + s * u, b + t * v⟩ : ℂ) := Complex.ext hxe hye
+  rw [he]
+  exact square_corner_radius ha hau hb hbv hu hv hs hs' ht ht'
+
+/-- Points just above a lower-edge midpoint rule out every smaller Euclidean radius. -/
+theorem fourPointSquare_radius_lower {r : ℝ} (hr : 0 ≤ r)
+    (h : InnerRadiusBound fourPointSquare r) : Real.sqrt 5 / 2 ≤ r := by
+  by_contra hn
+  have hrlt : r < Real.sqrt 5 / 2 := lt_of_not_ge hn
+  have hsqrt := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
+  have hr2 : r ^ 2 < 5 / 4 := by nlinarith [Real.sqrt_nonneg (5 : ℝ)]
+  let δ : ℝ := (5 / 4 - r ^ 2) / 4
+  have hd : 0 < δ := by dsimp [δ]; linarith
+  have hd' : δ ≤ 1 / 2 := by dsimp [δ]; nlinarith [sq_nonneg r]
+  let x : ℂ := ⟨3 / 2, 1 + δ⟩
+  have hx : x ∈ convexHull ℝ fourPointSquare := by
+    have ht := square_corner_radius (a := 1) (b := 1) (u := 1) (v := 1)
+      (s := 1 / 2) (t := δ) (by simp [fourPointGrid]) (by norm_num [fourPointGrid])
+      (by simp [fourPointGrid]) (by norm_num [fourPointGrid]) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) hd.le hd'
+    norm_num at ht
+    exact convexHull_mono Set.inter_subset_left ht
+  have hc : Convex ℝ {z : ℂ | z.im ≤ 1} := by
+    intro a ha b hb s t hs ht hst
+    simp only [Set.mem_ofPred_eq, Complex.add_im, Complex.smul_im, smul_eq_mul] at *
+    nlinarith [mul_nonneg hs (sub_nonneg.mpr ha), mul_nonneg ht (sub_nonneg.mpr hb)]
+  have hsub : fourPointSquare ∩ Metric.closedBall x r ⊆ {z : ℂ | z.im ≤ 1} := by
+    rintro z ⟨hz, hzr⟩
+    have hreal : 1 / 4 ≤ (z.re - 3 / 2) ^ 2 := by
+      rcases hz.1 with he | he | he | he
+      all_goals rw [he]; norm_num
+    have hdist : dist z x ^ 2 ≤ r ^ 2 := by
+      rw [Metric.mem_closedBall] at hzr
+      nlinarith [dist_nonneg (x := z) (y := x)]
+    rw [complex_dist_sq] at hdist
+    change (z.re - 3 / 2) ^ 2 + (z.im - (1 + δ)) ^ 2 ≤ r ^ 2 at hdist
+    have hde : 4 * δ = 5 / 4 - r ^ 2 := by dsimp [δ]; ring
+    rcases hz.2 with he | he | he | he
+    · change z.im ≤ 1
+      rw [he]
+    all_goals rw [he] at hdist; exfalso; nlinarith [sq_nonneg δ]
+  have hh := convexHull_min hsub hc (h x hx)
+  change 1 + δ ≤ 1 at hh
+  linarith
+
+/-- The Cartesian square of the four-point grid is finite. -/
+theorem fourPointSquare_finite : fourPointSquare.Finite := by
+  have hf : fourPointGrid.Finite := by simp [fourPointGrid]
+  apply ((hf.prod hf).image (fun p : ℝ × ℝ => (⟨p.1, p.2⟩ : ℂ))).subset
+  intro z hz
+  exact ⟨(z.re, z.im), hz, rfl⟩
+
+/-- Problem 13.7, second part: the exact Euclidean inner radius is sqrt(5)/2. -/
+theorem problem_13_7_plane : innerRadius fourPointSquare = ENNReal.ofReal (Real.sqrt 5 / 2) := by
+  apply le_antisymm (innerRadius_le_of_bound (by positivity) fourPointSquare_radius_bound)
+  have h := fourPointSquare_radius_lower ENNReal.toReal_nonneg
+    (innerRadius_attained_of_finite fourPointSquare_finite)
+  have hn := (innerRadius_lt_top_of_isBounded fourPointSquare_finite.isBounded).ne
+  apply (ENNReal.toReal_le_toReal ENNReal.ofReal_ne_top hn).mp
+  simpa [ENNReal.toReal_ofReal (show 0 ≤ Real.sqrt 5 / 2 by positivity)] using h
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Optimal fixed-share income allocation
+
+Kreps I, Problem 13.4(a), p. 327. Weighted AM–GM and its equality criterion
+prove the prescribed unique maximizer. The proof includes zero weights and zero
+total income, both explicitly allowed on the rendered source page. A zero exponent
+contributes one; no positive-share restriction is imposed.
+-/
+
+namespace Kreps.Aggregation
+open scoped BigOperators
+
+/-- Problem 13.4(a): the weighted product of individual utility values at assigned incomes. -/
+noncomputable def weightedIncomeProduct {ι : Type*} [Fintype ι]
+    (α β y : ι → ℝ) : ℝ := ∏ i, (β i * y i) ^ α i
+
+/-- Normalize income allocations by their fixed-share candidate; zero weights contribute one. -/
+theorem incomeProduct_factor {ι : Type*} [Fintype ι]
+    {α β y : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hβ : ∀ i, 0 < β i)
+    (hy : ∀ i, 0 ≤ y i) (hY : 0 < Y) :
+    weightedIncomeProduct α β y = weightedIncomeProduct α β (fun i => α i * Y) *
+      ∏ i, (y i / (α i * Y)) ^ α i := by
+  unfold weightedIncomeProduct
+  rw [← Finset.prod_mul_distrib]
+  apply Finset.prod_congr rfl
+  intro i _
+  by_cases hi : α i = 0
+  · simp [hi]
+  · rw [← Real.mul_rpow (mul_nonneg (hβ i).le (mul_nonneg (hα i) hY.le))
+      (div_nonneg (hy i) (mul_nonneg (hα i) hY.le))]
+    congr 1
+    field_simp
+
+/-- At positive total income the fixed-share product is positive, including zero-share
+consumers. -/
+theorem incomeProduct_optimum_positive {ι : Type*} [Fintype ι]
+    {α β : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hβ : ∀ i, 0 < β i)
+    (hY : 0 < Y) : 0 < weightedIncomeProduct α β (fun i => α i * Y) := by
+  apply Finset.prod_pos
+  intro i _
+  by_cases hi : α i = 0
+  · simp [hi]
+  · exact Real.rpow_pos_of_pos (mul_pos (hβ i)
+      (mul_pos (lt_of_le_of_ne (hα i) (Ne.symm hi)) hY)) _
+
+/-- The weighted sum of normalized incomes is at most one; zero shares cannot increase it. -/
+theorem incomeShare_ratio_sum_le {ι : Type*} [Fintype ι]
+    {α y : ι → ℝ} {Y : ℝ} (hy : ∀ i, 0 ≤ y i)
+    (hY : 0 < Y) (hs : ∑ i, y i ≤ Y) :
+    ∑ i, α i * (y i / (α i * Y)) ≤ 1 := by
+  calc
+    _ ≤ ∑ i, y i / Y := by
+      apply Finset.sum_le_sum
+      intro i _
+      by_cases hi : α i = 0
+      · simp only [hi, zero_mul, div_zero]
+        exact div_nonneg (hy i) hY.le
+      · have he : α i * (y i / (α i * Y)) = y i / Y := by field_simp
+        exact he.le
+    _ = (∑ i, y i) / Y := (Finset.sum_div _ _ _).symm
+    _ ≤ 1 := (div_le_one hY).mpr hs
+
+/-- Weighted AM–GM bounds every feasible allocation by the fixed-share income allocation. -/
+theorem incomeProduct_max {ι : Type*} [Fintype ι]
+    {α β y : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1)
+    (hβ : ∀ i, 0 < β i) (hy : ∀ i, 0 ≤ y i) (hY : 0 < Y) (hs : ∑ i, y i ≤ Y) :
+    weightedIncomeProduct α β y ≤ weightedIncomeProduct α β (fun i => α i * Y) := by
+  have hg := Real.geom_mean_le_arith_mean_weighted Finset.univ α
+    (fun i => y i / (α i * Y)) (fun i _ => hα i) hsα
+    (fun i _ => div_nonneg (hy i) (mul_nonneg (hα i) hY.le))
+  have hle := hg.trans (incomeShare_ratio_sum_le hy hY hs)
+  rw [incomeProduct_factor hα hβ hy hY]
+  exact mul_le_of_le_one_right (incomeProduct_optimum_positive hα hβ hY).le hle
+
+/-- Equality in the income-product bound forces every income to equal its share, including zero
+shares. -/
+theorem incomeProduct_unique {ι : Type*} [Fintype ι]
+    {α β y : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1)
+    (hβ : ∀ i, 0 < β i) (hy : ∀ i, 0 ≤ y i) (hY : 0 < Y) (hs : ∑ i, y i ≤ Y)
+    (he : weightedIncomeProduct α β y = weightedIncomeProduct α β (fun i => α i * Y)) :
+    y = fun i => α i * Y := by
+  have hp := incomeProduct_optimum_positive hα hβ hY
+  rw [incomeProduct_factor hα hβ hy hY] at he
+  have hp1 : ∏ i, (y i / (α i * Y)) ^ α i = 1 := by nlinarith
+  have hg := Real.geom_mean_le_arith_mean_weighted Finset.univ α
+    (fun i => y i / (α i * Y)) (fun i _ => hα i) hsα
+    (fun i _ => div_nonneg (hy i) (mul_nonneg (hα i) hY.le))
+  have hs1 : ∑ i, α i * (y i / (α i * Y)) = 1 :=
+    le_antisymm (incomeShare_ratio_sum_le hy hY hs) (hp1 ▸ hg)
+  have hsame := (Real.geom_mean_eq_arith_mean_weighted_iff_of_nonneg' Finset.univ α
+    (fun i => y i / (α i * Y)) (fun i _ => hα i) hsα
+    (fun i _ => div_nonneg (hy i) (mul_nonneg (hα i) hY.le))).mp (hp1.trans hs1.symm)
+  have hpos : ∀ i, α i ≠ 0 → y i = α i * Y := by
+    intro i hi
+    have hh := hsame i (Finset.mem_univ _) hi
+    rw [hs1] at hh
+    exact (div_eq_one_iff_eq (mul_ne_zero hi hY.ne')).mp hh
+  have hle : ∀ i, α i * Y ≤ y i := by
+    intro i
+    by_cases hi : α i = 0
+    · simpa [hi] using hy i
+    · exact (hpos i hi).ge
+  have hsum : ∑ i, α i * Y = ∑ i, y i := by
+    apply le_antisymm (Finset.sum_le_sum (fun i _ => hle i))
+    simpa [← Finset.sum_mul, hsα] using hs
+  funext i
+  exact ((Finset.sum_eq_sum_iff_of_le (fun j _ => hle j)).mp hsum i (Finset.mem_univ _)).symm
+
+/-- Nonnegative individual incomes with total expenditure at most the available income. -/
+def IncomeAllocations {ι : Type*} [Fintype ι] (Y : ℝ) : Set (ι → ℝ) :=
+  {y | (∀ i, 0 ≤ y i) ∧ ∑ i, y i ≤ Y}
+
+/-- Nonnegative shares summing to one give a feasible income allocation. -/
+theorem incomeShares_feasible {ι : Type*} [Fintype ι]
+    {α : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hY : 0 ≤ Y) :
+    (fun i => α i * Y) ∈ IncomeAllocations Y := by
+  refine ⟨fun i => mul_nonneg (hα i) hY, ?_⟩
+  rw [← Finset.sum_mul, hsα, one_mul]
+
+/-- At zero total income the only feasible income allocation is zero. -/
+theorem zero_income_allocation {ι : Type*} [Fintype ι] {y : ι → ℝ}
+    (hy : y ∈ IncomeAllocations 0) : y = 0 := by
+  funext i
+  have h := Finset.single_le_sum (fun j _ => hy.1 j) (Finset.mem_univ i)
+  exact le_antisymm (h.trans hy.2) (hy.1 i)
+
+/-- Problem 13.4(a), p. 327: the unique maximizer is the fixed-share allocation, even at zero
+income. -/
+theorem problem_13_4a {ι : Type*} [Fintype ι]
+    {α β y : ι → ℝ} {Y : ℝ} (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1)
+    (hβ : ∀ i, 0 < β i) (hY : 0 ≤ Y) :
+    (y ∈ IncomeAllocations Y ∧
+      ∀ z ∈ IncomeAllocations Y, weightedIncomeProduct α β z ≤ weightedIncomeProduct α β y) ↔
+      y = fun i => α i * Y := by
+  have hf := incomeShares_feasible hα hsα hY
+  by_cases hY0 : Y = 0
+  · subst Y
+    simp only [mul_zero]
+    constructor
+    · exact fun h => zero_income_allocation h.1
+    · intro he
+      subst y
+      refine ⟨by simpa only [mul_zero] using hf, fun z hz => ?_⟩
+      rw [zero_income_allocation hz]
+      exact le_rfl
+  have hYp : 0 < Y := lt_of_le_of_ne hY (Ne.symm hY0)
+  constructor
+  · rintro ⟨hy, hm⟩
+    exact incomeProduct_unique hα hsα hβ hy.1 hYp hy.2
+      (le_antisymm (incomeProduct_max hα hsα hβ hy.1 hYp hy.2) (hm _ hf))
+  · rintro rfl
+    exact ⟨hf, fun z hz => incomeProduct_max hα hsα hβ hz.1 hYp hz.2⟩
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Eisenberg–Chipman–Moore aggregation
+
+Kreps I, Proposition 13.3, p. 314, and Problem 13.4(b–e), pp. 327–328.
+Representative utility is the book's maximum of weighted products over feasible
+allocations. Compactness and continuity prove attainment. Unit-income demand,
+homogeneous utility and the optimal income shares give the representative demand
+conclusion. All nonnegative incomes and shares, boundary bundles and nonunique
+individual demands are included. The final wrapper uses the original preference
+assumptions and the specified continuous degree-one utility representations.
+Homotheticity of the constructed representative preferences is also proved.
+
+The definitions of consumption, scaling, budget sets, preferences and Marshallian
+demand are the existing attributed foundations imported through `Antonelli`.
+-/
+
+namespace Kreps.Aggregation
+open Consumer
+open scoped NNReal Pointwise
+
+/-- Proposition 13.3: nonnegative individual bundles whose sum is bounded by the aggregate
+bundle. -/
+def allocationBundles {ι : Type*} [Fintype ι] {k : ℕ} (x : NonnegativeOrthant k) :
+    Set (ι → NonnegativeOrthant k) := {a | ∑ i, (a i).val ≤ x.val}
+
+/-- The coordinatewise sum of a finite family of nonnegative consumption bundles. -/
+def aggregateBundle {ι : Type*} [Fintype ι] {k : ℕ} (a : ι → NonnegativeOrthant k) :
+    NonnegativeOrthant k := ⟨∑ i, (a i).val, Finset.sum_nonneg (fun i _ => (a i).property)⟩
+
+/-- The book's weighted product of individual utilities at a feasible allocation. -/
+noncomputable def allocationProduct {ι : Type*} [Fintype ι] {k : ℕ}
+    (α : ι → ℝ) (u : ι → NonnegativeOrthant k → ℝ) (a : ι → NonnegativeOrthant k) : ℝ :=
+  ∏ i, (u i (a i)) ^ α i
+
+/-- Proposition 13.3, p. 314: the supremum of weighted utility products over feasible
+allocations. Attainment is proved below. -/
+noncomputable def representativeUtility {ι : Type*} [Fintype ι] {k : ℕ}
+    (α : ι → ℝ) (u : ι → NonnegativeOrthant k → ℝ) (x : NonnegativeOrthant k) : ℝ :=
+  sSup (allocationProduct α u '' allocationBundles x)
+
+/-- Aggregate expenditure equals the sum of expenditures on individual bundles. -/
+theorem allocation_expenditure_sum {ι : Type*} [Fintype ι] {k : ℕ}
+    (p : PositivePrices k) (a : ι → NonnegativeOrthant k) :
+    Expenditure p (aggregateBundle a) = ∑ i, Expenditure p (a i) := by
+  simp only [Expenditure, aggregateBundle, Finset.sum_apply, Finset.mul_sum]
+  exact Finset.sum_comm
+
+/-- A feasible allocation spends no more than the resource bundle at positive prices. -/
+theorem allocation_expenditure_le {ι : Type*} [Fintype ι] {k : ℕ}
+    (p : PositivePrices k) {x : NonnegativeOrthant k} {a : ι → NonnegativeOrthant k}
+    (ha : a ∈ allocationBundles x) : ∑ i, Expenditure p (a i) ≤ Expenditure p x := by
+  rw [← allocation_expenditure_sum]
+  apply Finset.sum_le_sum
+  intro j _
+  exact mul_le_mul_of_nonneg_left (ha j) (p.property j).le
+
+/-- Giving every consumer zero is a feasible allocation of every nonnegative resource bundle. -/
+theorem allocationBundles_nonempty {ι : Type*} [Fintype ι] {k : ℕ}
+    (x : NonnegativeOrthant k) : (allocationBundles (ι := ι) x).Nonempty := by
+  refine ⟨fun _ => ZeroBundle k, ?_⟩
+  simpa only [allocationBundles, Set.mem_ofPred_eq, ZeroBundle, Finset.sum_const_zero]
+    using x.property
+
+/-- The allocation set is closed and lies in a finite product of compact individual budget sets. -/
+theorem allocationBundles_compact {ι : Type*} [Fintype ι] {k : ℕ}
+    (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    IsCompact (allocationBundles (ι := ι) x) := by
+  have hc : IsClosed (allocationBundles (ι := ι) x) := by
+    change IsClosed {a : ι → NonnegativeOrthant k | ∀ j, (∑ i, (a i).val) j ≤ x.val j}
+    simp only [Finset.sum_apply]
+    have h := isClosed_iInter (fun j : Fin k => isClosed_le
+      (show Continuous (fun a : ι → NonnegativeOrthant k => ∑ i, (a i).val j) by
+        apply continuous_finsetSum
+        intro i _
+        exact (continuous_apply j).comp (continuous_subtype_val.comp (continuous_apply i)))
+      (continuous_const : Continuous (fun _ : ι → NonnegativeOrthant k => x.val j)))
+    convert h using 1
+    ext a
+    simp
+  let e : ℝ≥0 := ⟨Expenditure p x, expenditure_nonneg p x⟩
+  apply (isCompact_pi_infinite (fun _ : ι => budgetSet_isCompact p e)).of_isClosed_subset hc
+  intro a ha i
+  exact (Finset.single_le_sum (fun j _ => expenditure_nonneg p (a j))
+    (Finset.mem_univ i)).trans (allocation_expenditure_le p ha)
+
+/-- Continuous individual utility and nonnegative weights make the allocation objective
+continuous, also at zero utility. -/
+theorem allocationProduct_continuous {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ} (hα : ∀ i, 0 ≤ α i)
+    (hu : ∀ i, Continuous (u i)) : Continuous (allocationProduct α u) := by
+  apply continuous_finsetProd
+  intro i _
+  exact ((hu i).comp (continuous_apply i)).rpow_const (fun _ => Or.inr (hα i))
+
+/-- The representative utility is an actual attained maximum, derived from compactness and
+continuity. -/
+theorem representativeUtility_attained {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ} (hα : ∀ i, 0 ≤ α i)
+    (hu : ∀ i, Continuous (u i)) (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    ∃ a ∈ allocationBundles x, representativeUtility α u x = allocationProduct α u a ∧
+      ∀ b ∈ allocationBundles x, allocationProduct α u b ≤ allocationProduct α u a := by
+  obtain ⟨a, ha, hm⟩ := (allocationBundles_compact p x).exists_isMaxOn
+    (allocationBundles_nonempty x) (allocationProduct_continuous hα hu).continuousOn
+  refine ⟨a, ha, ?_, hm⟩
+  apply IsGreatest.csSup_eq
+  exact ⟨⟨a, ha, rfl⟩, by rintro _ ⟨b, hb, rfl⟩; exact hm hb⟩
+
+/-- Every feasible allocation supplies a lower bound for representative utility. -/
+theorem allocationProduct_le_representative {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ} (hα : ∀ i, 0 ≤ α i)
+    (hu : ∀ i, Continuous (u i)) (p : PositivePrices k) {x : NonnegativeOrthant k}
+    {a : ι → NonnegativeOrthant k} (ha : a ∈ allocationBundles x) :
+    allocationProduct α u a ≤ representativeUtility α u x := by
+  obtain ⟨b, hb, he, hm⟩ := representativeUtility_attained hα hu p x
+  rw [he]
+  exact hm a ha
+
+/-- Problem 13.4(b): scaling a unit-income demand gives demand and its linear utility value at
+every nonnegative income. -/
+theorem problem_13_4b {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x)
+    {p : PositivePrices k} {x : NonnegativeOrthant k} (hx : x ∈ MarshallianDemand u p 1)
+    (Y : ℝ≥0) : ScaleBundle Y x ∈ MarshallianDemand u p Y ∧
+      u (ScaleBundle Y x) = (Y : ℝ) * u x := by
+  refine ⟨?_, hu Y x⟩
+  simpa only [div_one, MarshallianDemand] using problem_3_10b (homothetic_of_homogeneous hu) p 1 Y
+    (by norm_num) hx
+
+/-- Unit-income demand bounds utility at any bundle by its expenditure times unit-income value. -/
+theorem homogeneous_utility_bound {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x)
+    {p : PositivePrices k} {x : NonnegativeOrthant k} (hx : x ∈ MarshallianDemand u p 1)
+    (z : NonnegativeOrthant k) : u z ≤ u x * Expenditure p z := by
+  let e : ℝ≥0 := ⟨Expenditure p z, expenditure_nonneg p z⟩
+  have hm := (problem_13_4b hu hx e).1.2 z (by
+    change Expenditure p z ≤ Expenditure p z
+    exact le_rfl)
+  change u z ≤ u (ScaleBundle e x) at hm
+  rw [hu] at hm
+  change u z ≤ Expenditure p z * u x at hm
+  linarith
+
+/-- A strictly preferred nonzero-utility bundle forces every unit-income demand to have positive
+utility. -/
+theorem unit_demand_utility_positive {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x)
+    (hn : ∃ z, 0 < u z) {p : PositivePrices k} {x : NonnegativeOrthant k}
+    (hx : x ∈ MarshallianDemand u p 1) : 0 < u x := by
+  obtain ⟨z, hz⟩ := hn
+  have h := homogeneous_utility_bound hu hx z
+  by_contra hb
+  have hb' : u x ≤ 0 := le_of_not_gt hb
+  have := mul_nonpos_of_nonpos_of_nonneg hb' (expenditure_nonneg p z)
+  linarith
+
+/-- Every demand at a given income has the same linearly scaled unit-income value, without
+unique demand. -/
+theorem homogeneous_demand_value {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x)
+    {p : PositivePrices k} {x : NonnegativeOrthant k} (hx : x ∈ MarshallianDemand u p 1)
+    {Y : ℝ≥0} {z : NonnegativeOrthant k} (hz : z ∈ MarshallianDemand u p Y) :
+    u z = u x * (Y : ℝ) := by
+  have hs := (problem_13_4b hu hx Y).1
+  have he : u z = u (ScaleBundle Y x) := le_antisymm (hs.2 z hz.1) (hz.2 _ hs.1)
+  rw [he, hu, mul_comm]
+
+/-- Replacing each allocation by its individual expenditure-optimal value weakly increases its
+utility product. -/
+theorem allocationProduct_bound {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hn : ∀ i x, 0 ≤ u i x)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    {p : PositivePrices k} {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ MarshallianDemand (u i) p 1)
+    (a : ι → NonnegativeOrthant k) :
+    allocationProduct α u a ≤ weightedIncomeProduct α (fun i => u i (xhat i))
+      (fun i => Expenditure p (a i)) := by
+  apply Finset.prod_le_prod₀
+  · intro i _
+    exact Real.rpow_nonneg (hn i (a i)) _
+  · intro i _
+    exact Real.rpow_le_rpow (hn i (a i))
+      (homogeneous_utility_bound (hh i) (hxhat i) (a i)) (hα i)
+
+/-- Every aggregate budget-feasible bundle has representative utility bounded by the optimal
+fixed-share product. -/
+theorem representativeUtility_bound {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i x, 0 ≤ u i x) (hpos : ∀ i, ∃ z, 0 < u i z)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    {p : PositivePrices k} {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ MarshallianDemand (u i) p 1)
+    {Y : ℝ≥0} {x : NonnegativeOrthant k} (hx : x ∈ BudgetSet p Y) :
+    representativeUtility α u x ≤
+      weightedIncomeProduct α (fun i => u i (xhat i)) (fun i => α i * (Y : ℝ)) := by
+  obtain ⟨a, ha, he, _⟩ := representativeUtility_attained hα hu p x
+  rw [he]
+  apply (allocationProduct_bound hα hn hh hxhat a).trans
+  have hβ : ∀ i, 0 < u i (xhat i) :=
+    fun i => unit_demand_utility_positive (hh i) (hpos i) (hxhat i)
+  have hm := ((problem_13_4a hα hsα hβ Y.property).mpr rfl).2
+  exact hm _ ⟨fun i => expenditure_nonneg p (a i),
+    (allocation_expenditure_le p ha).trans hx⟩
+
+/-- Problem 13.4(c): an attained allocation is weakly improved by unit-income demands scaled to
+its individual expenditures. -/
+theorem problem_13_4c {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hu : ∀ i, Continuous (u i)) (hn : ∀ i x, 0 ≤ u i x)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    {p : PositivePrices k} {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ MarshallianDemand (u i) p 1)
+    (x : NonnegativeOrthant k) : ∃ a ∈ allocationBundles x,
+      representativeUtility α u x = allocationProduct α u a ∧
+      representativeUtility α u x ≤
+        allocationProduct α u (fun i => ScaleBundle
+          (⟨Expenditure p (a i), expenditure_nonneg p (a i)⟩ : ℝ≥0) (xhat i)) := by
+  obtain ⟨a, ha, he, _⟩ := representativeUtility_attained hα hu p x
+  refine ⟨a, ha, he, ?_⟩
+  rw [he]
+  apply (allocationProduct_bound hα hn hh hxhat a).trans_eq
+  change weightedIncomeProduct α (fun i => u i (xhat i)) (fun i => Expenditure p (a i)) =
+    ∏ i, (u i (ScaleBundle (⟨Expenditure p (a i), expenditure_nonneg p (a i)⟩ : ℝ≥0)
+      (xhat i))) ^ α i
+  unfold weightedIncomeProduct
+  apply Finset.prod_congr rfl
+  intro i _
+  change (u i (xhat i) * Expenditure p (a i)) ^ α i =
+    (u i (ScaleBundle (⟨Expenditure p (a i), expenditure_nonneg p (a i)⟩ : ℝ≥0)
+      (xhat i))) ^ α i
+  apply congrArg (fun r : ℝ => r ^ α i)
+  calc
+    u i (xhat i) * Expenditure p (a i) = Expenditure p (a i) * u i (xhat i) := mul_comm _ _
+    _ = _ := (hh i (⟨Expenditure p (a i), expenditure_nonneg p (a i)⟩ : ℝ≥0) (xhat i)).symm
+
+/-- The prescribed scaled unit-income allocation gives a lower bound for the utility of its
+aggregate. -/
+theorem scaledAllocation_le_representative {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hu : ∀ i, Continuous (u i)) (p : PositivePrices k)
+    (Y : ℝ≥0) (xhat : ι → NonnegativeOrthant k) :
+    allocationProduct α u (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i)) ≤
+      representativeUtility α u
+        (aggregateBundle (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i))) := by
+  apply allocationProduct_le_representative hα hu p
+  change (∑ i, (ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i)).val) ≤
+    ∑ i, (ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i)).val
+  exact le_rfl
+
+/-- Proposition 13.3, p. 314: fixed-share demands aggregate to demand for the constructed
+representative utility, from primitive utility assumptions. -/
+theorem proposition_13_3 {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i x, 0 ≤ u i x) (hpos : ∀ i, ∃ z, 0 < u i z)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    (p : PositivePrices k) (Y : ℝ≥0) {d : ι → NonnegativeOrthant k}
+    (hd : ∀ i, d i ∈ MarshallianDemand (u i) p (⟨α i, hα i⟩ * Y)) :
+    aggregateBundle d ∈ MarshallianDemand (representativeUtility α u) p Y := by
+  choose xhat hxhat using fun i => proposition_3_1b (hu i) p 1
+  have hfeas : aggregateBundle d ∈ BudgetSet p Y := by
+    change Expenditure p (aggregateBundle d) ≤ (Y : ℝ)
+    rw [allocation_expenditure_sum]
+    calc
+      _ ≤ ∑ i, α i * (Y : ℝ) := Finset.sum_le_sum (fun i _ => (hd i).1)
+      _ = (Y : ℝ) := by rw [← Finset.sum_mul, hsα, one_mul]
+  refine ⟨hfeas, fun x hx => ?_⟩
+  apply (representativeUtility_bound hα hsα hu hn hpos hh hxhat hx).trans
+  have he : weightedIncomeProduct α (fun i => u i (xhat i)) (fun i => α i * (Y : ℝ)) =
+      allocationProduct α u d := by
+    apply Finset.prod_congr rfl
+    intro i _
+    rw [homogeneous_demand_value (hh i) (hxhat i) (hd i)]
+    rfl
+  rw [he]
+  exact allocationProduct_le_representative hα hu p (show d ∈ allocationBundles
+    (aggregateBundle d) from (by change (∑ i, (d i).val) ≤ ∑ i, (d i).val; exact le_rfl))
+
+/-- Problem 13.4(b): the entire ambient demand correspondence scales from unit income, including
+the zero-income endpoint. -/
+theorem problem_13_4b_correspondence {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : Continuous u) (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x)
+    (p : PositivePrices k) (Y : ℝ≥0) :
+    ambientDemand u p Y = (Y : ℝ) • ambientDemand u p 1 :=
+  ambientDemand_income_scale hc (homothetic_of_homogeneous hu) p Y
+
+/-- The aggregate of share-scaled unit-income budget-feasible bundles fits the aggregate budget. -/
+theorem scaledAggregate_feasible {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1)
+    {p : PositivePrices k} (Y : ℝ≥0) {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ BudgetSet p 1) :
+    aggregateBundle (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i)) ∈ BudgetSet p Y := by
+  change Expenditure p _ ≤ (Y : ℝ)
+  rw [allocation_expenditure_sum]
+  calc
+    _ ≤ ∑ i, α i * (Y : ℝ) := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [expenditure_scaleBundle]
+      exact mul_le_of_le_one_right (mul_nonneg (hα i) Y.property) (hxhat i)
+    _ = _ := by rw [← Finset.sum_mul, hsα, one_mul]
+
+/-- Problem 13.4(d): compare the prescribed product, the utility of its aggregate, and the
+utility of any representative maximizer. -/
+theorem problem_13_4d {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    {p : PositivePrices k} {Y : ℝ≥0} {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ BudgetSet p 1) {x0 : NonnegativeOrthant k}
+    (hx0 : x0 ∈ MarshallianDemand (representativeUtility α u) p Y) :
+    representativeUtility α u
+        (aggregateBundle (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i))) ≤
+      representativeUtility α u x0 ∧
+    allocationProduct α u (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i)) ≤
+      representativeUtility α u
+        (aggregateBundle (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i))) :=
+  ⟨hx0.2 _ (scaledAggregate_feasible hα hsα Y hxhat),
+    scaledAllocation_le_representative hα hu p Y xhat⟩
+
+/-- Problem 13.4(e): the prescribed aggregate reaches the same representative utility as any
+maximizing bundle. -/
+theorem problem_13_4e {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i x, 0 ≤ u i x) (hpos : ∀ i, ∃ z, 0 < u i z)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    {p : PositivePrices k} (Y : ℝ≥0) {xhat : ι → NonnegativeOrthant k}
+    (hxhat : ∀ i, xhat i ∈ MarshallianDemand (u i) p 1) {x0 : NonnegativeOrthant k}
+    (hx0 : x0 ∈ MarshallianDemand (representativeUtility α u) p Y) :
+    representativeUtility α u x0 = representativeUtility α u
+      (aggregateBundle (fun i => ScaleBundle (⟨α i, hα i⟩ * Y) (xhat i))) := by
+  have hd := proposition_13_3 hα hsα hu hn hpos hh p Y
+    (fun i => (problem_13_4b (hh i) (hxhat i) (⟨α i, hα i⟩ * Y)).1)
+  exact le_antisymm (hd.2 x0 hx0.1) (hx0.2 _ hd.1)
+
+/-- Degree-one individual utilities and weights summing to one make the allocation product
+degree-one homogeneous. -/
+theorem allocationProduct_scale {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hn : ∀ i x, 0 ≤ u i x)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    (c : ℝ≥0) (a : ι → NonnegativeOrthant k) :
+    allocationProduct α u (fun i => ScaleBundle c (a i)) = (c : ℝ) * allocationProduct α u a := by
+  unfold allocationProduct
+  have hterm : ∀ i, (u i (ScaleBundle c (a i))) ^ α i =
+      (c : ℝ) ^ α i * (u i (a i)) ^ α i := by
+    intro i
+    rw [hh]
+    exact Real.mul_rpow (x := (c : ℝ)) c.property (hn i (a i))
+  simp only [hterm]
+  rw [Finset.prod_mul_distrib]
+  have hp : ∏ i, (c : ℝ) ^ α i = (c : ℝ) := by
+    calc
+      _ = (c : ℝ) ^ (∑ i, α i) :=
+        (Real.rpow_sum_of_nonneg (a := (c : ℝ)) c.property (fun i _ => hα i)).symm
+      _ = _ := by rw [hsα, Real.rpow_one]
+  exact congrArg (fun r : ℝ => r * ∏ i, (u i (a i)) ^ α i) hp
+
+/-- Scaling all individual bundles and aggregate resources by the same nonnegative scalar
+preserves feasibility. -/
+theorem allocation_scale_feasible {ι : Type*} [Fintype ι] {k : ℕ}
+    {x : NonnegativeOrthant k} {a : ι → NonnegativeOrthant k}
+    (ha : a ∈ allocationBundles x) (c : ℝ≥0) :
+    (fun i => ScaleBundle c (a i)) ∈ allocationBundles (ScaleBundle c x) := by
+  intro j
+  change (∑ i, (ScaleBundle c (a i)).val) j ≤ (c : ℝ) * x.val j
+  simp only [Finset.sum_apply, ScaleBundle, ← Finset.mul_sum]
+  exact mul_le_mul_of_nonneg_left (by simpa only [Finset.sum_apply] using ha j) c.property
+
+/-- The constructed representative utility is degree-one homogeneous at every positive scale. -/
+theorem representativeUtility_scale_pos {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i x, 0 ≤ u i x)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    (p : PositivePrices k) (x : NonnegativeOrthant k) {c : ℝ≥0} (hc : 0 < c) :
+    representativeUtility α u (ScaleBundle c x) = (c : ℝ) * representativeUtility α u x := by
+  obtain ⟨a, ha, he, _⟩ := representativeUtility_attained hα hu p x
+  obtain ⟨b, hb, hf, _⟩ := representativeUtility_attained hα hu p (ScaleBundle c x)
+  apply le_antisymm
+  · have hbinv := allocation_scale_feasible hb c⁻¹
+    rw [scaleBundle_inv hc.ne'] at hbinv
+    have hle := allocationProduct_le_representative hα hu p hbinv
+    have hscaled := mul_le_mul_of_nonneg_left hle c.property
+    have hscale := allocationProduct_scale hα hsα hn hh c (fun i => ScaleBundle c⁻¹ (b i))
+    have hid : (fun i => ScaleBundle c (ScaleBundle c⁻¹ (b i))) = b := by
+      funext i
+      rw [← scaleBundle_mul, mul_inv_cancel₀ hc.ne', scaleBundle_one]
+    rw [hid] at hscale
+    exact hf.trans_le (hscale.trans_le hscaled)
+  · rw [he, ← allocationProduct_scale hα hsα hn hh]
+    exact allocationProduct_le_representative hα hu p (allocation_scale_feasible ha c)
+
+/-- The unnumbered consequence on p. 314: the constructed representative preferences are
+homothetic, including zero scaling. -/
+theorem representativeUtility_homothetic {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i x, 0 ≤ u i x)
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    (p : PositivePrices k) : HomotheticPreference (UtilityPref (representativeUtility α u)) := by
+  intro x z c hxz
+  change representativeUtility α u (ScaleBundle c z) ≤ representativeUtility α u (ScaleBundle c x)
+  by_cases hc : c = 0
+  · subst c
+    simp only [scaleBundle_zero_scalar, le_refl]
+  · rw [representativeUtility_scale_pos hα hsα hu hn hh p z (pos_iff_ne_zero.mpr hc),
+      representativeUtility_scale_pos hα hsα hu hn hh p x (pos_iff_ne_zero.mpr hc)]
+    exact mul_le_mul_of_nonneg_left hxz c.property
+
+/-- A degree-one homogeneous utility is zero at the origin. -/
+theorem homogeneous_utility_zero {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hh : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x) : u (ZeroBundle k) = 0 := by
+  have h := hh 0 (ZeroBundle k)
+  simpa only [scaleBundle_zero_scalar, NNReal.coe_zero, zero_mul] using h
+
+/-- Proposition 13.3 with the book's original preference assumptions: every bundle is weakly
+above zero and some bundle is strictly above zero. -/
+theorem proposition_13_3_preferences {ι : Type*} [Fintype ι] {k : ℕ}
+    {α : ι → ℝ} {u : ι → NonnegativeOrthant k → ℝ}
+    {r : ι → NonnegativeOrthant k → NonnegativeOrthant k → Prop}
+    (hα : ∀ i, 0 ≤ α i) (hsα : ∑ i, α i = 1) (hu : ∀ i, Continuous (u i))
+    (hr : ∀ i, Represents (u i) (r i)) (hzero : ∀ i x, r i x (ZeroBundle k))
+    (hstrict : ∀ i, ∃ z, Strict (r i) z (ZeroBundle k))
+    (hh : ∀ i a x, u i (ScaleBundle a x) = (a : ℝ) * u i x)
+    (p : PositivePrices k) (Y : ℝ≥0) {d : ι → NonnegativeOrthant k}
+    (hd : ∀ i, d i ∈ PrefChoice (r i) (BudgetSet p (⟨α i, hα i⟩ * Y))) :
+    aggregateBundle d ∈ MarshallianDemand (representativeUtility α u) p Y := by
+  have hz : ∀ i, u i (ZeroBundle k) = 0 := fun i => homogeneous_utility_zero (hh i)
+  have hn : ∀ i x, 0 ≤ u i x := by
+    intro i x
+    have h := (hr i x (ZeroBundle k)).mp (hzero i x)
+    rwa [hz i] at h
+  have hp : ∀ i, ∃ z, 0 < u i z := by
+    intro i
+    obtain ⟨z, hweak, hnot⟩ := hstrict i
+    refine ⟨z, ?_⟩
+    have h := not_le.mp (fun h => hnot ((hr i (ZeroBundle k) z).mpr h))
+    rwa [hz i] at h
+  apply proposition_13_3 hα hsα hu hn hp hh p Y
+  intro i
+  exact ⟨(hd i).1, fun z hz => (hr i (d i) z).mp ((hd i).2 z hz)⟩
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Comparative statics with endowment income
+
+Kreps I, the paragraph after Proposition 13.4, p. 315. At a fixed endowment,
+indirect utility is quasiconvex in positive prices. At fixed prices it is
+nondecreasing in endowment, and strictly increasing under local insatiability.
+The separate `EndowmentPriceCounterexample` disproves the paragraph's claimed
+price antitonicity. These proofs use the actual CP-E value and demand definitions.
+-/
+
+namespace Kreps.Aggregation
+open Consumer
+
+/-- Increasing the value of the endowment expands the budget and weakly increases indirect
+utility. -/
+theorem endowmentValue_mono_wealth {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p : PositivePrices k) {e f : NonnegativeOrthant k}
+    (hef : Expenditure p e ≤ Expenditure p f) : EndowmentValue u p e ≤ EndowmentValue u p f := by
+  obtain ⟨x, hx⟩ := proposition_13_4_a hu p e
+  obtain ⟨z, hz⟩ := proposition_13_4_a hu p f
+  change IndirectUtility u p _ ≤ IndirectUtility u p _
+  rw [indirectUtility_eq_of_mem hx, indirectUtility_eq_of_mem hz]
+  exact hz.2 x (hx.1.trans hef)
+
+/-- The p. 315 claim: indirect utility is nondecreasing in the endowment at fixed positive
+prices. -/
+theorem endowmentValue_monotone {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p : PositivePrices k) : Monotone (EndowmentValue u p) := by
+  intro e f hef
+  apply endowmentValue_mono_wealth hu p
+  exact Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left (hef j) (p.property j).le)
+
+/-- With continuous locally insatiable utility, a strict increase in endowment wealth strictly
+raises value. -/
+theorem endowmentValue_strict_wealth {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (hl : LocallyInsatiable (UtilityPref u)) (p : PositivePrices k)
+    {e f : NonnegativeOrthant k} (hef : Expenditure p e < Expenditure p f) :
+    EndowmentValue u p e < EndowmentValue u p f := by
+  obtain ⟨x, hx⟩ := proposition_13_4_a hu p e
+  obtain ⟨z, hz⟩ := proposition_13_4_a hu p f
+  change IndirectUtility u p _ < IndirectUtility u p _
+  rw [indirectUtility_eq_of_mem hx, indirectUtility_eq_of_mem hz]
+  by_contra hb
+  have hbad : u z ≤ u x := le_of_not_gt hb
+  have hxnew : x ∈ MarshallianDemand u p (endowmentWealth p f) :=
+    ⟨hx.1.trans hef.le, fun y hy => (hz.2 y hy).trans hbad⟩
+  have hspent := preferenceChoice_exhausts_budget hl p (endowmentWealth p f) hxnew
+  change Expenditure p x = Expenditure p f at hspent
+  have hslack : Expenditure p x < Expenditure p f := hx.1.trans_lt hef
+  linarith
+
+/-- The p. 315 strict version: a componentwise larger, distinct endowment strictly raises value
+under local insatiability. -/
+theorem endowmentValue_strictMono {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (hl : LocallyInsatiable (UtilityPref u)) (p : PositivePrices k) :
+    StrictMono (EndowmentValue u p) := by
+  intro e f hef
+  apply endowmentValue_strict_wealth hu hl p
+  apply Finset.sum_lt_sum (fun j _ => mul_le_mul_of_nonneg_left (hef.le j) (p.property j).le)
+  have hne : e.val ≠ f.val := fun h => hef.ne (Subtype.ext h)
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hne
+  exact ⟨j, Finset.mem_univ _, mul_lt_mul_of_pos_left
+    (lt_of_le_of_ne (hef.le j) hj) (p.property j)⟩
+
+/-- A convex combination of strictly positive prices remains a strictly positive price vector. -/
+def mixPositivePrices {k : ℕ} (p q : PositivePrices k) (a : ℝ) (ha : a ∈ Set.Icc 0 1) :
+    PositivePrices k := ⟨a • p.val + (1 - a) • q.val, by
+  intro j
+  change 0 < a * p.val j + (1 - a) * q.val j
+  by_cases h0 : a = 0
+  · simpa [h0] using q.property j
+  · exact add_pos_of_pos_of_nonneg (mul_pos (lt_of_le_of_ne ha.1 (Ne.symm h0)) (p.property j))
+      (mul_nonneg (sub_nonneg.mpr ha.2) (q.property j).le)⟩
+
+/-- Expenditure is linear in a convex combination of prices. -/
+theorem expenditure_mix_prices {k : ℕ} (p q : PositivePrices k)
+    (a : ℝ) (ha : a ∈ Set.Icc 0 1) (x : NonnegativeOrthant k) :
+    Expenditure (mixPositivePrices p q a ha) x =
+      a * Expenditure p x + (1 - a) * Expenditure q x := by
+  simp only [Expenditure, mixPositivePrices, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- Every bundle affordable at mixed prices is affordable at at least one original price vector,
+with the same endowment. -/
+theorem mixed_endowment_budget_subset_union {k : ℕ} (p q : PositivePrices k)
+    (a : ℝ) (ha : a ∈ Set.Icc 0 1) (e : NonnegativeOrthant k) :
+    BudgetSet (mixPositivePrices p q a ha) (endowmentWealth (mixPositivePrices p q a ha) e) ⊆
+      BudgetSet p (endowmentWealth p e) ∪ BudgetSet q (endowmentWealth q e) := by
+  intro x hx
+  change Expenditure (mixPositivePrices p q a ha) x ≤
+    Expenditure (mixPositivePrices p q a ha) e at hx
+  rw [expenditure_mix_prices, expenditure_mix_prices] at hx
+  by_cases hp : Expenditure p x ≤ Expenditure p e
+  · exact Or.inl hp
+  · apply Or.inr
+    change Expenditure q x ≤ Expenditure q e
+    by_contra hq
+    have hp' : 0 < Expenditure p x - Expenditure p e := sub_pos.mpr (lt_of_not_ge hp)
+    have hq' : 0 < Expenditure q x - Expenditure q e := sub_pos.mpr (lt_of_not_ge hq)
+    by_cases h0 : a = 0
+    · subst a
+      simp only [zero_mul, sub_zero, one_mul] at hx
+      linarith
+    · have hpos := mul_pos (lt_of_le_of_ne ha.1 (Ne.symm h0)) hp'
+      have hnon := mul_nonneg (sub_nonneg.mpr ha.2) hq'.le
+      nlinarith
+
+/-- The p. 315 quasiconvexity claim: value at mixed prices is bounded by the maximum of the two
+original values. -/
+theorem endowmentValue_quasiconvex_prices {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p q : PositivePrices k) (a : ℝ) (ha : a ∈ Set.Icc 0 1)
+    (e : NonnegativeOrthant k) :
+    EndowmentValue u (mixPositivePrices p q a ha) e ≤
+      max (EndowmentValue u p e) (EndowmentValue u q e) := by
+  obtain ⟨x, hx⟩ := proposition_13_4_a hu (mixPositivePrices p q a ha) e
+  obtain ⟨y, hy⟩ := proposition_13_4_a hu p e
+  obtain ⟨z, hz⟩ := proposition_13_4_a hu q e
+  change IndirectUtility u _ _ ≤ max (IndirectUtility u _ _) (IndirectUtility u _ _)
+  rw [indirectUtility_eq_of_mem hx, indirectUtility_eq_of_mem hy, indirectUtility_eq_of_mem hz]
+  rcases mixed_endowment_budget_subset_union p q a ha e hx.1 with h | h
+  · exact (hy.2 x h).trans (le_max_left _ _)
+  · exact (hz.2 x h).trans (le_max_right _ _)
+
+end Kreps.Aggregation
+
 set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt_at
@@ -13646,3 +14687,68 @@ set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.debreu_component_other_negative
 #print axioms Kreps.Aggregation.debreu_component_own_positive
 #print axioms Kreps.Aggregation.problem_13_6
+#print axioms Kreps.Aggregation.fourPointGrid
+#print axioms Kreps.Aggregation.fourPointGrid_hull_bounds
+#print axioms Kreps.Aggregation.fourPointGrid_bracket
+#print axioms Kreps.Aggregation.fourPointGrid_radius_bound
+#print axioms Kreps.Aggregation.fourPointGrid_radius_lower
+#print axioms Kreps.Aggregation.problem_13_7_line
+#print axioms Kreps.Aggregation.fourPointSquare
+#print axioms Kreps.Aggregation.fourPointGrid_nearest
+#print axioms Kreps.Aggregation.complex_dist_sq
+#print axioms Kreps.Aggregation.complex_dist_euclidean
+#print axioms Kreps.Aggregation.triangle_mem_convexHull
+#print axioms Kreps.Aggregation.square_corner_radius
+#print axioms Kreps.Aggregation.fourPointSquare_hull_bounds
+#print axioms Kreps.Aggregation.fourPointSquare_radius_bound
+#print axioms Kreps.Aggregation.fourPointSquare_radius_lower
+#print axioms Kreps.Aggregation.fourPointSquare_finite
+#print axioms Kreps.Aggregation.problem_13_7_plane
+#print axioms Kreps.Aggregation.weightedIncomeProduct
+#print axioms Kreps.Aggregation.incomeProduct_factor
+#print axioms Kreps.Aggregation.incomeProduct_optimum_positive
+#print axioms Kreps.Aggregation.incomeShare_ratio_sum_le
+#print axioms Kreps.Aggregation.incomeProduct_max
+#print axioms Kreps.Aggregation.incomeProduct_unique
+#print axioms Kreps.Aggregation.IncomeAllocations
+#print axioms Kreps.Aggregation.incomeShares_feasible
+#print axioms Kreps.Aggregation.zero_income_allocation
+#print axioms Kreps.Aggregation.problem_13_4a
+#print axioms Kreps.Aggregation.allocationBundles
+#print axioms Kreps.Aggregation.aggregateBundle
+#print axioms Kreps.Aggregation.allocationProduct
+#print axioms Kreps.Aggregation.representativeUtility
+#print axioms Kreps.Aggregation.allocation_expenditure_sum
+#print axioms Kreps.Aggregation.allocation_expenditure_le
+#print axioms Kreps.Aggregation.allocationBundles_nonempty
+#print axioms Kreps.Aggregation.allocationBundles_compact
+#print axioms Kreps.Aggregation.allocationProduct_continuous
+#print axioms Kreps.Aggregation.representativeUtility_attained
+#print axioms Kreps.Aggregation.allocationProduct_le_representative
+#print axioms Kreps.Aggregation.problem_13_4b
+#print axioms Kreps.Aggregation.homogeneous_utility_bound
+#print axioms Kreps.Aggregation.unit_demand_utility_positive
+#print axioms Kreps.Aggregation.homogeneous_demand_value
+#print axioms Kreps.Aggregation.allocationProduct_bound
+#print axioms Kreps.Aggregation.representativeUtility_bound
+#print axioms Kreps.Aggregation.problem_13_4c
+#print axioms Kreps.Aggregation.scaledAllocation_le_representative
+#print axioms Kreps.Aggregation.proposition_13_3
+#print axioms Kreps.Aggregation.problem_13_4b_correspondence
+#print axioms Kreps.Aggregation.scaledAggregate_feasible
+#print axioms Kreps.Aggregation.problem_13_4d
+#print axioms Kreps.Aggregation.problem_13_4e
+#print axioms Kreps.Aggregation.allocationProduct_scale
+#print axioms Kreps.Aggregation.allocation_scale_feasible
+#print axioms Kreps.Aggregation.representativeUtility_scale_pos
+#print axioms Kreps.Aggregation.representativeUtility_homothetic
+#print axioms Kreps.Aggregation.homogeneous_utility_zero
+#print axioms Kreps.Aggregation.proposition_13_3_preferences
+#print axioms Kreps.Aggregation.endowmentValue_mono_wealth
+#print axioms Kreps.Aggregation.endowmentValue_monotone
+#print axioms Kreps.Aggregation.endowmentValue_strict_wealth
+#print axioms Kreps.Aggregation.endowmentValue_strictMono
+#print axioms Kreps.Aggregation.mixPositivePrices
+#print axioms Kreps.Aggregation.expenditure_mix_prices
+#print axioms Kreps.Aggregation.mixed_endowment_budget_subset_union
+#print axioms Kreps.Aggregation.endowmentValue_quasiconvex_prices

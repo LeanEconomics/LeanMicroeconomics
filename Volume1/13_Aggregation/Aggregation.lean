@@ -62,6 +62,13 @@ import Aggregation.EndowmentPriceCounterexample
 
 import Aggregation.DebreuDecomposition
 
+import Aggregation.GridInnerRadius
+
+import Aggregation.IncomeAllocation
+import Aggregation.RepresentativeAggregation
+
+import Aggregation.EndowmentComparativeStatics
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

@@ -7,13 +7,17 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Source | Checked result | Module |
 | --- | --- | --- |
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
-| Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `Antonelli` |
+| Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `IncomeAllocation`, `RepresentativeAggregation` | Optimal income shares, attained representative utility, primitive demand aggregation and all steps of Problem 13.4. |
+| `Antonelli` |
+| Proposition 13.3; Problem 13.4(a–e), pp. 314, 327–328 | Proved: the constructed weighted-product representative utility attains its maximum and rationalizes fixed-share aggregate demand; income allocation is uniquely optimal, including zero shares and zero income, and representative preferences are homothetic. | `IncomeAllocation`, `RepresentativeAggregation` |
 | Proposition 13.4(a–e), p. 315 | Proved: the endowment consumer problem has optimizing solutions, the stated convexity/uniqueness and continuity properties, price homogeneity and Walras' law, including zero endowments. | `EndowmentDemand` |
 | Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `DebreuDecomposition` | Prescribed preliminary SMD construction and the necessary distinct-price correction. |
 | `ExcessDemand`, `CorrespondenceAggregation` |
 | Corollary 13.7, p. 316 | Proved: strictly convex preferences yield continuous individual and aggregate excess-demand functions, homogeneous in prices and satisfying Walras' law. | `ExcessDemandFunction` |
 | Revealed preference, p. 317 | Proved: individual net trades cannot be mutually strictly affordable at two observed prices. | `ExcessDemand` |
-| Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentPriceCounterexample` |
+| Endowment-value comparative statics, p. 315 | Proved: price quasiconvexity and weak endowment monotonicity; strict endowment monotonicity under local insatiability. The separate price-antitonicity correction is below. | `EndowmentComparativeStatics` |
+| Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentComparativeStatics` | Price quasiconvexity and weak/strict endowment monotonicity for the actual CP-E value. |
+| `EndowmentPriceCounterexample` |
 | Example p. 313; Problem 13.3, p. 327 | Proved: the literal individual choices maximize explicit continuous concave locally nonsatiated utilities; their aggregates have no locally nonsatiated representative utility. | `FixedShareExample` |
 | Proposition 13.10(a,b), p. 320 | Proved: convex hull commutes with finite sums, and only dimension-many summands need convexification. | `Convexification` |
 | Definition 13.9, p. 320 | Corrected and proved: scalar radius is an extended nonnegative infimum; bounded sets have finite radius, convex sets have zero radius, and finite sets attain it. A Euclidean counterexample disproves unconditional attainment. | `InnerRadius`, `RadiusNonattainment` |
@@ -21,6 +25,7 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Corollary 13.11, p. 320 | Proved with the corrected infimum convention: every positive partial sum of a heterogeneous sequence has scalar radius at most `k × B`, and its average has radius at most `k × B / n`, in the Euclidean metric. | `InnerRadius`, `LargestRadii` |
 | 100-consumer example, pp. 318–319 | Proved: exactly 101 aggregate bundles, the exact per-capita grid, and its nonconvexity. | `TwoPointReplication` |
 | Problem 13.6, p. 328 | Corrected and proved: compactness supplies positive coefficients; the prescribed components sum to excess demand, obey Walras' law and satisfy strict revealed preference at distinct prices. | `DebreuDecomposition` |
+| Problem 13.7, p. 328 | Proved: exact inner radii 1 for the real four-point grid and √5/2 for its Cartesian square, with explicit Euclidean-distance identification and both bounds. | `GridInnerRadius` |
 | Problem 13.1, p. 326 | Proved: identical continuous locally nonsatiated homothetic preferences can fail the demand-aggregation identity without convexity. | `HomotheticCounterexample` |
 
 The package uses the same pinned Lean 4.34.0 / Mathlib 4.34.0 environment as Chapters 1–12.
@@ -53,6 +58,7 @@ are formalized; see [corrections](docs/corrections.md). The proofs never assume 
 | `FixedShareExample` | All four literal observations, spending identities, explicit utility witnesses and aggregate impossibility. |
 | `Convexification` | Minkowski sums, Shapley–Folkman, radius certificates and heterogeneous per-capita bounds. |
 | `InnerRadius` | Scalar inner radius, finite-set attainment, scalar Shapley–Folkman bounds, exact scaling and sequence bounds. |
+| `GridInnerRadius` | Exact radii of the literal one-dimensional and planar grids in Problem 13.7. |
 | `LargestRadii` | Descending-order sums and explicit Euclidean specializations. |
 | `RadiusNonattainment` | Euclidean counterexample to unconditional existence of a smallest radius. |
 | `TwoPointReplication` | Exact integer grids, their cardinality, per-capita scaling and nonconvexity. |

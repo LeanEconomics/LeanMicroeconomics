@@ -40,8 +40,9 @@ and endowment `(0,1)`. At prices `(1,1)`, `(1,0)` is optimal and value is 1. Rai
 the second price to obtain `(1,2)` makes `(2,0)` optimal and value 2. The endowment
 becomes more valuable; both optimizer statements, exact values, price ordering and the
 failure of antitonicity are proved. The fixed-money-income price-monotonicity result
-from Chapter 3 remains unaffected. The paragraph's other comparative-statics claims
-are separately outstanding and are not represented as checked by this counterexample.
+from Chapter 3 remains unaffected. The paragraph's remaining explicit claims are proved separately in
+`EndowmentComparativeStatics`: quasiconvexity in prices, weak monotonicity in endowment,
+and strict endowment monotonicity under local insatiability.
 
 ## Extended-real profit
 
