@@ -72,6 +72,12 @@ import TimeAndUncertainty.EquityCompleteness
 import TimeAndUncertainty.TerminalSpanning
 import TimeAndUncertainty.CallOptions
 
+import TimeAndUncertainty.TreeConditioning
+import TimeAndUncertainty.MartingalePricing
+import TimeAndUncertainty.MartingaleInformation
+
+import TimeAndUncertainty.MartingaleExamples
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

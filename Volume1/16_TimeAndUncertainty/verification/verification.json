@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T21:34:31.685762+00:00",
-  "theorems": 377,
+  "checked_at_utc": "2026-12-03T21:57:19.929310+00:00",
+  "theorems": 425,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -58,9 +58,13 @@
     "TimeAndUncertainty/AliceBobRegularity.lean": 7,
     "TimeAndUncertainty/EquityCompleteness.lean": 5,
     "TimeAndUncertainty/TerminalSpanning.lean": 3,
-    "TimeAndUncertainty/CallOptions.lean": 17
+    "TimeAndUncertainty/CallOptions.lean": 17,
+    "TimeAndUncertainty/TreeConditioning.lean": 10,
+    "TimeAndUncertainty/MartingalePricing.lean": 11,
+    "TimeAndUncertainty/MartingaleInformation.lean": 6,
+    "TimeAndUncertainty/MartingaleExamples.lean": 21
   },
-  "audited_declarations": 609,
+  "audited_declarations": 673,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -3106,6 +3110,326 @@
       "name": "Kreps.TimeAndUncertainty.zeroLowestDividendMarket_incomplete",
       "kind": "theorem",
       "module": "TimeAndUncertainty/CallOptions.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.first_successor_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum",
+      "kind": "def",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_at_terminal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_at_root",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_successors",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_smul",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futureDividendValue_terminal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.harmonic_iff_terminal_conditional",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_div",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeConditioning.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.predecessor",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.nontrivial",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.trades",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.dividends",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.bond_dividend",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnitBondMarket.bond_price",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.securityProcess",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.MartingaleDistribution",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unitBond_pricing_mass",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_martingaleDistribution",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.martingaleDistribution_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_11_viability",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.complete_pricing_proportional",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.complete_of_pricing_proportional",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.complete_martingaleDistribution_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unique_martingaleDistribution_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_11_completeness",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.martingalePMF",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.martingalePMF_real",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.martingalePMF_full_support",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingalePricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.information_ancestry_iff_cell",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalSum_information_cell",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.information_successor_date",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.StateMartingaleDistribution",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.stateMartingaleDistribution_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_11_states_viability",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_11_states_completeness",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleInformation.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket_unitBond",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket_process",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket_martingale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoTerminalTree_terminal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateWeight",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateWeight_total",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateWeight_martingale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_viable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_incomplete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_unitBond",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_constant_legitimate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_unique_martingale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_zero_not_viable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoTerminalTree_successor_sum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_martingale_equations",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_zero_probability",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_distribution",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_unique_exact",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_bookSecurities",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MartingaleExamples.lean"
     }
   ],
   "full_build": "passed",
@@ -6027,6 +6351,324 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.first_successor_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_at_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_at_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_successors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futureDividendValue_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.harmonic_iff_terminal_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.predecessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.trades": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.dividends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.bond_dividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnitBondMarket.bond_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.securityProcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.MartingaleDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unitBond_pricing_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_martingaleDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.martingaleDistribution_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_11_viability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.complete_pricing_proportional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.complete_of_pricing_proportional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.complete_martingaleDistribution_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unique_martingaleDistribution_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_11_completeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.martingalePMF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.martingalePMF_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.martingalePMF_full_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.information_ancestry_iff_cell": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalSum_information_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.information_successor_date": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.StateMartingaleDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.stateMartingaleDistribution_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_11_states_viability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_11_states_completeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket_unitBond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket_process": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoTerminalTree_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateWeight_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateWeight_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_incomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_unitBond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_constant_legitimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_unique_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_zero_not_viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoTerminalTree_successor_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_martingale_equations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_zero_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_unique_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.twoStateBondArrow_bookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -6087,16 +6729,20 @@
     "TimeAndUncertainty/EquityCompleteness.lean": "de130dfd784edbeff62fbf431bf2cb3a6091c53665b5a04b4397f93e73f60eea",
     "TimeAndUncertainty/TerminalSpanning.lean": "77b29b19ef70ddadb51f07762b7795b79285fd7cc91a31401c938c0fc861eda7",
     "TimeAndUncertainty/CallOptions.lean": "fb0a32d44543d737c1447f3fe8a8c48fc69ead03d8dc1485ced51d9e02b1b6fa",
-    "TimeAndUncertainty.lean": "d28290020e28a27654a74408ba3fcbd9cc7d0ddc65ffb7de882a9c3b08192de1",
+    "TimeAndUncertainty/TreeConditioning.lean": "d5806f01cc5113e500a0d111c0069a813c8ef9b99df50040224360e20d6d5a86",
+    "TimeAndUncertainty/MartingalePricing.lean": "23fa6f29d676b6ba957a008a45454d7346c99c32d71c5469d0f4febbd44a5ff1",
+    "TimeAndUncertainty/MartingaleInformation.lean": "2dd185fb4297aafeccc5f605f6a10dc79c4a70388f3b57d364c4dbfbe0c3a976",
+    "TimeAndUncertainty/MartingaleExamples.lean": "21b56196e8fe8b3718617a2776c4a18867179092df0b87709f42aa82e9ee4c48",
+    "TimeAndUncertainty.lean": "804bf4ed7d5852ed58c5c929a60e552be9c458358399c2f99c50a3998eeaded2",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "b524330127187cb675a513ba66c2b96b0705af9e3ed76e9bc48cfe78e0ca587f",
+    "proof-manifest.json": "e0f123c89bc105df7b58b6a6e47a708d35370e9ac2032bb5daf11eae389870f9",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "b5259f580d1de47e8782b8d30403e4daefa5c0f2c4b860009c0534f59ba9c488",
+  "fresh_audit_sha256": "521770106f0ff82572fef6a98fc47767bcea7a2cdb64712e6843bfc2f08300f1",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

@@ -63,7 +63,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |
 | 16.9(a–d), pp. 434–435 | OPEN: literal seven-node logarithmic economy, unique Walrasian outcome, both financial-price vectors and real-dividend case. |
 | 16.10, p. 435 | COMPLETE with positive terminal payments explicit: `problem_16_10` proves dimension N−1 for the exact primary security plus calls at all nonmaximal strikes. Increasing enumeration is derived from distinct dividends, so no sorted-label premise remains. The payoff matrix is nonsingular; actual terminal replication yields proportional pricing vectors and full event-tree completeness. `callOptionMarket_viable_quotes` and `callOptionMarket_bookSecurities` provide viability and 16.5 witnesses. A separate viable two-state example with primary dividends (0,1) satisfies 16.5 but is incomplete, documenting why zero payment cannot be added to the result. |
-| 16.11, pp. 435–436 | OPEN: martingale-measure characterization and uniqueness/completeness. Full-support and conditioning conventions need explicit source review. |
+| 16.11, pp. 435–436 | COMPLETE with full support and all-nonterminal trading explicit: viability iff martingale probabilities, and uniqueness iff completeness under viability; uniqueness alone implies viability and completeness. Original-state information-cell wrappers derive cell masses and next-date conditioning from the primitive partitions. Mathlib PMF preserves all weights and has full support. Bond-only and bond-plus-Arrow examples verify incomplete and complete viable cases. A free Arrow claim satisfies the equations under probabilities (0,1) but is an arbitrage, proving the full-support qualification necessary. |
 | 16.12, p. 436 | COMPLETE: `problem_16_12_epppe`, with arbitrary positive replacement quotes, unchanged consumption, explicit adjusted spot prices and portfolios. Both directions of the general-security/monetary-claims equilibrium bridge are proved. |
 | 16.13, p. 436 | COMPLETE for requested exchange theorem, via `proposition_16_15`. Optional production extension is OPEN. |
 | 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
@@ -224,3 +224,33 @@ post-trade incentive to cancel is proved, together with Bob’s resulting inabil
 to fulfill his promises. This last counterfactual is not presented as another
 feasible equilibrium. The no-levy, positive-equity variant in Problem 16.16 remains
 OPEN and is distinct from this completed example.
+
+## Martingale characterization and conditioning
+
+Problem 16.11 was checked on printed pp. 435–436. `UnitBondMarket` records
+terminal-only dividends, a unit terminal payoff and unit nonterminal quote for
+the bond, and trading at every nonterminal contingency. `MartingaleDistribution`
+uses positive terminal probabilities summing to one. The conditional mean at a
+node divides successor-cell weighted values by that node's total probability.
+At maturity the process value is the dividend, not an ex-dividend quote.
+
+`terminalSum_successors` proves the partition identity, and backward induction
+proves that one-step conditional means equal terminal conditional values.
+The unit bond forces state prices to equal their terminal subtree totals. Hence
+positive state prices normalize to probabilities, and the converse martingale
+equations imply the existing present-value pricing theorem. Viability uses the
+original economic definition and its constructed supporting economy.
+
+`MartingaleInformation` transports the characterization to the book's original
+states. Subtree probability equals `cellProbability`, and immediate successor
+cells occur at exactly the next date. These explicit finite conditional means
+are used instead of introducing a separate measure-theoretic filtration model.
+`martingalePMF` constructs the corresponding Mathlib probability mass function,
+with equality of all real weights and full support proved.
+
+The completeness proof uses attainable Arrow transfers and the original
+transfer-space dimension, not an assumed spanning or uniqueness conclusion.
+Concrete markets exhibit both a viable incomplete case and a complete case with
+unique probabilities. The zero-price boundary example proves that dropping full
+support admits an arbitrage even though the conditional-mean equations hold.
+See the corrections inventory for this necessary source qualification.

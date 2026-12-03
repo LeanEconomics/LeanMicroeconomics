@@ -18,6 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Fintype.Sort
+import Mathlib.Probability.ProbabilityMassFunction.Constructions
 set_option autoImplicit false
 
 /-
@@ -7479,6 +7480,887 @@ theorem zeroLowestDividendMarket_incomplete :
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Conditional sums on a finite event tree
+
+Kreps I, Problem 16.11, pp. 435–436. Successor subtrees partition terminal
+states. Backward induction proves that one-step conditional means equal terminal
+conditional values. Positivity comes from full support, not an assumed positive
+mass for each information cell. These are finite conditional-expectation formulas.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Each strict descendant lies below exactly one immediate successor of its ancestor. -/
+theorem first_successor_unique {N : Type*} (T : EventTree N) {n m : N}
+    (hn : StrictDescendant T n m) :
+    ∃! q : N, T.predecessor q = some n ∧ q ∈ ancestry T m := by
+  induction m using (measure T.date).wf.induction with
+  | h m ih =>
+    cases hp : T.predecessor m with
+    | none =>
+      have hm := T.root_unique m hp
+      subst m
+      exact (not_strictDescendant_root T n hn).elim
+    | some p =>
+      have hnp := (strictDescendant_step T hp n).mp hn
+      by_cases he : n = p
+      · subst p
+        refine ⟨m, ⟨hp, self_mem_ancestry T m⟩, ?_⟩
+        intro q hq
+        rw [ancestry_step T hp, List.mem_cons] at hq
+        rcases hq.2 with he | hmem
+        · exact he
+        · exact (not_mem_predecessor_ancestry T hq.1 hmem).elim
+      · obtain ⟨q, hq, hu⟩ := ih p (T.earlier m p hp) ⟨hnp, he⟩
+        refine ⟨q, ⟨hq.1, ?_⟩, ?_⟩
+        · rw [ancestry_step T hp]
+          exact List.mem_cons_of_mem _ hq.2
+        · intro r hr
+          rw [ancestry_step T hp, List.mem_cons] at hr
+          rcases hr.2 with heq | hmem
+          · subst r
+            have heq := Option.some.inj (hr.1.symm.trans hp)
+            exact (he heq).elim
+          · exact hu r ⟨hr.1, hmem⟩
+
+/-- Sum terminal-state weights over the subtree rooted at a node. -/
+noncomputable def terminalSum {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) (n : N) : ℝ := by
+  classical
+  exact ∑ s : TerminalState T, if n ∈ ancestry T s.val then f s else 0
+
+/-- A terminal subtree contains exactly its own terminal state. -/
+theorem terminalSum_at_terminal {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) (s : TerminalState T) : terminalSum T f s.val = f s := by
+  classical
+  unfold terminalSum
+  rw [Finset.sum_eq_single s]
+  · simp [self_mem_ancestry]
+  · intro t _ hts
+    have hn : s.val ∉ ancestry T t.val := by
+      intro ha
+      exact s.property t.val ⟨ha, fun he => hts (Subtype.ext he.symm)⟩
+    simp [hn]
+  · simp
+
+open Classical in
+/-- The initial subtree contains every terminal state. -/
+theorem terminalSum_at_root {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) : terminalSum T f T.root = ∑ s, f s := by
+  classical
+  simp [terminalSum, root_mem_ancestry]
+
+/-- Full support gives every contingency strictly positive mass. -/
+theorem terminalSum_positive {N : Type*} [Fintype N] (T : EventTree N)
+    {f : TerminalState T → ℝ} (hf : ∀ s, 0 < f s) (n : N) : 0 < terminalSum T f n := by
+  classical
+  obtain ⟨s, hs⟩ := terminal_descendant T n
+  apply Finset.sum_pos' (fun t _ => ite_nonneg (hf t).le le_rfl)
+  exact ⟨s, Finset.mem_univ _, by simpa [hs] using hf s⟩
+
+open Classical in
+/-- Successor subtrees partition the terminal states below a nonterminal node. -/
+theorem terminalSum_successors {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) {n : N} (hn : ¬ Terminal T n) :
+    (∑ q : ImmediateSuccessor T n, terminalSum T f q.val) = terminalSum T f n := by
+  classical
+  unfold terminalSum
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro s _
+  by_cases ha : n ∈ ancestry T s.val
+  · have hne : n ≠ s.val := fun he => hn (he.symm ▸ s.property)
+    obtain ⟨q, hq, hu⟩ := first_successor_unique T ⟨ha, hne⟩
+    let c : ImmediateSuccessor T n := ⟨q, hq.1⟩
+    rw [Finset.sum_eq_single c]
+    · simp [c, hq.2, ha]
+    · intro t _ htc
+      have ht : t.val ∉ ancestry T s.val := by
+        intro hm
+        exact htc (Subtype.ext (hu t.val ⟨t.property, hm⟩))
+      simp [ht]
+    · simp
+  · have hnq : ∀ q : ImmediateSuccessor T n, q.val ∉ ancestry T s.val := by
+      intro q hq
+      exact ha (ancestry_trans T
+        ((strictDescendant_step T q.property n).mpr (self_mem_ancestry T n)).1 hq)
+    simp [ha, hnq]
+
+open Classical in
+/-- Terminal values and the one-step additive recursion uniquely determine subtree totals. -/
+theorem terminalSum_unique {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) (F : N → ℝ)
+    (hterminal : ∀ s : TerminalState T, F s.val = f s)
+    (hstep : ∀ m, ¬ Terminal T m → F m = ∑ q : ImmediateSuccessor T m, F q.val) :
+    ∀ m, F m = terminalSum T f m := by
+  classical
+  let B := Finset.univ.sup T.date
+  have hB (m : N) : T.date m ≤ B := Finset.le_sup (Finset.mem_univ m)
+  intro m
+  induction m using (measure fun m => B - T.date m).wf.induction with
+  | h m ih =>
+    by_cases hm : Terminal T m
+    · exact (hterminal ⟨m, hm⟩).trans (terminalSum_at_terminal T f ⟨m, hm⟩).symm
+    · rw [hstep m hm, ← terminalSum_successors T f hm]
+      apply Finset.sum_congr rfl
+      intro q _
+      apply ih q.val
+      have hlt := T.earlier q.val m q.property
+      have hb := hB q.val
+      change B - T.date q.val < B - T.date m
+      omega
+
+/-- Subtree summation commutes with real scaling. -/
+theorem terminalSum_smul {N : Type*} [Fintype N] (T : EventTree N)
+    (f : TerminalState T → ℝ) (a : ℝ) (n : N) :
+    terminalSum T (fun s => a * f s) n = a * terminalSum T f n := by
+  classical
+  simp [terminalSum, Finset.mul_sum, mul_ite]
+
+/-- When dividends occur only at terminal nodes, future value is the terminal subtree sum. -/
+theorem futureDividendValue_terminal {N S : Type*} [Fintype N] (T : EventTree N)
+    (A : Securities N S) (hoff : ∀ m, ¬ Terminal T m → ∀ s, A.dividend m s = 0)
+    (π : N → ℝ) {n : N} (hn : ¬ Terminal T n) (s : S) :
+    futureDividendValue T A π n s = terminalSum T (fun t => π t.val * A.dividend t.val s) n := by
+  classical
+  unfold terminalSum
+  dsimp only
+  rw [← Finset.sum_subtype (Finset.univ.filter (Terminal T)) (by simp)
+    (fun m => if n ∈ ancestry T m then π m * A.dividend m s else 0)]
+  rw [Finset.sum_filter]
+  unfold futureDividendValue
+  apply Finset.sum_congr rfl
+  intro m _
+  by_cases hm : Terminal T m
+  · have hne : n ≠ m := fun he => hn (he.symm ▸ hm)
+    simp [hm, StrictDescendant, hne]
+  · simp [hm, hoff m hm s]
+
+open Classical in
+/-- With full support, one-step conditional means are equivalent to terminal conditional values. -/
+theorem harmonic_iff_terminal_conditional {N : Type*} [Fintype N] (T : EventTree N)
+    {μ : TerminalState T → ℝ} (hμ : ∀ s, 0 < μ s) (X : N → ℝ) :
+    (∀ n, ¬ Terminal T n → X n =
+      (∑ q : ImmediateSuccessor T n, terminalSum T μ q.val * X q.val) / terminalSum T μ n) ↔
+    (∀ n, X n = terminalSum T (fun s => μ s * X s.val) n / terminalSum T μ n) := by
+  constructor
+  · intro hm
+    have he := terminalSum_unique T (fun s => μ s * X s.val)
+      (fun n => terminalSum T μ n * X n) ?_ ?_
+    · intro n
+      apply (eq_div_iff (terminalSum_positive T hμ n).ne').mpr
+      simpa only [mul_comm] using he n
+    · intro s
+      rw [terminalSum_at_terminal]
+    · intro n hn
+      have h := (eq_div_iff (terminalSum_positive T hμ n).ne').mp (hm n hn)
+      simpa only [mul_comm] using h
+  · intro hm n hn
+    have he : ∀ m, terminalSum T μ m * X m =
+        terminalSum T (fun s => μ s * X s.val) m := by
+      intro m
+      have h := (eq_div_iff (terminalSum_positive T hμ m).ne').mp (hm m)
+      simpa only [mul_comm] using h
+    apply (eq_div_iff (terminalSum_positive T hμ n).ne').mpr
+    rw [mul_comm, he, ← terminalSum_successors T _ hn]
+    exact Finset.sum_congr rfl (fun q _ => (he q.val).symm)
+
+/-- Subtree summation commutes with division by a constant. -/
+theorem terminalSum_div {X : Type*} [Fintype X] (T : EventTree X)
+    (f : TerminalState T → ℝ) (a : ℝ) (n : X) :
+    terminalSum T (fun s => f s / a) n = terminalSum T f n / a := by
+  simpa only [div_eq_mul_inv, mul_comm] using terminalSum_smul T f a⁻¹ n
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Equivalent martingale probabilities and completeness
+
+Kreps I, Problem 16.11, pp. 435–436. Positive state prices normalize to a
+probability distribution; the unit bond identifies each node's state price with
+its terminal subtree mass. Conversely, the one-step martingale equations imply
+the present-value pricing identities and hence economic viability. Uniqueness is
+equivalent to the existing transfer-space dimension condition under viability.
+
+Full support is explicit, as required by the term equivalent martingale measure.
+All securities trade before maturity, matching the exercise's use of their quotes
+at every nonterminal contingency. The horizon is nontrivial. The Mathlib PMF
+bridge proves total mass one and equality of all real weights. No probability,
+spanning, or completeness conclusion is assumed in the primitive wrappers.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S : Type*}
+
+/-- Problem 16.11 primitives: a nontrivial finite horizon, trading at all nonterminal nodes,
+terminal-only dividends, and a unit-price unit-payoff bond. -/
+structure UnitBondMarket (T : EventTree N) (A : Securities N S) (bond : S) : Prop where
+  predecessor : A.predecessor = T.predecessor
+  nontrivial : ¬ Terminal T T.root
+  trades : ∀ n s, A.trades n s ↔ ¬ Terminal T n
+  dividends : ∀ n, ¬ Terminal T n → ∀ s, A.dividend n s = 0
+  bond_dividend : ∀ s : TerminalState T, A.dividend s.val bond = 1
+  bond_price : ∀ n, ¬ Terminal T n → A.price n bond = 1
+
+open Classical in
+/-- The security value process is its quote before maturity and its dividend at maturity. -/
+noncomputable def securityProcess (T : EventTree N) (A : Securities N S) (s : S) (n : N) : ℝ :=
+  if Terminal T n then A.dividend n s else A.price n s
+
+open Classical in
+/-- A full-support probability vector whose security processes satisfy the exact one-step
+conditional-mean equations. -/
+def MartingaleDistribution [Fintype N] (T : EventTree N) (A : Securities N S)
+    (μ : TerminalState T → ℝ) : Prop :=
+  (∀ s, 0 < μ s) ∧ (∑ s, μ s) = 1 ∧
+    ∀ n, ¬ Terminal T n → ∀ s, securityProcess T A s n =
+      (∑ q : ImmediateSuccessor T n, terminalSum T μ q.val * securityProcess T A s q.val) /
+        terminalSum T μ n
+
+variable [Fintype N] [Fintype S]
+
+/-- The unit bond forces every node state price to equal the total terminal state prices below
+it. -/
+theorem unitBond_pricing_mass (T : EventTree N) (A : Securities N S) {bond : S}
+    (hA : UnitBondMarket T A bond) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) (n : N) :
+    π n = terminalSum T (fun s => π s.val) n := by
+  classical
+  by_cases hn : Terminal T n
+  · exact (terminalSum_at_terminal T (fun s => π s.val) ⟨n, hn⟩).symm
+  · have he := lemma_16_11a_formula T A hA.predecessor hπ ((hA.trades n bond).mpr hn)
+    rw [hA.bond_price n hn, presentValuePrice,
+      futureDividendValue_terminal T A hA.dividends π hn bond] at he
+    simp only [hA.bond_dividend, mul_one] at he
+    simpa only [one_mul] using (eq_div_iff (hπ.1 n).ne').mp he
+
+/-- Normalize positive state prices by their root value to obtain a full-support martingale
+distribution. -/
+theorem pricing_martingaleDistribution (T : EventTree N) (A : Securities N S) {bond : S}
+    (hA : UnitBondMarket T A bond) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) :
+    MartingaleDistribution T A (fun s => π s.val / π T.root) := by
+  classical
+  let μ : TerminalState T → ℝ := fun s => π s.val / π T.root
+  have hp : ∀ s, 0 < μ s := fun s => div_pos (hπ.1 s.val) (hπ.1 T.root)
+  have hmass (n : N) : terminalSum T μ n = π n / π T.root := by
+    rw [terminalSum_div, ← unitBond_pricing_mass T A hA hπ]
+  refine ⟨hp, ?_, ?_⟩
+  · rw [← terminalSum_at_root T μ, hmass, div_self (hπ.1 T.root).ne']
+  · intro n hn s
+    apply (harmonic_iff_terminal_conditional T hp (securityProcess T A s)).mpr ?_ n hn
+    intro m
+    by_cases hm : Terminal T m
+    · rw [terminalSum_at_terminal T _ ⟨m, hm⟩, terminalSum_at_terminal T _ ⟨m, hm⟩]
+      exact (mul_div_cancel_left₀ _ (hp ⟨m, hm⟩).ne').symm
+    · have he := lemma_16_11a_formula T A hA.predecessor hπ ((hA.trades m s).mpr hm)
+      rw [presentValuePrice, futureDividendValue_terminal T A hA.dividends π hm s] at he
+      have hsum : terminalSum T (fun t => μ t * securityProcess T A s t.val) m =
+          terminalSum T (fun t => π t.val * A.dividend t.val s) m / π T.root := by
+        rw [← terminalSum_div]
+        congr 1
+        funext t
+        simp only [μ, securityProcess, ite_eq_left t.property]
+        ring
+      rw [hsum, hmass, div_div_div_cancel_right₀ (hπ.1 T.root).ne']
+      simpa only [securityProcess, ite_eq_right hm] using he
+
+/-- Conditional masses from a martingale distribution are positive state prices annihilating all
+legitimate transfers. -/
+theorem martingaleDistribution_pricing (T : EventTree N) (A : Securities N S) {bond : S}
+    (hA : UnitBondMarket T A bond) {μ : TerminalState T → ℝ}
+    (hμ : MartingaleDistribution T A μ) :
+    (fun n => terminalSum T μ n) ∈ PricingVectors (transferSpace A) := by
+  classical
+  apply presentValue_pricing T A hA.predecessor (terminalSum_positive T hμ.1)
+  intro n s hn
+  have hnt := (hA.trades n s).mp hn
+  have he := (harmonic_iff_terminal_conditional T hμ.1 (securityProcess T A s)).mp
+    (fun m hm => hμ.2.2 m hm s) n
+  rw [presentValuePrice, futureDividendValue_terminal T A hA.dividends _ hnt s]
+  have hsum : terminalSum T (fun t => terminalSum T μ t.val * A.dividend t.val s) n =
+      terminalSum T (fun t => μ t * securityProcess T A s t.val) n := by
+    congr 1
+    funext t
+    rw [terminalSum_at_terminal]
+    simp [securityProcess, t.property]
+  rw [hsum]
+  simpa only [securityProcess, ite_eq_right hnt] using he
+
+/-- Problem 16.11, first assertion (pp. 435–436): economic viability is equivalent to a full-
+support martingale distribution. -/
+theorem problem_16_11_viability (T : EventTree N) (A : Securities N S) {bond : S}
+    (hA : UnitBondMarket T A bond) :
+    Viable A ↔ ∃ μ : TerminalState T → ℝ, MartingaleDistribution T A μ := by
+  constructor
+  · intro hv
+    obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+    exact ⟨_, pricing_martingaleDistribution T A hA hπ⟩
+  · rintro ⟨μ, hμ⟩
+    let : Nonempty N := ⟨T.root⟩
+    exact viable_of_pricing (martingaleDistribution_pricing T A hA hμ)
+
+omit [Fintype S] in
+/-- Complete markets force any two positive pricing vectors to be proportional, by attainable
+Arrow transfers. -/
+theorem complete_pricing_proportional {M : Submodule ℝ (N → ℝ)} {π σ : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hσ : σ ∈ PricingVectors M)
+    (hd : Module.finrank ℝ M = Fintype.card N - 1) (root : N) :
+    σ = (σ root / π root) • π := by
+  classical
+  funext n
+  have he := hσ.2 _ (lemma_16_10_necessary hπ hd root n)
+  simp only [arrowTransfer, dotProduct_sub, dotProduct_smul, dotProduct_single,
+    mul_one] at he
+  change σ n = (σ root / π root) * π n
+  rw [sub_eq_zero] at he
+  rw [he]
+  ring
+
+omit [Fintype S] in
+/-- Proportionality of all positive pricing vectors implies the original transfer-space
+completeness condition. -/
+theorem complete_of_pricing_proportional {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (root : N)
+    (hprop : ∀ σ ∈ PricingVectors M, σ = (σ root / π root) • π) :
+    Module.finrank ℝ M = Fintype.card N - 1 := by
+  classical
+  apply lemma_16_10_sufficient hπ root
+  intro n _
+  apply (proposition_16_8c_membership ⟨π, hπ⟩ _).mpr
+  intro σ hσ
+  rw [hprop σ hσ]
+  simp only [arrowTransfer, dotProduct_sub, dotProduct_smul, dotProduct_single,
+    Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ (hπ.1 root).ne']
+  ring
+
+/-- In complete markets, normalization removes the sole degree of freedom in positive state
+prices. -/
+theorem complete_martingaleDistribution_unique (T : EventTree N) (A : Securities N S)
+    {bond : S} (hA : UnitBondMarket T A bond)
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    {μ ν : TerminalState T → ℝ}
+    (hμ : MartingaleDistribution T A μ) (hν : MartingaleDistribution T A ν) : μ = ν := by
+  classical
+  have he := complete_pricing_proportional (martingaleDistribution_pricing T A hA hμ)
+    (martingaleDistribution_pricing T A hA hν) hd T.root
+  have hm : terminalSum T μ T.root = 1 := (terminalSum_at_root T μ).trans hμ.2.1
+  have hn : terminalSum T ν T.root = 1 := (terminalSum_at_root T ν).trans hν.2.1
+  rw [hm, hn, div_self one_ne_zero, one_smul] at he
+  funext s
+  have hs := congrFun he s.val
+  simpa only [terminalSum_at_terminal] using hs.symm
+
+/-- Problem 16.11, second assertion: a unique full-support martingale distribution implies
+complete markets; viability follows from its existence. -/
+theorem unique_martingaleDistribution_complete (T : EventTree N) (A : Securities N S)
+    {bond : S} (hA : UnitBondMarket T A bond)
+    (hu : ∃! μ : TerminalState T → ℝ, MartingaleDistribution T A μ) :
+    Module.finrank ℝ (transferSpace A) = Fintype.card N - 1 := by
+  classical
+  obtain ⟨μ, hμ, hu⟩ := hu
+  let π := fun n => terminalSum T μ n
+  have hp := martingaleDistribution_pricing T A hA hμ
+  have hroot : π T.root = 1 := (terminalSum_at_root T μ).trans hμ.2.1
+  apply complete_of_pricing_proportional hp T.root
+  intro σ hσ
+  have he := hu _ (pricing_martingaleDistribution T A hA hσ)
+  funext n
+  have hmass := congrArg (fun f => terminalSum T f n) he
+  rw [terminalSum_div, ← unitBond_pricing_mass T A hA hσ] at hmass
+  change σ n = (σ T.root / π T.root) * π n
+  rw [hroot, div_one]
+  change σ n = σ T.root * terminalSum T μ n
+  rw [← hmass]
+  exact (mul_div_cancel₀ _ (hσ.1 T.root).ne').symm
+
+/-- Under viability, completeness is equivalent to uniqueness of the full-support martingale
+distribution. -/
+theorem problem_16_11_completeness (T : EventTree N) (A : Securities N S) {bond : S}
+    (hA : UnitBondMarket T A bond) (hv : Viable A) :
+    Module.finrank ℝ (transferSpace A) = Fintype.card N - 1 ↔
+      ∃! μ : TerminalState T → ℝ, MartingaleDistribution T A μ := by
+  constructor
+  · intro hd
+    obtain ⟨μ, hμ⟩ := (problem_16_11_viability T A hA).mp hv
+    exact ⟨μ, hμ, fun ν hν => complete_martingaleDistribution_unique T A hA hd hν hμ⟩
+  · exact unique_martingaleDistribution_complete T A hA
+
+open Classical in
+/-- The real probability vector as a Mathlib probability mass function, with total mass one
+proved. -/
+noncomputable def martingalePMF (T : EventTree N) (A : Securities N S)
+    {μ : TerminalState T → ℝ} (hμ : MartingaleDistribution T A μ) : PMF (TerminalState T) :=
+  PMF.ofFintype (fun s => ENNReal.ofReal (μ s)) (by
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun s _ => (hμ.1 s).le), hμ.2.1]
+    exact ENNReal.ofReal_one)
+
+omit [Fintype S] in
+/-- The Mathlib PMF preserves every real probability exactly. -/
+theorem martingalePMF_real (T : EventTree N) (A : Securities N S)
+    {μ : TerminalState T → ℝ} (hμ : MartingaleDistribution T A μ) (s : TerminalState T) :
+    (martingalePMF T A hμ s).toReal = μ s :=
+  ENNReal.toReal_ofReal (hμ.1 s).le
+
+omit [Fintype S] in
+/-- Every terminal state belongs to the Mathlib PMF support. -/
+theorem martingalePMF_full_support (T : EventTree N) (A : Securities N S)
+    {μ : TerminalState T → ℝ} (hμ : MartingaleDistribution T A μ) :
+    (martingalePMF T A hμ).support = Set.univ := by
+  ext s
+  simp [martingalePMF, ne_of_gt (ENNReal.ofReal_pos.mpr (hμ.1 s))]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Martingale probabilities on the original information structure
+
+Kreps I, Problem 16.11, pp. 435–436. The terminal-state equivalence from
+InformationStateClaims transports probabilities back to the original states of
+nature. Subtree mass is proved equal to cellProbability, and immediate successors
+are proved to occur at exactly the next date. The conditional expectation is the
+finite sum of next-cell values weighted by their conditional probabilities.
+The final theorems use the original information partitions and market definitions.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S : Type*} [Fintype N] [Fintype S]
+
+omit [Fintype N] [Fintype S] in
+/-- An original state belongs to a contingency exactly when that contingency is ancestral to its
+terminal node. -/
+theorem information_ancestry_iff_cell {Ω : Type*} {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ ω : Ω) (n : Contingency I) :
+    n ∈ ancestry (informationEventTree I ω₀) (stateContingency I ω (Fin.last t)) ↔
+      InCell I n ω := by
+  constructor
+  · exact inCell_of_state_ancestor I ω₀ ω
+  · intro hn
+    have h := stateContingency_ancestor I ω₀ ω (Fin.le_last n.1)
+    rw [show stateContingency I ω n.1 = n from hn] at h
+    exact h
+
+omit [Fintype N] [Fintype S] in
+open Classical in
+/-- The abstract tree mass is exactly the original information-cell probability. -/
+theorem terminalSum_information_cell {Ω : Type*} [Fintype Ω] {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (p : Ω → ℝ) (n : Contingency I) :
+    terminalSum (informationEventTree I ω₀) (fun s => p (terminalStateEquiv I ω₀ s)) n =
+      cellProbability I p n := by
+  classical
+  unfold terminalSum cellProbability
+  rw [← (terminalStateEquiv I ω₀).symm.sum_comp]
+  apply Finset.sum_congr rfl
+  intro s _
+  simp only [Equiv.apply_symm_apply]
+  change (if n ∈ ancestry _ (stateContingency I s (Fin.last t)) then p s else 0) = _
+  simp only [information_ancestry_iff_cell]
+
+omit [Fintype N] [Fintype S] in
+/-- An immediate successor in the information tree occurs at exactly the next date. -/
+theorem information_successor_date {Ω : Type*} {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (n : Contingency I)
+    (q : ImmediateSuccessor (informationEventTree I ω₀) n) : q.val.1.val = n.1.val + 1 := by
+  have h := q.property
+  change informationPredecessor I q.val = some n at h
+  unfold informationPredecessor at h
+  split_ifs at h with hp
+  have he := congrArg (fun c : Contingency I => c.1.val) (Option.some.inj h)
+  change q.val.1.val - 1 = n.1.val at he
+  omega
+
+open Classical in
+/-- The book's conditional-mean equations on original states and next-date information cells,
+with full support. -/
+def StateMartingaleDistribution {Ω : Type*} [Fintype Ω] {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (A : Securities (Contingency I) S)
+    (p : Ω → ℝ) : Prop :=
+  (∀ ω, 0 < p ω) ∧ (∑ ω, p ω) = 1 ∧
+    ∀ n : Contingency I, n.1 ≠ Fin.last t → ∀ s,
+      securityProcess (informationEventTree I ω₀) A s n =
+        (∑ q : ImmediateSuccessor (informationEventTree I ω₀) n,
+          cellProbability I p q.val * securityProcess (informationEventTree I ω₀) A s q.val) /
+            cellProbability I p n
+
+omit [Fintype N] [Fintype S] in
+open Classical in
+/-- Relabeling original states as terminal contingencies preserves the full martingale
+characterization. -/
+theorem stateMartingaleDistribution_iff {Ω : Type*} [Fintype Ω] {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (A : Securities (Contingency I) S) (p : Ω → ℝ) :
+    StateMartingaleDistribution I ω₀ A p ↔
+      MartingaleDistribution (informationEventTree I ω₀) A
+        (fun s => p (terminalStateEquiv I ω₀ s)) := by
+  classical
+  have hpos : (∀ s, 0 < p (terminalStateEquiv I ω₀ s)) ↔ ∀ ω, 0 < p ω := by
+    constructor
+    · intro h ω
+      simpa only [Equiv.apply_symm_apply] using h ((terminalStateEquiv I ω₀).symm ω)
+    · intro h s
+      exact h _
+  simp only [StateMartingaleDistribution, MartingaleDistribution, hpos,
+    (terminalStateEquiv I ω₀).sum_comp, terminalSum_information_cell, information_terminal_iff]
+  congr! 8
+  ext
+  simp
+
+omit [Fintype N] in
+open Classical in
+/-- The viability characterization on the book's primitive states and refining information
+partitions. -/
+theorem problem_16_11_states_viability {Ω : Type*} [Fintype Ω] {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (A : Securities (Contingency I) S) {bond : S}
+    (hA : UnitBondMarket (informationEventTree I ω₀) A bond) :
+    Viable A ↔ ∃ p : Ω → ℝ, StateMartingaleDistribution I ω₀ A p := by
+  rw [problem_16_11_viability (informationEventTree I ω₀) A hA]
+  constructor
+  · rintro ⟨μ, hμ⟩
+    refine ⟨fun ω => μ ((terminalStateEquiv I ω₀).symm ω), ?_⟩
+    apply (stateMartingaleDistribution_iff I ω₀ A _).mpr
+    simpa only [Equiv.symm_apply_apply] using hμ
+  · rintro ⟨p, hp⟩
+    exact ⟨_, (stateMartingaleDistribution_iff I ω₀ A p).mp hp⟩
+
+omit [Fintype N] in
+open Classical in
+/-- The uniqueness/completeness equivalence on original states of nature, preserving the
+original transfer dimension. -/
+theorem problem_16_11_states_completeness {Ω : Type*} [Fintype Ω] {t : ℕ}
+    (I : InformationStructure Ω t) (ω₀ : Ω) (A : Securities (Contingency I) S) {bond : S}
+    (hA : UnitBondMarket (informationEventTree I ω₀) A bond) (hv : Viable A) :
+    Module.finrank ℝ (transferSpace A) = Fintype.card (Contingency I) - 1 ↔
+      ∃! p : Ω → ℝ, StateMartingaleDistribution I ω₀ A p := by
+  constructor
+  · intro hd
+    obtain ⟨p, hp⟩ := (problem_16_11_states_viability I ω₀ A hA).mp hv
+    refine ⟨p, hp, ?_⟩
+    intro q hq
+    have he := complete_martingaleDistribution_unique _ A hA hd
+      ((stateMartingaleDistribution_iff I ω₀ A q).mp hq)
+      ((stateMartingaleDistribution_iff I ω₀ A p).mp hp)
+    funext ω
+    simpa only [Equiv.apply_symm_apply] using congrFun he ((terminalStateEquiv I ω₀).symm ω)
+  · rintro ⟨p, hp, hu⟩
+    apply unique_martingaleDistribution_complete (informationEventTree I ω₀) A hA
+    refine ⟨_, (stateMartingaleDistribution_iff I ω₀ A p).mp hp, ?_⟩
+    intro μ hμ
+    have hq : StateMartingaleDistribution I ω₀ A
+        (fun ω => μ ((terminalStateEquiv I ω₀).symm ω)) := by
+      apply (stateMartingaleDistribution_iff I ω₀ A _).mpr
+      simpa only [Equiv.symm_apply_apply] using hμ
+    have he := hu _ hq
+    funext s
+    simpa only [Equiv.symm_apply_apply] using congrFun he (terminalStateEquiv I ω₀ s)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Martingale examples and the full-support boundary
+
+Kreps I, Problem 16.11, pp. 435–436. A viable bond-only market is incomplete
+and admits many distributions. Adding an Arrow claim at price a in (0,1) gives
+complete markets and the unique probabilities (a,1−a). All primitives, legitimate
+portfolios, cash flows and completeness are proved for these concrete markets.
+
+At a=0 the same claim is a free positive payoff, so viability fails. Nevertheless
+the probability vector (0,1) satisfies every martingale equation. Thus merely
+nonnegative probabilities cannot replace full support in the source assertion.
+The boundary market still satisfies every security restriction of Assumption 16.5.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Classical in
+/-- A unit-price bond paying one at every terminal node of a finite event tree. -/
+noncomputable def bondOnlyMarket {N : Type*} (T : EventTree N) : Securities N Unit where
+  predecessor := T.predecessor
+  trades := fun n _ => ¬ Terminal T n
+  price := fun _ _ => 1
+  dividend := fun n _ => if Terminal T n then 1 else 0
+
+/-- The bond-only market satisfies every Problem 16.11 market hypothesis on a nontrivial
+horizon. -/
+theorem bondOnlyMarket_unitBond {N : Type*} (T : EventTree N)
+    (hr : ¬ Terminal T T.root) : UnitBondMarket T (bondOnlyMarket T) () := by
+  refine ⟨rfl, hr, fun _ _ => Iff.rfl, ?_, ?_, fun _ _ => rfl⟩
+  · intro n hn s
+    simp [bondOnlyMarket, hn]
+  · intro s
+    simp [bondOnlyMarket, s.property]
+
+/-- The bond's quote/dividend process is constantly one. -/
+theorem bondOnlyMarket_process {N : Type*} (T : EventTree N) (n : N) (s : Unit) :
+    securityProcess T (bondOnlyMarket T) s n = 1 := by
+  classical
+  by_cases hn : Terminal T n <;> simp [securityProcess, bondOnlyMarket, hn]
+
+open Classical in
+/-- Every full-support terminal distribution makes the bond process a martingale. -/
+theorem bondOnlyMarket_martingale {N : Type*} [Fintype N] (T : EventTree N)
+    {μ : TerminalState T → ℝ} (hp : ∀ s, 0 < μ s) (hm : ∑ s, μ s = 1) :
+    MartingaleDistribution T (bondOnlyMarket T) μ := by
+  refine ⟨hp, hm, ?_⟩
+  intro n hn s
+  simp only [bondOnlyMarket_process, mul_one]
+  rw [terminalSum_successors T μ hn, div_self (terminalSum_positive T hp n).ne']
+
+/-- The two noninitial nodes of the example are exactly its terminal states. -/
+theorem twoTerminalTree_terminal (n : Fin 3) : Terminal twoTerminalTree n ↔ n ≠ 0 := by
+  constructor
+  · intro hn he
+    subst n
+    exact hn 1 ⟨root_mem_ancestry twoTerminalTree 1, by decide⟩
+  · intro hn m hm
+    have hd := strictDescendant_date_lt twoTerminalTree hm
+    change (if n = 0 then 0 else 1) < (if m = 0 then 0 else 1) at hd
+    rw [ite_eq_right hn] at hd
+    split_ifs at hd <;> omega
+
+/-- The literal two-state weight vector (a, 1−a), indexed by terminal contingencies. -/
+def twoStateWeight (a : ℝ) (s : TerminalState twoTerminalTree) : ℝ :=
+  if s.val = 1 then a else 1 - a
+
+open Classical in
+/-- The two terminal weights sum exactly to one. -/
+theorem twoStateWeight_total (a : ℝ) : ∑ s : TerminalState twoTerminalTree,
+    twoStateWeight a s = 1 := by
+  unfold twoStateWeight
+  rw [← Finset.sum_subtype (Finset.univ.filter (Terminal twoTerminalTree)) (by simp)
+    (fun m => if m = 1 then a else 1 - a), Finset.sum_filter]
+  simp [twoTerminalTree_terminal, Fin.sum_univ_succ]
+
+/-- Every interior probability parameter gives a bond-only martingale distribution. -/
+theorem twoStateWeight_martingale {a : ℝ} (ha : 0 < a) (hb : a < 1) :
+    MartingaleDistribution twoTerminalTree (bondOnlyMarket twoTerminalTree) (twoStateWeight a) := by
+  apply bondOnlyMarket_martingale twoTerminalTree _ (twoStateWeight_total a)
+  intro s
+  unfold twoStateWeight
+  split_ifs
+  · exact ha
+  · linarith
+
+/-- A concrete two-state bond-only market is economically viable. -/
+theorem bondOnlyMarket_twoStates_viable : Viable (bondOnlyMarket twoTerminalTree) := by
+  apply (problem_16_11_viability twoTerminalTree _
+    (bondOnlyMarket_unitBond _ (by
+      change ¬ Terminal twoTerminalTree 0
+      simp [twoTerminalTree_terminal]))).mpr
+  exact ⟨_, twoStateWeight_martingale (a := 1 / 2) (by norm_num) (by norm_num)⟩
+
+/-- The viable bond-only market is incomplete, witnessed by two distinct full-support
+distributions. -/
+theorem bondOnlyMarket_twoStates_incomplete :
+    Module.finrank ℝ (transferSpace (bondOnlyMarket twoTerminalTree)) ≠
+      Fintype.card (Fin 3) - 1 := by
+  intro hd
+  have he := complete_martingaleDistribution_unique twoTerminalTree _
+    (bondOnlyMarket_unitBond _ (by
+      change ¬ Terminal twoTerminalTree 0
+      simp [twoTerminalTree_terminal])) hd
+    (twoStateWeight_martingale (a := 1 / 3) (by norm_num) (by norm_num))
+    (twoStateWeight_martingale (a := 2 / 3) (by norm_num) (by norm_num))
+  have hs := congrFun he ⟨1, (twoTerminalTree_terminal 1).mpr (by decide)⟩
+  norm_num [twoStateWeight] at hs
+
+/-- A unit bond and a claim paying one in the first terminal state only, quoted at a initially. -/
+def twoStateBondArrow (a : ℝ) : Securities (Fin 3) (Fin 2) where
+  predecessor := twoTerminalTree.predecessor
+  trades := fun n _ => n = 0
+  price := fun n s => if n = 0 then if s = 0 then 1 else a else 0
+  dividend := fun n s => if n = 0 then 0 else if s = 0 then 1 else if n = 1 then 1 else 0
+
+/-- The bond-plus-state-claim family satisfies all Problem 16.11 market hypotheses. -/
+theorem twoStateBondArrow_unitBond (a : ℝ) :
+    UnitBondMarket twoTerminalTree (twoStateBondArrow a) 0 := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · change ¬ Terminal twoTerminalTree 0
+    simp [twoTerminalTree_terminal]
+  · intro n s
+    simp [twoStateBondArrow, twoTerminalTree_terminal]
+  · intro n hn s
+    have he : n = 0 := by simpa [twoTerminalTree_terminal] using hn
+    simp [twoStateBondArrow, he]
+  · intro s
+    have hs := (twoTerminalTree_terminal s.val).mp s.property
+    simp [twoStateBondArrow, hs]
+  · intro n hn
+    have he : n = 0 := by simpa [twoTerminalTree_terminal] using hn
+    simp [twoStateBondArrow, he]
+
+/-- Every portfolio has the displayed root cost and two terminal cash flows. -/
+theorem twoStateBondArrow_transfer (a : ℝ) (y : Fin 3 → Fin 2 → ℝ) :
+    transfer (twoStateBondArrow a) y = ![-y 0 0 - a * y 0 1, y 0 0 + y 0 1, y 0 0] := by
+  funext n
+  fin_cases n <;> simp [transfer, inherited, twoStateBondArrow, twoTerminalTree,
+    Fin.sum_univ_two]
+  ring
+
+/-- For 0<a<1, (1,a,1−a) are positive prices annihilating the attainable transfers. -/
+theorem twoStateBondArrow_pricing {a : ℝ} (ha : 0 < a) (hb : a < 1) :
+    ![1, a, 1 - a] ∈ PricingVectors (transferSpace (twoStateBondArrow a)) := by
+  refine ⟨?_, ?_⟩
+  · intro n
+    fin_cases n <;> simp <;> linarith
+  · intro x hx
+    obtain ⟨y, _, rfl⟩ := (mem_transferSpace _ _).mp hx
+    rw [twoStateBondArrow_transfer]
+    simp [dotProduct, Fin.sum_univ_succ]
+    ring
+
+/-- Keeping each initial holding through maturity respects all trading restrictions. -/
+theorem twoStateBondArrow_constant_legitimate (a : ℝ) (v : Fin 2 → ℝ) :
+    Legitimate (twoStateBondArrow a) (fun _ => v) := by
+  intro n s hn
+  have he : n ≠ 0 := hn
+  simp [inherited, twoStateBondArrow, twoTerminalTree, he]
+
+/-- Explicit portfolios replicate both root-financed terminal claims, proving completeness. -/
+theorem twoStateBondArrow_complete {a : ℝ} (ha : 0 < a) (hb : a < 1) :
+    Module.finrank ℝ (transferSpace (twoStateBondArrow a)) = Fintype.card (Fin 3) - 1 := by
+  apply lemma_16_10_sufficient (twoStateBondArrow_pricing ha hb) 0
+  intro n hn
+  fin_cases n
+  · exact (hn rfl).elim
+  · apply (mem_transferSpace _ _).mpr
+    refine ⟨fun _ => ![0, 1], twoStateBondArrow_constant_legitimate a _, ?_⟩
+    rw [twoStateBondArrow_transfer]
+    funext m
+    fin_cases m <;> simp [arrowTransfer]
+  · apply (mem_transferSpace _ _).mpr
+    refine ⟨fun _ => ![1, -1], twoStateBondArrow_constant_legitimate a _, ?_⟩
+    rw [twoStateBondArrow_transfer]
+    funext m
+    fin_cases m <;> simp [arrowTransfer]
+    ring
+
+/-- A complete viable concrete market has exactly one full-support martingale distribution. -/
+theorem twoStateBondArrow_unique_martingale {a : ℝ} (ha : 0 < a) (hb : a < 1) :
+    ∃! μ, MartingaleDistribution twoTerminalTree (twoStateBondArrow a) μ :=
+  (problem_16_11_completeness _ _ (twoStateBondArrow_unitBond a)
+    (viable_of_pricing (twoStateBondArrow_pricing ha hb))).mp
+      (twoStateBondArrow_complete ha hb)
+
+/-- At price zero the first-state claim is an explicit arbitrage, so the market is not viable. -/
+theorem twoStateBondArrow_zero_not_viable : ¬ Viable (twoStateBondArrow 0) := by
+  intro hv
+  have hno := noArbitrage_of_viable hv
+  have hx : ![0, 1, 0] ∈ transferSpace (twoStateBondArrow 0) := by
+    apply (mem_transferSpace _ _).mpr
+    refine ⟨fun _ => ![0, 1], twoStateBondArrow_constant_legitimate 0 _, ?_⟩
+    rw [twoStateBondArrow_transfer]
+    norm_num
+  have he := hno _ hx (by intro n; fin_cases n <;> norm_num)
+  have h := congrFun he 1
+  norm_num at h
+
+open Classical in
+/-- The two immediate successor cells at the root are exactly nodes one and two. -/
+theorem twoTerminalTree_successor_sum (f : Fin 3 → ℝ) :
+    (∑ q : ImmediateSuccessor twoTerminalTree 0, f q.val) = f 1 + f 2 := by
+  rw [← Finset.sum_subtype
+    (Finset.univ.filter (fun m => twoTerminalTree.predecessor m = some 0)) (by simp) f]
+  simp [Finset.sum_filter, twoTerminalTree, Fin.sum_univ_succ]
+
+open Classical in
+/-- The conditional-mean equations hold with weights (a,1−a), including the zero-probability
+boundary. -/
+theorem twoStateBondArrow_martingale_equations (a : ℝ) :
+    ∀ n, ¬ Terminal twoTerminalTree n → ∀ s,
+      securityProcess twoTerminalTree (twoStateBondArrow a) s n =
+        (∑ q : ImmediateSuccessor twoTerminalTree n,
+          terminalSum twoTerminalTree (twoStateWeight a) q.val *
+            securityProcess twoTerminalTree (twoStateBondArrow a) s q.val) /
+          terminalSum twoTerminalTree (twoStateWeight a) n := by
+  intro n hn s
+  have he : n = 0 := by simpa [twoTerminalTree_terminal] using hn
+  subst n
+  have hroot : terminalSum twoTerminalTree (twoStateWeight a) 0 = 1 :=
+    (terminalSum_at_root twoTerminalTree _).trans (twoStateWeight_total a)
+  have h1 := (twoTerminalTree_terminal 1).mpr (by decide)
+  have h2 := (twoTerminalTree_terminal 2).mpr (by decide)
+  rw [twoTerminalTree_successor_sum (fun m => terminalSum twoTerminalTree (twoStateWeight a) m *
+    securityProcess twoTerminalTree (twoStateBondArrow a) s m), hroot,
+    terminalSum_at_terminal twoTerminalTree _ ⟨1, h1⟩,
+    terminalSum_at_terminal twoTerminalTree _ ⟨2, h2⟩]
+  fin_cases s <;> simp [securityProcess, twoTerminalTree_terminal, twoStateBondArrow,
+    twoStateWeight]
+
+open Classical in
+/-- At a=0 the weights form a probability distribution but assign zero to the first possible
+state. -/
+theorem twoStateBondArrow_zero_probability :
+    (∀ s : TerminalState twoTerminalTree, 0 ≤ twoStateWeight 0 s) ∧
+      (∑ s : TerminalState twoTerminalTree, twoStateWeight 0 s) = 1 ∧
+      twoStateWeight 0 ⟨1, (twoTerminalTree_terminal 1).mpr (by decide)⟩ = 0 := by
+  refine ⟨?_, twoStateWeight_total 0, by norm_num [twoStateWeight]⟩
+  intro s
+  unfold twoStateWeight
+  split_ifs <;> norm_num
+
+/-- For an interior price the explicit weights are a full-support martingale distribution. -/
+theorem twoStateBondArrow_distribution {a : ℝ} (ha : 0 < a) (hb : a < 1) :
+    MartingaleDistribution twoTerminalTree (twoStateBondArrow a) (twoStateWeight a) := by
+  refine ⟨(twoStateWeight_martingale ha hb).1, twoStateWeight_total a, ?_⟩
+  intro n hn s
+  convert twoStateBondArrow_martingale_equations a n hn s using 1
+  congr! 3
+
+/-- The unique martingale probabilities are exactly the state claim's price and its complement. -/
+theorem twoStateBondArrow_unique_exact {a : ℝ} (ha : 0 < a) (hb : a < 1)
+    (μ : TerminalState twoTerminalTree → ℝ) :
+    MartingaleDistribution twoTerminalTree (twoStateBondArrow a) μ ↔ μ = twoStateWeight a := by
+  constructor
+  · intro hμ
+    exact complete_martingaleDistribution_unique _ _ (twoStateBondArrow_unitBond a)
+      (twoStateBondArrow_complete ha hb) hμ (twoStateBondArrow_distribution ha hb)
+  · rintro rfl
+    exact twoStateBondArrow_distribution ha hb
+
+/-- The family, including its nonviable zero-price boundary, satisfies Assumption 16.5. -/
+theorem twoStateBondArrow_bookSecurities (a : ℝ) :
+    BookSecurities twoTerminalTree (twoStateBondArrow a) := by
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    fin_cases n <;> fin_cases s <;> norm_num [twoStateBondArrow]
+  · intro n s hn
+    change n = 0 at hn
+    subst n
+    exact ⟨1, root_mem_ancestry twoTerminalTree 1, by decide⟩
+  · intro n s hn
+    have hne : n ≠ 0 := by
+      intro he
+      simp [twoStateBondArrow, he] at hn
+    exact ⟨0, ⟨root_mem_ancestry twoTerminalTree n, Ne.symm hne⟩, rfl⟩
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -8089,3 +8971,67 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.zeroLowestDividendMarket_viable
 #print axioms Kreps.TimeAndUncertainty.zeroLowestDividendMarket_bookSecurities
 #print axioms Kreps.TimeAndUncertainty.zeroLowestDividendMarket_incomplete
+#print axioms Kreps.TimeAndUncertainty.first_successor_unique
+#print axioms Kreps.TimeAndUncertainty.terminalSum
+#print axioms Kreps.TimeAndUncertainty.terminalSum_at_terminal
+#print axioms Kreps.TimeAndUncertainty.terminalSum_at_root
+#print axioms Kreps.TimeAndUncertainty.terminalSum_positive
+#print axioms Kreps.TimeAndUncertainty.terminalSum_successors
+#print axioms Kreps.TimeAndUncertainty.terminalSum_unique
+#print axioms Kreps.TimeAndUncertainty.terminalSum_smul
+#print axioms Kreps.TimeAndUncertainty.futureDividendValue_terminal
+#print axioms Kreps.TimeAndUncertainty.harmonic_iff_terminal_conditional
+#print axioms Kreps.TimeAndUncertainty.terminalSum_div
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.mk
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.predecessor
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.nontrivial
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.trades
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.dividends
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.bond_dividend
+#print axioms Kreps.TimeAndUncertainty.UnitBondMarket.bond_price
+#print axioms Kreps.TimeAndUncertainty.securityProcess
+#print axioms Kreps.TimeAndUncertainty.MartingaleDistribution
+#print axioms Kreps.TimeAndUncertainty.unitBond_pricing_mass
+#print axioms Kreps.TimeAndUncertainty.pricing_martingaleDistribution
+#print axioms Kreps.TimeAndUncertainty.martingaleDistribution_pricing
+#print axioms Kreps.TimeAndUncertainty.problem_16_11_viability
+#print axioms Kreps.TimeAndUncertainty.complete_pricing_proportional
+#print axioms Kreps.TimeAndUncertainty.complete_of_pricing_proportional
+#print axioms Kreps.TimeAndUncertainty.complete_martingaleDistribution_unique
+#print axioms Kreps.TimeAndUncertainty.unique_martingaleDistribution_complete
+#print axioms Kreps.TimeAndUncertainty.problem_16_11_completeness
+#print axioms Kreps.TimeAndUncertainty.martingalePMF
+#print axioms Kreps.TimeAndUncertainty.martingalePMF_real
+#print axioms Kreps.TimeAndUncertainty.martingalePMF_full_support
+#print axioms Kreps.TimeAndUncertainty.information_ancestry_iff_cell
+#print axioms Kreps.TimeAndUncertainty.terminalSum_information_cell
+#print axioms Kreps.TimeAndUncertainty.information_successor_date
+#print axioms Kreps.TimeAndUncertainty.StateMartingaleDistribution
+#print axioms Kreps.TimeAndUncertainty.stateMartingaleDistribution_iff
+#print axioms Kreps.TimeAndUncertainty.problem_16_11_states_viability
+#print axioms Kreps.TimeAndUncertainty.problem_16_11_states_completeness
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket_unitBond
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket_process
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket_martingale
+#print axioms Kreps.TimeAndUncertainty.twoTerminalTree_terminal
+#print axioms Kreps.TimeAndUncertainty.twoStateWeight
+#print axioms Kreps.TimeAndUncertainty.twoStateWeight_total
+#print axioms Kreps.TimeAndUncertainty.twoStateWeight_martingale
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_viable
+#print axioms Kreps.TimeAndUncertainty.bondOnlyMarket_twoStates_incomplete
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_unitBond
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_transfer
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_pricing
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_constant_legitimate
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_complete
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_unique_martingale
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_zero_not_viable
+#print axioms Kreps.TimeAndUncertainty.twoTerminalTree_successor_sum
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_martingale_equations
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_zero_probability
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_distribution
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_unique_exact
+#print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_bookSecurities

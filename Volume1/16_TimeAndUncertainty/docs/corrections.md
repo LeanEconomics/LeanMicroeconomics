@@ -111,3 +111,27 @@ The completed theorem has no sorted-state restriction: a finite increasing
 enumeration is constructed from distinct dividends and then used only inside
 the proof. Nor are terminal spanning, proportional state prices or dynamic
 completeness assumed; all three are proved from the printed payoff family.
+
+## Full support and trading in Problem 16.11
+
+The probability language on pp. 435–436 must require strictly positive probability
+for every possible state. This is the finite meaning of the source's term
+“equivalent martingale measure.” The formal statements expose full support;
+positive contingency masses are then proved, rather than separately assumed.
+
+The restriction is necessary even when every security trades before maturity
+and all of Assumption 16.5 holds. `twoStateBondArrow 0` has a unit-price riskless
+bond and a free claim paying one only in the first terminal state. Buying that
+claim is an arbitrage, so `twoStateBondArrow_zero_not_viable` disproves viability.
+Nevertheless the probabilities (0,1) sum to one and satisfy every one-step
+martingale equation, as `twoStateBondArrow_martingale_equations` proves.
+Thus replacing full support by arbitrary nonnegative probabilities would make
+the first assertion false. Terminal nodes require no further conditioning.
+
+`UnitBondMarket` also explicitly requires every security to trade at every
+nonterminal contingency, matching the exercise's use of its quote in every
+conditional-mean equation. The theorem does not claim that unrestricted quotes
+at nodes where an asset cannot trade characterize viability. The bond is the
+numeraire, with quote one and terminal dividend one. At maturity the process
+uses the dividend. Information-cell probabilities and next-date successors are
+derived from the existing primitive information structure.

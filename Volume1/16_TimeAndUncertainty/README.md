@@ -6,6 +6,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
+| Problem 16.11, pp. 435–436 | Proved: viability iff full-support martingale probabilities; uniqueness iff completeness under viability; original-state conditional means, Mathlib probability bridge, and complete/incomplete/boundary examples. | `TreeConditioning`, `MartingalePricing`, `MartingaleInformation`, `MartingaleExamples` |
 | Problem 16.10, p. 435 | Proved: the literal primary/call family with arbitrary state labels and positive terminal payments gives full dynamic completeness; a viable boundary example disproves the zero-payment relaxation. | `TerminalSpanning`, `CallOptions` |
 | §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `Information`, `InformationTree`, `Figure16` |
 | Delayed production and storage, pp. 389–391 | Proved: input/output timing, state-dependent yields, three-period storage costs and exact spoilage; formalized the no-breach assumption on realized paths. | `DelayedProduction` |
@@ -46,6 +47,7 @@ with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 | Module | Purpose |
 | --- | --- |
+| `TreeConditioning`, `MartingalePricing`, `MartingaleInformation`, `MartingaleExamples` | Finite conditional means, Problem 16.11 with full support, original-state and Mathlib probability bridges, and explicit market witnesses. |
 | `TerminalSpanning`, `CallOptions` | Proves Problem 16.10 for the literal primary/call family, arbitrary labels and positive terminal payments; derives dynamic completeness and verifies the zero-payment boundary counterexample. |
 | `StateClaims`, `InformationStateClaims` | State-based completeness, explicit viability and exact original-state indexing/trading bridges. |
 | `DebtExamples` | Issue-only, retradable and subtree-specific fixed-date debt constructions with primitive restrictions. |
