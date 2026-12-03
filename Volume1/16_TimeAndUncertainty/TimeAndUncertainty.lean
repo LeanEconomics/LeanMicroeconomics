@@ -111,6 +111,9 @@ import TimeAndUncertainty.ProductionEquilibriumCorrespondence
 
 import TimeAndUncertainty.ProductionEquilibriumExample
 
+import TimeAndUncertainty.SubsequentOwners
+import TimeAndUncertainty.SubsequentOwnersExample
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

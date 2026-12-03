@@ -18,8 +18,8 @@ are proved, using the existing transfer space and consolidated-budget results.
 
 These building blocks are assembled into the dynamic production equilibrium
 correspondence and general-equilibrium financing invariance in
-`ProductionEquilibriumCorrespondence`. The subsequent-owner technology caveat
-remains a separate open source obligation.
+`ProductionEquilibriumCorrespondence`.
+`SubsequentOwners` proves the separate technology qualification.
 -/
 
 namespace Kreps.TimeAndUncertainty

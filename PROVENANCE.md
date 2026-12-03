@@ -164,3 +164,11 @@ pages, result numbers and bibliographic details, and keeps the locally supplied 
 outside version control. It does not distribute the textbook or its figures.
 The same applies to Mas-Colell, Whinston and Green's *Microeconomic Theory* (1995) and to
 Tirole's *The Theory of Industrial Organization* (1988).
+
+## Kreps Chapter 16 Student's Guide
+
+The public [Princeton University Press Chapter 16 guide](https://pup-assets.s3.amazonaws.com/public/resources/9780691155838/microeconomic-foundations-1-chap16guide.pdf),
+SG-16.16–18, was consulted on 2026-12-03 for Problem 16.15's firm objective and
+subsequent-owner technology qualification. The formal subtree-splicing condition,
+proofs and supplementary counterexample are this repository's implementation.
+The guide remains an external source; its PDF and prose are not distributed here.

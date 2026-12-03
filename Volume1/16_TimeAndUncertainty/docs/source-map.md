@@ -45,9 +45,9 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Security-price indeterminacy, pp. 417–418 | COMPLETE: `problem_16_12` constructs arbitrary positive claim prices in the monetary-claims vocabulary; `problem_16_12_epppe` proves the literal general-security EPPPE statement on the original event tree. New spot prices and exactly clearing portfolios are explicitly constructed. |
 | Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
 | Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
-| Complete-market firms meta-proposition, pp. 425–427 | PARTIAL: full forward/reverse production EPPPE correspondence with the existing Chapter 14 economy; exact initial ownership, fair endogenous equity quotes, nonnegative dividends, joint firm/consumer financial clearing and equity supply one. Every specified book-clearing financing/dividend plan preserves the real equilibrium allocation at fixed spot and exogenous security prices. Initial shareholders' feasible consumption sets expand with operating value. Two productive equilibria verify the hypotheses. OPEN: the separate subsequent-owner technology caveat, whose explanation is deferred to the Student's Guide. |
+| Complete-market firms meta-proposition, pp. 425–427 | COMPLETE for the specified financing/equity model: original Chapter 14 allocation correspondence, actual initial ownership, endogenous quotes, joint financial clearing, supply-one equity, and invariance retaining arbitrary specified cleared financing/dividend plans. Initial equity maximization equals operating NPV maximization. Subsequent-owner value and consolidated-budget comparisons use an explicit subtree-splicing technology condition and preserve realized past production and financing; a counterexample proves that the condition cannot simply be omitted. This does not quantify over every possible institutional specification in the informal meta-proposition. |
 | Alice–Bob destruction example, pp. 427–430; Table 16.2 | COMPLETE for the literal example and table: `aliceBob_shutdown_equilibrium` and `aliceBob_destruction_equilibrium` prove feasibility, global utility optimality and exact goods/savings/equity clearing. `aliceBob_regular` proves all maintained consumer assumptions. `aliceBob_complete_equilibrium` supplies the exact benchmark. `EquityCompleteness` derives terminal replication and the consolidated budget. Unanimous improvement and the failure of equity-value/profit maximization are proved. All Table 16.2 prices, positions, consumptions and utility entries have explicit rational error certificates. |
-| Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | COMPLETE for the literal Alice–Bob incentive comparison: `alice_postTrade_cancellation` proves Alice’s strict fixed-portfolio preference, while `bob_postTrade_cancellation_infeasible` proves Bob cannot meet his state-one debt. `aliceBob_negative_value_preferred` proves the ex-ante failure of equity-value maximization. General subsequent-owner qualifications remain part of the OPEN firms meta-proposition/Problem 16.15. |
+| Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | COMPLETE for the literal Alice–Bob incentive comparison: `alice_postTrade_cancellation` proves Alice’s strict fixed-portfolio preference, while `bob_postTrade_cancellation_infeasible` proves Bob cannot meet his state-one debt. `aliceBob_negative_value_preferred` proves the ex-ante failure of equity-value maximization. The general subsequent-owner qualification is proved separately in `SubsequentOwners` under an explicit technology condition. |
 
 ## Problems
 
@@ -65,9 +65,9 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.10, p. 435 | COMPLETE with positive terminal payments explicit: `problem_16_10` proves dimension N−1 for the exact primary security plus calls at all nonmaximal strikes. Increasing enumeration is derived from distinct dividends, so no sorted-label premise remains. The payoff matrix is nonsingular; actual terminal replication yields proportional pricing vectors and full event-tree completeness. `callOptionMarket_viable_quotes` and `callOptionMarket_bookSecurities` provide viability and 16.5 witnesses. A separate viable two-state example with primary dividends (0,1) satisfies 16.5 but is incomplete, documenting why zero payment cannot be added to the result. |
 | 16.11, pp. 435–436 | COMPLETE with full support and all-nonterminal trading explicit: viability iff martingale probabilities, and uniqueness iff completeness under viability; uniqueness alone implies viability and completeness. Original-state information-cell wrappers derive cell masses and next-date conditioning from the primitive partitions. Mathlib PMF preserves all weights and has full support. Bond-only and bond-plus-Arrow examples verify incomplete and complete viable cases. A free Arrow claim satisfies the equations under probabilities (0,1) but is an arbitrage, proving the full-support qualification necessary. |
 | 16.12, p. 436 | COMPLETE: `problem_16_12_epppe`, with arbitrary positive replacement quotes, unchanged consumption, explicit adjusted spot prices and portfolios. Both directions of the general-security/monetary-claims equilibrium bridge are proved. |
-| 16.13, p. 436 | COMPLETE, including the optional production extension: `proposition_16_15` proves exchange welfare, and `problem_16_13_production` proves welfare with firms using the existing Chapter 14 economy, original ownership and endogenous profit income. Full-subspace and no-firm equivalences prove compatibility with the earlier models. `constrainedExample_certificate` verifies all welfare hypotheses for a productive equilibrium in a nonzero proper subspace. The separate subsequent-owner technology caveat in Problem 16.15 remains open. |
+| 16.13, p. 436 | COMPLETE, including the optional production extension: `proposition_16_15` proves exchange welfare, and `problem_16_13_production` proves welfare with firms using the existing Chapter 14 economy, original ownership and endogenous profit income. Full-subspace and no-firm equivalences prove compatibility with the earlier models. `constrainedExample_certificate` verifies all welfare hypotheses for a productive equilibrium in a nonzero proper subspace. The distinct dynamic firms model is handled by Problem 16.15. |
 | 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
-| 16.15, p. 436 | PARTIAL: the requested precise dynamic model, both allocation-correspondence directions, primitive-consumer wrapper, initial-owner budget monotonicity and general-equilibrium financing/dividend invariance are proved. The subsequent-owner technology caveat remains OPEN; no claim that arbitrary technologies support ex-post owner unanimity. |
+| 16.15, p. 436 | COMPLETE for the precise `ProductionEPPPE` model: both allocation directions, primitive-consumer implementation, initial-owner budget monotonicity, general-equilibrium financing/dividend invariance, exact equity/operating objective equivalence and the subsequent-owner technology qualification. The latter is stated as `StateSeparableTechnology`, with unchanged realized past and nonnegative current stakes for consolidated-budget inclusion. Product technologies satisfy it; the finite coupled example fails it and loses continuation optimality. |
 | 16.16, p. 436 | COMPLETE: `problem_16_16` proves exact no-disposal and destructive equilibria for endowments (10.5,18,0)/(10.5,0,18) and the footnote technology. The firm finances the unit input by savings debt, pays strictly positive dividends, and clears its books without shareholder levies. Both equity prices are positive. Both initial owners prefer disposal despite its lower equity value and strictly lower discounted profit. Terminal replication, the actual Chapter-14 production benchmark, coordinate/utility bounds, Alice’s later cancellation incentive and Bob’s resulting inability to deliver are proved. |
 
 No numerical illustration, finite special case, assumption of an equilibrium, or copied declaration
@@ -441,9 +441,8 @@ all portfolios are legitimate, and both dividend streams have value one.
 Both corresponding equities have quote one and preserve market completeness.
 These financing identities are extended to full production EPPPE certificates below.
 
-The dynamic equilibrium correspondence and general-equilibrium financing invariance
-are now established in the modules described below. The separate subsequent-owner
-production-technology caveat remains open.
+The dynamic equilibrium correspondence, general-equilibrium financing invariance,
+and subsequent-owner technology qualification are established below.
 
 ## Dynamic firms: allocation correspondence and specified financing plans
 
@@ -501,6 +500,27 @@ financing plans with dividends (0,1,1) and (0,2,0), including the exact specifie
 firm portfolios. Local insatiability, original Walrasian optimality, and the full
 dynamic equilibrium certificates are proved.
 
-The subsequent-owner caveat remains open. The source refers to a production-
-technology condition explained in the Student's Guide; the present allocation
-and initial-owner results do not silently assume or claim that separate condition.
+The subsequent-owner qualification is made precise below; it is not inferred
+from the allocation correspondence alone.
+
+## Subsequent ownership and initial equity value
+
+The publisher's [Student's Guide, SG-16.16–18](https://pup-assets.s3.amazonaws.com/public/resources/9780691155838/microeconomic-foundations-1-chap16guide.pdf#page=16)
+was reviewed alongside Problem 16.15. `StateSeparableTechnology` is our precise
+sufficient formulation: feasible continuations sharing the realized production
+past can be spliced into the original plan while retaining unrealized branches.
+Independent node technologies satisfy it. Under this condition, global profit
+maximization implies continuation optimality. Preserving past financing fixes
+inherited financial wealth; the existing subtree transfer identity then gives
+the dividend-plus-equity value comparison, including an actual EPPPE wrapper.
+Nonnegative current stakes and unchanged other wealth yield inclusion of the
+consolidated continuation budgets, without any strict-preference claim.
+
+The initial dividend plus equity quote equals normalized operating NPV.
+`financed_equity_maximization_iff` proves equivalence of the two firm objectives,
+including alternatives that cannot finance nonnegative dividends.
+
+The counterexample's technology contains inactivity and plans (0,1,2), (0,2,0).
+The first maximizes total value, but the second improves output after state one
+occurs. Both preserve the realized past and clear books with zero financing and
+nonnegative dividends. The technology fails the explicit splicing condition.

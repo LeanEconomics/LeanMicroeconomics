@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T23:36:29.577985+00:00",
-  "theorems": 592,
+  "checked_at_utc": "2026-12-03T23:49:06.047679+00:00",
+  "theorems": 608,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -84,9 +84,11 @@
     "TimeAndUncertainty/FirmConsumerBudgets.lean": 4,
     "TimeAndUncertainty/ProductionEquilibrium.lean": 5,
     "TimeAndUncertainty/ProductionEquilibriumCorrespondence.lean": 7,
-    "TimeAndUncertainty/ProductionEquilibriumExample.lean": 5
+    "TimeAndUncertainty/ProductionEquilibriumExample.lean": 5,
+    "TimeAndUncertainty/SubsequentOwners.lean": 11,
+    "TimeAndUncertainty/SubsequentOwnersExample.lean": 5
   },
-  "audited_declarations": 933,
+  "audited_declarations": 955,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -4752,6 +4754,116 @@
       "name": "Kreps.TimeAndUncertainty.financingExample_two_equilibria",
       "kind": "theorem",
       "module": "TimeAndUncertainty/ProductionEquilibriumExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.spliceProduction",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.SameProductionPast",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.StateSeparableTechnology",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.spliceProduction_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.stateSeparable_continuation_optimal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.stateSeparable_product",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.firmBooksClear_subtree_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.inheritedValue_samePast",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.firmEquityMarket_current_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subsequent_owner_equity_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.firmEquityMarket_root_profit",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.financed_equity_maximization_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subsequent_owner_budget_inclusion",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productionEPPPE_subsequent_owner",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwners.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledOutput",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledRevision",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology_maximum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology_same_past",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology_improvement",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology_not_stateSeparable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.coupledTechnology_books",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubsequentOwnersExample.lean"
     }
   ],
   "full_build": "passed",
@@ -9287,6 +9399,116 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.spliceProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.SameProductionPast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.StateSeparableTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.spliceProduction_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.stateSeparable_continuation_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.stateSeparable_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.firmBooksClear_subtree_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.inheritedValue_samePast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.firmEquityMarket_current_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subsequent_owner_equity_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.firmEquityMarket_root_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.financed_equity_maximization_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subsequent_owner_budget_inclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productionEPPPE_subsequent_owner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledRevision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology_same_past": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology_improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology_not_stateSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.coupledTechnology_books": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -9366,23 +9588,25 @@
     "TimeAndUncertainty/GenericRealMarkets.lean": "23b5ed72d1c91d927d34c4a95a6f2590e0476e2128606c84f283be77db8469ba",
     "TimeAndUncertainty/ConstrainedProduction.lean": "5a3cc4ee13321efb550bbeaffa8d2096d90cf78b74599977511fbc11d31f04c6",
     "TimeAndUncertainty/ConstrainedProductionExample.lean": "0e7b3ec71b2180bf661f6997d2bd1720cb34a8999f6093d79e07668fea429454",
-    "TimeAndUncertainty/FirmFinancing.lean": "1535c9dadb4a09e7e1c4c0c0da52859b094ffe55b103157dde47d6b0d08b90b5",
+    "TimeAndUncertainty/FirmFinancing.lean": "dd0acbab8137fdd355626bd3682d1d84e08d03ae33921be4add88c0533e98677",
     "TimeAndUncertainty/InitialEquity.lean": "60558089a086234e739ce2d97b0b863019175fcefe984ab99aa465bb8f06166e",
     "TimeAndUncertainty/FirmFinancingExample.lean": "0c68edd834dcf2a81d3c022b09eb00fe06a9c3b5fad79e325cd5fa458a4326a9",
     "TimeAndUncertainty/FirmConsumerBudgets.lean": "d0bc5514b5a65e3945f85a9471edf2356019086f8b283e8b6f4f063175ee0a27",
     "TimeAndUncertainty/ProductionEquilibrium.lean": "a40a4ed5204908cfbc63acf2bb8c7154546a23a72a674648bc23ccfc73c2d4e1",
     "TimeAndUncertainty/ProductionEquilibriumCorrespondence.lean": "968924952891cc0be02ebc232b82f3de02593306ce3096b73342b03378996ed8",
     "TimeAndUncertainty/ProductionEquilibriumExample.lean": "7d1b2d7c24eb39decbc78fe346956a78db5d894f69332b5608d8d63eccf12f5e",
-    "TimeAndUncertainty.lean": "66adbb33e47d297a32d15270103d2f7f0f321e3e4254953803a230ee999c8e53",
+    "TimeAndUncertainty/SubsequentOwners.lean": "54daf9be96e757f50beb769c3a4c41191a7fc645c96192137ddfa7e2d9f50c81",
+    "TimeAndUncertainty/SubsequentOwnersExample.lean": "4a123b67546876d7c36f4fe5f37d2573b35f5a1afb8e1df2c806cf753cef671e",
+    "TimeAndUncertainty.lean": "c7a873a07682e20bd19770f33b686ab1eba756b563d8a631cd4784d1f0a20d83",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "a3ac602c144da3569562e64549a29cec248433d97c400dbca04465f49e34d827",
+    "proof-manifest.json": "e6c41b845a2b62412d7ba1e4eeb63c8cd8fe6df6abe3d6f4becf3644d6a92f8d",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "318d09a172f8604c5f89d9a63481d6cd7e017af503c6c94990ec37f313ad5776",
+  "fresh_audit_sha256": "213db63f16200da6c20eeab4342404c56462bd09aa08f2b82384481fbd5cb0ee",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain. Problem 16.8 is proved, including the optional generic matrix-rank fact from polynomial null sets, all square minors simultaneously, local-rank-to-dynamic-completeness, the literal i.i.d. absolutely continuous and uniform-[0,1] laws, Assumption 16.5, the sharp security-count comparison, and real-dividend implementation for each fixed Walrasian equilibrium with wheat normalization. Problem 16.13 now includes the optional firms extension: a constrained production equilibrium built from the existing Chapter 14 economy, original ownership and profit income, welfare under constrained local insatiability, exact full-subspace and no-firm equivalences, and an explicit productive witness in a nonzero proper subspace. This does not claim the dynamic firms theorem in Problem 16.15. Problem 16.15 remains partial: new building blocks prove exact firm-book financing criteria, cash-flow present-value invariance, fixed-shareholder budget independence, actual initial-equity accounting and supply-one identities, and preservation of a complete transfer space when fairly priced securities are adjoined. Dynamic correspondence and financing invariance are completed below; the subsequent-owner caveat remains open. Problem 16.15 now has a precise production EPPPE, exact original Chapter 14 household-budget and allocation equivalence, jointly clearing household/firm financial portfolios, actual equity supply one, endogenous present-value quotes, primitive-consumer implementation, initial-owner budget monotonicity, and general-equilibrium invariance retaining any specified cleared financing/dividend plans. Two full productive equilibrium witnesses are verified. The subsequent-owner technology caveat remains OPEN.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain. Problem 16.8 is proved, including the optional generic matrix-rank fact from polynomial null sets, all square minors simultaneously, local-rank-to-dynamic-completeness, the literal i.i.d. absolutely continuous and uniform-[0,1] laws, Assumption 16.5, the sharp security-count comparison, and real-dividend implementation for each fixed Walrasian equilibrium with wheat normalization. Problem 16.13 now includes the optional firms extension: a constrained production equilibrium built from the existing Chapter 14 economy, original ownership and profit income, welfare under constrained local insatiability, exact full-subspace and no-firm equivalences, and an explicit productive witness in a nonzero proper subspace. This does not claim the dynamic firms theorem in Problem 16.15. Problem 16.15 remains partial: new building blocks prove exact firm-book financing criteria, cash-flow present-value invariance, fixed-shareholder budget independence, actual initial-equity accounting and supply-one identities, and preservation of a complete transfer space when fairly priced securities are adjoined. Dynamic correspondence and financing invariance are completed below; the subsequent-owner qualification is completed below. Problem 16.15 now has a precise production EPPPE, exact original Chapter 14 household-budget and allocation equivalence, jointly clearing household/firm financial portfolios, actual equity supply one, endogenous present-value quotes, primitive-consumer implementation, initial-owner budget monotonicity, and general-equilibrium invariance retaining any specified cleared financing/dividend plans. Two full productive equilibrium witnesses are verified. The subsequent-owner qualification is completed below. Problem 16.15 is complete for the specified ProductionEPPPE model: initial equity/operating-profit objective equivalence and subsequent-owner continuation value are proved under an explicit subtree-splicing technology condition, preserving realized production and financial history. Nonnegative current stakes give consolidated continuation-budget inclusion. Independent-node technologies satisfy the condition; a finite coupled technology supplies a counterexample when it is omitted.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }
