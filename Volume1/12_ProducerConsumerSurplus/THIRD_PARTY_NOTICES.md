@@ -7,8 +7,9 @@ The verifier and its tests retain the unchanged DynamicProgramming baseline reco
 in the root provenance file. The pinned project configuration follows the existing
 Kreps chapter projects.
 
-The following modules are attributed local copies from this repository at commit
-`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+The 39 consumer prerequisites are attributed local copies from this repository at
+commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`. The eight modules under `Production/`
+are copied from Chapter 9 at published commit `1ebcd70`.
 Imports and namespaces are adapted to the independent `ProducerConsumerSurplus` library.
 Documentation attribution and line wrapping are added. Mathematical statements and
 proofs are preserved. MWG modules retain their result names and source citations;
@@ -55,13 +56,22 @@ Chapter 12 results are identified separately in chapter-specific wrappers.
 | `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/ExpContinuity.lean` | [ProducerConsumerSurplus/ClassicalDemand/ExpContinuity.lean](ProducerConsumerSurplus/ClassicalDemand/ExpContinuity.lean) |
 | `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/IntegrabilityBasic.lean` | [ProducerConsumerSurplus/ClassicalDemand/IntegrabilityBasic.lean](ProducerConsumerSurplus/ClassicalDemand/IntegrabilityBasic.lean) |
 | `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/WelfareBasic.lean` | [ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean](ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/Basic.lean` | [ProducerConsumerSurplus/Production/Basic.lean](ProducerConsumerSurplus/Production/Basic.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/Profit.lean` | [ProducerConsumerSurplus/Production/Profit.lean](ProducerConsumerSurplus/Production/Profit.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/ProductionProperties.lean` | [ProducerConsumerSurplus/Production/ProductionProperties.lean](ProducerConsumerSurplus/Production/ProductionProperties.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/SupplySymmetry.lean` | [ProducerConsumerSurplus/Production/SupplySymmetry.lean](ProducerConsumerSurplus/Production/SupplySymmetry.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/Recession.lean` | [ProducerConsumerSurplus/Production/Recession.lean](ProducerConsumerSurplus/Production/Recession.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/FiniteProductionData.lean` | [ProducerConsumerSurplus/Production/FiniteProductionData.lean](ProducerConsumerSurplus/Production/FiniteProductionData.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/ProfitExistence.lean` | [ProducerConsumerSurplus/Production/ProfitExistence.lean](ProducerConsumerSurplus/Production/ProfitExistence.lean) |
+| `Volume1/09_CompetitiveFirms/CompetitiveFirms/ProfitContinuity.lean` | [ProducerConsumerSurplus/Production/ProfitContinuity.lean](ProducerConsumerSurplus/Production/ProfitContinuity.lean) |
+
+The projected continuity proof adapts the compact-envelope argument in Chapter 10
+`DemandContinuity`, and the scalar Slutsky proof adapts Chapter 11
+`LocalDemand.slutsky_equation_local`, both at commit `1ebcd70`. These are mathematical
+adaptations to scalar projected quantities, not full source copies. Their module
+documentation records that distinction.
 
 The source book is cited by result and printed page. Its text and figures are not
 included. The user set the project scope and conventions; AI assistance was used for
 the Lean implementations and documentation. No endorsement or review by the book's
 author, reference-repository maintainers or Mathlib contributors is implied.
-
-The regional-normality and Hicksian-integral additions reuse these same local
-prerequisites. They add no copied module or new Lake dependency. Their supporting
-FTC and parameter-order lemmas are chapter-specific implementations using the pinned
-Mathlib APIs named in the appendix inventory.

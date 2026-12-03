@@ -22,10 +22,23 @@ import EfficiencyAndCore.WelfareSupport
 import EfficiencyAndCore.CoreSeparation
 import EfficiencyAndCore.CoreConvergence
 import EfficiencyAndCore.DebreuScarf
-import EfficiencyAndCore.Lindahl
+import EfficiencyAndCore.BlockingExercises
+import EfficiencyAndCore.CoverGeometry
+import EfficiencyAndCore.DifferentialPrerequisites
 import EfficiencyAndCore.Redistribution
+import EfficiencyAndCore.DifferentialCore
 import EfficiencyAndCore.QuasiOnlyExample
+import EfficiencyAndCore.EdgeworthCore
+import EfficiencyAndCore.Lindahl
+import EfficiencyAndCore.LogSupport
+import EfficiencyAndCore.ExternalityBasic
+import EfficiencyAndCore.LogPlanner
+import EfficiencyAndCore.UtilitySeparation
+import EfficiencyAndCore.ExternalityFrontier
+import EfficiencyAndCore.ExternalityLindahl
+import EfficiencyAndCore.ExternalityOrdinary
 import EfficiencyAndCore.SatiationExample
+import EfficiencyAndCore.WelfareExercises
 
 /-!
 # General equilibrium, efficiency and the core

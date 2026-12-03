@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 271 complete-copy checks, 61 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 9,701 named declarations passed
+The 2026-12-03 audit passed 288 complete-copy checks, 63 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 10,396 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -30,6 +30,7 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Chapter 3 → Chapter 10 | The indirect utility in the expenditure chapter equals Chapter 3's original value function. Spending to attain that utility recovers the original income, including zero income. |
 | Chapter 10 → Chapter 11 | The actual nonconvex expenditure theorem provides the derivative used in classical demand theory. The weaker upper-semicontinuous duality pair applies to the same original demand and value definitions. The original Chapter 10 hull utility preserves Chapter 11 indirect utility, including income zero. |
 | Chapters 10–11 → Chapter 12 | Expenditure duality proves both surplus variation identities using the same indirect utility, including zero income. |
+| Chapter 9 → Chapter 12 | Producer supply is the original Chapter 9 correspondence. Primitive recession assumptions yield exact surplus integrals equal to changes in the original Chapter 9 profit function. |
 | Chapter 9 → Chapter 13 | Industry profit aggregation and simultaneous attainment apply directly to the original firm profit and supply definitions. |
 | Chapter 14 → Chapter 15 | An explicit transport between independent economy structures applies both the first welfare theorem and the actual endowment/share redistribution theorem to Chapter 14 economies. |
 | Chapter 8 → Chapter 15 | Pareto efficiency uses the same all-weak/some-strict convention. |
@@ -37,14 +38,14 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Demand → equilibrium → contingent consumption | The Euclidean and ambient local-insatiability conventions are proved equivalent; contingent bundle values equal the finite product-space dot product. |
 | Environment and proof policy | All sixteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
 
-Chapters 8 and 10 have completed source inventories. Chapters 7, 9 and 11–16 remain
+Chapters 8, 10 and 12 have completed source inventories. Chapters 7, 9, 11 and 13–16 remain
 partial developments; their source maps identify the remaining coverage. The joint audit
 checks the implemented interfaces and copied foundations in every chapter.
 
 Five additional fixed-point proof files from the pinned external LeanEconomics repository
 have separately verified original/adapted hashes and normalized proof bodies, documented
 in Chapter 14's provenance ledger. They are included in the fresh declaration audit but
-not counted among the 271 in-repository copies.
+not counted among the 288 in-repository copies.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in

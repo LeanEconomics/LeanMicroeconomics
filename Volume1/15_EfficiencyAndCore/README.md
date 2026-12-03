@@ -1,8 +1,8 @@
 # General Equilibrium, Efficiency, and the Core
 
 This independent package develops Chapter 15 of Kreps I, pp. 358–385. Work is in progress.
-The checkpoint contains 200 theorems and 371 declarations across 23 modules: 98 chapter
-results and 102 attributed prerequisites. The [source map](docs/source-map.md)
+The checkpoint contains 283 theorems and 474 declarations across 36 modules: 174 chapter
+results and 109 attributed prerequisites. The [source map](docs/source-map.md)
 records every numbered result, example and problem, including the remaining obligations.
 
 Both welfare theorems, quasi-equilibrium qualifications, weak-blocking core membership,
@@ -14,8 +14,11 @@ Problem 15.4 supplies a continuous, convex, locally insatiable two-consumer econ
 efficient boundary allocation cannot become Walrasian under any redistribution.
 Both Debreu–Scarf results are proved: Proposition 15.11 retains strictly positive aggregate
 endowment while allowing individual endowments to vanish; Proposition 15.12 requires no
-convexity, monotonicity or positive endowment. Some exercises and subsidiary examples
-remain open. A [source correction](docs/corrections.md) records
+convexity, monotonicity or positive endowment. The differential alternative, weak-to-strict
+blocking construction, replica-core nesting and all explicit exercise requests are now proved.
+The literal logarithmic externality example has a complete efficient frontier and ordinary
+equilibrium classification, plus an exact efficient Lindahl equilibrium. Its parenthetical
+global uniqueness assertion remains open. A [source correction](docs/corrections.md) records
 the omitted nonzero-price qualification in Proposition 15.4.
 
 The Lake package and Lean library are `EfficiencyAndCore`; chapter numbers appear only in
@@ -27,7 +30,7 @@ python -m unittest discover -s scripts -p 'test_*.py' -v
 python scripts/verify.py
 ```
 
-The full build, fresh source compilation, all 371 declaration axiom audits and all 14 verifier
+The full build, fresh source compilation, all 474 declaration axiom audits and all 14 verifier
 tests passed on 2026-12-03. Only `propext`, `Classical.choice` and `Quot.sound` occur in
 transitive proof dependencies. The verification record identifies the exact checked snapshot.
 
@@ -47,6 +50,19 @@ transitive proof dependencies. The verification record identifies the exact chec
 | `DebreuScarf` | 6 | Exact Proposition 15.11 with aggregate endowment positivity, including zero individual wealth |
 | `Lindahl` | 6 | Full-plan budgets, transfer cancellation and Proposition 15.13 |
 | `SatiationExample` | 13 | Literal square-root/cubic Alice–Bob example and unique equilibrium allocation |
+| `WelfareExercises` | 10 | Equality-feasibility first welfare theorem, Problems 15.1 and 15.3 |
+| `BlockingExercises` | 5 | Positive-donor strict blocking construction and replica-core nesting |
+| `EdgeworthCore` | 4 | Exact two-person core criterion and a nonequilibrium core point |
+| `DifferentialPrerequisites` | 3 | Attributed calculus and coalition prerequisites |
+| `DifferentialCore` | 7 | Primitive supporting marginals and the exact excluded-copy differential proof |
+| `LogSupport` | 4 | Global logarithmic supporting inequalities, including strictness |
+| `LogPlanner` | 4 | Unique clipped logarithmic planner solutions including zero-weight endpoints |
+| `UtilitySeparation` | 4 | Attributed Chapter 8 nonnegative supporting welfare weights |
+| `ExternalityBasic` | 4 | Literal logarithmic utilities, endowments, transfers and full-plan budgets |
+| `ExternalityFrontier` | 13 | Exact characterization of every efficient allocation, including boundaries |
+| `ExternalityOrdinary` | 15 | All ordinary equilibria and their inefficiency, with endogenous positive prices |
+| `ExternalityLindahl` | 7 | Exact algebraic Lindahl witness, global optimization and Pareto efficiency |
+| `CoverGeometry` | 3 | Opposite net trades, zero midpoint and translated supporting budget hyperplane |
 | `Averaging` | 4 | Attributed finite-averaging proofs supporting exact equal treatment |
 | `GeneralEquilibrium/Basic` | 10 | Attributed Chapter 14 economy and equilibrium foundations |
 | `ClassicalDemand/Basic` | 18 | Attributed preference and Euclidean-distance interfaces |

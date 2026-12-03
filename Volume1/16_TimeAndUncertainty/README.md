@@ -6,7 +6,11 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
-| §16.1, pp. 386–388 | Proved: tagged contingencies, refinement, unique ancestors and terminal-state identification. | `Information` |
+| §16.1, pp. 386–388 | Proved: tagged contingencies, refinement, unique ancestors and terminal-state identification. | `FuturesBudgets`, `FuturesEquilibria` | Literal contingent wheat-futures budgets, equilibrium correspondence and spot rescaling. |
+| `CashClaims` | Monetary claims, primitive budget equivalence and exact clearing portfolios under weaker insatiability. |
+| `Information` |
+| Definition 16.3; Proposition 16.4, pp. 393–398 | Proved: exact wheat-futures budgets, positive wheat/futures prices, both allocation conversions and market-clearing positions; independent future spot rescaling. | `FuturesBudgets`, `FuturesEquilibria` |
+| Problem 16.2(b,c), p. 432 | Proved: monetary contingent claims give the same allocation correspondence under the weaker Assumption 16.1', with strict claim prices derived. | `CashClaims` |
 | Definitions 16.6–16.7, pp. 404–406 | Formalized: ex-dividend cash flows, legitimate portfolios, EPPPE, arbitrage and economic viability. | `FinancialMarkets`, `DynamicEconomy`, `Viability` |
 | Proposition 16.8(a), p. 406 | Proved: attainable transfers form a linear subspace. | `FinancialMarkets` |
 | Proposition 16.8(b), pp. 406–407 | Proved: viability, no arbitrage and strictly positive state prices are equivalent; the supporting economy is constructed. | `StatePrices`, `DynamicEconomy`, `Viability` |
@@ -67,6 +71,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 175 declaration
-axiom audits: **92 theorems across 16 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 228 declaration
+axiom audits: **120 theorems across 19 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

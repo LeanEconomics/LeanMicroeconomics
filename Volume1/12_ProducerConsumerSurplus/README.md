@@ -1,28 +1,26 @@
 # Producer and Consumer Surplus
 
-Work in progress for Kreps, *Microeconomic Foundations I*, Chapter 12,
+Formalization of Kreps, *Microeconomic Foundations I*, Chapter 12,
 “Producer and Consumer Surplus”, pp. 289–305.
 
 This independent project uses the pinned Lean and Mathlib `v4.34.0` environment.
-It establishes supply monotonicity and countable multivalued prices, equivalent and
-compensating variation identities (including zero income), Hicksian monotonicity and
-countability, the Hicksian integral identity and its EV/CV corollary, regional
-normality/inferiority equivalence, and the complete constructions and proofs for
-Problems 12.4 and 12.5. Integrability and the demand selections used in Problem 12.5
-are derived from the primitive assumptions; income zero is included.
+It covers all numbered results and Problems 12.1–12.5. Producer results derive
+attainment and continuity from closedness, nonemptiness and the Chapter 9 recession
+condition. Consumer results use continuous, locally insatiable utility. The envelope
+and regional surplus results require uniqueness only of the relevant good's quantity,
+not the entire bundle. Both price-change directions, equal endpoints and income zero
+are included where the source permits them. The differentiable Slutsky comparison
+uses positive income, as required for its open income neighborhood.
 
 The [source map](docs/source-map.md) records each numbered result, example and problem.
-The projected-singleton envelope results, producer-profit integral wrappers,
-normal/inferior-good surplus bounds and Problems 12.1 and 12.3 remain open.
-This checkpoint does not complete Chapter 12.
+Schematic figures have concrete illustrative realizations; their chosen numeric
+formulas are not represented as formulas printed in the book. Consumer seller surplus
+uses endowment-dependent income and retains the EV/CV distinction. The factor-price
+example distinguishes fixed-input-price profit changes from joint-price experiments.
 
-The frozen checkpoint passed the full build, fresh source elaboration and all 816
-declaration axiom audits. All 14 verifier regression tests passed. The working Lean
-sources and configuration matched the audited snapshot before these records were copied.
-
-The library contains 64 chapter-specific theorems and 537 attributed
-prerequisite theorems across 47 modules. See the
-[third-party notices](THIRD_PARTY_NOTICES.md) for all 39 copied modules.
+The library contains 133 chapter-specific theorems and 654 attributed
+prerequisite theorems across 62 modules. See the
+[third-party notices](THIRD_PARTY_NOTICES.md) for all 47 copied modules.
 Counts describe the implemented library, not the extent of source coverage.
 
 | Module | Theorems | Contents |
@@ -68,12 +66,27 @@ Counts describe the implemented library, not the extent of source coverage.
 | [ClassicalDemand/WelfareBasic](ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean) | 22 | Attributed local prerequisite; see third-party notices |
 | [Supply](ProducerConsumerSurplus/Supply.lean) | 5 | Proposition 12.2, intermediate supply, and Proposition 12.10(a) |
 | [CountableExceptions](ProducerConsumerSurplus/CountableExceptions.lean) | 6 | Countable exceptional supply and Hicksian quantity fibers |
-| [SurplusIntegrals](ProducerConsumerSurplus/SurplusIntegrals.lean) | 9 | Signed integrals, finite aggregation, selection independence and analytic FTC |
+| [Production/Basic](ProducerConsumerSurplus/Production/Basic.lean) | 24 | Attributed local prerequisite; see third-party notices |
+| [Production/Profit](ProducerConsumerSurplus/Production/Profit.lean) | 30 | Attributed local prerequisite; see third-party notices |
+| [Production/ProductionProperties](ProducerConsumerSurplus/Production/ProductionProperties.lean) | 17 | Attributed local prerequisite; see third-party notices |
+| [Production/SupplySymmetry](ProducerConsumerSurplus/Production/SupplySymmetry.lean) | 14 | Attributed local prerequisite; see third-party notices |
+| [Production/Recession](ProducerConsumerSurplus/Production/Recession.lean) | 5 | Attributed local prerequisite; see third-party notices |
+| [Production/FiniteProductionData](ProducerConsumerSurplus/Production/FiniteProductionData.lean) | 13 | Attributed local prerequisite; see third-party notices |
+| [Production/ProfitExistence](ProducerConsumerSurplus/Production/ProfitExistence.lean) | 7 | Attributed local prerequisite; see third-party notices |
+| [Production/ProfitContinuity](ProducerConsumerSurplus/Production/ProfitContinuity.lean) | 7 | Attributed local prerequisite; see third-party notices |
 | [Variations](ProducerConsumerSurplus/Variations.lean) | 9 | Definition 12.8, Proposition 12.9, zero income, uniqueness and signs |
-| [HicksianIntegrals](ProducerConsumerSurplus/HicksianIntegrals.lean) | 10 | Primitive-assumption Proposition 12.10(d) and Corollary 12.11 |
-| [MultivaluedDemand](ProducerConsumerSurplus/MultivaluedDemand.lean) | 11 | Complete explicit construction for Problem 12.4 |
 | [RegionalNormality](ProducerConsumerSurplus/RegionalNormality.lean) | 6 | Regional demand definitions, singleton bridges and full Lemma 12.14 |
+| [SurplusIntegrals](ProducerConsumerSurplus/SurplusIntegrals.lean) | 9 | Signed integrals, finite aggregation, selection independence and analytic FTC |
+| [HicksianIntegrals](ProducerConsumerSurplus/HicksianIntegrals.lean) | 10 | Primitive-assumption Proposition 12.10(d) and Corollary 12.11 |
 | [NoIncomeEffects](ProducerConsumerSurplus/NoIncomeEffects.lean) | 8 | Problem 12.5, primitive selection existence and no-income-effect equality |
+| [QuantityContinuity](ProducerConsumerSurplus/QuantityContinuity.lean) | 8 | Projected continuity and Proposition 12.10(c) |
+| [ProducerEnvelope](ProducerConsumerSurplus/ProducerEnvelope.lean) | 12 | Assumption 12.1, Proposition 12.3, Corollaries 12.4/12.6 and Problem 12.1 |
+| [SupplyGeometry](ProducerConsumerSurplus/SupplyGeometry.lean) | 16 | Concrete technologies for every Figure 12.2 geometry and its excluded case |
+| [FactorPriceExample](ProducerConsumerSurplus/FactorPriceExample.lean) | 13 | Fixed/joint factor-price experiments and illustrative Figure 12.1 areas |
+| [MultivaluedDemand](ProducerConsumerSurplus/MultivaluedDemand.lean) | 11 | Complete explicit construction for Problem 12.4 |
+| [ProjectedSlutsky](ProducerConsumerSurplus/ProjectedSlutsky.lean) | 8 | Global inferiority, scalar Slutsky equation and normal-good slope order |
+| [SellerBuyerSurplus](ProducerConsumerSurplus/SellerBuyerSurplus.lean) | 8 | Problem 12.3: endowed consumer sellers and firm input buyers |
+| [SurplusBounds](ProducerConsumerSurplus/SurplusBounds.lean) | 4 | Figure 12.3 and full regional Proposition 12.15 |
 
 From this directory, run the standard build and proof audit.
 

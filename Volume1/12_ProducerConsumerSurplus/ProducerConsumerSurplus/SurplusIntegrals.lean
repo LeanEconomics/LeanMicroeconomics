@@ -16,7 +16,7 @@ the limits. Countably many multivalued prices do not affect either integral.
 
 The final theorem isolates the countable-exception form of the fundamental theorem of
 calculus needed for Corollary 12.4 and Proposition 12.10(d). Its analytic hypotheses
-are explicit; deriving them from the chapter's economic primitives remains separate.
+are explicit; `HicksianIntegrals` and `ProducerEnvelope` supply the economic applications.
 -/
 
 namespace Kreps.ProducerConsumerSurplus

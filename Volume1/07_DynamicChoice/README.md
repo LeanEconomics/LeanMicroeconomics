@@ -4,19 +4,20 @@ This is the independent `Volume1/07_DynamicChoice` proof project in Kreps Founda
 Its Lake package and Lean library are `DynamicChoice`, with namespace `Kreps.DynamicChoice`.
 
 Chapter 7 is in progress. This checkpoint implements Proposition 7.1, all parts of
-Problems 7.1–7.3, the main representation in Problem 7.4, and the literal menu examples.
+Problems 7.1–7.3, the main representation in Problem 7.4, the general reward/menu
+restrictions, and the literal menu examples.
 It also develops nonnegative discrete Bellman theory, positive-reward convergence and
-signed quasi-integrable convergence on general measurable path spaces. The
-[source map](docs/source-map.md) records the
-remaining general reward/menu argument, the additional additive representation in
+signed quasi-integrable convergence on general measurable path spaces. Bounded-discounted
+optimal values and upper/lower history envelopes now have uniform convergence proofs.
+The [source map](docs/source-map.md) records the additional additive representation in
 Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 228 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 201 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 266 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 239 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 349 named declarations across 22 modules.
+compilation and the transitive-axiom audit of all 394 named declarations across 27 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -25,6 +26,7 @@ The generated verification record identifies the checked source snapshot.
 | [Rationalization](DynamicChoice/Rationalization.lean) | 12 | Attributed Chapter 1 rationalization and utility-choice facts. |
 | [FiniteUtility](DynamicChoice/FiniteUtility.lean) | 10 | Attributed finite utility representation from lower contour cardinalities. |
 | [Menus](DynamicChoice/Menus.lean) | 9 | Nonempty finite menus, union maxima, Proposition 7.1 and costly restriction. |
+| [MenuRewards](DynamicChoice/MenuRewards.lean) | 12 | Both general joint reward/menu restrictions and their literal observed-choice contradictions, without additive or separable utility. |
 | [ChangingTastes](DynamicChoice/ChangingTastes.lean) | 13 | Union selection, contraction, pair-revealed preference and complete Problem 7.3. |
 | [MenuExamples](DynamicChoice/MenuExamples.lean) | 16 | Eight condensed and 48 contingent plans, three fish plans, and the literal changing-taste, self-control and flexibility examples. |
 | [Flexibility](DynamicChoice/Flexibility.lean) | 18 | Both directions of Problem 7.4's finite subjective-state representation, including strict increase on the range. |
@@ -42,6 +44,10 @@ The generated verification record identifies the checked source snapshot.
 | [SignedRewards](DynamicChoice/SignedRewards.lean) | 20 | A6.11's one-sided signed convergence, every starting date and discount normalization, plus A6.12(a) with both infinite endpoints. |
 | [SignedRewardExamples](DynamicChoice/SignedRewardExamples.lean) | 8 | Mixed positive/negative reward witness whose finite-horizon expected values converge to negative infinity. |
 | [HistoryEnvelopes](DynamicChoice/HistoryEnvelopes.lean) | 8 | Upper/lower envelopes, perfect recall and lower convergence for positive adapted rewards. |
+| [DiscountedRewards](DynamicChoice/DiscountedRewards.lean) | 9 | Summability, geometric tail estimates, measurability and integrability on arbitrary path spaces. |
+| [DiscountedValueIteration](DynamicChoice/DiscountedValueIteration.lean) | 6 | Uniform errors pass through arbitrary suprema; the bounded-discounted case of A6.12(b). |
+| [BoundedSignedBridge](DynamicChoice/BoundedSignedBridge.lean) | 5 | Real discounted utilities and Bochner expectations equal their general signed extended counterparts. |
+| [DiscountedEnvelopes](DynamicChoice/DiscountedEnvelopes.lean) | 6 | A6.8(c)'s upper/lower history-envelope bounds and convergence, including zero discount. |
 | [DelayedLoss](DynamicChoice/DelayedLoss.lean) | 8 | Literal delayed-loss counterexample to interchanging horizon limits and optimization. |
 
 The Bellman interface permits infinite history and strategy spaces and infinite nonnegative
@@ -57,6 +63,13 @@ uses positive and negative Lebesgue integrals and proves the required decomposit
 `signed_reward_path_converges` identifies infinite utility with the actual limit of finite
 real sums. These results apply to any conditional probability law once that law is supplied;
 the outstanding general construction of the laws is recorded separately in the source map.
+
+The bounded-discounted optimal-value theorem allows arbitrary nonempty strategy spaces,
+strategy-dependent probability laws and unattained suprema. Its uniform estimate is
+`δ^N M / (1 - δ)` when `M` bounds the absolute period rewards. The envelope estimate is
+`2 M δ^N / (1 - δ)`. The real/extended bridge proves that this development uses the same
+utility and expectation as the signed theory; A6.7's general strategy-optimality implications
+are still pending.
 
 ## Build and verification
 

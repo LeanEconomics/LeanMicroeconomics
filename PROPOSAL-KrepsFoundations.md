@@ -46,11 +46,11 @@ representations, the stochastic-dominance constructions and the optional stopped
 gamble. The six-chapter verification includes 48 full-copy checks and 36 compatibility
 theorems.
 
-On 2026-12-03, parallel work began on Chapters 7–16. Chapters 8 and 10 have completed
-their source inventories and full audits. Chapters 7, 9 and 11–16 have audited partial
+On 2026-12-03, parallel work began on Chapters 7–16. Chapters 8, 10 and 12 have completed
+their source inventories and full audits. Chapters 7, 9, 11 and 13–16 have audited partial
 checkpoints; their source maps list all open results, examples and exercises.
-The sixteen-chapter joint audit passed 271 copy checks, 61 compatibility theorems and
-9,701 declaration checks. This extends the verified interfaces while the chapter
+The sixteen-chapter joint audit passed 288 copy checks, 63 compatibility theorems and
+10,396 declaration checks. This extends the verified interfaces while the chapter
 agents continue closing their source inventories.
 
 ---
@@ -248,8 +248,9 @@ They do not change a source theorem's hypotheses.
 ## 3. Chapter projects
 
 This table preserves the original roadmap. Chapters 1–6 are implemented and audited
-as recorded above. Chapters 7–10 have audited partial checkpoints and Chapters 11–16
-are in development. Printed page ranges include
+as recorded above. Chapters 8, 10 and 12 are also complete within their source inventories.
+Chapters 7, 9, 11 and 13–16 have audited partial checkpoints and remain in development.
+Printed page ranges include
 bibliographic notes and problems.
 The scope column specifies the main development; the coverage rule in section 2 applies
 to all sections and problems, including material not individually named in this table.

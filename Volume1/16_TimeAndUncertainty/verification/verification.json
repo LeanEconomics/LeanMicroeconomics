@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:02:24.477882+00:00",
-  "theorems": 92,
+  "checked_at_utc": "2026-12-03T14:27:53.736849+00:00",
+  "theorems": 120,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -17,9 +17,12 @@
     "TimeAndUncertainty/PresentValue.lean": 7,
     "TimeAndUncertainty/SecurityPricing.lean": 6,
     "TimeAndUncertainty/ReverseEquilibrium.lean": 6,
-    "TimeAndUncertainty/CompleteEquivalence.lean": 3
+    "TimeAndUncertainty/CompleteEquivalence.lean": 3,
+    "TimeAndUncertainty/FuturesBudgets.lean": 5,
+    "TimeAndUncertainty/FuturesEquilibria.lean": 13,
+    "TimeAndUncertainty/CashClaims.lean": 10
   },
-  "audited_declarations": 175,
+  "audited_declarations": 228,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -895,6 +898,271 @@
       "name": "Kreps.TimeAndUncertainty.proposition_16_12",
       "kind": "theorem",
       "module": "TimeAndUncertainty/CompleteEquivalence.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesBudget",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesPrices",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesPosition",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_net_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_budget_implies_consolidated",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_position_feasible",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_budget_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesBudgets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WheatInsatiable",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.spot_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.futures_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.goods_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FuturesEquilibrium.futures_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.dot_eq_of_zero_price",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_wheat_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_wheat_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_to_walrasian",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futuresPrices_of_wheat",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_futures",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_price_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WheatRegularConsumers",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatRegularConsumers_regular",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_4_forward",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_4_reverse",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.RescaledFutureSpot",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_budget_rescale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_prices_rescale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futures_equilibrium_rescale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FuturesEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsBudget",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsPrices",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsPosition",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_net_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_budget_implies_consolidated",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_position_feasible",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_budget_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.spot_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.claims_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.goods_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.claims_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_to_walrasian",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaimsPrices_one",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_cashClaims",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_price_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_2bc_forward",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_2bc_reverse",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CashClaims.lean"
     }
   ],
   "full_build": "passed",
@@ -1689,6 +1957,271 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesPosition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_net_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_budget_implies_consolidated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_position_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_budget_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WheatInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.spot_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.futures_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.goods_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FuturesEquilibrium.futures_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.dot_eq_of_zero_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_wheat_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_wheat_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_to_walrasian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futuresPrices_of_wheat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_futures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_price_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WheatRegularConsumers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatRegularConsumers_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_4_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_4_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.RescaledFutureSpot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_budget_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_prices_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futures_equilibrium_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsPosition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_net_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_budget_implies_consolidated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_position_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_budget_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.spot_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.claims_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.goods_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.CashClaimsEquilibrium.claims_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_to_walrasian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaimsPrices_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_cashClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_price_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_2bc_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_2bc_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -1708,16 +2241,19 @@
     "TimeAndUncertainty/SecurityPricing.lean": "ed0dbe17c075c0f87c924d94ab50957616974f85855dce3a7858e9c079d1e350",
     "TimeAndUncertainty/ReverseEquilibrium.lean": "c30afa870d218d5ff32bcfc7e46565a003c1d2fc044a6ae5f8c0ac7d8b19316a",
     "TimeAndUncertainty/CompleteEquivalence.lean": "7d461a5b5e8e0944657cf332fe029260b864e093455bacdfd4467da534cd2d23",
-    "TimeAndUncertainty.lean": "8fbca85efa72a004b59289d5e73ca9f8d11c8ffcce5ee6b25323d4e11fb4c1bf",
+    "TimeAndUncertainty/FuturesBudgets.lean": "ceb4a7e0ea7372010ab38907b2d89c4c5d9703a8ea04009b631d7c89ffda5e06",
+    "TimeAndUncertainty/FuturesEquilibria.lean": "250396abfd0e4bac530abcd97de2179472c6ade091798818521f8cebe5d33122",
+    "TimeAndUncertainty/CashClaims.lean": "9c78354d1d95cfcd3970eb0b2a41e4535ce8766400dfd538015494f5d3c50f72",
+    "TimeAndUncertainty.lean": "a6c1259ebbf7a173c6e0cc84ea44e842fd97254d4c300b9cbd7faa162cb2ee18",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "cd0dfab578a0a1f92b1fc21d910b50a4aeddb9bde6bfe462fab44242ad7e23e1",
+    "proof-manifest.json": "0766953af5bf9d456bede52553de90fd76db393bc7a9bbb039ef3aa567305c48",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "c15190f3a7187011adf35bd7ce4408e35c9795fea3a426a64e22b40980fad232",
+  "fresh_audit_sha256": "903e936313e83046fed4ac28e05622837f26e027f72af1bf1fd47a1f1d82704c",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: refining information partitions with finite event-tree construction; Definitions 16.6\u201316.7; full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5 and exchange part of 16.13. Full remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: refining information partitions with finite event-tree construction; Definition 16.3, full Proposition 16.4 and financial-claims counterpart under Assumption 16.1'; Definitions 16.6\u201316.7; full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12; Definition 16.14 and Proposition 16.15; Problems 16.2(b,c), 16.4\u201316.5 and exchange part of 16.13. Full remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

@@ -11,9 +11,9 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. `informationEventTree` constructs the predecessor tree, and `contingency_finite` proves finiteness. The literal Figure 16.1 instance remains open. |
 | §16.2; Assumption 16.1, pp. 389–390 | Contingent-value arithmetic and pure-exchange Walrasian structure formalized. Full production economy, wheat-coordinate insatiability predicate and reduction to Chapters 14–15 remain open. |
 | Proposition 16.2, p. 391 | OPEN: primitive price sign/strict wheat price, budget exhaustion and production-economy welfare wrapper. |
-| Definition 16.3, pp. 393–394 | OPEN: contingent wheat futures and the precise futures-market budget definition. The general financial EPPPE definition does not substitute for this. |
-| Proposition 16.4, pp. 395–398 | OPEN: both directions of the contingent-futures/Walrasian correspondence, securities-clearing construction and literal conversion formulas. |
-| Assumption 16.1', p. 399 | `RegularConsumers` formalizes continuous, nondecreasing, locally insatiable consumers and a globally insatiable consumer at each contingency. |
+| Definition 16.3, pp. 393–394 | COMPLETE: `FuturesBudget` is exactly both lines of (16.1), with unrestricted-sign wheat positions; `FuturesEquilibrium` includes all price, feasibility, optimality and clearing clauses. |
+| Proposition 16.4, pp. 395–398 | COMPLETE: `proposition_16_4_forward` and `proposition_16_4_reverse`, including literal price/portfolio formulas, wheat/futures price positivity, budget equivalence and derived zero aggregate futures positions. |
+| Assumption 16.1', p. 399 | `RegularConsumers` formalizes continuous, nondecreasing, locally insatiable consumers and a globally insatiable consumer at each contingency. `wheatRegularConsumers_regular` derives it from the stronger contingency-wheat assumption. |
 | Assumption 16.5, p. 403 | Ex-dividend and zero-root-holdings conventions implemented. Dividend positivity, terminal trading exclusion and previous-trading support are not required by the proved linear results; a structure packaging all book restrictions remains open. |
 | Definition 16.6, pp. 404–405 | `EPPPE` and `FeasiblePlan`: legitimate portfolios, every budget, consumer optimality, weak goods clearing and exact zero security supply. |
 | Definition 16.7, pp. 405–406 | `transferSpace`, `NoArbitrage`, `Viable`: exact meanings, including viability as existence of a full regular economy. |
@@ -36,7 +36,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | --- | --- |
 | Figure 16.1 and node count 33, p. 388 | OPEN: literal 16-state, five-date tree and all predecessor/successor lists. |
 | Contingency-stamped storage/production, pp. 389–391 | OPEN: explicit storage/spoilage technologies, timing and no-breach model. |
-| Futures rescalings, financial claims and market counts, pp. 398–400 | OPEN: explicit conversions and counts. |
+| Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. Explicit monetary rescaling formulas and market counts remain OPEN. |
 | Nonseparable/preferences example, pp. 400–402 | OPEN: literal hypothetical-consumption preference example and dynamic-plan comparison. |
 | Securities examples, p. 404 | OPEN: Arrow–Debreu, fixed-date debt and rolling claims as concrete securities structures. General transfer primitives are available. |
 | Supporting economy in proof 16.8(b), p. 407 | COMPLETE: one consumer, one good, endowment/spot price one, utility weighted by strictly positive state prices, zero trade. |
@@ -53,8 +53,8 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Problem | Status |
 | --- | --- |
-| 16.1(a–c), p. 432 | OPEN: Proposition 16.2 wrapper, unrestricted-sign spot prices and strict wheat/futures prices. |
-| 16.2(a–c), p. 432 | OPEN: relation of Assumptions 16.1 and 16.1', financial-claims version of 16.4 and exact proof amendments. |
+| 16.1(a–c), p. 432 | Part (c) for contingent futures is COMPLETE: `futures_wheat_positive`, `futures_price_positive`. The Walrasian wheat-price proof is also implemented. The full production welfare wrapper and unrestricted-sign/general-security-market price results remain OPEN. |
+| 16.2(a–c), p. 432 | Parts (b,c) COMPLETE: `problem_16_2bc_forward`, `problem_16_2bc_reverse` give exact financial-claim budgets, positive claim prices and both allocation conversions under Assumption 16.1'. Part (a): the implication from 16.1 is proved; an explicit counterexample to its converse remains OPEN. |
 | 16.3, p. 433 | OPEN: subjective expected-utility sufficient/necessary conditions for contingency-specific global insatiability. |
 | 16.4, p. 433 | COMPLETE: `problem_16_4_counterexample` and `problem_16_4_budget_binds`. The explicit counterexample checks all consumer assumptions and actual equilibrium, not just budget arithmetic. |
 | 16.5, p. 433 | COMPLETE: full Lemma 16.11, `transfer_presentValue_identity`, and the buy-and-hold proof of the converse and price-positivity criterion. |
@@ -72,3 +72,15 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 No numerical illustration, finite special case, assumption of an equilibrium, or copied declaration
 count is reported as completing one of these open source obligations.
+
+## Contingent-claims indexing and assumptions
+
+The futures and monetary-claims modules use `Option N` for the contingency set: `none`
+is the sole initial contingency, and `some n` labels each future contingency. `N` is an
+arbitrary finite type, so no numerical tree or horizon restriction is imposed. These
+all-at-once contracts need no predecessor structure. Wheat has an explicit commodity
+index `w`; only its contingency prices are proved strictly positive, not every good's.
+Forward portfolios are the printed net expenditure divided by wheat price; monetary
+positions are the net expenditure itself. The latter construction chooses unit claim
+prices and proves all clearing conditions. Both conversions retain inequality goods
+clearing and exact zero-supply claim clearing.

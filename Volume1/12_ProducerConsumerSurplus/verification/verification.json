@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:27:11.659686+00:00",
-  "theorems": 601,
+  "checked_at_utc": "2026-12-03T15:00:18.192036+00:00",
+  "theorems": 787,
   "module_theorems": {
     "ProducerConsumerSurplus/ClassicalDemand/AppendixMC.lean": 29,
     "ProducerConsumerSurplus/ConsumerDemand/Prerequisites.lean": 1,
@@ -43,14 +43,29 @@
     "ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean": 22,
     "ProducerConsumerSurplus/Supply.lean": 5,
     "ProducerConsumerSurplus/CountableExceptions.lean": 6,
-    "ProducerConsumerSurplus/SurplusIntegrals.lean": 9,
+    "ProducerConsumerSurplus/Production/Basic.lean": 24,
+    "ProducerConsumerSurplus/Production/Profit.lean": 30,
+    "ProducerConsumerSurplus/Production/ProductionProperties.lean": 17,
+    "ProducerConsumerSurplus/Production/SupplySymmetry.lean": 14,
+    "ProducerConsumerSurplus/Production/Recession.lean": 5,
+    "ProducerConsumerSurplus/Production/FiniteProductionData.lean": 13,
+    "ProducerConsumerSurplus/Production/ProfitExistence.lean": 7,
+    "ProducerConsumerSurplus/Production/ProfitContinuity.lean": 7,
     "ProducerConsumerSurplus/Variations.lean": 9,
-    "ProducerConsumerSurplus/HicksianIntegrals.lean": 10,
-    "ProducerConsumerSurplus/MultivaluedDemand.lean": 11,
     "ProducerConsumerSurplus/RegionalNormality.lean": 6,
-    "ProducerConsumerSurplus/NoIncomeEffects.lean": 8
+    "ProducerConsumerSurplus/SurplusIntegrals.lean": 9,
+    "ProducerConsumerSurplus/HicksianIntegrals.lean": 10,
+    "ProducerConsumerSurplus/NoIncomeEffects.lean": 8,
+    "ProducerConsumerSurplus/QuantityContinuity.lean": 8,
+    "ProducerConsumerSurplus/ProducerEnvelope.lean": 12,
+    "ProducerConsumerSurplus/SupplyGeometry.lean": 16,
+    "ProducerConsumerSurplus/FactorPriceExample.lean": 13,
+    "ProducerConsumerSurplus/MultivaluedDemand.lean": 11,
+    "ProducerConsumerSurplus/ProjectedSlutsky.lean": 8,
+    "ProducerConsumerSurplus/SellerBuyerSurplus.lean": 8,
+    "ProducerConsumerSurplus/SurplusBounds.lean": 4
   },
-  "audited_declarations": 816,
+  "audited_declarations": 1053,
   "declarations": [
     {
       "name": "Kreps.ProducerConsumerSurplus.ClassicalDemand.mc_line_hasDerivAt",
@@ -3793,59 +3808,784 @@
       "module": "ProducerConsumerSurplus/CountableExceptions.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.ProducerSurplusChange",
+      "name": "Kreps.ProducerConsumerSurplus.Production.NoFreeLunch",
       "kind": "def",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.ConsumerSurplusChange",
+      "name": "Kreps.ProducerConsumerSurplus.Production.InactionPossible",
       "kind": "def",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.FreeDisposal",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.Irreversible",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_sum",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.NonincreasingReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.NondecreasingReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.integral_congr_off_countable",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.ConstantReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.integral_selections_eq",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.Additive",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "name": "Kreps.ProducerConsumerSurplus.Production.IsConvexCone",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent",
+      "name": "Kreps.ProducerConsumerSurplus.Production.noFreeLunch_iff",
       "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions",
+      "name": "Kreps.ProducerConsumerSurplus.Production.freeDisposal_iff",
       "kind": "theorem",
-      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.inaction_of_nonincreasingReturns",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_empty",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.additive_nsmul",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_of_convex",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.isConvexCone_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.extendVec",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.extendVec_smul",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.extendVec_add",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.extendVec_inj",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2_general",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.example_5_B_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.IsTransformationFunction",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.partialAt",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.MRT",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.mrt_slope",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.isTransformationFunction_halfPlane",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.inputsOf",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.singleOutputSet",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.inputsOf_extendVec",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.mem_singleOutputSet",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.extendVec_inputsOf",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.partialF",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.MRTS",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_2",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_3",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.figure_5_B_8",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Basic.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.supply",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.le_profitFn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_le",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_coe",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_top",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_lt_top_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_eq_of_mem_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_of_mem_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.mem_supply_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_eq_neg_supportFn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.supply_eq_neg_supportArgmin",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.bddAbove_iff_bddBelow_neg",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.oneForOneTech",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.example_5_C_profit_oneForOne",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.exercise_5_C_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_i",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.exercise_5_C_2",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii_real",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.nonneg_of_bdd_freeDisposal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_nonneg",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_counterexample",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iv",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_convex",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_strict",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.hotellingCounterexampleSet",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi_nonconvex_counterexample",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.law_of_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_psd",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_euler",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Profit.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.IncreasingReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.PositiveDecreasingReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.PositiveConstantReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.DecreasingReturns",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.decreasingReturns_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.increasingReturns_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.positiveConstantReturns_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_book",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_positive_and_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.corollary_9_2",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_homogeneity",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profitFn_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_convex",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ProfitSubgradient",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_subgradient",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_4",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ImprovedCombination",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.dot_pos_of_nonneg_ne_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_5",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_6",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.lemma_9_12",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.corollary_9_13",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.supply_cyclic",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.deriv_cyclic",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.sum_range_cast_id",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.thinCycle",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.thinCycle_bound",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.cyclic_symm",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.abs_dotProduct_le_norm",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.hotelling_of_continuousAt",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.supply_continuousAt_of_single",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ssY",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ssSupply",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ssSupply_mem_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm_instance",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ss_supply_eq",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general_instance",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.normalizedPlan",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.RecessionProperty",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.FinitePositiveProfit",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.nonpos_of_positive_tests",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.recession_of_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.norm_normalizedPlan",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_of_recession",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.recession_iff_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/Recession.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.RationalizesProduction",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ProductionInequalities",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ProductionUpperSet",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_10_bounds",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_10",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.FreeDisposalHull",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.subset_freeDisposalHull",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.freeDisposal_freeDisposalHull",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.convex_freeDisposalHull",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_min",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_eq_add",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.isClosed_freeDisposalHull",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_bound_freeDisposalHull",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_rationalizes",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_11",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_minimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.problem_9_6",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.bounded_profit_upper_section",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.compact_profit_upper_section",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.supply_nonempty_of_locally_finite",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_eventually",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_7",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.recession_of_compact_generator",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_recession",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_continuousOn_of_finite",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_continuousAt_of_locally_finite",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.ProfitUpperSection",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections_of_locally_finite",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.profit_upper_sections_sequentialUpper",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.lemma_9_8",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.Production.proposition_9_9",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/Production/ProfitContinuity.lean"
     },
     {
       "name": "Kreps.ProducerConsumerSurplus.EquivalentVariation",
@@ -3901,116 +4641,6 @@
       "name": "Kreps.ProducerConsumerSurplus.variations_nonpos_of_price_rise",
       "kind": "theorem",
       "module": "ProducerConsumerSurplus/Variations.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.priceLine_positive",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.hicksian_quantity_support",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.corollary_12_11",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility",
-      "kind": "def",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_budget_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_bound",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_demand_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_preferences",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
     },
     {
       "name": "Kreps.ProducerConsumerSurplus.MarshallianGood",
@@ -4088,6 +4718,111 @@
       "module": "ProducerConsumerSurplus/RegionalNormality.lean"
     },
     {
+      "name": "Kreps.ProducerConsumerSurplus.ProducerSurplusChange",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.ConsumerSurplusChange",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_sum",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_congr_off_countable",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_selections_eq",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.priceLine_positive",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_quantity_support",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.corollary_12_11",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
       "name": "Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn",
       "kind": "def",
       "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
@@ -4131,6 +4866,471 @@
       "name": "Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant",
       "kind": "theorem",
       "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.projected_selection_continuousAt",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_priceLine_sequentialUpper",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_priceLine_local_bound",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_priceLine_upperHemicontinuousAt",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10c",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.walrasian_subtype_mem_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.marshallianGood_eq_subtype_image",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.marshallian_quantity_continuousOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/QuantityContinuity.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.ProductionAssumptions",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.profitSupply_eq_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.exists_outputSupply_selection",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.supply_singleton_off_countable",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.profit_priceLine_continuousOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.profit_priceLine_subgradient",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.supply_priceLine_sequentialUpper",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.supply_priceLine_upperHemicontinuousAt",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_3",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.corollary_12_4",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.corollary_12_6",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.outputSupply_eq_derivative",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_1",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProducerEnvelope.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.CostTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.CostPlan",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.priceLine_two_goods",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.costTechnology_profit",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.cost_output_mem_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.costTechnology_isClosed",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.costTechnology_eq_image",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.compact_costTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.SmoothTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.smoothTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_smooth",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.FlatTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.flatTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_flat",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.KinkTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.kinkTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_kink",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.GapTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.gapTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_gap",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_gap_missing",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_2_crossing_impossible",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SupplyGeometry.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.FactorTechnology",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.FactorPlan",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factorTechnology_assumptions",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factor_plan_profit",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factor_technology_profit",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factor_plan_optimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factor_profit_formula",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.empirical_factor_market",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.empirical_factor_market_optimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.notional_factor_market_optimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.empirical_supply_area",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.notional_supply_area",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.factor_price_warning",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_1_level_areas",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_1_signed_areas",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/FactorPriceExample.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_budget_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_bound",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_demand_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_preferences",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.marshallianGood_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksianQuantity_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.globally_inferior_zero",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.marshallianGood_nonneg",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.projected_slutsky",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.income_partial_nonneg",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_quantity_deriv_nonpos",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.normal_good_slope_comparison",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/ProjectedSlutsky.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.EndowmentIncome",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.endowmentIncome_nonneg",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.endowmentIncome_price_change",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.EndowedEquivalentVariation",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.EndowedCompensatingVariation",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.endowedEquivalentVariation_indifference",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.endowedCompensatingVariation_indifference",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.seller_surplus_net_quantity",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_3_consumer",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.buyer_surplus_neg_supply",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_3_firm",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SellerBuyerSurplus.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_target_comparison",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusBounds.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_target_comparison_inferior",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusBounds.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.figure_12_3_integrand_order",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusBounds.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_15",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusBounds.lean"
     }
   ],
   "full_build": "passed",
@@ -7689,57 +8889,782 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.ProducerSurplusChange": [
+    "Kreps.ProducerConsumerSurplus.Production.NoFreeLunch": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.ConsumerSurplusChange": [
+    "Kreps.ProducerConsumerSurplus.Production.InactionPossible": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse": [
+    "Kreps.ProducerConsumerSurplus.Production.FreeDisposal": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse": [
+    "Kreps.ProducerConsumerSurplus.Production.Irreversible": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.producerSurplusChange_sum": [
+    "Kreps.ProducerConsumerSurplus.Production.NonincreasingReturns": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum": [
+    "Kreps.ProducerConsumerSurplus.Production.NondecreasingReturns": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.integral_congr_off_countable": [
+    "Kreps.ProducerConsumerSurplus.Production.ConstantReturns": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.integral_selections_eq": [
+    "Kreps.ProducerConsumerSurplus.Production.Additive": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent": [
+    "Kreps.ProducerConsumerSurplus.Production.IsConvexCone": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent": [
+    "Kreps.ProducerConsumerSurplus.Production.noFreeLunch_iff": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions": [
+    "Kreps.ProducerConsumerSurplus.Production.freeDisposal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.inaction_of_nonincreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.additive_nsmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_of_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.isConvexCone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.extendVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.extendVec_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.extendVec_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.extendVec_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.example_5_B_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.IsTransformationFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.partialAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.MRT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.mrt_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.isTransformationFunction_halfPlane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.inputsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.singleOutputSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.inputsOf_extendVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.mem_singleOutputSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.extendVec_inputsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.partialF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.MRTS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.exercise_5_B_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.figure_5_B_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.le_profitFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_lt_top_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_eq_of_mem_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_eq_of_mem_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.mem_supply_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_eq_neg_supportFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.supply_eq_neg_supportArgmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.bddAbove_iff_bddBelow_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.oneForOneTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.example_5_C_profit_oneForOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.exercise_5_C_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.exercise_5_C_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.nonneg_of_bdd_freeDisposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.hotellingCounterexampleSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi_nonconvex_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.law_of_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_psd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.IncreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.PositiveDecreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.PositiveConstantReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.DecreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.decreasingReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.increasingReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.positiveConstantReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_positive_and_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.corollary_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_homogeneity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profitFn_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ProfitSubgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_3_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ImprovedCombination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.dot_pos_of_nonneg_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.lemma_9_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.corollary_9_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.supply_cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.deriv_cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.sum_range_cast_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.thinCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.thinCycle_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.cyclic_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.abs_dotProduct_le_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.hotelling_of_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.supply_continuousAt_of_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ssY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ssSupply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ssSupply_mem_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ss_supply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.RecessionProperty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.FinitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.nonpos_of_positive_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.recession_of_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.norm_normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_of_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.recession_iff_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.RationalizesProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ProductionInequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ProductionUpperSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_10_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.FreeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.subset_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.freeDisposal_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.convex_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.isClosed_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_bound_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.problem_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.bounded_profit_upper_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.compact_profit_upper_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.supply_nonempty_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.recession_of_compact_generator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_11_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_continuousOn_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_continuousAt_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.ProfitUpperSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.profit_upper_sections_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.lemma_9_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.Production.proposition_9_9": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -7795,116 +9720,6 @@
       "Quot.sound"
     ],
     "Kreps.ProducerConsumerSurplus.variations_nonpos_of_price_rise": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.priceLine_positive": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.hicksian_quantity_support": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.proposition_12_10d": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.corollary_12_11": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_budget_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_utility_bound": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_demand_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4_preferences": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -7984,6 +9799,111 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.ProducerConsumerSurplus.ProducerSurplusChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.ConsumerSurplusChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.producerSurplusChange_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_congr_off_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_selections_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.priceLine_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_quantity_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_10d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.corollary_12_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn": [
       "propext",
       "Classical.choice",
@@ -8025,6 +9945,471 @@
       "Quot.sound"
     ],
     "Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.projected_selection_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_priceLine_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_priceLine_local_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_priceLine_upperHemicontinuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_10c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.walrasian_subtype_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.marshallianGood_eq_subtype_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.marshallian_quantity_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.ProductionAssumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.profitSupply_eq_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.exists_outputSupply_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.supply_singleton_off_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.profit_priceLine_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.profit_priceLine_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.supply_priceLine_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.supply_priceLine_upperHemicontinuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.corollary_12_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.corollary_12_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.outputSupply_eq_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.CostTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.CostPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.priceLine_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.costTechnology_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.cost_output_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.costTechnology_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.costTechnology_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.compact_costTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.SmoothTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.smoothTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.FlatTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.flatTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_flat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.KinkTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.kinkTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_kink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.GapTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.gapTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_gap_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_2_crossing_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.FactorTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.FactorPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factorTechnology_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factor_plan_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factor_technology_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factor_plan_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factor_profit_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.empirical_factor_market": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.empirical_factor_market_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.notional_factor_market_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.empirical_supply_area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.notional_supply_area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.factor_price_warning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_1_level_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_1_signed_areas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_budget_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_utility_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_demand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4_preferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.marshallianGood_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksianQuantity_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.globally_inferior_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.marshallianGood_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.projected_slutsky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.income_partial_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_quantity_deriv_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.normal_good_slope_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.EndowmentIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.endowmentIncome_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.endowmentIncome_price_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.EndowedEquivalentVariation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.EndowedCompensatingVariation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.endowedEquivalentVariation_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.endowedCompensatingVariation_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.seller_surplus_net_quantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_3_consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.buyer_surplus_neg_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_3_firm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_target_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_target_comparison_inferior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.figure_12_3_integrand_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_15": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -8072,22 +10457,37 @@
     "ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean": "70fa17372bc662e5bc2fc12a9143819fbf42e0cb77143224acf43a19336c81ba",
     "ProducerConsumerSurplus/Supply.lean": "88af41ddcf06c60816a5a4191832fe39d4495dd96f71558ff88667c5c0e6c3a5",
     "ProducerConsumerSurplus/CountableExceptions.lean": "6b7421b2f4ca45d03bd582ac8766a835b2a526a0259f03056ebd6a5817cabec5",
-    "ProducerConsumerSurplus/SurplusIntegrals.lean": "e9d8ef33878012356506d5d976ed0750f6748f7a38562b20fb668e3ec82fb2eb",
+    "ProducerConsumerSurplus/Production/Basic.lean": "561d57406d29d312ff4792c5f38ddc3ec05b4fde133ba08279c09c4791bc0fd7",
+    "ProducerConsumerSurplus/Production/Profit.lean": "332552c4c7d48e5818c10ca54c3f1ecd7c3e9fcd84b53790cdda2cd61a2cda4e",
+    "ProducerConsumerSurplus/Production/ProductionProperties.lean": "d3318b3936ea84c59d2198b78d4bda1dcbccf9a3d4ab6a65b0011c8c4047c5b3",
+    "ProducerConsumerSurplus/Production/SupplySymmetry.lean": "88b186945ed7949a27e1b9b1fdad560f7b80b9b5bfb41c10e5bf9678719c5dcf",
+    "ProducerConsumerSurplus/Production/Recession.lean": "097237576e000e325d775e6beedfbe6e16bc5b350f826192e16bb65969e7cd0d",
+    "ProducerConsumerSurplus/Production/FiniteProductionData.lean": "90a34861949a53d08b43729c3c72642baead6b8bc2764e09186703541c753993",
+    "ProducerConsumerSurplus/Production/ProfitExistence.lean": "bc4927527856687a30729fb6c2dc189e8c269a4402b70750a087145a559648d1",
+    "ProducerConsumerSurplus/Production/ProfitContinuity.lean": "e3c02b297ea051d2628e8676a6b3139e408cb2a4011adf9d6e76119d2ce44fec",
     "ProducerConsumerSurplus/Variations.lean": "5fcb042746408c2af2c1d9ec9e8e7e6cff155a02ec3a0232e401b8adfa928547",
-    "ProducerConsumerSurplus/HicksianIntegrals.lean": "bf1467ff42fe2d8af4562bead9740d56da7130cc5e3dc42ee68427eed475fb4e",
-    "ProducerConsumerSurplus/MultivaluedDemand.lean": "5305631720027c07d4a7527881d6790d523ad0bd0c9f66b0651e19dd5b465e12",
     "ProducerConsumerSurplus/RegionalNormality.lean": "b444b6d8a5955e1c6d9949fd6158a43a7493afcb8119550da2e4cca466eb0888",
+    "ProducerConsumerSurplus/SurplusIntegrals.lean": "e22e04d88e7d926152d0af931cf7e4aa2ef88833ce38258c181ae21132997666",
+    "ProducerConsumerSurplus/HicksianIntegrals.lean": "bf1467ff42fe2d8af4562bead9740d56da7130cc5e3dc42ee68427eed475fb4e",
     "ProducerConsumerSurplus/NoIncomeEffects.lean": "40dee8aa9cb7843a040e439f347ee31b195eab15dc69abd2c9c1f670a12b8821",
-    "ProducerConsumerSurplus.lean": "0d4a0965906302b0d2f39a2d1b39bba6ace3c35fd54b1619201d4aa2f6758300",
+    "ProducerConsumerSurplus/QuantityContinuity.lean": "1ce1595c69066ec4af5dd06d77b1a6c9dd55d64a086c2e155e8c49a466b8c7c4",
+    "ProducerConsumerSurplus/ProducerEnvelope.lean": "8eb9a1abaea8892385a273a69609486b86fe43574e414add7a82ef8b9450ec11",
+    "ProducerConsumerSurplus/SupplyGeometry.lean": "1da4a21da14f07a41333fd2e7244e0532868932459ad2210ec620c23c3f24d62",
+    "ProducerConsumerSurplus/FactorPriceExample.lean": "7360266bd5de53b01668b27d2948c0ce89fad841f5a61027984c53e36def8165",
+    "ProducerConsumerSurplus/MultivaluedDemand.lean": "5305631720027c07d4a7527881d6790d523ad0bd0c9f66b0651e19dd5b465e12",
+    "ProducerConsumerSurplus/ProjectedSlutsky.lean": "5f17bb27cb75bdec0433aab2f03cf43dcc47a1e9b89bdf94210f5756abb489a4",
+    "ProducerConsumerSurplus/SellerBuyerSurplus.lean": "d058ef479ca8abf6de92cf8b431d1d54255d6140a81086370a9184b0d8db9c37",
+    "ProducerConsumerSurplus/SurplusBounds.lean": "41d904fcba6fa6cfc9936557550f13e413a50c44cd77eab69af7bbf4f1cf2cbd",
+    "ProducerConsumerSurplus.lean": "dbc1246ace9a40e203595fbcdf4cc48b71b3d7a57b788bcdd1bc4c5122bd98fe",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "16399f5ec520c50bb719b195714674bc5058b0903f7d2fecdb0e32f215c4c192",
     "lake-manifest.json": "bab1e746da904d3d7e7c3c980e660cf6fde61d643809023b5496cd959152f4ac",
-    "proof-manifest.json": "a0c2aff8ae584b5b62562063d630822132eadd89012a0c1a8f979363b2db439b",
+    "proof-manifest.json": "56f558d84ff8107349284cd1f4b7a8e0e5ca6144e328534a700fa96375778e96",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "0735a8da707f3f4bf0f7e809832845d87bcee117c2d9654b4cc2596e477d76f6",
+  "fresh_audit_sha256": "30a7b8266293d482b59c4312935cbff2c0d5ae57f94d77f9e76f2b569368a468",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 12 checkpoint, pp. 289\u2013305: Proposition 12.2, Definition 12.5, Definition 12.8 and Proposition 12.9 including zero income, Proposition 12.10(a,b,d), Corollary 12.11, Assumption 12.12/Definition 12.13 interfaces, full regional Lemma 12.14, and Problem 12.5 with integrability and selection existence derived, the p. 293 countability result, finite surplus aggregation and selection independence, and the full constructed example for Problem 12.4. The source map distinguishes these from all remaining Chapter 12 obligations. Attributed prerequisite modules are re-audited locally; their source claims are not Chapter 12 coverage.",
+  "scope": "Chapter 12, pp. 289\u2013305: all numbered assumptions, definitions and results 12.1\u201312.15, including projected-quantity envelope theorems under primitive hypotheses; Problems 12.1\u201312.5; schematic supply geometry, signed/level areas, a changing-factor-price example, zero-demand and projected Slutsky comparisons. The source map specifies exact domains, endpoint coverage and the distinction between geometric examples, economic identities and expository discussion. Attributed prerequisites are re-audited locally and counted separately.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 12, pp. 289\u2013305."
 }

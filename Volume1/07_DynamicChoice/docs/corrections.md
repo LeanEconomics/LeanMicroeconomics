@@ -35,3 +35,15 @@ records its nonnegative magnitude. Thus the source's uniform lower bound on that
 part is exactly the uniform upper bound used for the magnitude here. Discounting is
 absorbed into period rewards; the shift-and-scale theorem allows every starting date's
 relative discount normalization. No bounded-state or bounded-period-reward assumption is added.
+
+The separate bounded-discounted results do impose the bound stated in A6.8(c) and
+A6.12(b), with `0 ≤ δ < 1`. They use real sums because absolute summability is proved,
+then explicitly identify those sums and their Bochner expectations with the general signed
+extended definitions. The optimal-value tail estimate `M δ^N / (1 - δ)` is sharper than
+the sufficient constant stated in the book; the history-envelope estimate has the printed
+factor of two. No optimal strategy or finite strategy/state space is assumed.
+
+The general reward/menu argument in §7.3 uses rational preference over joint outcome/reward
+pairs. Strictly more reward is required to improve a fixed outcome, exactly as stated in the
+source. Preferences may otherwise interact arbitrarily across the two coordinates. Restriction
+is ruled out even for a weak menu inclusion, which includes the source's strict-inclusion case.

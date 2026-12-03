@@ -47,22 +47,22 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Source | Claim | Lean or remaining obligation |
 | --- | --- | --- |
 | pp. 198–199 | Literal five-coordinate netput example and technology conventions | Complete, `five_commodity_netput`, including the net-input and gross-input/returned-output interpretations of the literal vector. |
-| pp. 201–203 | Nonattainment mechanisms, three-plan technology and extra subgradients | Partial: `threePlan_profit`, `threePlan_supply`, `threePlan_extra_subgradient`, `threePlan_extra_in_hull` complete the literal three-plan and extra-subgradient example. Explicit nonattainment examples remain open. |
+| pp. 201–203 | Nonattainment mechanisms, three-plan technology and extra subgradients | Complete: the literal three-plan and extra-subgradient example is in `LiteralTechnologyExamples`. `strictNegative_supply_empty` gives nonclosed finite nonattainment; `leftHalfspace_profit_top` gives infinite profit; `closedUnattained_profit_zero` and `closedUnattained_supply_empty` exhibit finite nonattainment even for a closed technology. See the qualification in corrections. |
 | pp. 206–207 | Compact generators up to free disposal imply recession and attainment | Complete, `recession_of_compact_generator`, combined with `proposition_9_7` for closed nonempty technologies. |
 | p. 210 | Upper identified technology can violate recession | Open. |
-| pp. 217–218 | Finite support domain is a cone and conjugate recession directions | Open. |
+| pp. 217–218 | Finite support domain is a cone and conjugate recession directions | Complete: `problem_9_10b`, `negativeFiniteDomainCone_geometry`, `recoveredExtendedTechnology_add_direction`. |
 | p. 227 | Jumping input requirements and discontinuous cost | Complete, `jumpRequirements_closed`, `jumpRequirements_nesting`, `jumpRequirements_cost`, `jumpRequirements_cost_discontinuous`; second-branch typo corrected as documented. |
 | Problem 9.1, p. 229 | Three-plan profit formula, subgradients, Corollary 9.18 | Complete, literal profit and supply formulas, extra subgradient and hull membership in `LiteralTechnologyExamples`; the general Corollary 9.18 recovery proof is `corollary_9_18_subgradient_hull`. |
-| Problem 9.2, p. 230 | Identification of the shutdown option from profit | Partial: `shutdown_iff_nonnegative_profit` identifies shutdown for closed convex disposal technology with finite profit. Nonidentification counterexamples for unrestricted original technology remain open. |
+| Problem 9.2, p. 230 | Identification of the shutdown option from profit | Complete: `shutdown_iff_nonnegative_profit` identifies shutdown for closed convex disposal technology with finite profit. `problem_9_2_nonidentification` proves that this fails for unrestricted original technologies with identical finite positive-price profits. |
 | Problem 9.3, p. 230 | Local Berge under locally finite profits | Complete, `problem_9_3`; local profit finiteness gives nonempty supply, upper hemicontinuity and continuous profit throughout a neighborhood. |
 | Problem 9.4, p. 230 | Continuity of a singleton coordinate supply | Open. |
 | Problem 9.5, p. 230 | Additivity versus increasing returns; profit implications | Open. |
 | Problem 9.6, pp. 230–231 | Expanding technologies and time-indexed data | Complete, `problem_9_6`, for arbitrary preordered observation times. |
-| Problem 9.7, p. 231 | Infinite-profit counterexample, nonnegative-price duality and boundary-price challenge | Open. |
-| Problem 9.8, p. 231 | Technology inclusion versus profit dominance | Partial, `problem_9_8` gives the hull-inclusion/profit-dominance equivalence when the dominating technology has finite profit at one positive price. The unqualified comparison and a literal counterexample remain open. |
+| Problem 9.7, p. 231 | Infinite-profit counterexample, nonnegative-price duality and boundary-price challenge | Complete for the two requested results: `problem_9_7_infinite_profit` and the full nonnegative-price proof `corollary_9_19`. The optional open-ended boundary-price challenge has the explicit regular recession technology `nonpositiveTechnology_regular` with unbounded zero-price supply, `problem_9_7_zero_price_unbounded_supply`; this illustrates the need for strict positivity rather than claiming an exhaustive boundary-price theory. |
+| Problem 9.8, p. 231 | Technology inclusion versus profit dominance | Complete, `problem_9_8_full`: positive-price dominance is equivalent to closed free-disposal hull inclusion or everywhere-infinite dominating profit. `problem_9_7_infinite_profit` witnesses the exceptional case. Original set inclusion implies dominance by `profitFn_mono`; it is not necessary because the recovered object is the hull. |
 | Problem 9.9, p. 231 | Proposition 9.20 | Complete via `proposition_9_20_a`, `proposition_9_20_b`, `proposition_9_20_c`. |
 | Problem 9.10a, p. 231 | Extended-real support convexity and homogeneity | `proposition_9_3_homogeneity`, `profitFn_zero`, `proposition_9_3_convex`. |
-| Problem 9.10b–c, pp. 231–232 | Finite domain cone, continuity, two literal examples | Open. |
+| Problem 9.10b–c, pp. 231–232 | Finite domain cone, continuity, two literal examples | Complete: `ProfitDomainContinuity` proves convex-cone geometry, lower semicontinuity, interior-domain continuity and continuity at infinite-profit prices. `profitFn_univ_finite_domain` and `profitFn_univ_not_continuous_zero` treat the whole-space example. `SqrtProfitExample` proves the literal second domain and formula and failure of continuity even relative to the finite domain at zero. Boundary values can be finite or infinite, as the exact square-root domain shows. |
 | Problem 9.11, p. 232 | Proposition 9.23 and its negative-claim examples | Complete, all parts of `InputGeometry` and the three explicit negative-claim examples in `InputGeometryExamples`. |
 | Problem 9.12, p. 232 | Proposition 9.24a–i | Complete, the statements and proofs of `proposition_9_24_a` through `proposition_9_24_i`. |
 | Problem 9.13, p. 232 | Proposition 9.26 | Complete via `proposition_9_26_lower`, `proposition_9_26_continuous`. |
@@ -76,6 +76,6 @@ are listed in the [notices](../THIRD_PARTY_NOTICES.md). Their inclusion does not
 complete coverage of Appendix 3, Appendix 4 or Appendix 5. All current copies retain
 their source statements and proof bodies under namespace/import substitutions.
 
-Printed pages 198, 203–204, 206, 208, 212–216, 218–220 and 224–228 were checked visually.
+Printed pages 198, 201, 203–204, 206, 208, 212–216, 218–220, 224–228 and 232 were checked visually.
 The full chapter text was read to establish this inventory. Remaining mathematical
 constructions require page-image review before their formalization is marked complete.

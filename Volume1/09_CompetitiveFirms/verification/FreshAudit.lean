@@ -55,6 +55,8 @@ import Mathlib.Topology.MetricSpace.Sequences
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.Topology.Algebra.Order.UpperLower
+import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Topology.Instances.EReal.Lemmas
 set_option autoImplicit false
 
 /-
@@ -14299,6 +14301,633 @@ theorem shutdown_iff_nonnegative_profit {k : ℕ} {Z : Set (Fin k → ℝ)} (hcl
 
 end Kreps.CompetitiveFirms
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Profit-domain and nonattainment examples
+
+Kreps, pp. 201–203 and Problems 9.2, 9.7, 9.8 and 9.10(c), pp. 230–232.
+The full dominance statement retains the everywhere-infinite case explicitly.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- A closed convex free-disposal technology with a freely available second output. -/
+def LeftHalfspace : Set (Fin 2 → ℝ) := {z | z 0 ≤ 0}
+
+/-- The halfspace satisfies the stated geometry but is not the whole space. -/
+theorem leftHalfspace_geometry : IsClosed LeftHalfspace ∧ Convex ℝ LeftHalfspace ∧
+    FreeDisposal LeftHalfspace ∧ LeftHalfspace ≠ Set.univ := by
+  refine ⟨isClosed_le (continuous_apply 0) continuous_const, ?_, ?_, ?_⟩
+  · intro x hx y hy a b ha hb _
+    exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos ha hx)
+      (mul_nonpos_of_nonneg_of_nonpos hb hy)
+  · intro x hx y hy
+    exact (hy 0).trans hx
+  · intro he
+    have h : (![1, 0] : Fin 2 → ℝ) ∈ LeftHalfspace := by rw [he]; trivial
+    norm_num [LeftHalfspace] at h
+
+/-- A positive price on the unrestricted output makes profit infinite. -/
+theorem leftHalfspace_profit_top {p : Fin 2 → ℝ} (hp : 0 < p 1) :
+    profitFn LeftHalfspace p = ⊤ := by
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  let z : Fin 2 → ℝ := ![0, (R + 1) / p 1]
+  have hz : z ∈ LeftHalfspace := by simp [LeftHalfspace, z]
+  refine ⟨p ⬝ᵥ z, ⟨z, hz, rfl⟩, ?_⟩
+  simp only [dotProduct, Fin.sum_univ_two, z, Matrix.cons_val_zero, Matrix.cons_val_one,
+    mul_zero, zero_add]
+  rw [mul_div_cancel₀ _ hp.ne']
+  linarith
+
+/-- Problem 9.7: distinct regular disposal sets can have identical infinite positive-price
+profits. -/
+theorem problem_9_7_infinite_profit :
+    ∃ Z W : Set (Fin 2 → ℝ), IsClosed Z ∧ Convex ℝ Z ∧ FreeDisposal Z ∧
+      IsClosed W ∧ Convex ℝ W ∧ FreeDisposal W ∧ Z ≠ W ∧
+      ∀ p, StrictlyPositive p → profitFn Z p = ⊤ ∧ profitFn W p = ⊤ := by
+  refine ⟨LeftHalfspace, Set.univ, leftHalfspace_geometry.1,
+    leftHalfspace_geometry.2.1, leftHalfspace_geometry.2.2.1,
+    isClosed_univ, convex_univ, fun _ _ _ _ => trivial,
+    leftHalfspace_geometry.2.2.2, fun p hp => ?_⟩
+  have h := leftHalfspace_profit_top (hp 1)
+  refine ⟨h, top_unique ?_⟩
+  rw [← h]
+  exact profitFn_mono (Set.subset_univ _) p
+
+/-- Problem 9.8: full profit dominance, including the everywhere-infinite dominating case. -/
+theorem problem_9_8_full {k : ℕ} (Z W : Set (Fin k → ℝ)) :
+    (∀ p, StrictlyPositive p → profitFn Z p ≤ profitFn W p) ↔
+      (∀ p, StrictlyPositive p → profitFn W p = ⊤) ∨
+        ClosedFreeDisposalHull Z ⊆ ClosedFreeDisposalHull W := by
+  constructor
+  · intro h
+    by_cases hw : ∃ p, StrictlyPositive p ∧ profitFn W p < ⊤
+    · obtain ⟨p, hp, hw⟩ := hw
+      exact Or.inr ((problem_9_8 hp hw).mpr h)
+    · left
+      intro p hp
+      exact top_unique (le_of_not_gt (fun hn => hw ⟨p, hp, hn⟩))
+  · rintro (h | h) p hp
+    · rw [h p hp]; exact le_top
+    · rw [← profitFn_closedFreeDisposalHull Z (fun i => (hp i).le),
+        ← profitFn_closedFreeDisposalHull W (fun i => (hp i).le)]
+      exact profitFn_mono h p
+
+/-- The whole-space technology has infinite profit at every nonzero price. -/
+theorem profitFn_univ_nonzero {k : ℕ} {p : Fin k → ℝ} (hp : p ≠ 0) :
+    profitFn Set.univ p = ⊤ := by
+  classical
+  obtain ⟨i, hi⟩ : ∃ i, p i ≠ 0 := by
+    by_contra hn
+    push Not at hn
+    exact hp (funext hn)
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  let z : Fin k → ℝ := Pi.single i ((R + 1) / p i)
+  refine ⟨p ⬝ᵥ z, ⟨z, trivial, rfl⟩, ?_⟩
+  simp only [z, dotProduct, Pi.single_apply, mul_ite, mul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true]
+  rw [mul_div_cancel₀ _ hi]
+  linarith
+
+/-- A closed unbounded technology whose strictly positive-price supremum is not attained. -/
+def ClosedUnattainedTechnology : Set (Fin 2 → ℝ) :=
+  {z | 0 ≤ z 0 ∧ z 0 * (z 0 + z 1) ≤ -1}
+
+/-- The nonattainment example is closed despite its unbounded escaping plans. -/
+theorem closedUnattained_closed : IsClosed ClosedUnattainedTechnology :=
+  (isClosed_le continuous_const (continuous_apply 0)).inter
+    (isClosed_le ((continuous_apply 0).mul ((continuous_apply 0).add (continuous_apply 1)))
+      continuous_const)
+
+/-- Every feasible plan has strictly negative profit at prices (1, 1). -/
+theorem closedUnattained_cost_negative {z : Fin 2 → ℝ} (hz : z ∈ ClosedUnattainedTechnology) :
+    (fun _ : Fin 2 => (1 : ℝ)) ⬝ᵥ z < 0 := by
+  have hz0 : 0 < z 0 := by
+    apply lt_of_le_of_ne hz.1
+    intro he
+    have h := hz.2
+    rw [← he] at h
+    norm_num at h
+  simp only [dotProduct, Fin.sum_univ_two, one_mul]
+  by_contra hn
+  have := mul_nonneg hz0.le (le_of_not_gt hn)
+  linarith [hz.2]
+
+/-- Explicit feasible plans have profit arbitrarily close to zero from below. -/
+theorem closedUnattained_near_zero {r : ℝ} (hr : r < 0) :
+    ∃ z ∈ ClosedUnattainedTechnology, (fun _ : Fin 2 => (1 : ℝ)) ⬝ᵥ z = r / 2 := by
+  let z : Fin 2 → ℝ := ![-2 / r, 2 / r + r / 2]
+  have he : z 0 + z 1 = r / 2 := by dsimp [z]; ring
+  refine ⟨z, ⟨?_, ?_⟩, ?_⟩
+  · dsimp [z]
+    exact (div_pos_of_neg_of_neg (by norm_num) hr).le
+  · change z 0 * (z 0 + z 1) ≤ -1
+    rw [he]
+    dsimp [z]
+    have heq : -2 / r * (r / 2) = -1 := by field_simp [hr.ne]
+    exact heq.le
+  · simpa only [dotProduct, Fin.sum_univ_two, one_mul] using he
+
+/-- The extended supremum at prices (1, 1) is finite and equal to zero. -/
+theorem closedUnattained_profit_zero :
+    profitFn ClosedUnattainedTechnology (fun _ => 1) = 0 := by
+  apply le_antisymm
+  · exact profitFn_le fun z hz => EReal.coe_le_coe_iff.mpr (closedUnattained_cost_negative hz).le
+  · by_contra hn
+    obtain ⟨r, hr1, hr2⟩ := EReal.lt_iff_exists_real_btwn.mp (lt_of_not_ge hn)
+    have hr : r < 0 := EReal.coe_lt_coe_iff.mp hr2
+    obtain ⟨z, hz, he⟩ := closedUnattained_near_zero hr
+    have hb := (le_profitFn (p := fun _ => 1) hz).trans hr1.le
+    rw [he] at hb
+    have := EReal.coe_le_coe_iff.mp hb
+    linarith
+
+/-- The finite supremum is not attained, even though the technology is closed. -/
+theorem closedUnattained_supply_empty : supply ClosedUnattainedTechnology (fun _ => 1) = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro z hz
+  have he := profitFn_eq_of_mem_supply hz
+  rw [closedUnattained_profit_zero] at he
+  have hzero : (fun _ : Fin 2 => (1 : ℝ)) ⬝ᵥ z = 0 := EReal.coe_eq_coe_iff.mp he.symm
+  exact (closedUnattained_cost_negative hz.1).ne hzero
+
+/-- Problem 9.10(c): the whole-space technology has finite profit exactly at zero. -/
+theorem profitFn_univ_finite_domain {k : ℕ} (p : Fin k → ℝ) :
+    profitFn Set.univ p < ⊤ ↔ p = 0 := by
+  constructor
+  · intro h
+    by_contra hp
+    rw [profitFn_univ_nonzero hp] at h
+    exact lt_irrefl _ h
+  · rintro rfl
+    rw [profitFn_zero (Z := Set.univ) ⟨0, Set.mem_univ _⟩]
+    exact EReal.coe_lt_top 0
+
+/-- Problem 9.10(c): whole-space extended profit is discontinuous at zero. -/
+theorem profitFn_univ_not_continuous_zero {k : ℕ} [Nonempty (Fin k)] :
+    ¬ContinuousAt (profitFn (Set.univ : Set (Fin k → ℝ))) 0 := by
+  intro h
+  have hc : Continuous (fun t : ℝ => (fun _ : Fin k => t)) := by fun_prop
+  have ht : Tendsto (fun t : ℝ => (fun _ : Fin k => t)) (𝓝[>] 0) (𝓝 0) :=
+    (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hl := h.tendsto.comp ht
+  rw [profitFn_zero (Z := Set.univ) ⟨0, Set.mem_univ _⟩] at hl
+  have he : ∀ᶠ t : ℝ in 𝓝[>] 0,
+      profitFn (Set.univ : Set (Fin k → ℝ)) (fun _ => t) = ⊤ := by
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    apply profitFn_univ_nonzero
+    intro hz
+    have hzero := congrFun hz (Classical.arbitrary (Fin k))
+    exact (ne_of_gt ht) hzero
+  have heq : (0 : EReal) = ⊤ := tendsto_nhds_unique (hl.congr' he) tendsto_const_nhds
+  exact EReal.coe_ne_top 0 heq
+
+/-- A nonclosed one-input technology excluding shutdown but approaching it. -/
+def StrictNegativeTechnology : Set (Fin 1 → ℝ) := {z | z 0 < 0}
+
+/-- Its positive-price extended profit is zero. -/
+theorem strictNegative_profit_zero {p : Fin 1 → ℝ} (hp : 0 < p 0) :
+    profitFn StrictNegativeTechnology p = 0 := by
+  apply le_antisymm
+  · apply profitFn_le
+    intro z hz
+    apply EReal.coe_le_coe_iff.mpr
+    simpa only [dotProduct, Fin.sum_univ_one] using (mul_neg_of_pos_of_neg hp hz).le
+  · by_contra hn
+    obtain ⟨r, hr1, hr2⟩ := EReal.lt_iff_exists_real_btwn.mp (lt_of_not_ge hn)
+    have hr : r < 0 := EReal.coe_lt_coe_iff.mp hr2
+    let z : Fin 1 → ℝ := fun _ => r / (2 * p 0)
+    have hz : z ∈ StrictNegativeTechnology := div_neg_of_neg_of_pos hr (by positivity)
+    have he : p ⬝ᵥ z = r / 2 := by
+      simp only [dotProduct, Fin.sum_univ_one, z]
+      field_simp
+    have hb := (le_profitFn (p := p) hz).trans hr1.le
+    rw [he] at hb
+    have := EReal.coe_le_coe_iff.mp hb
+    linarith
+
+/-- Problem 9.2: unrestricted technologies with the same profit need not share shutdown. -/
+theorem problem_9_2_nonidentification :
+    ∃ Z W : Set (Fin 1 → ℝ), (0 : Fin 1 → ℝ) ∈ Z ∧ 0 ∉ W ∧
+      ∀ p, StrictlyPositive p → profitFn Z p = 0 ∧ profitFn W p = 0 := by
+  refine ⟨{0}, StrictNegativeTechnology, Set.mem_singleton 0, ?_, fun p hp => ?_⟩
+  · simp [StrictNegativeTechnology]
+  · exact ⟨by simp [profitFn], strictNegative_profit_zero (hp 0)⟩
+
+/-- The nonclosed technology never attains its finite positive-price supremum. -/
+theorem strictNegative_supply_empty {p : Fin 1 → ℝ} (hp : 0 < p 0) :
+    supply StrictNegativeTechnology p = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro z hz
+  have he := profitFn_eq_of_mem_supply hz
+  rw [strictNegative_profit_zero hp] at he
+  have hzero : p ⬝ᵥ z = 0 := EReal.coe_eq_coe_iff.mp he.symm
+  have hneg : p ⬝ᵥ z < 0 := by
+    simpa only [dotProduct, Fin.sum_univ_one] using mul_neg_of_pos_of_neg hp hz.1
+  exact hneg.ne hzero
+
+/-- The negative orthant satisfies the positive-price recession condition. -/
+theorem nonpositiveTechnology_recession :
+    RecessionProperty (Set.Iic (0 : Fin 1 → ℝ)) := by
+  apply recession_of_finitePositiveProfit
+  intro p hp
+  refine ⟨0, ?_⟩
+  rintro _ ⟨z, hz, rfl⟩
+  simp only [dotProduct, Fin.sum_univ_one]
+  exact mul_nonpos_of_nonneg_of_nonpos (hp 0).le (hz 0)
+
+/-- Problem 9.7: at a boundary price supply can be unbounded despite recession. -/
+theorem problem_9_7_zero_price_unbounded_supply :
+    supply (Set.Iic (0 : Fin 1 → ℝ)) 0 = Set.Iic 0 ∧
+      ¬Bornology.IsBounded (supply (Set.Iic (0 : Fin 1 → ℝ)) 0) := by
+  have he : supply (Set.Iic (0 : Fin 1 → ℝ)) 0 = Set.Iic 0 := by
+    ext z
+    simp [supply]
+  refine ⟨he, ?_⟩
+  rw [he]
+  intro hb
+  obtain ⟨R, hR⟩ := hb.exists_norm_le
+  let z : Fin 1 → ℝ := fun _ => -(|R| + 1)
+  have hz : z ∈ Set.Iic (0 : Fin 1 → ℝ) := fun _ => by
+    change -(|R| + 1) ≤ 0
+    linarith [abs_nonneg R]
+  have h := (norm_le_pi_norm z 0).trans (hR z hz)
+  have habs : ‖z 0‖ = |R| + 1 := by
+    simp only [z, Real.norm_eq_abs, abs_neg, abs_of_nonneg (by positivity : 0 ≤ |R| + 1)]
+  rw [habs] at h
+  linarith [le_abs_self R]
+
+/-- The boundary-price example is closed, convex, free-disposal and permits shutdown. -/
+theorem nonpositiveTechnology_regular :
+    IsClosed (Set.Iic (0 : Fin 1 → ℝ)) ∧ Convex ℝ (Set.Iic (0 : Fin 1 → ℝ)) ∧
+      FreeDisposal (Set.Iic (0 : Fin 1 → ℝ)) ∧
+      RecessionProperty (Set.Iic (0 : Fin 1 → ℝ)) ∧ (0 : Fin 1 → ℝ) ∈ Set.Iic 0 := by
+  exact ⟨isClosed_Iic, convex_Iic _, fun _ hx _ hy => hy.trans hx,
+    nonpositiveTechnology_recession, fun _ => le_rfl⟩
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Extended profit domains and continuity
+
+Kreps, pp. 217–218 and Problem 9.10(b–c), pp. 231–232.
+Finite-domain convexity, interior continuity and conjugate recession directions.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+variable {k : ℕ}
+
+/-- The finite domain of a function taking values in the reals together with infinity. -/
+def FiniteValueDomain (f : (Fin k → ℝ) → EReal) : Set (Fin k → ℝ) := {p | f p < ⊤}
+
+/-- Extended convexity implies convexity of the finite domain. -/
+theorem finiteValueDomain_convex (f : (Fin k → ℝ) → EReal)
+    (hbot : ∀ p, f p ≠ ⊥)
+    (hc : ∀ p q (a : ℝ), 0 ≤ a → a ≤ 1 →
+      f (a • p + (1 - a) • q) ≤ (a : EReal) * f p + ((1 - a : ℝ) : EReal) * f q) :
+    Convex ℝ (FiniteValueDomain f) := by
+  intro p hp q hq a b ha hb hab
+  have h := hc p q a ha (by linarith)
+  have he : b = 1 - a := by linarith
+  subst b
+  rw [← EReal.coe_toReal hp.ne (hbot p), ← EReal.coe_toReal hq.ne (hbot q)] at h
+  apply h.trans_lt
+  simp only [← EReal.coe_mul, ← EReal.coe_add]
+  exact EReal.coe_lt_top _
+
+/-- Problem 9.10(b): the finite domain of a convex degree-one function is a convex cone. -/
+theorem problem_9_10b (f : (Fin k → ℝ) → EReal) (hbot : ∀ p, f p ≠ ⊥)
+    (hc : ∀ p q (a : ℝ), 0 ≤ a → a ≤ 1 →
+      f (a • p + (1 - a) • q) ≤ (a : EReal) * f p + ((1 - a : ℝ) : EReal) * f q)
+    (hh : ∀ p (a : ℝ), 0 ≤ a → f (a • p) = (a : EReal) * f p) :
+    Convex ℝ (FiniteValueDomain f) ∧ (0 : Fin k → ℝ) ∈ FiniteValueDomain f ∧
+      ∀ p ∈ FiniteValueDomain f, ∀ a : ℝ, 0 ≤ a → a • p ∈ FiniteValueDomain f := by
+  refine ⟨finiteValueDomain_convex f hbot hc, ?_, ?_⟩
+  · have h := hh 0 0 le_rfl
+    simp only [zero_smul, EReal.coe_zero, zero_mul] at h
+    change f 0 < ⊤
+    rw [h]; exact EReal.coe_lt_top 0
+  · intro p hp a ha
+    change f (a • p) < ⊤
+    rw [hh p a ha, ← EReal.coe_toReal hp.ne (hbot p), ← EReal.coe_mul]
+    exact EReal.coe_lt_top _
+
+/-- Extended profit is lower semicontinuous as a supremum of continuous linear functions. -/
+theorem profitFn_lowerSemicontinuous (Z : Set (Fin k → ℝ)) :
+    LowerSemicontinuous (profitFn Z) := by
+  apply lowerSemicontinuous_iSup
+  intro z
+  apply lowerSemicontinuous_iSup
+  intro _
+  exact (continuous_coe_real_ereal.comp
+    (by fun_prop : Continuous fun p => p ⬝ᵥ z)).lowerSemicontinuous
+
+/-- A nonempty technology has no negative-infinite profit value. -/
+theorem profitFn_not_bot {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) (p : Fin k → ℝ) :
+    profitFn Z p ≠ ⊥ := by
+  obtain ⟨z, hz⟩ := hne
+  intro h
+  have hb := le_profitFn (p := p) hz
+  rw [h] at hb
+  exact (EReal.bot_lt_coe _).not_ge hb
+
+/-- Real profit is convex on the domain where the extended supremum is finite. -/
+theorem profit_convexOn_finiteDomain {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ConvexOn ℝ (FiniteValueDomain (profitFn Z)) (profit Z) := by
+  have hc := finiteValueDomain_convex (profitFn Z) (profitFn_not_bot hne)
+    (fun p q a ha ha1 => proposition_9_3_convex Z p q ha ha1)
+  refine ⟨hc, ?_⟩
+  intro p hp q hq a b ha hb hab
+  have h := proposition_9_3_convex Z p q ha (by linarith)
+  have hm := hc hp hq ha hb hab
+  have he : b = 1-a := by linarith
+  subst b
+  rw [profitFn_eq_coe hne (profitFn_lt_top_iff.mp hm),
+    profitFn_eq_coe hne (profitFn_lt_top_iff.mp hp),
+    profitFn_eq_coe hne (profitFn_lt_top_iff.mp hq)] at h
+  simp only [← EReal.coe_mul, ← EReal.coe_add] at h
+  exact EReal.coe_le_coe_iff.mp h
+
+/-- Problem 9.10(c): real profit is continuous on the interior of its finite domain. -/
+theorem profit_continuousOn_interior_domain {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ContinuousOn (profit Z) (interior (FiniteValueDomain (profitFn Z))) :=
+  (profit_convexOn_finiteDomain hne).continuousOn_interior
+
+/-- Outside the closure of the finite domain, extended profit is constantly infinity. -/
+theorem profitFn_continuousOn_interior_complement (Z : Set (Fin k → ℝ)) :
+    ContinuousOn (profitFn Z) (interior ((FiniteValueDomain (profitFn Z))ᶜ)) := by
+  apply (continuousOn_const : ContinuousOn (fun _ : Fin k → ℝ => (⊤ : EReal)) _).congr
+  intro p hp
+  have hn : ¬profitFn Z p < ⊤ := interior_subset hp
+  exact top_unique (le_of_not_gt hn)
+
+/-- Lower semicontinuity implies continuity at every infinite-profit price. -/
+theorem profitFn_continuousAt_top (Z : Set (Fin k → ℝ)) {p : Fin k → ℝ}
+    (hp : profitFn Z p = ⊤) : ContinuousAt (profitFn Z) p := by
+  apply tendsto_order.mpr
+  constructor
+  · intro a ha
+    exact profitFn_lowerSemicontinuous Z p a ha
+  · intro b hb
+    rw [hp] at hb
+    exact False.elim ((not_lt_of_ge le_top) hb)
+
+/-- Extended profit is continuous on the interior of its finite domain. -/
+theorem profitFn_continuousOn_interior_domain {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ContinuousOn (profitFn Z) (interior (FiniteValueDomain (profitFn Z))) := by
+  apply (continuous_coe_real_ereal.comp_continuousOn
+    (profit_continuousOn_interior_domain hne)).congr
+  intro p hp
+  have hp' : p ∈ FiniteValueDomain (profitFn Z) := interior_subset hp
+  exact profitFn_eq_coe hne (profitFn_lt_top_iff.mp hp')
+
+/-- Directions with nonpositive value at every finite-domain price (pp. 217–218). -/
+def NegativeFiniteDomainCone (f : (Fin k → ℝ) → EReal) : Set (Fin k → ℝ) :=
+  {d | ∀ p ∈ FiniteValueDomain f, p ⬝ᵥ d ≤ 0}
+
+/-- The intersection of all extended support inequalities, including infinite values. -/
+def RecoveredExtendedTechnology (f : (Fin k → ℝ) → EReal) : Set (Fin k → ℝ) :=
+  {z | ∀ p, ((p ⬝ᵥ z : ℝ) : EReal) ≤ f p}
+
+/-- The conjugate direction set is a convex cone containing zero. -/
+theorem negativeFiniteDomainCone_geometry (f : (Fin k → ℝ) → EReal) :
+    Convex ℝ (NegativeFiniteDomainCone f) ∧ (0 : Fin k → ℝ) ∈ NegativeFiniteDomainCone f ∧
+      ∀ d ∈ NegativeFiniteDomainCone f, ∀ a : ℝ, 0 ≤ a → a • d ∈ NegativeFiniteDomainCone f := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x hx y hy a b ha hb _ p hp
+    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul]
+    exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos ha (hx p hp))
+      (mul_nonpos_of_nonneg_of_nonpos hb (hy p hp))
+  · intro p _; simp
+  · intro d hd a ha p hp
+    simp only [dotProduct_smul, smul_eq_mul]
+    exact mul_nonpos_of_nonneg_of_nonpos ha (hd p hp)
+
+/-- Adding a conjugate-cone direction preserves every recovered production plan. -/
+theorem recoveredExtendedTechnology_add_direction {f : (Fin k → ℝ) → EReal}
+    {z d : Fin k → ℝ} (hz : z ∈ RecoveredExtendedTechnology f)
+    (hd : d ∈ NegativeFiniteDomainCone f) : z + d ∈ RecoveredExtendedTechnology f := by
+  intro p
+  by_cases hp : f p < ⊤
+  · have hb : ((p ⬝ᵥ (z+d) : ℝ) : EReal) ≤ ((p ⬝ᵥ z : ℝ) : EReal) := by
+      apply EReal.coe_le_coe_iff.mpr
+      rw [dotProduct_add]
+      linarith [hd p hp]
+    exact hb.trans (hz p)
+  · have he : f p = ⊤ := top_unique (le_of_not_gt hp)
+    rw [he]; exact le_top
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal square-root technology
+
+Kreps, Problem 9.10(c), p. 232. The domain, exact profit formula and
+relative boundary discontinuity are proved for the displayed technology.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- The literal Problem 9.10(c) technology: nonpositive input and output below its square root. -/
+def SqrtTechnology : Set (Fin 2 → ℝ) := {z | z 0 ≤ 0 ∧ z 1 ≤ Real.sqrt |z 0|}
+
+/-- The square-root technology is closed. -/
+theorem sqrtTechnology_closed : IsClosed SqrtTechnology :=
+  (isClosed_le (continuous_apply 0) continuous_const).inter
+    (isClosed_le (continuous_apply 1) ((continuous_apply 0).abs.sqrt))
+
+/-- Shutdown is feasible in the square-root technology. -/
+theorem sqrtTechnology_zero : (0 : Fin 2 → ℝ) ∈ SqrtTechnology := by
+  norm_num [SqrtTechnology]
+
+/-- The parabola parametrizes feasible boundary plans. -/
+theorem sqrtTechnology_plan (t : ℝ) : (![-t^2, t] : Fin 2 → ℝ) ∈ SqrtTechnology := by
+  simp only [SqrtTechnology, Set.mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one]
+  constructor
+  · nlinarith [sq_nonneg t]
+  · simpa only [abs_neg, abs_of_nonneg (sq_nonneg t), Real.sqrt_sq_eq_abs] using le_abs_self t
+
+/-- Completing the square bounds profit at positive input and nonnegative output prices. -/
+theorem sqrtTechnology_profit_bound {p z : Fin 2 → ℝ} (hp : 0 < p 0) (hq : 0 ≤ p 1)
+    (hz : z ∈ SqrtTechnology) : p ⬝ᵥ z ≤ (p 1)^2 / (4 * p 0) := by
+  have hz0 : 0 ≤ -z 0 := neg_nonneg.mpr hz.1
+  have ht := Real.sq_sqrt hz0
+  have hz1 : z 1 ≤ Real.sqrt (-z 0) := by
+    simpa only [abs_of_nonpos hz.1] using hz.2
+  have hm := mul_le_mul_of_nonneg_left hz1 hq
+  have hs := sq_nonneg (2 * p 0 * Real.sqrt (-z 0) - p 1)
+  have he := congrArg (fun t : ℝ => 4 * (p 0)^2 * t) ht
+  have hh := mul_le_mul_of_nonneg_left hm (show 0 ≤ 4 * p 0 by positivity)
+  simp only [dotProduct, Fin.sum_univ_two]
+  apply (le_div_iff₀ (show 0 < 4 * p 0 by positivity)).mpr
+  nlinarith
+
+/-- The explicit maximizing boundary plan attains the profit bound. -/
+theorem sqrtTechnology_profit_attained {p : Fin 2 → ℝ} (hp : 0 < p 0) (hq : 0 ≤ p 1) :
+    ∃ z ∈ supply SqrtTechnology p, p ⬝ᵥ z = (p 1)^2 / (4 * p 0) := by
+  let t := p 1 / (2 * p 0)
+  let z : Fin 2 → ℝ := ![-t^2, t]
+  have hz := sqrtTechnology_plan t
+  have he : p ⬝ᵥ z = (p 1)^2 / (4 * p 0) := by
+    simp only [dotProduct, Fin.sum_univ_two, z, Matrix.cons_val_zero, Matrix.cons_val_one]
+    dsimp [t]
+    field_simp
+    ring
+  refine ⟨z, ⟨hz, fun y hy => ?_⟩, he⟩
+  rw [he]
+  exact sqrtTechnology_profit_bound hp hq hy
+
+/-- Problem 9.10(c): exact real and extended finite-profit formulas. -/
+theorem sqrtTechnology_profit_formula {p : Fin 2 → ℝ} (hp : 0 < p 0) (hq : 0 ≤ p 1) :
+    profit SqrtTechnology p = (p 1)^2 / (4 * p 0) ∧
+      profitFn SqrtTechnology p = (((p 1)^2 / (4 * p 0) : ℝ) : EReal) := by
+  obtain ⟨z, hz, he⟩ := sqrtTechnology_profit_attained hp hq
+  exact ⟨(profit_eq_of_mem_supply hz).trans he,
+    (profitFn_eq_of_mem_supply hz).trans (congrArg _ he)⟩
+
+/-- A negative input price yields infinite profit. -/
+theorem sqrtTechnology_profit_top_input {p : Fin 2 → ℝ} (hp : p 0 < 0) :
+    profitFn SqrtTechnology p = ⊤ := by
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  let t := (max R 0 + 1) / (-p 0)
+  have ht : 0 < t := div_pos (by linarith [le_max_right R 0]) (neg_pos.mpr hp)
+  let z : Fin 2 → ℝ := ![-t, 0]
+  have hz : z ∈ SqrtTechnology := by
+    exact ⟨ht.le |> neg_nonpos.mpr, Real.sqrt_nonneg _⟩
+  refine ⟨p ⬝ᵥ z, ⟨z, hz, rfl⟩, ?_⟩
+  have he : p ⬝ᵥ z = max R 0 + 1 := by
+    simp only [dotProduct, Fin.sum_univ_two, z, Matrix.cons_val_zero, Matrix.cons_val_one,
+      mul_zero, add_zero, mul_neg]
+    dsimp [t]
+    field_simp [hp.ne]
+  rw [he]
+  linarith [le_max_left R 0]
+
+/-- A negative output price yields infinite profit through free output disposal. -/
+theorem sqrtTechnology_profit_top_output {p : Fin 2 → ℝ} (hq : p 1 < 0) :
+    profitFn SqrtTechnology p = ⊤ := by
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  let t := (max R 0 + 1) / (-p 1)
+  have ht : 0 < t := div_pos (by linarith [le_max_right R 0]) (neg_pos.mpr hq)
+  let z : Fin 2 → ℝ := ![0, -t]
+  have hz : z ∈ SqrtTechnology := by
+    refine ⟨le_rfl, ?_⟩
+    simpa only [z, Matrix.cons_val_zero, Matrix.cons_val_one, abs_zero, Real.sqrt_zero]
+      using neg_nonpos.mpr ht.le
+  refine ⟨p ⬝ᵥ z, ⟨z, hz, rfl⟩, ?_⟩
+  have he : p ⬝ᵥ z = max R 0 + 1 := by
+    simp only [dotProduct, Fin.sum_univ_two, z, Matrix.cons_val_zero, Matrix.cons_val_one,
+      mul_zero, zero_add, mul_neg]
+    dsimp [t]
+    field_simp [hq.ne]
+  rw [he]
+  linarith [le_max_left R 0]
+
+/-- Free input and a positive output price yield infinite profit. -/
+theorem sqrtTechnology_profit_top_zero_input {p : Fin 2 → ℝ} (hp : p 0 = 0) (hq : 0 < p 1) :
+    profitFn SqrtTechnology p = ⊤ := by
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  let t := (R + 1) / p 1
+  have hz := sqrtTechnology_plan t
+  refine ⟨p ⬝ᵥ ![-t^2, t], ⟨_, hz, rfl⟩, ?_⟩
+  simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    hp, zero_mul, zero_add]
+  dsimp [t]
+  rw [mul_div_cancel₀ _ hq.ne']
+  linarith
+
+/-- Problem 9.10(c): the exact finite-profit domain, including the isolated boundary origin. -/
+theorem sqrtTechnology_finite_domain (p : Fin 2 → ℝ) :
+    profitFn SqrtTechnology p < ⊤ ↔ (0 < p 0 ∧ 0 ≤ p 1) ∨ p = 0 := by
+  constructor
+  · intro h
+    have hp : 0 ≤ p 0 := by
+      by_contra hn
+      rw [sqrtTechnology_profit_top_input (lt_of_not_ge hn)] at h
+      exact lt_irrefl _ h
+    have hq : 0 ≤ p 1 := by
+      by_contra hn
+      rw [sqrtTechnology_profit_top_output (lt_of_not_ge hn)] at h
+      exact lt_irrefl _ h
+    rcases hp.eq_or_lt with hp | hp
+    · right
+      have hq0 : p 1 = 0 := by
+        by_contra hn
+        have hq' := lt_of_le_of_ne hq (Ne.symm hn)
+        rw [sqrtTechnology_profit_top_zero_input hp.symm hq'] at h
+        exact lt_irrefl _ h
+      funext i
+      fin_cases i <;> simp [hp, hq0]
+    · exact Or.inl ⟨hp, hq⟩
+  · rintro (⟨hp, hq⟩ | rfl)
+    · rw [(sqrtTechnology_profit_formula hp hq).2]
+      exact EReal.coe_lt_top _
+    · rw [profitFn_zero ⟨0, sqrtTechnology_zero⟩]
+      exact EReal.coe_lt_top 0
+
+/-- Zero prices give zero real profit. -/
+theorem sqrtTechnology_profit_zero : profit SqrtTechnology 0 = 0 := by
+  have hz : (0 : Fin 2 → ℝ) ∈ supply SqrtTechnology 0 :=
+    ⟨sqrtTechnology_zero, fun _ _ => by simp⟩
+  simpa using profit_eq_of_mem_supply hz
+
+/-- Profit fails continuity at zero even relative to its finite-profit domain. -/
+theorem sqrtTechnology_boundary_discontinuous :
+    ¬ContinuousWithinAt (profit SqrtTechnology) {p | profitFn SqrtTechnology p < ⊤} 0 := by
+  intro h
+  have hc : Continuous (fun t : ℝ => (![t^2, t] : Fin 2 → ℝ)) := by fun_prop
+  have hpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  have ht : Tendsto (fun t : ℝ => (![t^2, t] : Fin 2 → ℝ)) (𝓝[>] 0)
+      (𝓝[{p | profitFn SqrtTechnology p < ⊤}] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨?_, ?_⟩
+    · have h0 : (![0^2, 0] : Fin 2 → ℝ) = 0 := by ext i; fin_cases i <;> norm_num
+      simpa only [h0] using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+    · filter_upwards [hpos] with t ht
+      exact (sqrtTechnology_finite_domain _).mpr (Or.inl ⟨sq_pos_of_pos ht, ht.le⟩)
+  have he : ∀ᶠ t : ℝ in 𝓝[>] 0,
+      profit SqrtTechnology (![t^2, t] : Fin 2 → ℝ) = 1 / 4 := by
+    filter_upwards [hpos] with t ht
+    rw [(sqrtTechnology_profit_formula (p := ![t^2, t]) (sq_pos_of_pos ht) ht.le).1]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+  have hl := h.tendsto.comp ht
+  rw [sqrtTechnology_profit_zero] at hl
+  have heq : (0 : ℝ) = 1 / 4 := tendsto_nhds_unique (hl.congr' he) tendsto_const_nhds
+  norm_num at heq
+
+end Kreps.CompetitiveFirms
+
 set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.NoFreeLunch
 #print axioms Kreps.CompetitiveFirms.InactionPossible
@@ -15319,3 +15948,51 @@ set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.threePlan_extra_subgradient
 #print axioms Kreps.CompetitiveFirms.threePlan_extra_in_hull
 #print axioms Kreps.CompetitiveFirms.shutdown_iff_nonnegative_profit
+#print axioms Kreps.CompetitiveFirms.LeftHalfspace
+#print axioms Kreps.CompetitiveFirms.leftHalfspace_geometry
+#print axioms Kreps.CompetitiveFirms.leftHalfspace_profit_top
+#print axioms Kreps.CompetitiveFirms.problem_9_7_infinite_profit
+#print axioms Kreps.CompetitiveFirms.problem_9_8_full
+#print axioms Kreps.CompetitiveFirms.profitFn_univ_nonzero
+#print axioms Kreps.CompetitiveFirms.ClosedUnattainedTechnology
+#print axioms Kreps.CompetitiveFirms.closedUnattained_closed
+#print axioms Kreps.CompetitiveFirms.closedUnattained_cost_negative
+#print axioms Kreps.CompetitiveFirms.closedUnattained_near_zero
+#print axioms Kreps.CompetitiveFirms.closedUnattained_profit_zero
+#print axioms Kreps.CompetitiveFirms.closedUnattained_supply_empty
+#print axioms Kreps.CompetitiveFirms.profitFn_univ_finite_domain
+#print axioms Kreps.CompetitiveFirms.profitFn_univ_not_continuous_zero
+#print axioms Kreps.CompetitiveFirms.StrictNegativeTechnology
+#print axioms Kreps.CompetitiveFirms.strictNegative_profit_zero
+#print axioms Kreps.CompetitiveFirms.problem_9_2_nonidentification
+#print axioms Kreps.CompetitiveFirms.strictNegative_supply_empty
+#print axioms Kreps.CompetitiveFirms.nonpositiveTechnology_recession
+#print axioms Kreps.CompetitiveFirms.problem_9_7_zero_price_unbounded_supply
+#print axioms Kreps.CompetitiveFirms.nonpositiveTechnology_regular
+#print axioms Kreps.CompetitiveFirms.FiniteValueDomain
+#print axioms Kreps.CompetitiveFirms.finiteValueDomain_convex
+#print axioms Kreps.CompetitiveFirms.problem_9_10b
+#print axioms Kreps.CompetitiveFirms.profitFn_lowerSemicontinuous
+#print axioms Kreps.CompetitiveFirms.profitFn_not_bot
+#print axioms Kreps.CompetitiveFirms.profit_convexOn_finiteDomain
+#print axioms Kreps.CompetitiveFirms.profit_continuousOn_interior_domain
+#print axioms Kreps.CompetitiveFirms.profitFn_continuousOn_interior_complement
+#print axioms Kreps.CompetitiveFirms.profitFn_continuousAt_top
+#print axioms Kreps.CompetitiveFirms.profitFn_continuousOn_interior_domain
+#print axioms Kreps.CompetitiveFirms.NegativeFiniteDomainCone
+#print axioms Kreps.CompetitiveFirms.RecoveredExtendedTechnology
+#print axioms Kreps.CompetitiveFirms.negativeFiniteDomainCone_geometry
+#print axioms Kreps.CompetitiveFirms.recoveredExtendedTechnology_add_direction
+#print axioms Kreps.CompetitiveFirms.SqrtTechnology
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_closed
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_zero
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_plan
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_bound
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_attained
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_formula
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_top_input
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_top_output
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_top_zero_input
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_finite_domain
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_zero
+#print axioms Kreps.CompetitiveFirms.sqrtTechnology_boundary_discontinuous

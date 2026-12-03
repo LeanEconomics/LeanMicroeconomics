@@ -44,16 +44,31 @@ import ProducerConsumerSurplus.ClassicalDemand.IntegrabilityBasic
 import ProducerConsumerSurplus.ClassicalDemand.WelfareBasic
 import ProducerConsumerSurplus.Supply
 import ProducerConsumerSurplus.CountableExceptions
-import ProducerConsumerSurplus.SurplusIntegrals
+import ProducerConsumerSurplus.Production.Basic
+import ProducerConsumerSurplus.Production.Profit
+import ProducerConsumerSurplus.Production.ProductionProperties
+import ProducerConsumerSurplus.Production.SupplySymmetry
+import ProducerConsumerSurplus.Production.Recession
+import ProducerConsumerSurplus.Production.FiniteProductionData
+import ProducerConsumerSurplus.Production.ProfitExistence
+import ProducerConsumerSurplus.Production.ProfitContinuity
 import ProducerConsumerSurplus.Variations
-import ProducerConsumerSurplus.HicksianIntegrals
-import ProducerConsumerSurplus.MultivaluedDemand
 import ProducerConsumerSurplus.RegionalNormality
+import ProducerConsumerSurplus.SurplusIntegrals
+import ProducerConsumerSurplus.HicksianIntegrals
 import ProducerConsumerSurplus.NoIncomeEffects
+import ProducerConsumerSurplus.QuantityContinuity
+import ProducerConsumerSurplus.ProducerEnvelope
+import ProducerConsumerSurplus.SupplyGeometry
+import ProducerConsumerSurplus.FactorPriceExample
+import ProducerConsumerSurplus.MultivaluedDemand
+import ProducerConsumerSurplus.ProjectedSlutsky
+import ProducerConsumerSurplus.SellerBuyerSurplus
+import ProducerConsumerSurplus.SurplusBounds
 
 /-!
 # Producer and consumer surplus
 
-Independent Chapter 12 library. The source map records the checked checkpoint and
-the remaining obligations; importing this library does not assert chapter completion.
+Independent Chapter 12 library. The source map records all numbered results, examples
+and problems, including their precise domains and economic interpretations.
 -/

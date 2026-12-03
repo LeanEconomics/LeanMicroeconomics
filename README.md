@@ -21,16 +21,16 @@ underscore, for example `import ChoicePreferenceUtility` for Chapter 1.
 | [Volume1/04_RevealedPreference](Volume1/04_RevealedPreference/README.md) | 4. Revealed Preference and Afriat’s Theorem | 137 theorems / 192 declarations; fresh audit passed | [Chapter overview](Volume1/04_RevealedPreference/README.md) |
 | [Volume1/05_ChoiceUnderUncertainty](Volume1/05_ChoiceUnderUncertainty/README.md) | 5. Choice under Uncertainty | 276 theorems / 415 declarations; fresh audit passed | [Chapter overview](Volume1/05_ChoiceUnderUncertainty/README.md) |
 | [Volume1/06_UtilityForMoney](Volume1/06_UtilityForMoney/README.md) | 6. Utility for Money | 458 theorems / 629 declarations; fresh audit passed | [Chapter overview](Volume1/06_UtilityForMoney/README.md) |
-| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 228 theorems / 349 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
+| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 266 theorems / 394 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
 | [Volume1/08_SocialChoiceEfficiency](Volume1/08_SocialChoiceEfficiency/README.md) | 8. Social Choice and Efficiency | 292 theorems / 417 declarations; fresh audit passed | [Chapter overview](Volume1/08_SocialChoiceEfficiency/README.md) |
-| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms (in progress) | 765 theorems / 1019 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
+| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms (in progress) | 806 theorems / 1067 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
 | [Volume1/10_ExpenditureMinimization](Volume1/10_ExpenditureMinimization/README.md) | 10. The Expenditure-Minimization Problem | 746 theorems / 988 declarations; fresh audit passed | [Chapter overview](Volume1/10_ExpenditureMinimization/README.md) |
-| [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 606 theorems / 809 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
-| [Volume1/12_ProducerConsumerSurplus](Volume1/12_ProducerConsumerSurplus/README.md) | 12. Producer and Consumer Surplus (in progress) | 601 theorems / 816 declarations; fresh audit passed | [Chapter overview](Volume1/12_ProducerConsumerSurplus/README.md) |
+| [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 750 theorems / 1016 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
+| [Volume1/12_ProducerConsumerSurplus](Volume1/12_ProducerConsumerSurplus/README.md) | 12. Producer and Consumer Surplus | 787 theorems / 1053 declarations; fresh audit passed | [Chapter overview](Volume1/12_ProducerConsumerSurplus/README.md) |
 | [Volume1/13_Aggregation](Volume1/13_Aggregation/README.md) | 13. Aggregation (in progress) | 637 theorems / 864 declarations; fresh audit passed | [Chapter overview](Volume1/13_Aggregation/README.md) |
 | [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 144 theorems / 215 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
-| [Volume1/15_EfficiencyAndCore](Volume1/15_EfficiencyAndCore/README.md) | 15. General Equilibrium, Efficiency, and the Core (in progress) | 200 theorems / 371 declarations; fresh audit passed | [Chapter overview](Volume1/15_EfficiencyAndCore/README.md) |
-| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 92 theorems / 175 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
+| [Volume1/15_EfficiencyAndCore](Volume1/15_EfficiencyAndCore/README.md) | 15. General Equilibrium, Efficiency, and the Core (in progress) | 283 theorems / 474 declarations; fresh audit passed | [Chapter overview](Volume1/15_EfficiencyAndCore/README.md) |
+| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 120 theorems / 228 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
 
 Counts cover each complete independent project, including attributed local prerequisites.
 Declarations include theorems, definitions and generated structure constants. Chapter
@@ -40,8 +40,8 @@ Chapters 1–6 are complete within the scope recorded in their source maps, incl
 their mathematical exercises, examples and documented corrections. Chapters 5–6
 passed source review, full builds, fresh compilation and all declaration axiom
 audits on 2026-11-07. The appendix inventories record the foundations covered
-by each project. Chapters 8 and 10 also completed their source inventories and fresh audits
-on 2026-12-03. Chapters 7, 9 and 11–16 have audited partial checkpoints, with open results
+by each project. Chapters 8, 10 and 12 also completed their source inventories and fresh audits
+on 2026-12-03. Chapters 7, 9, 11 and 13–16 have audited partial checkpoints, with open results
 and exercises listed in their source maps. Parallel development continues toward full coverage.
 An audit establishes the listed proofs' validity. Complete source coverage requires closing
 the remaining entries in each chapter's inventory.
@@ -54,7 +54,8 @@ to preferences over income after optimal consumption. They also connect menu and
 preferences to Chapter 1, cost minimization to Hicksian demand, and expenditure to
 Chapter 3's original indirect utility. Further bridges connect Chapter 10 to the
 local derivatives in Chapter 11, duality to the Chapter 12 surplus identities, and
-Chapter 9 profit/supply to Chapter 13 industry aggregation. Chapter 14 equilibria
+Chapter 9 profit/supply to Chapter 13 industry aggregation. Chapter 12
+producer-surplus integrals recover changes in Chapter 9's original profit function. Chapter 14 equilibria
 feed Chapter 15's welfare theorem, while Chapter 16's contingent valuation and
 local insatiability agree with earlier foundations. Additional proofs connect Chapter 6's
 CARA utility to Chapter 8 risk sharing, firm input hulls to Chapter 10 closedness, and

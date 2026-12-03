@@ -7,6 +7,7 @@ import DynamicChoice.Basic
 import DynamicChoice.Rationalization
 import DynamicChoice.FiniteUtility
 import DynamicChoice.Menus
+import DynamicChoice.MenuRewards
 import DynamicChoice.ChangingTastes
 import DynamicChoice.MenuExamples
 import DynamicChoice.Flexibility
@@ -24,6 +25,10 @@ import DynamicChoice.ExtendedExpectation
 import DynamicChoice.SignedRewards
 import DynamicChoice.SignedRewardExamples
 import DynamicChoice.HistoryEnvelopes
+import DynamicChoice.DiscountedRewards
+import DynamicChoice.DiscountedValueIteration
+import DynamicChoice.BoundedSignedBridge
+import DynamicChoice.DiscountedEnvelopes
 import DynamicChoice.DelayedLoss
 
 /-!

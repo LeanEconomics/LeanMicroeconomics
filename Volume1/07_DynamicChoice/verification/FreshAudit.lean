@@ -20,6 +20,8 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Data.EReal.Operations
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 set_option autoImplicit false
 
@@ -548,6 +550,138 @@ theorem costly_restriction (u : X → ℝ) (reward : ℝ → ℝ) (hr : StrictMo
     {s t : Menu X} (hst : s.1 ⊆ t.1) {r ε : ℝ} (hε : 0 < ε) :
     menuValue u s + reward (r - ε) < menuValue u t + reward r := by
   exact add_lt_add_of_le_of_lt (menuValue_mono u hst) (hr (sub_lt_self r hε))
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Immediate rewards and testable restrictions of stable choice
+
+Kreps I, §7.3, pp. 155–156. These arguments use a complete transitive preference
+over joint meal/reward outcomes. No numerical, additive or separable representation
+is assumed. The outcome type is arbitrary; only the observed menus are finite.
+-/
+
+namespace Kreps.DynamicChoice
+
+variable {X : Type*}
+
+/-- Standard first-stage preference compares attainable joint outcomes from two menus. -/
+def JointMenuPreference (R : X × ℝ → X × ℝ → Prop)
+    (a b : Menu X × ℝ) : Prop :=
+  ∃ x ∈ a.1.1, ∀ y ∈ b.1.1, R (x, a.2) (y, b.2)
+
+/-- Holding the eventual outcome fixed, strictly more immediate reward is strictly better. -/
+def MoreRewardBetter (R : X × ℝ → X × ℝ → Prop) : Prop :=
+  ∀ x r q, q < r → Strict R (x, r) (x, q)
+
+/-- Rational joint preferences attain a best outcome in every observed finite nonempty menu. -/
+theorem joint_best_exists {R : X × ℝ → X × ℝ → Prop} (hR : Rational R)
+    (s : Menu X) (r : ℝ) : ∃ x ∈ s.1, ∀ y ∈ s.1, R (x, r) (y, r) := by
+  have hr : Rational (fun x y : X => R (x, r) (y, r)) :=
+    ⟨fun x y => hR.1 (x, r) (y, r), fun x y z => hR.2 (x, r) (y, r) (z, r)⟩
+  exact prefChoice_finiteNonempty hr (s.1 : Set X) s.1.finite_toSet s.2
+
+/-- First-stage preference is complete without any utility representation. -/
+theorem jointMenuPreference_complete {R : X × ℝ → X × ℝ → Prop} (hR : Rational R) :
+    Complete (JointMenuPreference R) := by
+  intro a b
+  obtain ⟨x, hx, hmax⟩ := joint_best_exists hR a.1 a.2
+  obtain ⟨y, hy, hmax'⟩ := joint_best_exists hR b.1 b.2
+  rcases hR.1 (x, a.2) (y, b.2) with h | h
+  · exact Or.inl ⟨x, hx, fun z hz => hR.2 _ _ _ h (hmax' z hz)⟩
+  · exact Or.inr ⟨y, hy, fun z hz => hR.2 _ _ _ h (hmax z hz)⟩
+
+/-- Transitivity of joint preferences transfers to menu/reward pairs. -/
+theorem jointMenuPreference_transitive {R : X × ℝ → X × ℝ → Prop}
+    (hR : TransitivePref R) : TransitivePref (JointMenuPreference R) := by
+  rintro a b c ⟨x, hx, hxy⟩ ⟨y, hy, hyz⟩
+  exact ⟨x, hx, fun z hz => hR _ _ _ (hxy y hy) (hyz z hz)⟩
+
+/-- The induced first-stage preference is rational. -/
+theorem jointMenuPreference_rational {R : X × ℝ → X × ℝ → Prop} (hR : Rational R) :
+    Rational (JointMenuPreference R) :=
+  ⟨jointMenuPreference_complete hR, jointMenuPreference_transitive hR.2⟩
+
+/-- Increasing the available menu at the same reward cannot hurt under stable preferences. -/
+theorem jointMenuPreference_subset {R : X × ℝ → X × ℝ → Prop} (hR : Rational R)
+    {s t : Menu X} (hst : t.1 ⊆ s.1) (r : ℝ) : JointMenuPreference R (s, r) (t, r) := by
+  obtain ⟨x, hx, hmax⟩ := joint_best_exists hR s r
+  exact ⟨x, hx, fun y hy => hmax y (hst hy)⟩
+
+/-- Choosing the first menu at a fixed reward implies indifference to its union with the second. -/
+theorem jointMenuPreference_union {R : X × ℝ → X × ℝ → Prop} (hR : Rational R)
+    {s t : Menu X} {r : ℝ} (hst : JointMenuPreference R (s, r) (t, r)) :
+    Indifferent (JointMenuPreference R) (s, r) (menuUnion s t, r) := by
+  classical
+  constructor
+  · obtain ⟨x, hx, hmax⟩ := joint_best_exists hR s r
+    obtain ⟨z, hz, hzt⟩ := hst
+    refine ⟨x, hx, ?_⟩
+    intro y hy
+    rcases Finset.mem_union.mp hy with hys | hyt
+    · exact hmax y hys
+    · exact hR.2 _ _ _ (hmax z hz) (hzt y hyt)
+  · exact jointMenuPreference_subset hR Finset.subset_union_left r
+
+/-- More immediate reward strictly improves any fixed menu, even with arbitrary interactions. -/
+theorem jointMenuPreference_reward_strict {R : X × ℝ → X × ℝ → Prop}
+    (hR : Rational R) (hm : MoreRewardBetter R) (s : Menu X) {r q : ℝ} (hqr : q < r) :
+    Strict (JointMenuPreference R) (s, r) (s, q) := by
+  constructor
+  · obtain ⟨x, hx, hmax⟩ := joint_best_exists hR s q
+    exact ⟨x, hx, fun y hy => hR.2 _ _ _ (hm x r q hqr).1 (hmax y hy)⟩
+  · rintro ⟨x, hx, hmax⟩
+    exact (hm x r q hqr).2 (hmax x hx)
+
+/-- **§7.3**, p. 155: the two observations involving costly flexibility contradict stability. -/
+theorem costly_flexibility_inconsistent {R : X × ℝ → X × ℝ → Prop}
+    (hR : Rational R) (hm : MoreRewardBetter R) {s t : Menu X} {r ε : ℝ}
+    (hε : 0 < ε) (hfirst : JointMenuPreference R (s, r) (t, r)) :
+    ¬JointMenuPreference R (menuUnion s t, r - ε) (s, r) := by
+  intro hsecond
+  have hsame := (jointMenuPreference_union hR hfirst).1
+  have hstrict := jointMenuPreference_reward_strict hR hm (menuUnion s t)
+    (sub_lt_self r hε)
+  exact hstrict.2 (jointMenuPreference_transitive hR.2 _ _ _ hsecond hsame)
+
+/-- **§7.3**, pp. 155–156: paying to restrict a future menu contradicts stable joint preference. -/
+theorem costly_restriction_joint_inconsistent {R : X × ℝ → X × ℝ → Prop}
+    (hR : Rational R) (hm : MoreRewardBetter R) {s t : Menu X} (hst : t.1 ⊆ s.1)
+    {r ε : ℝ} (hε : 0 < ε) : ¬JointMenuPreference R (t, r - ε) (s, r) := by
+  intro hchoice
+  have hsame := jointMenuPreference_subset hR hst r
+  have hstrict := jointMenuPreference_reward_strict hR hm t (sub_lt_self r hε)
+  exact hstrict.2 (jointMenuPreference_transitive hR.2 _ _ _ hchoice hsame)
+
+/-- The literal observed choices in two feasible pairs imply the first inconsistency. -/
+theorem observed_costly_flexibility_inconsistent {R : X × ℝ → X × ℝ → Prop}
+    (hR : Rational R) (hm : MoreRewardBetter R) {s t : Menu X} {r ε : ℝ} (hε : 0 < ε)
+    (hfirst : (s, r) ∈ PrefChoice (JointMenuPreference R) {(s, r), (t, r)})
+    (hsecond : (menuUnion s t, r - ε) ∈ PrefChoice (JointMenuPreference R)
+      {(menuUnion s t, r - ε), (s, r)}) : False :=
+  costly_flexibility_inconsistent hR hm hε (hfirst.2 _ (by simp))
+    (hsecond.2 _ (by simp))
+
+/-- Choosing the costly restriction from the literal feasible pair also yields a contradiction. -/
+theorem observed_costly_restriction_inconsistent {R : X × ℝ → X × ℝ → Prop}
+    (hR : Rational R) (hm : MoreRewardBetter R) {s t : Menu X} (hst : t.1 ⊆ s.1)
+    {r ε : ℝ} (hε : 0 < ε)
+    (hchoice : (t, r - ε) ∈ PrefChoice (JointMenuPreference R) {(t, r - ε), (s, r)}) :
+    False := costly_restriction_joint_inconsistent hR hm hst hε (hchoice.2 _ (by simp))
+
+/-- Reward-only utility witnesses consistency of the primitive joint-preference hypotheses. -/
+theorem joint_reward_hypotheses_witness :
+    Rational (UtilityPref (fun p : X × ℝ => p.2)) ∧
+      MoreRewardBetter (UtilityPref (fun p : X × ℝ => p.2)) := by
+  refine ⟨proposition_1_3a _, ?_⟩
+  intro x r q hqr
+  exact ⟨hqr.le, not_le.mpr hqr⟩
 
 end Kreps.DynamicChoice
 
@@ -3420,6 +3554,447 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Uniformly bounded discounted rewards
+
+Kreps I, Proposition A6.8(c), p. 502, and Proposition A6.12(b), pp. 520–521.
+Uniform geometric tail estimates hold over arbitrary complete history spaces.
+The discount factor may be zero; no finite-state or attainment hypothesis is used.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped Topology
+
+variable {Ω : Type*}
+
+/-- Real infinite-horizon discounted utility under uniform boundedness. -/
+noncomputable def discountedTotal (δ : ℝ) (r : ℕ → Ω → ℝ) (ω : Ω) : ℝ :=
+  ∑' n, δ ^ n * r n ω
+
+/-- Literal discounted utility accumulated before horizon `N`. -/
+noncomputable def discountedTruncation (δ : ℝ) (r : ℕ → Ω → ℝ) (N : ℕ) (ω : Ω) : ℝ :=
+  ∑ n ∈ Finset.range N, δ ^ n * r n ω
+
+/-- Geometric summability dominates every path's bounded discounted reward series. -/
+theorem discountedReward_summable {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : ℕ → Ω → ℝ) (hr : ∀ n ω, ‖r n ω‖ ≤ M) (ω : Ω) :
+    Summable (fun n => δ ^ n * r n ω) := by
+  apply ((summable_geometric_of_lt_one hδ hδ').mul_right M).of_norm_bounded
+  intro n
+  rw [norm_mul, norm_pow, Real.norm_of_nonneg hδ]
+  exact mul_le_mul_of_nonneg_left (hr n ω) (pow_nonneg hδ n)
+
+/-- The absolute value of each full path utility is bounded by the geometric majorant. -/
+theorem discountedTotal_norm_le {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : ℕ → Ω → ℝ) (hr : ∀ n ω, ‖r n ω‖ ≤ M) (ω : Ω) :
+    ‖discountedTotal δ r ω‖ ≤ M / (1 - δ) := by
+  have hg := (summable_geometric_of_lt_one hδ hδ').mul_right M
+  have hb : ∀ n, ‖δ ^ n * r n ω‖ ≤ δ ^ n * M := by
+    intro n
+    rw [norm_mul, norm_pow, Real.norm_of_nonneg hδ]
+    exact mul_le_mul_of_nonneg_left (hr n ω) (pow_nonneg hδ n)
+  have hn : Summable (fun n => ‖δ ^ n * r n ω‖) :=
+    hg.of_norm_bounded (fun n => by simpa only [norm_norm] using hb n)
+  calc
+    ‖discountedTotal δ r ω‖ ≤ ∑' n, ‖δ ^ n * r n ω‖ := norm_tsum_le_tsum_norm hn
+    _ ≤ ∑' n, δ ^ n * M := hn.tsum_le_tsum hb hg
+    _ = M / (1 - δ) := by
+      rw [tsum_mul_right, tsum_geometric_of_lt_one hδ hδ']
+      ring
+
+/-- The infinite utility decomposes exactly into its initial segment and discounted tail. -/
+theorem discountedTotal_split {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : ℕ → Ω → ℝ) (hr : ∀ n ω, ‖r n ω‖ ≤ M) (N : ℕ) (ω : Ω) :
+    discountedTotal δ r ω = discountedTruncation δ r N ω +
+      δ ^ N * discountedTotal δ (fun n => r (n + N)) ω := by
+  have hs := discountedReward_summable hδ hδ' r hr ω
+  rw [discountedTotal, ← hs.sum_add_tsum_nat_add N]
+  congr 1
+  simp only [pow_add, discountedTotal, ← tsum_mul_left]
+  apply tsum_congr
+  intro n
+  ring
+
+/-- The uniform geometric tail bound, including the zero-discount endpoint. -/
+theorem discounted_tail_bound {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : ℕ → Ω → ℝ) (hr : ∀ n ω, ‖r n ω‖ ≤ M) (N : ℕ) (ω : Ω) :
+    ‖discountedTotal δ r ω - discountedTruncation δ r N ω‖ ≤
+      δ ^ N * (M / (1 - δ)) := by
+  rw [discountedTotal_split hδ hδ' r hr N ω, add_sub_cancel_left,
+    norm_mul, norm_pow, Real.norm_of_nonneg hδ]
+  exact mul_le_mul_of_nonneg_left
+    (discountedTotal_norm_le hδ hδ' _ (fun n ω => hr (n + N) ω) ω) (pow_nonneg hδ N)
+
+variable [MeasurableSpace Ω]
+
+/-- Infinite discounted utility is measurable when all period rewards are measurable. -/
+theorem discountedTotal_measurable (δ : ℝ) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) : Measurable (discountedTotal δ r) :=
+  Measurable.tsum (fun n => measurable_const.mul (hr n))
+
+/-- Finite discounted utility is measurable under the same primitive assumption. -/
+theorem discountedTruncation_measurable (δ : ℝ) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (N : ℕ) : Measurable (discountedTruncation δ r N) :=
+  Finset.measurable_sum _ (fun n _ => measurable_const.mul (hr n))
+
+/-- Bounded discounted total utility is integrable under every probability law. -/
+theorem discountedTotal_integrable (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (hbound : ∀ n ω, ‖r n ω‖ ≤ M) :
+    Integrable (discountedTotal δ r) μ :=
+  (integrable_const (M / (1 - δ))).mono' (discountedTotal_measurable δ hr).aestronglyMeasurable
+    (ae_of_all _ (discountedTotal_norm_le hδ hδ' r hbound))
+
+/-- Every finite discounted utility is integrable under the same uniform reward bound. -/
+theorem discountedTruncation_integrable (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (hbound : ∀ n ω, ‖r n ω‖ ≤ M) (N : ℕ) :
+    Integrable (discountedTruncation δ r N) μ := by
+  have htotal := discountedTotal_integrable μ hδ hδ' hr hbound
+  have htail := discountedTotal_integrable μ hδ hδ'
+    (fun n => hr (n + N)) (fun n ω => hbound (n + N) ω)
+  have he : discountedTruncation δ r N = fun ω =>
+      discountedTotal δ r ω - δ ^ N * discountedTotal δ (fun n => r (n + N)) ω := by
+    funext ω
+    rw [discountedTotal_split hδ hδ' r hbound N ω]
+    ring
+  rw [he]
+  exact htotal.sub (htail.const_mul _)
+
+/-- Taking expectations preserves the same uniform tail estimate. -/
+theorem discounted_expectation_tail_bound (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (hbound : ∀ n ω, ‖r n ω‖ ≤ M) (N : ℕ) :
+    ‖(∫ ω, discountedTotal δ r ω ∂μ) - (∫ ω, discountedTruncation δ r N ω ∂μ)‖ ≤
+      δ ^ N * (M / (1 - δ)) := by
+  rw [← integral_sub (discountedTotal_integrable μ hδ hδ' hr hbound)
+    (discountedTruncation_integrable μ hδ hδ' hr hbound N)]
+  simpa using norm_integral_le_of_norm_le_const
+    (ae_of_all μ (discounted_tail_bound hδ hδ' r hbound N))
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Uniform approximation and optimal discounted values
+
+Kreps I, Proposition A6.12(b), pp. 520–521. Uniform tail bounds pass through the
+supremum over arbitrary strategy spaces. Suprema need not be attained, and each
+strategy may induce a different probability law on a different realized path.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter Set
+open scoped Topology
+
+variable {P Ω : Type*}
+
+/-- Uniform closeness transfers an upper bound between arbitrary real-valued families. -/
+theorem boundedAbove_of_uniform_distance (f g : P → ℝ) (hf : BddAbove (range f))
+    {ε : ℝ} (h : ∀ p, ‖f p - g p‖ ≤ ε) : BddAbove (range g) := by
+  obtain ⟨C, hC⟩ := hf
+  refine ⟨C + ε, ?_⟩
+  rintro _ ⟨p, rfl⟩
+  have hp := hC (mem_range_self p)
+  have he := (abs_sub_le_iff.mp (h p)).2
+  linarith
+
+/-- The supremum over an arbitrary nonempty index set preserves a uniform error bound. -/
+theorem supremum_uniform_distance [Nonempty P] (f g : P → ℝ)
+    (hf : BddAbove (range f)) {ε : ℝ} (h : ∀ p, ‖f p - g p‖ ≤ ε) :
+    ‖sSup (range f) - sSup (range g)‖ ≤ ε := by
+  have hg := boundedAbove_of_uniform_distance f g hf h
+  rw [Real.norm_eq_abs, abs_sub_le_iff]
+  constructor
+  · apply sub_le_iff_le_add.mpr
+    apply csSup_le (range_nonempty f)
+    rintro _ ⟨p, rfl⟩
+    have he := (abs_sub_le_iff.mp (h p)).1
+    have hp := le_csSup hg (mem_range_self p)
+    linarith
+  · apply sub_le_iff_le_add.mpr
+    apply csSup_le (range_nonempty g)
+    rintro _ ⟨p, rfl⟩
+    have he := (abs_sub_le_iff.mp (h p)).2
+    have hp := le_csSup hf (mem_range_self p)
+    linarith
+
+/-- Pointwise optimization commutes with a uniformly vanishing real-valued approximation error. -/
+theorem optimal_values_converge_of_uniform_error [Nonempty P]
+    (V : P → ℝ) (v : ℕ → P → ℝ) (hV : BddAbove (range V))
+    (ε : ℕ → ℝ) (hε : Tendsto ε atTop (𝓝 0))
+    (hbound : ∀ n p, ‖V p - v n p‖ ≤ ε n) :
+    Tendsto (fun n => sSup (range (v n))) atTop (𝓝 (sSup (range V))) := by
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  apply squeeze_zero (fun _ => norm_nonneg _)
+    (fun n => ?_) hε
+  simpa only [norm_sub_rev] using supremum_uniform_distance V (v n) hV (hbound n)
+
+variable [MeasurableSpace Ω]
+
+/-- The expected discounted infinite utility of each strategy. -/
+noncomputable def discountedStrategyValue (μ : P → Measure Ω)
+    (δ : ℝ) (r : P → ℕ → Ω → ℝ) (σ : P) : ℝ :=
+  ∫ ω, discountedTotal δ (r σ) ω ∂μ σ
+
+/-- The expected discounted utility of each strategy truncated at a common horizon. -/
+noncomputable def discountedTruncatedStrategyValue (μ : P → Measure Ω)
+    (δ : ℝ) (r : P → ℕ → Ω → ℝ) (N : ℕ) (σ : P) : ℝ :=
+  ∫ ω, discountedTruncation δ (r σ) N ω ∂μ σ
+
+/-- Bounded rewards give an upper bound independent of the strategy and its probability law. -/
+theorem discountedStrategyValues_bddAbove (μ : P → Measure Ω)
+    [∀ σ, IsProbabilityMeasure (μ σ)] {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : P → ℕ → Ω → ℝ) (hbound : ∀ σ n ω, ‖r σ n ω‖ ≤ M) :
+    BddAbove (range (discountedStrategyValue μ δ r)) := by
+  refine ⟨M / (1 - δ), ?_⟩
+  rintro _ ⟨σ, rfl⟩
+  have hn : ‖discountedStrategyValue μ δ r σ‖ ≤ M / (1 - δ) := by
+    simpa [discountedStrategyValue] using norm_integral_le_of_norm_le_const
+      (ae_of_all (μ σ) (discountedTotal_norm_le hδ hδ' (r σ) (hbound σ)))
+  exact (le_abs_self _).trans hn
+
+/-- The sharp geometric error bound also holds between the two optimal values. -/
+theorem discounted_optimal_value_error [Nonempty P] (μ : P → Measure Ω)
+    [∀ σ, IsProbabilityMeasure (μ σ)] {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : P → ℕ → Ω → ℝ) (hr : ∀ σ n, Measurable (r σ n))
+    (hbound : ∀ σ n ω, ‖r σ n ω‖ ≤ M) (N : ℕ) :
+    ‖sSup (range (discountedStrategyValue μ δ r)) -
+      sSup (range (discountedTruncatedStrategyValue μ δ r N))‖ ≤ δ ^ N * (M / (1 - δ)) := by
+  apply supremum_uniform_distance _ _ (discountedStrategyValues_bddAbove μ hδ hδ' r hbound)
+  intro σ
+  exact discounted_expectation_tail_bound (μ σ) hδ hδ' (hr σ) (hbound σ) N
+
+/-- **Proposition A6.12(b)**, the bounded-discounted case on arbitrary strategy/path spaces. -/
+theorem proposition_A6_12b_discounted [Nonempty P] (μ : P → Measure Ω)
+    [∀ σ, IsProbabilityMeasure (μ σ)] {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : P → ℕ → Ω → ℝ) (hr : ∀ σ n, Measurable (r σ n))
+    (hbound : ∀ σ n ω, ‖r σ n ω‖ ≤ M) :
+    Tendsto (fun N => sSup (range (discountedTruncatedStrategyValue μ δ r N))) atTop
+      (𝓝 (sSup (range (discountedStrategyValue μ δ r)))) := by
+  apply optimal_values_converge_of_uniform_error _ _
+    (discountedStrategyValues_bddAbove μ hδ hδ' r hbound)
+    (fun N => δ ^ N * (M / (1 - δ)))
+  · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hδ hδ').mul_const (M / (1 - δ))
+  · intro N σ
+    exact discounted_expectation_tail_bound (μ σ) hδ hδ' (hr σ) (hbound σ) N
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Consistency of bounded and extended signed utility
+
+Kreps I, Appendix 6, pp. 502–503 and 519–521. Bounded discounted utility is absolutely
+summable and integrable. Its real value and expectation agree with the general signed
+extended-real definitions used for one-sided convergence.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped ENNReal Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- The extended expectation agrees with the Bochner integral whenever the latter is integrable. -/
+theorem extendedExpectation_coe_integral {μ : Measure Ω} {f : Ω → ℝ} (hf : Integrable f μ) :
+    extendedExpectation μ (fun ω => (f ω : EReal)) = ((∫ ω, f ω ∂μ : ℝ) : EReal) := by
+  have hp : (∫⁻ ω, ENNReal.ofReal (f ω) ∂μ) ≠ ∞ := by
+    have h := (lintegral_ofReal_ne_top_iff_integrable hf.pos_part.aestronglyMeasurable
+      (ae_of_all μ (fun ω => le_max_right (f ω) 0))).mpr hf.pos_part
+    simpa using h
+  have hn : (∫⁻ ω, ENNReal.ofReal (-f ω) ∂μ) ≠ ∞ := by
+    have h := (lintegral_ofReal_ne_top_iff_integrable hf.neg_part.aestronglyMeasurable
+      (ae_of_all μ (fun ω => le_max_right (-f ω) 0))).mpr hf.neg_part
+    simpa using h
+  rw [integral_eq_lintegral_pos_part_sub_lintegral_neg_part hf, EReal.coe_sub,
+    EReal.coe_ennreal_toReal hp, EReal.coe_ennreal_toReal hn]
+  simp [extendedExpectation, ← EReal.coe_neg]
+
+omit [MeasurableSpace Ω] in
+/-- Absolute summability identifies general signed path utility with the real series sum. -/
+theorem signedTotalReward_eq_coe_tsum (r : ℕ → Ω → ℝ) (ω : Ω)
+    (hs : Summable (fun n => r n ω)) :
+    signedTotalReward r ω = ((∑' n, r n ω : ℝ) : EReal) := by
+  have hfin : totalReward (positiveReward r) ω ≠ ∞ := hs.tsum_ofReal_ne_top
+  have he := signed_reward_path_converges r ω (Or.inl hfin)
+  have hr := continuous_coe_real_ereal.tendsto (∑' n, r n ω) |>.comp hs.hasSum.tendsto_sum_nat
+  exact tendsto_nhds_unique he hr
+
+omit [MeasurableSpace Ω] in
+/-- Uniform boundedness makes the extended and real discounted path utilities identical. -/
+theorem signedDiscountedTotal_eq_real {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (r : ℕ → Ω → ℝ) (hr : ∀ n ω, ‖r n ω‖ ≤ M) (ω : Ω) :
+    signedTotalReward (fun n ω => δ ^ n * r n ω) ω = (discountedTotal δ r ω : EReal) :=
+  signedTotalReward_eq_coe_tsum _ ω (discountedReward_summable hδ hδ' r hr ω)
+
+/-- Infinite expected discounted values use the same semantics in the real and extended theories. -/
+theorem signedDiscountedExpectation_eq_real (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (hbound : ∀ n ω, ‖r n ω‖ ≤ M) :
+    extendedExpectation μ (signedTotalReward (fun n ω => δ ^ n * r n ω)) =
+      ((∫ ω, discountedTotal δ r ω ∂μ : ℝ) : EReal) := by
+  have he : signedTotalReward (fun n ω => δ ^ n * r n ω) =
+      fun ω => (discountedTotal δ r ω : EReal) :=
+    funext (signedDiscountedTotal_eq_real hδ hδ' r hbound)
+  rw [he]
+  exact extendedExpectation_coe_integral (discountedTotal_integrable μ hδ hδ' hr hbound)
+
+/-- Finite expected discounted values also agree exactly with their extended counterparts. -/
+theorem signedDiscountedTruncationExpectation_eq_real (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) {r : ℕ → Ω → ℝ}
+    (hr : ∀ n, Measurable (r n)) (hbound : ∀ n ω, ‖r n ω‖ ≤ M) (N : ℕ) :
+    extendedExpectation μ (signedTruncatedReward (fun n ω => δ ^ n * r n ω) N) =
+      ((∫ ω, discountedTruncation δ r N ω ∂μ : ℝ) : EReal) :=
+  extendedExpectation_coe_integral (discountedTruncation_integrable μ hδ hδ' hr hbound N)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Upper and lower convergence for bounded discounted utility
+
+Kreps I, Proposition A6.8(c), p. 502. Compatible histories have the same realized
+initial rewards. Their remaining utilities differ by at most twice the geometric
+tail bound. This proves upper and lower convergence on arbitrary history spaces.
+The associated strategy-optimality implications also require Proposition A6.7.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped Topology
+
+variable {Ω H : Type*}
+
+/-- Every signed reward is determined by the history after that reward is received. -/
+def SignedRewardAdapted (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ) : Prop :=
+  ∀ n t, n < t → ∀ ω η, history t ω = history t η → r n ω = r n η
+
+/-- Compatible histories have exactly the same accumulated discounted rewards. -/
+theorem discountedTruncation_eq_of_history (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (hr : SignedRewardAdapted history r) (δ : ℝ) {t : ℕ} {ω η : Ω}
+    (he : history t ω = history t η) :
+    discountedTruncation δ r t ω = discountedTruncation δ r t η := by
+  apply Finset.sum_congr rfl
+  intro n hn
+  rw [hr n t (Finset.mem_range.mp hn) ω η he]
+
+/-- Compatible full histories differ only through two uniformly small continuation tails. -/
+theorem discounted_compatible_history_bound (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (ha : SignedRewardAdapted history r) {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ M) {t : ℕ} {ω η : Ω}
+    (he : history t ω = history t η) :
+    ‖discountedTotal δ r η - discountedTotal δ r ω‖ ≤ 2 * δ ^ t * (M / (1 - δ)) := by
+  have hω := discounted_tail_bound hδ hδ' r hb t ω
+  have hη := discounted_tail_bound hδ hδ' r hb t η
+  have hs := discountedTruncation_eq_of_history history r ha δ he
+  have ht := norm_sub_le_norm_sub_add_norm_sub
+    (discountedTotal δ r η) (discountedTruncation δ r t ω)
+    (discountedTotal δ r ω)
+  rw [norm_sub_rev (discountedTruncation δ r t ω) (discountedTotal δ r ω)] at ht
+  rw [← hs] at hη
+  linarith
+
+/-- The source's upper-envelope error bound, with extended suprema over all continuations. -/
+theorem discounted_upper_envelope_bound (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (ha : SignedRewardAdapted history r) {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ M) (t : ℕ) (ω : Ω) :
+    upperHistoryEnvelope history (fun η => (discountedTotal δ r η : EReal)) t ω ≤
+      ((discountedTotal δ r ω + 2 * δ ^ t * (M / (1 - δ)) : ℝ) : EReal) := by
+  apply iSup_le
+  intro η
+  apply iSup_le
+  intro he
+  apply EReal.coe_le_coe
+  have h := discounted_compatible_history_bound history r ha hδ hδ' hb he.symm
+  have hp := (abs_le.mp h).2
+  linarith
+
+/-- The matching lower-envelope bound uses the same constant and retains all histories. -/
+theorem discounted_lower_envelope_bound (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (ha : SignedRewardAdapted history r) {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ M) (t : ℕ) (ω : Ω) :
+    ((discountedTotal δ r ω - 2 * δ ^ t * (M / (1 - δ)) : ℝ) : EReal) ≤
+      lowerHistoryEnvelope history (fun η => (discountedTotal δ r η : EReal)) t ω := by
+  apply le_iInf
+  intro η
+  apply le_iInf
+  intro he
+  apply EReal.coe_le_coe
+  have h := discounted_compatible_history_bound history r ha hδ hδ' hb he.symm
+  have hp := (abs_le.mp h).1
+  linarith
+
+/-- **Proposition A6.8(c)**: the upper envelope converges to bounded discounted utility. -/
+theorem discounted_upper_envelope_converges (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (ha : SignedRewardAdapted history r) {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ M) (ω : Ω) :
+    Tendsto (fun t => upperHistoryEnvelope history
+      (fun η => (discountedTotal δ r η : EReal)) t ω) atTop
+      (𝓝 (discountedTotal δ r ω : EReal)) := by
+  have he : Tendsto (fun t => 2 * δ ^ t * (M / (1 - δ))) atTop (𝓝 0) := by
+    simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one hδ hδ').const_mul 2).mul_const
+      (M / (1 - δ))
+  have hu : Tendsto (fun t =>
+      ((discountedTotal δ r ω + 2 * δ ^ t * (M / (1 - δ)) : ℝ) : EReal)) atTop
+      (𝓝 (discountedTotal δ r ω : EReal)) := by
+    simpa only [Function.comp_def, add_zero] using
+      continuous_coe_real_ereal.tendsto (discountedTotal δ r ω + 0) |>.comp
+      (he.const_add (discountedTotal δ r ω))
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hu
+    (fun t => utility_le_upperHistoryEnvelope history
+      (fun η => (discountedTotal δ r η : EReal)) t ω)
+    (discounted_upper_envelope_bound history r ha hδ hδ' hb · ω)
+
+/-- **Proposition A6.8(c)**: the lower envelope also converges to the same utility. -/
+theorem discounted_lower_envelope_converges (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ)
+    (ha : SignedRewardAdapted history r) {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ M) (ω : Ω) :
+    Tendsto (fun t => lowerHistoryEnvelope history
+      (fun η => (discountedTotal δ r η : EReal)) t ω) atTop
+      (𝓝 (discountedTotal δ r ω : EReal)) := by
+  have he : Tendsto (fun t => 2 * δ ^ t * (M / (1 - δ))) atTop (𝓝 0) := by
+    simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one hδ hδ').const_mul 2).mul_const
+      (M / (1 - δ))
+  have hl : Tendsto (fun t =>
+      ((discountedTotal δ r ω - 2 * δ ^ t * (M / (1 - δ)) : ℝ) : EReal)) atTop
+      (𝓝 (discountedTotal δ r ω : EReal)) := by
+    simpa only [Function.comp_def, sub_zero] using
+      continuous_coe_real_ereal.tendsto (discountedTotal δ r ω - 0) |>.comp
+      (he.const_sub (discountedTotal δ r ω))
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hl tendsto_const_nhds
+    (discounted_lower_envelope_bound history r ha hδ hδ' hb · ω)
+    (fun t => lowerHistoryEnvelope_le_utility history
+      (fun η => (discountedTotal δ r η : EReal)) t ω)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Delayed loss and failure of optimal-value iteration
 
 Kreps I, Appendix 6, p. 520. Choosing a positive countdown length delays an unavoidable
@@ -3558,6 +4133,20 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.menuValue_of_union_max
 #print axioms Kreps.DynamicChoice.proposition_7_1
 #print axioms Kreps.DynamicChoice.costly_restriction
+#print axioms Kreps.DynamicChoice.JointMenuPreference
+#print axioms Kreps.DynamicChoice.MoreRewardBetter
+#print axioms Kreps.DynamicChoice.joint_best_exists
+#print axioms Kreps.DynamicChoice.jointMenuPreference_complete
+#print axioms Kreps.DynamicChoice.jointMenuPreference_transitive
+#print axioms Kreps.DynamicChoice.jointMenuPreference_rational
+#print axioms Kreps.DynamicChoice.jointMenuPreference_subset
+#print axioms Kreps.DynamicChoice.jointMenuPreference_union
+#print axioms Kreps.DynamicChoice.jointMenuPreference_reward_strict
+#print axioms Kreps.DynamicChoice.costly_flexibility_inconsistent
+#print axioms Kreps.DynamicChoice.costly_restriction_joint_inconsistent
+#print axioms Kreps.DynamicChoice.observed_costly_flexibility_inconsistent
+#print axioms Kreps.DynamicChoice.observed_costly_restriction_inconsistent
+#print axioms Kreps.DynamicChoice.joint_reward_hypotheses_witness
 #print axioms Kreps.DynamicChoice.UnionEither
 #print axioms Kreps.DynamicChoice.unionEither_representative
 #print axioms Kreps.DynamicChoice.selectedOutcome
@@ -3835,6 +4424,37 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.truncatedReward_le_lowerEnvelope
 #print axioms Kreps.DynamicChoice.positive_rewards_lower_envelope
 #print axioms Kreps.DynamicChoice.positive_rewards_lower_convergence
+#print axioms Kreps.DynamicChoice.discountedTotal
+#print axioms Kreps.DynamicChoice.discountedTruncation
+#print axioms Kreps.DynamicChoice.discountedReward_summable
+#print axioms Kreps.DynamicChoice.discountedTotal_norm_le
+#print axioms Kreps.DynamicChoice.discountedTotal_split
+#print axioms Kreps.DynamicChoice.discounted_tail_bound
+#print axioms Kreps.DynamicChoice.discountedTotal_measurable
+#print axioms Kreps.DynamicChoice.discountedTruncation_measurable
+#print axioms Kreps.DynamicChoice.discountedTotal_integrable
+#print axioms Kreps.DynamicChoice.discountedTruncation_integrable
+#print axioms Kreps.DynamicChoice.discounted_expectation_tail_bound
+#print axioms Kreps.DynamicChoice.boundedAbove_of_uniform_distance
+#print axioms Kreps.DynamicChoice.supremum_uniform_distance
+#print axioms Kreps.DynamicChoice.optimal_values_converge_of_uniform_error
+#print axioms Kreps.DynamicChoice.discountedStrategyValue
+#print axioms Kreps.DynamicChoice.discountedTruncatedStrategyValue
+#print axioms Kreps.DynamicChoice.discountedStrategyValues_bddAbove
+#print axioms Kreps.DynamicChoice.discounted_optimal_value_error
+#print axioms Kreps.DynamicChoice.proposition_A6_12b_discounted
+#print axioms Kreps.DynamicChoice.extendedExpectation_coe_integral
+#print axioms Kreps.DynamicChoice.signedTotalReward_eq_coe_tsum
+#print axioms Kreps.DynamicChoice.signedDiscountedTotal_eq_real
+#print axioms Kreps.DynamicChoice.signedDiscountedExpectation_eq_real
+#print axioms Kreps.DynamicChoice.signedDiscountedTruncationExpectation_eq_real
+#print axioms Kreps.DynamicChoice.SignedRewardAdapted
+#print axioms Kreps.DynamicChoice.discountedTruncation_eq_of_history
+#print axioms Kreps.DynamicChoice.discounted_compatible_history_bound
+#print axioms Kreps.DynamicChoice.discounted_upper_envelope_bound
+#print axioms Kreps.DynamicChoice.discounted_lower_envelope_bound
+#print axioms Kreps.DynamicChoice.discounted_upper_envelope_converges
+#print axioms Kreps.DynamicChoice.discounted_lower_envelope_converges
 #print axioms Kreps.DynamicChoice.delayedLossReward
 #print axioms Kreps.DynamicChoice.delayedLossTruncation
 #print axioms Kreps.DynamicChoice.delayedLossTotal

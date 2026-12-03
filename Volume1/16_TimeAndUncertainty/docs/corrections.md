@@ -29,4 +29,11 @@ printed pp. 386–436, with image checks for Definitions 16.6–16.7, Propositio
 - Proposition 16.12 requires completeness at every viable price system, as printed. A viable
   price system is then explicitly constructed from state prices equal to one.
 
+- Contingent futures use the printed wheat payoff and unrestricted long/short positions;
+  monetary claims pay one unit of future currency. These are separate budget definitions,
+  not an unexplained substitution of the later general financial-security model.
+- The futures correspondence needs positive wheat prices, which are derived from Assumption
+  16.1. The monetary counterpart uses only Assumption 16.1'; its proof divides by no commodity
+  price. Claim positivity is itself proved from contingency-specific global insatiability.
+
 The remaining construction and example obligations are listed in `source-map.md`.

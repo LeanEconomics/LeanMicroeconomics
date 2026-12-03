@@ -103,3 +103,31 @@ The new boundary-continuity and quasiconvexity arguments in `IndirectProperties`
 adapt the corresponding `ClassicalDemand.UMPBasic` proofs, extending their strictly
 positive income domain to include zero. `IndirectRecovery` applies the actual
 Chapter 10 closed-hull and attained-utility construction rather than postulating it.
+
+
+## Candidate recovery and revealed-preference additions
+
+Six further whole-module Chapter 10 copies originate at commit `5fcb2da`, with the
+same namespace transformation described above. Two Chapter 4 copies originate at
+commit `1d3b13b`; `Kreps.RevealedPreference` becomes
+`Kreps.ClassicDemandTheory.RevealedPreference`. They preserve the original finite
+chain and cost-matrix GARP definitions.
+
+| Local module | Original repository path |
+| --- | --- |
+| [ClassicDemandTheory/ClassicalDemand/IntegrabilityBasic.lean](ClassicDemandTheory/ClassicalDemand/IntegrabilityBasic.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClassicalDemand/IntegrabilityBasic.lean` |
+| [ClassicDemandTheory/Expenditure/CandidateExpenditure.lean](ClassicDemandTheory/Expenditure/CandidateExpenditure.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/CandidateExpenditure.lean` |
+| [ClassicDemandTheory/Expenditure/CandidateUtility.lean](ClassicDemandTheory/Expenditure/CandidateUtility.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/CandidateUtility.lean` |
+| [ClassicDemandTheory/Expenditure/Shephard.lean](ClassicDemandTheory/Expenditure/Shephard.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/Shephard.lean` |
+| [ClassicDemandTheory/Expenditure/DemandContinuity.lean](ClassicDemandTheory/Expenditure/DemandContinuity.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/DemandContinuity.lean` |
+| [ClassicDemandTheory/Expenditure/JacksonRecovery.lean](ClassicDemandTheory/Expenditure/JacksonRecovery.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/JacksonRecovery.lean` |
+| [ClassicDemandTheory/RevealedPreference/Basic.lean](ClassicDemandTheory/RevealedPreference/Basic.lean) | `Volume1/04_RevealedPreference/RevealedPreference/Basic.lean` |
+| [ClassicDemandTheory/RevealedPreference/RevealedChains.lean](ClassicDemandTheory/RevealedPreference/RevealedChains.lean) | `Volume1/04_RevealedPreference/RevealedPreference/RevealedChains.lean` |
+
+`CandidateInverse` derives every expenditure hypothesis from the primitive candidate
+indirect utility before using the Chapter 10 construction. `RevealedDemand` connects
+its demand-system definitions to the existing Chapter 4 matrix condition and MWG
+WARP/Slutsky theorem. `LocalDemandContinuity` uses the existing Chapter 3 upper
+hemicontinuity theorem through an explicit ambient/subtype bridge. The envelope
+support, within-domain, budget-repair and coordinate-formula modules are original
+proofs developed cooperatively with OpenAI Codex under the user's direction.

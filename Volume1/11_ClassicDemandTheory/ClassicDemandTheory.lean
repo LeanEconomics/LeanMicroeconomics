@@ -3,8 +3,6 @@ Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: KrepsFoundations contributors
 -/
-import ClassicDemandTheory.ClassicalDemand.AppendixMC
-import ClassicDemandTheory.ClassicalDemand.AppendixME
 import ClassicDemandTheory.ConsumerDemand.Prerequisites
 import ClassicDemandTheory.ConsumerDemand.BudgetSets
 import ClassicDemandTheory.ConsumerChoice.Commodities
@@ -15,6 +13,7 @@ import ClassicDemandTheory.ClassicalDemand.Basic
 import ClassicDemandTheory.ConsumerChoice.AppendixMA
 import ClassicDemandTheory.ClassicalDemand.DualitySupport
 import ClassicDemandTheory.ClassicalDemand.PrefProperties
+import ClassicDemandTheory.ClassicalDemand.AppendixMC
 import ClassicDemandTheory.PreferenceProperties.StrictPreference
 import ClassicDemandTheory.PreferenceProperties.CountableUtility
 import ClassicDemandTheory.PreferenceProperties.ContinuousPreference
@@ -35,12 +34,7 @@ import ClassicDemandTheory.ConsumerDemand.IndirectUtility
 import ClassicDemandTheory.ClassicalDemand.UMPBasic
 import ClassicDemandTheory.ClassicalDemand.ExpBasic
 import ClassicDemandTheory.ClassicalDemand.ExpContinuity
-import ClassicDemandTheory.ConsumerChoice.DemandCalculus
-import ClassicDemandTheory.ConsumerChoice.Aggregation
-import ClassicDemandTheory.ConsumerChoice.WeakAxiom
-import ClassicDemandTheory.ConsumerChoice.MatrixDefiniteness
-import ClassicDemandTheory.ConsumerChoice.Slutsky
-import ClassicDemandTheory.ClassicalDemand.RelationsBasic
+import ClassicDemandTheory.IndirectProperties
 import ClassicDemandTheory.Expenditure.Basic
 import ClassicDemandTheory.Expenditure.ComprehensiveHull
 import ClassicDemandTheory.Expenditure.CostSupport
@@ -48,10 +42,34 @@ import ClassicDemandTheory.Expenditure.Recovery
 import ClassicDemandTheory.Expenditure.HullUtility
 import ClassicDemandTheory.Expenditure.ClosedHull
 import ClassicDemandTheory.Expenditure.UtilityRecovery
-import ClassicDemandTheory.ImplicitFunction
-import ClassicDemandTheory.IndirectProperties
+import ClassicDemandTheory.ConsumerChoice.DemandCalculus
+import ClassicDemandTheory.ConsumerChoice.Aggregation
+import ClassicDemandTheory.ConsumerChoice.WeakAxiom
+import ClassicDemandTheory.ConsumerChoice.MatrixDefiniteness
+import ClassicDemandTheory.ConsumerChoice.Slutsky
+import ClassicDemandTheory.ClassicalDemand.RelationsBasic
+import ClassicDemandTheory.ClassicalDemand.IntegrabilityBasic
+import ClassicDemandTheory.Expenditure.CandidateExpenditure
+import ClassicDemandTheory.Expenditure.CandidateUtility
+import ClassicDemandTheory.CandidateInverse
 import ClassicDemandTheory.IndirectRecovery
-import ClassicDemandTheory.LiteralDemand
+import ClassicDemandTheory.Expenditure.Shephard
+import ClassicDemandTheory.Expenditure.DemandContinuity
+import ClassicDemandTheory.Expenditure.JacksonRecovery
+import ClassicDemandTheory.CandidateRecovery
+import ClassicDemandTheory.CandidateCorrespondence
+import ClassicDemandTheory.ClassicalDemand.AppendixME
+import ClassicDemandTheory.ImplicitFunction
 import ClassicDemandTheory.NonconvexEnvelope
 import ClassicDemandTheory.LocalDemand
+import ClassicDemandTheory.LocalDemandContinuity
+import ClassicDemandTheory.IndirectEnvelopeSupport
+import ClassicDemandTheory.IndirectEnvelopeWithin
+import ClassicDemandTheory.IndirectBudgetRepairs
+import ClassicDemandTheory.IndirectEnvelope
+import ClassicDemandTheory.LiteralDemand
 import ClassicDemandTheory.Slutsky
+import ClassicDemandTheory.RevealedPreference.Basic
+import ClassicDemandTheory.RevealedPreference.RevealedChains
+import ClassicDemandTheory.RevealedDemand
+import ClassicDemandTheory.SatiationExample

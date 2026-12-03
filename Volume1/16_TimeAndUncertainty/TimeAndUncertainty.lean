@@ -21,6 +21,10 @@ import TimeAndUncertainty.SecurityPricing
 import TimeAndUncertainty.ReverseEquilibrium
 import TimeAndUncertainty.CompleteEquivalence
 
+import TimeAndUncertainty.FuturesBudgets
+import TimeAndUncertainty.FuturesEquilibria
+import TimeAndUncertainty.CashClaims
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

@@ -2,8 +2,8 @@
 
 This chapter is in progress. The implemented results cover the standard menu
 representation, changing-tastes characterization with singleton antisymmetry, literal
-menu examples, Problems 7.1–7.3 and the main representation in Problem 7.4. The additional
-additive representation, general joint reward/menu argument and substantial Appendix 6
+menu examples, general joint reward/menu restrictions, Problems 7.1–7.3 and the main
+representation in Problem 7.4. The additional additive representation and substantial Appendix 6
 obligations remain open. The appendix inventory distinguishes the new partial foundations
 from the unrestricted source results.
 
@@ -16,10 +16,10 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 | --- | --- | --- |
 | §7.1, pp. 148–150 | Menus and meal outcomes, menu values and complete contingent plans | Complete for the literal example. `Menu`, `menuValue`, `menuValue_attained`, `CondensedMealPlan`, `CompleteMealPlan`, `seven_menus`, `condensed_plan_card`, `complete_plan_card`, `fish_plan_card` and `strategic_menu_values`. |
 | §7.1, pp. 150–153 | Infinite-horizon consumption and savings, optimal consumption fraction and value | Pending. Requires the exact Appendix 6 Example 2 solution and its probability/optimality proof. |
-| §7.2, pp. 152–153 | Dynamic programming methods | Partial. Nonnegative discrete Bellman and finite-horizon optimality, positive and one-sided signed reward convergence, the signed optimal-value liminf bound, history envelopes and the delayed-loss example are implemented. The precise restrictions and remaining development are inventoried in [Appendix 6](appendix6-source-map.md). |
+| §7.2, pp. 152–153 | Dynamic programming methods | Partial. Nonnegative discrete Bellman and finite-horizon optimality, positive and one-sided signed reward convergence, signed optimal-value liminf bounds, bounded-discounted optimal-value convergence, history envelopes and the delayed-loss example are implemented. The precise restrictions and remaining development are inventoried in [Appendix 6](appendix6-source-map.md). |
 | Proposition 7.1, p. 154 | Rational menu preference is represented by maximum outcome utility exactly when the union-indifference condition holds | Complete. `proposition_7_1` proves both directions from `Rational r` and `Finite X`. `menuValue_of_union_max` proves the finite-menu induction. The finite representation is the attributed Chapter 1 result `proposition_1_8`. |
 | §7.3, p. 155 | Singleton menu preferences identify second-stage preferences | Complete. `singleton_ranking`. |
-| §7.3, pp. 155–156 | Paying for flexibility after choosing one menu, and paying to restrict later options, conflict with stable preferences | Partial. `costly_restriction` proves the strict loss from restricting a menu and lowering a strictly valued immediate reward. The two-observation flexibility argument with a general joint outcome/reward preference remains pending. |
+| §7.3, pp. 155–156 | Paying for flexibility after choosing one menu, and paying to restrict later options, conflict with stable preferences | Complete. `JointMenuPreference` starts from arbitrary rational joint outcome/reward preference and `MoreRewardBetter`; `joint_best_exists` derives attainment on finite menus using the attributed Chapter 1 theorem. `costly_flexibility_inconsistent` and `costly_restriction_joint_inconsistent` prove both arguments without a utility or separability assumption. The `observed_costly_*` wrappers express the exact choices from the printed feasible pairs. |
 | §7.4, p. 156 | Anticipated changing tastes, fish/chicken/steak ranking | Complete literal construction. `temptedMeal_mem`, `temptedMeal_maximizes`, `changing_tastes_literal_values` and `changing_tastes_not_standard`. |
 | §7.4, pp. 157–158 | Resisting temptation has a cost, producing the second displayed ranking | Complete literal valuation. `selfControlValue`, `self_control_literal_values`, `self_control_not_standard`. The literature's general self-control representation theorem is mentioned by the book without a formal statement. |
 | §7.4, pp. 158–159 | Two possible taste states generate the displayed preference for flexibility | Complete literal valuation. `flexibilityStateUtility`, `flexibility_literal_values` and `flexibility_not_standard`. The main general finite-state representation is completed as `problem_7_4`. |
@@ -34,7 +34,7 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 
 ## Library map
 
-The [chapter README](../README.md) lists all 22 modules and their checked theorem counts.
+The [chapter README](../README.md) lists all 27 modules and their checked theorem counts.
 The consumption problems build on the reusable logarithmic and square-root allocation
 lemmas. Menu representations use the same local `Rational`, `Represents` and finite
 utility definitions as the initial chapter material.

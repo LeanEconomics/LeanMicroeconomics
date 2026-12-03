@@ -32,3 +32,14 @@ This inventory is provisional while Chapter 9 remains in progress.
   `sSup` alone does not distinguish an unbounded objective from a finite one.
 - The p. 212 text layer reads homogeneity degree 2. The page image correctly
   prints degree 1. This is an OCR error, and `proposition_9_14` uses degree 1.
+- The nonattainment discussion on p. 201 lists a nonclosed feasible set and
+  infinite profit as possible mechanisms. These are not exhaustive: the closed set
+  `z₀ ≥ 0`, `z₀(z₀ + z₁) ≤ −1` has profit supremum zero at prices `(1, 1)`
+  without any maximizing plan. `ClosedUnattainedTechnology` proves this explicitly.
+  This does not contradict Proposition 9.7, which additionally requires recession.
+- Problem 9.10(c)'s square-root example permits all outputs below `sqrt |z₀|`,
+  including arbitrarily negative outputs. It is not the squared-output constraint.
+  Its exact finite domain is `{p | p₀ > 0 and p₁ ≥ 0} ∪ {0}`; along `(t², t)`
+  with positive `t` profit is `1/4`, while profit at zero is zero. Thus even
+  continuity relative to the finite domain can fail at its boundary. Extended
+  lower semicontinuity and continuity at infinite-profit prices still hold.

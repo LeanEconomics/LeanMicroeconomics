@@ -19,6 +19,11 @@ import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 set_option autoImplicit false
 
 /-
@@ -3428,156 +3433,285 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Lindahl equilibrium with consumption externalities
+# Strict objections and replica nesting
 
-Kreps I, Section 15.5 and Proposition 15.13, pp. 380–383.
-Each consumer chooses the entire activity plan. The printed budget evaluates firm profits
-and transfer receipts at that candidate plan. Summing these budgets cancels all transfers.
+Kreps I, Problem 15.6, p. 384, and the nesting assertion on p. 372.
 -/
 
 namespace Kreps.EfficiencyAndCore
 
-open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
 open scoped BigOperators
 
-variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+variable {H : Type*} [Fintype H] {k : ℕ}
 
-/-- A full activity plan records everyone's consumption and every firm's production. -/
-abbrev ActivityPlan (H F : Type*) (k : ℕ) := (H → Fin k → ℝ) × (F → Fin k → ℝ)
+/-- A strict objection improves every member of a nonempty coalition. -/
+def StrictBlocks (E : Economy H Empty k) (S : Finset H) (x : H → Fin k → ℝ) : Prop :=
+  S.Nonempty ∧ ∃ y, ExchangeCoalitionFeasible E S y ∧
+    ∀ h ∈ S, E.utility h (x h) < E.utility h (y h)
 
-/-- Individual consumption and technological feasibility, before aggregate market clearing. -/
-def AdmissiblePlan (E : Economy H F k) : Set (ActivityPlan H F k) :=
-  {v | (∀ h, v.1 h ∈ E.consumption h) ∧ ∀ f, v.2 f ∈ E.production f}
+/-- Strict objections are also objections under the book's weak-blocking convention. -/
+theorem strictBlocks_blocks {E : Economy H Empty k} {S x} (hs : StrictBlocks E S x) :
+    Blocks E (fun _ => Empty.elim) S x := by
+  obtain ⟨hne, y, hy, hb⟩ := hs
+  obtain ⟨h, hh⟩ := hne
+  exact ⟨⟨h, hh⟩, y, (exchangeCoalitionFeasible_iff _ _ _).mpr hy,
+    fun j hj => (hb j hj).le, h, hh, hb h hh⟩
 
-/-- A socially feasible activity plan additionally respects the aggregate resource inequality. -/
-def FeasiblePlan (E : Economy H F k) (v : ActivityPlan H F k) : Prop :=
-  v ∈ AdmissiblePlan E ∧
-    ∀ i, ∑ h, v.1 h i ≤ (∑ h, E.endowment h i) + ∑ f, v.2 f i
-
-/-- A firm's profit net of its transfer payments to consumers, p. 381. -/
-noncomputable def lindahlProfit (p : Fin k → ℝ) (q : F → H → Fin k → ℝ)
-    (f : F) (z : Fin k → ℝ) : ℝ := p ⬝ᵥ z - ∑ h, q f h ⬝ᵥ z
-
-/-- Consumer `h`'s printed Lindahl budget, moved to the left-hand side. Nonpositive
-balance means affordability. Self-transfers are excluded as in the book. -/
-noncomputable def lindahlBalance (E : Economy H F k) (p : Fin k → ℝ)
-    (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ)
-    (h : H) (v : ActivityPlan H F k) : ℝ := by
+/-- **Problem 15.6:** a weak objection with one strictly improved consumer receiving a
+strictly positive bundle can be replaced by an objection strictly improving every member.
+Continuity is needed only for that donor; local insatiability supplies the other gains. -/
+theorem problem_15_6 {E : Economy H Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {S : Finset H} {x y : H → Fin k → ℝ} (hy : ExchangeCoalitionFeasible E S y)
+    (hw : ∀ h ∈ S, E.utility h (x h) ≤ E.utility h (y h))
+    {j : H} (hj : j ∈ S) (hc : ContinuousOn (E.utility j) (E.consumption j))
+    (hb : E.utility j (x j) < E.utility j (y j)) (hpos : ∀ i, 0 < y j i) :
+    StrictBlocks E S x := by
   classical
-  exact p ⬝ᵥ v.1 h + (∑ j, if j = h then 0 else r h j ⬝ᵥ v.1 h) -
-    p ⬝ᵥ E.endowment h - (∑ f, E.share h f * lindahlProfit p q f (v.2 f)) -
-      (∑ f, q f h ⬝ᵥ v.2 f) - ∑ j, if j = h then 0 else r j h ⬝ᵥ v.1 j
-
-variable (E : Economy H F k) (u : H → ActivityPlan H F k → ℝ) (p : Fin k → ℝ)
-  (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ) (v : ActivityPlan H F k)
-
-/-- Lindahl equilibrium: consumers agree on their optimal full activity plan, firms maximize
-net profits, and physical markets clear with disposal, p. 382. -/
-structure LindahlEquilibrium : Prop where
-  /-- Agreed consumption and production plans are admissible and jointly feasible. -/
-  feasible : FeasiblePlan E v
-  /-- Each consumer can afford the agreed full activity plan. -/
-  budget : ∀ h, lindahlBalance E p q r h v ≤ 0
-  /-- Each consumer chooses the full vector, rather than only her own consumption. -/
-  optimal : ∀ h w, w ∈ AdmissiblePlan E → lindahlBalance E p q r h w ≤ 0 → u h w ≤ u h v
-  /-- Each firm maximizes its profit net of transfers. -/
-  firm_optimal : ∀ f z, z ∈ E.production f →
-    lindahlProfit p q f z ≤ lindahlProfit p q f (v.2 f)
-
-variable {E u p q r v}
-
-/-- Local insatiability of utilities on the full individually admissible activity space. -/
-def PlanLocallyInsatiable (E : Economy H F k) (u : ActivityPlan H F k → ℝ) : Prop :=
-  ∀ v ∈ AdmissiblePlan E, ∀ ε > 0, ∃ w ∈ AdmissiblePlan E, dist w v < ε ∧ u v < u w
-
-/-- All transfer-budget balances are continuous affine functions of the full activity plan. -/
-theorem continuous_lindahlBalance (E : Economy H F k) (p q r) (h : H) :
-    Continuous (lindahlBalance E p q r h) := by
-  classical
-  have hout : Continuous (fun v : ActivityPlan H F k =>
-      ∑ j, if j = h then (0 : ℝ) else r h j ⬝ᵥ v.1 h) := by
-    apply continuous_finsetSum
-    intro j _
-    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
-  have hin : Continuous (fun v : ActivityPlan H F k =>
-      ∑ j, if j = h then (0 : ℝ) else r j h ⬝ᵥ v.1 j) := by
-    apply continuous_finsetSum
-    intro j _
-    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
-  unfold lindahlBalance lindahlProfit
-  fun_prop
-
-/-- Bilateral consumer transfers cancel on summation, even with arbitrary signed prices. -/
-theorem lindahl_consumer_transfers_cancel [DecidableEq H] (r : H → H → Fin k → ℝ) (x : H → Fin k
-    → ℝ) :
-    (∑ h, ∑ j, if j = h then 0 else r h j ⬝ᵥ x h) =
-      ∑ h, ∑ j, if j = h then 0 else r j h ⬝ᵥ x j := by
-  classical
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro h _
-  apply Finset.sum_congr rfl
-  intro j _
-  by_cases hj : h = j
-  · simp [hj]
-  · simp [hj, Ne.symm hj]
-
-/-- The aggregate Lindahl budget reduces exactly to the physical resource-value deficit. -/
-theorem sum_lindahlBalance (E : Economy H F k) (p q r) (v : ActivityPlan H F k) :
-    (∑ h, lindahlBalance E p q r h v) =
-      (∑ h, p ⬝ᵥ v.1 h) - (∑ h, p ⬝ᵥ E.endowment h) - ∑ f, p ⬝ᵥ v.2 f := by
-  classical
-  have hshare : (∑ h, ∑ f, E.share h f * lindahlProfit p q f (v.2 f)) =
-      ∑ f, lindahlProfit p q f (v.2 f) := by
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro f _
-    rw [← Finset.sum_mul, E.share_sum, one_mul]
-  simp only [lindahlBalance, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [hshare, lindahl_consumer_transfers_cancel]
-  simp only [lindahlProfit, Finset.sum_sub_distrib]
-  rw [Finset.sum_comm (f := fun h f => q f h ⬝ᵥ v.2 f)]
-  ring
-
-/-- A plan weakly preferred by a locally insatiable consumer has nonnegative budget balance. -/
-theorem lindahl_weakly_preferred_balance {E : Economy H F k} {u p q r v}
-    (he : LindahlEquilibrium E u p q r v) {h : H}
-    (hu : PlanLocallyInsatiable E (u h)) {w : ActivityPlan H F k}
-    (hw : w ∈ AdmissiblePlan E) (hworse : u h v ≤ u h w) :
-    0 ≤ lindahlBalance E p q r h w := by
-  by_contra hn
-  have ho : IsOpen {a | lindahlBalance E p q r h a < 0} :=
-    isOpen_lt (continuous_lindahlBalance E p q r h) continuous_const
-  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho w (lt_of_not_ge hn)
-  obtain ⟨a, ha, hd, hi⟩ := hu w hw ε hε
-  exact (not_lt_of_ge (he.optimal h a ha (hb hd).le)) (hworse.trans_lt hi)
-
-/-- A strictly preferred full activity plan is strictly unaffordable. -/
-theorem lindahl_strictly_preferred_balance {E : Economy H F k} {u p q r v}
-    (he : LindahlEquilibrium E u p q r v) {h : H} {w : ActivityPlan H F k}
-    (hw : w ∈ AdmissiblePlan E) (hi : u h v < u h w) :
-    0 < lindahlBalance E p q r h w := by
-  by_contra hn
-  exact (not_lt_of_ge (he.optimal h w hw (le_of_not_gt hn))) hi
-
-/-- **Proposition 15.13:** nonnegative-price Lindahl equilibrium is Pareto efficient among
-all socially feasible activity plans, even when utility depends on everyone else's activities. -/
-theorem proposition_15_13 {E : Economy H F k} {u p q r v}
-    (he : LindahlEquilibrium E u p q r v) (hp : 0 ≤ p)
-    (hu : ∀ h, PlanLocallyInsatiable E (u h)) :
-    FeasiblePlan E v ∧ ∀ w, FeasiblePlan E w →
-      ¬ ((∀ h, u h v ≤ u h w) ∧ ∃ h, u h v < u h w) := by
-  refine ⟨he.feasible, fun w hw hd => ?_⟩
-  obtain ⟨hworse, h, hbetter⟩ := hd
-  have hsum : 0 < ∑ h, lindahlBalance E p q r h w := by
-    exact Finset.sum_pos' (fun h _ => lindahl_weakly_preferred_balance he (hu h) hw.1
-      (hworse h)) ⟨h, Finset.mem_univ h, lindahl_strictly_preferred_balance he hw.1 hbetter⟩
-  rw [sum_lindahlBalance] at hsum
-  have hphysical : (∑ h, w.1 h) ≤ (∑ h, E.endowment h) + ∑ f, w.2 f := by
+  obtain ⟨a, ha0, ha1, hau⟩ := scale_down_improvement (hX j ▸ hc) (hX j ▸ hy.1 j hj) hb
+  let v := Function.update y j (a • y j)
+  have hvm : ∀ h ∈ S, v h ∈ E.consumption h := by
+    intro h hh
+    by_cases he : h = j
+    · subst h
+      simp only [v, Function.update_self]
+      rw [hX j]
+      exact fun i => mul_nonneg ha0.le (hpos i).le
+    · simpa [v, he] using hy.1 h hh
+  have hvw : ∀ h ∈ S, E.utility h (x h) ≤ E.utility h (v h) := by
+    intro h hh
+    by_cases he : h = j
+    · subst h; simpa [v] using hau.le
+    · simpa [v, he] using hw h hh
+  have hslack : ∀ i, (∑ h ∈ S, v h i) < ∑ h ∈ S, E.endowment h i := by
     intro i
-    simpa using hw.2 i
-  have hvalue := dot_mono hp hphysical
-  simp only [dotProduct_add, dotProduct_sum] at hvalue
+    have hvle : ∀ h ∈ S, v h i ≤ y h i := by
+      intro h hh
+      by_cases he : h = j
+      · subst h; simp only [v, Function.update_self, Pi.smul_apply, smul_eq_mul]
+        nlinarith [hpos i]
+      · simp [v, he]
+    have hlt : v j i < y j i := by
+      simp only [v, Function.update_self, Pi.smul_apply, smul_eq_mul]
+      nlinarith [hpos i]
+    exact (Finset.sum_lt_sum hvle ⟨j, hj, hlt⟩).trans_le (hy.2 i)
+  have hopen : IsOpen {w : H → Fin k → ℝ |
+      ∀ i, (∑ h ∈ S, w h i) < ∑ h ∈ S, E.endowment h i} := by
+    have heq : {w : H → Fin k → ℝ | ∀ i, (∑ h ∈ S, w h i) <
+        ∑ h ∈ S, E.endowment h i} =
+        ⋂ i, {w : H → Fin k → ℝ | (∑ h ∈ S, w h i) <
+          ∑ h ∈ S, E.endowment h i} := by ext w; simp
+    rw [heq]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt (by fun_prop) continuous_const
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen v hslack
+  have hex : ∀ h, ∃ w : Fin k → ℝ, dist w (v h) < ε ∧
+      (h ∈ S → w ∈ E.consumption h ∧ E.utility h (v h) < E.utility h w) := by
+    intro h
+    by_cases hh : h ∈ S
+    · obtain ⟨w, hwm, hd, hi⟩ := hu h (v h) (hvm h hh) ε hε
+      exact ⟨w, hd, fun _ => ⟨hwm, hi⟩⟩
+    · exact ⟨v h, by simpa using hε, fun hm => (hh hm).elim⟩
+  choose w hd hw' using hex
+  have hs := hball ((dist_pi_lt_iff hε).mpr hd)
+  exact ⟨⟨j, hj⟩, w, ⟨fun h hh => (hw' h hh).1, fun i => (hs i).le⟩,
+    fun h hh => (hvw h hh).trans_lt (hw' h hh).2⟩
+
+/-- A blocking coalition embeds in any larger replica, with the same consumption and
+endowments for every participating consumer. -/
+theorem replica_blocking_mono {E : Economy H Empty k} {x : H → Fin k → ℝ}
+    {N M : ℕ} (hNM : N ≤ M) {S : Finset (H × Fin N)}
+    (hb : Blocks (replica E N) (fun _ => Empty.elim) S (typeAllocation x N)) :
+    ∃ T, Blocks (replica E M) (fun _ => Empty.elim) T (typeAllocation x M) := by
+  classical
+  let e : (H × Fin N) ↪ H × Fin M :=
+    ⟨fun q => (q.1, q.2.castLE hNM), fun q r h => Prod.ext (Prod.ext_iff.mp h).1
+      (Fin.ext (congrArg (fun q : Fin M => q.val) (Prod.ext_iff.mp h).2))⟩
+  obtain ⟨hne, y, hy, hw, j, hj, hstrict⟩ := hb
+  have hy' := (exchangeCoalitionFeasible_iff _ _ _).mp hy
+  let w := Function.extend e y (fun _ => (0 : Fin k → ℝ))
+  have hwe : ∀ q, w (e q) = y q := e.injective.extend_apply _ _
+  refine ⟨S.map e, ⟨e j, Finset.mem_map_of_mem e hj⟩, w, ?_, ?_,
+    e j, Finset.mem_map_of_mem e hj, ?_⟩
+  · apply (exchangeCoalitionFeasible_iff _ _ _).mpr
+    refine ⟨?_, fun i => ?_⟩
+    · intro q hq
+      obtain ⟨q', hq', rfl⟩ := Finset.mem_map.mp hq
+      rw [hwe]
+      exact hy'.1 q' hq'
+    · simp only [Finset.sum_map, hwe]
+      exact hy'.2 i
+  · intro q hq
+    obtain ⟨q', hq', rfl⟩ := Finset.mem_map.mp hq
+    change E.utility q'.1 (x q'.1) ≤ E.utility q'.1 (w (e q'))
+    rw [hwe]
+    exact hw q' hq'
+  · change E.utility j.1 (x j.1) < E.utility j.1 (w (e j))
+    rw [hwe]
+    exact hstrict
+
+/-- Replicating any feasible base allocation preserves feasibility, including zero copies. -/
+theorem replica_feasible {E : Economy H Empty k} {x : H → Fin k → ℝ}
+    (hx : SociallyFeasible E x) (N : ℕ) :
+    SociallyFeasible (replica E N) (typeAllocation x N) := by
+  refine ⟨fun i => hx.1 i.1, Empty.elim, (fun f => nomatch f), fun i => ?_⟩
+  obtain ⟨z, _, hc⟩ := hx.2
+  have hh : ∑ h, x h i ≤ ∑ h, E.endowment h i := by simpa using hc i
+  have hm := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
+  simpa only [Fintype.sum_prod_type, typeAllocation, replica, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum,
+    Finset.univ_eq_empty, Finset.sum_empty, add_zero] using hm
+
+/-- The replica cores are nested on feasible base allocations, p. 372. -/
+theorem replica_core_antitone {E : Economy H Empty k} {x : H → Fin k → ℝ}
+    (hxf : SociallyFeasible E x) {N M : ℕ} (hNM : N ≤ M)
+    (hx : ExchangeCore (replica E M) (typeAllocation x M)) :
+    ExchangeCore (replica E N) (typeAllocation x N) := by
+  refine ⟨replica_feasible hxf N, fun S hb => ?_⟩
+  obtain ⟨T, hT⟩ := replica_blocking_mono hNM hb
+  exact hx.2 T hT
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Geometry of the front-cover construction
+
+Kreps I, Problem 15.12, p. 385; the author's public Chapter 15 student guide,
+pp. SG15.8–9, identifies the translated improving-net-trade picture. These identities
+explain the opposite net trades, their zero midpoint, and the supporting budget line.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+variable {k : ℕ}
+
+/-- In a two-person allocation without disposal, the two net-trade vectors are opposites. -/
+theorem cover_opposite_trades {x e : Fin 2 → Fin k → ℝ}
+    (hc : ∀ i, x 0 i + x 1 i = e 0 i + e 1 i) : x 0 - e 0 = -(x 1 - e 1) := by
+  funext i
+  simp only [Pi.sub_apply, Pi.neg_apply]
+  linarith [hc i]
+
+/-- Their equal-weight average is the origin, the point used in the cover's separation picture. -/
+theorem cover_zero_midpoint {x e : Fin 2 → Fin k → ℝ}
+    (hc : ∀ i, x 0 i + x 1 i = e 0 i + e 1 i) :
+    (1 / 2 : ℝ) • (x 0 - e 0) + (1 / 2 : ℝ) • (x 1 - e 1) = 0 := by
+  rw [cover_opposite_trades hc]
+  simp only [smul_neg, neg_add_cancel]
+
+/-- Translating an exhausted budget by its endowment produces a hyperplane through zero. -/
+theorem cover_budget_translation (p x e : Fin k → ℝ) :
+    p ⬝ᵥ x = p ⬝ᵥ e ↔ p ⬝ᵥ (x - e) = 0 := by
+  rw [dotProduct_sub, sub_eq_zero]
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Prerequisites for the differential Debreu–Scarf proof
+
+Three selected proofs from MWG Chapter 18 `DebreuScarfSpecial.lean`, commit
+`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`. Used for Kreps I, pp. 378–379.
+-/
+
+namespace Kreps.EfficiencyAndCore
+open Kreps.EfficiencyAndCore.ConsumerChoice
+open Filter Topology
+variable {L : ℕ}
+
+/-- **Section 18.B** (MWG, p. 658), the displayed identity. Let `x` be a feasible type allocation,
+`∑ₕ xₕ = y + ∑ₕ ωₕ`, and consider the coalition with `N - 1` members of type `h₁` and `N` of every
+other type, `cₕ` members of type `h`, `D = ∑ₕ cₕ = (N - 1) + N(H - 1)`; every member of type `h`
+gets `x'ₕ = xₕ + (x_{h₁} - ω_{h₁}) / D`. Then `∑ₕ cₕ x'ₕ = N y + ∑ₕ cₕ ωₕ` (the book has
+`y = 0`). -/
+theorem special_coalition_identity {H : Type*} [Fintype H] [DecidableEq H] (h₁ : H) (N : ℕ)
+    {x ω : H → Fin L → ℝ} {y : Fin L → ℝ} (hsum : ∑ h, x h = y + ∑ h, ω h)
+    (hD : (N : ℝ) * Fintype.card H - 1 ≠ 0) :
+    ∑ h, ((N : ℝ) - if h = h₁ then 1 else 0) •
+        (x h + ((N : ℝ) * Fintype.card H - 1)⁻¹ • (x h₁ - ω h₁)) =
+      (N : ℝ) • y + ∑ h, ((N : ℝ) - if h = h₁ then 1 else 0) • ω h := by
+  have hc : ∑ h : H, ((N : ℝ) - if h = h₁ then 1 else 0) = (N : ℝ) * Fintype.card H - 1 := by
+    simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.sum_ite_eq', Finset.mem_univ,
+      ↓reduceIte, Finset.card_univ, nsmul_eq_mul]
+    ring
+  have hsplit : ∀ f : H → Fin L → ℝ,
+      ∑ h, ((N : ℝ) - if h = h₁ then 1 else 0) • f h = (N : ℝ) • ∑ h, f h - f h₁ := by
+    intro f
+    simp only [sub_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, ite_smul, one_smul,
+      zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  simp only [smul_add, Finset.sum_add_distrib]
+  rw [← Finset.sum_smul, hc, smul_smul, mul_inv_cancel₀ hD, one_smul, hsplit x, hsplit ω, hsum,
+    smul_add]
+  abel
+
+/-- **Section 18.B** (MWG, p. 658). If every `xₕ ≫ 0`, the consumptions
+`x'ₕ = xₕ + (x_{h₁} - ω_{h₁}) / ((N - 1) + N(H - 1))` are nonnegative for all `N` large enough. -/
+theorem special_nonneg_eventually {H : Type*} [Fintype H] (h₁ : H) {x ω : H → Fin L → ℝ}
+    (hx : ∀ h l, 0 < x h l) : ∃ N₀ : ℕ, ∀ N, N₀ ≤ N → ∀ h,
+      x h + ((N : ℝ) * Fintype.card H - 1)⁻¹ • (x h₁ - ω h₁) ∈ nonnegOrthant L := by
+  classical
+  set v := x h₁ - ω h₁ with hv
+  have hex : ∀ q : H × Fin L, ∃ M : ℕ, |v q.2| / x q.1 q.2 + 1 < M := fun q => exists_nat_gt _
+  choose M hM using hex
+  refine ⟨Finset.univ.sup M + 1, fun N hN h l => ?_⟩
+  have hH : (1 : ℝ) ≤ Fintype.card H := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨h₁⟩
+  have hMN : (M (h, l) : ℝ) + 1 ≤ N := by
+    have : M (h, l) ≤ Finset.univ.sup M := Finset.le_sup (Finset.mem_univ (h, l))
+    exact_mod_cast (show M (h, l) + 1 ≤ N by omega)
+  have hD : (N : ℝ) - 1 ≤ (N : ℝ) * Fintype.card H - 1 := by
+    nlinarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
+  have hlt := hM (h, l)
+  have hxl := hx h l
+  have hDpos : |v l| / x h l + 1 < (N : ℝ) * Fintype.card H - 1 := by
+    simp only at hlt
+    linarith
+  have hD0 : 0 < (N : ℝ) * Fintype.card H - 1 := by
+    have := div_nonneg (abs_nonneg (v l)) hxl.le
+    linarith
+  have habs : |v l| < ((N : ℝ) * Fintype.card H - 1) * x h l := by
+    rw [div_add_one hxl.ne', div_lt_iff₀ hxl] at hDpos
+    nlinarith
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  have h1 : -(((N : ℝ) * Fintype.card H - 1) * x h l) < v l := by
+    linarith [neg_abs_le (v l)]
+  have h2 : -x h l < ((N : ℝ) * Fintype.card H - 1)⁻¹ * v l := by
+    rw [inv_mul_eq_div, lt_div_iff₀ hD0]
+    linarith
+  change 0 ≤ x h l + ((N : ℝ) * Fintype.card H - 1)⁻¹ * v l
+  linarith
+
+/-- **Exercise 18.B.4** (MWG, p. 685), Taylor's formula to first order: if `u` is differentiable at
+`x` with derivative `u'` and `u'(v) = ∇u(x)·v > 0`, there is `ᾱ > 0` with `u(x + αv) > u(x)` for all
+`0 < α < ᾱ`. -/
+theorem exercise_18_B_4 {u : (Fin L → ℝ) → ℝ} {u' : (Fin L → ℝ) →L[ℝ] ℝ} {x v : Fin L → ℝ}
+    (hu : HasFDerivAt u u' x) (hv : 0 < u' v) :
+    ∃ abar : ℝ, 0 < abar ∧ ∀ a : ℝ, 0 < a → a < abar → u x < u (x + a • v) := by
+  have hl : HasDerivAt (fun a : ℝ => x + a • v) v 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+  have hu0 : HasFDerivAt u u' (x + (0 : ℝ) • v) := by simpa using hu
+  have hg : HasDerivAt (fun a : ℝ => u (x + a • v)) (u' v) 0 := hu0.comp_hasDerivAt 0 hl
+  have hs := hasDerivAt_iff_tendsto_slope.mp hg
+  have hev : ∀ᶠ a in 𝓝[>] (0 : ℝ), 0 < slope (fun a : ℝ => u (x + a • v)) 0 a :=
+    ((hs.mono_left (nhdsWithin_mono 0 fun a (ha : 0 < a) => ha.ne')).eventually
+      (lt_mem_nhds hv))
+  obtain ⟨b, hb, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hev
+  refine ⟨b, hb, fun a ha hab => ?_⟩
+  have := hsub ⟨ha, hab⟩
+  change 0 < slope (fun a : ℝ => u (x + a • v)) 0 a at this
+  simp only [slope_def_field, zero_smul, add_zero, sub_zero] at this
+  have := (div_pos_iff_of_pos_right ha).mp this
   linarith
 
 end Kreps.EfficiencyAndCore
@@ -3698,6 +3832,266 @@ theorem proposition_15_6 [Nonempty H] {E : Economy H F k}
     simp only [Finset.sum_apply] at hcoord
     rw [hcoord]
     exact hclear i
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The coalition in the differential alternative proof
+
+Kreps I, pp. 378–379. Remove one copy of an overcompensated type and divide its net
+trade equally among everyone remaining. Taylor's theorem supplies strict improvement
+for sufficiently large replicas. Feasibility permits disposal, as in the main chapter.
+The construction adapts MWG Chapter 18 `DebreuScarfSpecial.lean` at commit `1d3b13b`.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+open scoped BigOperators
+
+variable {H : Type*} [Fintype H] {k : ℕ}
+
+/-- Exact coalition arithmetic: all copies except one type `j` consume their original
+bundles plus an equal share of that excluded consumer's net trade. -/
+theorem differential_coalition_blocks [DecidableEq H] {E : Economy H Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k) (j : H) {N : ℕ} (hN : 1 ≤ N)
+    (hD : (N : ℝ) * Fintype.card H - 1 ≠ 0) {x : H → Fin k → ℝ}
+    (hx : SociallyFeasible E x)
+    (hm : ∀ h, x h + ((N : ℝ) * Fintype.card H - 1)⁻¹ •
+      (x j - E.endowment j) ∈ nonnegOrthant k)
+    (hg : ∀ h, E.utility h (x h) < E.utility h
+      (x h + ((N : ℝ) * Fintype.card H - 1)⁻¹ • (x j - E.endowment j))) :
+    Blocks (replica E N) (fun _ => Empty.elim) (Finset.univ.erase (j, ⟨0, hN⟩))
+      (typeAllocation x N) := by
+  classical
+  let S := Finset.univ.erase ((j, ⟨0, hN⟩) : H × Fin N)
+  have hcoal : ∀ f : H → Fin k → ℝ, (∑ i ∈ S, f i.1) =
+      ∑ h, ((N : ℝ) - if h = j then 1 else 0) • f h := by
+    intro f
+    have h1 := Finset.add_sum_erase Finset.univ (fun i : H × Fin N => f i.1)
+      (Finset.mem_univ (j, ⟨0, hN⟩))
+    have h2 : ∑ i : H × Fin N, f i.1 = (N : ℝ) • ∑ h, f h := by
+      rw [Fintype.sum_prod_type]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        ← Nat.cast_smul_eq_nsmul ℝ, Finset.smul_sum]
+    simp only [sub_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, ite_smul,
+      one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    rw [← h2, ← h1]
+    change (∑ i ∈ S, f i.1) = _
+    abel
+  have hSne : S.Nonempty := by
+    rw [← Finset.card_pos, Finset.card_erase_of_mem (Finset.mem_univ _),
+      Finset.card_univ, Fintype.card_prod, Fintype.card_fin]
+    have hH : 1 ≤ Fintype.card H := Fintype.card_pos_iff.mpr ⟨j⟩
+    have hHN : 1 ≤ Fintype.card H * N := Nat.mul_pos hH hN
+    by_contra hn
+    have he : Fintype.card H * N = 1 := by omega
+    have he' : (Fintype.card H : ℝ) * N = 1 := by exact_mod_cast he
+    exact hD (by nlinarith)
+  let y : H → Fin k → ℝ := fun h => x h + ((N : ℝ) * Fintype.card H - 1)⁻¹ •
+    (x j - E.endowment j)
+  obtain ⟨i₀, hi₀⟩ := hSne
+  refine ⟨⟨i₀, hi₀⟩, (fun i => y i.1), ?_, fun i _ => (hg i.1).le, i₀, hi₀, hg i₀.1⟩
+  apply (exchangeCoalitionFeasible_iff _ _ _).mpr
+  refine ⟨fun i _ => (hX i.1).symm ▸ hm i.1, fun l => ?_⟩
+  have hid := special_coalition_identity j N (x := x) (ω := E.endowment)
+    (y := (∑ h, x h) - ∑ h, E.endowment h) (by abel) hD
+  rw [← hcoal, ← hcoal] at hid
+  have hid' := congrFun hid l
+  simp only [Finset.sum_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hid'
+  obtain ⟨z, _, hc⟩ := hx.2
+  have hle : ∑ h, x h l ≤ ∑ h, E.endowment h l := by simpa using hc l
+  have hn := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
+    (sub_nonpos.mpr hle)
+  change (∑ i ∈ S, y i.1 l) ≤ ∑ i ∈ S, E.endowment i.1 l
+  dsimp only [y]
+  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  linarith
+
+/-- The literal large-replica blocking construction of pp. 378–379, derived from positive
+directional derivatives and interior consumption, with no assumed improvement conclusion. -/
+theorem differential_large_replica [DecidableEq H] {E : Economy H Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    {x : H → Fin k → ℝ} (hx : SociallyFeasible E x) (hpos : ∀ h i, 0 < x h i)
+    (j : H) (u' : H → (Fin k → ℝ) →L[ℝ] ℝ)
+    (hd : ∀ h, HasFDerivAt (E.utility h) (u' h) (x h))
+    (hg : ∀ h, 0 < u' h (x j - E.endowment j)) :
+    ∃ N : ℕ, ∃ hN : 1 ≤ N,
+      Blocks (replica E N) (fun _ => Empty.elim) (Finset.univ.erase (j, ⟨0, hN⟩))
+        (typeAllocation x N) := by
+  classical
+  have hTay := fun h => exercise_18_B_4 (hd h) (hg h)
+  choose abar habar hgt using hTay
+  have hne : (Finset.univ : Finset H).Nonempty := ⟨j, Finset.mem_univ _⟩
+  let A := Finset.univ.inf' hne abar
+  have hA0 : 0 < A := (Finset.lt_inf'_iff hne).mpr fun h _ => habar h
+  have hAle : ∀ h, A ≤ abar h := fun h => Finset.inf'_le _ (Finset.mem_univ h)
+  obtain ⟨N₀, hN₀⟩ := special_nonneg_eventually (ω := E.endowment) j hpos
+  obtain ⟨M, hM⟩ := exists_nat_gt (1 / A)
+  let N := max (max N₀ 2) (M + 2)
+  have hN2 : 2 ≤ N := le_trans (le_max_right _ _) (le_max_left _ _)
+  have hNM : M + 2 ≤ N := le_max_right _ _
+  have hH : (1 : ℝ) ≤ Fintype.card H := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
+  have hDge : (N : ℝ) - 1 ≤ (N : ℝ) * Fintype.card H - 1 := by
+    nlinarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
+  have hNM' : (M : ℝ) + 2 ≤ N := by exact_mod_cast hNM
+  have hD0 : 0 < (N : ℝ) * Fintype.card H - 1 := by
+    have : (0 : ℝ) ≤ M := Nat.cast_nonneg M
+    linarith
+  have hDA : ((N : ℝ) * Fintype.card H - 1)⁻¹ < A := by
+    rw [inv_lt_comm₀ hD0 hA0]
+    have : 1 / A = A⁻¹ := one_div A
+    linarith
+  refine ⟨N, le_trans one_le_two hN2,
+    differential_coalition_blocks hX j (le_trans one_le_two hN2) hD0.ne' hx
+      (hN₀ N (le_trans (le_max_left _ _) (le_max_left _ _))) (fun h => ?_)⟩
+  exact hgt h _ (inv_pos.mpr hD0) (hDA.trans_le (hAle h))
+
+/-- Every fixed direction remains feasible for a short interval at an interior bundle. -/
+theorem interior_direction_feasible {x : Fin k → ℝ} (hx : ∀ i, 0 < x i) (v : Fin k → ℝ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 < t → t < δ → x + t • v ∈ nonnegOrthant k := by
+  have ho : IsOpen {t : ℝ | ∀ i, 0 < (x + t • v) i} := by
+    have he : {t : ℝ | ∀ i, 0 < (x + t • v) i} =
+        ⋂ i, {t : ℝ | 0 < (x + t • v) i} := by ext t; simp
+    rw [he]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (by fun_prop)
+  obtain ⟨δ, hδ, hb⟩ := Metric.isOpen_iff.mp ho 0 (by simpa using hx)
+  refine ⟨δ, hδ, fun t ht htd i => (hb ?_ i).le⟩
+  simpa [Real.dist_eq, abs_of_pos ht] using htd
+
+/-- At an interior budget optimum, the utility derivative annihilates every zero-cost direction. -/
+theorem optimal_derivative_kernel {u : (Fin k → ℝ) → ℝ} {g : (Fin k → ℝ) →L[ℝ] ℝ}
+    {x p : Fin k → ℝ} (hd : HasFDerivAt u g x) (hx : ∀ i, 0 < x i)
+    (ho : ∀ y ∈ nonnegOrthant k, p ⬝ᵥ y ≤ p ⬝ᵥ x → u y ≤ u x)
+    {v : Fin k → ℝ} (hv : p ⬝ᵥ v = 0) : g v = 0 := by
+  have hnonpos : ∀ w : Fin k → ℝ, p ⬝ᵥ w = 0 → g w ≤ 0 := by
+    intro w hw
+    by_contra hn
+    obtain ⟨a, ha, hgain⟩ := exercise_18_B_4 hd (lt_of_not_ge hn)
+    obtain ⟨b, hb, hfeas⟩ := interior_direction_feasible hx w
+    let t := min a b / 2
+    have ht : 0 < t := half_pos (lt_min ha hb)
+    have hta : t < a := (half_lt_self (lt_min ha hb)).trans_le (min_le_left _ _)
+    have htb : t < b := (half_lt_self (lt_min ha hb)).trans_le (min_le_right _ _)
+    have hcost : p ⬝ᵥ (x + t • w) ≤ p ⬝ᵥ x := by
+      simp [dotProduct_add, dotProduct_smul, hw]
+    exact (not_lt_of_ge (ho _ (hfeas t ht htb) hcost)) (hgain t ht hta)
+  have h1 := hnonpos v hv
+  have h2 := hnonpos (-v) (by simp [hv])
+  rw [map_neg] at h2
+  linarith
+
+/-- Strictly positive marginal utilities force positive prices and the common-price
+first-order condition at an interior optimum. No multiplier conclusion is assumed. -/
+theorem interior_optimal_marginals {u : (Fin k → ℝ) → ℝ}
+    {g : (Fin k → ℝ) →L[ℝ] ℝ} {x p : Fin k → ℝ} (j : Fin k)
+    (hd : HasFDerivAt u g x) (hx : ∀ i, 0 < x i) (hp : 0 ≤ p)
+    (hg : ∀ i, 0 < g (Pi.single i 1))
+    (ho : ∀ y ∈ nonnegOrthant k, p ⬝ᵥ y ≤ p ⬝ᵥ x → u y ≤ u x) :
+    (∀ i, 0 < p i) ∧ ∃ μ : ℝ, 0 < μ ∧ ∀ v, g v = μ * (p ⬝ᵥ v) := by
+  have hpos : ∀ i, 0 < p i := by
+    intro i
+    by_contra hn
+    have hi : p i = 0 := le_antisymm (le_of_not_gt hn) (hp i)
+    have hh := optimal_derivative_kernel hd hx ho (v := Pi.single i 1) (by simp [hi])
+    linarith [hg i]
+  refine ⟨hpos, g (Pi.single j 1) / p j, div_pos (hg j) (hpos j), fun v => ?_⟩
+  have hz : p ⬝ᵥ (v - (p ⬝ᵥ v / p j) • Pi.single j 1) = 0 := by
+    rw [dotProduct_sub, dotProduct_smul, smul_eq_mul, dotProduct_single, mul_one,
+      div_mul_cancel₀ _ (hpos j).ne', sub_self]
+  have hh := optimal_derivative_kernel hd hx ho hz
+  rw [map_sub, map_smul, smul_eq_mul] at hh
+  calc g v = (p ⬝ᵥ v / p j) * g (Pi.single j 1) := sub_eq_zero.mp hh
+    _ = (g (Pi.single j 1) / p j) * (p ⬝ᵥ v) := by ring
+
+/-- Pareto efficiency, convex preferences and the chapter's regularity assumptions derive
+common marginal-utility prices at an interior allocation. Multipliers and prices are outputs. -/
+theorem efficient_common_marginals [Nonempty H] {E : Economy H Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hconv : ∀ h, ClassicalDemand.PrefConvex (E.consumption h)
+      (ClassicalDemand.utilityPref (E.utility h)))
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {x : H → Fin k → ℝ} (hpe : ParetoEfficient E x) (hpos : ∀ h i, 0 < x h i)
+    (j : Fin k) (u' : H → (Fin k → ℝ) →L[ℝ] ℝ)
+    (hd : ∀ h, HasFDerivAt (E.utility h) (u' h) (x h))
+    (hg : ∀ h i, 0 < u' h (Pi.single i 1)) :
+    ∃ p : Fin k → ℝ, (∀ i, 0 < p i) ∧
+      (∑ h, p ⬝ᵥ x h) = (∑ h, p ⬝ᵥ E.endowment h) ∧
+      (∀ h y, y ∈ E.consumption h → p ⬝ᵥ y ≤ p ⬝ᵥ x h →
+        E.utility h y ≤ E.utility h (x h)) ∧
+      ∃ μ : H → ℝ, (∀ h, 0 < μ h) ∧ ∀ h v, u' h v = μ h * (p ⬝ᵥ v) := by
+  obtain ⟨p, z, hpne, hp, _, _, _, hs, htotal⟩ :=
+    efficient_supporting_prices (E := E) (fun f => nomatch f) hconv hu hpe
+  have ho : ∀ h y, y ∈ E.consumption h → p ⬝ᵥ y ≤ p ⬝ᵥ x h →
+      E.utility h y ≤ E.utility h (x h) := by
+    intro h y hy hb
+    by_contra hn
+    have hbetter : E.utility h (x h) < E.utility h y := lt_of_not_ge hn
+    obtain ⟨a, ha0, ha1, hau⟩ := scale_down_improvement (hX h ▸ hc h) (hX h ▸ hy) hbetter
+    have ham : a • y ∈ E.consumption h := by
+      rw [hX h]
+      exact fun i => mul_nonneg ha0.le ((hX h ▸ hy) i)
+    have hv := hs h (a • y) ham hau
+    have hcost := positive_bundle_value hp hpne (hpos h)
+    rw [dotProduct_smul, smul_eq_mul] at hv
+    nlinarith
+  have hmarg : ∀ h, (∀ i, 0 < p i) ∧
+      ∃ μ : ℝ, 0 < μ ∧ ∀ v, u' h v = μ * (p ⬝ᵥ v) := by
+    intro h
+    exact interior_optimal_marginals j (hd h) (hpos h) hp (hg h)
+      (fun y hy hb => ho h y ((hX h).symm ▸ hy) hb)
+  have hprices := (hmarg (Classical.arbitrary H)).1
+  choose μ hμ hrep using fun h => (hmarg h).2
+  exact ⟨p, hprices, by simpa using htotal, ho, μ, hμ, hrep⟩
+
+/-- **Differential alternative proof, pp. 378–379:** at an interior efficient allocation,
+strictly positive marginal utilities and all replica-core constraints force the common
+marginal-utility prices to support the original endowments. The excluded-consumer coalition
+is constructed by `differential_large_replica`, not assumed. -/
+theorem differential_core_convergence [Nonempty H] {E : Economy H Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hconv : ∀ h, ClassicalDemand.PrefConvex (E.consumption h)
+      (ClassicalDemand.utilityPref (E.utility h)))
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {x : H → Fin k → ℝ} (hpe : ParetoEfficient E x) (hpos : ∀ h i, 0 < x h i)
+    (j : Fin k) (u' : H → (Fin k → ℝ) →L[ℝ] ℝ)
+    (hd : ∀ h, HasFDerivAt (E.utility h) (u' h) (x h))
+    (hg : ∀ h i, 0 < u' h (Pi.single i 1))
+    (hx : ∀ N, 1 ≤ N → ExchangeCore (replica E N) (typeAllocation x N)) :
+    ∃ p : Fin k → ℝ, (∀ i, 0 < p i) ∧ WalrasianEquilibrium E p x Empty.elim := by
+  classical
+  obtain ⟨p, hp, htotal, ho, μ, hμ, hrep⟩ :=
+    efficient_common_marginals hX hc hconv hu hpe hpos j u' hd hg
+  have hbud : ∀ h, p ⬝ᵥ x h ≤ p ⬝ᵥ E.endowment h := by
+    intro h
+    by_contra hn
+    have hfav : 0 < p ⬝ᵥ (x h - E.endowment h) := by
+      rw [dotProduct_sub]
+      linarith
+    have hgain : ∀ h', 0 < u' h' (x h - E.endowment h) := by
+      intro h'
+      rw [hrep]
+      exact mul_pos (hμ h') hfav
+    obtain ⟨N, hN, hb⟩ := differential_large_replica hX hpe.1 hpos h u' hd hgain
+    exact (hx N hN).2 _ hb
+  have hrev : ∀ h, p ⬝ᵥ E.endowment h ≤ p ⬝ᵥ x h :=
+    budgets_of_aggregate hbud htotal.ge
+  refine ⟨p, hp, hpe.1.1, ?_, ?_, (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro h
+    simpa [wealth] using hbud h
+  · intro h y hy hb
+    apply ho h y hy
+    exact (by simpa [wealth] using hb : p ⬝ᵥ y ≤ p ⬝ᵥ E.endowment h).trans (hrev h)
+  · obtain ⟨z, _, hclear⟩ := hpe.1.2
+    simpa using hclear
 
 end Kreps.EfficiencyAndCore
 
@@ -3915,6 +4309,1355 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# The two-consumer core in an Edgeworth box
+
+Kreps I, pp. 367, 370, interpreting Figure 14.2(b). For nondecreasing preferences,
+the core is exactly the efficient set between the two endowment indifference curves.
+The figure supplies no numerical utility formula, so the criterion is stated generally.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+
+variable {k : ℕ}
+
+/-- Singleton coalitions cannot block an individually rational allocation when disposal
+cannot improve on their own endowment. -/
+theorem singleton_not_blocks {E : Economy (Fin 2) Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hm : ∀ h, MonotoneOn (E.utility h) (nonnegOrthant k))
+    {x : Fin 2 → Fin k → ℝ} (hir : ∀ h, E.utility h (E.endowment h) ≤ E.utility h (x h))
+    (h : Fin 2) : ¬ Blocks E (fun _ => Empty.elim) {h} x := by
+  rintro ⟨_, y, hy, _, j, hj, hb⟩
+  have heq : j = h := Finset.mem_singleton.mp hj
+  subst j
+  have hy' := (exchangeCoalitionFeasible_iff _ _ _).mp hy
+  have hle : y h ≤ E.endowment h := by intro i; simpa using hy'.2 i
+  have hv := hm h (hX h ▸ hy'.1 h (by simp)) (hX h ▸ E.endowment_mem h) hle
+  exact (not_lt_of_ge (hv.trans (hir h))) hb
+
+/-- The exact mathematical content of the shaded core segment in Figure 14.2(b):
+efficiency plus both endowment utility lower bounds, under nondecreasing preferences. -/
+theorem twoConsumer_core_iff {E : Economy (Fin 2) Empty k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hm : ∀ h, MonotoneOn (E.utility h) (nonnegOrthant k)) (x : Fin 2 → Fin k → ℝ) :
+    ExchangeCore E x ↔ ParetoEfficient E x ∧
+      ∀ h, E.utility h (E.endowment h) ≤ E.utility h (x h) := by
+  constructor
+  · intro hx
+    exact ⟨exchangeCore_pareto hx, exchangeCore_individuallyRational hx⟩
+  · rintro ⟨hpe, hir⟩
+    refine ⟨hpe.1, fun S hb => ?_⟩
+    have hS : S = Finset.univ ∨ S = {0} ∨ S = {1} := by
+      obtain ⟨j, hj⟩ := hb.1
+      fin_cases j
+      · change 0 ∈ S at hj
+        by_cases h1 : 1 ∈ S
+        · left; ext h; fin_cases h <;> simp [hj, h1]
+        · right; left; ext h; fin_cases h <;> simp [hj, h1]
+      · change 1 ∈ S at hj
+        by_cases h0 : 0 ∈ S
+        · left; ext h; fin_cases h <;> simp [hj, h0]
+        · right; right; ext h; fin_cases h <;> simp [hj, h0]
+    rcases hS with rfl | rfl | rfl
+    · obtain ⟨_, y, hy, hw, j, hj, hs⟩ := hb
+      have hy' := (exchangeCoalitionFeasible_iff _ _ _).mp hy
+      apply hpe.2 y ⟨fun h => hy'.1 h (Finset.mem_univ _), Empty.elim,
+        (fun f => nomatch f), by simpa using hy'.2⟩
+      exact ⟨fun h => hw h (Finset.mem_univ _), j, hs⟩
+    · exact singleton_not_blocks hX hm hir 0 hb
+    · exact singleton_not_blocks hX hm hir 1 hb
+
+/-- The boundary example has nondecreasing preferences for both consumers. -/
+theorem quasiOnly_monotone : ∀ h,
+    MonotoneOn (quasiOnlyEconomy.utility h) (nonnegOrthant 2) := by
+  intro h a ha b hb hab
+  fin_cases h
+  · exact add_le_add (Real.sqrt_le_sqrt (hab 0)) (hab 1)
+  · exact hab 0
+
+/-- An explicit non-equilibrium core point, validating the strict distinction made on p. 370. -/
+theorem core_need_not_be_walrasian :
+    ExchangeCore quasiOnlyEconomy quasiOnlyAllocation ∧
+      ∀ p : Fin 2 → ℝ, ¬ WalrasianEquilibrium quasiOnlyEconomy p
+        quasiOnlyAllocation Empty.elim := by
+  refine ⟨(twoConsumer_core_iff (fun _ => rfl) quasiOnly_monotone _).mpr
+    ⟨quasiOnly_pareto, fun h => le_rfl⟩, fun p => ?_⟩
+  exact problem_15_4_no_redistribution quasiOnlyEconomy rfl rfl p Empty.elim
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Lindahl equilibrium with consumption externalities
+
+Kreps I, Section 15.5 and Proposition 15.13, pp. 380–383.
+Each consumer chooses the entire activity plan. The printed budget evaluates firm profits
+and transfer receipts at that candidate plan. Summing these budgets cancels all transfers.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- A full activity plan records everyone's consumption and every firm's production. -/
+abbrev ActivityPlan (H F : Type*) (k : ℕ) := (H → Fin k → ℝ) × (F → Fin k → ℝ)
+
+/-- Individual consumption and technological feasibility, before aggregate market clearing. -/
+def AdmissiblePlan (E : Economy H F k) : Set (ActivityPlan H F k) :=
+  {v | (∀ h, v.1 h ∈ E.consumption h) ∧ ∀ f, v.2 f ∈ E.production f}
+
+/-- A socially feasible activity plan additionally respects the aggregate resource inequality. -/
+def FeasiblePlan (E : Economy H F k) (v : ActivityPlan H F k) : Prop :=
+  v ∈ AdmissiblePlan E ∧
+    ∀ i, ∑ h, v.1 h i ≤ (∑ h, E.endowment h i) + ∑ f, v.2 f i
+
+/-- A firm's profit net of its transfer payments to consumers, p. 381. -/
+noncomputable def lindahlProfit (p : Fin k → ℝ) (q : F → H → Fin k → ℝ)
+    (f : F) (z : Fin k → ℝ) : ℝ := p ⬝ᵥ z - ∑ h, q f h ⬝ᵥ z
+
+/-- Consumer `h`'s printed Lindahl budget, moved to the left-hand side. Nonpositive
+balance means affordability. Self-transfers are excluded as in the book. -/
+noncomputable def lindahlBalance (E : Economy H F k) (p : Fin k → ℝ)
+    (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ)
+    (h : H) (v : ActivityPlan H F k) : ℝ := by
+  classical
+  exact p ⬝ᵥ v.1 h + (∑ j, if j = h then 0 else r h j ⬝ᵥ v.1 h) -
+    p ⬝ᵥ E.endowment h - (∑ f, E.share h f * lindahlProfit p q f (v.2 f)) -
+      (∑ f, q f h ⬝ᵥ v.2 f) - ∑ j, if j = h then 0 else r j h ⬝ᵥ v.1 j
+
+variable (E : Economy H F k) (u : H → ActivityPlan H F k → ℝ) (p : Fin k → ℝ)
+  (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ) (v : ActivityPlan H F k)
+
+/-- Lindahl equilibrium: consumers agree on their optimal full activity plan, firms maximize
+net profits, and physical markets clear with disposal, p. 382. -/
+structure LindahlEquilibrium : Prop where
+  /-- Agreed consumption and production plans are admissible and jointly feasible. -/
+  feasible : FeasiblePlan E v
+  /-- Each consumer can afford the agreed full activity plan. -/
+  budget : ∀ h, lindahlBalance E p q r h v ≤ 0
+  /-- Each consumer chooses the full vector, rather than only her own consumption. -/
+  optimal : ∀ h w, w ∈ AdmissiblePlan E → lindahlBalance E p q r h w ≤ 0 → u h w ≤ u h v
+  /-- Each firm maximizes its profit net of transfers. -/
+  firm_optimal : ∀ f z, z ∈ E.production f →
+    lindahlProfit p q f z ≤ lindahlProfit p q f (v.2 f)
+
+variable {E u p q r v}
+
+/-- Local insatiability of utilities on the full individually admissible activity space. -/
+def PlanLocallyInsatiable (E : Economy H F k) (u : ActivityPlan H F k → ℝ) : Prop :=
+  ∀ v ∈ AdmissiblePlan E, ∀ ε > 0, ∃ w ∈ AdmissiblePlan E, dist w v < ε ∧ u v < u w
+
+/-- All transfer-budget balances are continuous affine functions of the full activity plan. -/
+theorem continuous_lindahlBalance (E : Economy H F k) (p q r) (h : H) :
+    Continuous (lindahlBalance E p q r h) := by
+  classical
+  have hout : Continuous (fun v : ActivityPlan H F k =>
+      ∑ j, if j = h then (0 : ℝ) else r h j ⬝ᵥ v.1 h) := by
+    apply continuous_finsetSum
+    intro j _
+    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
+  have hin : Continuous (fun v : ActivityPlan H F k =>
+      ∑ j, if j = h then (0 : ℝ) else r j h ⬝ᵥ v.1 j) := by
+    apply continuous_finsetSum
+    intro j _
+    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
+  unfold lindahlBalance lindahlProfit
+  fun_prop
+
+/-- Bilateral consumer transfers cancel on summation, even with arbitrary signed prices. -/
+theorem lindahl_consumer_transfers_cancel [DecidableEq H] (r : H → H → Fin k → ℝ) (x : H → Fin k
+    → ℝ) :
+    (∑ h, ∑ j, if j = h then 0 else r h j ⬝ᵥ x h) =
+      ∑ h, ∑ j, if j = h then 0 else r j h ⬝ᵥ x j := by
+  classical
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro h _
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hj : h = j
+  · simp [hj]
+  · simp [hj, Ne.symm hj]
+
+/-- The aggregate Lindahl budget reduces exactly to the physical resource-value deficit. -/
+theorem sum_lindahlBalance (E : Economy H F k) (p q r) (v : ActivityPlan H F k) :
+    (∑ h, lindahlBalance E p q r h v) =
+      (∑ h, p ⬝ᵥ v.1 h) - (∑ h, p ⬝ᵥ E.endowment h) - ∑ f, p ⬝ᵥ v.2 f := by
+  classical
+  have hshare : (∑ h, ∑ f, E.share h f * lindahlProfit p q f (v.2 f)) =
+      ∑ f, lindahlProfit p q f (v.2 f) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro f _
+    rw [← Finset.sum_mul, E.share_sum, one_mul]
+  simp only [lindahlBalance, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [hshare, lindahl_consumer_transfers_cancel]
+  simp only [lindahlProfit, Finset.sum_sub_distrib]
+  rw [Finset.sum_comm (f := fun h f => q f h ⬝ᵥ v.2 f)]
+  ring
+
+/-- A plan weakly preferred by a locally insatiable consumer has nonnegative budget balance. -/
+theorem lindahl_weakly_preferred_balance {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) {h : H}
+    (hu : PlanLocallyInsatiable E (u h)) {w : ActivityPlan H F k}
+    (hw : w ∈ AdmissiblePlan E) (hworse : u h v ≤ u h w) :
+    0 ≤ lindahlBalance E p q r h w := by
+  by_contra hn
+  have ho : IsOpen {a | lindahlBalance E p q r h a < 0} :=
+    isOpen_lt (continuous_lindahlBalance E p q r h) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho w (lt_of_not_ge hn)
+  obtain ⟨a, ha, hd, hi⟩ := hu w hw ε hε
+  exact (not_lt_of_ge (he.optimal h a ha (hb hd).le)) (hworse.trans_lt hi)
+
+/-- A strictly preferred full activity plan is strictly unaffordable. -/
+theorem lindahl_strictly_preferred_balance {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) {h : H} {w : ActivityPlan H F k}
+    (hw : w ∈ AdmissiblePlan E) (hi : u h v < u h w) :
+    0 < lindahlBalance E p q r h w := by
+  by_contra hn
+  exact (not_lt_of_ge (he.optimal h w hw (le_of_not_gt hn))) hi
+
+/-- **Proposition 15.13:** nonnegative-price Lindahl equilibrium is Pareto efficient among
+all socially feasible activity plans, even when utility depends on everyone else's activities. -/
+theorem proposition_15_13 {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) (hp : 0 ≤ p)
+    (hu : ∀ h, PlanLocallyInsatiable E (u h)) :
+    FeasiblePlan E v ∧ ∀ w, FeasiblePlan E w →
+      ¬ ((∀ h, u h v ≤ u h w) ∧ ∃ h, u h v < u h w) := by
+  refine ⟨he.feasible, fun w hw hd => ?_⟩
+  obtain ⟨hworse, h, hbetter⟩ := hd
+  have hsum : 0 < ∑ h, lindahlBalance E p q r h w := by
+    exact Finset.sum_pos' (fun h _ => lindahl_weakly_preferred_balance he (hu h) hw.1
+      (hworse h)) ⟨h, Finset.mem_univ h, lindahl_strictly_preferred_balance he hw.1 hbetter⟩
+  rw [sum_lindahlBalance] at hsum
+  have hphysical : (∑ h, w.1 h) ≤ (∑ h, E.endowment h) + ∑ f, w.2 f := by
+    intro i
+    simpa using hw.2 i
+  have hvalue := dot_mono hp hphysical
+  simp only [dotProduct_add, dotProduct_sum] at hvalue
+  linarith
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Supporting inequalities for logarithmic utilities
+
+Elementary analytic prerequisites for the literal externality economy of Kreps I,
+Problem 15.11, p. 385. The inequalities include boundary consumption at zero.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open scoped BigOperators
+
+/-- The tangent-line bound for logarithmic utility, at arbitrary positive arguments. -/
+theorem log_tangent_bound {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    Real.log b - Real.log a ≤ (b - a) / a := by
+  have hh := Real.log_le_sub_one_of_pos (div_pos hb ha)
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- Logarithmic utility is strictly below its tangent except at the point of tangency. -/
+theorem log_tangent_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : b ≠ a) :
+    Real.log b - Real.log a < (b - a) / a := by
+  have hdiv : b / a ≠ 1 := by intro he; exact hne ((div_eq_one_iff_eq ha.ne').mp he)
+  have hh := Real.log_lt_sub_one_of_pos (div_pos hb ha) hdiv
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- A nonpositive gradient value is sufficient for maximizing a weighted logarithmic sum. -/
+theorem weighted_log_support {I : Type*} [Fintype I] (w a b : I → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i)
+    (hlin : ∑ i, (w i / a i) * (b i - a i) ≤ 0) :
+    (∑ i, w i * Real.log (b i)) ≤ ∑ i, w i * Real.log (a i) := by
+  have hbound : ∑ i, w i * (Real.log (b i) - Real.log (a i)) ≤
+      ∑ i, (w i / a i) * (b i - a i) := by
+    apply Finset.sum_le_sum
+    intro i _
+    convert mul_le_mul_of_nonneg_left (log_tangent_bound (ha i) (hb i)) (hw i) using 1
+    ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hbound hlin
+  linarith
+
+/-- If a positive-weight argument changes, the weighted logarithmic support is strict. -/
+theorem weighted_log_support_strict {I : Type*} [Fintype I] (w a b : I → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i)
+    (hlin : ∑ i, (w i / a i) * (b i - a i) ≤ 0)
+    (hne : ∃ i, 0 < w i ∧ b i ≠ a i) :
+    (∑ i, w i * Real.log (b i)) < ∑ i, w i * Real.log (a i) := by
+  obtain ⟨j, hwj, hj⟩ := hne
+  have hbound : ∑ i, w i * (Real.log (b i) - Real.log (a i)) <
+      ∑ i, (w i / a i) * (b i - a i) := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      convert mul_le_mul_of_nonneg_left (log_tangent_bound (ha i) (hb i)) (hw i) using 1
+      ring
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      convert mul_lt_mul_of_pos_left (log_tangent_strict (ha j) (hb j) hj) hwj using 1
+      ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hbound hlin
+  linarith
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal logarithmic externality economy
+
+Kreps I, Problem 15.11, p. 385. Alice owns `(4,0)`, Bob owns `(0,4)`, and Bob receives
+the additional utility `0.5 log(1 + Alice's first-good consumption)`.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- Own-consumption logarithmic utility, common to Alice and Bob. -/
+noncomputable def ownUtility (x : Fin 2 → ℝ) : ℝ :=
+  Real.log (x 0 + 1) + Real.log (x 1 + 1)
+
+/-- The exchange primitives; the external term is specified separately on full activity plans. -/
+noncomputable def economy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => nonnegOrthant 2
+  utility := fun _ => ownUtility
+  endowment := ![![4, 0], ![0, 4]]
+  endowment_mem := by intro h i; fin_cases h <;> fin_cases i <;> norm_num
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The exact full-allocation utility functions in the exercise. -/
+noncomputable def utility (h : Fin 2) (x : Fin 2 → Fin 2 → ℝ) : ℝ :=
+  ownUtility (x h) + if h = 1 then (1 / 2) * Real.log (x 0 0 + 1) else 0
+
+/-- Full activity-plan utility, in the chapter's Lindahl interface. -/
+noncomputable def planUtility (h : Fin 2) (v : ActivityPlan (Fin 2) Empty 2) : ℝ :=
+  utility h v.1
+
+/-- The only economically relevant consumer transfer: Alice pays Bob `r` per unit of good 1. -/
+def transfers (r : ℝ) (h j : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 ∧ j = 1 then ![r, 0] else 0
+
+/-- Alice's literal Lindahl budget, with the first ordinary price normalized to one. -/
+theorem alice_balance (p r : ℝ) (v : ActivityPlan (Fin 2) Empty 2) :
+    lindahlBalance economy ![1, p] Empty.elim (transfers r) 0 v =
+      (1 + r) * v.1 0 0 + p * v.1 0 1 - 4 := by
+  simp [lindahlBalance, economy, transfers, dotProduct, Fin.sum_univ_two]
+  ring
+
+/-- Bob's literal Lindahl budget; the transfer is evaluated at his proposed Alice consumption. -/
+theorem bob_balance (p r : ℝ) (v : ActivityPlan (Fin 2) Empty 2) :
+    lindahlBalance economy ![1, p] Empty.elim (transfers r) 1 v =
+      v.1 1 0 + p * v.1 1 1 - 4 * p - r * v.1 0 0 := by
+  simp [lindahlBalance, economy, transfers, dotProduct, Fin.sum_univ_two]
+  ring
+
+/-- An allocation with no disposal is specified by Alice's two coordinates. -/
+def splitAllocation (a b : ℝ) : Fin 2 → Fin 2 → ℝ :=
+  ![![a, b], ![4 - a, 4 - b]]
+
+/-- The split allocation is feasible exactly on the Edgeworth box `[0,4]²`. -/
+theorem split_feasible {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 4)
+    (hb : b ∈ Set.Icc (0 : ℝ) 4) :
+    FeasiblePlan economy (splitAllocation a b, Empty.elim) := by
+  refine ⟨⟨?_, fun f => nomatch f⟩, ?_⟩
+  · intro h i
+    fin_cases h <;> fin_cases i <;> simp [splitAllocation] <;> linarith [ha.1, ha.2, hb.1, hb.2]
+  · intro i
+    fin_cases i <;> simp [economy, splitAllocation, Fin.sum_univ_two]
+
+/-- Taking the other consumer's bundle as fixed cancels Bob's external utility term. -/
+theorem own_choice_comparison (h : Fin 2) (x : Fin 2 → Fin 2 → ℝ) (y : Fin 2 → ℝ) :
+    utility h (Function.update x h y) ≤ utility h x ↔ ownUtility y ≤ ownUtility (x h) := by
+  fin_cases h <;> simp [utility]
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Boundary-inclusive logarithmic planning
+
+The one-dimensional maximization used twice in Kreps I, Problem 15.11(a), p. 385.
+Clipping the unconstrained optimum records all boundary cases exactly.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+/-- Allocate four units between two agents with logarithmic welfare weights `A` and `B`. -/
+noncomputable def logPlanner (A B : ℝ) : ℝ := max 0 (min 4 ((5 * A - B) / (A + B)))
+
+/-- Every clipped planner coordinate belongs to the closed resource interval. -/
+theorem logPlanner_bounds (A B : ℝ) : logPlanner A B ∈ Set.Icc (0 : ℝ) 4 := by
+  exact ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
+
+/-- The planner's gradient points outside the interval at a boundary and vanishes inside. -/
+theorem logPlanner_support {A B s : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hAB : 0 < A + B) (hs : s ∈ Set.Icc (0 : ℝ) 4) :
+    (A / (logPlanner A B + 1) - B / (5 - logPlanner A B)) *
+      (s - logPlanner A B) ≤ 0 := by
+  let t := (5 * A - B) / (A + B)
+  have ht : t * (A + B) = 5 * A - B := div_mul_cancel₀ _ hAB.ne'
+  by_cases hlo : t ≤ 0
+  · have he : logPlanner A B = 0 := max_eq_left ((min_le_right _ _).trans hlo)
+    rw [he]
+    have hh : 5 * A ≤ B := by nlinarith [mul_nonpos_of_nonpos_of_nonneg hlo hAB.le]
+    exact mul_nonpos_of_nonpos_of_nonneg (by norm_num; linarith) (by linarith [hs.1])
+  by_cases hhi : 4 ≤ t
+  · have he : logPlanner A B = 4 := by
+      unfold logPlanner
+      rw [min_eq_left hhi, max_eq_right (by norm_num)]
+    rw [he]
+    have hh : 5 * B ≤ A := by nlinarith
+    exact mul_nonpos_of_nonneg_of_nonpos (by norm_num; linarith) (by linarith [hs.2])
+  · have ht0 : 0 < t := lt_of_not_ge hlo
+    have ht4 : t < 4 := lt_of_not_ge hhi
+    have he : logPlanner A B = t := by
+      unfold logPlanner
+      rw [min_eq_right ht4.le, max_eq_right ht0.le]
+    rw [he]
+    have hg : A / (t + 1) - B / (5 - t) = 0 := by
+      have h1 : t + 1 ≠ 0 := by linarith
+      have h2 : 5 - t ≠ 0 := by linarith
+      field_simp
+      nlinarith
+    rw [hg, zero_mul]
+
+/-- Every feasible coordinate has no higher logarithmic weighted welfare. -/
+theorem logPlanner_max {A B s : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hAB : 0 < A + B) (hs : s ∈ Set.Icc (0 : ℝ) 4) :
+    A * Real.log (s + 1) + B * Real.log (5 - s) ≤
+      A * Real.log (logPlanner A B + 1) + B * Real.log (5 - logPlanner A B) := by
+  have ht := logPlanner_bounds A B
+  have hh := weighted_log_support (I := Fin 2) ![A, B]
+    ![logPlanner A B + 1, 5 - logPlanner A B] ![s + 1, 5 - s]
+    (by intro i; fin_cases i <;>
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> assumption)
+    (by intro i; fin_cases i <;> simp <;> linarith [ht.1, ht.2])
+    (by intro i; fin_cases i <;> simp <;> linarith [hs.1, hs.2])
+    (by
+      simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+      nlinarith [logPlanner_support hA hB hAB hs])
+  simpa [Fin.sum_univ_two] using hh
+
+/-- The optimum is unique, including when exactly one welfare weight is zero. -/
+theorem logPlanner_strict {A B s : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hAB : 0 < A + B) (hs : s ∈ Set.Icc (0 : ℝ) 4) (hne : s ≠ logPlanner A B) :
+    A * Real.log (s + 1) + B * Real.log (5 - s) <
+      A * Real.log (logPlanner A B + 1) + B * Real.log (5 - logPlanner A B) := by
+  have ht := logPlanner_bounds A B
+  have hh := weighted_log_support_strict (I := Fin 2) ![A, B]
+    ![logPlanner A B + 1, 5 - logPlanner A B] ![s + 1, 5 - s]
+    (by intro i; fin_cases i <;>
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> assumption)
+    (by intro i; fin_cases i <;> simp <;> linarith [ht.1, ht.2])
+    (by intro i; fin_cases i <;> simp <;> linarith [hs.1, hs.2])
+    (by
+      simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+      nlinarith [logPlanner_support hA hB hAB hs])
+    (by
+      by_cases hp : 0 < A
+      · exact ⟨0, hp, by simpa using hne⟩
+      · refine ⟨1, (show 0 < B by linarith), ?_⟩
+        simpa using hne)
+  simpa [Fin.sum_univ_two] using hh
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Supporting welfare weights
+
+Selected proofs adapted from Chapter 8 ParetoSeparation, itself attributed to MWG
+Chapter 16 at commit 1d3b13b. Chapter 8 source revision:
+`5fcb2da8a5aa77fa9ddbe703e49a407ff5e3c55d`. Used for Problem 15.11, p. 385.
+-/
+
+namespace Kreps.EfficiencyAndCore.UtilitySeparation
+
+variable {ι : Type*} [Fintype ι]
+
+/-- **Section 16.E** (MWG, p. 559). The Pareto frontier `UP`: the points of `U` not weakly
+dominated, with a strict improvement, by another point of `U`. -/
+def paretoFrontier (U : Set (ι → ℝ)) : Set (ι → ℝ) :=
+  {v | v ∈ U ∧ ¬ ∃ v' ∈ U, (∀ i, v i ≤ v' i) ∧ ∃ i, v i < v' i}
+
+/-- **Proposition 16.E.2** (MWG, p. 560), first part. If `u*` maximizes `λ·u` on `U` for some
+`λ ≫ 0`, then `u* ∈ UP`. -/
+theorem proposition_16_E_2_i {U : Set (ι → ℝ)} {lam us : ι → ℝ} (hlam : ∀ i, 0 < lam i)
+    (hus : us ∈ U) (hmax : ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * us i) :
+    us ∈ paretoFrontier U := by
+  refine ⟨hus, ?_⟩
+  rintro ⟨v, hv, hle, i, hlt⟩
+  have := Finset.sum_lt_sum (fun k _ => mul_le_mul_of_nonneg_left (hle k) (hlam k).le)
+    ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left hlt (hlam i)⟩
+  linarith [hmax v hv]
+
+/-- A continuous linear functional on `ℝ^I` is a weighted sum of the coordinates. -/
+theorem strongDual_apply_eq_sum [DecidableEq ι] (f : StrongDual ℝ (ι → ℝ)) (v : ι → ℝ) :
+    f v = ∑ i, f (Pi.single i 1) * v i := by
+  conv_lhs => rw [show v = ∑ i, v i • (Pi.single i 1 : ι → ℝ) by
+    funext k; simp [Finset.sum_apply, Pi.single_apply]]
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul, smul_eq_mul, mul_comm]
+
+/-- A feasible utility vector with no strict improvement for every household admits
+nonnegative nonzero supporting weights. Adapted from MWG Proposition 16.E.2's proof. -/
+theorem weak_frontier_support {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ U)
+    (hweak : ¬∃ v ∈ U, ∀ i, ub i < v i) :
+    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
+      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+  classical
+  set O : Set (ι → ℝ) := {v | ∀ i, ub i < v i} with hO
+  have hOopen : IsOpen O := by
+    have : O = ⋂ i, {v : ι → ℝ | ub i < v i} := by ext v; simp [hO]
+    rw [this]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
+  have hOconv : Convex ℝ O := by
+    intro x hx y hy a b ha hb hab i
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := hx i; have h2 := hy i
+    have : ub i = a * ub i + b * ub i := by rw [← add_mul, hab, one_mul]
+    rcases ha.lt_or_eq with ha' | ha'
+    · nlinarith [mul_lt_mul_of_pos_left h1 ha', mul_le_mul_of_nonneg_left h2.le hb]
+    · subst ha'
+      have hb1 : b = 1 := by linarith
+      subst hb1
+      simpa using h2
+  have hdisj : Disjoint O U := by
+    rw [Set.disjoint_left]
+    intro v hvO hvU
+    exact hweak ⟨v, hvU, hvO⟩
+  obtain ⟨f, s, hfO, hfU⟩ := geometric_hahn_banach_open hOconv hOopen hU hdisj
+  set lam : ι → ℝ := fun i => -f (Pi.single i 1) with hlam
+  have hf : ∀ v, f v = -∑ i, lam i * v i := fun v => by
+    rw [strongDual_apply_eq_sum]
+    simp [hlam, Finset.sum_neg_distrib]
+  -- `λ·v ≤ -s` on `U` and `λ·ū ≥ -s`
+  have hU' : ∀ v ∈ U, ∑ i, lam i * v i ≤ -s := fun v hv => by
+    have := hfU v hv
+    rw [hf] at this
+    linarith
+  have hub' : -s ≤ ∑ i, lam i * ub i := by
+    by_contra hlt
+    push Not at hlt
+    set S := ∑ i, |lam i| with hS
+    have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => abs_nonneg _
+    set ε := (-s - ∑ i, lam i * ub i) / (S + 1) with hε
+    have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
+    have hmem : (fun i => ub i + ε) ∈ O := fun i => by simp; linarith
+    have h1 := hfO _ hmem
+    rw [hf] at h1
+    have h2 : ∑ i, lam i * (ub i + ε) ≤ ∑ i, lam i * ub i + ε * S := by
+      rw [hS, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_le_sum fun i _ => ?_
+      have := le_abs_self (lam i)
+      nlinarith
+    have h3 : ε * S < -s - ∑ i, lam i * ub i := by
+      rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
+      nlinarith
+    linarith
+  refine ⟨lam, fun i => ?_, ?_, fun v hv => (hU' v hv).trans hub'⟩
+  · by_contra hneg
+    push Not at hneg
+    have hmem := hdown ub hub (ub - (Pi.single i 1 : ι → ℝ)) (fun k => by
+      by_cases hk : k = i
+      · subst hk; simp
+      · simp [hk])
+    have := hU' _ hmem
+    have hcalc : ∑ k, lam k * (ub - (Pi.single i 1 : ι → ℝ)) k = ∑ k, lam k * ub k - lam i := by
+      simp [mul_sub, Finset.sum_sub_distrib, Pi.single_apply]
+    rw [hcalc] at this
+    linarith
+  · intro h0
+    have := hfU ub hub
+    have h2 := hfO (fun i => ub i + 1) (fun i => by simp)
+    rw [hf] at this h2
+    simp [h0] at this h2
+    linarith
+
+/-- **Proposition 16.E.2** (MWG, p. 560), supporting weights for every Pareto frontier point. -/
+theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ paretoFrontier U) :
+    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
+      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+  apply weak_frontier_support hU hdown hub.1
+  rintro ⟨v, hv, hstrict⟩
+  exact hub.2 ⟨v, hv, fun i => (hstrict i).le, Classical.arbitrary ι, hstrict _⟩
+
+end Kreps.EfficiencyAndCore.UtilitySeparation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The complete efficient set of the logarithmic externality economy
+
+Kreps I, Problem 15.11(a), p. 385. Welfare weights include both endpoints. The supporting
+weights argument adapts Chapter 8 Proposition 8.10; clipped rational formulas give allocations.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+open scoped BigOperators
+
+/-- Full allocation feasibility in the literal two-person exchange economy. -/
+def feasibleSet : Set (Fin 2 → Fin 2 → ℝ) :=
+  {x | FeasiblePlan economy (x, Empty.elim)}
+
+/-- Pareto efficiency evaluates each person's entire-allocation utility. -/
+def Efficient (x : Fin 2 → Fin 2 → ℝ) : Prop :=
+  x ∈ feasibleSet ∧ ∀ y ∈ feasibleSet,
+    ¬ ((∀ h, utility h x ≤ utility h y) ∧ ∃ h, utility h x < utility h y)
+
+/-- The exchange resource set is convex, including possible disposal. -/
+theorem feasible_convex : Convex ℝ feasibleSet := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨⟨?_, fun f => nomatch f⟩, ?_⟩
+  · intro h i
+    exact add_nonneg (mul_nonneg ha (hx.1.1 h i)) (mul_nonneg hb (hy.1.1 h i))
+  · intro i
+    have hxi := hx.2 i
+    have hyi := hy.2 i
+    fin_cases i <;> simp [economy, Fin.sum_univ_two] at hxi hyi ⊢ <;>
+      nlinarith [mul_le_mul_of_nonneg_left hxi ha, mul_le_mul_of_nonneg_left hyi hb]
+
+/-- Concavity of `log(1+x)` on the nonnegative half-line, in scalar coordinates. -/
+theorem log_mix {x y a b : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    a * Real.log (x + 1) + b * Real.log (y + 1) ≤ Real.log (a * x + b * y + 1) := by
+  have hh := strictConcaveOn_log_Ioi.concaveOn.2
+    (show 0 < x + 1 by linarith) (show 0 < y + 1 by linarith) ha hb hab
+  have he : a * (x + 1) + b * (y + 1) = a * x + b * y + 1 := by nlinarith
+  simpa only [smul_eq_mul, he] using hh
+
+/-- Both literal utilities are concave on the full feasible set. -/
+theorem utility_concave (h : Fin 2) : ConcaveOn ℝ feasibleSet (utility h) := by
+  refine ⟨feasible_convex, ?_⟩
+  intro x hx y hy a b ha hb hab
+  have h00 := log_mix (hx.1.1 0 0) (hy.1.1 0 0) ha hb hab
+  have h01 := log_mix (hx.1.1 0 1) (hy.1.1 0 1) ha hb hab
+  have h10 := log_mix (hx.1.1 1 0) (hy.1.1 1 0) ha hb hab
+  have h11 := log_mix (hx.1.1 1 1) (hy.1.1 1 1) ha hb hab
+  fin_cases h <;> simp [utility, ownUtility] <;> nlinarith
+
+/-- Every efficient allocation admits nonnegative nonzero supporting welfare weights.
+This is the Chapter 8 supporting-weights proof specialized to the literal externalities. -/
+theorem efficient_weights {x : Fin 2 → Fin 2 → ℝ} (hx : Efficient x) :
+    ∃ w : Fin 2 → ℝ, (∀ h, 0 ≤ w h) ∧ w ≠ 0 ∧
+      ∀ y ∈ feasibleSet, ∑ h, w h * utility h y ≤ ∑ h, w h * utility h x := by
+  let U : Set (Fin 2 → ℝ) := {v | ∃ y ∈ feasibleSet, ∀ h, v h ≤ utility h y}
+  have hU : Convex ℝ U := by
+    rintro v ⟨y, hy, hv⟩ w ⟨z, hz, hw⟩ a b ha hb hab
+    refine ⟨a • y + b • z, feasible_convex hy hz ha hb hab, fun i => ?_⟩
+    exact (add_le_add (mul_le_mul_of_nonneg_left (hv i) ha)
+      (mul_le_mul_of_nonneg_left (hw i) hb)).trans ((utility_concave i).2 hy hz ha hb hab)
+  have hfront : (fun h => utility h x) ∈ UtilitySeparation.paretoFrontier U := by
+    refine ⟨⟨x, hx.1, fun _ => le_rfl⟩, ?_⟩
+    rintro ⟨v, ⟨y, hy, hv⟩, hw, h, hh⟩
+    exact hx.2 y hy ⟨fun i => (hw i).trans (hv i), h, hh.trans_le (hv h)⟩
+  obtain ⟨w, hw, hne, hmax⟩ := UtilitySeparation.proposition_16_E_2_ii hU
+    (by rintro v ⟨y, hy, hv⟩ z hz; exact ⟨y, hy, fun i => (hz i).trans (hv i)⟩) hfront
+  exact ⟨w, hw, hne, fun y hy => hmax _ ⟨y, hy, fun _ => le_rfl⟩⟩
+
+/-- Alice's two planner coordinates, including every zero-weight boundary case. -/
+noncomputable def plannerAllocation (A B : ℝ) : Fin 2 → Fin 2 → ℝ :=
+  splitAllocation (logPlanner (A + B / 2) B) (logPlanner A B)
+
+/-- The two-person planner formula is always physically feasible. -/
+theorem planner_feasible (A B : ℝ) : plannerAllocation A B ∈ feasibleSet :=
+  split_feasible (logPlanner_bounds _ _) (logPlanner_bounds _ _)
+
+/-- A feasible allocation's first consumer coordinates belong to the Edgeworth box. -/
+theorem feasible_alice_bounds {x : Fin 2 → Fin 2 → ℝ} (hx : x ∈ feasibleSet) :
+    x 0 0 ∈ Set.Icc (0 : ℝ) 4 ∧ x 0 1 ∈ Set.Icc (0 : ℝ) 4 := by
+  have h0 := hx.2 0
+  have h1 := hx.2 1
+  norm_num [economy, Fin.sum_univ_two] at h0 h1
+  exact ⟨⟨hx.1.1 0 0, by linarith [hx.1.1 1 0]⟩,
+    ⟨hx.1.1 0 1, by linarith [hx.1.1 1 1]⟩⟩
+
+/-- Filling Bob's unused resources weakly raises his utility and leaves Alice unchanged. -/
+theorem fill_disposal {x : Fin 2 → Fin 2 → ℝ} (hx : x ∈ feasibleSet) (h : Fin 2) :
+    utility h x ≤ utility h (splitAllocation (x 0 0) (x 0 1)) := by
+  have h0 := hx.2 0
+  have h1 := hx.2 1
+  norm_num [economy, Fin.sum_univ_two] at h0 h1
+  have hl0 := Real.log_le_log (show 0 < x 1 0 + 1 by linarith [hx.1.1 1 0])
+    (show x 1 0 + 1 ≤ 4 - x 0 0 + 1 by linarith)
+  have hl1 := Real.log_le_log (show 0 < x 1 1 + 1 by linarith [hx.1.1 1 1])
+    (show x 1 1 + 1 ≤ 4 - x 0 1 + 1 by linarith)
+  fin_cases h <;> simp [utility, ownUtility, splitAllocation]
+  linarith
+
+/-- Welfare on a split allocation separates into the two scalar planning problems. -/
+theorem split_welfare (A B a b : ℝ) :
+    A * utility 0 (splitAllocation a b) + B * utility 1 (splitAllocation a b) =
+      ((A + B / 2) * Real.log (a + 1) + B * Real.log (5 - a)) +
+        (A * Real.log (b + 1) + B * Real.log (5 - b)) := by
+  have ha : 4 - a + 1 = 5 - a := by ring
+  have hb : 4 - b + 1 = 5 - b := by ring
+  simp [utility, ownUtility, splitAllocation, ha, hb]
+  ring
+
+/-- The clipped planner maximizes every nonnegative nonzero weighted welfare sum. -/
+theorem planner_max {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B)
+    {x : Fin 2 → Fin 2 → ℝ} (hx : x ∈ feasibleSet) :
+    A * utility 0 x + B * utility 1 x ≤
+      A * utility 0 (plannerAllocation A B) + B * utility 1 (plannerAllocation A B) := by
+  have hs := feasible_alice_bounds hx
+  have h0 := logPlanner_max (show 0 ≤ A + B / 2 by positivity) hB
+    (show 0 < (A + B / 2) + B by linarith) hs.1
+  have h1 := logPlanner_max hA hB hAB hs.2
+  calc
+    _ ≤ A * utility 0 (splitAllocation (x 0 0) (x 0 1)) +
+        B * utility 1 (splitAllocation (x 0 0) (x 0 1)) :=
+      add_le_add (mul_le_mul_of_nonneg_left (fill_disposal hx 0) hA)
+        (mul_le_mul_of_nonneg_left (fill_disposal hx 1) hB)
+    _ ≤ _ := by rw [split_welfare]; unfold plannerAllocation; rw [split_welfare]; linarith
+
+/-- Changing either of Alice's planner coordinates strictly lowers weighted welfare. -/
+theorem planner_strict_alice {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B)
+    {x : Fin 2 → Fin 2 → ℝ} (hx : x ∈ feasibleSet)
+    (hne : x 0 0 ≠ logPlanner (A + B / 2) B ∨ x 0 1 ≠ logPlanner A B) :
+    A * utility 0 x + B * utility 1 x <
+      A * utility 0 (plannerAllocation A B) + B * utility 1 (plannerAllocation A B) := by
+  have hs := feasible_alice_bounds hx
+  have hAp : 0 ≤ A + B / 2 := by positivity
+  have hApB : 0 < (A + B / 2) + B := by linarith
+  have h0 := logPlanner_max hAp hB hApB hs.1
+  have h1 := logPlanner_max hA hB hAB hs.2
+  have hf := add_le_add (mul_le_mul_of_nonneg_left (fill_disposal hx 0) hA)
+    (mul_le_mul_of_nonneg_left (fill_disposal hx 1) hB)
+  rw [split_welfare] at hf
+  unfold plannerAllocation
+  rw [split_welfare]
+  rcases hne with hn | hn
+  · have hh := logPlanner_strict hAp hB hApB hs.1 hn
+    linarith
+  · have hh := logPlanner_strict hA hB hAB hs.2 hn
+    linarith
+
+/-- The planner is the unique maximizer even at zero welfare weights. -/
+theorem planner_unique {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B)
+    {x : Fin 2 → Fin 2 → ℝ} (hx : x ∈ feasibleSet)
+    (hmax : A * utility 0 (plannerAllocation A B) + B * utility 1 (plannerAllocation A B) ≤
+      A * utility 0 x + B * utility 1 x) : x = plannerAllocation A B := by
+  have he0 : x 0 0 = logPlanner (A + B / 2) B := by
+    by_contra hn
+    exact (not_lt_of_ge hmax) (planner_strict_alice hA hB hAB hx (Or.inl hn))
+  have he1 : x 0 1 = logPlanner A B := by
+    by_contra hn
+    exact (not_lt_of_ge hmax) (planner_strict_alice hA hB hAB hx (Or.inr hn))
+  have hc0 := hx.2 0
+  have hc1 := hx.2 1
+  norm_num [economy, Fin.sum_univ_two] at hc0 hc1
+  have hu0 : utility 0 x = utility 0 (plannerAllocation A B) := by
+    simp [utility, ownUtility, plannerAllocation, splitAllocation, he0, he1]
+  have h10 : x 1 0 = 4 - x 0 0 ∧ x 1 1 = 4 - x 0 1 := by
+    by_cases hBp : 0 < B
+    · have hutil : utility 1 (plannerAllocation A B) ≤ utility 1 x := by
+        rw [hu0] at hmax
+        nlinarith
+      have hlog0 := Real.log_le_log (show 0 < x 1 0 + 1 by linarith [hx.1.1 1 0])
+        (show x 1 0 + 1 ≤ 4 - x 0 0 + 1 by linarith)
+      have hlog1 := Real.log_le_log (show 0 < x 1 1 + 1 by linarith [hx.1.1 1 1])
+        (show x 1 1 + 1 ≤ 4 - x 0 1 + 1 by linarith)
+      have hs : utility 1 (plannerAllocation A B) =
+          utility 1 (splitAllocation (x 0 0) (x 0 1)) := by rw [he0, he1]; rfl
+      rw [hs] at hutil
+      simp only [utility, ownUtility, splitAllocation, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val_one, ite_true] at hutil
+      constructor
+      · by_contra hn
+        have hh := Real.log_lt_log (show 0 < x 1 0 + 1 by linarith [hx.1.1 1 0])
+          (show x 1 0 + 1 < 4 - x 0 0 + 1 by
+            rcases lt_or_eq_of_le (show x 1 0 ≤ 4 - x 0 0 by linarith) with hl | he
+            · linarith
+            · exact False.elim (hn he))
+        linarith
+      · by_contra hn
+        have hh := Real.log_lt_log (show 0 < x 1 1 + 1 by linarith [hx.1.1 1 1])
+          (show x 1 1 + 1 < 4 - x 0 1 + 1 by
+            rcases lt_or_eq_of_le (show x 1 1 ≤ 4 - x 0 1 by linarith) with hl | he
+            · linarith
+            · exact False.elim (hn he))
+        linarith
+    · have hB0 : B = 0 := by linarith
+      have hApos : 0 < A := by linarith
+      have hp : logPlanner A 0 = 4 := by
+        simp only [logPlanner, add_zero, sub_zero]
+        rw [mul_div_cancel_right₀ _ hApos.ne']
+        norm_num
+      rw [hB0, zero_div, add_zero, hp] at he0
+      rw [hB0, hp] at he1
+      constructor <;> linarith [hx.1.1 1 0, hx.1.1 1 1]
+  funext h i
+  fin_cases h <;> fin_cases i <;> simp [plannerAllocation, splitAllocation, ← he0, ← he1,
+    h10.1, h10.2]
+
+/-- Every member of the clipped planner family is efficient, including its endpoint cases. -/
+theorem planner_efficient {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B) :
+    Efficient (plannerAllocation A B) := by
+  refine ⟨planner_feasible A B, ?_⟩
+  rintro y hy ⟨hw, h, hh⟩
+  have he := planner_unique hA hB hAB hy
+    (add_le_add (mul_le_mul_of_nonneg_left (hw 0) hA)
+      (mul_le_mul_of_nonneg_left (hw 1) hB))
+  rw [he] at hh
+  exact lt_irrefl _ hh
+
+/-- **Problem 15.11(a):** the entire efficient set, in exact boundary-inclusive formulas. -/
+theorem problem_15_11a (x : Fin 2 → Fin 2 → ℝ) :
+    Efficient x ↔ ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A + B ∧ x = plannerAllocation A B := by
+  constructor
+  · intro hx
+    obtain ⟨w, hw, hne, hmax⟩ := efficient_weights hx
+    have hpos : 0 < w 0 + w 1 := by
+      by_contra hn
+      apply hne
+      funext i
+      fin_cases i <;> simp <;> linarith [hw 0, hw 1]
+    refine ⟨w 0, w 1, hw 0, hw 1, hpos, planner_unique (hw 0) (hw 1) hpos hx.1 ?_⟩
+    simpa [Fin.sum_univ_two] using hmax _ (planner_feasible (w 0) (w 1))
+  · rintro ⟨A, B, hA, hB, hAB, rfl⟩
+    exact planner_efficient hA hB hAB
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Exact Lindahl prices for the logarithmic example
+
+Kreps I, Problem 15.11(c), p. 385. The normalization is `p₁ = 1`; the only nonzero
+externality transfer is Alice to Bob for Alice's first good. All constants are exact.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+/-- The positive root of the equilibrium budget equation `12α² - 10α - 7 = 0`. -/
+noncomputable def lindahlWeight : ℝ := (5 + Real.sqrt 109) / 12
+
+/-- Alice's first-good allocation in the interior planner family. -/
+noncomputable def plannerA (α : ℝ) : ℝ := (10 * α + 3) / (2 * α + 3)
+
+/-- Alice's second-good allocation in the interior planner family. -/
+noncomputable def plannerB (α : ℝ) : ℝ := (5 * α - 1) / (α + 1)
+
+/-- The relative ordinary price of good two. -/
+noncomputable def relativePrice (α : ℝ) : ℝ := 2 * (α + 1) / (2 * α + 3)
+
+/-- The subsidy paid by Bob to Alice per unit of Alice's first good. -/
+noncomputable def subsidy (α : ℝ) : ℝ := -1 / (2 * α + 1)
+
+/-- Exact root and bounds, placing the equilibrium strictly inside all consumption boundaries. -/
+theorem lindahlWeight_facts :
+    1 < lindahlWeight ∧ lindahlWeight < 4 / 3 ∧
+      12 * lindahlWeight ^ 2 - 10 * lindahlWeight - 7 = 0 := by
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 109 by norm_num)
+  have hp := Real.sqrt_nonneg (109 : ℝ)
+  dsimp [lindahlWeight]
+  constructor
+  · nlinarith
+  constructor <;> nlinarith
+
+/-- The interior formulas lie in the two-good Edgeworth box at the equilibrium weight. -/
+theorem lindahl_allocation_bounds :
+    plannerA lindahlWeight ∈ Set.Ioo (0 : ℝ) 4 ∧
+      plannerB lindahlWeight ∈ Set.Ioo (0 : ℝ) 4 := by
+  obtain ⟨hl, hh, _⟩ := lindahlWeight_facts
+  have hD : 0 < 2 * lindahlWeight + 3 := by linarith
+  have hE : 0 < lindahlWeight + 1 := by linarith
+  refine ⟨⟨div_pos (by linarith) hD, ?_⟩, ⟨div_pos (by linarith) hE, ?_⟩⟩
+  · change (10 * lindahlWeight + 3) / (2 * lindahlWeight + 3) < 4
+    rw [div_lt_iff₀ hD]
+    linarith
+  · change (5 * lindahlWeight - 1) / (lindahlWeight + 1) < 4
+    rw [div_lt_iff₀ hE]
+    linarith
+
+/-- Rational identities for both consumers' marginal utilities at an interior planner point. -/
+theorem marginal_identities {α : ℝ} (hα : 0 < α) :
+    (1 / (plannerA α + 1) = ((2 * α + 3) / (12 * α)) * (1 + subsidy α)) ∧
+    (1 / (plannerB α + 1) = ((2 * α + 3) / (12 * α)) * relativePrice α) ∧
+    (1 / (5 - plannerA α) = (2 * α + 3) / 12) ∧
+    (1 / (5 - plannerB α) = ((2 * α + 3) / 12) * relativePrice α) ∧
+    ((1 / 2) / (plannerA α + 1) = ((2 * α + 3) / 12) * (-subsidy α)) := by
+  have h1 : α + 1 ≠ 0 := by positivity
+  have h2 : 2 * α + 1 ≠ 0 := by positivity
+  have h3 : 2 * α + 3 ≠ 0 := by positivity
+  dsimp [plannerA, plannerB, relativePrice, subsidy]
+  constructor
+  · field_simp [hα.ne']; ring
+  constructor
+  · field_simp [hα.ne']
+    field_simp
+    have he : α * 5 - 1 + (α + 1) = α * 6 := by ring
+    rw [he]
+    field_simp
+    norm_num
+  constructor
+  · field_simp [hα.ne']; ring
+  constructor <;> field_simp [hα.ne'] <;> ring
+
+/-- At the exact algebraic weight both consumers' Lindahl budgets bind. -/
+theorem lindahl_budgets :
+    (1 + subsidy lindahlWeight) * plannerA lindahlWeight +
+      relativePrice lindahlWeight * plannerB lindahlWeight = 4 := by
+  obtain ⟨hl, _, he⟩ := lindahlWeight_facts
+  have h2 : 2 * lindahlWeight + 1 ≠ 0 := by positivity
+  have h3 : 2 * lindahlWeight + 3 ≠ 0 := by positivity
+  have h1 : lindahlWeight + 1 ≠ 0 := by positivity
+  dsimp [subsidy, plannerA, plannerB, relativePrice]
+  field_simp
+  nlinarith
+
+/-- **Problem 15.11(c):** an exact full-plan Lindahl equilibrium for the literal economy. -/
+theorem problem_15_11c_lindahl :
+    LindahlEquilibrium economy planUtility ![1, relativePrice lindahlWeight] Empty.elim
+      (transfers (subsidy lindahlWeight))
+      (splitAllocation (plannerA lindahlWeight) (plannerB lindahlWeight), Empty.elim) := by
+  let α := lindahlWeight
+  let a := plannerA α
+  let b := plannerB α
+  let p := relativePrice α
+  let r := subsidy α
+  have hα : 0 < α := lt_trans zero_lt_one lindahlWeight_facts.1
+  have ha := lindahl_allocation_bounds.1
+  have hb := lindahl_allocation_bounds.2
+  have ha0 : 0 < a := ha.1
+  have ha4 : a < 4 := ha.2
+  have hb0 : 0 < b := hb.1
+  have hb4 : b < 4 := hb.2
+  have hbudget : (1 + r) * a + p * b = 4 := lindahl_budgets
+  obtain ⟨hA0, hA1, hB0, hB1, hBA⟩ := marginal_identities hα
+  have hLamA : 0 < (2 * α + 3) / (12 * α) := div_pos (by positivity) (by positivity)
+  have hLamB : 0 < (2 * α + 3) / 12 := div_pos (by positivity) (by norm_num)
+  refine ⟨split_feasible ⟨ha.1.le, ha.2.le⟩ ⟨hb.1.le, hb.2.le⟩, ?_, ?_,
+    fun f => nomatch f⟩
+  · intro h
+    fin_cases h
+    · change lindahlBalance economy ![1, p] Empty.elim (transfers r) 0
+        (splitAllocation a b, Empty.elim) ≤ 0
+      rw [alice_balance]
+      change (1 + r) * a + p * b - 4 ≤ 0
+      linarith
+    · change lindahlBalance economy ![1, p] Empty.elim (transfers r) 1
+        (splitAllocation a b, Empty.elim) ≤ 0
+      rw [bob_balance]
+      change (4 - a) + p * (4 - b) - 4 * p - r * a ≤ 0
+      nlinarith
+  · intro h w hw hwbudget
+    have hwm : ∀ h i, 0 ≤ w.1 h i := hw.1
+    fin_cases h
+    · change lindahlBalance economy ![1, p] Empty.elim (transfers r) 0 w ≤ 0 at hwbudget
+      rw [alice_balance] at hwbudget
+      have hlin : (1 / (a + 1)) * ((w.1 0 0 + 1) - (a + 1)) +
+          (1 / (b + 1)) * ((w.1 0 1 + 1) - (b + 1)) ≤ 0 := by
+        rw [hA0, hA1]
+        have hh := mul_nonpos_of_nonneg_of_nonpos hLamA.le hwbudget
+        have hbc := congrArg (fun z : ℝ => ((2 * α + 3) / (12 * α)) * z) hbudget
+        change ((2 * α + 3) / (12 * α)) * (1 + r) * _ +
+          ((2 * α + 3) / (12 * α)) * p * _ ≤ 0
+        nlinarith
+      have hs := weighted_log_support (I := Fin 2) ![1, 1] ![a + 1, b + 1]
+        ![w.1 0 0 + 1, w.1 0 1 + 1]
+        (by intro i; fin_cases i <;> norm_num)
+        (by intro i; fin_cases i <;> simp
+            <;> linarith [ha0, hb0])
+        (by intro i; fin_cases i <;> simp
+            <;> linarith [hwm 0 0, hwm 0 1])
+        (by simpa [Fin.sum_univ_two] using hlin)
+      simpa [planUtility, utility, ownUtility, splitAllocation, Fin.sum_univ_two, a, b, α] using hs
+    · change lindahlBalance economy ![1, p] Empty.elim (transfers r) 1 w ≤ 0 at hwbudget
+      rw [bob_balance] at hwbudget
+      have hlin : (1 / (5 - a)) * ((w.1 1 0 + 1) - (5 - a)) +
+          (1 / (5 - b)) * ((w.1 1 1 + 1) - (5 - b)) +
+          ((1 / 2) / (a + 1)) * ((w.1 0 0 + 1) - (a + 1)) ≤ 0 := by
+        rw [hB0, hB1, hBA]
+        have hh := mul_nonpos_of_nonneg_of_nonpos hLamB.le hwbudget
+        have hbc := congrArg (fun z : ℝ => ((2 * α + 3) / 12) * z) hbudget
+        change ((2 * α + 3) / 12) * _ + ((2 * α + 3) / 12) * p * _ +
+          ((2 * α + 3) / 12) * (-r) * _ ≤ 0
+        nlinarith
+      have hs := weighted_log_support (I := Fin 3) ![1, 1, 1 / 2]
+        ![5 - a, 5 - b, a + 1] ![w.1 1 0 + 1, w.1 1 1 + 1, w.1 0 0 + 1]
+        (by intro i; fin_cases i <;> norm_num)
+        (by intro i; fin_cases i <;> simp <;> linarith [ha0, ha4, hb4])
+        (by intro i; fin_cases i <;> simp <;> linarith [hwm 0 0, hwm 1 0, hwm 1 1])
+        (by simpa [Fin.sum_univ_three] using hlin)
+      have he1 : 4 - a + 1 = 5 - a := by ring
+      have he2 : 4 - b + 1 = 5 - b := by ring
+      simpa [planUtility, utility, ownUtility, splitAllocation, Fin.sum_univ_three,
+        ← he1, ← he2, a, b, α] using hs
+
+/-- The exact Lindahl allocation is a member of the complete efficient planner family. -/
+theorem lindahl_planner :
+    splitAllocation (plannerA lindahlWeight) (plannerB lindahlWeight) =
+      plannerAllocation lindahlWeight 1 := by
+  have ha := lindahl_allocation_bounds.1
+  have hb := lindahl_allocation_bounds.2
+  have hα : 0 < lindahlWeight := lt_trans zero_lt_one lindahlWeight_facts.1
+  have h1 : lindahlWeight + 1 ≠ 0 := by positivity
+  have h2 : 2 * lindahlWeight + 3 ≠ 0 := by positivity
+  have h3 : lindahlWeight + 1 / 2 + 1 ≠ 0 := by positivity
+  have he : (5 * (lindahlWeight + 1 / 2) - 1) / (lindahlWeight + 1 / 2 + 1) =
+      plannerA lindahlWeight := by
+    unfold plannerA
+    field_simp
+    ring
+  unfold plannerAllocation logPlanner
+  rw [he, min_eq_right ha.2.le, max_eq_right ha.1.le]
+  change splitAllocation _ (plannerB lindahlWeight) =
+    splitAllocation _ (max 0 (min 4 (plannerB lindahlWeight)))
+  rw [min_eq_right hb.2.le, max_eq_right hb.1.le]
+
+/-- **Problem 15.11(c):** the exact Lindahl allocation is Pareto efficient. -/
+theorem problem_15_11c_efficient :
+    Efficient (splitAllocation (plannerA lindahlWeight) (plannerB lindahlWeight)) := by
+  rw [lindahl_planner]
+  exact planner_efficient (le_trans zero_le_one lindahlWeight_facts.1.le) zero_le_one
+    (by linarith [lindahlWeight_facts.1])
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Ordinary competitive equilibrium with the literal externality
+
+Kreps I, Problem 15.11(b), p. 385. Each consumer takes the other's bundle as fixed.
+The external utility term therefore cancels in own-consumption comparisons.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- Own logarithmic utility strictly increases when either coordinate increases. -/
+theorem own_increase {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (i : Fin 2) {c : ℝ} (hc : 0 < c) : ownUtility x < ownUtility (x + Pi.single i c) := by
+  have hl := Real.log_lt_log (show 0 < x i + 1 by linarith [hx i])
+    (show x i + 1 < x i + c + 1 by linarith)
+  fin_cases i <;> simpa [ownUtility] using hl
+
+/-- Both own-consumption preferences are locally insatiable even at the boundary. -/
+theorem own_lns : LocallyInsatiableOn (nonnegOrthant 2) ownUtility := by
+  apply locallyInsatiable_of_coordinate 0
+  intro x hx c hc
+  exact own_increase hx 0 hc
+
+/-- Every ordinary equilibrium price is strictly positive. -/
+theorem ordinary_prices_positive {p x} (he : WalrasianEquilibrium economy p x Empty.elim) :
+    ∀ i, 0 < p i := by
+  intro i
+  by_contra hn
+  have hp : p i ≤ 0 := le_of_not_gt hn
+  have hx : x 0 ∈ nonnegOrthant 2 := he.consumption_mem 0
+  have hy : x 0 + Pi.single i 1 ∈ economy.consumption 0 := by
+    intro j
+    exact add_nonneg (hx j) (by by_cases hj : j = i <;> simp [hj])
+  have hb : p ⬝ᵥ (x 0 + Pi.single i 1) ≤ wealth economy p Empty.elim 0 := by
+    simp only [dotProduct_add, dotProduct_single, mul_one]
+    linarith [he.budget 0]
+  exact (not_lt_of_ge (he.consumer_optimal 0 _ hy hb)) (own_increase hx i zero_lt_one)
+
+/-- At any ordinary equilibrium both consumers spend all their endowment wealth. -/
+theorem ordinary_budget_eq {p x} (he : WalrasianEquilibrium economy p x Empty.elim) :
+    ∀ h, p 0 * x h 0 + p 1 * x h 1 = if h = 0 then 4 * p 0 else 4 * p 1 := by
+  intro h
+  have hh := proposition_14_4b (h := h) he own_lns
+  fin_cases h <;> simpa [economy, wealth, dotProduct, Fin.sum_univ_two, mul_comm] using hh
+
+/-- Positive prices and exhausted budgets imply exact physical clearing in both goods. -/
+theorem ordinary_clearing_eq {p x} (he : WalrasianEquilibrium economy p x Empty.elim) :
+    ∀ i, x 0 i + x 1 i = 4 := by
+  have hp := ordinary_prices_positive he
+  have h0 := ordinary_budget_eq he 0
+  have h1 := ordinary_budget_eq he 1
+  have hc0 := he.clearing 0
+  have hc1 := he.clearing 1
+  norm_num [economy, Fin.sum_univ_two] at h0 h1 hc0 hc1
+  intro i
+  fin_cases i
+  · change x 0 0 + x 1 0 = 4
+    have hz : p 0 * (4 - (x 0 0 + x 1 0)) = 0 := by
+      nlinarith [mul_nonneg (hp 0).le (show 0 ≤ 4 - (x 0 0 + x 1 0) by linarith),
+        mul_nonneg (hp 1).le (show 0 ≤ 4 - (x 0 1 + x 1 1) by linarith)]
+    have hh := (mul_eq_zero.mp hz).resolve_left (hp 0).ne'
+    linarith
+  · change x 0 1 + x 1 1 = 4
+    have hz : p 1 * (4 - (x 0 1 + x 1 1)) = 0 := by
+      nlinarith [mul_nonneg (hp 0).le (show 0 ≤ 4 - (x 0 0 + x 1 0) by linarith),
+        mul_nonneg (hp 1).le (show 0 ≤ 4 - (x 0 1 + x 1 1) by linarith)]
+    have hh := (mul_eq_zero.mp hz).resolve_left (hp 1).ne'
+    linarith
+
+/-- A positive scalar derivative produces a strict gain at all sufficiently small positive steps. -/
+theorem positive_derivative_gain {f : ℝ → ℝ} {d : ℝ} (hd : HasDerivAt f d 0) (hp : 0 < d) :
+    ∃ a : ℝ, 0 < a ∧ ∀ t, 0 < t → t < a → f 0 < f t := by
+  have hs := hasDerivAt_iff_tendsto_slope.mp hd
+  have hev : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), 0 < slope f 0 t :=
+    ((hs.mono_left (nhdsWithin_mono 0 fun t (ht : 0 < t) => ht.ne')).eventually
+      (lt_mem_nhds hp))
+  obtain ⟨a, ha, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp hev
+  refine ⟨a, ha, fun t ht hta => ?_⟩
+  have hh := hsub ⟨ht, hta⟩
+  change 0 < slope f 0 t at hh
+  simp only [slope_def_field, sub_zero] at hh
+  have := (div_pos_iff_of_pos_right ht).mp hh
+  linarith
+
+/-- A consumer with positive wealth buys strictly less of the strictly more expensive good.
+The proof uses a feasible small trade, including possible zero consumption of the cheaper good. -/
+theorem expensive_good_less {p x : Fin 2 → ℝ} (hp : ∀ i, 0 < p i)
+    (hx : x ∈ nonnegOrthant 2) (hw : 0 < p ⬝ᵥ x)
+    (ho : ∀ y ∈ nonnegOrthant 2, p ⬝ᵥ y ≤ p ⬝ᵥ x → ownUtility y ≤ ownUtility x)
+    (hprice : p 1 < p 0) : x 0 < x 1 := by
+  by_contra hn
+  have horder : x 1 ≤ x 0 := le_of_not_gt hn
+  have hx0 : 0 < x 0 := by
+    by_contra hnn
+    have he0 : x 0 = 0 := le_antisymm (le_of_not_gt hnn) (hx 0)
+    have he1 : x 1 = 0 := le_antisymm (he0 ▸ horder) (hx 1)
+    simp [dotProduct, Fin.sum_univ_two, he0, he1] at hw
+  let f : ℝ → ℝ := fun t => Real.log (x 0 - p 1 * t + 1) +
+    Real.log (x 1 + p 0 * t + 1)
+  have hd : HasDerivAt f (-p 1 / (x 0 + 1) + p 0 / (x 1 + 1)) 0 := by
+    have h0 := (((hasDerivAt_id (0 : ℝ)).const_mul (p 1)).const_sub (x 0)).add_const 1
+    have h1 := (((hasDerivAt_id (0 : ℝ)).const_mul (p 0)).const_add (x 1)).add_const 1
+    convert! (h0.log (by simp only [id_eq, mul_zero, sub_zero]; linarith [hx 0])).add
+      (h1.log (by simp only [id_eq, mul_zero, add_zero]; linarith [hx 1])) using 1
+    simp
+  have hdpos : 0 < -p 1 / (x 0 + 1) + p 0 / (x 1 + 1) := by
+    have h0 : 0 < x 0 + 1 := by linarith
+    have h1 : 0 < x 1 + 1 := by linarith [hx 1]
+    have hdiv : p 1 / (x 0 + 1) < p 0 / (x 1 + 1) := by
+      rw [div_lt_div_iff₀ h0 h1]
+      nlinarith [hp 1, mul_nonneg (hp 0).le (sub_nonneg.mpr horder)]
+    rw [neg_div]
+    linarith
+  obtain ⟨a, ha, hgain⟩ := positive_derivative_gain hd hdpos
+  let t := min a (x 0 / p 1) / 2
+  have ht : 0 < t := half_pos (lt_min ha (div_pos hx0 (hp 1)))
+  have hta : t < a := (half_lt_self (lt_min ha (div_pos hx0 (hp 1)))).trans_le
+    (min_le_left _ _)
+  have htx : t < x 0 / p 1 := (half_lt_self (lt_min ha (div_pos hx0 (hp 1)))).trans_le
+    (min_le_right _ _)
+  have hym : ![x 0 - p 1 * t, x 1 + p 0 * t] ∈ nonnegOrthant 2 := by
+    intro i
+    have htt := (lt_div_iff₀ (hp 1)).mp htx
+    fin_cases i <;> simp <;> nlinarith [hx 1, mul_pos (hp 0) ht]
+  have hyb : p ⬝ᵥ ![x 0 - p 1 * t, x 1 + p 0 * t] ≤ p ⬝ᵥ x := by
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    nlinarith
+  have hh := ho _ hym hyb
+  have hg := hgain t ht hta
+  simp [ownUtility, f] at hh hg
+  linarith
+
+/-- The same demand comparison after interchanging the commodity labels. -/
+theorem expensive_good_less_swapped {p x : Fin 2 → ℝ} (hp : ∀ i, 0 < p i)
+    (hx : x ∈ nonnegOrthant 2) (hw : 0 < p ⬝ᵥ x)
+    (ho : ∀ y ∈ nonnegOrthant 2, p ⬝ᵥ y ≤ p ⬝ᵥ x → ownUtility y ≤ ownUtility x)
+    (hprice : p 0 < p 1) : x 1 < x 0 := by
+  apply expensive_good_less (p := ![p 1, p 0]) (x := ![x 1, x 0])
+  · intro i; fin_cases i <;> simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> exact hp _
+  · intro i; fin_cases i <;> simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> exact hx _
+  · simpa [dotProduct, Fin.sum_univ_two, add_comm] using hw
+  · intro y hy hb
+    have hym : ![y 1, y 0] ∈ nonnegOrthant 2 := by
+      intro i; fin_cases i <;> simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;> exact hy _
+    have hhb : p ⬝ᵥ ![y 1, y 0] ≤ p ⬝ᵥ x := by
+      simpa [dotProduct, Fin.sum_univ_two, add_comm] using hb
+    simpa [ownUtility, add_comm] using ho _ hym hhb
+  · exact hprice
+
+/-- Market clearing forces the two ordinary commodity prices to coincide. -/
+theorem ordinary_prices_equal {p x} (he : WalrasianEquilibrium economy p x Empty.elim) :
+    p 0 = p 1 := by
+  have hp := ordinary_prices_positive he
+  have hwealth : ∀ h, 0 < p ⬝ᵥ x h := by
+    intro h
+    have hh := ordinary_budget_eq he h
+    fin_cases h
+    · simp only [dotProduct, Fin.sum_univ_two]
+      change 0 < p 0 * x 0 0 + p 1 * x 0 1
+      norm_num at hh
+      rw [hh]
+      exact mul_pos (by norm_num) (hp _)
+    · simp only [dotProduct, Fin.sum_univ_two]
+      change 0 < p 0 * x 1 0 + p 1 * x 1 1
+      norm_num at hh
+      rw [hh]
+      exact mul_pos (by norm_num) (hp _)
+  have ho : ∀ h y, y ∈ nonnegOrthant 2 → p ⬝ᵥ y ≤ p ⬝ᵥ x h →
+      ownUtility y ≤ ownUtility (x h) := by
+    intro h y hy hb
+    exact he.consumer_optimal h y hy (hb.trans (he.budget h))
+  have hc := ordinary_clearing_eq he
+  rcases lt_trichotomy (p 0) (p 1) with hl | heq | hr
+  · have h0 := expensive_good_less_swapped hp (he.consumption_mem 0) (hwealth 0) (ho 0) hl
+    have h1 := expensive_good_less_swapped hp (he.consumption_mem 1) (hwealth 1) (ho 1) hl
+    linarith [hc 0, hc 1]
+  · exact heq
+  · have h0 := expensive_good_less hp (he.consumption_mem 0) (hwealth 0) (ho 0) hr
+    have h1 := expensive_good_less hp (he.consumption_mem 1) (hwealth 1) (ho 1) hr
+    linarith [hc 0, hc 1]
+
+/-- Equal prices and a four-unit budget make the balanced bundle optimal. -/
+theorem balanced_max {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2) (hb : x 0 + x 1 ≤ 4) :
+    ownUtility x ≤ ownUtility ![2, 2] := by
+  have hh := weighted_log_support (I := Fin 2) (fun _ => 1) (fun _ => 3)
+    (fun i => x i + 1) (by intro i; norm_num) (by intro i; norm_num)
+    (by intro i; linarith [hx i]) (by simp only [Fin.sum_univ_two]; linarith)
+  norm_num [ownUtility, Fin.sum_univ_two] at hh ⊢
+  linarith
+
+/-- Every other affordable bundle gives strictly lower own utility at equal prices. -/
+theorem balanced_strict {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2) (hb : x 0 + x 1 ≤ 4)
+    (hne : ∃ i, x i ≠ 2) : ownUtility x < ownUtility ![2, 2] := by
+  obtain ⟨i, hi⟩ := hne
+  have hh := weighted_log_support_strict (I := Fin 2) (fun _ => 1) (fun _ => 3)
+    (fun i => x i + 1) (by intro j; norm_num) (by intro j; norm_num)
+    (by intro j; linarith [hx j]) (by simp only [Fin.sum_univ_two]; linarith)
+    ⟨i, zero_lt_one, by intro he; apply hi; linarith⟩
+  norm_num [ownUtility, Fin.sum_univ_two] at hh ⊢
+  linarith
+
+/-- The unique ordinary allocation gives each consumer two units of each commodity. -/
+theorem ordinary_allocation {p x} (he : WalrasianEquilibrium economy p x Empty.elim) :
+    x = splitAllocation 2 2 := by
+  have hp := ordinary_prices_positive he
+  have hpeq := ordinary_prices_equal he
+  have heach : ∀ h i, x h i = 2 := by
+    intro h i
+    have hb := ordinary_budget_eq he h
+    rw [hpeq] at hb
+    have hsum : x h 0 + x h 1 = 4 := by
+      split_ifs at hb <;> nlinarith [hp 1]
+    have hcandidate : p ⬝ᵥ ![2, 2] ≤ wealth economy p Empty.elim h := by
+      have hb' := he.budget h
+      simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+        at hb' ⊢
+      rw [hpeq] at hb' ⊢
+      have hh := congrArg (fun v : ℝ => p 1 * v) hsum
+      nlinarith
+    have hmax := he.consumer_optimal h ![2, 2] (by intro j; fin_cases j <;> norm_num)
+      hcandidate
+    by_contra hn
+    exact (not_lt_of_ge hmax) (balanced_strict (he.consumption_mem h) hsum.le ⟨i, hn⟩)
+  funext h i
+  fin_cases h <;> fin_cases i <;> norm_num [splitAllocation, heach]
+
+/-- The balanced allocation and any common strictly positive price are an ordinary equilibrium. -/
+theorem ordinary_equilibrium {c : ℝ} (hc : 0 < c) :
+    WalrasianEquilibrium economy ![c, c] (splitAllocation 2 2) Empty.elim := by
+  refine ⟨?_, ?_, ?_, (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro h i; fin_cases h <;> fin_cases i <;> norm_num [economy, splitAllocation]
+  · intro h; fin_cases h <;>
+      simp [economy, wealth, dotProduct, Fin.sum_univ_two, splitAllocation] <;> ring_nf <;>
+      exact le_rfl
+  · intro h y hy hb
+    have hsum : y 0 + y 1 ≤ 4 := by
+      fin_cases h <;> simp [economy, wealth, dotProduct, Fin.sum_univ_two] at hb <;> nlinarith
+    have hh := balanced_max hy hsum
+    fin_cases h <;> simpa [economy, splitAllocation, show (4 : ℝ) - 2 = 2 by norm_num] using hh
+  · intro i; fin_cases i <;> norm_num [economy, splitAllocation, Fin.sum_univ_two]
+
+/-- **Problem 15.11(b):** all ordinary equilibria, with the full price-scale freedom. -/
+theorem problem_15_11b_equilibria (p : Fin 2 → ℝ) (x : Fin 2 → Fin 2 → ℝ) :
+    WalrasianEquilibrium economy p x Empty.elim ↔
+      ∃ c : ℝ, 0 < c ∧ p = ![c, c] ∧ x = splitAllocation 2 2 := by
+  constructor
+  · intro he
+    refine ⟨p 0, ordinary_prices_positive he 0, ?_, ordinary_allocation he⟩
+    funext i
+    fin_cases i <;> simp [ordinary_prices_equal he]
+  · rintro ⟨c, hc, rfl, rfl⟩
+    exact ordinary_equilibrium hc
+
+/-- **Problem 15.11(b):** the ordinary equilibrium fails Pareto efficiency. -/
+theorem problem_15_11b_inefficient : ¬ Efficient (splitAllocation 2 2) := by
+  intro he
+  obtain ⟨A, B, hA, hB, hAB, heq⟩ := (problem_15_11a _).mp he
+  have ha := congrFun (congrFun heq 0) 0
+  have hb := congrFun (congrFun heq 0) 1
+  change 2 = logPlanner (A + B / 2) B at ha
+  change 2 = logPlanner A B at hb
+  have h0 := logPlanner_support hA hB hAB (s := 0) (by norm_num)
+  have h1 := logPlanner_support hA hB hAB (s := 4) (by norm_num)
+  have h2 := logPlanner_support (show 0 ≤ A + B / 2 by positivity) hB
+    (show 0 < A + B / 2 + B by linarith) (s := 0) (by norm_num)
+  have h3 := logPlanner_support (show 0 ≤ A + B / 2 by positivity) hB
+    (show 0 < A + B / 2 + B by linarith) (s := 4) (by norm_num)
+  rw [← hb] at h0 h1
+  rw [← ha] at h2 h3
+  norm_num at h0 h1 h2 h3
+  linarith
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # The literal Alice–Bob example of Problem 15.2
 
 Kreps I, Problem 15.2, pp. 383–384. Alice has square-root utility and endowment `(2,0)`.
@@ -4099,6 +5842,155 @@ theorem problem_15_2c :
   intro hu
   have hb := proposition_14_4b problem_15_2a hu
   norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Feasibility conventions in welfare economics
+
+Kreps I, p. 362 and Problem 15.1, p. 383. Restricting aggregate bundles to the orthant
+does not change any feasible allocation or welfare conclusion. It does remove the direct
+downward-comprehensiveness proof that an arbitrary separating normal is nonnegative.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Exact resource feasibility, excluding disposal. -/
+def ExactlyFeasible (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  (∀ h, x h ∈ E.consumption h) ∧ ∃ z : F → Fin k → ℝ, (∀ f, z f ∈ E.production f) ∧
+    (∑ h, x h) = (∑ h, E.endowment h) + ∑ f, z f
+
+/-- Exact resource feasibility implies the book's disposal feasibility. -/
+theorem exactlyFeasible_sociallyFeasible {E : Economy H F k} {x}
+    (hx : ExactlyFeasible E x) : SociallyFeasible E x := by
+  obtain ⟨hm, z, hz, he⟩ := hx
+  refine ⟨hm, z, hz, fun i => ?_⟩
+  have hh := congrFun he i
+  simpa only [Finset.sum_apply, Pi.add_apply] using hh.le
+
+/-- With exact resource feasibility, the technological value bound needs no sign restriction. -/
+theorem exact_feasible_value {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {y} (hy : ExactlyFeasible E y) :
+    p ⬝ᵥ (∑ h, y h) ≤ ∑ h, wealth E p z h := by
+  obtain ⟨_, z', hz', hc⟩ := hy
+  rw [hc, dotProduct_add, dotProduct_sum, dotProduct_sum, aggregate_wealth]
+  exact add_le_add_right (Finset.sum_le_sum fun f _ => he.firm_optimal f _ (hz' f)) _
+
+/-- The first welfare theorem with exact resource equality permits arbitrary real prices,
+as noted on p. 362. Both the equilibrium allocation and comparison set use exact feasibility. -/
+theorem first_welfare_exact {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hxe : ExactlyFeasible E x)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    ExactlyFeasible E x ∧ ∀ y, ExactlyFeasible E y → ¬ ParetoDominates E y x := by
+  exact ⟨hxe, fun y hy hd => (not_lt_of_ge (exact_feasible_value he hy))
+    (equation_15_2 he hu hy.1 hd)⟩
+
+/-- The proposed replacement for the aggregate set in Problem 15.1. -/
+def NonnegativeAggregateFeasible (E : Economy H F k) : Set (Fin k → ℝ) :=
+  nonnegOrthant k ∩ AggregateFeasible E
+
+/-- Restricting the aggregate set leaves feasible allocations exactly unchanged. -/
+theorem problem_15_1_feasibility {E : Economy H F k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k) (x : H → Fin k → ℝ) :
+    SociallyFeasible E x ↔ (∀ h, x h ∈ E.consumption h) ∧
+      (∑ h, x h) ∈ NonnegativeAggregateFeasible E := by
+  constructor
+  · intro hx
+    refine ⟨hx.1, (fun i => ?_), sociallyFeasible_sum hx⟩
+    simp only [Finset.sum_apply]
+    exact Finset.sum_nonneg fun h _ => (hX h ▸ hx.1 h) i
+  · rintro ⟨hm, _, z, hz, hc⟩
+    exact ⟨hm, z, hz, by simpa using hc⟩
+
+/-- The restricted aggregate set remains convex under convex technologies. -/
+theorem convex_nonnegativeAggregateFeasible (E : Economy H F k)
+    (hY : ∀ f, Convex ℝ (E.production f)) : Convex ℝ (NonnegativeAggregateFeasible E) :=
+  (convex_nonnegOrthant k).inter (convex_aggregateFeasible E hY)
+
+/-- Problem 15.1's first-welfare value inequality is simply a restriction of the original. -/
+theorem problem_15_1_value {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p) {y}
+    (hy : y ∈ NonnegativeAggregateFeasible E) : p ⬝ᵥ y ≤ ∑ h, wealth E p z h :=
+  equation_15_1 he hp hy.2
+
+/-- The second welfare theorem still holds with the restricted feasible-allocation definition.
+Its proof can use the original downward-comprehensive aggregate set to obtain positive signs. -/
+theorem problem_15_1_second [Nonempty H] {E : Economy H F k}
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hY : ∀ f, Convex ℝ (E.production f))
+    (hc : ∀ h, ClassicalDemand.PrefConvex (E.consumption h)
+      (ClassicalDemand.utilityPref (E.utility h)))
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {x : H → Fin k → ℝ}
+    (hxm : ∀ h, x h ∈ E.consumption h)
+    (hxf : (∑ h, x h) ∈ NonnegativeAggregateFeasible E)
+    (hx : ∀ y, (∀ h, y h ∈ E.consumption h) →
+      (∑ h, y h) ∈ NonnegativeAggregateFeasible E → ¬ ParetoDominates E y x) :
+    ∃ E' : Economy H F k, E'.consumption = E.consumption ∧ E'.utility = E.utility ∧
+      E'.production = E.production ∧ (∑ h, E'.endowment h) = (∑ h, E.endowment h) ∧
+      ∃ (p : Fin k → ℝ) (z : F → Fin k → ℝ), 0 ≤ p ∧ QuasiEquilibrium E' p x z := by
+  apply proposition_15_6 hX hY hc hu
+  refine ⟨(problem_15_1_feasibility hX x).mpr ⟨hxm, hxf⟩, fun y hy => ?_⟩
+  exact hx y hy.1 ((problem_15_1_feasibility hX y).mp hy).2
+
+/-- A separating normal for the restricted singleton feasible set need not be nonnegative:
+utility `x₁-x₂` is continuous, linear and locally insatiable, and `(1,-1)` separates its
+strict improvements over zero from the nonnegative feasible set `{0}`. -/
+theorem problem_15_1_negative_normal :
+    (∀ y : Fin 2 → ℝ, y ∈ ({0} : Set (Fin 2 → ℝ)) → ![1, -1] ⬝ᵥ y ≤ 0) ∧
+    (∀ y : Fin 2 → ℝ, 0 < y 0 - y 1 → 0 < ![1, -1] ⬝ᵥ y) ∧
+    ¬ (0 : Fin 2 → ℝ) ≤ ![1, -1] := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro y hy
+    simp only [Set.mem_singleton_iff] at hy
+    simp [hy]
+  · intro y hy
+    simpa [dotProduct, Fin.sum_univ_two, sub_eq_add_neg] using hy
+  · intro hp
+    have hh := hp 1
+    norm_num at hh
+
+/-- Aggregate bundles arising from ordinary Pareto improvements: weak gains for all,
+and a strict gain for at least one consumer, in contrast with `StrictlyPreferredAggregates`. -/
+def ParetoImprovingAggregates (E : Economy H F k) (x : H → Fin k → ℝ) :
+    Set (Fin k → ℝ) :=
+  {v | ∃ y : H → Fin k → ℝ, (∀ h, y h ∈ E.consumption h) ∧
+    ParetoDominates E y x ∧ v = ∑ h, y h}
+
+/-- Strict improvement for everyone implies ordinary Pareto improvement in a nonempty economy. -/
+theorem strictlyPreferred_subset_pareto [Nonempty H] (E : Economy H F k) (x) :
+    StrictlyPreferredAggregates E x ⊆ ParetoImprovingAggregates E x := by
+  rintro v ⟨y, hy, hv⟩
+  exact ⟨y, fun h => (hy h).1,
+    ⟨fun h => (hy h).2.le, Classical.arbitrary H, (hy _).2⟩, hv⟩
+
+/-- **Problem 15.3:** under local insatiability, the same weak hyperplanes support the
+ordinary and strict Pareto-improvement sets. The strict set is convenient because its
+convexity follows directly from convex preferences, without additional limiting arguments. -/
+theorem problem_15_3 [Nonempty H] (E : Economy H F k)
+    (hc : ∀ h, ClassicalDemand.PrefConvex (E.consumption h)
+      (ClassicalDemand.utilityPref (E.utility h)))
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (x) :
+    Convex ℝ (StrictlyPreferredAggregates E x) ∧
+      ∀ p : Fin k → ℝ, ∀ s : ℝ,
+        (∀ v ∈ ParetoImprovingAggregates E x, s ≤ p ⬝ᵥ v) ↔
+          (∀ v ∈ StrictlyPreferredAggregates E x, s ≤ p ⬝ᵥ v) := by
+  refine ⟨convex_strictlyPreferredAggregates E hc x, fun p s => ⟨?_, ?_⟩⟩
+  · intro hs v hv
+    exact hs v (strictlyPreferred_subset_pareto E x hv)
+  · rintro hs v ⟨y, hy, hd, rfl⟩
+    exact support_on_weak_improvements hu hs hy hd.1
 
 end Kreps.EfficiencyAndCore
 
@@ -4420,6 +6312,48 @@ set_option linter.style.longLine false
 #print axioms Kreps.EfficiencyAndCore.quasi_prices_positive
 #print axioms Kreps.EfficiencyAndCore.quasi_positive_prices_equilibrium
 #print axioms Kreps.EfficiencyAndCore.proposition_15_11
+#print axioms Kreps.EfficiencyAndCore.StrictBlocks
+#print axioms Kreps.EfficiencyAndCore.strictBlocks_blocks
+#print axioms Kreps.EfficiencyAndCore.problem_15_6
+#print axioms Kreps.EfficiencyAndCore.replica_blocking_mono
+#print axioms Kreps.EfficiencyAndCore.replica_feasible
+#print axioms Kreps.EfficiencyAndCore.replica_core_antitone
+#print axioms Kreps.EfficiencyAndCore.cover_opposite_trades
+#print axioms Kreps.EfficiencyAndCore.cover_zero_midpoint
+#print axioms Kreps.EfficiencyAndCore.cover_budget_translation
+#print axioms Kreps.EfficiencyAndCore.special_coalition_identity
+#print axioms Kreps.EfficiencyAndCore.special_nonneg_eventually
+#print axioms Kreps.EfficiencyAndCore.exercise_18_B_4
+#print axioms Kreps.EfficiencyAndCore.exists_balancing_weights
+#print axioms Kreps.EfficiencyAndCore.proportionalEconomy
+#print axioms Kreps.EfficiencyAndCore.proportionalEconomy_total_endowment
+#print axioms Kreps.EfficiencyAndCore.proportionalEconomy_wealth
+#print axioms Kreps.EfficiencyAndCore.proposition_15_6
+#print axioms Kreps.EfficiencyAndCore.differential_coalition_blocks
+#print axioms Kreps.EfficiencyAndCore.differential_large_replica
+#print axioms Kreps.EfficiencyAndCore.interior_direction_feasible
+#print axioms Kreps.EfficiencyAndCore.optimal_derivative_kernel
+#print axioms Kreps.EfficiencyAndCore.interior_optimal_marginals
+#print axioms Kreps.EfficiencyAndCore.efficient_common_marginals
+#print axioms Kreps.EfficiencyAndCore.differential_core_convergence
+#print axioms Kreps.EfficiencyAndCore.boundaryUtility
+#print axioms Kreps.EfficiencyAndCore.quasiOnlyEconomy
+#print axioms Kreps.EfficiencyAndCore.quasiOnlyAllocation
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_standing
+#print axioms Kreps.EfficiencyAndCore.sqrt_mixture_bound
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_concave
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_convex_preferences
+#print axioms Kreps.EfficiencyAndCore.locallyInsatiable_of_coordinate
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_locally_insatiable
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_feasible
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_pareto
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_quasi
+#print axioms Kreps.EfficiencyAndCore.boundary_better_affordable
+#print axioms Kreps.EfficiencyAndCore.problem_15_4_no_redistribution
+#print axioms Kreps.EfficiencyAndCore.singleton_not_blocks
+#print axioms Kreps.EfficiencyAndCore.twoConsumer_core_iff
+#print axioms Kreps.EfficiencyAndCore.quasiOnly_monotone
+#print axioms Kreps.EfficiencyAndCore.core_need_not_be_walrasian
 #print axioms Kreps.EfficiencyAndCore.ActivityPlan
 #print axioms Kreps.EfficiencyAndCore.AdmissiblePlan
 #print axioms Kreps.EfficiencyAndCore.FeasiblePlan
@@ -4438,25 +6372,73 @@ set_option linter.style.longLine false
 #print axioms Kreps.EfficiencyAndCore.lindahl_weakly_preferred_balance
 #print axioms Kreps.EfficiencyAndCore.lindahl_strictly_preferred_balance
 #print axioms Kreps.EfficiencyAndCore.proposition_15_13
-#print axioms Kreps.EfficiencyAndCore.exists_balancing_weights
-#print axioms Kreps.EfficiencyAndCore.proportionalEconomy
-#print axioms Kreps.EfficiencyAndCore.proportionalEconomy_total_endowment
-#print axioms Kreps.EfficiencyAndCore.proportionalEconomy_wealth
-#print axioms Kreps.EfficiencyAndCore.proposition_15_6
-#print axioms Kreps.EfficiencyAndCore.boundaryUtility
-#print axioms Kreps.EfficiencyAndCore.quasiOnlyEconomy
-#print axioms Kreps.EfficiencyAndCore.quasiOnlyAllocation
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_standing
-#print axioms Kreps.EfficiencyAndCore.sqrt_mixture_bound
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_concave
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_convex_preferences
-#print axioms Kreps.EfficiencyAndCore.locallyInsatiable_of_coordinate
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_locally_insatiable
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_feasible
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_pareto
-#print axioms Kreps.EfficiencyAndCore.quasiOnly_quasi
-#print axioms Kreps.EfficiencyAndCore.boundary_better_affordable
-#print axioms Kreps.EfficiencyAndCore.problem_15_4_no_redistribution
+#print axioms Kreps.EfficiencyAndCore.log_tangent_bound
+#print axioms Kreps.EfficiencyAndCore.log_tangent_strict
+#print axioms Kreps.EfficiencyAndCore.weighted_log_support
+#print axioms Kreps.EfficiencyAndCore.weighted_log_support_strict
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ownUtility
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.economy
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.utility
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planUtility
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.transfers
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.alice_balance
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.bob_balance
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.splitAllocation
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.split_feasible
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.own_choice_comparison
+#print axioms Kreps.EfficiencyAndCore.logPlanner
+#print axioms Kreps.EfficiencyAndCore.logPlanner_bounds
+#print axioms Kreps.EfficiencyAndCore.logPlanner_support
+#print axioms Kreps.EfficiencyAndCore.logPlanner_max
+#print axioms Kreps.EfficiencyAndCore.logPlanner_strict
+#print axioms Kreps.EfficiencyAndCore.UtilitySeparation.paretoFrontier
+#print axioms Kreps.EfficiencyAndCore.UtilitySeparation.proposition_16_E_2_i
+#print axioms Kreps.EfficiencyAndCore.UtilitySeparation.strongDual_apply_eq_sum
+#print axioms Kreps.EfficiencyAndCore.UtilitySeparation.weak_frontier_support
+#print axioms Kreps.EfficiencyAndCore.UtilitySeparation.proposition_16_E_2_ii
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.feasibleSet
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.Efficient
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.feasible_convex
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.log_mix
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.utility_concave
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.efficient_weights
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.plannerAllocation
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planner_feasible
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.feasible_alice_bounds
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.fill_disposal
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.split_welfare
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planner_max
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planner_strict_alice
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planner_unique
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.planner_efficient
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11a
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahlWeight
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.plannerA
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.plannerB
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.relativePrice
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.subsidy
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahlWeight_facts
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_allocation_bounds
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.marginal_identities
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_budgets
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11c_lindahl
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_planner
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11c_efficient
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.own_increase
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.own_lns
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_prices_positive
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_budget_eq
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_clearing_eq
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.positive_derivative_gain
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.expensive_good_less
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.expensive_good_less_swapped
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_prices_equal
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.balanced_max
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.balanced_strict
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_allocation
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_equilibrium
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11b_equilibria
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11b_inefficient
 #print axioms Kreps.EfficiencyAndCore.aliceUtility
 #print axioms Kreps.EfficiencyAndCore.bobCubic
 #print axioms Kreps.EfficiencyAndCore.bobUtility
@@ -4474,3 +6456,16 @@ set_option linter.style.longLine false
 #print axioms Kreps.EfficiencyAndCore.aliceBob_improvement_dominates
 #print axioms Kreps.EfficiencyAndCore.problem_15_2b
 #print axioms Kreps.EfficiencyAndCore.problem_15_2c
+#print axioms Kreps.EfficiencyAndCore.ExactlyFeasible
+#print axioms Kreps.EfficiencyAndCore.exactlyFeasible_sociallyFeasible
+#print axioms Kreps.EfficiencyAndCore.exact_feasible_value
+#print axioms Kreps.EfficiencyAndCore.first_welfare_exact
+#print axioms Kreps.EfficiencyAndCore.NonnegativeAggregateFeasible
+#print axioms Kreps.EfficiencyAndCore.problem_15_1_feasibility
+#print axioms Kreps.EfficiencyAndCore.convex_nonnegativeAggregateFeasible
+#print axioms Kreps.EfficiencyAndCore.problem_15_1_value
+#print axioms Kreps.EfficiencyAndCore.problem_15_1_second
+#print axioms Kreps.EfficiencyAndCore.problem_15_1_negative_normal
+#print axioms Kreps.EfficiencyAndCore.ParetoImprovingAggregates
+#print axioms Kreps.EfficiencyAndCore.strictlyPreferred_subset_pareto
+#print axioms Kreps.EfficiencyAndCore.problem_15_3

@@ -34,3 +34,19 @@ The copied verification scripts retain the unchanged DynamicProgramming baseline
 in the root `PROVENANCE.md`. The mathematical source is cited by result and printed page;
 textbook prose and figures are not redistributed. Human direction and AI assistance follow
 the repository's attribution practice; no upstream maintainer review is claimed.
+
+`DifferentialPrerequisites.lean` contains three selected proofs from MWG Chapter 18
+`DebreuScarfSpecial.lean` at `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`:
+`special_coalition_identity`, `special_nonneg_eventually`, and `exercise_18_B_4`.
+The Kreps differential argument is separately proved with inequality feasibility.
+
+`UtilitySeparation.lean` is a whole-file local copy of Chapter 8 `ParetoSeparation.lean`
+at `5fcb2da8a5aa77fa9ddbe703e49a407ff5e3c55d`, with its namespace and prerequisite
+import adapted. That source attributes its finite-dimensional supporting-weight proof
+to MWG Chapter 16 at `1d3b13b`. This ninth normalized mapping is supplied to the root audit.
+`efficient_weights` adapts Chapter 8 Proposition 8.10 to the full-allocation utility
+predicate of the literal externality example.
+
+The author's public Chapter 15 student guide was consulted to interpret Problem 15.12
+and check the boundary cases in Problem 15.11; its prose and figures are not redistributed.
+See `docs/exercise-notes.md` for the public source link and independent exact formulas.

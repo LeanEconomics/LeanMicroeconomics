@@ -65,6 +65,12 @@ import CompetitiveFirms.VaryingOutputCosts
 import CompetitiveFirms.JumpingInputCosts
 import CompetitiveFirms.LiteralTechnologyExamples
 
+import CompetitiveFirms.ProfitDomainExamples
+
+import CompetitiveFirms.ProfitDomainContinuity
+
+import CompetitiveFirms.SqrtProfitExample
+
 /-!
 # Competitive firms
 

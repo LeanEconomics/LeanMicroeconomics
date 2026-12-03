@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:52:18.735297+00:00",
-  "theorems": 765,
+  "checked_at_utc": "2026-12-03T15:07:15.546392+00:00",
+  "theorems": 806,
   "module_theorems": {
     "CompetitiveFirms/Basic.lean": 24,
     "CompetitiveFirms/Consumer/Prerequisites.lean": 1,
@@ -62,9 +62,12 @@
     "CompetitiveFirms/InputGeometryExamples.lean": 5,
     "CompetitiveFirms/VaryingOutputCosts.lean": 6,
     "CompetitiveFirms/JumpingInputCosts.lean": 4,
-    "CompetitiveFirms/LiteralTechnologyExamples.lean": 6
+    "CompetitiveFirms/LiteralTechnologyExamples.lean": 6,
+    "CompetitiveFirms/ProfitDomainExamples.lean": 18,
+    "CompetitiveFirms/ProfitDomainContinuity.lean": 11,
+    "CompetitiveFirms/SqrtProfitExample.lean": 12
   },
-  "audited_declarations": 1019,
+  "audited_declarations": 1067,
   "declarations": [
     {
       "name": "Kreps.CompetitiveFirms.NoFreeLunch",
@@ -5160,6 +5163,246 @@
       "name": "Kreps.CompetitiveFirms.shutdown_iff_nonnegative_profit",
       "kind": "theorem",
       "module": "CompetitiveFirms/LiteralTechnologyExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.LeftHalfspace",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.leftHalfspace_geometry",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.leftHalfspace_profit_top",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_7_infinite_profit",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_8_full",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_univ_nonzero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClosedUnattainedTechnology",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedUnattained_closed",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedUnattained_cost_negative",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedUnattained_near_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedUnattained_profit_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedUnattained_supply_empty",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_univ_finite_domain",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_univ_not_continuous_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.StrictNegativeTechnology",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.strictNegative_profit_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_2_nonidentification",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.strictNegative_supply_empty",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.nonpositiveTechnology_recession",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_7_zero_price_unbounded_supply",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.nonpositiveTechnology_regular",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainExamples.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.FiniteValueDomain",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.finiteValueDomain_convex",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_10b",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_lowerSemicontinuous",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_not_bot",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_convexOn_finiteDomain",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_continuousOn_interior_domain",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_continuousOn_interior_complement",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_continuousAt_top",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_continuousOn_interior_domain",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.NegativeFiniteDomainCone",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RecoveredExtendedTechnology",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.negativeFiniteDomainCone_geometry",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recoveredExtendedTechnology_add_direction",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitDomainContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.SqrtTechnology",
+      "kind": "def",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_closed",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_plan",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_bound",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_attained",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_formula",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_input",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_output",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_zero_input",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_finite_domain",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_profit_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sqrtTechnology_boundary_discontinuous",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SqrtProfitExample.lean"
     }
   ],
   "full_build": "passed",
@@ -10072,6 +10315,246 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.LeftHalfspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.leftHalfspace_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.leftHalfspace_profit_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_7_infinite_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_8_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_univ_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClosedUnattainedTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedUnattained_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedUnattained_cost_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedUnattained_near_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedUnattained_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedUnattained_supply_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_univ_finite_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_univ_not_continuous_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.StrictNegativeTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.strictNegative_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_2_nonidentification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.strictNegative_supply_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.nonpositiveTechnology_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_7_zero_price_unbounded_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.nonpositiveTechnology_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.FiniteValueDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.finiteValueDomain_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_10b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_lowerSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_not_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_convexOn_finiteDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_continuousOn_interior_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_continuousOn_interior_complement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_continuousAt_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_continuousOn_interior_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.NegativeFiniteDomainCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RecoveredExtendedTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.negativeFiniteDomainCone_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredExtendedTechnology_add_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.SqrtTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_top_zero_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_finite_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sqrtTechnology_boundary_discontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10136,16 +10619,19 @@
     "CompetitiveFirms/VaryingOutputCosts.lean": "e160b8a8b2dcadbfb9aa02b2cc8bfcc847640505766ea1b5bcaddb772c6bc6a4",
     "CompetitiveFirms/JumpingInputCosts.lean": "21205dc7f04da1f758e3b2c645758d919825a6c43ca603ab3bf05d139a8157af",
     "CompetitiveFirms/LiteralTechnologyExamples.lean": "ec61705f17376de4fd24e18806ee2daf5a102fd5ace8b6d37e96dbffdebccaec",
-    "CompetitiveFirms.lean": "9e12c12a13fcb617a5d9e250ccc492081cbc59deec77308a74930a46ebc0b246",
+    "CompetitiveFirms/ProfitDomainExamples.lean": "b4a0a14cdfb324f9ccd8b0e184f1e75e624db33e170765f4a2ba572ea0edcff6",
+    "CompetitiveFirms/ProfitDomainContinuity.lean": "e175b96f8c4933ac6b08d9bfd13d728f9fc3df06e99548df9540d907c4845ebd",
+    "CompetitiveFirms/SqrtProfitExample.lean": "03704485d20451d518ada0652481c3f3c09ff1a7ae3a29ce41d42ab747221c04",
+    "CompetitiveFirms.lean": "f67da0fb6144c5deba6f464442d696705e3efa33b2171d3f62c3f21330ce2a31",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "550fdd362fb6ed77a7b54c02a8dfe46077698ab55d0a66029f06c1fed99a2837",
     "lake-manifest.json": "4c878d65d1ef9ee847fd2af4d95d096fab1c1bf32fb07ccf9cb1b029e637790d",
-    "proof-manifest.json": "a1037534373ac13e21e2c41029939b2c1b71b73994b30e9ea491d5799d1b5d43",
+    "proof-manifest.json": "e734aadf10aaf2bf4afcf8b8982c95bac7ddef6f851aa26d44fef4dc6b339045",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "b0c25091891f7e29eb19cfe746818353f5ed63e8f482c11a1b644cf037291a17",
+  "fresh_audit_sha256": "a5ed4f6a835f600a219ad7196324029aef05d638b6ec2161f573130efa257c22",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. All numbered results 9.1-9.26 implemented, including explicit local finite-profit hypotheses for 9.21-9.22, input-requirement geometry and its three negative examples, and joint varying-output costs. Literal netput, three-plan and jumping-cost examples implemented. Remaining integrability narrative, examples, exercises and challenges are recorded in docs/source-map.md. Attributed local prerequisites included.",
+  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. All numbered results 9.1-9.26 implemented, including explicit local finite-profit hypotheses for 9.21-9.22, input-requirement geometry and its three negative examples, and joint varying-output costs. Literal netput, three-plan and jumping-cost examples implemented. Remaining integrability narrative, examples, exercises and challenges are recorded in docs/source-map.md. Attributed local prerequisites included. Full profit-dominance dichotomy, finite-domain cone and continuity, conjugate directions, literal whole-space and square-root examples, and finite nonattainment examples implemented.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 9, pp. 197-232."
 }

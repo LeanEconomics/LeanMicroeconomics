@@ -47,10 +47,18 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Topology.Bases
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Data.EReal.Inv
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Order.Monotone
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 set_option autoImplicit false
 
 /-
@@ -9661,106 +9669,2532 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Signed surplus changes and aggregation
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/Basic.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
 
-Kreps I, Definition 12.5, equation (12.2), and the aggregation discussions on pp. 295
-and 304. Producer surplus integrates from old to new price; consumer surplus reverses
-the limits. Countably many multivalued prices do not affect either integral.
+Attributed local copy from commit `1d3b13b`, with namespace and import substitutions.
+Source: `MicroeconomicTheory/05_Production/MWGProduction/Basic.lean`.
 
-The final theorem isolates the countable-exception form of the fundamental theorem of
-calculus needed for Corollary 12.4 and Proposition 12.10(d). Its analytic hypotheses
-are explicit; deriving them from the chapter's economic primitives remains separate.
+# Production sets (MWG Section 5.B)
+
+MWG, Chapter 5, Section 5.B, pp. 128-135. Production vectors are elements of `ℝ^L`
+(`Fin L → ℝ`), with outputs positive and inputs negative; the order on `ℝ^L` is the
+coordinatewise one, so `0 ≤ y` is `y ∈ ℝ^L_+`.
+
+* Properties (i)-(xii) of production sets (pp. 130-134): `NoFreeLunch`, `InactionPossible`,
+  `FreeDisposal`, `Irreversible`, `NonincreasingReturns`, `NondecreasingReturns`,
+  `ConstantReturns`, `Additive`, `IsConvexCone`, with the set forms of (iii) and (v), and the
+  relations among them stated in the text.
+* **Proposition 5.B.1** (`proposition_5_B_1`) and **Proposition 5.B.2** (`proposition_5_B_2`).
+* The transformation function and the marginal rate of transformation (pp. 128-129), the
+  single-output production set of a production function (p. 129), the MRTS (p. 130).
+* **Example 5.B.1**, **Exercise 5.B.1**, **Exercise 5.B.2**, **Exercise 5.B.3**, and the additive
+  but nonconvex technology of Figure 5.B.8.
+
+Departure: "nonincreasing returns imply inaction is possible" (p. 132) needs `Y` nonempty,
+property (i) (`inaction_of_nonincreasingReturns`, with the empty set as counterexample).
 -/
 
-namespace Kreps.ProducerConsumerSurplus
+namespace Kreps.ProducerConsumerSurplus.Production
 
-open MeasureTheory
-open scoped Interval
+variable {L : ℕ}
 
-/-- **Definition 12.5:** producer surplus change, with old and new prices in that order. -/
-noncomputable def ProducerSurplusChange (supply : ℝ → ℝ) (oldPrice newPrice : ℝ) : ℝ :=
-  ∫ t in oldPrice..newPrice, supply t
+/-- **Property (iii), no free lunch** (MWG, p. 130): `y ∈ Y` and `y ≥ 0` imply `y = 0`. -/
+def NoFreeLunch (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, 0 ≤ y → y = 0
 
-/-- **Equation (12.2):** consumer surplus change at fixed income. -/
-noncomputable def ConsumerSurplusChange (demand : ℝ → ℝ) (oldPrice newPrice : ℝ) : ℝ :=
-  ∫ t in newPrice..oldPrice, demand t
+/-- **Property (iv), possibility of inaction** (MWG, p. 130): `0 ∈ Y`. -/
+def InactionPossible (Y : Set (Fin L → ℝ)) : Prop := (0 : Fin L → ℝ) ∈ Y
 
-/-- Reversing a price change reverses producer surplus. -/
-theorem producerSurplusChange_reverse (s : ℝ → ℝ) (a b : ℝ) :
-    ProducerSurplusChange s b a = -ProducerSurplusChange s a b :=
-  intervalIntegral.integral_symm a b
+/-- **Property (v), free disposal** (MWG, p. 131): `y ∈ Y` and `y' ≤ y` imply `y' ∈ Y`. -/
+def FreeDisposal (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, ∀ y', y' ≤ y → y' ∈ Y
 
-/-- Reversing a price change reverses consumer surplus. -/
-theorem consumerSurplusChange_reverse (d : ℝ → ℝ) (a b : ℝ) :
-    ConsumerSurplusChange d b a = -ConsumerSurplusChange d a b :=
-  intervalIntegral.integral_symm b a
+/-- **Property (vi), irreversibility** (MWG, p. 132): `y ∈ Y` and `y ≠ 0` imply `-y ∉ Y`. -/
+def Irreversible (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, y ≠ 0 → -y ∉ Y
 
-/-- Producer surplus aggregates over any finite set of firms (p. 295). -/
-theorem producerSurplusChange_sum {F : Type*} [Fintype F] (s : F → ℝ → ℝ) (a b : ℝ)
-    (hi : ∀ f, IntervalIntegrable (s f) volume a b) :
-    ProducerSurplusChange (fun t => ∑ f, s f t) a b =
-      ∑ f, ProducerSurplusChange (s f) a b := by
-  exact intervalIntegral.integral_finsetSum (fun f _ => hi f)
+/-- **Property (vii), nonincreasing returns to scale** (MWG, p. 132): `αy ∈ Y` for `y ∈ Y` and
+`α ∈ [0, 1]`. -/
+def NonincreasingReturns (Y : Set (Fin L → ℝ)) : Prop :=
+  ∀ y ∈ Y, ∀ α : ℝ, 0 ≤ α → α ≤ 1 → α • y ∈ Y
 
-/-- Consumer surplus aggregates over any finite set of consumers (p. 304). -/
-theorem consumerSurplusChange_sum {H : Type*} [Fintype H] (d : H → ℝ → ℝ) (a b : ℝ)
-    (hi : ∀ h, IntervalIntegrable (d h) volume b a) :
-    ConsumerSurplusChange (fun t => ∑ h, d h t) a b =
-      ∑ h, ConsumerSurplusChange (d h) a b := by
-  exact intervalIntegral.integral_finsetSum (fun h _ => hi h)
+/-- **Property (viii), nondecreasing returns to scale** (MWG, p. 132): `αy ∈ Y` for `y ∈ Y`
+and `α ≥ 1`. -/
+def NondecreasingReturns (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, ∀ α : ℝ, 1 ≤ α → α • y ∈ Y
 
-/-- Values at countably many exceptional prices may be arbitrary, even outside the
-correspondence, without changing the integral (Kreps I, pp. 294–295 and 298). -/
-theorem integral_congr_off_countable {E : Set ℝ} (hc : E.Countable)
-    (f g : ℝ → ℝ) (a b : ℝ)
-    (heq : ∀ t ∈ Set.uIoc a b, t ∉ E → f t = g t) :
-    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [hc.ae_notMem volume] with t ht
-  exact fun hi => heq t hi ht
+/-- **Property (ix), constant returns to scale** (MWG, p. 132): `αy ∈ Y` for `y ∈ Y` and
+`α ≥ 0`; `Y` is a cone. -/
+def ConstantReturns (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, ∀ α : ℝ, 0 ≤ α → α • y ∈ Y
 
-/-- Choices at countably many multivalued prices cannot change the integral. -/
-theorem integral_selections_eq (S : ℝ → Set ℝ)
-    (hc : {t | ∃ x ∈ S t, ∃ y ∈ S t, x < y}.Countable)
-    (f g : ℝ → ℝ) (a b : ℝ)
-    (hf : ∀ t ∈ Set.uIoc a b, f t ∈ S t)
-    (hg : ∀ t ∈ Set.uIoc a b, g t ∈ S t) :
-    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [hc.ae_notMem volume] with t ht
-  intro ht'
+/-- **Property (x), additivity or free entry** (MWG, p. 133): `Y + Y ⊆ Y`. -/
+def Additive (Y : Set (Fin L → ℝ)) : Prop := ∀ y ∈ Y, ∀ y' ∈ Y, y + y' ∈ Y
+
+/-- **Property (xii), convex cone** (MWG, p. 134): `αy + βy' ∈ Y` for `y, y' ∈ Y`,
+`α, β ≥ 0`. (Property (xi) is Mathlib's `Convex ℝ Y`.) -/
+def IsConvexCone (Y : Set (Fin L → ℝ)) : Prop :=
+  ∀ y ∈ Y, ∀ y' ∈ Y, ∀ α β : ℝ, 0 ≤ α → 0 ≤ β → α • y + β • y' ∈ Y
+
+/-- **Property (iii)** (MWG, p. 130), geometric form: no free lunch iff `Y ∩ ℝ^L_+ ⊆ {0}`. -/
+theorem noFreeLunch_iff (Y : Set (Fin L → ℝ)) :
+    NoFreeLunch Y ↔ Y ∩ {y | 0 ≤ y} ⊆ {0} :=
+  ⟨fun h y hy => h y hy.1 hy.2, fun h _ hy h0 => h ⟨hy, h0⟩⟩
+
+open scoped Pointwise in
+/-- **Property (v)** (MWG, p. 131), set form: free disposal iff `Y - ℝ^L_+ ⊆ Y`. -/
+theorem freeDisposal_iff (Y : Set (Fin L → ℝ)) :
+    FreeDisposal Y ↔ Y - {v | 0 ≤ v} ⊆ Y := by
+  constructor
+  · rintro h _ ⟨y, hy, v, hv, rfl⟩
+    exact h y hy _ (sub_le_self y hv)
+  · intro h y hy y' hy'
+    have : y - (y - y') = y' := sub_sub_cancel y y'
+    rw [← this]
+    exact h ⟨y, hy, y - y', sub_nonneg.mpr hy', rfl⟩
+
+/-- **Property (vii)** (MWG, p. 132): nonincreasing returns imply that inaction is possible,
+for a nonempty `Y` (property (i)). -/
+theorem inaction_of_nonincreasingReturns {Y : Set (Fin L → ℝ)} (hne : Y.Nonempty)
+    (h : NonincreasingReturns Y) : InactionPossible Y := by
+  obtain ⟨y, hy⟩ := hne
+  have := h y hy 0 le_rfl zero_le_one
+  rwa [zero_smul] at this
+
+/-- The empty production set has nonincreasing returns but not inaction: the remark on p. 132
+needs property (i). -/
+theorem nonincreasingReturns_empty :
+    NonincreasingReturns (∅ : Set (Fin L → ℝ)) ∧ ¬ InactionPossible (∅ : Set (Fin L → ℝ)) :=
+  ⟨fun _ hy => absurd hy (Set.notMem_empty _), Set.notMem_empty _⟩
+
+/-- **Property (ix)** (MWG, p. 132): constant returns is the conjunction of (vii) and (viii). -/
+theorem constantReturns_iff (Y : Set (Fin L → ℝ)) :
+    ConstantReturns Y ↔ NonincreasingReturns Y ∧ NondecreasingReturns Y := by
+  constructor
+  · intro h
+    exact ⟨fun y hy α h0 _ => h y hy α h0, fun y hy α h1 => h y hy α (by linarith)⟩
+  · rintro ⟨h1, h2⟩ y hy α h0
+    rcases le_total α 1 with hα | hα
+    · exact h1 y hy α h0 hα
+    · exact h2 y hy α hα
+
+/-- **Property (x)** (MWG, p. 133): additivity implies `ky ∈ Y` for every positive integer `k`. -/
+theorem additive_nsmul {Y : Set (Fin L → ℝ)} (h : Additive Y) {y : Fin L → ℝ} (hy : y ∈ Y) :
+    ∀ k : ℕ, 0 < k → (k : ℝ) • y ∈ Y := by
+  intro k hk
+  induction k with
+  | zero => exact absurd hk (lt_irrefl 0)
+  | succ k ih =>
+    rcases Nat.eq_zero_or_pos k with h0 | h0
+    · subst h0
+      simpa using hy
+    · have := h _ (ih h0) y hy
+      rwa [Nat.cast_succ, add_smul, one_smul]
+
+/-- **Property (xi)** (MWG, p. 134): if `0 ∈ Y`, convexity implies nonincreasing returns. -/
+theorem nonincreasingReturns_of_convex {Y : Set (Fin L → ℝ)} (hc : Convex ℝ Y)
+    (h0 : InactionPossible Y) : NonincreasingReturns Y := by
+  intro y hy α hα0 hα1
+  have := hc hy h0 hα0 (by linarith : (0 : ℝ) ≤ 1 - α) (by ring)
+  rwa [smul_zero, add_zero] at this
+
+/-- **Property (xii)** (MWG, p. 134): a convex cone is exactly a convex set with constant
+returns to scale. -/
+theorem isConvexCone_iff (Y : Set (Fin L → ℝ)) :
+    IsConvexCone Y ↔ Convex ℝ Y ∧ ConstantReturns Y := by
+  constructor
+  · intro h
+    refine ⟨fun y hy y' hy' α β hα hβ _ => h y hy y' hy' α β hα hβ, fun y hy α hα => ?_⟩
+    have := h y hy y hy α 0 hα le_rfl
+    rwa [zero_smul, add_zero] at this
+  · rintro ⟨hc, hcr⟩ y hy y' hy' α β hα hβ
+    rcases (add_nonneg hα hβ).lt_or_eq with hpos | hzero
+    · have hm := hc hy hy' (div_nonneg hα hpos.le) (div_nonneg hβ hpos.le)
+        (by field_simp)
+      have := hcr _ hm (α + β) hpos.le
+      have heq : (α + β) • ((α / (α + β)) • y + (β / (α + β)) • y') = α • y + β • y' := by
+        rw [smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ hpos.ne',
+          mul_div_cancel₀ _ hpos.ne']
+      rwa [heq] at this
+    · have ha : α = 0 := by linarith
+      have hb : β = 0 := by linarith
+      subst ha hb
+      have := hcr y hy 0 le_rfl
+      simpa using this
+
+/-- **Proposition 5.B.1** (MWG, p. 134). `Y` is additive and has nonincreasing returns to scale
+if and only if it is a convex cone. -/
+theorem proposition_5_B_1 (Y : Set (Fin L → ℝ)) :
+    Additive Y ∧ NonincreasingReturns Y ↔ IsConvexCone Y := by
+  constructor
+  · rintro ⟨hadd, hnir⟩
+    have key : ∀ y ∈ Y, ∀ α : ℝ, 0 ≤ α → α • y ∈ Y := by
+      intro y hy α hα
+      obtain ⟨k, hk⟩ := exists_nat_gt α
+      have hk0 : (0 : ℝ) < k := lt_of_le_of_lt hα hk
+      have hkpos : 0 < k := by exact_mod_cast hk0
+      have h1 := hnir _ (additive_nsmul hadd hy k hkpos) (α / k) (div_nonneg hα hk0.le)
+        ((div_le_one hk0).mpr hk.le)
+      rwa [smul_smul, div_mul_cancel₀ _ hk0.ne'] at h1
+    intro y hy y' hy' α β hα hβ
+    exact hadd _ (key y hy α hα) _ (key y' hy' β hβ)
+  · intro h
+    refine ⟨fun y hy y' hy' => ?_, fun y hy α hα _ => ?_⟩
+    · have := h y hy y' hy' 1 1 zero_le_one zero_le_one
+      simpa using this
+    · have := h y hy y hy α 0 hα le_rfl
+      rwa [zero_smul, add_zero] at this
+
+/-- The vector `(y, t) ∈ ℝ^{L+1}`. -/
+def extendVec (y : Fin L → ℝ) (t : ℝ) : Fin (L + 1) → ℝ := Fin.snoc y t
+
+theorem extendVec_smul (a : ℝ) (y : Fin L → ℝ) (t : ℝ) :
+    a • extendVec y t = extendVec (a • y) (a * t) := by
+  funext i
+  refine Fin.lastCases ?_ (fun j => ?_) i
+  · simp [extendVec]
+  · simp [extendVec]
+
+theorem extendVec_add (y y' : Fin L → ℝ) (t t' : ℝ) :
+    extendVec y t + extendVec y' t' = extendVec (y + y') (t + t') := by
+  funext i
+  refine Fin.lastCases ?_ (fun j => ?_) i
+  · simp [extendVec]
+  · simp [extendVec]
+
+theorem extendVec_inj {y y' : Fin L → ℝ} {t t' : ℝ} :
+    extendVec y t = extendVec y' t' ↔ y = y' ∧ t = t' :=
+  Fin.snoc_inj
+
+/-- **Proposition 5.B.2** (MWG, p. 134), without the hypothesis `0 ∈ Y`, which the proof
+(p. 135) does not use: for a convex `Y ⊆ ℝ^L` there is a constant returns, convex
+`Y' ⊆ ℝ^{L+1}` with `Y = {y : (y, -1) ∈ Y'}`, namely `Y' = {α(y, -1) : y ∈ Y, α ≥ 0}`. -/
+theorem proposition_5_B_2_general {Y : Set (Fin L → ℝ)} (hc : Convex ℝ Y) :
+    ∃ Y' : Set (Fin (L + 1) → ℝ), ConstantReturns Y' ∧ Convex ℝ Y' ∧
+      Y = {y | extendVec y (-1) ∈ Y'} := by
+  refine ⟨{v | ∃ y ∈ Y, ∃ α : ℝ, 0 ≤ α ∧ v = α • extendVec y (-1)}, ?_, ?_, ?_⟩
+  · rintro _ ⟨y, hy, α, hα, rfl⟩ β hβ
+    exact ⟨y, hy, β * α, mul_nonneg hβ hα, by rw [smul_smul]⟩
+  · rintro _ ⟨y, hy, α, hα, rfl⟩ _ ⟨y', hy', α', hα', rfl⟩ a b ha hb hab
+    rcases (add_nonneg (mul_nonneg ha hα) (mul_nonneg hb hα')).lt_or_eq with hpos | hzero
+    · set s := a * α + b * α'
+      have hm := hc hy hy' (div_nonneg (mul_nonneg ha hα) hpos.le)
+        (div_nonneg (mul_nonneg hb hα') hpos.le) (by rw [← add_div]; exact div_self hpos.ne')
+      refine ⟨_, hm, s, hpos.le, ?_⟩
+      rw [smul_smul, smul_smul, extendVec_smul, extendVec_smul, extendVec_add,
+        extendVec_smul, smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ hpos.ne',
+        mul_div_cancel₀ _ hpos.ne']
+      congr 1
+      ring
+    · have h1 : a * α = 0 := by linarith [mul_nonneg ha hα, mul_nonneg hb hα']
+      have h2 : b * α' = 0 := by linarith [mul_nonneg ha hα, mul_nonneg hb hα']
+      refine ⟨y, hy, 0, le_rfl, ?_⟩
+      rw [smul_smul, smul_smul, h1, h2]
+      simp only [zero_smul, add_zero]
+  · ext y
+    simp only [Set.mem_ofPred_eq]
+    constructor
+    · intro hy
+      exact ⟨y, hy, 1, zero_le_one, by rw [one_smul]⟩
+    · rintro ⟨y', hy', α, _, h⟩
+      rw [extendVec_smul, extendVec_inj] at h
+      have hα : α = 1 := by linarith [h.2]
+      rw [h.1, hα, one_smul]
+      exact hy'
+
+/-- **Proposition 5.B.2** (MWG, p. 134), as printed, with `0 ∈ Y`. -/
+theorem proposition_5_B_2 {Y : Set (Fin L → ℝ)} (hc : Convex ℝ Y) (_h0 : (0 : Fin L → ℝ) ∈ Y) :
+    ∃ Y' : Set (Fin (L + 1) → ℝ), ConstantReturns Y' ∧ Convex ℝ Y' ∧
+      Y = {y | extendVec y (-1) ∈ Y'} :=
+  proposition_5_B_2_general hc
+
+/-- **Example 5.B.1** (MWG, p. 128). For `L = 5` and `y = (-5, 2, -6, 3, 0)`, goods 2 and 4 are
+outputs (2 and 3 units), goods 1 and 3 are inputs (5 and 6 units), and good 5 is neither. -/
+theorem example_5_B_1 :
+    let y : Fin 5 → ℝ := ![-5, 2, -6, 3, 0]
+    (0 < y 1 ∧ y 1 = 2) ∧ (0 < y 3 ∧ y 3 = 3) ∧ (y 0 < 0 ∧ -y 0 = 5) ∧
+      (y 2 < 0 ∧ -y 2 = 6) ∧ y 4 = 0 := by
+  norm_num
+
+/-! ### The transformation function -/
+
+/-- **Section 5.B** (MWG, p. 128). `F` is a transformation function for `Y`:
+`Y = {y : F(y) ≤ 0}` and `F(y) = 0` exactly on the boundary of `Y`. -/
+def IsTransformationFunction (F : (Fin L → ℝ) → ℝ) (Y : Set (Fin L → ℝ)) : Prop :=
+  Y = {y | F y ≤ 0} ∧ ∀ y, F y = 0 ↔ y ∈ frontier Y
+
+/-- The partial derivative `∂F(ȳ)/∂y_l`, read off the Fréchet derivative. -/
+noncomputable def partialAt (F : (Fin L → ℝ) → ℝ) (y : Fin L → ℝ) (l : Fin L) : ℝ :=
+  fderiv ℝ F y (Pi.single l 1)
+
+/-- **Section 5.B** (MWG, p. 129). The marginal rate of transformation of good `l` for good `k`
+at `ȳ`, `MRT_{lk}(ȳ) = (∂F(ȳ)/∂y_l)/(∂F(ȳ)/∂y_k)` (computed when `∂F(ȳ)/∂y_k ≠ 0`,
+footnote 1). -/
+noncomputable def MRT (F : (Fin L → ℝ) → ℝ) (y : Fin L → ℝ) (l k : Fin L) : ℝ :=
+  partialAt F y l / partialAt F y k
+
+/-- **Section 5.B** (MWG, p. 129), `∂F/∂y_k dy_k + ∂F/∂y_l dy_l = 0`. If `γ` is a curve on the
+transformation frontier `F = 0` through `ȳ` that moves only goods `l ≠ k`, then
+`F_k γ_k'(0) + F_l γ_l'(0) = 0`; hence `γ_k'(0) = -MRT_{lk}(ȳ) γ_l'(0)` when `F_k ≠ 0`: the slope
+of the frontier is `-MRT`. -/
+theorem mrt_slope {F : (Fin L → ℝ) → ℝ} {y : Fin L → ℝ} (hF : DifferentiableAt ℝ F y)
+    {γ : ℝ → Fin L → ℝ} {γ' : Fin L → ℝ} (hγ : HasDerivAt γ γ' 0) (h0 : γ 0 = y)
+    (hfront : ∀ t, F (γ t) = 0) {l k : Fin L} (hlk : l ≠ k)
+    (hother : ∀ i, i ≠ l → i ≠ k → γ' i = 0) :
+    partialAt F y k * γ' k + partialAt F y l * γ' l = 0 ∧
+      (partialAt F y k ≠ 0 → γ' k = -MRT F y l k * γ' l) := by
+  have hcomp : HasDerivAt (fun t => F (γ t)) (fderiv ℝ F y γ') 0 := by
+    have hF' : HasFDerivAt F (fderiv ℝ F y) (γ 0) := by rw [h0]; exact hF.hasFDerivAt
+    exact hF'.comp_hasDerivAt 0 hγ
+  have hconst : HasDerivAt (fun t => F (γ t)) 0 0 := by
+    have : (fun t => F (γ t)) = fun _ => (0 : ℝ) := funext hfront
+    rw [this]
+    exact hasDerivAt_const 0 0
+  have hzero : fderiv ℝ F y γ' = 0 := hcomp.unique hconst
+  have hdecomp : γ' = γ' k • Pi.single k 1 + γ' l • Pi.single l 1 := by
+    funext i
+    by_cases hik : i = k
+    · subst hik
+      simp [Ne.symm hlk]
+    · by_cases hil : i = l
+      · subst hil
+        simp [hik]
+      · simp [hik, hil, hother i hil hik]
+  have key : partialAt F y k * γ' k + partialAt F y l * γ' l = 0 := by
+    rw [hdecomp, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at hzero
+    unfold partialAt
+    linarith
+  refine ⟨key, fun hk => ?_⟩
+  unfold MRT
+  field_simp
+  linarith
+
+/-- A transformation function exists for the half-plane `{y : y₁ + y₂ ≤ 0}` of `ℝ²`:
+`F(y) = y₁ + y₂` (Figure 5.B.1's setting), so `IsTransformationFunction` is satisfiable. -/
+theorem isTransformationFunction_halfPlane :
+    IsTransformationFunction (fun y : Fin 2 → ℝ => y 0 + y 1) {y | y 0 + y 1 ≤ 0} := by
+  refine ⟨rfl, fun y => ?_⟩
+  have hcont : Continuous fun y : Fin 2 → ℝ => y 0 + y 1 := by fun_prop
+  have hcl : IsClosed {y : Fin 2 → ℝ | y 0 + y 1 ≤ 0} := isClosed_le hcont continuous_const
+  rw [frontier, hcl.closure_eq]
+  constructor
+  · intro hy
+    refine ⟨show y 0 + y 1 ≤ 0 from hy.le, fun hint => ?_⟩
+    rw [mem_interior_iff_mem_nhds] at hint
+    have hg : Continuous fun t : ℝ => y + t • (1 : Fin 2 → ℝ) := by fun_prop
+    have hpre := hg.continuousAt (x := 0) (by simpa using hint)
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpre
+    have hmem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
+      rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos (by positivity)]
+      linarith
+    have := hball hmem
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply, Pi.one_apply,
+      smul_eq_mul, mul_one] at this
+    linarith
+  · rintro ⟨hle, hnot⟩
+    by_contra hne
+    have hlt : y 0 + y 1 < 0 := lt_of_le_of_ne hle hne
+    apply hnot
+    have hopen : IsOpen {y : Fin 2 → ℝ | y 0 + y 1 < 0} := isOpen_lt hcont continuous_const
+    exact interior_maximal (t := {y : Fin 2 → ℝ | y 0 + y 1 < 0})
+      (fun z (hz : z 0 + z 1 < 0) => (le_of_lt hz : z 0 + z 1 ≤ 0)) hopen
+      (show y 0 + y 1 < 0 from hlt)
+
+/-! ### Single-output technologies -/
+
+/-- The input vector `z = (-y₁, …, -y_{L-1})` of `y ∈ ℝ^{L}` with output in the last place. -/
+def inputsOf {n : ℕ} (y : Fin (n + 1) → ℝ) : Fin n → ℝ := fun i => -y (Fin.castSucc i)
+
+/-- **Section 5.B** (MWG, p. 129). The production set of a single-output technology with
+production function `f` (output good `L`, free disposal of output):
+`Y = {(-z, q) : q - f(z) ≤ 0, z ≥ 0}`. -/
+def singleOutputSet {n : ℕ} (f : (Fin n → ℝ) → ℝ) : Set (Fin (n + 1) → ℝ) :=
+  {y | 0 ≤ inputsOf y ∧ y (Fin.last n) - f (inputsOf y) ≤ 0}
+
+theorem inputsOf_extendVec {n : ℕ} (z : Fin n → ℝ) (q : ℝ) : inputsOf (extendVec (-z) q) = z := by
+  funext i
+  simp [inputsOf, extendVec]
+
+theorem mem_singleOutputSet {n : ℕ} {f : (Fin n → ℝ) → ℝ} {z : Fin n → ℝ} {q : ℝ} :
+    extendVec (-z) q ∈ singleOutputSet f ↔ 0 ≤ z ∧ q ≤ f z := by
+  change 0 ≤ inputsOf (extendVec (-z) q) ∧
+      extendVec (-z) q (Fin.last n) - f (inputsOf (extendVec (-z) q)) ≤ 0 ↔ _
+  rw [inputsOf_extendVec, sub_nonpos]
+  simp [extendVec]
+
+theorem extendVec_inputsOf {n : ℕ} (y : Fin (n + 1) → ℝ) :
+    extendVec (-inputsOf y) (y (Fin.last n)) = y := by
+  funext i
+  refine Fin.lastCases ?_ (fun j => ?_) i
+  · simp [extendVec]
+  · simp [extendVec, inputsOf]
+
+/-- The partial derivative `∂f(z̄)/∂z_l` of a production function. -/
+noncomputable def partialF {n : ℕ} (f : (Fin n → ℝ) → ℝ) (z : Fin n → ℝ) (l : Fin n) : ℝ :=
+  fderiv ℝ f z (Pi.single l 1)
+
+/-- **Section 5.B** (MWG, p. 130). The marginal rate of technical substitution of input `l` for
+input `k` at `z̄`, `MRTS_{lk}(z̄) = (∂f(z̄)/∂z_l)/(∂f(z̄)/∂z_k)`. -/
+noncomputable def MRTS {n : ℕ} (f : (Fin n → ℝ) → ℝ) (z : Fin n → ℝ) (l k : Fin n) : ℝ :=
+  partialF f z l / partialF f z k
+
+/-- **Exercise 5.B.2** (MWG, p. 132). A single-output technology has constant returns to scale
+if and only if its production function is homogeneous of degree one on `ℝ^{L-1}_+`. -/
+theorem exercise_5_B_2 {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    ConstantReturns (singleOutputSet f) ↔
+      ∀ z : Fin n → ℝ, 0 ≤ z → ∀ α : ℝ, 0 < α → f (α • z) = α * f z := by
+  constructor
+  · intro h z hz α hα
+    have key : ∀ z : Fin n → ℝ, 0 ≤ z → ∀ α : ℝ, 0 < α → α * f z ≤ f (α • z) := by
+      intro z hz α hα
+      have hm : extendVec (-z) (f z) ∈ singleOutputSet f := mem_singleOutputSet.mpr ⟨hz, le_rfl⟩
+      have := h _ hm α hα.le
+      rw [extendVec_smul, smul_neg] at this
+      exact (mem_singleOutputSet.mp this).2
+    apply le_antisymm
+    · have hz' : 0 ≤ α • z := smul_nonneg hα.le hz
+      have := key (α • z) hz' α⁻¹ (inv_pos.mpr hα)
+      rw [smul_smul, inv_mul_cancel₀ hα.ne', one_smul] at this
+      have h2 := mul_le_mul_of_nonneg_left this hα.le
+      rwa [← mul_assoc, mul_inv_cancel₀ hα.ne', one_mul] at h2
+    · exact key z hz α hα
+  · intro h y hy α hα
+    have hy' := hy
+    rw [← extendVec_inputsOf y] at hy' ⊢
+    obtain ⟨hz, hq⟩ := mem_singleOutputSet.mp hy'
+    rw [extendVec_smul, smul_neg, mem_singleOutputSet]
+    refine ⟨smul_nonneg hα hz, ?_⟩
+    rcases hα.lt_or_eq with hpos | hzero
+    · rw [h _ hz α hpos]
+      exact mul_le_mul_of_nonneg_left hq hpos.le
+    · subst hzero
+      have h0 := h 0 le_rfl 2 two_pos
+      rw [smul_zero] at h0
+      rw [zero_smul, zero_mul]
+      linarith
+
+/-- **Exercise 5.B.3** (MWG, p. 134). A single-output production set is convex if and only if
+the production function is concave on `ℝ^{L-1}_+`. -/
+theorem exercise_5_B_3 {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    Convex ℝ (singleOutputSet f) ↔ ConcaveOn ℝ {z : Fin n → ℝ | 0 ≤ z} f := by
+  have hconv : Convex ℝ {z : Fin n → ℝ | 0 ≤ z} := fun x hx y hy a b ha hb _ =>
+    show 0 ≤ a • x + b • y from add_nonneg (smul_nonneg ha hx) (smul_nonneg hb hy)
+  constructor
+  · intro h
+    refine ⟨hconv, fun z hz z' hz' a b ha hb hab => ?_⟩
+    have hm := h (mem_singleOutputSet.mpr ⟨hz, le_rfl⟩)
+      (mem_singleOutputSet.mpr ⟨hz', le_rfl⟩) ha hb hab
+    rw [extendVec_smul, extendVec_smul, extendVec_add, smul_neg, smul_neg, ← neg_add,
+      mem_singleOutputSet] at hm
+    simpa [smul_eq_mul] using hm.2
+  · intro h y hy y' hy' a b ha hb hab
+    rw [← extendVec_inputsOf y] at hy
+    rw [← extendVec_inputsOf y'] at hy'
+    obtain ⟨hz, hq⟩ := mem_singleOutputSet.mp hy
+    obtain ⟨hz', hq'⟩ := mem_singleOutputSet.mp hy'
+    rw [← extendVec_inputsOf y, ← extendVec_inputsOf y', extendVec_smul, extendVec_smul,
+      extendVec_add, smul_neg, smul_neg, ← neg_add, mem_singleOutputSet]
+    refine ⟨hconv hz hz' ha hb hab, ?_⟩
+    calc a * y (Fin.last n) + b * y' (Fin.last n) ≤ a * f (inputsOf y) + b * f (inputsOf y') :=
+          add_le_add (mul_le_mul_of_nonneg_left hq ha) (mul_le_mul_of_nonneg_left hq' hb)
+      _ ≤ f (a • inputsOf y + b • inputsOf y') := by
+          have := h.2 hz hz' ha hb hab
+          simpa [smul_eq_mul] using this
+
+/-- **Exercise 5.B.1** (MWG, p. 132), drawn as two sets in `ℝ²`. The half-plane
+`{y : y₁ + y₂ ≤ 0}` violates irreversibility (it contains `(1, -1)` and `(-1, 1)`), and
+`{y : y₁ ≤ 0, y₂ ≤ -y₁}` satisfies it. -/
+theorem exercise_5_B_1 :
+    ¬ Irreversible {y : Fin 2 → ℝ | y 0 + y 1 ≤ 0} ∧
+      Irreversible {y : Fin 2 → ℝ | y 0 ≤ 0 ∧ y 1 ≤ -y 0} := by
+  constructor
+  · intro h
+    have hy : (![1, -1] : Fin 2 → ℝ) ∈ {y : Fin 2 → ℝ | y 0 + y 1 ≤ 0} := by
+      simp
+    have hne : (![1, -1] : Fin 2 → ℝ) ≠ 0 := by
+      intro h0
+      have := congrFun h0 0
+      simp at this
+    apply h _ hy hne
+    simp
+  · rintro y ⟨h0, h1⟩ hne ⟨h0', h1'⟩
+    simp only [Pi.neg_apply, neg_neg] at h0' h1'
+    apply hne
+    funext i
+    fin_cases i <;> simp <;> linarith
+
+/-- **Figure 5.B.8** (MWG, p. 133). The staircase technology in `ℝ²` (output in integer
+amounts, each unit costing one unit of input) is additive but not convex. -/
+theorem figure_5_B_8 :
+    Additive {y : Fin 2 → ℝ | ∃ k : ℕ, y 1 ≤ k ∧ y 0 ≤ -k} ∧
+      ¬ Convex ℝ {y : Fin 2 → ℝ | ∃ k : ℕ, y 1 ≤ k ∧ y 0 ≤ -k} := by
+  constructor
+  · rintro y ⟨k, hk1, hk0⟩ y' ⟨k', hk1', hk0'⟩
+    refine ⟨k + k', ?_, ?_⟩ <;> simp only [Pi.add_apply, Nat.cast_add] <;> linarith
+  · intro h
+    have ha : (![-1, 1] : Fin 2 → ℝ) ∈ {y : Fin 2 → ℝ | ∃ k : ℕ, y 1 ≤ k ∧ y 0 ≤ -k} :=
+      ⟨1, by simp, by simp⟩
+    have hb : (0 : Fin 2 → ℝ) ∈ {y : Fin 2 → ℝ | ∃ k : ℕ, y 1 ≤ k ∧ y 0 ≤ -k} :=
+      ⟨0, by simp, by simp⟩
+    obtain ⟨k, hk1, hk0⟩ := h ha hb (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, mul_zero,
+      add_zero] at hk1 hk0
+    norm_num at hk1 hk0
+    rcases Nat.eq_zero_or_pos k with hk | hk
+    · subst hk
+      norm_num at hk1
+    · have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+      linarith
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/Profit.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+Attributed local copy from commit `1d3b13b`, with namespace and import substitutions.
+Source: `MicroeconomicTheory/05_Production/MWGProduction/Profit.lean`.
+
+# The profit maximization problem (MWG Section 5.C, pp. 135-139)
+
+The profit function and supply correspondence of a production set `Y ⊆ ℝ^L`:
+
+* `profitFn Y p = sup {p·y : y ∈ Y}` with values in `[-∞, +∞]` (footnote 5), its real version
+  `profit Y p` (where `p·y` is bounded above on `Y`), and `supply Y p`, the set of
+  profit-maximizing plans. The bridge `profit_eq_neg_supportFn` gives `π(p) = -μ_{-Y}(p)`
+  (p. 137) in terms of Chapter 3's support function.
+* The constant-returns example on p. 136, **Exercise 5.C.1**, the law of supply (5.C.3).
+* **Proposition 5.C.1** (i)-(vii), with **Exercise 5.C.2** (= (ii)).
+
+Departures (see `docs/corrections.md`): (iii) is false as printed with prices `p ≫ 0`
+(`proposition_5_C_1_iii_counterexample`); it holds with all `p ≥ 0`
+(`proposition_5_C_1_iii_nonneg`) and with `p ≫ 0` when profits are bounded at some `p₀ ≫ 0`
+(`proposition_5_C_1_iii`). Hotelling's lemma (vi) needs convexity
+(`proposition_5_C_1_vi_nonconvex_counterexample`); (vii) is proved for convex `Y`, with the
+semidefiniteness and `Dy(p̄)p̄ = 0` parts for every `Y`.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open Kreps.ProducerConsumerSurplus.ClassicalDemand Kreps.ProducerConsumerSurplus.ConsumerChoice
+  Filter Topology
+
+variable {L : ℕ}
+
+/-- **Section 5.C** (MWG, p. 136, footnote 5). The profit function
+`π(p) = sup {p·y : y ∈ Y}`, with values in `[-∞, +∞]`. -/
+noncomputable def profitFn (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) : EReal :=
+  ⨆ y ∈ Y, ((p ⬝ᵥ y : ℝ) : EReal)
+
+/-- The real profit function `sup {p·y : y ∈ Y}`, meaningful where `p·y` is bounded above on a
+nonempty `Y` (there it equals `profitFn`, `profitFn_eq_coe`). -/
+noncomputable def profit (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) : ℝ :=
+  sSup ((fun y => p ⬝ᵥ y) '' Y)
+
+/-- **Section 5.C** (MWG, p. 136). The supply correspondence `y(p) = {y ∈ Y : p·y = π(p)}`, the
+set of profit-maximizing production plans. -/
+def supply (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) : Set (Fin L → ℝ) :=
+  {y | y ∈ Y ∧ ∀ y' ∈ Y, p ⬝ᵥ y' ≤ p ⬝ᵥ y}
+
+/-- `p·y ≤ π(p)` for every `y ∈ Y`. -/
+theorem le_profitFn {Y : Set (Fin L → ℝ)} {p y : Fin L → ℝ} (hy : y ∈ Y) :
+    ((p ⬝ᵥ y : ℝ) : EReal) ≤ profitFn Y p :=
+  le_iSup₂ (f := fun y (_ : y ∈ Y) => ((p ⬝ᵥ y : ℝ) : EReal)) y hy
+
+/-- An upper bound for profits bounds the profit function. -/
+theorem profitFn_le {Y : Set (Fin L → ℝ)} {p : Fin L → ℝ} {c : EReal}
+    (h : ∀ y ∈ Y, ((p ⬝ᵥ y : ℝ) : EReal) ≤ c) : profitFn Y p ≤ c :=
+  iSup₂_le h
+
+/-- Where profits are bounded above on a nonempty `Y`, the two profit functions agree. -/
+theorem profitFn_eq_coe {Y : Set (Fin L → ℝ)} (hne : Y.Nonempty) {p : Fin L → ℝ}
+    (hb : BddAbove ((fun y => p ⬝ᵥ y) '' Y)) : profitFn Y p = (profit Y p : EReal) := by
+  apply le_antisymm
+  · exact profitFn_le fun y hy => EReal.coe_le_coe_iff.mpr (le_csSup hb ⟨y, hy, rfl⟩)
+  · by_contra h
+    rw [not_le] at h
+    obtain ⟨r, hr1, hr2⟩ := EReal.lt_iff_exists_real_btwn.mp h
+    have : profit Y p ≤ r := by
+      apply csSup_le (hne.image _)
+      rintro _ ⟨y, hy, rfl⟩
+      exact (EReal.coe_le_coe_iff.mp ((le_profitFn hy).trans hr1.le))
+    have := EReal.coe_lt_coe_iff.mp hr2
+    linarith
+
+/-- **Footnote 5** (MWG, p. 136). Where profits are unbounded, `π(p) = +∞`. -/
+theorem profitFn_eq_top {Y : Set (Fin L → ℝ)} {p : Fin L → ℝ}
+    (hb : ¬ BddAbove ((fun y => p ⬝ᵥ y) '' Y)) : profitFn Y p = ⊤ := by
+  rw [EReal.eq_top_iff_forall_lt]
+  intro r
+  rw [not_bddAbove_iff] at hb
+  obtain ⟨_, ⟨y, hy, rfl⟩, hlt⟩ := hb r
+  exact (EReal.coe_lt_coe_iff.mpr hlt).trans_le (le_profitFn hy)
+
+/-- `π(p) < +∞` exactly when profits are bounded above. -/
+theorem profitFn_lt_top_iff {Y : Set (Fin L → ℝ)} {p : Fin L → ℝ} :
+    profitFn Y p < ⊤ ↔ BddAbove ((fun y => p ⬝ᵥ y) '' Y) := by
+  constructor
+  · intro h
+    by_contra hb
+    rw [profitFn_eq_top hb] at h
+    exact lt_irrefl _ h
+  · rintro ⟨m, hm⟩
+    exact (profitFn_le fun y hy => EReal.coe_le_coe_iff.mpr (hm ⟨y, hy, rfl⟩)).trans_lt
+      (EReal.coe_lt_top m)
+
+/-- A profit-maximizing plan gives the value of the profit function. -/
+theorem profit_eq_of_mem_supply {Y : Set (Fin L → ℝ)} {p y : Fin L → ℝ} (hy : y ∈ supply Y p) :
+    profit Y p = p ⬝ᵥ y :=
+  IsGreatest.csSup_eq ⟨⟨y, hy.1, rfl⟩, by rintro _ ⟨y', hy', rfl⟩; exact hy.2 y' hy'⟩
+
+/-- A profit-maximizing plan gives the value of the extended profit function. -/
+theorem profitFn_eq_of_mem_supply {Y : Set (Fin L → ℝ)} {p y : Fin L → ℝ}
+    (hy : y ∈ supply Y p) : profitFn Y p = ((p ⬝ᵥ y : ℝ) : EReal) :=
+  le_antisymm (profitFn_le fun y' hy' => EReal.coe_le_coe_iff.mpr (hy.2 y' hy'))
+    (le_profitFn hy.1)
+
+/-- `y ∈ y(p)` iff `y ∈ Y` and `p·y = π(p)`, the book's definition (p. 136). -/
+theorem mem_supply_iff {Y : Set (Fin L → ℝ)} {p y : Fin L → ℝ} :
+    y ∈ supply Y p ↔ y ∈ Y ∧ ((p ⬝ᵥ y : ℝ) : EReal) = profitFn Y p := by
+  constructor
+  · intro hy
+    exact ⟨hy.1, (profitFn_eq_of_mem_supply hy).symm⟩
+  · rintro ⟨hy, h⟩
+    refine ⟨hy, fun y' hy' => ?_⟩
+    have := le_profitFn (p := p) hy'
+    rw [← h] at this
+    exact EReal.coe_le_coe_iff.mp this
+
+open scoped Pointwise in
+/-- **Section 5.C** (MWG, p. 137). `π(p) = -μ_{-Y}(p)`, where `μ_{-Y}` is Chapter 3's support
+function (Definition 3.F.1) of `-Y`. -/
+theorem profit_eq_neg_supportFn (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) :
+    profit Y p = -supportFn (-Y) p := by
+  unfold profit supportFn
+  have : (fun x => p ⬝ᵥ x) '' (-Y) = -((fun y => p ⬝ᵥ y) '' Y) := by
+    ext t
+    simp only [Set.mem_image, Set.mem_neg]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨-x, hx, by simp [dotProduct_neg]⟩
+    · rintro ⟨y, hy, h⟩
+      exact ⟨-y, by rwa [neg_neg], by rw [dotProduct_neg, h, neg_neg]⟩
+  rw [this, Real.sInf_neg, neg_neg]
+
+open scoped Pointwise in
+/-- **Section 5.C** (MWG, p. 137). The supply correspondence is `-` the set of minimizers of
+`p·x` on `-Y`. -/
+theorem supply_eq_neg_supportArgmin (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) :
+    supply Y p = -supportArgmin (-Y) p := by
+  ext y
+  simp only [supply, supportArgmin, Set.mem_neg, Set.mem_ofPred_eq, neg_neg]
+  constructor
+  · rintro ⟨hy, hmax⟩
+    refine ⟨hy, fun x hx => ?_⟩
+    have := hmax (-x) hx
+    simp only [dotProduct_neg] at this ⊢
+    linarith
+  · rintro ⟨hy, hmin⟩
+    refine ⟨hy, fun y' hy' => ?_⟩
+    have := hmin (-y') (by rwa [neg_neg])
+    simp only [dotProduct_neg] at this ⊢
+    linarith
+
+open scoped Pointwise in
+/-- Boundedness of profits on `Y` is boundedness below of `p·x` on `-Y`. -/
+theorem bddAbove_iff_bddBelow_neg (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) :
+    BddAbove ((fun y => p ⬝ᵥ y) '' Y) ↔ BddBelow ((fun x => p ⬝ᵥ x) '' (-Y)) := by
+  constructor
+  · rintro ⟨m, hm⟩
+    refine ⟨-m, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    have := hm ⟨-x, hx, rfl⟩
+    simp only [dotProduct_neg] at this
+    linarith
+  · rintro ⟨m, hm⟩
+    refine ⟨-m, ?_⟩
+    rintro _ ⟨y, hy, rfl⟩
+    have := hm ⟨-y, by rwa [Set.mem_neg, neg_neg], rfl⟩
+    simp only [dotProduct_neg] at this
+    linarith
+
+/-! ### The example on p. 136 and Exercise 5.C.1 -/
+
+/-- The constant-returns technology of p. 136: one unit of good 2 per unit of good 1 used,
+with free disposal: `{y ∈ ℝ² : y₁ ≤ 0, y₁ + y₂ ≤ 0}`. -/
+def oneForOneTech : Set (Fin 2 → ℝ) := {y | y 0 ≤ 0 ∧ y 0 + y 1 ≤ 0}
+
+/-- **Section 5.C** (MWG, p. 136). For the one-for-one constant-returns technology and `p ≫ 0`,
+`π(p) = 0` if `p₂ ≤ p₁` and `π(p) = +∞` if `p₂ > p₁`. -/
+theorem example_5_C_profit_oneForOne {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    (p 1 ≤ p 0 → profitFn oneForOneTech p = 0) ∧
+      (p 0 < p 1 → profitFn oneForOneTech p = ⊤) := by
+  constructor
+  · intro h
+    apply le_antisymm
+    · apply profitFn_le
+      rintro y ⟨h0, h1⟩
+      rw [EReal.coe_nonpos]
+      simp only [dotProduct, Fin.sum_univ_two]
+      nlinarith [hp 0, hp 1]
+    · have := le_profitFn (Y := oneForOneTech) (p := p) (y := 0)
+        ⟨le_rfl, by simp⟩
+      simpa using this
+  · intro h
+    apply profitFn_eq_top
+    rw [not_bddAbove_iff]
+    intro r
+    set t := (|r| + 1) / (p 1 - p 0) with ht
+    have hpos : 0 < p 1 - p 0 := by linarith
+    refine ⟨_, ⟨![-t, t], ⟨?_, ?_⟩, rfl⟩, ?_⟩
+    · simp only [Matrix.cons_val_zero, neg_nonpos]
+      exact div_nonneg (by positivity) hpos.le
+    · simp
+    · simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+      have : p 0 * -t + p 1 * t = |r| + 1 := by
+        rw [ht]
+        field_simp
+        ring
+      rw [this]
+      linarith [le_abs_self r]
+
+/-- **Exercise 5.C.1** (MWG, p. 136). With nondecreasing returns to scale, either `π(p) ≤ 0` or
+`π(p) = +∞`. -/
+theorem exercise_5_C_1 {Y : Set (Fin L → ℝ)} (h : NondecreasingReturns Y) (p : Fin L → ℝ) :
+    profitFn Y p ≤ 0 ∨ profitFn Y p = ⊤ := by
+  by_cases hpos : ∃ y ∈ Y, 0 < p ⬝ᵥ y
+  · right
+    obtain ⟨y, hy, hpy⟩ := hpos
+    apply profitFn_eq_top
+    rw [not_bddAbove_iff]
+    intro r
+    set α := max 1 ((|r| + 1) / (p ⬝ᵥ y)) with hα
+    refine ⟨_, ⟨α • y, h y hy α (le_max_left _ _), rfl⟩, ?_⟩
+    change r < p ⬝ᵥ (α • y)
+    rw [dotProduct_smul, smul_eq_mul]
+    have h1 : (|r| + 1) / (p ⬝ᵥ y) ≤ α := le_max_right _ _
+    have h2 : |r| + 1 ≤ α * (p ⬝ᵥ y) := by
+      rwa [div_le_iff₀ hpy] at h1
+    linarith [le_abs_self r]
+  · left
+    push Not at hpos
+    exact profitFn_le fun y hy => EReal.coe_nonpos.mpr (hpos y hy)
+
+/-! ### Proposition 5.C.1 -/
+
+/-- **Proposition 5.C.1(i)** (MWG, p. 138). The profit function is homogeneous of degree one:
+`π(αp) = απ(p)` for `α > 0`. -/
+theorem proposition_5_C_1_i (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) {α : ℝ} (hα : 0 < α) :
+    profitFn Y (α • p) = (α : EReal) * profitFn Y p := by
+  have key : ∀ (β : ℝ), 0 < β → ∀ q : Fin L → ℝ,
+      profitFn Y (β • q) ≤ (β : EReal) * profitFn Y q := by
+    intro β hβ q
+    apply profitFn_le
+    intro y hy
+    rw [smul_dotProduct, smul_eq_mul, EReal.coe_mul]
+    exact mul_le_mul_of_nonneg_left (le_profitFn hy) (EReal.coe_nonneg.mpr hβ.le)
+  apply le_antisymm (key α hα p)
+  have h2 := key α⁻¹ (inv_pos.mpr hα) (α • p)
+  rw [smul_smul, inv_mul_cancel₀ hα.ne', one_smul] at h2
+  calc (α : EReal) * profitFn Y p ≤ (α : EReal) * ((α⁻¹ : ℝ) * profitFn Y (α • p)) :=
+        mul_le_mul_of_nonneg_left h2 (EReal.coe_nonneg.mpr hα.le)
+    _ = profitFn Y (α • p) := by
+        rw [← mul_assoc, ← EReal.coe_mul, mul_inv_cancel₀ hα.ne', EReal.coe_one, one_mul]
+
+/-- **Proposition 5.C.1(ii)** and **Exercise 5.C.2** (MWG, p. 138). The profit function is
+convex: `π(αp + (1-α)p') ≤ απ(p) + (1-α)π(p')` for `α ∈ [0, 1]`, in `[-∞, +∞]`. -/
+theorem proposition_5_C_1_ii (Y : Set (Fin L → ℝ)) (p p' : Fin L → ℝ) {α : ℝ} (h0 : 0 ≤ α)
+    (h1 : α ≤ 1) :
+    profitFn Y (α • p + (1 - α) • p') ≤
+      (α : EReal) * profitFn Y p + ((1 - α : ℝ) : EReal) * profitFn Y p' := by
+  apply profitFn_le
+  intro y hy
+  rw [add_dotProduct, smul_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul,
+    EReal.coe_add, EReal.coe_mul, EReal.coe_mul]
+  exact add_le_add (mul_le_mul_of_nonneg_left (le_profitFn hy) (EReal.coe_nonneg.mpr h0))
+    (mul_le_mul_of_nonneg_left (le_profitFn hy) (EReal.coe_nonneg.mpr (by linarith)))
+
+/-- **Exercise 5.C.2** (MWG, p. 138), the hint's argument for a maximizer `y ∈ y(αp + (1-α)p')`. -/
+theorem exercise_5_C_2 (Y : Set (Fin L → ℝ)) (p p' : Fin L → ℝ) {α : ℝ} (h0 : 0 ≤ α)
+    (h1 : α ≤ 1) :
+    profitFn Y (α • p + (1 - α) • p') ≤
+      (α : EReal) * profitFn Y p + ((1 - α : ℝ) : EReal) * profitFn Y p' :=
+  proposition_5_C_1_ii Y p p' h0 h1
+
+/-- **Proposition 5.C.1(ii)** (MWG, p. 138), real form: `π` is convex on the convex set of
+prices at which profits are bounded, from the concavity of Chapter 3's support function. -/
+theorem proposition_5_C_1_ii_real {Y : Set (Fin L → ℝ)} (hne : Y.Nonempty) :
+    ConvexOn ℝ {p : Fin L → ℝ | BddAbove ((fun y => p ⬝ᵥ y) '' Y)} (profit Y) := by
+  have hne' : (-Y).Nonempty := by
+    obtain ⟨y, hy⟩ := hne
+    exact ⟨-y, by rwa [Set.mem_neg, neg_neg]⟩
+  have hc := supportFn_concaveOn hne'
+  have hdom : {p : Fin L → ℝ | BddAbove ((fun y => p ⬝ᵥ y) '' Y)} =
+      {p : Fin L → ℝ | BddBelow ((fun x => p ⬝ᵥ x) '' (-Y))} := by
+    ext p
+    exact bddAbove_iff_bddBelow_neg Y p
+  rw [hdom]
+  have : profit Y = -supportFn (-Y) := funext fun p => profit_eq_neg_supportFn Y p
+  rw [this]
+  exact hc.neg
+
+/-- A nonzero vector of `ℝ^L` with a negative coordinate is unbounded against free disposal:
+if `Y` is nonempty with free disposal and `p·y ≤ c` on `Y`, then `p ≥ 0`. -/
+theorem nonneg_of_bdd_freeDisposal {Y : Set (Fin L → ℝ)} (hne : Y.Nonempty)
+    (hfd : FreeDisposal Y) {p : Fin L → ℝ} {c : ℝ} (hc : ∀ y ∈ Y, p ⬝ᵥ y ≤ c) : 0 ≤ p := by
+  intro l
+  by_contra hl0
+  have hl : p l < 0 := not_le.mp hl0
+  have hpl : p l ≠ 0 := hl.ne
+  obtain ⟨y, hy⟩ := hne
+  set t := (|c| + |p ⬝ᵥ y| + 1) / (-p l) with ht
+  have htpos : 0 ≤ t := div_nonneg (by positivity) (by linarith)
+  have hmem : y - t • Pi.single l 1 ∈ Y := by
+    apply hfd y hy
+    exact sub_le_self y (smul_nonneg htpos (Pi.single_nonneg.mpr zero_le_one))
+  have := hc _ hmem
+  rw [dotProduct_sub, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul] at this
+  have h2 : t * p l = -(|c| + |p ⬝ᵥ y| + 1) := by
+    rw [ht, div_mul_eq_mul_div, div_neg, mul_div_assoc, div_self hpl, mul_one]
+  rw [h2] at this
+  linarith [le_abs_self c, neg_abs_le (p ⬝ᵥ y)]
+
+/-- **Proposition 5.C.1(iii)**, corrected (MWG, p. 138). If `Y` is closed, convex and has free
+disposal, then `Y = {y : p·y ≤ π(p) for all p ≥ 0}`. -/
+theorem proposition_5_C_1_iii_nonneg {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y)
+    (hc : Convex ℝ Y) (hfd : FreeDisposal Y) :
+    Y = {y | ∀ p : Fin L → ℝ, 0 ≤ p → ((p ⬝ᵥ y : ℝ) : EReal) ≤ profitFn Y p} := by
+  ext x
+  constructor
+  · intro hx p _
+    exact le_profitFn hx
+  · intro hx
+    by_contra hxY
+    rcases Y.eq_empty_or_nonempty with hY | hne
+    · have := hx 0 le_rfl
+      rw [hY] at this
+      simp [profitFn] at this
+    obtain ⟨q, c, hqx, hqY⟩ := separation_section_3_F hcl hc hxY
+    have hb : ∀ y ∈ Y, (-q) ⬝ᵥ y ≤ -c := by
+      intro y hy
+      rw [neg_dotProduct]
+      linarith [hqY y hy]
+    have hp0 := nonneg_of_bdd_freeDisposal hne hfd hb
+    have h1 := (hx (-q) hp0).trans (profitFn_le fun y hy => EReal.coe_le_coe_iff.mpr (hb y hy))
+    have h2 := EReal.coe_le_coe_iff.mp h1
+    rw [neg_dotProduct] at h2
+    linarith
+
+/-- **Proposition 5.C.1(iii)** (MWG, p. 138) with prices `p ≫ 0`, under the extra hypothesis
+that profits are bounded at some `p₀ ≫ 0` (or `Y = ∅`): if `Y` is closed, convex and has free
+disposal, then `Y = {y : p·y ≤ π(p) for all p ≫ 0}`. -/
+theorem proposition_5_C_1_iii {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y) (hc : Convex ℝ Y)
+    (hfd : FreeDisposal Y) {p₀ : Fin L → ℝ} (hp₀ : StrictlyPositive p₀)
+    (hb₀ : BddAbove ((fun y => p₀ ⬝ᵥ y) '' Y)) :
+    Y = {y | ∀ p : Fin L → ℝ, StrictlyPositive p → ((p ⬝ᵥ y : ℝ) : EReal) ≤ profitFn Y p} := by
+  ext x
+  constructor
+  · intro hx p _
+    exact le_profitFn hx
+  · intro hx
+    by_contra hxY
+    rcases Y.eq_empty_or_nonempty with hY | hne
+    · have := hx p₀ hp₀
+      rw [hY] at this
+      simp [profitFn] at this
+    obtain ⟨m, hm⟩ := hb₀
+    obtain ⟨q, c, hqx, hqY⟩ := separation_section_3_F hcl hc hxY
+    have hb : ∀ y ∈ Y, (-q) ⬝ᵥ y ≤ -c := by
+      intro y hy
+      rw [neg_dotProduct]
+      linarith [hqY y hy]
+    have hp0 := nonneg_of_bdd_freeDisposal hne hfd hb
+    set δ := (-q) ⬝ᵥ x + c with hδ
+    have hδpos : 0 < δ := by rw [hδ, neg_dotProduct]; linarith
+    set A := |m - p₀ ⬝ᵥ x| with hA
+    set ε := δ / (2 * (δ + A)) with hε
+    have hδA : 0 < δ + A := by positivity
+    have hεpos : 0 < ε := by positivity
+    have hε1 : ε < 1 := by
+      rw [hε, div_lt_one (by positivity)]
+      have : 0 ≤ A := abs_nonneg _
+      linarith
+    set p := (1 - ε) • (-q) + ε • p₀ with hp
+    have hppos : StrictlyPositive p := by
+      intro l
+      simp only [hp, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      have := hp0 l
+      have := hp₀ l
+      have : 0 ≤ (1 - ε) * (-q) l := mul_nonneg (by linarith) (hp0 l)
+      nlinarith
+    have hbound : ∀ y ∈ Y, p ⬝ᵥ y ≤ (1 - ε) * (-c) + ε * m := by
+      intro y hy
+      simp only [hp, add_dotProduct, smul_dotProduct, smul_eq_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_left (hb y hy) (by linarith))
+        (mul_le_mul_of_nonneg_left (hm ⟨y, hy, rfl⟩) hεpos.le)
+    have h1 := (hx p hppos).trans
+      (profitFn_le fun y hy => EReal.coe_le_coe_iff.mpr (hbound y hy))
+    have h2 := EReal.coe_le_coe_iff.mp h1
+    simp only [hp, add_dotProduct, smul_dotProduct, smul_eq_mul] at h2
+    have hkey : ε * (δ + A) < δ := by
+      have : ε * (δ + A) = δ / 2 := by
+        rw [hε]
+        field_simp
+      linarith
+    have hAge : m - p₀ ⬝ᵥ x ≤ A := le_abs_self _
+    have : (1 - ε) * ((-q) ⬝ᵥ x) + ε * (p₀ ⬝ᵥ x) - ((1 - ε) * (-c) + ε * m) =
+        (1 - ε) * δ - ε * (m - p₀ ⬝ᵥ x) := by
+      rw [hδ]; ring
+    nlinarith
+
+/-- **Proposition 5.C.1(iii)** is false as printed (correction): `Y = {y ∈ ℝ² : y₂ ≤ 0}` is
+nonempty, closed, convex and has free disposal, `π(p) = +∞` for every `p ≫ 0`, so
+`{y : p·y ≤ π(p) for all p ≫ 0} = ℝ² ≠ Y`. -/
+theorem proposition_5_C_1_iii_counterexample :
+    let Y : Set (Fin 2 → ℝ) := {y | y 1 ≤ 0}
+    Y.Nonempty ∧ IsClosed Y ∧ Convex ℝ Y ∧ FreeDisposal Y ∧
+      (∀ p : Fin 2 → ℝ, StrictlyPositive p → profitFn Y p = ⊤) ∧
+      ![0, 1] ∉ Y ∧
+      ∀ p : Fin 2 → ℝ, StrictlyPositive p →
+        ((p ⬝ᵥ ![0, 1] : ℝ) : EReal) ≤ profitFn Y p := by
+  intro Y
+  have htop : ∀ p : Fin 2 → ℝ, StrictlyPositive p → profitFn Y p = ⊤ := by
+    intro p hp
+    apply profitFn_eq_top
+    rw [not_bddAbove_iff]
+    intro r
+    refine ⟨_, ⟨![(|r| + 1) / p 0, 0], by simp [Y], rfl⟩, ?_⟩
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      mul_zero, add_zero]
+    rw [mul_div_cancel₀ _ (hp 0).ne']
+    linarith [le_abs_self r]
+  refine ⟨⟨0, by simp [Y]⟩, isClosed_le (continuous_apply 1) continuous_const, ?_, ?_, htop,
+    by simp [Y], fun p hp => by rw [htop p hp]; exact le_top⟩
+  · intro y hy y' hy' a b ha hb _
+    simp only [Y, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hy hy' ⊢
+    nlinarith
+  · intro y hy y' hy'
+    exact (hy' 1).trans hy
+
+/-- **Proposition 5.C.1(iv)** (MWG, p. 138). The supply correspondence is homogeneous of degree
+zero: `y(αp) = y(p)` for `α > 0`. -/
+theorem proposition_5_C_1_iv (Y : Set (Fin L → ℝ)) (p : Fin L → ℝ) {α : ℝ} (hα : 0 < α) :
+    supply Y (α • p) = supply Y p := by
+  ext y
+  simp only [supply, Set.mem_ofPred_eq, smul_dotProduct, smul_eq_mul]
+  constructor
+  · rintro ⟨hy, h⟩
+    exact ⟨hy, fun y' hy' => le_of_mul_le_mul_left (h y' hy') hα⟩
+  · rintro ⟨hy, h⟩
+    exact ⟨hy, fun y' hy' => mul_le_mul_of_nonneg_left (h y' hy') hα.le⟩
+
+/-- **Proposition 5.C.1(v)** (MWG, p. 138), first part. If `Y` is convex, `y(p)` is convex. -/
+theorem proposition_5_C_1_v_convex {Y : Set (Fin L → ℝ)} (hc : Convex ℝ Y) (p : Fin L → ℝ) :
+    Convex ℝ (supply Y p) := by
+  rintro y ⟨hy, hmax⟩ y' ⟨hy', hmax'⟩ a b ha hb hab
+  refine ⟨hc hy hy' ha hb hab, fun z hz => ?_⟩
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  have h1 := hmax z hz
+  have h2 := hmax' z hz
+  calc p ⬝ᵥ z = a * p ⬝ᵥ z + b * p ⬝ᵥ z := by rw [← add_mul, hab, one_mul]
+    _ ≤ a * p ⬝ᵥ y + b * p ⬝ᵥ y' :=
+        add_le_add (mul_le_mul_of_nonneg_left h1 ha) (mul_le_mul_of_nonneg_left h2 hb)
+
+/-- **Proposition 5.C.1(v)** (MWG, p. 138), second part. If `Y` is strictly convex, `y(p)` has
+at most one element (for `p ≠ 0`). -/
+theorem proposition_5_C_1_v_strict {Y : Set (Fin L → ℝ)} (hsc : StrictConvex ℝ Y)
+    {p : Fin L → ℝ} (hp : p ≠ 0) : (supply Y p).Subsingleton := by
+  intro y hy y' hy'
   by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  · exact ht ⟨f t, hf t ht', g t, hg t ht', hlt⟩
-  · exact ht ⟨g t, hg t ht', f t, hf t ht', hgt⟩
+  have hint := hsc hy.1 hy'.1 hne (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2)
+    (by norm_num)
+  set m := (1 / 2 : ℝ) • y + (1 / 2 : ℝ) • y'
+  have hnhds : Y ∈ 𝓝 m := mem_interior_iff_mem_nhds.mp hint
+  have hg : Continuous fun t : ℝ => m + t • p := by fun_prop
+  have hpre := hg.continuousAt (x := 0) (by simpa using hnhds)
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpre
+  have hmem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
+    rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos (by positivity)]
+    linarith
+  have hin : m + (ε / 2) • p ∈ Y := hball hmem
+  have hle := hy.2 _ hin
+  have hle' := hy'.2 y hy.1
+  have hle'' := hy.2 y' hy'.1
+  have hpp : 0 < p ⬝ᵥ p := by
+    have h0 : 0 ≤ p ⬝ᵥ p := Finset.sum_nonneg fun i _ => mul_self_nonneg (p i)
+    exact lt_of_le_of_ne h0 (Ne.symm fun h => hp (dotProduct_self_eq_zero.mp h))
+  simp only [m, dotProduct_add, dotProduct_smul, smul_eq_mul] at hle
+  nlinarith
 
-/-- Every selection of firm supply gives the same producer surplus. -/
-theorem producerSurplusChange_selection_independent {k : ℕ}
-    (Y : Set (Fin k → ℝ)) (p : Fin k → ℝ) (i : Fin k) (s r : ℝ → ℝ) (a b : ℝ)
-    (hs : ∀ t ∈ Set.uIoc a b, s t ∈ OutputSupply Y p i t)
-    (hr : ∀ t ∈ Set.uIoc a b, r t ∈ OutputSupply Y p i t) :
-    ProducerSurplusChange s a b = ProducerSurplusChange r a b :=
-  integral_selections_eq _ (supply_countable_exceptions Y p i) s r a b hs hr
+/-- **Proposition 5.C.1(vi), Hotelling's lemma** (MWG, p. 138), for closed convex `Y`: if
+`y(p̄) = {ȳ}`, then profits are finite near `p̄` and `π` is differentiable at `p̄` with
+`∇π(p̄) = ȳ`. Proof: Proposition 3.F.1 (Chapter 3) applied to `-Y`. -/
+theorem proposition_5_C_1_vi {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y) (hc : Convex ℝ Y)
+    {p y : Fin L → ℝ} (hy : supply Y p = {y}) :
+    (∀ᶠ q in 𝓝 p, BddAbove ((fun y => q ⬝ᵥ y) '' Y)) ∧
+      HasFDerivAt (profit Y) (dualityDotCLM y) p := by
+  have hmem : -y ∈ supportArgmin (-Y) p := by
+    have : y ∈ supply Y p := by rw [hy]; rfl
+    rw [supply_eq_neg_supportArgmin] at this
+    exact this
+  have huniq : ∀ x ∈ supportArgmin (-Y) p, x = -y := by
+    intro x hx
+    have : -x ∈ supply Y p := by
+      rw [supply_eq_neg_supportArgmin, Set.mem_neg, neg_neg]
+      exact hx
+    rw [hy] at this
+    rw [← neg_neg x, show -x = y from this]
+  have hcl' : IsClosed (-Y) := hcl.neg
+  have hc' : Convex ℝ (-Y) := hc.neg
+  obtain ⟨hb, hd⟩ := duality_differentiable_of_unique hcl' hc' hmem huniq
+  refine ⟨?_, ?_⟩
+  · filter_upwards [hb] with q hq
+    exact (bddAbove_iff_bddBelow_neg Y q).mpr hq
+  · have : profit Y = fun q => -supportFn (-Y) q := funext fun q => profit_eq_neg_supportFn Y q
+    rw [this]
+    have h2 := hd.neg
+    have heq : -dualityDotCLM (-y) = dualityDotCLM (L := L) y := by
+      ext q
+      simp [dualityDotCLM_apply]
+    rwa [heq] at h2
 
-/-- Every selection of Hicksian quantities gives the same compensated-demand integral. -/
-theorem hicksian_integral_selection_independent {k : ℕ}
-    (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ) (i : Fin k) (v : ℝ)
-    (h g : ℝ → ℝ) (a b : ℝ)
-    (hh : ∀ t ∈ Set.uIoc a b, h t ∈ HicksianGood u p i v t)
-    (hg : ∀ t ∈ Set.uIoc a b, g t ∈ HicksianGood u p i v t) :
-    (∫ t in a..b, h t) = ∫ t in a..b, g t :=
-  integral_selections_eq _ (proposition_12_10b u p i v) h g a b hh hg
+/-- The nonconvex production set `ℝ²_- ∪ {y : y₁ + y₂ ≤ -1}` (closed, free disposal). -/
+def hotellingCounterexampleSet : Set (Fin 2 → ℝ) :=
+  {y | y ≤ 0} ∪ {y | y 0 + y 1 ≤ -1}
 
-/-- The analytic FTC step permits countably many exceptional prices, as in pp. 293 and 298.
-This is a supporting lemma, not a primitive-assumption proof of either economic result. -/
-theorem surplus_integral_of_countable_exceptions (value quantity : ℝ → ℝ) (a b : ℝ)
-    {E : Set ℝ} (hc : E.Countable) (hv : ContinuousOn value (Set.uIcc a b))
-    (hd : ∀ t ∈ Set.Ioo (min a b) (max a b) \ E, HasDerivAt value (quantity t) t)
-    (hi : IntervalIntegrable quantity volume a b) :
-    (∫ t in a..b, quantity t) = value b - value a :=
-  integral_eq_of_hasDerivAt_off_countable value quantity hc hv hd hi
+/-- **Proposition 5.C.1(vi)** needs convexity (correction): `Y = ℝ²_- ∪ {y : y₁ + y₂ ≤ -1}` is
+nonempty, closed and has free disposal, `y(1, 1) = {0}`, but `π(1 + δ, 1) = +∞` for every
+`δ > 0`, so `π` is not finite near `(1, 1)`, let alone differentiable. -/
+theorem proposition_5_C_1_vi_nonconvex_counterexample :
+    IsClosed hotellingCounterexampleSet ∧ FreeDisposal hotellingCounterexampleSet ∧
+      supply hotellingCounterexampleSet ![1, 1] = {0} ∧
+      ∀ δ : ℝ, 0 < δ → profitFn hotellingCounterexampleSet ![1 + δ, 1] = ⊤ := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact (isClosed_le continuous_id continuous_const).union
+      (isClosed_le (by fun_prop) continuous_const)
+  · rintro y (hy | hy) y' hy'
+    · exact Or.inl (hy'.trans hy)
+    · right
+      simp only [Set.mem_ofPred_eq] at hy ⊢
+      linarith [hy' 0, hy' 1]
+  · ext y
+    simp only [supply, hotellingCounterexampleSet, Set.mem_union, Set.mem_ofPred_eq,
+      Set.mem_singleton_iff, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero,
+      Matrix.cons_val_one, one_mul]
+    constructor
+    · rintro ⟨hy, hmax⟩
+      have h0 := hmax 0 (Or.inl le_rfl)
+      simp only [Pi.zero_apply, add_zero] at h0
+      rcases hy with hy | hy
+      · funext i
+        fin_cases i
+        · have h0' : y 0 ≤ 0 := hy 0
+          have h1' : y 1 ≤ 0 := hy 1
+          simp only [Fin.zero_eta, Fin.isValue, Pi.zero_apply]
+          linarith
+        · have h0' : y 0 ≤ 0 := hy 0
+          have h1' : y 1 ≤ 0 := hy 1
+          simp only [Fin.mk_one, Fin.isValue, Pi.zero_apply]
+          linarith
+      · linarith
+    · rintro rfl
+      refine ⟨Or.inl le_rfl, fun y' hy' => ?_⟩
+      simp only [Pi.zero_apply, add_zero]
+      rcases hy' with hy' | hy'
+      · have h0' : y' 0 ≤ 0 := hy' 0
+        have h1' : y' 1 ≤ 0 := hy' 1
+        linarith
+      · linarith
+  · intro δ hδ
+    apply profitFn_eq_top
+    rw [not_bddAbove_iff]
+    intro r
+    set t := (|r| + 2) / δ with ht
+    refine ⟨_, ⟨![t, -1 - t], Or.inr (by simp), rfl⟩, ?_⟩
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    have : δ * t = |r| + 2 := by rw [ht]; field_simp
+    nlinarith [le_abs_self r]
 
-end Kreps.ProducerConsumerSurplus
+/-- **Section 5.C** (MWG, p. 138), the law of supply (5.C.3): `(p - p')·(y - y') ≥ 0` for
+`y ∈ y(p)` and `y' ∈ y(p')`, by the revealed preference argument. -/
+theorem law_of_supply {Y : Set (Fin L → ℝ)} {p p' y y' : Fin L → ℝ} (hy : y ∈ supply Y p)
+    (hy' : y' ∈ supply Y p') : 0 ≤ (p - p') ⬝ᵥ (y - y') := by
+  have h1 := hy.2 y' hy'.1
+  have h2 := hy'.2 y hy.1
+  rw [sub_dotProduct, dotProduct_sub, dotProduct_sub]
+  linarith
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138), semidefiniteness, for any `Y`: if `y(·)` is a
+selection from the supply correspondence near `p̄` with derivative `Dy` at `p̄`, then
+`Dy(p̄)` is positive semidefinite (the law of supply in differential form). -/
+theorem proposition_5_C_1_vii_psd {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)}
+    {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, ys q ∈ supply Y q)
+    {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt ys D p) :
+    PosSemidefMWG (jacobian D) := by
+  intro z
+  rw [jacobian_mulVec]
+  set γ : ℝ → Fin L → ℝ := fun t => p + t • z with hγ
+  have hγd : HasDerivAt γ z 0 := by
+    have h := ((hasDerivAt_id (0 : ℝ)).smul_const z).const_add p
+    simp only [id, one_smul] at h
+    exact h
+  have hγ0 : γ 0 = p := by simp [γ]
+  have hcomp : HasDerivAt (fun t => ys (γ t)) (D z) 0 := by
+    rw [← hγ0] at hD
+    exact hD.comp_hasDerivAt 0 hγd
+  have hg : HasDerivAt (fun t => ∑ l, z l * ys (γ t) l) (∑ l, z l * D z l) 0 :=
+    HasDerivAt.fun_sum fun l _ => (hasDerivAt_pi.mp hcomp l).const_mul (z l)
+  rw [← neg_nonpos]
+  apply hasDerivAt_nonpos_of_right_le hg.neg
+  have hcont : Tendsto γ (𝓝[>] 0) (𝓝 p) := by
+    rw [← hγ0]
+    exact hγd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  filter_upwards [hcont.eventually hys, self_mem_nhdsWithin] with t ht htpos
+  have hlaw := law_of_supply ht hys.self_of_nhds
+  have hsub : γ t - p = t • z := by simp [γ]
+  rw [hsub, smul_dotProduct, smul_eq_mul, dotProduct_sub] at hlaw
+  have : 0 ≤ z ⬝ᵥ ys (γ t) - z ⬝ᵥ ys p := by
+    by_contra h
+    rw [not_le] at h
+    have := mul_neg_of_pos_of_neg (show (0 : ℝ) < t from htpos) h
+    linarith
+  simp only [dotProduct] at this
+  simp only [Pi.neg_apply, hγ0]
+  linarith
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138), `Dy(p̄)p̄ = 0`, for any `Y`: if `y(q) = {ys q}` for
+`q` near `p̄` and `ys` has derivative `Dy` at `p̄`, then `Dy(p̄)p̄ = 0` (from (iv)). -/
+theorem proposition_5_C_1_vii_euler {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)}
+    {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, supply Y q = {ys q})
+    {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt ys D p) : D p = 0 := by
+  set γ : ℝ → Fin L → ℝ := fun t => p + t • p with hγ
+  have hγd : HasDerivAt γ p 0 := by
+    have h := ((hasDerivAt_id (0 : ℝ)).smul_const p).const_add p
+    simp only [id, one_smul] at h
+    exact h
+  have hγ0 : γ 0 = p := by simp [γ]
+  have hcomp : HasDerivAt (fun t => ys (γ t)) (D p) 0 := by
+    have hD' := hD
+    rw [← hγ0] at hD'
+    exact hD'.comp_hasDerivAt 0 hγd
+  have hcont : Tendsto γ (𝓝 0) (𝓝 p) := by
+    rw [← hγ0]
+    exact hγd.continuousAt.tendsto
+  have hconst : (fun t => ys (γ t)) =ᶠ[𝓝 0] fun _ => ys p := by
+    have : ∀ᶠ t : ℝ in 𝓝 0, -1 < t := lt_mem_nhds (by norm_num)
+    filter_upwards [this, hcont.eventually hys] with t ht hst
+    have hpos : 0 < 1 + t := by linarith
+    have hγt : γ t = (1 + t) • p := by simp [γ, add_smul]
+    have h1 := hys.self_of_nhds
+    rw [hγt, proposition_5_C_1_iv Y p hpos, h1] at hst
+    rw [hγt]
+    have : ys ((1 + t) • p) ∈ ({ys p} : Set (Fin L → ℝ)) := by rw [hst]; rfl
+    exact this
+  have h0 : HasDerivAt (fun t => ys (γ t)) 0 0 :=
+    (hasDerivAt_const (0 : ℝ) (ys p)).congr_of_eventuallyEq hconst
+  exact hcomp.unique h0
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138), `Dy(p̄) = D²π(p̄)` and symmetry, for closed convex
+`Y`: if `y(q) = {ys q}` for `q` near `p̄` and `ys` has derivative `Dy` at `p̄`, then `∇π = ys`
+near `p̄`, the Hessian of `π` at `p̄` is the Jacobian of `ys`, and it is symmetric. -/
+theorem proposition_5_C_1_vii {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y) (hc : Convex ℝ Y)
+    {ys : (Fin L → ℝ) → (Fin L → ℝ)} {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, supply Y q = {ys q})
+    {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt ys D p) :
+    hessianMatrix (profit Y) p = jacobian D ∧
+      (∀ i j, jacobian D i j = jacobian D j i) ∧ PosSemidefMWG (jacobian D) ∧ D p = 0 := by
+  have hgrad : ∀ᶠ q in 𝓝 p, HasFDerivAt (profit Y) (dualityDotCLM (ys q)) q := by
+    filter_upwards [hys] with q hq
+    exact (proposition_5_C_1_vi hcl hc hq).2
+  refine ⟨?_, ?_, ?_, proposition_5_C_1_vii_euler hys hD⟩
+  · have heq : (fun q => gradientVec (fderiv ℝ (profit Y) q)) =ᶠ[𝓝 p] ys := by
+      filter_upwards [hgrad] with q hq
+      rw [hq.fderiv, gradientVec_dualityDotCLM]
+    rw [hessianMatrix, (hD.congr_of_eventuallyEq heq).fderiv]
+  · have h1 : ∀ᶠ q in 𝓝 p, HasFDerivAt (profit Y) (dualityDotLin (ys q)) q := by
+      filter_upwards [hgrad] with q hq
+      rwa [dualityDotLin_apply]
+    have h2 : HasFDerivAt (fun q => dualityDotLin (ys q)) (dualityDotLin.comp D) p :=
+      dualityDotLin.hasFDerivAt.comp p hD
+    intro i j
+    have := second_derivative_symmetric_of_eventually h1 h2 (Pi.single j 1) (Pi.single i 1)
+    simp only [ContinuousLinearMap.comp_apply, dualityDotLin_apply, dualityDotCLM_apply,
+      dotProduct_single, mul_one] at this
+    simpa [jacobian] using this
+  · exact proposition_5_C_1_vii_psd (hys.mono fun q hq => by rw [hq]; rfl) hD
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/ProductionProperties.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+# Production possibilities and profit maximization
+
+Kreps, Chapter 9, pp. 198–204. The book permits zero-scale contractions and constant
+returns. Strictly positive scaling is separately named as an auxiliary convention.
+Profit and supply are the attributed local definitions in `Profit`.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open ClassicalDemand ConsumerChoice
+
+variable {k : ℕ}
+
+/-- Kreps p. 198: every enlargement of a feasible plan is feasible. -/
+def IncreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 1 < a → a • z ∈ Z
+
+/-- Auxiliary convention: every strictly positive contraction of a feasible plan is feasible. -/
+def PositiveDecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a < 1 → a • z ∈ Z
+
+/-- Auxiliary convention: scaling by any strictly positive number preserves feasibility. -/
+def PositiveConstantReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a • z ∈ Z
+
+/-- Kreps p. 198: every contraction, including scale zero, of a feasible plan is feasible. -/
+def DecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 0 ≤ a → a < 1 → a • z ∈ Z
+
+/-- The book's contraction convention agrees with the weak-endpoint MWG convention. -/
+theorem decreasingReturns_iff (Z : Set (Fin k → ℝ)) :
+    DecreasingReturns Z ↔ NonincreasingReturns Z := by
+  constructor
+  · intro h z hz a ha ha1
+    rcases ha1.eq_or_lt with he | he
+    · simpa only [he, one_smul] using hz
+    · exact h z hz a ha he
+  · intro h z hz a ha ha1
+    exact h z hz a ha ha1.le
+
+/-- The strict enlargement convention agrees with the weak enlargement convention. -/
+theorem increasingReturns_iff (Z : Set (Fin k → ℝ)) :
+    IncreasingReturns Z ↔ NondecreasingReturns Z := by
+  constructor
+  · intro h z hz a ha
+    rcases ha.eq_or_lt with h1 | h1
+    · simpa [← h1] using hz
+    · exact h z hz a h1
+  · intro h z hz a ha
+    exact h z hz a ha.le
+
+/-- Constant returns combine the two scale properties, including the scale-one case. -/
+theorem positiveConstantReturns_iff (Z : Set (Fin k → ℝ)) :
+    PositiveConstantReturns Z ↔ IncreasingReturns Z ∧ PositiveDecreasingReturns Z := by
+  constructor
+  · intro h
+    exact ⟨fun z hz a ha => h z hz a (lt_trans zero_lt_one ha),
+      fun z hz a ha _ => h z hz a ha⟩
+  · rintro ⟨hi, hd⟩ z hz a ha
+    rcases lt_trichotomy a 1 with h | h | h
+    · exact hd z hz a ha h
+    · simpa [h] using hz
+    · exact hi z hz a h
+
+/-- The book's zero-scale constant returns are equivalent to increasing and decreasing returns. -/
+theorem constantReturns_iff_book (Z : Set (Fin k → ℝ)) :
+    ConstantReturns Z ↔ IncreasingReturns Z ∧ DecreasingReturns Z := by
+  rw [constantReturns_iff, increasingReturns_iff, decreasingReturns_iff]
+  exact and_comm
+
+/-- Zero-scale feasibility distinguishes constant returns from the positive-scale auxiliary. -/
+theorem constantReturns_iff_positive_and_zero {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ConstantReturns Z ↔ PositiveConstantReturns Z ∧ (0 : Fin k → ℝ) ∈ Z := by
+  constructor
+  · intro h
+    obtain ⟨z, hz⟩ := hne
+    exact ⟨fun z hz a ha => h z hz a ha.le, by simpa using h z hz 0 le_rfl⟩
+  · rintro ⟨h, hzero⟩ z hz a ha
+    rcases ha.eq_or_lt with he | he
+    · simp only [← he, zero_smul]
+      exact hzero
+    · exact h z hz a he
+
+/-- Proposition 9.1: strictly positive profit under increasing returns is infinite. -/
+theorem proposition_9_1 {Z : Set (Fin k → ℝ)} (hZ : IncreasingReturns Z)
+    {p : Fin k → ℝ} (hprofit : 0 < profitFn Z p) : profitFn Z p = ⊤ := by
+  rcases exercise_5_C_1 ((increasingReturns_iff Z).mp hZ) p with h | h
+  · exact (not_le_of_gt hprofit h).elim
+  · exact h
+
+/-- Corollary 9.2: shutdown and increasing returns imply zero or infinite profit. -/
+theorem corollary_9_2 {Z : Set (Fin k → ℝ)} (hZ : IncreasingReturns Z)
+    (hzero : 0 ∈ Z) (p : Fin k → ℝ) : profitFn Z p = 0 ∨ profitFn Z p = ⊤ := by
+  rcases exercise_5_C_1 ((increasingReturns_iff Z).mp hZ) p with h | h
+  · left
+    exact le_antisymm h (by simpa using le_profitFn (p := p) hzero)
+  · exact Or.inr h
+
+/-- Proposition 9.3, homogeneity at strictly positive scales, including infinite profit. -/
+theorem proposition_9_3_homogeneity (Z : Set (Fin k → ℝ)) (p : Fin k → ℝ)
+    {a : ℝ} (ha : 0 < a) : profitFn Z (a • p) = (a : EReal) * profitFn Z p :=
+  proposition_5_C_1_i Z p ha
+
+/-- The zero-price value is zero for every nonempty production set. -/
+theorem profitFn_zero {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    profitFn Z 0 = 0 := by
+  apply le_antisymm
+  · exact profitFn_le fun _ _ => by simp
+  · obtain ⟨z, hz⟩ := hne
+    simpa using le_profitFn (p := 0) hz
+
+/-- Proposition 9.3, convexity with the extended-real conventions of p. 202. -/
+theorem proposition_9_3_convex (Z : Set (Fin k → ℝ)) (p q : Fin k → ℝ)
+    {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1) :
+    profitFn Z (a • p + (1 - a) • q) ≤
+      (a : EReal) * profitFn Z p + ((1 - a : ℝ) : EReal) * profitFn Z q :=
+  proposition_5_C_1_ii Z p q ha ha1
+
+/-- The linear supporting-functional formulation of a profit subgradient, p. 203. -/
+def ProfitSubgradient (Z : Set (Fin k → ℝ)) (p z : Fin k → ℝ) : Prop :=
+  ((p ⬝ᵥ z : ℝ) : EReal) = profitFn Z p ∧
+    ∀ q : Fin k → ℝ, StrictlyPositive q → ((q ⬝ᵥ z : ℝ) : EReal) ≤ profitFn Z q
+
+/-- Proposition 9.3, subgradient characterization for a feasible candidate. -/
+theorem proposition_9_3_subgradient {Z : Set (Fin k → ℝ)} {p z : Fin k → ℝ}
+    (hz : z ∈ Z) : z ∈ supply Z p ↔ ProfitSubgradient Z p z := by
+  rw [mem_supply_iff]
+  exact ⟨fun h => ⟨h.2, fun _ _ => le_profitFn hz⟩, fun h => ⟨hz, h.1⟩⟩
+
+/-- Proposition 9.4: a convex technology has a convex optimal-netput correspondence. -/
+theorem proposition_9_4 {Z : Set (Fin k → ℝ)} (hZ : Convex ℝ Z)
+    (p : Fin k → ℝ) : Convex ℝ (supply Z p) :=
+  proposition_5_C_1_v_convex hZ p
+
+/-- The precise one-improved-combination assumption of Proposition 9.5. -/
+def ImprovedCombination (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ w ∈ Z, z ≠ w → ∃ a : ℝ, ∃ d : Fin k → ℝ,
+    0 < a ∧ a < 1 ∧ 0 ≤ d ∧ d ≠ 0 ∧ d + a • z + (1 - a) • w ∈ Z
+
+/-- Strictly positive prices value every nonzero nonnegative vector strictly positively. -/
+theorem dot_pos_of_nonneg_ne_zero {p d : Fin k → ℝ} (hp : StrictlyPositive p)
+    (hd : 0 ≤ d) (hne : d ≠ 0) : 0 < p ⬝ᵥ d := by
+  have hex : ∃ i, 0 < d i := by
+    by_contra h
+    push Not at h
+    exact hne (funext fun i => le_antisymm (h i) (hd i))
+  obtain ⟨i, hi⟩ := hex
+  exact Finset.sum_pos' (fun j _ => mul_nonneg (hp j).le (hd j))
+    ⟨i, Finset.mem_univ _, mul_pos (hp i) hi⟩
+
+/-- Proposition 9.5: the book's weak strict-convexity condition implies uniqueness. -/
+theorem proposition_9_5 {Z : Set (Fin k → ℝ)} (hZ : ImprovedCombination Z)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) : (supply Z p).Subsingleton := by
+  intro z hz w hw
+  by_contra hne
+  obtain ⟨a, d, ha, ha1, hd, hd0, hmem⟩ := hZ z hz.1 w hw.1 hne
+  have heq : p ⬝ᵥ z = p ⬝ᵥ w := le_antisymm (hw.2 z hz.1) (hz.2 w hw.1)
+  have hmax := hz.2 _ hmem
+  have hpos := dot_pos_of_nonneg_ne_zero hp hd hd0
+  simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at hmax
+  rw [heq] at hmax
+  nlinarith
+
+/-- Proposition 9.6: optimal plans are homogeneous of degree zero in prices. -/
+theorem proposition_9_6 (Z : Set (Fin k → ℝ)) (p : Fin k → ℝ)
+    {a : ℝ} (ha : 0 < a) : supply Z (a • p) = supply Z p :=
+  proposition_5_C_1_iv Z p ha
+
+/-- Lemma 9.12: the law of supply holds between any two optimal production plans. -/
+theorem lemma_9_12 {Z : Set (Fin k → ℝ)} {p q z w : Fin k → ℝ}
+    (hz : z ∈ supply Z p) (hw : w ∈ supply Z q) : 0 ≤ (p - q) ⬝ᵥ (z - w) :=
+  law_of_supply hz hw
+
+/-- Corollary 9.13: an increase in one price weakly increases that good's net output. -/
+theorem corollary_9_13 {Z : Set (Fin k → ℝ)} {p q z w : Fin k → ℝ}
+    (hz : z ∈ supply Z p) (hw : w ∈ supply Z q) (i : Fin k)
+    (hother : ∀ j, j ≠ i → p j = q j) (hi : q i < p i) : w i ≤ z i := by
+  have hsum : (p - q) ⬝ᵥ (z - w) = (p i - q i) * (z i - w i) := by
+    apply Finset.sum_eq_single i
+    · intro j _ hji
+      simp [hother j hji]
+    · simp
+  have h := lemma_9_12 hz hw
+  rw [hsum] at h
+  exact sub_nonneg.mp ((mul_nonneg_iff_of_pos_left (sub_pos.mpr hi)).mp h)
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/SupplySymmetry.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+Attributed local copy from commit `1d3b13b`, with namespace and import substitutions.
+Source: `MicroeconomicTheory/05_Production/MWGProduction/SupplySymmetry.lean`.
+
+# Proposition 5.C.1(vii) without convexity (MWG, p. 138)
+
+`Profit` proves Proposition 5.C.1(vii) for closed convex `Y` (via Hotelling's lemma, which
+needs convexity, correction 4). Here the symmetry of `Dy(p̄)` is proved for an arbitrary
+production set `Y`, under the book's hypothesis that `y(·)` is a function (indeed any selection
+from the supply correspondence near `p̄`) differentiable at `p̄`.
+
+The proof does not go through `π`. A selection `y(·)` from the supply correspondence is
+*cyclically monotone*: around any closed cycle of prices `p⁰, …, p^N = p⁰`,
+`Σ (p^{i+1} - p^i)·y(p^i) ≤ 0` (`supply_cyclic`). Rescaling a cycle around `p̄` and letting the
+scale tend to zero, the derivative `D = Dy(p̄)` inherits cyclic monotonicity
+(`deriv_cyclic`). Along a long thin rectangle (`n` steps along `a`, one step along `b`) this
+gives `b·Da - a·Db ≤ a·Da/n + b·Db`, and rescaling `a`, `b` and letting `n → ∞` gives
+`b·Da = a·Db` (`cyclic_symm`).
+
+`Dy(p̄) = D²π(p̄)` also holds: Hotelling's lemma holds at every price where the selection is
+continuous (`hotelling_of_continuousAt`, no convexity), so `∇π(p̄) = y(p̄)`; when `y(·)` is
+continuous near `p̄` the Hessian of `π` at `p̄` is `Dy(p̄)` (`proposition_5_C_1_vii_general`).
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open Kreps.ProducerConsumerSurplus.ClassicalDemand Kreps.ProducerConsumerSurplus.ConsumerChoice
+  Filter Topology
+
+variable {L : ℕ}
+
+/-- A selection from the supply correspondence is cyclically monotone: for prices
+`P 0, …, P N` with `P N = P 0`, `Σ_{i<N} (P(i+1) - P i)·y(P i) ≤ 0`. -/
+theorem supply_cyclic {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)} {N : ℕ}
+    (P : ℕ → Fin L → ℝ) (hP : ∀ i ≤ N, ys (P i) ∈ supply Y (P i)) (hcyc : P N = P 0) :
+    ∑ i ∈ Finset.range N, (P (i + 1) - P i) ⬝ᵥ ys (P i) ≤ 0 := by
+  have key : ∀ i < N, (P (i + 1) - P i) ⬝ᵥ ys (P i) ≤
+      P (i + 1) ⬝ᵥ ys (P (i + 1)) - P i ⬝ᵥ ys (P i) := by
+    intro i hi
+    have := (hP (i + 1) hi).2 _ (hP i hi.le).1
+    rw [sub_dotProduct]
+    linarith
+  calc _ ≤ ∑ i ∈ Finset.range N, (P (i + 1) ⬝ᵥ ys (P (i + 1)) - P i ⬝ᵥ ys (P i)) :=
+        Finset.sum_le_sum fun i hi => key i (Finset.mem_range.mp hi)
+    _ = P N ⬝ᵥ ys (P N) - P 0 ⬝ᵥ ys (P 0) :=
+        Finset.sum_range_sub (fun i => P i ⬝ᵥ ys (P i)) N
+    _ = 0 := by rw [hcyc, sub_self]
+
+/-- The derivative of a supply selection at `p̄` is cyclically monotone: for any cycle
+`Q 0, …, Q N = Q 0`, `Σ_{i<N} (Q(i+1) - Q i)·D(Q i) ≤ 0`. -/
+theorem deriv_cyclic {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)} {p : Fin L → ℝ}
+    (hys : ∀ᶠ q in 𝓝 p, ys q ∈ supply Y q) {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)}
+    (hD : HasFDerivAt ys D p) (N : ℕ) (Q : ℕ → Fin L → ℝ) (hcyc : Q N = Q 0) :
+    ∑ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ D (Q i) ≤ 0 := by
+  have hline : ∀ v : Fin L → ℝ, HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
+    intro v
+    have h := ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p
+    simp only [id, one_smul] at h
+    exact h
+  have hlim : ∀ i, Tendsto (fun t : ℝ => t⁻¹ • (ys (p + t • Q i) - ys p)) (𝓝[>] 0)
+      (𝓝 (D (Q i))) := by
+    intro i
+    have hD' := hD
+    rw [← show p + (0 : ℝ) • Q i = p by simp] at hD'
+    have hc := (hD'.comp_hasDerivAt (0 : ℝ) (hline (Q i))).tendsto_slope_zero_right
+    simpa only [zero_add, zero_smul, add_zero, Function.comp_def] using hc
+  have hsum : Tendsto (fun t : ℝ => ∑ i ∈ Finset.range N,
+      (Q (i + 1) - Q i) ⬝ᵥ (t⁻¹ • (ys (p + t • Q i) - ys p))) (𝓝[>] 0)
+      (𝓝 (∑ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ D (Q i))) :=
+    tendsto_finsetSum _ fun i _ =>
+      ((continuous_const.dotProduct continuous_id).tendsto _).comp (hlim i)
+  have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i ∈ Finset.range (N + 1),
+      ys (p + t • Q i) ∈ supply Y (p + t • Q i) := by
+    rw [Finset.eventually_all]
+    intro i _
+    have hc : Tendsto (fun t : ℝ => p + t • Q i) (𝓝[>] 0) (𝓝 p) := by
+      have := (hline (Q i)).continuousAt.tendsto
+      simp only [zero_smul, add_zero] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    exact hc.eventually hys
+  refine le_of_tendsto hsum ?_
+  filter_upwards [hev, self_mem_nhdsWithin] with t ht htpos
+  have htpos' : (0 : ℝ) < t := htpos
+  have hcyc' := supply_cyclic (Y := Y) (ys := ys) (N := N) (fun i => p + t • Q i)
+    (fun i hi => ht i (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))) (by simp [hcyc])
+  have hzero : ∑ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ ys p = 0 := by
+    simp only [sub_dotProduct]
+    rw [Finset.sum_range_sub (fun i => Q i ⬝ᵥ ys p) N, hcyc, sub_self]
+  have hterm : ∀ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ (t⁻¹ • (ys (p + t • Q i) - ys p)) =
+      t⁻¹ * t⁻¹ * ((p + t • Q (i + 1) - (p + t • Q i)) ⬝ᵥ ys (p + t • Q i)) -
+        t⁻¹ * ((Q (i + 1) - Q i) ⬝ᵥ ys p) := by
+    intro i _
+    have e : p + t • Q (i + 1) - (p + t • Q i) = t • (Q (i + 1) - Q i) := by
+      rw [smul_sub]; abel
+    rw [e, dotProduct_smul, smul_dotProduct, dotProduct_sub, smul_eq_mul, smul_eq_mul]
+    field_simp
+  rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+    hzero, mul_zero, sub_zero]
+  exact mul_nonpos_of_nonneg_of_nonpos (by positivity) hcyc'
+
+/-- `Σ_{i<n} i = n(n-1)/2` in `ℝ`. -/
+theorem sum_range_cast_id (n : ℕ) : ∑ i ∈ Finset.range n, (i : ℝ) = n * (n - 1) / 2 := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ih]
+    push_cast
+    ring
+
+/-- The thin-rectangle cycle: `n` steps from `0` to `a`, one step to `a + b`, `n` steps back to
+`b`, one step back to `0`. -/
+noncomputable def thinCycle (n : ℕ) (a b : Fin L → ℝ) (i : ℕ) : Fin L → ℝ :=
+  if i ≤ n then ((i : ℝ) / n) • a
+  else if i ≤ 2 * n + 1 then (1 - ((i : ℝ) - n - 1) / n) • a + b else 0
+
+/-- Along the thin rectangle, a cyclically monotone linear map satisfies
+`b·Da - a·Db ≤ a·Da/n + b·Db`. -/
+theorem thinCycle_bound (D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ))
+    (hD : ∀ (N : ℕ) (Q : ℕ → Fin L → ℝ), Q N = Q 0 →
+      ∑ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ D (Q i) ≤ 0)
+    (a b : Fin L → ℝ) {n : ℕ} (hn : 1 ≤ n) :
+    b ⬝ᵥ D a - a ⬝ᵥ D b ≤ a ⬝ᵥ D a / n + b ⬝ᵥ D b := by
+  have hn0 : (n : ℝ) ≠ 0 := by positivity
+  set Q := thinCycle n a b with hQdef
+  have hQ0 : Q 0 = 0 := by simp [hQdef, thinCycle]
+  have hQN : Q (2 * n + 2) = 0 := by
+    simp only [hQdef, thinCycle]
+    simp only [show ¬ (2 * n + 2 ≤ n) by omega, show ¬ (2 * n + 2 ≤ 2 * n + 1) by omega,
+      ↓reduceIte]
+  have h := hD (2 * n + 2) Q (by rw [hQN, hQ0])
+  set f := fun i => (Q (i + 1) - Q i) ⬝ᵥ D (Q i) with hf
+  -- the four pieces of the cycle
+  have h1 : ∀ i ∈ Finset.range n, f i = (i : ℝ) * (a ⬝ᵥ D a / (n * n)) := by
+    intro i hi
+    have hi' := Finset.mem_range.mp hi
+    simp only [hf, hQdef, thinCycle]
+    simp only [show i + 1 ≤ n by omega, show i ≤ n by omega, ↓reduceIte]
+    rw [← sub_smul, map_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+    push_cast
+    field_simp
+    ring
+  have h2 : f n = b ⬝ᵥ D a := by
+    simp only [hf, hQdef, thinCycle]
+    simp only [le_refl, show ¬ (n + 1 ≤ n) by omega, show n + 1 ≤ 2 * n + 1 by omega,
+      ↓reduceIte]
+    rw [div_self hn0, one_smul]
+    push_cast
+    simp
+  have h3 : ∀ j ∈ Finset.range n, f (n + 1 + j) =
+      -(1 / n) * ((1 - (j : ℝ) / n) * (a ⬝ᵥ D a) + a ⬝ᵥ D b) := by
+    intro j hj
+    have hj' := Finset.mem_range.mp hj
+    simp only [hf, hQdef, thinCycle]
+    simp only [show ¬ (n + 1 + j + 1 ≤ n) by omega, show n + 1 + j + 1 ≤ 2 * n + 1 by omega,
+      show ¬ (n + 1 + j ≤ n) by omega, show n + 1 + j ≤ 2 * n + 1 by omega, ↓reduceIte]
+    have e : (1 - ((↑(n + 1 + j + 1) : ℝ) - n - 1) / n) • a + b -
+        ((1 - ((↑(n + 1 + j) : ℝ) - n - 1) / n) • a + b) = (-(1 / n) : ℝ) • a := by
+      rw [add_sub_add_right_eq_sub, ← sub_smul]
+      congr 1
+      push_cast
+      field_simp
+      ring
+    rw [e, map_add, map_smul, smul_dotProduct, dotProduct_add, dotProduct_smul, smul_eq_mul,
+      smul_eq_mul]
+    have e2 : (1 - ((↑(n + 1 + j) : ℝ) - n - 1) / n) = 1 - (j : ℝ) / n := by
+      push_cast; ring
+    rw [e2]
+  have h4 : f (2 * n + 1) = -(b ⬝ᵥ D b) := by
+    simp only [hf, hQdef, thinCycle]
+    simp only [show ¬ (2 * n + 1 + 1 ≤ n) by omega, show ¬ (2 * n + 1 + 1 ≤ 2 * n + 1) by omega,
+      show ¬ (2 * n + 1 ≤ n) by omega, le_refl, ↓reduceIte]
+    have e2 : (1 - ((↑(2 * n + 1) : ℝ) - n - 1) / n) = 0 := by
+      push_cast
+      field_simp
+      ring
+    rw [e2, zero_smul, zero_add, zero_sub, neg_dotProduct]
+  have hsplit : ∑ i ∈ Finset.range (2 * n + 2), f i =
+      (∑ i ∈ Finset.range n, f i) + f n + (∑ j ∈ Finset.range n, f (n + 1 + j)) +
+        f (2 * n + 1) := by
+    rw [show 2 * n + 2 = (n + 1 + n) + 1 by omega, Finset.sum_range_succ,
+      Finset.sum_range_add, Finset.sum_range_succ]
+    congr 2
+    omega
+  have hs1 : ∑ i ∈ Finset.range n, f i = (n * (n - 1) / 2) * (a ⬝ᵥ D a / (n * n)) := by
+    rw [Finset.sum_congr rfl h1, ← Finset.sum_mul, sum_range_cast_id]
+  have hs3 : ∑ j ∈ Finset.range n, f (n + 1 + j) =
+      -(1 / n) * ((n - n * (n - 1) / (2 * n)) * (a ⬝ᵥ D a) + n * (a ⬝ᵥ D b)) := by
+    rw [Finset.sum_congr rfl h3, ← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.sum_mul,
+      Finset.sum_sub_distrib, ← Finset.sum_div, sum_range_cast_id]
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    field_simp
+  have htot : ∑ i ∈ Finset.range (2 * n + 2), f i =
+      -(a ⬝ᵥ D a) / n + b ⬝ᵥ D a - a ⬝ᵥ D b - b ⬝ᵥ D b := by
+    rw [hsplit, hs1, h2, hs3, h4]
+    field_simp
+    ring
+  have h' : ∑ i ∈ Finset.range (2 * n + 2), f i ≤ 0 := h
+  rw [htot] at h'
+  have : a ⬝ᵥ D a / n = (a ⬝ᵥ D a) / n := rfl
+  rw [neg_div] at h'
+  linarith
+
+/-- A cyclically monotone linear map is symmetric: `b·Da = a·Db`. -/
+theorem cyclic_symm (D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ))
+    (hD : ∀ (N : ℕ) (Q : ℕ → Fin L → ℝ), Q N = Q 0 →
+      ∑ i ∈ Finset.range N, (Q (i + 1) - Q i) ⬝ᵥ D (Q i) ≤ 0)
+    (a b : Fin L → ℝ) : b ⬝ᵥ D a = a ⬝ᵥ D b := by
+  have half : ∀ a b : Fin L → ℝ, b ⬝ᵥ D a - a ⬝ᵥ D b ≤ 0 := by
+    intro a b
+    set X := b ⬝ᵥ D a - a ⬝ᵥ D b
+    set A := a ⬝ᵥ D a
+    set B := b ⬝ᵥ D b
+    -- rescaled bound: `X ≤ s A / n + B / s` for `s > 0`, `n ≥ 1`
+    have hres : ∀ s : ℝ, 0 < s → ∀ n : ℕ, 1 ≤ n → X ≤ s * A / n + B / s := by
+      intro s hs n hn
+      set μ := Real.sqrt s
+      have hμ : 0 < μ := Real.sqrt_pos.mpr hs
+      have hμ2 : μ * μ = s := Real.mul_self_sqrt hs.le
+      have h := thinCycle_bound D hD (μ • a) (μ⁻¹ • b) hn
+      simp only [map_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul] at h
+      have e1 : μ * (μ⁻¹ * (b ⬝ᵥ D a)) = b ⬝ᵥ D a := by field_simp
+      have e2 : μ⁻¹ * (μ * (a ⬝ᵥ D b)) = a ⬝ᵥ D b := by field_simp
+      have e3 : μ * (μ * A) = s * A := by rw [← hμ2]; ring
+      have e4 : μ⁻¹ * (μ⁻¹ * B) = B / s := by rw [← hμ2]; field_simp
+      rw [e1, e2, e3, e4] at h
+      exact h
+    by_contra hX
+    push Not at hX
+    set s := 2 * (|B| + 1) / X with hs
+    have hs0 : 0 < s := by positivity
+    obtain ⟨n, hn⟩ := exists_nat_gt (2 * s * |A| / X + 1)
+    have hn1 : 1 ≤ n := by
+      have : (1 : ℝ) < n := by
+        have : 0 ≤ 2 * s * |A| / X := by positivity
+        linarith
+      exact_mod_cast this.le
+    have hnpos : (0 : ℝ) < n := by exact_mod_cast hn1
+    have h := hres s hs0 n hn1
+    have hB : B / s < X / 2 := by
+      rw [div_lt_iff₀ hs0, hs]
+      field_simp
+      nlinarith [le_abs_self B, abs_nonneg B]
+    have hA : s * A / n < X / 2 := by
+      rw [div_lt_iff₀ hnpos]
+      have h1 : s * A ≤ s * |A| := mul_le_mul_of_nonneg_left (le_abs_self A) hs0.le
+      have h2 : 2 * s * |A| < X * n := by
+        have h3 : 2 * s * |A| / X < n := by linarith
+        rw [div_lt_iff₀ hX] at h3; linarith
+      nlinarith
+    linarith
+  have h1 := half a b
+  have h2 := half b a
+  linarith
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138), symmetry, for an arbitrary production set `Y`: if
+`y(·)` is a selection from the supply correspondence near `p̄` (in particular if `y(·)` is a
+function) and is differentiable at `p̄`, then `Dy(p̄)` is symmetric. No closedness, free
+disposal or convexity is needed. -/
+theorem proposition_5_C_1_vii_symm {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)}
+    {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, ys q ∈ supply Y q)
+    {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt ys D p) :
+    ∀ i j, jacobian D i j = jacobian D j i := by
+  intro i j
+  have h := cyclic_symm D (deriv_cyclic hys hD) (Pi.single j 1) (Pi.single i 1)
+  simpa [jacobian] using h
+
+/-- `|h·v| ≤ L‖h‖‖v‖` for the sup norm. -/
+theorem abs_dotProduct_le_norm (h v : Fin L → ℝ) : |h ⬝ᵥ v| ≤ L * (‖h‖ * ‖v‖) := by
+  calc |h ⬝ᵥ v| ≤ ∑ l, |h l * v l| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _l : Fin L, ‖h‖ * ‖v‖ := Finset.sum_le_sum fun l _ => by
+        rw [abs_mul]
+        exact mul_le_mul (norm_le_pi_norm h l) (norm_le_pi_norm v l) (abs_nonneg _)
+          (norm_nonneg _)
+    _ = L * (‖h‖ * ‖v‖) := by simp
+
+/-- **Hotelling's lemma** (Proposition 5.C.1(vi), MWG, p. 138) without convexity, at a price
+where a supply selection is continuous: if `y(q) ∈ y(q)` for `q` near `p̄` and `y(·)` is
+continuous at `p̄`, then `π` is differentiable at `p̄` with `∇π(p̄) = y(p̄)`. -/
+theorem hotelling_of_continuousAt {Y : Set (Fin L → ℝ)} {ys : (Fin L → ℝ) → (Fin L → ℝ)}
+    {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, ys q ∈ supply Y q) (hc : ContinuousAt ys p) :
+    HasFDerivAt (profit Y) (dualityDotCLM (ys p)) p := by
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
+  intro c hc0
+  have hp := hys.self_of_nhds
+  have hshift : Tendsto (fun h : Fin L → ℝ => p + h) (𝓝 0) (𝓝 p) := by
+    have := (tendsto_const_nhds (x := p)).add (tendsto_id (x := 𝓝 (0 : Fin L → ℝ)))
+    simpa using this
+  have hcl : ∀ᶠ h in 𝓝 (0 : Fin L → ℝ), ‖ys (p + h) - ys p‖ ≤ c / (L + 1) := by
+    have := (hc.tendsto.comp hshift)
+    have hball := Metric.tendsto_nhds.mp this (c / (L + 1)) (by positivity)
+    filter_upwards [hball] with h hh
+    rw [dist_eq_norm] at hh
+    exact hh.le
+  filter_upwards [hshift.eventually hys, hcl] with h hh hcl'
+  rw [profit_eq_of_mem_supply hh, profit_eq_of_mem_supply hp, dualityDotCLM_apply]
+  have hup := hh.2 _ hp.1
+  have hlow := hp.2 _ hh.1
+  have hb := abs_dotProduct_le_norm h (ys (p + h) - ys p)
+  rw [Real.norm_eq_abs, abs_le]
+  have hL : (L : ℝ) * (‖h‖ * ‖ys (p + h) - ys p‖) ≤ c * ‖h‖ := by
+    have h1 : ‖h‖ * ‖ys (p + h) - ys p‖ ≤ ‖h‖ * (c / (L + 1)) :=
+      mul_le_mul_of_nonneg_left hcl' (norm_nonneg h)
+    have h2 : (L : ℝ) * (‖h‖ * (c / (L + 1))) ≤ c * ‖h‖ := by
+      rw [show (L : ℝ) * (‖h‖ * (c / (L + 1))) = (L / (L + 1)) * (c * ‖h‖) by ring]
+      have : (L : ℝ) / (L + 1) ≤ 1 := by
+        rw [div_le_one (by positivity)]; linarith
+      exact mul_le_of_le_one_left (by positivity) this
+    calc _ ≤ (L : ℝ) * (‖h‖ * (c / (L + 1))) := mul_le_mul_of_nonneg_left h1 (by positivity)
+      _ ≤ _ := h2
+  rw [abs_le] at hb
+  simp only [add_dotProduct, dotProduct_sub, dotProduct_comm (ys p) h] at hup hlow hb ⊢
+  constructor <;> nlinarith [norm_nonneg h]
+
+/-- If `Y` is closed and the supply correspondence is single-valued, `y(q) = {ys q}`, for `q`
+near `p̄`, then `ys` is continuous near `p̄`. Proof: `π` is convex and finite near `p̄`, hence
+locally Lipschitz (Mathlib), which bounds `ys` locally; a limit point of `ys(q_n)` along
+`q_n → q` lies in `Y` (closed) and maximizes profit at `q`, so it is `ys q`. -/
+theorem supply_continuousAt_of_single {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y)
+    {ys : (Fin L → ℝ) → (Fin L → ℝ)} {p : Fin L → ℝ}
+    (hys : ∀ᶠ q in 𝓝 p, supply Y q = {ys q}) : ∀ᶠ q in 𝓝 p, ContinuousAt ys q := by
+  obtain ⟨U, hU, hUo, hpU⟩ := eventually_nhds_iff.mp hys
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hUo p hpU
+  set C := Metric.ball p r with hC
+  have hmem : ∀ q ∈ C, ys q ∈ supply Y q := fun q hq => by rw [hU q (hball hq)]; rfl
+  have hprof : ∀ q ∈ C, profit Y q = q ⬝ᵥ ys q := fun q hq => profit_eq_of_mem_supply (hmem q hq)
+  have hconv : ConvexOn ℝ C (profit Y) := by
+    refine ⟨convex_ball p r, fun x hx y hy a b ha hb hab => ?_⟩
+    have hz : a • x + b • y ∈ C := convex_ball p r hx hy ha hb hab
+    rw [hprof _ hz, hprof x hx, hprof y hy, add_dotProduct, smul_dotProduct, smul_dotProduct,
+      smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+    have h1 := (hmem x hx).2 _ (hmem _ hz).1
+    have h2 := (hmem y hy).2 _ (hmem _ hz).1
+    nlinarith [mul_le_mul_of_nonneg_left h1 ha, mul_le_mul_of_nonneg_left h2 hb]
+  have hlip := hconv.locallyLipschitzOn Metric.isOpen_ball
+  filter_upwards [Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hr)] with q hq
+  -- local bound on `ys`
+  obtain ⟨K, t, ht, hK⟩ := hlip hq
+  rw [nhdsWithin_eq_nhds.mpr (Metric.isOpen_ball.mem_nhds hq)] at ht
+  obtain ⟨δ, hδ, hδt⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem ht
+    (Metric.isOpen_ball.mem_nhds hq))
+  have hbound : ∀ q' ∈ Metric.ball q (δ / 2), ‖ys q'‖ ≤ K := by
+    intro q' hq'
+    have hq'C : q' ∈ C := (hδt (Metric.ball_subset_ball (by linarith) hq')).2
+    refine (pi_norm_le_iff_of_nonneg K.coe_nonneg).mpr fun i => ?_
+    have hdir : ∀ c : ℝ, |c| ≤ δ / 4 → c * ys q' i ≤ K * |c| := by
+      intro c hc
+      set h : Fin L → ℝ := Pi.single i c with hh
+      have hnh : ‖h‖ = |c| := by rw [hh, Pi.norm_single, Real.norm_eq_abs]
+      have hin : q' + h ∈ Metric.ball q δ := by
+        rw [Metric.mem_ball, dist_eq_norm] at hq' ⊢
+        calc ‖q' + h - q‖ ≤ ‖q' - q‖ + ‖h‖ := by
+              rw [show q' + h - q = (q' - q) + h by abel]; exact norm_add_le _ _
+          _ < δ := by rw [hnh]; linarith
+      have hin' := hδt hin
+      have hq'in := hδt (Metric.ball_subset_ball (by linarith) hq')
+      have hle := (hmem _ hin'.2).2 _ (hmem q' hq'C).1
+      have hl := hK.dist_le_mul _ hin'.1 _ hq'in.1
+      rw [hprof _ hin'.2, hprof _ hq'C, Real.dist_eq, dist_eq_norm,
+        show q' + h - q' = h by abel, hnh] at hl
+      have : (q' + h) ⬝ᵥ ys q' = q' ⬝ᵥ ys q' + c * ys q' i := by
+        rw [add_dotProduct, hh, single_dotProduct]
+      rw [abs_le] at hl
+      linarith [hl.2]
+    have hpos := hdir (δ / 4) (by rw [abs_of_pos (by positivity)])
+    have hneg := hdir (-(δ / 4)) (by rw [abs_neg, abs_of_pos (by positivity)])
+    rw [abs_of_pos (by positivity)] at hpos
+    rw [abs_neg, abs_of_pos (by positivity)] at hneg
+    have hδ4 : 0 < δ / 4 := by positivity
+    have u1 : ys q' i ≤ K := (mul_le_mul_iff_of_pos_left hδ4).mp (by linarith)
+    have u2 : -ys q' i ≤ K := (mul_le_mul_iff_of_pos_left hδ4).mp (by linarith)
+    rw [Real.norm_eq_abs, abs_le]
+    constructor <;> linarith
+  -- sequential continuity
+  rw [ContinuousAt, tendsto_nhds_iff_seq_tendsto]
+  intro u hu
+  refine tendsto_of_subseq_tendsto fun ns hns => ?_
+  set v := u ∘ ns with hv
+  have hvt : Tendsto v atTop (𝓝 q) := hu.comp hns
+  have hevC : ∀ᶠ n in atTop, v n ∈ Metric.ball q (δ / 2) ∧ v n ∈ C :=
+    hvt.eventually_mem (Filter.inter_mem (Metric.ball_mem_nhds q (by linarith : (0 : ℝ) < δ / 2))
+      (Metric.isOpen_ball.mem_nhds hq))
+  have hfreq : ∃ᶠ n in atTop, ys (v n) ∈ Metric.closedBall (0 : Fin L → ℝ) K :=
+    (hevC.mono fun n hn => by
+      rw [mem_closedBall_zero_iff]; exact hbound _ hn.1).frequently
+  obtain ⟨a, -, φ, hφ, hlim⟩ := tendsto_subseq_of_frequently_bounded
+    Metric.isBounded_closedBall hfreq
+  have hvφ : Tendsto (v ∘ φ) atTop (𝓝 q) := hvt.comp hφ.tendsto_atTop
+  have hevφ : ∀ᶠ n in atTop, v (φ n) ∈ C := (hφ.tendsto_atTop.eventually hevC).mono
+    fun n hn => hn.2
+  have haY : a ∈ Y := hcl.mem_of_tendsto hlim (hevφ.mono fun n hn => (hmem _ hn).1)
+  have hdotlim : ∀ (x : ℕ → Fin L → ℝ) (y : ℕ → Fin L → ℝ) (x₀ y₀ : Fin L → ℝ),
+      Tendsto x atTop (𝓝 x₀) → Tendsto y atTop (𝓝 y₀) →
+      Tendsto (fun n => x n ⬝ᵥ y n) atTop (𝓝 (x₀ ⬝ᵥ y₀)) := by
+    intro x y x₀ y₀ hx hy
+    exact ((continuous_fst.dotProduct continuous_snd).tendsto (x₀, y₀)).comp (hx.prodMk_nhds hy)
+  have hsup : a ∈ supply Y q := by
+    refine ⟨haY, fun y hy => ?_⟩
+    refine le_of_tendsto_of_tendsto (hdotlim _ _ _ _ hvφ tendsto_const_nhds)
+      (hdotlim _ _ _ _ hvφ hlim) ?_
+    filter_upwards [hevφ] with n hn
+    exact (hmem _ hn).2 y hy
+  have hqU : supply Y q = {ys q} := hU q (hball hq)
+  rw [hqU, Set.mem_singleton_iff] at hsup
+  rw [← hsup]
+  exact ⟨φ, hlim⟩
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138) for a closed, not necessarily convex, production set
+`Y`: if `y(·)` is a function near `p̄` (`y(q) = {ys q}`) differentiable at `p̄`, then `∇π = ys`
+near `p̄` (`ys` is continuous there, `supply_continuousAt_of_single`, and Hotelling's lemma holds,
+`hotelling_of_continuousAt`), `D²π(p̄) = Dy(p̄)`, and this matrix is symmetric and positive
+semidefinite with `Dy(p̄)p̄ = 0`. Free disposal is not needed; symmetry and semidefiniteness need
+neither closedness nor single-valuedness (`proposition_5_C_1_vii_symm`,
+`proposition_5_C_1_vii_psd`). -/
+theorem proposition_5_C_1_vii_general {Y : Set (Fin L → ℝ)} (hcl : IsClosed Y)
+    {ys : (Fin L → ℝ) → (Fin L → ℝ)} {p : Fin L → ℝ} (hys : ∀ᶠ q in 𝓝 p, supply Y q = {ys q})
+    {D : (Fin L → ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt ys D p) :
+    (∀ᶠ q in 𝓝 p, HasFDerivAt (profit Y) (dualityDotCLM (ys q)) q) ∧
+      hessianMatrix (profit Y) p = jacobian D ∧
+      (∀ i j, jacobian D i j = jacobian D j i) ∧ PosSemidefMWG (jacobian D) ∧ D p = 0 := by
+  have hcont := supply_continuousAt_of_single hcl hys
+  have hsel : ∀ᶠ q in 𝓝 p, ys q ∈ supply Y q := hys.mono fun q hq => by rw [hq]; rfl
+  have hgrad : ∀ᶠ q in 𝓝 p, HasFDerivAt (profit Y) (dualityDotCLM (ys q)) q := by
+    filter_upwards [hsel.eventually_nhds, hcont] with q hq hcq
+    exact hotelling_of_continuousAt hq hcq
+  refine ⟨hgrad, ?_, proposition_5_C_1_vii_symm hsel hD, proposition_5_C_1_vii_psd hsel hD,
+    proposition_5_C_1_vii_euler hys hD⟩
+  have heq : (fun q => gradientVec (fderiv ℝ (profit Y) q)) =ᶠ[𝓝 p] ys := by
+    filter_upwards [hgrad] with q hq
+    rw [hq.fderiv, gradientVec_dualityDotCLM]
+  rw [hessianMatrix, (hD.congr_of_eventuallyEq heq).fderiv]
+
+/-- A nonconvex production set: the decreasing-returns technology `{y₁ ≤ 0, y₂ ≤ √(-y₁)}`
+together with the isolated plan `(-4, 5/2)`. -/
+def ssY : Set (Fin 2 → ℝ) :=
+  {y | y 0 ≤ 0 ∧ y 1 ≤ Real.sqrt (-y 0)} ∪ {![-4, 5 / 2]}
+
+/-- The supply function `y(p) = (-(p₂/2p₁)², p₂/2p₁)` of `ssY` near `p̄ = (1, 1)`. -/
+noncomputable def ssSupply (p : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  ![-(p 1 / (2 * p 0)) ^ 2, p 1 / (2 * p 0)]
+
+/-- For `0 < q₂ < 2q₁`, `ssSupply q` maximizes profit on `ssY` at `q`. -/
+theorem ssSupply_mem_supply {q : Fin 2 → ℝ} (h0 : 0 < q 0) (h1 : 0 < q 1) (h2 : q 1 < 2 * q 0) :
+    ssSupply q ∈ supply ssY q := by
+  have hdot : ∀ y : Fin 2 → ℝ, q ⬝ᵥ y = q 0 * y 0 + q 1 * y 1 := fun y => by
+    simp [dotProduct, Fin.sum_univ_two]
+  have hval : q ⬝ᵥ ssSupply q = q 1 ^ 2 / (4 * q 0) := by
+    rw [hdot]
+    simp only [ssSupply, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+    ring
+  refine ⟨Or.inl ⟨?_, ?_⟩, fun y hy => ?_⟩
+  · simp only [ssSupply, Matrix.cons_val_zero]
+    nlinarith [sq_nonneg (q 1 / (2 * q 0))]
+  · simp only [ssSupply, Matrix.cons_val_zero, Matrix.cons_val_one, neg_neg]
+    rw [Real.sqrt_sq (by positivity)]
+  · rw [hval, hdot]
+    rcases hy with ⟨hy0, hy1⟩ | hy
+    · set x := Real.sqrt (-y 0) with hx
+      have hx2 : x ^ 2 = -y 0 := Real.sq_sqrt (by linarith)
+      have hx0 : 0 ≤ x := Real.sqrt_nonneg _
+      rw [le_div_iff₀ (by positivity)]
+      have h3 : q 1 * y 1 ≤ q 1 * x := mul_le_mul_of_nonneg_left hy1 h1.le
+      have h4 := mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 4 * q 0)
+      have hy0' : y 0 = -x ^ 2 := by linarith
+      rw [hy0']
+      nlinarith [sq_nonneg (2 * q 0 * x - q 1)]
+    · rw [Set.mem_singleton_iff] at hy
+      subst hy
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+      rw [le_div_iff₀ (by positivity)]
+      nlinarith [mul_pos (by linarith : (0 : ℝ) < 2 * q 0 - q 1)
+        (by linarith : (0 : ℝ) < 8 * q 0 - q 1)]
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138): the hypotheses of `proposition_5_C_1_vii_symm`
+hold for the nonconvex production set `ssY`: `ssY` is not convex, `y(p) = ssSupply p` is
+profit maximizing for `p` near `(1, 1)` and is differentiable at `(1, 1)`; so `Dy(1, 1)` is
+symmetric. -/
+theorem proposition_5_C_1_vii_symm_instance :
+    ¬ Convex ℝ ssY ∧ (∀ᶠ q in 𝓝 (![1, 1] : Fin 2 → ℝ), ssSupply q ∈ supply ssY q) ∧
+      DifferentiableAt ℝ ssSupply ![1, 1] ∧
+      ∀ i j, jacobian (fderiv ℝ ssSupply ![1, 1]) i j =
+        jacobian (fderiv ℝ ssSupply ![1, 1]) j i := by
+  have hsel : ∀ᶠ q in 𝓝 (![1, 1] : Fin 2 → ℝ), ssSupply q ∈ supply ssY q := by
+    have hopen : IsOpen {q : Fin 2 → ℝ | 0 < q 0 ∧ 0 < q 1 ∧ q 1 < 2 * q 0} :=
+      (isOpen_lt continuous_const (continuous_apply 0)).inter
+        ((isOpen_lt continuous_const (continuous_apply 1)).inter
+          (isOpen_lt (continuous_apply 1) (continuous_const.mul (continuous_apply 0))))
+    filter_upwards [hopen.mem_nhds (by simp)] with q hq
+    exact ssSupply_mem_supply hq.1 hq.2.1 hq.2.2
+  have hdiff : DifferentiableAt ℝ ssSupply ![1, 1] := by
+    rw [differentiableAt_pi]
+    intro i
+    fin_cases i
+    · change DifferentiableAt ℝ (fun p : Fin 2 → ℝ => -(p 1 / (2 * p 0)) ^ 2) _
+      fun_prop (disch := simp)
+    · change DifferentiableAt ℝ (fun p : Fin 2 → ℝ => p 1 / (2 * p 0)) _
+      fun_prop (disch := simp)
+  refine ⟨fun hc => ?_, hsel, hdiff,
+    proposition_5_C_1_vii_symm hsel hdiff.hasFDerivAt⟩
+  have ha : (![-4, 5 / 2] : Fin 2 → ℝ) ∈ ssY := Or.inr rfl
+  have hb : (![-25 / 4, 5 / 2] : Fin 2 → ℝ) ∈ ssY := by
+    refine Or.inl ⟨by simp; norm_num, ?_⟩
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    rw [show -(-25 / 4 : ℝ) = (5 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hmid := hc ha hb (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num)
+  rcases hmid with ⟨_, h⟩ | h
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
+      Matrix.cons_val_one] at h
+    have hlt : Real.sqrt (-(1 / 2 * -4 + 1 / 2 * (-25 / 4))) < 5 / 2 := by
+      rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    linarith
+  · have := congrFun (Set.mem_singleton_iff.mp h) 0
+    simp at this
+    norm_num at this
+
+/-- For `0 < q₂ < 2q₁` the supply of `ssY` is single-valued: `y(q) = {ssSupply q}`. -/
+theorem ss_supply_eq {q : Fin 2 → ℝ} (h0 : 0 < q 0) (h1 : 0 < q 1) (h2 : q 1 < 2 * q 0) :
+    supply ssY q = {ssSupply q} := by
+  have hm := ssSupply_mem_supply h0 h1 h2
+  ext y
+  refine ⟨fun hy => ?_, fun hy => by rw [Set.mem_singleton_iff.mp hy]; exact hm⟩
+  have hge := hy.2 _ hm.1
+  have hdot : ∀ y : Fin 2 → ℝ, q ⬝ᵥ y = q 0 * y 0 + q 1 * y 1 := fun y => by
+    simp [dotProduct, Fin.sum_univ_two]
+  have hval : q ⬝ᵥ ssSupply q = q 1 ^ 2 / (4 * q 0) := by
+    rw [hdot]
+    simp only [ssSupply, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+    ring
+  rw [hval, hdot, div_le_iff₀ (by positivity)] at hge
+  rw [Set.mem_singleton_iff]
+  rcases hy.1 with ⟨hy0, hy1⟩ | hpt
+  · set x := Real.sqrt (-y 0) with hx
+    have hx2 : x ^ 2 = -y 0 := Real.sq_sqrt (by linarith)
+    have hx0 : 0 ≤ x := Real.sqrt_nonneg _
+    have h3 : q 1 * y 1 ≤ q 1 * x := mul_le_mul_of_nonneg_left hy1 h1.le
+    have h4 := mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 4 * q 0)
+    have hy0' : y 0 = -x ^ 2 := by linarith
+    rw [hy0'] at hge
+    have hA : (2 * q 0 * x - q 1) ^ 2 = 0 := by
+      nlinarith [sq_nonneg (2 * q 0 * x - q 1)]
+    have hxr : x = q 1 / (2 * q 0) := by
+      have := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hA
+      field_simp
+      linarith
+    have hB : 4 * q 0 * (q 1 * y 1) = 4 * q 0 * (q 1 * x) := by
+      nlinarith [sq_nonneg (2 * q 0 * x - q 1)]
+    have hy1x : y 1 = x := by
+      have h40 : (4 * q 0 * q 1) ≠ 0 := by positivity
+      have : 4 * q 0 * q 1 * y 1 = 4 * q 0 * q 1 * x := by linarith
+      exact mul_left_cancel₀ h40 this
+    funext i
+    fin_cases i
+    · simp only [ssSupply, Fin.zero_eta, Matrix.cons_val_zero]
+      rw [hy0', hxr]
+    · simp only [ssSupply, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+      rw [hy1x, hxr]
+  · rw [Set.mem_singleton_iff] at hpt
+    subst hpt
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hge
+    nlinarith [mul_pos (by linarith : (0 : ℝ) < 2 * q 0 - q 1)
+      (by linarith : (0 : ℝ) < 8 * q 0 - q 1)]
+
+/-- **Proposition 5.C.1(vii)** (MWG, p. 138): the hypotheses of `proposition_5_C_1_vii_general`
+hold for the closed nonconvex production set `ssY` at `p̄ = (1, 1)`, so `D²π(1, 1) = Dy(1, 1)`,
+symmetric. -/
+theorem proposition_5_C_1_vii_general_instance :
+    IsClosed ssY ∧ (∀ᶠ q in 𝓝 (![1, 1] : Fin 2 → ℝ), supply ssY q = {ssSupply q}) ∧
+      hessianMatrix (profit ssY) ![1, 1] = jacobian (fderiv ℝ ssSupply ![1, 1]) ∧
+      ∀ i j, jacobian (fderiv ℝ ssSupply ![1, 1]) i j =
+        jacobian (fderiv ℝ ssSupply ![1, 1]) j i := by
+  have hcl : IsClosed ssY := by
+    refine IsClosed.union ?_ isClosed_singleton
+    exact (isClosed_le (continuous_apply 0) continuous_const).inter
+      (isClosed_le (continuous_apply 1) (Real.continuous_sqrt.comp (continuous_apply 0).neg))
+  have hopen : IsOpen {q : Fin 2 → ℝ | 0 < q 0 ∧ 0 < q 1 ∧ q 1 < 2 * q 0} :=
+    (isOpen_lt continuous_const (continuous_apply 0)).inter
+      ((isOpen_lt continuous_const (continuous_apply 1)).inter
+        (isOpen_lt (continuous_apply 1) (continuous_const.mul (continuous_apply 0))))
+  have hys : ∀ᶠ q in 𝓝 (![1, 1] : Fin 2 → ℝ), supply ssY q = {ssSupply q} := by
+    filter_upwards [hopen.mem_nhds (by simp)] with q hq
+    exact ss_supply_eq hq.1 hq.2.1 hq.2.2
+  have hdiff := proposition_5_C_1_vii_symm_instance.2.2.1
+  have h := proposition_5_C_1_vii_general hcl hys hdiff.hasFDerivAt
+  exact ⟨hcl, hys, h.2.1, h.2.2.1⟩
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/Recession.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+# The recession condition and finite profits
+
+Kreps, pp. 199 and 204–207. Normalized limits of divergent feasible sequences lie in
+the nonpositive orthant exactly when profit is finite at every strictly positive price.
+The definition quantifies over convergent normalized sequences; subsequences give the
+book's equivalent accumulation-point formulation.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open ClassicalDemand ConsumerChoice Filter Topology
+
+variable {k : ℕ}
+
+/-- The normalized production plan used in the recession-cone condition. -/
+noncomputable def normalizedPlan (z : Fin k → ℝ) : Fin k → ℝ := ‖z‖⁻¹ • z
+
+/-- Kreps's recession-cone condition, expressed using all convergent subsequences. -/
+def RecessionProperty (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ (z : ℕ → Fin k → ℝ) (v : Fin k → ℝ), (∀ n, z n ∈ Z) →
+    Tendsto (fun n => ‖z n‖) atTop atTop →
+    Tendsto (fun n => normalizedPlan (z n)) atTop (𝓝 v) → v ≤ 0
+
+/-- Finiteness of profit at every strictly positive price. -/
+def FinitePositiveProfit (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ p : Fin k → ℝ, StrictlyPositive p → BddAbove ((fun z => p ⬝ᵥ z) '' Z)
+
+/-- Positive linear tests characterize the nonpositive orthant. -/
+theorem nonpos_of_positive_tests {v : Fin k → ℝ}
+    (h : ∀ p : Fin k → ℝ, StrictlyPositive p → p ⬝ᵥ v ≤ 0) : v ≤ 0 := by
+  intro i
+  by_contra hv
+  have hi : 0 < v i := lt_of_not_ge hv
+  let t : ℝ := (|((1 : Fin k → ℝ) ⬝ᵥ v)| + 1) / v i
+  have ht : 0 < t := div_pos (by positivity) hi
+  have hp : StrictlyPositive ((1 : Fin k → ℝ) + t • Pi.single i 1) := by
+    intro j
+    have hj : 0 ≤ (Pi.single i (1 : ℝ) : Fin k → ℝ) j := by
+      simp only [Pi.single_apply]
+      split_ifs <;> norm_num
+    simp only [Pi.add_apply, Pi.one_apply, Pi.smul_apply, smul_eq_mul]
+    nlinarith
+  have hb := h _ hp
+  rw [add_dotProduct, smul_dotProduct, single_dotProduct, one_mul, smul_eq_mul] at hb
+  have htval : t * v i = |((1 : Fin k → ℝ) ⬝ᵥ v)| + 1 := by
+    exact div_mul_cancel₀ _ hi.ne'
+  rw [htval] at hb
+  linarith [neg_abs_le ((1 : Fin k → ℝ) ⬝ᵥ v)]
+
+/-- Finite profits imply the recession condition, without requiring closedness. -/
+theorem recession_of_finitePositiveProfit {Z : Set (Fin k → ℝ)}
+    (hfin : FinitePositiveProfit Z) : RecessionProperty Z := by
+  intro z v hz hn hv
+  apply nonpos_of_positive_tests
+  intro p hp
+  obtain ⟨M, hM⟩ := hfin p hp
+  have hinv : Tendsto (fun n => ‖z n‖⁻¹) atTop (𝓝 (0 : ℝ)) :=
+    tendsto_inv_atTop_zero.comp hn
+  have hdot : Tendsto (fun n => p ⬝ᵥ normalizedPlan (z n)) atTop (𝓝 (p ⬝ᵥ v)) :=
+    (by fun_prop : Continuous fun x => p ⬝ᵥ x).continuousAt.tendsto.comp hv
+  have hbound : ∀ n, p ⬝ᵥ normalizedPlan (z n) ≤ ‖z n‖⁻¹ * M := by
+    intro n
+    rw [normalizedPlan, dotProduct_smul, smul_eq_mul]
+    exact mul_le_mul_of_nonneg_left (hM ⟨z n, hz n, rfl⟩) (inv_nonneg.mpr (norm_nonneg _))
+  have := le_of_tendsto_of_tendsto hdot (hinv.mul_const M) (Eventually.of_forall hbound)
+  simpa using this
+
+/-- Every nonzero production plan normalizes to the unit sphere. -/
+theorem norm_normalizedPlan {z : Fin k → ℝ} (hz : z ≠ 0) : ‖normalizedPlan z‖ = 1 := by
+  rw [normalizedPlan, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _))]
+  exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)
+
+/-- The recession condition rules out unbounded profit at every positive price. -/
+theorem finitePositiveProfit_of_recession {Z : Set (Fin k → ℝ)}
+    (hrec : RecessionProperty Z) : FinitePositiveProfit Z := by
+  intro p hp
+  by_contra hb
+  rw [not_bddAbove_iff] at hb
+  have hex : ∀ n : ℕ, ∃ z ∈ Z, 0 < p ⬝ᵥ z ∧ (n : ℝ) + 1 < ‖z‖ := by
+    intro n
+    obtain ⟨_, ⟨z, hz, rfl⟩, hbig⟩ := hb (((n : ℝ) + 1) * (k * ‖p‖ + 1))
+    have hbnd := duality_abs_dotProduct_le p z
+    have hcoef : 0 ≤ (k : ℝ) * ‖p‖ := mul_nonneg (Nat.cast_nonneg _) (norm_nonneg _)
+    have hprofit : 0 < p ⬝ᵥ z := by nlinarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+    refine ⟨z, hz, hprofit, ?_⟩
+    rw [abs_of_pos hprofit] at hbnd
+    nlinarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+  choose z hz hprof hnorm using hex
+  have hz0 : ∀ n, z n ≠ 0 := by
+    intro n h
+    have := hnorm n
+    simp only [h, norm_zero] at this
+    linarith [(show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+  have hball : ∀ n, normalizedPlan (z n) ∈ Metric.closedBall (0 : Fin k → ℝ) 1 := by
+    intro n
+    rw [Metric.mem_closedBall, dist_zero_right, norm_normalizedPlan (hz0 n)]
+  obtain ⟨v, _, s, hs, hv⟩ := (isCompact_closedBall (0 : Fin k → ℝ) 1).tendsto_subseq hball
+  have hn : Tendsto (fun n => ‖z n‖) atTop atTop := by
+    apply tendsto_atTop.2
+    intro R
+    obtain ⟨N, hN⟩ := exists_nat_gt R
+    filter_upwards [eventually_ge_atTop N] with n hn
+    have hcast : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
+    exact le_of_lt (by linarith [hnorm n])
+  have hv0 : v ≤ 0 := hrec (fun n => z (s n)) v (fun n => hz (s n))
+    (hn.comp hs.tendsto_atTop) hv
+  have hnormv : ‖v‖ = 1 := by
+    have heq : (fun n => ‖normalizedPlan (z (s n))‖) = fun _ => (1 : ℝ) :=
+      funext fun n => norm_normalizedPlan (hz0 (s n))
+    have ht := hv.norm
+    change Tendsto (fun n => ‖normalizedPlan (z (s n))‖) atTop (𝓝 ‖v‖) at ht
+    rw [heq] at ht
+    exact tendsto_nhds_unique ht tendsto_const_nhds
+  have hvne : v ≠ 0 := by intro h; simp [h] at hnormv
+  have hneg : p ⬝ᵥ v < 0 := by
+    have h := dot_pos_of_nonneg_ne_zero hp (neg_nonneg.mpr hv0) (neg_ne_zero.mpr hvne)
+    rw [dotProduct_neg] at h
+    linarith
+  have hdot := (by fun_prop : Continuous fun x : Fin k → ℝ => p ⬝ᵥ x).continuousAt.tendsto.comp hv
+  have hnonneg : 0 ≤ p ⬝ᵥ v := le_of_tendsto_of_tendsto tendsto_const_nhds hdot
+    (Eventually.of_forall fun n => by
+    change 0 ≤ p ⬝ᵥ normalizedPlan (z (s n))
+    rw [normalizedPlan, dotProduct_smul, smul_eq_mul]
+    exact mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (hprof _).le)
+  exact (not_lt_of_ge hnonneg) hneg
+
+/-- The recession property is equivalent to finiteness of every positive-price profit. -/
+theorem recession_iff_finitePositiveProfit (Z : Set (Fin k → ℝ)) :
+    RecessionProperty Z ↔ FinitePositiveProfit Z :=
+  ⟨finitePositiveProfit_of_recession, recession_of_finitePositiveProfit⟩
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/FiniteProductionData.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+# Observed production choices
+
+Kreps, Propositions 9.10–9.11, pp. 207–210, and Problem 9.6, pp. 230–231.
+The rationalization criterion works for any index type, and finite data admit a closed
+convex free-disposal rationalizer.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open ClassicalDemand ConsumerChoice
+open scoped Pointwise
+
+variable {k : ℕ} {I : Type*}
+
+/-- The observed plans maximize profits at their respective observed prices. -/
+def RationalizesProduction (Z : Set (Fin k → ℝ)) (p z : I → Fin k → ℝ) : Prop :=
+  ∀ i, z i ∈ supply Z (p i)
+
+/-- The inequalities (9.1), preserving ties in observed production choices. -/
+def ProductionInequalities (p z : I → Fin k → ℝ) : Prop :=
+  ∀ i j, p i ⬝ᵥ z j ≤ p i ⬝ᵥ z i
+
+/-- The upper identified technology in (9.2). -/
+def ProductionUpperSet (p z : I → Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {w | ∀ i, p i ⬝ᵥ w ≤ p i ⬝ᵥ z i}
+
+/-- Proposition 9.10: exact lower and upper set bounds on every rationalizing technology. -/
+theorem proposition_9_10_bounds (Z : Set (Fin k → ℝ)) (p z : I → Fin k → ℝ) :
+    RationalizesProduction Z p z ↔ Set.range z ⊆ Z ∧ Z ⊆ ProductionUpperSet p z := by
+  constructor
+  · intro h
+    exact ⟨by rintro _ ⟨i, rfl⟩; exact (h i).1,
+      fun w hw i => (h i).2 w hw⟩
+  · rintro ⟨hl, hu⟩ i
+    exact ⟨hl ⟨i, rfl⟩, fun w hw => hu hw i⟩
+
+/-- Proposition 9.10: the observed profit inequalities characterize rationalizability. -/
+theorem proposition_9_10 (p z : I → Fin k → ℝ) :
+    (∃ Z, RationalizesProduction Z p z) ↔ ProductionInequalities p z := by
+  constructor
+  · rintro ⟨Z, hZ⟩ i j
+    exact (hZ i).2 (z j) (hZ j).1
+  · intro h
+    refine ⟨Set.range z, fun i => ⟨⟨i, rfl⟩, ?_⟩⟩
+    rintro _ ⟨j, rfl⟩
+    exact h i j
+
+/-- Definition 9.15: the free-disposal convex hull. -/
+def FreeDisposalHull (Z : Set (Fin k → ℝ)) : Set (Fin k → ℝ) :=
+  {z | ∃ w ∈ convexHull ℝ Z, z ≤ w}
+
+/-- The original production set is contained in its free-disposal convex hull. -/
+theorem subset_freeDisposalHull (Z : Set (Fin k → ℝ)) : Z ⊆ FreeDisposalHull Z :=
+  fun z hz => ⟨z, subset_convexHull ℝ Z hz, le_rfl⟩
+
+/-- A free-disposal convex hull satisfies free disposal. -/
+theorem freeDisposal_freeDisposalHull (Z : Set (Fin k → ℝ)) :
+    FreeDisposal (FreeDisposalHull Z) := by
+  rintro z ⟨w, hw, hzw⟩ z' hz'
+  exact ⟨w, hw, hz'.trans hzw⟩
+
+/-- A free-disposal convex hull is convex. -/
+theorem convex_freeDisposalHull (Z : Set (Fin k → ℝ)) :
+    Convex ℝ (FreeDisposalHull Z) := by
+  rintro z ⟨w, hw, hzw⟩ z' ⟨w', hw', hz'w'⟩ a b ha hb hab
+  refine ⟨a • w + b • w', convex_convexHull ℝ Z hw hw' ha hb hab, ?_⟩
+  intro j
+  exact add_le_add (mul_le_mul_of_nonneg_left (hzw j) ha)
+    (mul_le_mul_of_nonneg_left (hz'w' j) hb)
+
+/-- The hull is the smallest convex free-disposal set containing its argument. -/
+theorem freeDisposalHull_min {Z W : Set (Fin k → ℝ)} (hsub : Z ⊆ W)
+    (hc : Convex ℝ W) (hfd : FreeDisposal W) : FreeDisposalHull Z ⊆ W := by
+  rintro z ⟨w, hw, hzw⟩
+  exact hfd w (convexHull_min hsub hc hw) z hzw
+
+/-- The hull is the sum of the ordinary convex hull and the negative orthant. -/
+theorem freeDisposalHull_eq_add (Z : Set (Fin k → ℝ)) :
+    FreeDisposalHull Z = convexHull ℝ Z + Set.Iic 0 := by
+  ext z
+  constructor
+  · rintro ⟨w, hw, hzw⟩
+    exact ⟨w, hw, z - w, sub_nonpos.mpr hzw, by abel⟩
+  · rintro ⟨w, hw, d, hd, rfl⟩
+    exact ⟨w, hw, add_le_of_nonpos_right hd⟩
+
+/-- A finite data set has a closed free-disposal convex hull. -/
+theorem isClosed_freeDisposalHull {Z : Set (Fin k → ℝ)} (hZ : Z.Finite) :
+    IsClosed (FreeDisposalHull Z) := by
+  rw [freeDisposalHull_eq_add]
+  exact isClosed_Iic.add_left_of_isCompact (hZ.isCompact_convexHull ℝ)
+
+/-- Nonnegative prices preserve upper profit bounds when taking the hull. -/
+theorem profit_bound_freeDisposalHull {Z : Set (Fin k → ℝ)} {p : Fin k → ℝ}
+    (hp : 0 ≤ p) {c : ℝ} (hc : ∀ z ∈ Z, p ⬝ᵥ z ≤ c) :
+    ∀ z ∈ FreeDisposalHull Z, p ⬝ᵥ z ≤ c := by
+  have hconv : Convex ℝ {z : Fin k → ℝ | p ⬝ᵥ z ≤ c} := by
+    intro x hx y hy a b ha hb hab
+    simp only [Set.mem_ofPred_eq, dotProduct_add, dotProduct_smul, smul_eq_mul] at *
+    calc a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤ a * c + b * c :=
+          add_le_add (mul_le_mul_of_nonneg_left hx ha) (mul_le_mul_of_nonneg_left hy hb)
+      _ = c := by rw [← add_mul, hab, one_mul]
+  have hbound := convexHull_min (show Z ⊆ {z | p ⬝ᵥ z ≤ c} from hc) hconv
+  rintro z ⟨w, hw, hzw⟩
+  exact (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hzw i) (hp i)).trans
+    (hbound hw)
+
+/-- Proposition 9.11: the explicitly constructed hull rationalizes consistent data. -/
+theorem proposition_9_11_rationalizes (p z : I → Fin k → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hdata : ProductionInequalities p z) :
+    RationalizesProduction (FreeDisposalHull (Set.range z)) p z := by
+  intro i
+  refine ⟨subset_freeDisposalHull _ ⟨i, rfl⟩, ?_⟩
+  apply profit_bound_freeDisposalHull (hp i)
+  rintro _ ⟨j, rfl⟩
+  exact hdata i j
+
+/-- Proposition 9.11: finite consistent data have a closed convex free-disposal rationalizer. -/
+theorem proposition_9_11 [Finite I] (p z : I → Fin k → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hdata : ProductionInequalities p z) :
+    RationalizesProduction (FreeDisposalHull (Set.range z)) p z ∧
+      IsClosed (FreeDisposalHull (Set.range z)) ∧
+      Convex ℝ (FreeDisposalHull (Set.range z)) ∧
+      FreeDisposal (FreeDisposalHull (Set.range z)) :=
+  ⟨proposition_9_11_rationalizes p z hp hdata,
+    isClosed_freeDisposalHull (Set.finite_range z), convex_freeDisposalHull _,
+    freeDisposal_freeDisposalHull _⟩
+
+/-- Proposition 9.11: the constructed hull is contained in every convex disposal rationalizer. -/
+theorem proposition_9_11_minimal {Z : Set (Fin k → ℝ)} {p z : I → Fin k → ℝ}
+    (hr : RationalizesProduction Z p z) (hc : Convex ℝ Z) (hfd : FreeDisposal Z) :
+    FreeDisposalHull (Set.range z) ⊆ Z :=
+  freeDisposalHull_min ((proposition_9_10_bounds Z p z).mp hr).1 hc hfd
+
+/-- Problem 9.6: expanding technologies are characterized by comparisons with earlier plans. -/
+theorem problem_9_6 {T : Type*} [Preorder T] (p z : T → Fin k → ℝ) :
+    (∃ Z : T → Set (Fin k → ℝ), Monotone Z ∧ ∀ t, z t ∈ supply (Z t) (p t)) ↔
+      ∀ t s, s ≤ t → p t ⬝ᵥ z s ≤ p t ⬝ᵥ z t := by
+  constructor
+  · rintro ⟨Z, hmono, hopt⟩ t s hst
+    exact (hopt t).2 (z s) (hmono hst (hopt s).1)
+  · intro h
+    refine ⟨fun t => z '' Set.Iic t, ?_, ?_⟩
+    · intro t u htu
+      exact Set.image_mono (Set.Iic_subset_Iic.mpr htu)
+    · intro t
+      refine ⟨⟨t, le_rfl, rfl⟩, ?_⟩
+      rintro _ ⟨s, hst, rfl⟩
+      exact h t s hst
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/ProfitExistence.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+# Existence of optimal production plans
+
+Kreps, Proposition 9.7 and the compact-generator construction of pp. 206–209.
+Local finiteness of profits supplies compact upper sections even for unbounded technologies.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open ClassicalDemand ConsumerChoice Filter Topology
+open scoped Pointwise
+
+variable {k : ℕ}
+
+/-- Local finiteness of profit bounds every upper profit section coordinatewise. -/
+theorem bounded_profit_upper_section {Z : Set (Fin k → ℝ)} {p : Fin k → ℝ}
+    (hb : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) (L : ℝ) :
+    ∃ R : ℝ, ∀ z ∈ Z, L ≤ p ⬝ᵥ z → ∀ i, |z i| ≤ R := by
+  have hn : ∀ᶠ q in 𝓝 p, BddBelow ((fun x => q ⬝ᵥ x) '' (-Z)) :=
+    hb.mono fun q hq => (bddAbove_iff_bddBelow_neg Z q).mp hq
+  obtain ⟨R, hR⟩ := supportFn_bounded_sublevel hn (-L)
+  refine ⟨R, fun z hz hL i => ?_⟩
+  have hz' : -z ∈ -Z := by simpa only [Set.mem_neg, neg_neg] using hz
+  have hL' : p ⬝ᵥ (-z) ≤ -L := by rw [dotProduct_neg]; exact neg_le_neg hL
+  simpa only [Pi.neg_apply, abs_neg] using hR (-z) hz' hL' i
+
+/-- Upper profit sections of a closed technology are compact wherever profit is locally finite. -/
+theorem compact_profit_upper_section {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    {p : Fin k → ℝ} (hb : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) (L : ℝ) :
+    IsCompact (Z ∩ {z | L ≤ p ⬝ᵥ z}) := by
+  obtain ⟨R, hR⟩ := bounded_profit_upper_section hb L
+  apply (isCompact_closedBall (0 : Fin k → ℝ) (max R 0)).of_isClosed_subset
+  · exact hcl.inter (isClosed_le continuous_const (by fun_prop))
+  · intro z hz
+    rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg (le_max_right R 0)]
+    intro i
+    rw [Real.norm_eq_abs]
+    exact (hR z hz.1 hz.2 i).trans (le_max_left R 0)
+
+/-- A nonempty closed technology attains profit whenever profit is finite in a neighborhood. -/
+theorem supply_nonempty_of_locally_finite {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    (hne : Z.Nonempty) {p : Fin k → ℝ}
+    (hb : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) : (supply Z p).Nonempty := by
+  obtain ⟨z₀, hz₀⟩ := hne
+  have hK := compact_profit_upper_section hcl hb (p ⬝ᵥ z₀)
+  have hn : (Z ∩ {z | p ⬝ᵥ z₀ ≤ p ⬝ᵥ z}).Nonempty :=
+    ⟨z₀, hz₀, by change p ⬝ᵥ z₀ ≤ p ⬝ᵥ z₀; exact le_rfl⟩
+  obtain ⟨z, hz, hmax⟩ := hK.exists_isMaxOn hn
+    (by fun_prop : Continuous fun z => p ⬝ᵥ z).continuousOn
+  refine ⟨z, hz.1, fun y hy => ?_⟩
+  by_cases h : p ⬝ᵥ z₀ ≤ p ⬝ᵥ y
+  · exact hmax ⟨hy, h⟩
+  · exact (not_le.mp h).le.trans hz.2
+
+/-- Positive-price finiteness holds locally inside the open positive orthant. -/
+theorem finitePositiveProfit_eventually {Z : Set (Fin k → ℝ)} (hfin : FinitePositiveProfit Z)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z) := by
+  filter_upwards [(relations_isOpen_strictlyPositive k).mem_nhds hp] with q hq
+  exact hfin q hq
+
+/-- Proposition 9.7: for a nonempty closed technology, the exact recession condition is
+necessary and sufficient for existence at every strictly positive price. -/
+theorem proposition_9_7 {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z) (hne : Z.Nonempty) :
+    (∀ p : Fin k → ℝ, StrictlyPositive p → (supply Z p).Nonempty) ↔ RecessionProperty Z := by
+  constructor
+  · intro h
+    apply recession_of_finitePositiveProfit
+    intro p hp
+    obtain ⟨z, hz⟩ := h p hp
+    exact ⟨p ⬝ᵥ z, by rintro _ ⟨y, hy, rfl⟩; exact hz.2 y hy⟩
+  · intro h p hp
+    exact supply_nonempty_of_locally_finite hcl hne
+      (finitePositiveProfit_eventually (finitePositiveProfit_of_recession h) hp)
+
+/-- The compact-generator condition of pp. 206–207 implies the recession condition. -/
+theorem recession_of_compact_generator {Z K : Set (Fin k → ℝ)} (hK : IsCompact K)
+    (hdom : ∀ z ∈ Z, ∃ w ∈ K, z ≤ w) : RecessionProperty Z := by
+  apply recession_of_finitePositiveProfit
+  intro p hp
+  obtain ⟨M, hM⟩ := (hK.image (by fun_prop : Continuous fun w => p ⬝ᵥ w)).bddAbove
+  refine ⟨M, ?_⟩
+  rintro _ ⟨z, hz, rfl⟩
+  obtain ⟨w, hw, hzw⟩ := hdom z hz
+  exact (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hzw i) (hp i).le).trans
+    (hM ⟨w, hw, rfl⟩)
+
+/-- Proposition 9.11, remaining recession conclusion for the finite-data hull. -/
+theorem proposition_9_11_recession {I : Type*} [Finite I] (z : I → Fin k → ℝ) :
+    RecessionProperty (FreeDisposalHull (Set.range z)) :=
+  recession_of_compact_generator ((Set.finite_range z).isCompact_convexHull ℝ)
+    (fun _ hz => hz)
+
+end Kreps.ProducerConsumerSurplus.Production
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Volume1/09_CompetitiveFirms/CompetitiveFirms/ProfitContinuity.lean
+at commit 1ebcd70. Namespace/import prefixes, attribution and layout only.
+
+# Continuity and local bounds of production choices
+
+Kreps, Lemma 9.8 and Proposition 9.9, pp. 206–207. Convexity of the profit function
+first yields continuity from finite profits. Price perturbations then bound every
+plan that improves on a fixed feasible plan, uniformly over nearby prices.
+-/
+
+namespace Kreps.ProducerConsumerSurplus.Production
+
+open ClassicalDemand ConsumerChoice _root_.Kreps.ProducerConsumerSurplus.ConsumerDemand
+open Filter Topology
+
+variable {k : ℕ}
+
+/-- Finite profit functions are continuous on the open positive orthant. -/
+theorem profit_continuousOn_of_finite {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    (hfin : FinitePositiveProfit Z) : ContinuousOn (profit Z) (posPrices k) := by
+  have hc : ConvexOn ℝ (posPrices k) (profit Z) :=
+    (proposition_5_C_1_ii_real hne).subset (fun p hp => hfin p hp)
+      (exp_convex_strictlyPositive k)
+  exact hc.continuousOn (relations_isOpen_strictlyPositive k)
+
+/-- A profit function finite in a neighborhood is continuous at its center. -/
+theorem profit_continuousAt_of_locally_finite {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty)
+    {p : Fin k → ℝ} (hb : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) :
+    ContinuousAt (profit Z) p := by
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hb
+  have hc : ConvexOn ℝ (Metric.ball p ε) (profit Z) :=
+    (proposition_5_C_1_ii_real hne).subset (fun _ hq => hball hq) (convex_ball p ε)
+  exact (hc.continuousOn Metric.isOpen_ball).continuousAt (Metric.ball_mem_nhds p hε)
+
+/-- An upper section contains the feasible plans that weakly improve on a baseline plan. -/
+def ProfitUpperSection (Z : Set (Fin k → ℝ)) (z₀ p : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  Z ∩ {z | p ⬝ᵥ z₀ ≤ p ⬝ᵥ z}
+
+/-- A fixed feasible baseline makes nearby profit upper sections uniformly bounded. -/
+theorem locally_bounded_profit_upper_sections_of_locally_finite {Z : Set (Fin k → ℝ)}
+    {z₀ : Fin k → ℝ} (hz₀ : z₀ ∈ Z) {p : Fin k → ℝ}
+    (hfin : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z)) :
+    ∃ R : ℝ, ∀ᶠ q in 𝓝 p, ∀ z ∈ ProfitUpperSection Z z₀ q, ‖z‖ ≤ R := by
+  have hcont : ContinuousAt (profit Z) p :=
+    profit_continuousAt_of_locally_finite ⟨z₀, hz₀⟩ hfin
+  have hevent : ∀ᶠ q in 𝓝 p, BddAbove ((fun z => q ⬝ᵥ z) '' Z) ∧
+      profit Z q < profit Z p + 1 ∧
+      p ⬝ᵥ z₀ - 1 < q ⬝ᵥ z₀ := by
+    have hd : ContinuousAt (fun q : Fin k → ℝ => q ⬝ᵥ z₀) p := by fun_prop
+    filter_upwards [hfin,
+      hcont.eventually (eventually_lt_nhds (show profit Z p < profit Z p + 1 by linarith)),
+      hd.eventually (eventually_gt_nhds (show p ⬝ᵥ z₀ - 1 < p ⬝ᵥ z₀ by linarith))]
+      with q hq hval hbase
+    exact ⟨hq, hval, hbase⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hevent
+  let d : ℝ := ε / 4
+  have hd : 0 < d := by dsimp [d]; positivity
+  let R : ℝ := (profit Z p + 1 - (p ⬝ᵥ z₀ - 1)) / d
+  refine ⟨max R 0, ?_⟩
+  filter_upwards [Metric.ball_mem_nhds p (show 0 < ε / 2 by positivity)] with q hq
+  intro z hz
+  have hqball : dist q p < ε := lt_trans hq (by linarith)
+  have hlow : p ⬝ᵥ z₀ - 1 < q ⬝ᵥ z := (hball hqball).2.2.trans_le hz.2
+  have hshift : ∀ i : Fin k, ∀ a : ℝ, |a| = d →
+      dist (q + a • Pi.single i 1) p < ε := by
+    intro i a ha
+    rw [dist_eq_norm]
+    calc ‖q + a • Pi.single i 1 - p‖ ≤ ‖q - p‖ + ‖a • Pi.single i 1‖ := by
+          rw [show q + a • Pi.single i 1 - p = (q - p) + a • Pi.single i 1 by abel]
+          exact norm_add_le _ _
+      _ < ε := by
+          rw [norm_smul, Real.norm_eq_abs, ha, Pi.norm_single, Real.norm_eq_abs, abs_one, mul_one]
+          rw [Metric.mem_ball, dist_eq_norm] at hq
+          dsimp [d]
+          linarith
+  apply (pi_norm_le_iff_of_nonneg (le_max_right R 0)).mpr
+  intro i
+  have hcoord : ∀ a : ℝ, |a| = d → a * z i < profit Z p + 1 - (p ⬝ᵥ z₀ - 1) := by
+    intro a ha
+    have hprice := hball (hshift i a ha)
+    have hub : (q + a • Pi.single i 1) ⬝ᵥ z ≤ profit Z (q + a • Pi.single i 1) :=
+      le_csSup hprice.1 ⟨z, hz.1, rfl⟩
+    rw [add_dotProduct, smul_dotProduct, single_dotProduct, one_mul, smul_eq_mul] at hub
+    linarith [hprice.2.1]
+  have hplus := hcoord d (abs_of_pos hd)
+  have hminus := hcoord (-d) (by rw [abs_neg, abs_of_pos hd])
+  have hzbound : |z i| ≤ R := by
+    rw [abs_le]
+    dsimp [R]
+    constructor
+    · apply neg_le.mp
+      apply (le_div_iff₀ hd).mpr
+      nlinarith
+    · apply (le_div_iff₀ hd).mpr
+      nlinarith
+  exact (by simpa only [Real.norm_eq_abs] using hzbound.trans (le_max_left R 0))
+
+/-- Positive-price finiteness supplies the same local bound. -/
+theorem locally_bounded_profit_upper_sections {Z : Set (Fin k → ℝ)}
+    (hfin : FinitePositiveProfit Z) {z₀ : Fin k → ℝ} (hz₀ : z₀ ∈ Z)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) :
+    ∃ R : ℝ, ∀ᶠ q in 𝓝 p, ∀ z ∈ ProfitUpperSection Z z₀ q, ‖z‖ ≤ R :=
+  locally_bounded_profit_upper_sections_of_locally_finite hz₀
+    (finitePositiveProfit_eventually hfin hp)
+
+/-- Lemma 9.8, the sequential upper condition for profit upper sections. -/
+theorem profit_upper_sections_sequentialUpper {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    (z₀ : Fin k → ℝ) :
+    SequentialUpper (fun p : posPrices k => ProfitUpperSection Z z₀ p.val) := by
+  intro p z p₀ zlim hp hz hm
+  have hpv := continuous_subtype_val.continuousAt.tendsto.comp hp
+  refine ⟨hcl.mem_of_tendsto hz (Eventually.of_forall fun n => (hm n).1), ?_⟩
+  have hc : Continuous (fun q : (Fin k → ℝ) × (Fin k → ℝ) => q.1 ⬝ᵥ q.2) := by fun_prop
+  exact le_of_tendsto_of_tendsto
+    (hc.continuousAt.tendsto.comp (hpv.prodMk_nhds tendsto_const_nhds))
+    (hc.continuousAt.tendsto.comp (hpv.prodMk_nhds hz))
+    (Eventually.of_forall fun n => (hm n).2)
+
+/-- Lemma 9.8, the locally compact bound obtained from the primitive recession condition. -/
+theorem lemma_9_8 {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z) (hrec : RecessionProperty Z)
+    {z₀ : Fin k → ℝ} (hz₀ : z₀ ∈ Z) :
+    SequentialUpper (fun p : posPrices k => ProfitUpperSection Z z₀ p.val) ∧
+      LocalCompactBound (fun p : posPrices k => ProfitUpperSection Z z₀ p.val) := by
+  refine ⟨profit_upper_sections_sequentialUpper hcl z₀, fun p => ?_⟩
+  obtain ⟨R, hR⟩ := locally_bounded_profit_upper_sections
+    (finitePositiveProfit_of_recession hrec) hz₀ p.property
+  refine ⟨Metric.closedBall 0 R, isCompact_closedBall _ _, ?_⟩
+  have ht := continuous_subtype_val.continuousAt.tendsto (x := p)
+  filter_upwards [ht.eventually hR] with q hq
+  intro z hz
+  simpa only [Metric.mem_closedBall, dist_zero_right] using hq z hz
+
+/-- Proposition 9.9: primitive production assumptions imply the complete maximum theorem. -/
+theorem proposition_9_9 {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z) (hne : Z.Nonempty)
+    (hrec : RecessionProperty Z) :
+    (∀ p : posPrices k, (supply Z p.val).Nonempty) ∧
+      SequentialUpper (fun p : posPrices k => supply Z p.val) ∧
+      LocalCompactBound (fun p : posPrices k => supply Z p.val) ∧
+      Continuous (fun p : posPrices k => profit Z p.val) := by
+  obtain ⟨z₀, hz₀⟩ := hne
+  have hfin := finitePositiveProfit_of_recession hrec
+  have hupper : SequentialUpper (fun p : posPrices k => supply Z p.val) := by
+    apply parametricMaxima_sequentialUpper (A := fun _ : posPrices k => Z)
+      (F := fun p z => p.val ⬝ᵥ z)
+    · intro p z p₀ zlim _ hz hm
+      exact hcl.mem_of_tendsto hz (Eventually.of_forall hm)
+    · intro p p₀ _ z hz
+      exact ⟨fun _ => z, Eventually.of_forall fun _ => hz, tendsto_const_nhds⟩
+    · fun_prop
+  refine ⟨fun p => (proposition_9_7 hcl ⟨z₀, hz₀⟩).mpr hrec p.val p.property, hupper, ?_, ?_⟩
+  · apply (lemma_9_8 hcl hrec hz₀).2.mono
+    intro p z hz
+    exact ⟨hz.1, hz.2 z₀ hz₀⟩
+  · exact (profit_continuousOn_of_finite ⟨z₀, hz₀⟩ hfin).domRestrict
+
+end Kreps.ProducerConsumerSurplus.Production
 
 /-
 Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
@@ -9892,6 +12326,288 @@ theorem variations_nonpos_of_price_rise {u : (Fin k → ℝ) → ℝ}
   rw [he, hc]
   exact ⟨sub_nonpos.mpr (proposition_3_E_2_ii_prices u hp₀ hprices _),
     sub_nonpos.mpr (proposition_3_E_2_ii_prices u hp₀ hprices _)⟩
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Regional normal and inferior demand
+
+Kreps I, Assumption 12.12, Definition 12.13 and Lemma 12.14, pp. 301–302.
+The utility region corresponding to an income region is its image under indirect
+utility, separately at each price. Thus the theorem includes income zero and never
+requires utility targets below the zero-income utility to have an inverse income.
+
+The definitions compare all projected quantities at strictly ordered parameters.
+Under Assumption 12.12 these are exactly the book's function definitions. The main
+equivalence also holds for this explicit extension to multivalued correspondences.
+Only the selected good, not the entire bundle, must be unique in the singleton bridge.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice
+
+variable {k : ℕ}
+
+/-- Marshallian demand projected onto a single good. -/
+def MarshallianGood (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
+    (y : ℝ) : Set ℝ := (fun x => x i) '' walrasianDemand u p y
+
+/-- Hicksian demand projected onto a single good, with the full price vector explicit. -/
+def HicksianQuantity (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
+    (v : ℝ) : Set ℝ := (fun x => x i) '' hicksianDemand u p v
+
+/-- **Assumption 12.12:** only the relevant projected quantities must be singleton-valued. -/
+def SingleQuantityOn {Price : Type*} (D : Price → ℝ → Set ℝ)
+    (P : Set Price) (W : Price → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ y ∈ W p, ∃ q, D p y = {q}
+
+/-- Compare all quantities at two strictly ordered income or utility arguments in a region. -/
+def QuantityOrderedOn {Price : Type*} (R : ℝ → ℝ → Prop) (D : Price → ℝ → Set ℝ)
+    (P : Set Price) (W : Price → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ y ∈ W p, ∀ y' ∈ W p, y < y' →
+    ∀ x ∈ D p y, ∀ x' ∈ D p y', R x x'
+
+/-- **Definition 12.13:** regional normal demand, with an explicit correspondence extension. -/
+def NormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (· ≤ ·) (MarshallianGood u i) P W
+
+/-- **Definition 12.13:** regional inferior demand. -/
+def InferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (fun x x' => x' ≤ x) (MarshallianGood u i) P W
+
+/-- **Definition 12.13:** regional Hicks-normal demand. -/
+def HicksNormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (· ≤ ·) (HicksianQuantity u i) P V
+
+/-- **Definition 12.13:** regional Hicks-inferior demand. -/
+def HicksInferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (fun x x' => x' ≤ x) (HicksianQuantity u i) P V
+
+/-- The precise corresponding utility region in Lemma 12.14, allowing a different income
+region at each price. In particular, every included utility is achievable at nonnegative income. -/
+def CorrespondingUtilities (u : (Fin k → ℝ) → ℝ)
+    (W : (Fin k → ℝ) → Set ℝ) (p : Fin k → ℝ) : Set ℝ :=
+  indirectUtility u p '' W p
+
+/-- At matched income and utility, the full projected demand sets agree, including income zero. -/
+theorem marshallianGood_eq_hicksianQuantity {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
+    MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
+  unfold MarshallianGood HicksianQuantity
+  rw [equation_3_E_4_right (representsOn_utilityPref _ u) hu hl hp hy]
+
+/-- Projected uniqueness transfers exactly between corresponding income and utility regions. -/
+theorem singleQuantityOn_corresponding_iff {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
+    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
+    SingleQuantityOn (MarshallianGood u i) P W ↔
+      SingleQuantityOn (HicksianQuantity u i) P (CorrespondingUtilities u W) := by
+  constructor
+  · intro hs p hpP v hv
+    obtain ⟨y, hy, rfl⟩ := hv
+    rw [← marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
+    exact hs p hpP y hy
+  · intro hs p hpP y hy
+    rw [marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
+    exact hs p hpP _ ⟨y, hy, rfl⟩
+
+/-- A strictly increasing reparameterization transports any pairwise quantity comparison. -/
+theorem quantityOrderedOn_image_iff {Price : Type*} (R : ℝ → ℝ → Prop)
+    (D H : Price → ℝ → Set ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (f : Price → ℝ → ℝ) (hf : ∀ p ∈ P, StrictMonoOn (f p) (W p))
+    (hmatch : ∀ p ∈ P, ∀ y ∈ W p, D p y = H p (f p y)) :
+    QuantityOrderedOn R D P W ↔ QuantityOrderedOn R H P (fun p => f p '' W p) := by
+  constructor
+  · intro hd p hp v hv v' hv' hvv x hx x' hx'
+    obtain ⟨y, hy, rfl⟩ := hv
+    obtain ⟨y', hy', rfl⟩ := hv'
+    have hyy : y < y' := (hf p hp).lt_iff_lt hy hy' |>.mp hvv
+    rw [← hmatch p hp y hy] at hx
+    rw [← hmatch p hp y' hy'] at hx'
+    exact hd p hp y hy y' hy' hyy x hx x' hx'
+  · intro hh p hp y hy y' hy' hyy x hx x' hx'
+    rw [hmatch p hp y hy] at hx
+    rw [hmatch p hp y' hy'] at hx'
+    exact hh p hp _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ (hf p hp hy hy' hyy) x hx x' hx'
+
+/-- **Lemma 12.14:** both normality and inferiority transfer to the corresponding utility
+region under continuous, locally insatiable preferences. Income zero is included. -/
+theorem lemma_12_14 {u : (Fin k → ℝ) → ℝ} (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
+    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
+    (NormalGoodOn u i P W ↔ HicksNormalGoodOn u i P (CorrespondingUtilities u W)) ∧
+      (InferiorGoodOn u i P W ↔ HicksInferiorGoodOn u i P (CorrespondingUtilities u W)) := by
+  have hf : ∀ p ∈ P, StrictMonoOn (indirectUtility u p) (W p) := by
+    intro p hpP y hy y' _ hyy
+    exact proposition_3_D_3_ii_wealth (representsOn_utilityPref _ u) hu hl
+      (hp p hpP) (hw p hpP hy) hyy
+  have hm : ∀ p ∈ P, ∀ y ∈ W p,
+      MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
+    intro p hpP y hy
+    exact marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)
+  exact ⟨quantityOrderedOn_image_iff _ _ _ P W _ hf hm,
+    quantityOrderedOn_image_iff _ _ _ P W _ hf hm⟩
+
+/-- Under singleton demand, the correspondence definition is precisely ordinary monotonicity
+of the demand function on each income or utility region. -/
+theorem quantityOrderedOn_singleton_iff_monotoneOn {Price : Type*}
+    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
+    QuantityOrderedOn (· ≤ ·) D P W ↔ ∀ p ∈ P, MonotoneOn (d p) (W p) := by
+  constructor
+  · intro ho p hp y hy y' hy' hyy
+    rcases hyy.eq_or_lt with rfl | hlt
+    · exact le_rfl
+    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
+        _ (by rw [hs p hp y' hy']; rfl)
+  · intro hm p hp y hy y' hy' hyy x hx x' hx'
+    rw [hs p hp y hy] at hx
+    rw [hs p hp y' hy'] at hx'
+    rcases hx with rfl
+    rcases hx' with rfl
+    exact hm p hp hy hy' hyy.le
+
+/-- Under singleton demand, regional inferiority is ordinary antitonicity. -/
+theorem quantityOrderedOn_singleton_iff_antitoneOn {Price : Type*}
+    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
+    QuantityOrderedOn (fun x x' => x' ≤ x) D P W ↔ ∀ p ∈ P, AntitoneOn (d p) (W p) := by
+  constructor
+  · intro ho p hp y hy y' hy' hyy
+    rcases hyy.eq_or_lt with rfl | hlt
+    · exact le_rfl
+    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
+        _ (by rw [hs p hp y' hy']; rfl)
+  · intro hm p hp y hy y' hy' hyy x hx x' hx'
+    rw [hs p hp y hy] at hx
+    rw [hs p hp y' hy'] at hx'
+    rcases hx with rfl
+    rcases hx' with rfl
+    exact hm p hp hy hy' hyy.le
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Signed surplus changes and aggregation
+
+Kreps I, Definition 12.5, equation (12.2), and the aggregation discussions on pp. 295
+and 304. Producer surplus integrates from old to new price; consumer surplus reverses
+the limits. Countably many multivalued prices do not affect either integral.
+
+The final theorem isolates the countable-exception form of the fundamental theorem of
+calculus needed for Corollary 12.4 and Proposition 12.10(d). Its analytic hypotheses
+are explicit; `HicksianIntegrals` and `ProducerEnvelope` supply the economic applications.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open MeasureTheory
+open scoped Interval
+
+/-- **Definition 12.5:** producer surplus change, with old and new prices in that order. -/
+noncomputable def ProducerSurplusChange (supply : ℝ → ℝ) (oldPrice newPrice : ℝ) : ℝ :=
+  ∫ t in oldPrice..newPrice, supply t
+
+/-- **Equation (12.2):** consumer surplus change at fixed income. -/
+noncomputable def ConsumerSurplusChange (demand : ℝ → ℝ) (oldPrice newPrice : ℝ) : ℝ :=
+  ∫ t in newPrice..oldPrice, demand t
+
+/-- Reversing a price change reverses producer surplus. -/
+theorem producerSurplusChange_reverse (s : ℝ → ℝ) (a b : ℝ) :
+    ProducerSurplusChange s b a = -ProducerSurplusChange s a b :=
+  intervalIntegral.integral_symm a b
+
+/-- Reversing a price change reverses consumer surplus. -/
+theorem consumerSurplusChange_reverse (d : ℝ → ℝ) (a b : ℝ) :
+    ConsumerSurplusChange d b a = -ConsumerSurplusChange d a b :=
+  intervalIntegral.integral_symm b a
+
+/-- Producer surplus aggregates over any finite set of firms (p. 295). -/
+theorem producerSurplusChange_sum {F : Type*} [Fintype F] (s : F → ℝ → ℝ) (a b : ℝ)
+    (hi : ∀ f, IntervalIntegrable (s f) volume a b) :
+    ProducerSurplusChange (fun t => ∑ f, s f t) a b =
+      ∑ f, ProducerSurplusChange (s f) a b := by
+  exact intervalIntegral.integral_finsetSum (fun f _ => hi f)
+
+/-- Consumer surplus aggregates over any finite set of consumers (p. 304). -/
+theorem consumerSurplusChange_sum {H : Type*} [Fintype H] (d : H → ℝ → ℝ) (a b : ℝ)
+    (hi : ∀ h, IntervalIntegrable (d h) volume b a) :
+    ConsumerSurplusChange (fun t => ∑ h, d h t) a b =
+      ∑ h, ConsumerSurplusChange (d h) a b := by
+  exact intervalIntegral.integral_finsetSum (fun h _ => hi h)
+
+/-- Values at countably many exceptional prices may be arbitrary, even outside the
+correspondence, without changing the integral (Kreps I, pp. 294–295 and 298). -/
+theorem integral_congr_off_countable {E : Set ℝ} (hc : E.Countable)
+    (f g : ℝ → ℝ) (a b : ℝ)
+    (heq : ∀ t ∈ Set.uIoc a b, t ∉ E → f t = g t) :
+    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [hc.ae_notMem volume] with t ht
+  exact fun hi => heq t hi ht
+
+/-- Choices at countably many multivalued prices cannot change the integral. -/
+theorem integral_selections_eq (S : ℝ → Set ℝ)
+    (hc : {t | ∃ x ∈ S t, ∃ y ∈ S t, x < y}.Countable)
+    (f g : ℝ → ℝ) (a b : ℝ)
+    (hf : ∀ t ∈ Set.uIoc a b, f t ∈ S t)
+    (hg : ∀ t ∈ Set.uIoc a b, g t ∈ S t) :
+    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [hc.ae_notMem volume] with t ht
+  intro ht'
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · exact ht ⟨f t, hf t ht', g t, hg t ht', hlt⟩
+  · exact ht ⟨g t, hg t ht', f t, hf t ht', hgt⟩
+
+/-- Every selection of firm supply gives the same producer surplus. -/
+theorem producerSurplusChange_selection_independent {k : ℕ}
+    (Y : Set (Fin k → ℝ)) (p : Fin k → ℝ) (i : Fin k) (s r : ℝ → ℝ) (a b : ℝ)
+    (hs : ∀ t ∈ Set.uIoc a b, s t ∈ OutputSupply Y p i t)
+    (hr : ∀ t ∈ Set.uIoc a b, r t ∈ OutputSupply Y p i t) :
+    ProducerSurplusChange s a b = ProducerSurplusChange r a b :=
+  integral_selections_eq _ (supply_countable_exceptions Y p i) s r a b hs hr
+
+/-- Every selection of Hicksian quantities gives the same compensated-demand integral. -/
+theorem hicksian_integral_selection_independent {k : ℕ}
+    (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ) (i : Fin k) (v : ℝ)
+    (h g : ℝ → ℝ) (a b : ℝ)
+    (hh : ∀ t ∈ Set.uIoc a b, h t ∈ HicksianGood u p i v t)
+    (hg : ∀ t ∈ Set.uIoc a b, g t ∈ HicksianGood u p i v t) :
+    (∫ t in a..b, h t) = ∫ t in a..b, g t :=
+  integral_selections_eq _ (proposition_12_10b u p i v) h g a b hh hg
+
+/-- The analytic FTC step permits countably many exceptional prices, as in pp. 293 and 298.
+This is a supporting lemma, not a primitive-assumption proof of either economic result. -/
+theorem surplus_integral_of_countable_exceptions (value quantity : ℝ → ℝ) (a b : ℝ)
+    {E : Set ℝ} (hc : E.Countable) (hv : ContinuousOn value (Set.uIcc a b))
+    (hd : ∀ t ∈ Set.Ioo (min a b) (max a b) \ E, HasDerivAt value (quantity t) t)
+    (hi : IntervalIntegrable quantity volume a b) :
+    (∫ t in a..b, quantity t) = value b - value a :=
+  integral_eq_of_hasDerivAt_off_countable value quantity hc hv hd hi
 
 end Kreps.ProducerConsumerSurplus
 
@@ -10098,6 +12814,922 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# No income effects and equality of the three welfare measures
+
+Kreps I, pp. 301–302 and Problem 12.5, p. 305. No income effects means that the
+projected Hicksian quantity correspondence is constant in the utility target over
+the relevant region. Under the book's singleton convention this is precisely
+constancy of Hicksian demand for the good. The proof also covers the explicitly
+stated correspondence version, arbitrary price-change direction and zero income.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory
+
+variable {k : ℕ}
+
+/-- **Problem 12.5:** projected Hicksian demand is independent of utility on the region. -/
+def NoIncomeEffectsOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ v ∈ V p, ∀ v' ∈ V p,
+    HicksianQuantity u i p v = HicksianQuantity u i p v'
+
+/-- Under no income effects, Marshallian demand equals Hicksian demand at every target
+in the region containing the achieved utility. This includes income zero. -/
+theorem noIncomeEffects_marshallian_eq {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    {P : Set (Fin k → ℝ)} {V : (Fin k → ℝ) → Set ℝ} (hn : NoIncomeEffectsOn u i P V)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (hpP : p ∈ P) {y v : ℝ} (hy : 0 ≤ y)
+    (hv : v ∈ V p) (hyV : indirectUtility u p y ∈ V p) :
+    MarshallianGood u i p y = HicksianQuantity u i p v :=
+  (marshallianGood_eq_hicksianQuantity hu hl i hp hy).trans (hn p hpP _ hyV v hv)
+
+/-- Increasing the own-price coordinate increases the full vector in product order. -/
+theorem priceLine_mono (p : Fin k → ℝ) (i : Fin k) : Monotone (PriceLine p i) := by
+  intro a b hab j
+  by_cases hj : j = i
+  · simpa [PriceLine, hj] using hab
+  · simp [PriceLine, hj]
+
+/-- At fixed nonnegative income, indirect utility is antitone in a positive own-price. -/
+theorem indirectUtility_priceLine_antitone {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
+    AntitoneOn (fun t => indirectUtility u (PriceLine p i t) y) (Set.Ioi 0) := by
+  intro a ha b hb hab
+  exact proposition_3_D_3_ii_prices hu (priceLine_positive hp i ha)
+    (priceLine_positive hp i hb) (priceLine_mono p i hab) hy
+
+/-- Intermediate own-prices give utility between the old and new levels, regardless
+of the direction of the price change. -/
+theorem indirectUtility_between_endpoint_utilities {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y a b t : ℝ} (hy : 0 ≤ y) (ha : 0 < a) (hb : 0 < b)
+    (ht : t ∈ Set.uIcc a b) :
+    indirectUtility u (PriceLine p i t) y ∈
+      Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y) := by
+  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) :=
+    fun _ h => (lt_min ha hb).trans_le h.1
+  exact ((indirectUtility_priceLine_antitone hu hp i hy).mono hsub).mapsTo_uIcc ht
+
+/-- **Problem 12.5:** on precisely the traversed price and utility region, no income
+effects imply `ΔCS = EV = CV`. Integrability is derived, not assumed. The demand
+selection may be arbitrary; single-valued demand is a special case. -/
+theorem problem_12_5 {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
+    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
+      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y)))
+    (d : ℝ → ℝ) (hd : ∀ t ∈ Set.uIcc a b, d t ∈ MarshallianGood u i (PriceLine p i t) y) :
+    IntervalIntegrable d volume b a ∧
+      ConsumerSurplusChange d a b =
+        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
+      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
+        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
+  have hmatch : ∀ v ∈ Set.uIcc (indirectUtility u (PriceLine p i a) y)
+      (indirectUtility u (PriceLine p i b) y), ∀ t ∈ Set.uIcc b a,
+      d t ∈ HicksianGood u p i v t := by
+    intro v hv t ht
+    have ht' : t ∈ Set.uIcc a b := by rwa [Set.uIcc_comm]
+    have ht0 : 0 < t := (lt_min ha hb).trans_le ht'.1
+    have he := noIncomeEffects_marshallian_eq hu hl i hn
+      (priceLine_positive hp i ht0) ⟨t, ht', rfl⟩ hy hv
+      (indirectUtility_between_endpoint_utilities hu hp i hy ha hb ht')
+    change d t ∈ HicksianQuantity u i (PriceLine p i t) v
+    rw [← he]
+    exact hd t ht'
+  have hn' := hmatch _ Set.right_mem_uIcc
+  have ho' := hmatch _ Set.left_mem_uIcc
+  obtain ⟨he, hc⟩ := corollary_12_11 hu hl hp i ha hb hy d d hn' ho'
+  exact ⟨(hicksian_integral_on_interval u hp i _ d hb ha ho').1, he.symm, he.trans hc.symm⟩
+
+/-- Continuous utility supplies an actual Marshallian quantity selection at every positive
+own-price, including income zero; no singleton hypothesis is required for existence. -/
+theorem exists_marshallianGood_selection {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
+    ∃ d : ℝ → ℝ, ∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y := by
+  classical
+  have he : ∀ t : ℝ, 0 < t → ∃ q, q ∈ MarshallianGood u i (PriceLine p i t) y := by
+    intro t ht
+    obtain ⟨x, hx⟩ := proposition_3_D_1 hu (priceLine_positive hp i ht) hy
+    exact ⟨x i, x, hx, rfl⟩
+  let d : ℝ → ℝ := fun t => if ht : 0 < t then (he t ht).choose else 0
+  refine ⟨d, ?_⟩
+  intro t ht
+  simpa [d, ht] using (he t ht).choose_spec
+
+/-- **Problem 12.5, primitive-assumption existence:** a demand selection and all three
+coincident welfare measures exist under the regional no-income-effect condition. -/
+theorem problem_12_5_exists {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
+    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
+      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y))) :
+    ∃ d : ℝ → ℝ, (∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y) ∧
+      IntervalIntegrable d volume b a ∧
+      ConsumerSurplusChange d a b =
+        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
+      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
+        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
+  obtain ⟨d, hd⟩ := exists_marshallianGood_selection hu hp i hy
+  exact ⟨d, hd, problem_12_5 hu hl hp i ha hb hy hn d
+    (fun t ht => hd t ((lt_min ha hb).trans_le ht.1))⟩
+
+/-- A singleton quantity function is constant exactly when it is both monotone and
+antitone on the region, as described immediately after Definition 12.13. -/
+theorem normal_and_inferior_iff_constant (d : ℝ → ℝ) (W : Set ℝ) :
+    MonotoneOn d W ∧ AntitoneOn d W ↔ ∀ x ∈ W, ∀ y ∈ W, d x = d y := by
+  constructor
+  · rintro ⟨hm, ha⟩ x hx y hy
+    rcases le_total x y with h | h
+    · exact le_antisymm (hm hx hy h) (ha hx hy h)
+    · exact le_antisymm (ha hy hx h) (hm hy hx h)
+  · intro hc
+    constructor
+    · intro x hx y hy _
+      exact (hc x hx y hy).le
+    · intro x hx y hy _
+      exact (hc y hy x hx).le
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuity of a uniquely determined quantity
+
+Kreps I, Proposition 12.10(c), p. 298. Only the quantity of the varying-price good
+must be unique. Other coordinates may have many optimizers. Compact local bounds
+and closed graphs supply upper hemicontinuity, and a continuous coordinate map
+then gives continuity of any selected quantity at the reference price.
+
+The compact-bound and closed-graph arguments follow the existing Chapter 10
+`DemandContinuity` development at commit `1ebcd70`, specialized here to an arbitrary
+weakly attainable fixed target. No extra chapter package is required.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory Filter Topology
+
+variable {k : ℕ}
+
+/-- Upper hemicontinuity and a unique projected value imply continuity of every local
+projected selection. The complete optimizer need not be unique. -/
+theorem projected_selection_continuousAt {P X : Type*} [TopologicalSpace P]
+    [TopologicalSpace X] {A : P → Set X} {p : P} (hA : UpperHemicontinuousAt A p)
+    (g : X → ℝ) (hg : Continuous g) (q : P → ℝ)
+    (hs : g '' A p = {q p}) (hq : ∀ᶠ t in 𝓝 p, q t ∈ g '' A t) :
+    ContinuousAt q p := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  have ho : IsOpen (g ⁻¹' Metric.ball (q p) ε) := Metric.isOpen_ball.preimage hg
+  have hb : A p ⊆ g ⁻¹' Metric.ball (q p) ε := by
+    intro x hx
+    have he : g x = q p := Set.mem_singleton_iff.mp (hs ▸ ⟨x, hx, rfl⟩)
+    simpa [he] using hε
+  filter_upwards [hA.forall_isOpen _ ho hb, hq] with t ht hqt
+  obtain ⟨x, hx, heq⟩ := hqt
+  rw [← heq]
+  exact ht hx
+
+/-- The fixed-target Hicksian correspondence has a closed graph along an own-price line. -/
+theorem hicksian_priceLine_sequentialUpper {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (p : Fin k → ℝ) (i : Fin k) (v : ℝ) :
+    ConsumerDemand.SequentialUpper (fun t => hicksianDemand u (PriceLine p i t) v) := by
+  intro t x t₀ x₀ ht hx hm
+  have hclosed := isClosed_empConstraintSet hu v
+  have hx₀ : x₀ ∈ empConstraintSet u v :=
+    hclosed.mem_of_tendsto hx (Eventually.of_forall fun n => (hm n).1)
+  refine ⟨hx₀, ?_⟩
+  intro z hz
+  have hc : Continuous (fun q : ℝ × (Fin k → ℝ) => PriceLine p i q.1 ⬝ᵥ q.2) := by
+    unfold PriceLine dotProduct
+    fun_prop
+  exact le_of_tendsto_of_tendsto (hc.continuousAt.tendsto.comp (ht.prodMk_nhds hx))
+    (hc.continuousAt.tendsto.comp (ht.prodMk_nhds tendsto_const_nhds))
+    (Eventually.of_forall fun n => (hm n).2 z hz)
+
+/-- Positive prices and a feasible target give a compact container for all nearby Hicksian
+minimizers, without convex preferences or uniqueness of any coordinate. -/
+theorem hicksian_priceLine_local_bound (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) (v : ℝ)
+    (hv : ∃ z ∈ nonnegOrthant k, v ≤ u z) {t₀ : ℝ} (ht₀ : 0 < t₀) :
+    ∃ K : Set (Fin k → ℝ), IsCompact K ∧
+      ∀ᶠ t in 𝓝 t₀, hicksianDemand u (PriceLine p i t) v ⊆ K := by
+  obtain ⟨z, hz, hvz⟩ := hv
+  let r := PriceLine p i t₀
+  have hr := priceLine_positive hp i ht₀
+  refine ⟨budgetSet r (4 * (r ⬝ᵥ z)), isCompact_budgetSet hr _, ?_⟩
+  have hprices : ∀ᶠ t in 𝓝 t₀, ∀ j,
+      r j / 2 ≤ PriceLine p i t j ∧ PriceLine p i t j ≤ 2 * r j := by
+    rw [eventually_all]
+    intro j
+    have hc : Continuous (fun t => PriceLine p i t j) := by unfold PriceLine; fun_prop
+    have hlo := hc.continuousAt.eventually
+      (eventually_gt_nhds (show r j / 2 < PriceLine p i t₀ j by dsimp [r]; linarith [hr j]))
+    have hhi := hc.continuousAt.eventually
+      (eventually_lt_nhds (show PriceLine p i t₀ j < 2 * r j by dsimp [r]; linarith [hr j]))
+    filter_upwards [hlo, hhi] with t htlo hthi
+    exact ⟨htlo.le, hthi.le⟩
+  filter_upwards [hprices] with t ht
+  intro x hx
+  have hmin := hx.2 z ⟨hz, hvz⟩
+  have hlo : r ⬝ᵥ x ≤ 2 * (PriceLine p i t ⬝ᵥ x) := by
+    simp only [dotProduct, Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro j _
+    nlinarith [(ht j).1, hx.1.1 j]
+  have hhi : PriceLine p i t ⬝ᵥ z ≤ 2 * (r ⬝ᵥ z) := by
+    simp only [dotProduct, Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro j _
+    nlinarith [(ht j).2, hz j]
+  exact ⟨hx.1.1, by linarith⟩
+
+/-- The primitive fixed-target consumer problem is upper hemicontinuous in own-price. -/
+theorem hicksian_priceLine_upperHemicontinuousAt {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) (v : ℝ) (hv : ∃ z ∈ nonnegOrthant k, v ≤ u z)
+    {t : ℝ} (ht : 0 < t) :
+    UpperHemicontinuousAt (fun s => hicksianDemand u (PriceLine p i s) v) t := by
+  obtain ⟨K, hK, hb⟩ := hicksian_priceLine_local_bound u hp i v hv ht
+  exact ConsumerDemand.sequentialUpper_upperHemicontinuousAt
+    (hicksian_priceLine_sequentialUpper hu p i v) hK.isSeqCompact hb
+
+/-- **Proposition 12.10(c):** a singleton quantity of one good differentiates expenditure
+in that good's price, even when the remaining coordinates are not uniquely determined. -/
+theorem proposition_12_10c {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) (v : ℝ) {t q : ℝ} (ht : 0 < t)
+    (hs : HicksianGood u p i v t = {q}) :
+    HasDerivAt (fun s => expenditure u (PriceLine p i s) v) q t := by
+  have hq : q ∈ HicksianGood u p i v t := by rw [hs]; rfl
+  obtain ⟨x, hx, _⟩ := hq
+  have hv : ∃ z ∈ nonnegOrthant k, v ≤ u z := ⟨x, hx.1⟩
+  obtain ⟨h, hh, _⟩ := proposition_12_10d hu hp i v hv
+  have he : h t = q := Set.mem_singleton_iff.mp (hs ▸ hh t ht)
+  have hc : ContinuousAt h t := by
+    apply projected_selection_continuousAt
+      (hicksian_priceLine_upperHemicontinuousAt hu hp i v hv ht) (fun x => x i)
+      (continuous_apply i) h
+    · change HicksianGood u p i v t = {h t}
+      rw [he, hs]
+    · filter_upwards [Ioi_mem_nhds ht] with s hst
+      exact hh s hst
+  rw [← he]
+  apply hasDerivAt_of_continuous_support (Ioi_mem_nhds ht) hc
+  intro s hs' r hr
+  exact hicksian_quantity_support u hp i v hr (hh s hs')
+
+/-- The ambient-vector and nonnegative-subtype consumer problems have identical maximizers. -/
+theorem walrasian_subtype_mem_iff (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y)
+    (x : ConsumerDemand.NonnegativeOrthant k) :
+    x ∈ ConsumerDemand.MarshallianDemand (fun z => u z.val) ⟨p, hp⟩ ⟨y, hy⟩ ↔
+      x.val ∈ walrasianDemand u p y := by
+  constructor
+  · intro hx
+    refine ⟨⟨x.property, hx.1⟩, ?_⟩
+    intro z hz
+    exact hx.2 ⟨z, hz.1⟩ hz.2
+  · intro hx
+    refine ⟨hx.1.2, ?_⟩
+    intro z hz
+    exact hx.2 z.val ⟨z.property, hz⟩
+
+/-- Projected quantities are unchanged by the ambient/subtype bridge. -/
+theorem marshallianGood_eq_subtype_image (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
+    MarshallianGood u i p y = (fun x : ConsumerDemand.NonnegativeOrthant k => x.val i) ''
+      ConsumerDemand.MarshallianDemand (fun z => u z.val) ⟨p, hp⟩ ⟨y, hy⟩ := by
+  ext q
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨⟨x, hx.1.1⟩, (walrasian_subtype_mem_iff u hp hy _).mpr hx, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨x.val, (walrasian_subtype_mem_iff u hp hy x).mp hx, rfl⟩
+
+/-- Singleton demand for the relevant good is continuous on the price interval, including
+zero income. No uniqueness of the other consumption coordinates is needed. -/
+theorem marshallian_quantity_continuousOn {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {a b y : ℝ} (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
+    (d : ℝ → ℝ) (hs : ∀ t ∈ Set.uIcc a b,
+      MarshallianGood u i (PriceLine p i t) y = {d t}) : ContinuousOn d (Set.uIcc a b) := by
+  have hu' : Continuous (fun x : ConsumerDemand.NonnegativeOrthant k => u x.val) := by
+    exact (continuousOn_iff_continuous_domRestrict.mp hu).comp
+      (continuous_subtype_val.subtype_mk fun x => x.property)
+  let θ : Set.uIcc a b → ConsumerDemand.PriceIncome k := fun t =>
+    (⟨PriceLine p i t.val, priceLine_positive hp i ((lt_min ha hb).trans_le t.property.1)⟩,
+      ⟨y, hy⟩)
+  have hθ : Continuous θ := by
+    unfold θ PriceLine
+    fun_prop
+  let A := fun t : Set.uIcc a b =>
+    ConsumerDemand.MarshallianDemand (fun x => u x.val) (θ t).1 (θ t).2
+  have hA : ∀ t, UpperHemicontinuousAt A t := fun t =>
+    (ConsumerDemand.marshallianDemand_upperHemicontinuous hu' (θ t)).comp hθ.continuousAt
+  have hsingle : ∀ t : Set.uIcc a b,
+      (fun x : ConsumerDemand.NonnegativeOrthant k => x.val i) '' A t = {d t.val} := by
+    intro t
+    rw [← marshallianGood_eq_subtype_image u i (θ t).1.property hy]
+    exact hs t.val t.property
+  rw [continuousOn_iff_continuous_domRestrict, continuous_iff_continuousAt]
+  intro t
+  apply projected_selection_continuousAt (hA t)
+    (fun x : ConsumerDemand.NonnegativeOrthant k => x.val i)
+    ((continuous_apply i).comp continuous_subtype_val)
+    (fun s : Set.uIcc a b => d s.val) (hsingle t)
+  exact Eventually.of_forall fun s => by rw [hsingle s]; rfl
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Producer envelopes and profit changes
+
+Kreps I, Assumption 12.1, Proposition 12.3, Corollaries 12.4 and 12.6, and Problem
+12.1, pp. 290–295 and 304. The production set may be unbounded and nonconvex.
+Closedness, nonemptiness and the exact Chapter 9 recession condition supply
+attainment, local compact bounds and continuous profit. Only the projected output
+quantity is required to be unique in the envelope theorem.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory Filter Topology
+
+variable {k : ℕ}
+
+/-- **Assumption 12.1:** closed nonempty production with Kreps's recession property. -/
+def ProductionAssumptions (Y : Set (Fin k → ℝ)) : Prop :=
+  IsClosed Y ∧ Y.Nonempty ∧ Production.RecessionProperty Y
+
+/-- The Chapter 12 maximizer correspondence is exactly the reused Chapter 9 definition. -/
+theorem profitSupply_eq_supply (Y : Set (Fin k → ℝ)) (p : Fin k → ℝ) :
+    ProfitSupply Y p = Production.supply Y p := rfl
+
+/-- Under Assumption 12.1 there is an actual output selection at every positive own-price. -/
+theorem exists_outputSupply_selection {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) :
+    ∃ s : ℝ → ℝ, ∀ t, 0 < t → s t ∈ OutputSupply Y p i t := by
+  classical
+  have he : ∀ t : ℝ, 0 < t → ∃ q, q ∈ OutputSupply Y p i t := by
+    intro t ht
+    obtain ⟨z, hz⟩ := (Production.proposition_9_7 hY.1 hY.2.1).mpr hY.2.2
+      (PriceLine p i t) (priceLine_positive hp i ht)
+    exact ⟨z i, z, hz, rfl⟩
+  let s : ℝ → ℝ := fun t => if ht : 0 < t then (he t ht).choose else 0
+  exact ⟨s, fun t ht => by simpa [s, ht] using (he t ht).choose_spec⟩
+
+/-- **Countability observation, p. 293:** actual singleton output supply exists away
+from a countable exceptional set; nonemptiness follows from Assumption 12.1. -/
+theorem supply_singleton_off_countable {Y : Set (Fin k → ℝ)}
+    (hY : ProductionAssumptions Y) {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) :
+    ∃ E : Set ℝ, E.Countable ∧ ∀ t, 0 < t → t ∉ E → ∃ q, OutputSupply Y p i t = {q} := by
+  obtain ⟨s, hs⟩ := exists_outputSupply_selection hY hp i
+  refine ⟨{t | ∃ a ∈ OutputSupply Y p i t, ∃ b ∈ OutputSupply Y p i t, a < b},
+    supply_countable_exceptions Y p i, ?_⟩
+  intro t ht hE
+  refine ⟨s t, ?_⟩
+  ext q
+  constructor
+  · intro hq
+    apply Set.mem_singleton_iff.mpr
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · exact hE ⟨q, hq, s t, hs t ht, hlt⟩
+    · exact hE ⟨s t, hs t ht, q, hq, hgt⟩
+  · rintro rfl
+    exact hs t ht
+
+/-- The primitive production assumptions imply continuous profit along positive own-prices. -/
+theorem profit_priceLine_continuousOn {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) :
+    ContinuousOn (fun t => Production.profit Y (PriceLine p i t)) (Set.Ioi 0) := by
+  apply (Production.profit_continuousOn_of_finite hY.2.1
+    (Production.finitePositiveProfit_of_recession hY.2.2)).comp
+  · unfold PriceLine
+    fun_prop
+  · intro t ht
+    exact priceLine_positive hp i ht
+
+/-- Output quantities are subgradients of the one-price profit function. -/
+theorem profit_priceLine_subgradient {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {s t q : ℝ} (ht : 0 < t)
+    (hq : q ∈ OutputSupply Y p i s) :
+    Production.profit Y (PriceLine p i s) + (t - s) * q ≤
+      Production.profit Y (PriceLine p i t) := by
+  obtain ⟨z, hz, rfl⟩ := hq
+  have he := Production.profit_eq_of_mem_supply hz
+  have ht' := Production.finitePositiveProfit_of_recession hY.2.2
+    (PriceLine p i t) (priceLine_positive hp i ht)
+  have hle : PriceLine p i t ⬝ᵥ z ≤ Production.profit Y (PriceLine p i t) :=
+    le_csSup ht' ⟨z, hz.1, rfl⟩
+  have hd := priceLine_dot_sub p i t s z
+  linarith
+
+/-- Closed production has a closed graph of optimal plans along an own-price line. -/
+theorem supply_priceLine_sequentialUpper {Y : Set (Fin k → ℝ)} (hY : IsClosed Y)
+    (p : Fin k → ℝ) (i : Fin k) :
+    ConsumerDemand.SequentialUpper (fun t => ProfitSupply Y (PriceLine p i t)) := by
+  intro t z t₀ z₀ ht hz hm
+  refine ⟨hY.mem_of_tendsto hz (Eventually.of_forall fun n => (hm n).1), ?_⟩
+  intro w hw
+  have hc : Continuous (fun q : ℝ × (Fin k → ℝ) => PriceLine p i q.1 ⬝ᵥ q.2) := by
+    unfold PriceLine dotProduct
+    fun_prop
+  exact le_of_tendsto_of_tendsto
+    (hc.continuousAt.tendsto.comp (ht.prodMk_nhds tendsto_const_nhds))
+    (hc.continuousAt.tendsto.comp (ht.prodMk_nhds hz))
+    (Eventually.of_forall fun n => (hm n).2 w hw)
+
+/-- Recession supplies the local compact bound needed for upper hemicontinuity of supply. -/
+theorem supply_priceLine_upperHemicontinuousAt {Y : Set (Fin k → ℝ)}
+    (hY : ProductionAssumptions Y) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {t : ℝ} (ht : 0 < t) :
+    UpperHemicontinuousAt (fun s => ProfitSupply Y (PriceLine p i s)) t := by
+  obtain ⟨z₀, hz₀⟩ := hY.2.1
+  obtain ⟨R, hR⟩ := Production.locally_bounded_profit_upper_sections
+    (Production.finitePositiveProfit_of_recession hY.2.2) hz₀ (priceLine_positive hp i ht)
+  have hc : Continuous (PriceLine p i) := by unfold PriceLine; fun_prop
+  have hb : ∀ᶠ s in 𝓝 t, ProfitSupply Y (PriceLine p i s) ⊆ Metric.closedBall 0 R := by
+    filter_upwards [hc.continuousAt.tendsto.eventually hR] with s hs
+    intro z hz
+    simpa only [Metric.mem_closedBall, dist_zero_right] using hs z ⟨hz.1, hz.2 z₀ hz₀⟩
+  exact ConsumerDemand.sequentialUpper_upperHemicontinuousAt
+    (supply_priceLine_sequentialUpper hY.1 p i) (isCompact_closedBall _ _).isSeqCompact hb
+
+/-- **Proposition 12.3:** a unique output quantity gives its one-price profit derivative. -/
+theorem proposition_12_3 {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {t q : ℝ} (ht : 0 < t)
+    (hs : OutputSupply Y p i t = {q}) :
+    HasDerivAt (fun s => Production.profit Y (PriceLine p i s)) q t := by
+  obtain ⟨s, hsel⟩ := exists_outputSupply_selection hY hp i
+  have he : s t = q := Set.mem_singleton_iff.mp (hs ▸ hsel t ht)
+  have hc : ContinuousAt s t := by
+    apply projected_selection_continuousAt
+      (supply_priceLine_upperHemicontinuousAt hY hp i ht) (fun z => z i)
+      (continuous_apply i) s
+    · change OutputSupply Y p i t = {s t}
+      rw [he, hs]
+    · filter_upwards [Ioi_mem_nhds ht] with r hr
+      exact hsel r hr
+  have hd : HasDerivAt (fun r => -Production.profit Y (PriceLine p i r)) (-s t) t := by
+    apply hasDerivAt_of_continuous_support (Ioi_mem_nhds ht) hc.neg
+    intro r hr w hw
+    have h := profit_priceLine_subgradient hY hp i hw (hsel r hr)
+    simp only [Pi.neg_apply]
+    linarith
+  simpa only [Pi.neg_def, neg_neg, he] using hd.neg
+
+/-- **Corollary 12.4:** every output selection integrates to the exact profit change;
+integrability follows from the supporting inequalities, not a smoothness assumption. -/
+theorem corollary_12_4 {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {a b : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (s : ℝ → ℝ)
+    (hs : ∀ t ∈ Set.uIcc a b, s t ∈ OutputSupply Y p i t) :
+    IntervalIntegrable s volume a b ∧
+      ProducerSurplusChange s a b =
+        Production.profit Y (PriceLine p i b) - Production.profit Y (PriceLine p i a) := by
+  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) :=
+    fun _ ht => (lt_min ha hb).trans_le ht.1
+  have hc := ((profit_priceLine_continuousOn hY hp i).mono hsub).neg
+  have hsupport : ∀ r ∈ Set.uIcc a b, ∀ t ∈ Set.uIcc a b,
+      -Production.profit Y (PriceLine p i t) ≤
+        -Production.profit Y (PriceLine p i r) + (t - r) * (-s r) := by
+    intro r hr t ht
+    have h := profit_priceLine_subgradient hY hp i (hsub ht) (hs r hr)
+    linarith
+  obtain ⟨hi, he⟩ := integral_of_support_on_interval _ (fun t => -s t) a b hc hsupport
+  refine ⟨by simpa only [Pi.neg_def, neg_neg] using hi.neg, ?_⟩
+  rw [intervalIntegral.integral_neg] at he
+  simp only [Pi.neg_apply] at he
+  change (∫ t in a..b, s t) = _
+  linarith
+
+/-- **Corollary 12.6:** aggregate producer surplus equals the sum of firms' profit changes. -/
+theorem corollary_12_6 {F : Type*} [Fintype F] (Y : F → Set (Fin k → ℝ))
+    (hY : ∀ f, ProductionAssumptions (Y f)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (s : F → ℝ → ℝ)
+    (hs : ∀ f, ∀ t ∈ Set.uIcc a b, s f t ∈ OutputSupply (Y f) p i t) :
+    ProducerSurplusChange (fun t => ∑ f, s f t) a b =
+      ∑ f, (Production.profit (Y f) (PriceLine p i b) -
+        Production.profit (Y f) (PriceLine p i a)) := by
+  have hi := fun f => corollary_12_4 (hY f) hp i ha hb (s f) (hs f)
+  rw [producerSurplusChange_sum s a b (fun f => (hi f).1)]
+  exact Finset.sum_congr rfl fun f _ => (hi f).2
+
+/-- Every optimal quantity equals a one-price profit derivative whenever that derivative exists. -/
+theorem outputSupply_eq_derivative {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {t d q : ℝ} (ht : 0 < t)
+    (hd : HasDerivAt (fun s => Production.profit Y (PriceLine p i s)) d t)
+    (hq : q ∈ OutputSupply Y p i t) : q = d := by
+  let π := fun s => Production.profit Y (PriceLine p i s)
+  have hm : IsLocalMin (fun s => π s - (π t + (s - t) * q)) t := by
+    filter_upwards [Ioi_mem_nhds ht] with s hs
+    have h := profit_priceLine_subgradient hY hp i hs hq
+    dsimp [π]
+    linarith
+  have hder := hd.sub ((hasDerivAt_const t (π t)).add
+    (((hasDerivAt_id t).sub_const t).mul_const q))
+  have hz := hm.hasDerivAt_eq_zero hder
+  linarith
+
+/-- **Problem 12.1:** differentiable one-price profit has exactly one optimal quantity,
+and that quantity is its derivative. Existence follows from Assumption 12.1. -/
+theorem problem_12_1 {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {t d : ℝ} (ht : 0 < t)
+    (hd : HasDerivAt (fun s => Production.profit Y (PriceLine p i s)) d t) :
+    OutputSupply Y p i t = {d} := by
+  obtain ⟨s, hs⟩ := exists_outputSupply_selection hY hp i
+  have he := outputSupply_eq_derivative hY hp i ht hd (hs t ht)
+  ext q
+  constructor
+  · intro hq
+    exact outputSupply_eq_derivative hY hp i ht hd hq
+  · intro hq
+    rw [Set.mem_singleton_iff] at hq
+    rw [hq, ← he]
+    exact hs t ht
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The four geometries of Figure 12.2
+
+Kreps I, pp. 291–292. Explicit two-good technologies realize the figure's smooth
+rising supply, filled-in flat face, constant output at a kink, and discrete supply
+across a nonconvex gap. These are concrete realizations of the schematic figure;
+the source supplies no numerical formulas. Each technology satisfies Assumption 12.1.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice
+
+variable {k : ℕ}
+
+/-- A production graph with output `q` and input requirement `C q`, restricted to `Q`. -/
+def CostTechnology (C : ℝ → ℝ) (Q : Set ℝ) : Set (Fin 2 → ℝ) :=
+  {z | z 0 ∈ Q ∧ z 1 = -C (z 0)}
+
+/-- The netput plan associated with output `q`. -/
+def CostPlan (C : ℝ → ℝ) (q : ℝ) : Fin 2 → ℝ := ![q, -C q]
+
+/-- The two-good price line holds the input price at one. -/
+theorem priceLine_two_goods (p : ℝ) : PriceLine ![1, 1] 0 p = ![p, 1] := by
+  ext i
+  fin_cases i <;> simp [PriceLine]
+
+/-- Profit on a cost graph is the usual scalar revenue-minus-cost expression. -/
+theorem costTechnology_profit {C : ℝ → ℝ} {Q : Set ℝ} {z : Fin 2 → ℝ}
+    (hz : z ∈ CostTechnology C Q) (p : ℝ) :
+    PriceLine ![1, 1] 0 p ⬝ᵥ z = p * z 0 - C (z 0) := by
+  rw [priceLine_two_goods]
+  simp [dotProduct, Fin.sum_univ_two, hz.2, sub_eq_add_neg]
+
+/-- Output supply is precisely the set of scalar profit maximizers on the output domain. -/
+theorem cost_output_mem_iff (C : ℝ → ℝ) (Q : Set ℝ) (p q : ℝ) :
+    q ∈ OutputSupply (CostTechnology C Q) ![1, 1] 0 p ↔
+      q ∈ Q ∧ ∀ r ∈ Q, p * r - C r ≤ p * q - C q := by
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    refine ⟨hz.1.1, ?_⟩
+    intro r hr
+    have hmem : CostPlan C r ∈ CostTechnology C Q := by
+      exact ⟨hr, rfl⟩
+    have h := hz.2 (CostPlan C r) hmem
+    rwa [costTechnology_profit hmem p, costTechnology_profit hz.1 p] at h
+  · rintro ⟨hq, hmax⟩
+    refine ⟨CostPlan C q, ⟨⟨hq, rfl⟩, ?_⟩, rfl⟩
+    intro z hz
+    rw [costTechnology_profit hz p, costTechnology_profit (show
+      CostPlan C q ∈ CostTechnology C Q from ⟨hq, rfl⟩) p]
+    exact hmax (z 0) hz.1
+
+/-- A closed output domain and continuous cost give a closed technology. -/
+theorem costTechnology_isClosed {C : ℝ → ℝ} (hC : Continuous C) {Q : Set ℝ}
+    (hQ : IsClosed Q) : IsClosed (CostTechnology C Q) :=
+  (hQ.preimage (continuous_apply 0)).inter
+    (isClosed_eq (continuous_apply 1) ((hC.comp (continuous_apply 0)).neg))
+
+/-- The cost graph is the image of its output parameterization. -/
+theorem costTechnology_eq_image (C : ℝ → ℝ) (Q : Set ℝ) :
+    CostTechnology C Q = CostPlan C '' Q := by
+  ext z
+  constructor
+  · intro hz
+    refine ⟨z 0, hz.1, ?_⟩
+    ext i
+    fin_cases i <;> simp [CostPlan, hz.2]
+  · rintro ⟨q, hq, rfl⟩
+    exact ⟨hq, rfl⟩
+
+/-- Every continuous cost graph on a nonempty compact output domain meets Assumption 12.1. -/
+theorem compact_costTechnology_assumptions {C : ℝ → ℝ} (hC : Continuous C)
+    {Q : Set ℝ} (hQ : IsCompact Q) (hne : Q.Nonempty) :
+    ProductionAssumptions (CostTechnology C Q) := by
+  have hc : Continuous (CostPlan C) := by unfold CostPlan; fun_prop
+  have hK : IsCompact (CostTechnology C Q) := by
+    rw [costTechnology_eq_image]
+    exact hQ.image hc
+  have hne' : (CostTechnology C Q).Nonempty := by
+    rw [costTechnology_eq_image]
+    exact hne.image _
+  exact ⟨hK.isClosed, hne', Production.recession_of_compact_generator hK
+    (fun z hz => ⟨z, hz, le_rfl⟩)⟩
+
+/-- The smooth quadratic-cost technology used for region 1 of Figure 12.2. -/
+def SmoothTechnology : Set (Fin 2 → ℝ) := CostTechnology (fun q => q ^ 2 / 2) (Set.Ici 0)
+
+/-- The unbounded smooth technology still satisfies the source recession condition. -/
+theorem smoothTechnology_assumptions : ProductionAssumptions SmoothTechnology := by
+  refine ⟨costTechnology_isClosed (by fun_prop) isClosed_Ici,
+    ⟨CostPlan (fun q => q ^ 2 / 2) 0, by
+    exact ⟨by simp [CostPlan], rfl⟩⟩, Production.recession_of_finitePositiveProfit ?_⟩
+  intro p hp
+  let c := p 0 / p 1
+  have hc : p 1 * c = p 0 := mul_div_cancel₀ _ (hp 1).ne'
+  refine ⟨p 1 * c ^ 2 / 2, ?_⟩
+  rintro _ ⟨z, hz, rfl⟩
+  have hz1 : z 1 = -(z 0 ^ 2 / 2) := hz.2
+  simp only [dotProduct, Fin.sum_univ_two, hz1]
+  rw [← hc]
+  nlinarith [mul_nonneg (hp 1).le (sq_nonneg (z 0 - c))]
+
+/-- **Figure 12.2, region 1:** smooth strictly convex cost gives the rising supply `q = p`. -/
+theorem figure_12_2_smooth {p : ℝ} (hp : 0 < p) :
+    OutputSupply SmoothTechnology ![1, 1] 0 p = {p} := by
+  ext q
+  rw [Set.mem_singleton_iff, SmoothTechnology, cost_output_mem_iff]
+  constructor
+  · intro h
+    have hm := h.2 p hp.le
+    nlinarith [sq_nonneg (q - p)]
+  · intro he
+    subst q
+    refine ⟨hp.le, fun r _ => ?_⟩
+    nlinarith [sq_nonneg (r - p)]
+
+/-- The flat-faced technology used for region 2 of Figure 12.2. -/
+def FlatTechnology : Set (Fin 2 → ℝ) := CostTechnology id (Set.Icc 0 1)
+
+/-- The flat face satisfies all production assumptions. -/
+theorem flatTechnology_assumptions : ProductionAssumptions FlatTechnology :=
+  compact_costTechnology_assumptions continuous_id isCompact_Icc ⟨0, by norm_num⟩
+
+/-- **Figure 12.2, region 2:** all intermediate outputs fill the flat supply segment. -/
+theorem figure_12_2_flat : OutputSupply FlatTechnology ![1, 1] 0 1 = Set.Icc 0 1 := by
+  ext q
+  rw [FlatTechnology, cost_output_mem_iff]
+  simp
+
+/-- A bounded technology with a genuine kink at output one. -/
+def KinkTechnology : Set (Fin 2 → ℝ) :=
+  CostTechnology (fun q => max q (2 * q - 1)) (Set.Icc 0 2)
+
+/-- The kink technology satisfies all production assumptions. -/
+theorem kinkTechnology_assumptions : ProductionAssumptions KinkTechnology :=
+  compact_costTechnology_assumptions (by fun_prop) isCompact_Icc ⟨0, by norm_num⟩
+
+/-- **Figure 12.2, region 3:** a range of prices has exactly the same output at the kink. -/
+theorem figure_12_2_kink {p : ℝ} (hp : p ∈ Set.Ioo 1 2) :
+    OutputSupply KinkTechnology ![1, 1] 0 p = {1} := by
+  ext q
+  rw [Set.mem_singleton_iff, KinkTechnology, cost_output_mem_iff]
+  have hm : max (1 : ℝ) (2 * 1 - 1) = 1 := by norm_num
+  constructor
+  · intro h
+    have ho := h.2 1 (by norm_num)
+    rw [hm] at ho
+    rcases le_total q 1 with hq | hq
+    · rw [max_eq_left (by linarith)] at ho
+      nlinarith [hp.1]
+    · rw [max_eq_right (by linarith)] at ho
+      nlinarith [hp.2]
+  · rintro rfl
+    refine ⟨by norm_num, ?_⟩
+    intro r _
+    rw [hm]
+    rcases le_total r 1 with hr | hr
+    · rw [max_eq_left (by linarith)]
+      nlinarith [hp.1]
+    · rw [max_eq_right (by linarith)]
+      nlinarith [hp.2]
+
+/-- A two-plan nonconvex technology realizing the gap between regions 3 and 4. -/
+def GapTechnology : Set (Fin 2 → ℝ) := CostTechnology id {0, 2}
+
+/-- The discrete technology is compact and meets all production assumptions. -/
+theorem gapTechnology_assumptions : ProductionAssumptions GapTechnology :=
+  compact_costTechnology_assumptions continuous_id (Set.toFinite _).isCompact ⟨0, by simp⟩
+
+/-- **Figure 12.2, gap 3–4:** only the two endpoints, not the intervening quantities,
+are supplied. -/
+theorem figure_12_2_gap : OutputSupply GapTechnology ![1, 1] 0 1 = {0, 2} := by
+  ext q
+  rw [GapTechnology, cost_output_mem_iff]
+  simp
+
+/-- The middle of the nonconvex gap is genuinely missing from supply. -/
+theorem figure_12_2_gap_missing : (1 : ℝ) ∉ OutputSupply GapTechnology ![1, 1] 0 1 := by
+  rw [figure_12_2_gap]
+  norm_num
+
+/-- **Figure 12.2(c):** crossed supply quantities at strictly ordered prices are impossible. -/
+theorem figure_12_2_crossing_impossible {Y : Set (Fin k → ℝ)} (p : Fin k → ℝ) (i : Fin k)
+    {a b x y : ℝ} (hab : a < b) (hx : x ∈ OutputSupply Y p i a)
+    (hy : y ∈ OutputSupply Y p i b) : ¬ y < x := by
+  obtain ⟨z, hz, rfl⟩ := hx
+  obtain ⟨w, hw, rfl⟩ := hy
+  exact not_lt.mpr (proposition_12_2_firm p i hab hz hw)
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Fixed versus changing factor prices
+
+Kreps I, the warning on pp. 295–296. Output `q` requires `q` units of one factor
+and `q²/2` units of a numeraire input. Conditional profit is `(p-r)q-q²/2`.
+At fixed factor price `r=1`, notional supply is `p-1`. With an upstream factor
+market clearing at `r=q`, empirical supply is `p/2`. Their areas differ, and
+the joint-price profit change is a third quantity. This makes the warning's
+"all other prices fixed" proviso explicit instead of equating different experiments.
+
+The final theorem gives elementary signed-area values for the schematic Figure 12.1;
+its numerical linear curves are illustrative, not numbers printed in the figure.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory
+
+/-- One output, a variable-price factor, and a quadratic numeraire input requirement. -/
+def FactorTechnology : Set (Fin 3 → ℝ) :=
+  {z | 0 ≤ z 0 ∧ z 1 = -z 0 ∧ z 2 = -(z 0 ^ 2 / 2)}
+
+/-- The production plan for output `q`. -/
+noncomputable def FactorPlan (q : ℝ) : Fin 3 → ℝ := ![q, -q, -(q ^ 2 / 2)]
+
+/-- The literal factor-market technology satisfies the source production assumptions. -/
+theorem factorTechnology_assumptions : ProductionAssumptions FactorTechnology := by
+  refine ⟨?_, ⟨FactorPlan 0, by norm_num [FactorPlan, FactorTechnology]⟩,
+    Production.recession_of_finitePositiveProfit ?_⟩
+  · exact (isClosed_le continuous_const (continuous_apply 0)).inter
+      ((isClosed_eq (continuous_apply 1) (by fun_prop)).inter
+        (isClosed_eq (continuous_apply 2) (by fun_prop)))
+  · intro p hp
+    let c := (p 0 - p 1) / p 2
+    have hc : p 2 * c = p 0 - p 1 := mul_div_cancel₀ _ (hp 2).ne'
+    refine ⟨p 2 * c ^ 2 / 2, ?_⟩
+    rintro _ ⟨z, hz, rfl⟩
+    have heq : p ⬝ᵥ z = (p 0 - p 1) * z 0 - p 2 * z 0 ^ 2 / 2 := by
+      simp [dotProduct, Fin.sum_univ_succ, hz.2.1, hz.2.2]
+      ring
+    change p ⬝ᵥ z ≤ _
+    rw [heq, ← hc]
+    nlinarith [mul_nonneg (hp 2).le (sq_nonneg (z 0 - c))]
+
+/-- Profit at output `q`, with output/factor prices `p,r` and numeraire price one. -/
+theorem factor_plan_profit (p r q : ℝ) :
+    (![p, r, 1] : Fin 3 → ℝ) ⬝ᵥ FactorPlan q = (p - r) * q - q ^ 2 / 2 := by
+  simp [dotProduct, Fin.sum_univ_succ, FactorPlan]
+  ring
+
+/-- Every feasible netput has its scalar output's revenue-minus-cost value. -/
+theorem factor_technology_profit {z : Fin 3 → ℝ} (hz : z ∈ FactorTechnology) (p r : ℝ) :
+    (![p, r, 1] : Fin 3 → ℝ) ⬝ᵥ z = (p - r) * z 0 - z 0 ^ 2 / 2 := by
+  simp [dotProduct, Fin.sum_univ_succ, hz.2.1, hz.2.2]
+  ring
+
+/-- Conditional profit maximization gives `q=p-r` on the nonnegative-output branch. -/
+theorem factor_plan_optimal {p r : ℝ} (hpr : r ≤ p) :
+    FactorPlan (p - r) ∈ ProfitSupply FactorTechnology ![p, r, 1] := by
+  refine ⟨⟨sub_nonneg.mpr hpr, rfl, rfl⟩, ?_⟩
+  intro z hz
+  rw [factor_technology_profit hz, factor_plan_profit]
+  nlinarith [sq_nonneg (z 0 - (p - r))]
+
+/-- The actual optimized conditional profit, derived from feasible maximization. -/
+theorem factor_profit_formula {p r : ℝ} (hpr : r ≤ p) :
+    Production.profit FactorTechnology ![p, r, 1] = (p - r) ^ 2 / 2 := by
+  rw [Production.profit_eq_of_mem_supply (factor_plan_optimal hpr), factor_plan_profit]
+  ring
+
+/-- Conditional optimal output and upstream market clearing imply the empirical supply curve. -/
+theorem empirical_factor_market (p r q : ℝ) :
+    q = p - r ∧ r = q ↔ q = p / 2 ∧ r = p / 2 := by
+  constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
+
+/-- Every point on the positive empirical curve is a feasible profit-maximizing plan. -/
+theorem empirical_factor_market_optimal {p : ℝ} (hp : 0 < p) :
+    FactorPlan (p / 2) ∈ ProfitSupply FactorTechnology ![p, p / 2, 1] := by
+  have h := factor_plan_optimal (show p / 2 ≤ p by linarith)
+  convert h using 1
+  congr 1
+  ring
+
+/-- The fixed-factor-price supply path is conditional profit-maximizing. -/
+theorem notional_factor_market_optimal {p : ℝ} (hp : 1 ≤ p) :
+    FactorPlan (p - 1) ∈ ProfitSupply FactorTechnology ![p, 1, 1] :=
+  factor_plan_optimal hp
+
+/-- The area under empirical supply from output price two to four. -/
+theorem empirical_supply_area : ProducerSurplusChange (fun p => p / 2) 2 4 = 3 := by
+  change (∫ p in (2 : ℝ)..4, p / 2) = 3
+  rw [intervalIntegral.integral_div, integral_id]
+  norm_num
+
+/-- The area under notional supply with the factor price fixed at one. -/
+theorem notional_supply_area : ProducerSurplusChange (fun p => p - 1) 2 4 = 4 := by
+  change (∫ p in (2 : ℝ)..4, id p - 1) = 4
+  rw [intervalIntegral.integral_sub (continuous_id.intervalIntegrable _ _)
+    intervalIntegrable_const]
+  simp only [id_eq, integral_id, intervalIntegral.integral_const]
+  norm_num
+
+/-- **Warning, pp. 295–296:** the three experiments are distinct. Notional area equals
+fixed-factor-price profit change; empirical area does not equal joint-price profit change. -/
+theorem factor_price_warning :
+    ProducerSurplusChange (fun p => p - 1) 2 4 =
+        Production.profit FactorTechnology ![4, 1, 1] -
+          Production.profit FactorTechnology ![2, 1, 1] ∧
+      ProducerSurplusChange (fun p => p / 2) 2 4 = 3 ∧
+      Production.profit FactorTechnology ![4, 2, 1] -
+        Production.profit FactorTechnology ![2, 1, 1] = 3 / 2 ∧
+      ProducerSurplusChange (fun p => p / 2) 2 4 ≠
+        Production.profit FactorTechnology ![4, 2, 1] -
+          Production.profit FactorTechnology ![2, 1, 1] := by
+  rw [notional_supply_area, empirical_supply_area,
+    factor_profit_formula (by norm_num : (1 : ℝ) ≤ 4),
+    factor_profit_formula (by norm_num : (1 : ℝ) ≤ 2),
+    factor_profit_formula (by norm_num : (2 : ℝ) ≤ 4)]
+  norm_num
+
+/-- **Figure 12.1:** illustrative linear curves give the two level areas at market price two.
+The producer area starts at zero price; demand's reservation price is four. These are geometric
+areas, not an assertion that an unnormalized utility level has a dollar value. -/
+theorem figure_12_1_level_areas :
+    (∫ p in (0 : ℝ)..2, p) = 2 ∧ (∫ p in (2 : ℝ)..4, 4 - id p) = 2 := by
+  rw [intervalIntegral.integral_sub intervalIntegrable_const
+    (continuous_id.intervalIntegrable _ _)]
+  simp only [id_eq, integral_id, intervalIntegral.integral_const]
+  norm_num
+
+/-- **Figure 12.1:** for illustrative linear curves, an increase in price gives positive
+producer area and negative consumer area, with the book's signed integration convention. -/
+theorem figure_12_1_signed_areas :
+    ProducerSurplusChange (fun p => p) 1 2 = 3 / 2 ∧
+      ConsumerSurplusChange (fun p => 4 - p) 1 2 = -(5 / 2) := by
+  change (∫ p in (1 : ℝ)..2, p) = 3 / 2 ∧
+    (∫ p in (2 : ℝ)..1, 4 - id p) = -(5 / 2)
+  rw [intervalIntegral.integral_sub intervalIntegrable_const
+    (continuous_id.intervalIntegrable _ _)]
+  simp only [id_eq, integral_id, intervalIntegral.integral_const]
+  norm_num
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # A whole price interval with multivalued Marshallian demand
 
 Kreps I, Problem 12.4, p. 305. With income four, second-good price one and first-good
@@ -10269,170 +13901,168 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Regional normal and inferior demand
+# The scalar Slutsky comparison and global inferiority
 
-Kreps I, Assumption 12.12, Definition 12.13 and Lemma 12.14, pp. 301–302.
-The utility region corresponding to an income region is its image under indirect
-utility, separately at each price. Thus the theorem includes income zero and never
-requires utility targets below the zero-income utility to have an inverse income.
-
-The definitions compare all projected quantities at strictly ordered parameters.
-Under Assumption 12.12 these are exactly the book's function definitions. The main
-equivalence also holds for this explicit extension to multivalued correspondences.
-Only the selected good, not the entire bundle, must be unique in the singleton bridge.
+Kreps I, pp. 301–303. Only the selected good's Hicksian quantity is locally unique.
+The Marshallian quantity is a differentiable local selection. The chain argument is
+adapted from Chapter 11, `LocalDemand.slutsky_equation_local`, at commit `1ebcd70`;
+the scalar envelope here removes its unnecessary full-bundle uniqueness assumptions.
 -/
 
 namespace Kreps.ProducerConsumerSurplus
 
-open ClassicalDemand ConsumerChoice
+open ClassicalDemand ConsumerChoice Filter Topology
 
 variable {k : ℕ}
 
-/-- Marshallian demand projected onto a single good. -/
-def MarshallianGood (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
-    (y : ℝ) : Set ℝ := (fun x => x i) '' walrasianDemand u p y
+/-- At zero income the only demanded quantity of any good is zero. -/
+theorem marshallianGood_zero (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) : MarshallianGood u i p 0 = {0} := by
+  have hz : (0 : Fin k → ℝ) ∈ walrasianDemand u p 0 := by
+    refine ⟨zero_mem_budgetSet p le_rfl, ?_⟩
+    intro x hx
+    have hx0 : x = 0 := by
+      exact Set.mem_singleton_iff.mp ((budgetSet_zero_wealth hp) ▸ hx)
+    simp [hx0]
+  ext q
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    have hx0 : x = 0 := by
+      exact Set.mem_singleton_iff.mp ((budgetSet_zero_wealth hp) ▸ hx.1)
+    simp [hx0]
+  · intro hq
+    exact ⟨0, hz, by simpa using hq.symm⟩
 
-/-- Hicksian demand projected onto a single good, with the full price vector explicit. -/
-def HicksianQuantity (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
-    (v : ℝ) : Set ℝ := (fun x => x i) '' hicksianDemand u p v
-
-/-- **Assumption 12.12:** only the relevant projected quantities must be singleton-valued. -/
-def SingleQuantityOn {Price : Type*} (D : Price → ℝ → Set ℝ)
-    (P : Set Price) (W : Price → Set ℝ) : Prop :=
-  ∀ p ∈ P, ∀ y ∈ W p, ∃ q, D p y = {q}
-
-/-- Compare all quantities at two strictly ordered income or utility arguments in a region. -/
-def QuantityOrderedOn {Price : Type*} (R : ℝ → ℝ → Prop) (D : Price → ℝ → Set ℝ)
-    (P : Set Price) (W : Price → Set ℝ) : Prop :=
-  ∀ p ∈ P, ∀ y ∈ W p, ∀ y' ∈ W p, y < y' →
-    ∀ x ∈ D p y, ∀ x' ∈ D p y', R x x'
-
-/-- **Definition 12.13:** regional normal demand, with an explicit correspondence extension. -/
-def NormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
-  QuantityOrderedOn (· ≤ ·) (MarshallianGood u i) P W
-
-/-- **Definition 12.13:** regional inferior demand. -/
-def InferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
-  QuantityOrderedOn (fun x x' => x' ≤ x) (MarshallianGood u i) P W
-
-/-- **Definition 12.13:** regional Hicks-normal demand. -/
-def HicksNormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
-  QuantityOrderedOn (· ≤ ·) (HicksianQuantity u i) P V
-
-/-- **Definition 12.13:** regional Hicks-inferior demand. -/
-def HicksInferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
-  QuantityOrderedOn (fun x x' => x' ≤ x) (HicksianQuantity u i) P V
-
-/-- The precise corresponding utility region in Lemma 12.14, allowing a different income
-region at each price. In particular, every included utility is achievable at nonnegative income. -/
-def CorrespondingUtilities (u : (Fin k → ℝ) → ℝ)
-    (W : (Fin k → ℝ) → Set ℝ) (p : Fin k → ℝ) : Set ℝ :=
-  indirectUtility u p '' W p
-
-/-- At matched income and utility, the full projected demand sets agree, including income zero. -/
-theorem marshallianGood_eq_hicksianQuantity {u : (Fin k → ℝ) → ℝ}
+/-- The matching Hicksian quantity at the zero bundle's utility is also zero. -/
+theorem hicksianQuantity_zero {u : (Fin k → ℝ) → ℝ}
     (hu : ContinuousOn u (nonnegOrthant k))
     (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
-    {p : Fin k → ℝ} (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
-    MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
-  unfold MarshallianGood HicksianQuantity
-  rw [equation_3_E_4_right (representsOn_utilityPref _ u) hu hl hp hy]
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) : HicksianQuantity u i p (u 0) = {0} := by
+  have h := marshallianGood_eq_hicksianQuantity hu hl i hp (y := 0) le_rfl
+  rw [exp_indirectUtility_zero_wealth u hp] at h
+  rw [← h, marshallianGood_zero u i hp]
 
-/-- Projected uniqueness transfers exactly between corresponding income and utility regions. -/
-theorem singleQuantityOn_corresponding_iff {u : (Fin k → ℝ) → ℝ}
+/-- **Observation, p. 301:** globally inferior demand can only be zero demand.
+This correspondence version does not need differentiability or bundle uniqueness. -/
+theorem globally_inferior_zero {u : (Fin k → ℝ) → ℝ} (i : Fin k)
+    {P : Set (Fin k → ℝ)} (hI : InferiorGoodOn u i P (fun _ => Set.Ici 0))
+    {p : Fin k → ℝ} (hpP : p ∈ P) (hp : StrictlyPositive p)
+    {y q : ℝ} (hy : 0 ≤ y) (hq : q ∈ MarshallianGood u i p y) : q = 0 := by
+  have hn : 0 ≤ q := by obtain ⟨x, hx, rfl⟩ := hq; exact hx.1.1 i
+  rcases hy.eq_or_lt with rfl | hy
+  · simpa [marshallianGood_zero u i hp] using hq
+  · have hz : (0 : ℝ) ∈ MarshallianGood u i p 0 := by
+      rw [marshallianGood_zero u i hp]; rfl
+    exact le_antisymm (hI p hpP 0 (by simp)
+      y (by simpa using hy.le) hy 0 hz q hq) hn
+
+/-- The selected quantity is nonnegative, because it comes from an actual feasible bundle. -/
+theorem marshallianGood_nonneg {u : (Fin k → ℝ) → ℝ} {i : Fin k}
+    {p : Fin k → ℝ} {y q : ℝ} (hq : q ∈ MarshallianGood u i p y) : 0 ≤ q := by
+  obtain ⟨x, hx, rfl⟩ := hq
+  exact hx.1.1 i
+
+/-- **Slutsky equation, pp. 302–303:** the derivative of compensated demand is the
+own-price derivative plus demanded quantity times the income derivative. All uniqueness
+assumptions concern this good alone; no convexity of preferences is required. -/
+theorem projected_slutsky {u : (Fin k → ℝ) → ℝ}
     (hu : ContinuousOn u (nonnegOrthant k))
-    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
-    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
-    SingleQuantityOn (MarshallianGood u i) P W ↔
-      SingleQuantityOn (HicksianQuantity u i) P (CorrespondingUtilities u W) := by
-  constructor
-  · intro hs p hpP v hv
-    obtain ⟨y, hy, rfl⟩ := hv
-    rw [← marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
-    exact hs p hpP y hy
-  · intro hs p hpP y hy
-    rw [marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
-    exact hs p hpP _ ⟨y, hy, rfl⟩
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k)
+    {t y : ℝ} (ht : 0 < t) (hy : 0 < y)
+    {d : ℝ × ℝ → ℝ} {h : ℝ → ℝ}
+    (hd : ∀ᶠ z in 𝓝 (t, y), d z ∈ MarshallianGood u i (PriceLine p i z.1) z.2)
+    (hh : ∀ᶠ s in 𝓝 t,
+      HicksianGood u p i (indirectUtility u (PriceLine p i t) y) s = {h s})
+    {D : (ℝ × ℝ) →L[ℝ] ℝ} (hD : HasFDerivAt d D (t, y)) :
+    HasDerivAt h (D (1, 0) + d (t, y) * D (0, 1)) t := by
+  have hr := representsOn_utilityPref (nonnegOrthant k) u
+  have hp0 := priceLine_positive hp i ht
+  set v := indirectUtility u (PriceLine p i t) y with hv
+  have hd0 := hd.self_of_nhds
+  have hmatch : d (t, y) = h t := by
+    have hm := marshallianGood_eq_hicksianQuantity hu hl i hp0 hy.le
+    change MarshallianGood u i (PriceLine p i t) y = HicksianGood u p i v t at hm
+    rw [hm, hh.self_of_nhds] at hd0
+    exact hd0
+  have hv0 : u 0 < v := relations_indirectUtility_gt_zero hr hu hl hp0 hy
+  obtain ⟨x, hx, _⟩ := hd0
+  have hne : ∃ z ∈ nonnegOrthant k, v ≤ u z :=
+    ⟨x, hx.1.1, (indirectUtility_eq_of_mem hx).le⟩
+  have he := proposition_12_10c hu hp i v ht hh.self_of_nhds
+  have heq : expenditure u (PriceLine p i t) v = y :=
+    equation_3_E_1_left hr hu hl hp0 hy.le
+  have hpair := (hasDerivAt_id t).prodMk he
+  have hd' : HasFDerivAt d D (t, expenditure u (PriceLine p i t) v) := by
+    rw [heq]; exact hD
+  have hc := hd'.comp_hasDerivAt t hpair
+  have hnear : (fun s => d (s, expenditure u (PriceLine p i s) v)) =ᶠ[𝓝 t] h := by
+    have htend : Tendsto (fun s => (s, expenditure u (PriceLine p i s) v))
+        (𝓝 t) (𝓝 (t, y)) := by rw [← heq]; exact hpair.continuousAt.tendsto
+    filter_upwards [htend.eventually hd, hh, Ioi_mem_nhds ht] with s hds hhs hs
+    have hm := equation_3_E_4_left hr hu hl (priceLine_positive hp i hs) hv0 hne
+    change d (s, expenditure u (PriceLine p i s) v) ∈
+      (fun z => z i) '' walrasianDemand u (PriceLine p i s)
+        (expenditure u (PriceLine p i s) v) at hds
+    rw [← hm] at hds
+    change d (s, expenditure u (PriceLine p i s) v) ∈ HicksianGood u p i v s at hds
+    rw [hhs] at hds
+    exact hds
+  have hsplit : ((1 : ℝ), h t) = (1, 0) + d (t, y) • ((0 : ℝ), (1 : ℝ)) := by
+    ext <;> simp [hmatch]
+  rw [hsplit, map_add, map_smul, smul_eq_mul] at hc
+  exact hc.congr_of_eventuallyEq hnear.symm
 
-/-- A strictly increasing reparameterization transports any pairwise quantity comparison. -/
-theorem quantityOrderedOn_image_iff {Price : Type*} (R : ℝ → ℝ → Prop)
-    (D H : Price → ℝ → Set ℝ) (P : Set Price) (W : Price → Set ℝ)
-    (f : Price → ℝ → ℝ) (hf : ∀ p ∈ P, StrictMonoOn (f p) (W p))
-    (hmatch : ∀ p ∈ P, ∀ y ∈ W p, D p y = H p (f p y)) :
-    QuantityOrderedOn R D P W ↔ QuantityOrderedOn R H P (fun p => f p '' W p) := by
-  constructor
-  · intro hd p hp v hv v' hv' hvv x hx x' hx'
-    obtain ⟨y, hy, rfl⟩ := hv
-    obtain ⟨y', hy', rfl⟩ := hv'
-    have hyy : y < y' := (hf p hp).lt_iff_lt hy hy' |>.mp hvv
-    rw [← hmatch p hp y hy] at hx
-    rw [← hmatch p hp y' hy'] at hx'
-    exact hd p hp y hy y' hy' hyy x hx x' hx'
-  · intro hh p hp y hy y' hy' hyy x hx x' hx'
-    rw [hmatch p hp y hy] at hx
-    rw [hmatch p hp y' hy'] at hx'
-    exact hh p hp _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ (hf p hp hy hy' hyy) x hx x' hx'
+/-- A local monotone income slice gives a nonnegative income partial derivative. -/
+theorem income_partial_nonneg {d : ℝ × ℝ → ℝ} {D : (ℝ × ℝ) →L[ℝ] ℝ}
+    {t y : ℝ} (hD : HasFDerivAt d D (t, y))
+    {S : Set ℝ} (hS : S ∈ 𝓝 y) (hmono : MonotoneOn (fun w => d (t, w)) S) :
+    0 ≤ D (0, 1) := by
+  have hp := (hasDerivAt_const y t).prodMk (hasDerivAt_id y)
+  have hd := hD.comp_hasDerivAt y hp
+  have hn := hmono.derivWithin_nonneg (x := y)
+  rw [derivWithin_of_mem_nhds hS] at hn
+  have he : deriv (fun w => d (t, w)) y = D (0, 1) := hd.deriv
+  rwa [he] at hn
 
-/-- **Lemma 12.14:** both normality and inferiority transfer to the corresponding utility
-region under continuous, locally insatiable preferences. Income zero is included. -/
-theorem lemma_12_14 {u : (Fin k → ℝ) → ℝ} (hu : ContinuousOn u (nonnegOrthant k))
-    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
-    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
-    (NormalGoodOn u i P W ↔ HicksNormalGoodOn u i P (CorrespondingUtilities u W)) ∧
-      (InferiorGoodOn u i P W ↔ HicksInferiorGoodOn u i P (CorrespondingUtilities u W)) := by
-  have hf : ∀ p ∈ P, StrictMonoOn (indirectUtility u p) (W p) := by
-    intro p hpP y hy y' _ hyy
-    exact proposition_3_D_3_ii_wealth (representsOn_utilityPref _ u) hu hl
-      (hp p hpP) (hw p hpP hy) hyy
-  have hm : ∀ p ∈ P, ∀ y ∈ W p,
-      MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
-    intro p hpP y hy
-    exact marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)
-  exact ⟨quantityOrderedOn_image_iff _ _ _ P W _ hf hm,
-    quantityOrderedOn_image_iff _ _ _ P W _ hf hm⟩
-
-/-- Under singleton demand, the correspondence definition is precisely ordinary monotonicity
-of the demand function on each income or utility region. -/
-theorem quantityOrderedOn_singleton_iff_monotoneOn {Price : Type*}
-    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
-    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
-    QuantityOrderedOn (· ≤ ·) D P W ↔ ∀ p ∈ P, MonotoneOn (d p) (W p) := by
-  constructor
-  · intro ho p hp y hy y' hy' hyy
-    rcases hyy.eq_or_lt with rfl | hlt
+/-- Locally unique Hicksian quantity has a nonpositive own-price derivative whenever
+that derivative exists; differentiability is not assumed to establish antitonicity. -/
+theorem hicksian_quantity_deriv_nonpos (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ)
+    (i : Fin k) (v : ℝ) {t : ℝ} {h : ℝ → ℝ}
+    (hh : ∀ᶠ s in 𝓝 t, HicksianGood u p i v s = {h s}) : deriv h t ≤ 0 := by
+  let S := {s | HicksianGood u p i v s = {h s}}
+  have hS : S ∈ 𝓝 t := hh
+  have ha : AntitoneOn h S := by
+    intro a ha b hb hab
+    rcases hab.eq_or_lt with rfl | hab
     · exact le_rfl
-    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
-        _ (by rw [hs p hp y' hy']; rfl)
-  · intro hm p hp y hy y' hy' hyy x hx x' hx'
-    rw [hs p hp y hy] at hx
-    rw [hs p hp y' hy'] at hx'
-    rcases hx with rfl
-    rcases hx' with rfl
-    exact hm p hp hy hy' hyy.le
+    · have hma : h a ∈ HicksianGood u p i v a := by rw [ha]; rfl
+      have hmb : h b ∈ HicksianGood u p i v b := by rw [hb]; rfl
+      obtain ⟨x, hx, hxa⟩ := hma
+      obtain ⟨z, hz, hzb⟩ := hmb
+      rw [← hxa, ← hzb]
+      exact proposition_12_10a u p i v hab hx hz
+  have hd := ha.derivWithin_nonpos (x := t)
+  rwa [derivWithin_of_mem_nhds hS] at hd
 
-/-- Under singleton demand, regional inferiority is ordinary antitonicity. -/
-theorem quantityOrderedOn_singleton_iff_antitoneOn {Price : Type*}
-    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
-    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
-    QuantityOrderedOn (fun x x' => x' ≤ x) D P W ↔ ∀ p ∈ P, AntitoneOn (d p) (W p) := by
-  constructor
-  · intro ho p hp y hy y' hy' hyy
-    rcases hyy.eq_or_lt with rfl | hlt
-    · exact le_rfl
-    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
-        _ (by rw [hs p hp y' hy']; rfl)
-  · intro hm p hp y hy y' hy' hyy x hx x' hx'
-    rw [hs p hp y hy] at hx
-    rw [hs p hp y' hy'] at hx'
-    rcases hx with rfl
-    rcases hx' with rfl
-    exact hm p hp hy hy' hyy.le
+/-- **Slope comparison, pp. 302–303:** for a normal good the Marshallian own-price
+slope is at most the Hicksian own-price slope. The normality assumption is local in income. -/
+theorem normal_good_slope_comparison {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k)
+    {t y : ℝ} (ht : 0 < t) (hy : 0 < y)
+    {d : ℝ × ℝ → ℝ} {h : ℝ → ℝ}
+    (hd : ∀ᶠ z in 𝓝 (t, y), d z ∈ MarshallianGood u i (PriceLine p i z.1) z.2)
+    (hh : ∀ᶠ s in 𝓝 t,
+      HicksianGood u p i (indirectUtility u (PriceLine p i t) y) s = {h s})
+    {D : (ℝ × ℝ) →L[ℝ] ℝ} (hD : HasFDerivAt d D (t, y))
+    {S : Set ℝ} (hS : S ∈ 𝓝 y) (hn : MonotoneOn (fun w => d (t, w)) S) :
+    D (1, 0) ≤ deriv h t ∧ deriv h t ≤ 0 := by
+  refine ⟨?_, hicksian_quantity_deriv_nonpos u p i _ hh⟩
+  rw [(projected_slutsky hu hl hp i ht hy hd hh hD).deriv]
+  exact le_add_of_nonneg_right
+    (mul_nonneg (marshallianGood_nonneg hd.self_of_nhds) (income_partial_nonneg hD hS hn))
 
 end Kreps.ProducerConsumerSurplus
 
@@ -10443,13 +14073,14 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# No income effects and equality of the three welfare measures
+# Consumers as sellers and firms as buyers
 
-Kreps I, pp. 301–302 and Problem 12.5, p. 305. No income effects means that the
-projected Hicksian quantity correspondence is constant in the utility target over
-the relevant region. Under the book's singleton convention this is precisely
-constancy of Hicksian demand for the good. The proof also covers the explicitly
-stated correspondence version, arbitrary price-change direction and zero income.
+Kreps I, Problem 12.3, p. 304. A firm's input purchases are the negative of its
+netput supply, so buyer surplus is again exactly a profit change. A consumer's
+endowment makes income price-dependent. Seller surplus integrates net sales,
+whereas exact money compensation integrates endowment minus compensated demand.
+Thus consumer sellers retain the EV/CV distinction; reclassifying them as sellers
+does not turn their ordinary uncompensated surplus into a profit identity.
 -/
 
 namespace Kreps.ProducerConsumerSurplus
@@ -10458,137 +14089,320 @@ open ClassicalDemand ConsumerChoice MeasureTheory
 
 variable {k : ℕ}
 
-/-- **Problem 12.5:** projected Hicksian demand is independent of utility on the region. -/
-def NoIncomeEffectsOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
-    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
-  ∀ p ∈ P, ∀ v ∈ V p, ∀ v' ∈ V p,
-    HicksianQuantity u i p v = HicksianQuantity u i p v'
+/-- **Problem 12.3:** cash income plus the market value of a nonnegative endowment. -/
+def EndowmentIncome (cash : ℝ) (e p : Fin k → ℝ) : ℝ := cash + p ⬝ᵥ e
 
-/-- Under no income effects, Marshallian demand equals Hicksian demand at every target
-in the region containing the achieved utility. This includes income zero. -/
-theorem noIncomeEffects_marshallian_eq {u : (Fin k → ℝ) → ℝ}
+/-- Positive prices and a nonnegative endowment give nonnegative consumer income. -/
+theorem endowmentIncome_nonneg {cash : ℝ} (hc : 0 ≤ cash) {e p : Fin k → ℝ}
+    (he : e ∈ nonnegOrthant k) (hp : StrictlyPositive p) : 0 ≤ EndowmentIncome cash e p :=
+  add_nonneg hc (Finset.sum_nonneg fun i _ => mul_nonneg (hp i).le (he i))
+
+/-- The varying-price good's endowment is exactly the income exposure to its price. -/
+theorem endowmentIncome_price_change (cash : ℝ) (e p : Fin k → ℝ) (i : Fin k) (a b : ℝ) :
+    EndowmentIncome cash e (PriceLine p i b) - EndowmentIncome cash e (PriceLine p i a) =
+      (b - a) * e i := by
+  have h := priceLine_dot_sub p i b a e
+  dsimp [EndowmentIncome]
+  linarith
+
+/-- Equivalent variation for an endowed consumer, accounting for both prices and income. -/
+noncomputable def EndowedEquivalentVariation (u : (Fin k → ℝ) → ℝ)
+    (cash : ℝ) (e p₀ p₁ : Fin k → ℝ) : ℝ :=
+  EquivalentVariation u p₀ p₁ (EndowmentIncome cash e p₁) +
+    EndowmentIncome cash e p₁ - EndowmentIncome cash e p₀
+
+/-- Compensating variation for an endowed consumer, accounting for the endowment income change. -/
+noncomputable def EndowedCompensatingVariation (u : (Fin k → ℝ) → ℝ)
+    (cash : ℝ) (e p₀ p₁ : Fin k → ℝ) : ℝ :=
+  CompensatingVariation u p₀ p₁ (EndowmentIncome cash e p₀) +
+    EndowmentIncome cash e p₁ - EndowmentIncome cash e p₀
+
+/-- Endowed EV is money added at old prices to attain the new allocation's utility. -/
+theorem endowedEquivalentVariation_indifference {u : (Fin k → ℝ) → ℝ}
     (hu : ContinuousOn u (nonnegOrthant k))
-    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
-    {P : Set (Fin k → ℝ)} {V : (Fin k → ℝ) → Set ℝ} (hn : NoIncomeEffectsOn u i P V)
-    {p : Fin k → ℝ} (hp : StrictlyPositive p) (hpP : p ∈ P) {y v : ℝ} (hy : 0 ≤ y)
-    (hv : v ∈ V p) (hyV : indirectUtility u p y ∈ V p) :
-    MarshallianGood u i p y = HicksianQuantity u i p v :=
-  (marshallianGood_eq_hicksianQuantity hu hl i hp hy).trans (hn p hpP _ hyV v hv)
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {cash : ℝ} (hc : 0 ≤ cash) {e p₀ p₁ : Fin k → ℝ}
+    (he : e ∈ nonnegOrthant k) (hp₀ : StrictlyPositive p₀) (hp₁ : StrictlyPositive p₁) :
+    indirectUtility u p₀ (EndowmentIncome cash e p₀ +
+      EndowedEquivalentVariation u cash e p₀ p₁) =
+        indirectUtility u p₁ (EndowmentIncome cash e p₁) := by
+  have h := equivalentVariation_indifference hu hl hp₀ hp₁
+    (endowmentIncome_nonneg hc he hp₁)
+  convert h using 1
+  congr 1
+  unfold EndowedEquivalentVariation
+  ring
 
-/-- Increasing the own-price coordinate increases the full vector in product order. -/
-theorem priceLine_mono (p : Fin k → ℝ) (i : Fin k) : Monotone (PriceLine p i) := by
-  intro a b hab j
-  by_cases hj : j = i
-  · simpa [PriceLine, hj] using hab
-  · simp [PriceLine, hj]
-
-/-- At fixed nonnegative income, indirect utility is antitone in a positive own-price. -/
-theorem indirectUtility_priceLine_antitone {u : (Fin k → ℝ) → ℝ}
-    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
-    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
-    AntitoneOn (fun t => indirectUtility u (PriceLine p i t) y) (Set.Ioi 0) := by
-  intro a ha b hb hab
-  exact proposition_3_D_3_ii_prices hu (priceLine_positive hp i ha)
-    (priceLine_positive hp i hb) (priceLine_mono p i hab) hy
-
-/-- Intermediate own-prices give utility between the old and new levels, regardless
-of the direction of the price change. -/
-theorem indirectUtility_between_endpoint_utilities {u : (Fin k → ℝ) → ℝ}
-    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
-    (i : Fin k) {y a b t : ℝ} (hy : 0 ≤ y) (ha : 0 < a) (hb : 0 < b)
-    (ht : t ∈ Set.uIcc a b) :
-    indirectUtility u (PriceLine p i t) y ∈
-      Set.uIcc (indirectUtility u (PriceLine p i a) y)
-        (indirectUtility u (PriceLine p i b) y) := by
-  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) :=
-    fun _ h => (lt_min ha hb).trans_le h.1
-  exact ((indirectUtility_priceLine_antitone hu hp i hy).mono hsub).mapsTo_uIcc ht
-
-/-- **Problem 12.5:** on precisely the traversed price and utility region, no income
-effects imply `ΔCS = EV = CV`. Integrability is derived, not assumed. The demand
-selection may be arbitrary; single-valued demand is a special case. -/
-theorem problem_12_5 {u : (Fin k → ℝ) → ℝ}
+/-- Endowed CV is money subtracted at new prices to retain old utility. -/
+theorem endowedCompensatingVariation_indifference {u : (Fin k → ℝ) → ℝ}
     (hu : ContinuousOn u (nonnegOrthant k))
-    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
-    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
-    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
-      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
-        (indirectUtility u (PriceLine p i b) y)))
-    (d : ℝ → ℝ) (hd : ∀ t ∈ Set.uIcc a b, d t ∈ MarshallianGood u i (PriceLine p i t) y) :
-    IntervalIntegrable d volume b a ∧
-      ConsumerSurplusChange d a b =
-        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
-      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
-        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
-  have hmatch : ∀ v ∈ Set.uIcc (indirectUtility u (PriceLine p i a) y)
-      (indirectUtility u (PriceLine p i b) y), ∀ t ∈ Set.uIcc b a,
-      d t ∈ HicksianGood u p i v t := by
-    intro v hv t ht
-    have ht' : t ∈ Set.uIcc a b := by rwa [Set.uIcc_comm]
-    have ht0 : 0 < t := (lt_min ha hb).trans_le ht'.1
-    have he := noIncomeEffects_marshallian_eq hu hl i hn
-      (priceLine_positive hp i ht0) ⟨t, ht', rfl⟩ hy hv
-      (indirectUtility_between_endpoint_utilities hu hp i hy ha hb ht')
-    change d t ∈ HicksianQuantity u i (PriceLine p i t) v
-    rw [← he]
-    exact hd t ht'
-  have hn' := hmatch _ Set.right_mem_uIcc
-  have ho' := hmatch _ Set.left_mem_uIcc
-  obtain ⟨he, hc⟩ := corollary_12_11 hu hl hp i ha hb hy d d hn' ho'
-  exact ⟨(hicksian_integral_on_interval u hp i _ d hb ha ho').1, he.symm, he.trans hc.symm⟩
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {cash : ℝ} (hc : 0 ≤ cash) {e p₀ p₁ : Fin k → ℝ}
+    (he : e ∈ nonnegOrthant k) (hp₀ : StrictlyPositive p₀) (hp₁ : StrictlyPositive p₁) :
+    indirectUtility u p₁ (EndowmentIncome cash e p₁ -
+      EndowedCompensatingVariation u cash e p₀ p₁) =
+        indirectUtility u p₀ (EndowmentIncome cash e p₀) := by
+  have h := compensatingVariation_indifference hu hl hp₀ hp₁
+    (endowmentIncome_nonneg hc he hp₀)
+  convert h using 1
+  congr 1
+  unfold EndowedCompensatingVariation
+  ring
 
-/-- Continuous utility supplies an actual Marshallian quantity selection at every positive
-own-price, including income zero; no singleton hypothesis is required for existence. -/
-theorem exists_marshallianGood_selection {u : (Fin k → ℝ) → ℝ}
-    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
-    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
-    ∃ d : ℝ → ℝ, ∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y := by
-  classical
-  have he : ∀ t : ℝ, 0 < t → ∃ q, q ∈ MarshallianGood u i (PriceLine p i t) y := by
-    intro t ht
-    obtain ⟨x, hx⟩ := proposition_3_D_1 hu (priceLine_positive hp i ht) hy
-    exact ⟨x i, x, hx, rfl⟩
-  let d : ℝ → ℝ := fun t => if ht : 0 < t then (he t ht).choose else 0
-  refine ⟨d, ?_⟩
-  intro t ht
-  simpa [d, ht] using (he t ht).choose_spec
+/-- Integrating consumer net sales adds endowment revaluation to the signed demand integral. -/
+theorem seller_surplus_net_quantity (e : ℝ) (d : ℝ → ℝ) (a b : ℝ)
+    (hi : IntervalIntegrable d volume a b) :
+    ProducerSurplusChange (fun t => e - d t) a b =
+      (b - a) * e + ConsumerSurplusChange d a b := by
+  unfold ProducerSurplusChange ConsumerSurplusChange
+  rw [intervalIntegral.integral_sub intervalIntegrable_const hi,
+    intervalIntegral.integral_const, intervalIntegral.integral_symm a b]
+  simp only [smul_eq_mul]
+  ring
 
-/-- **Problem 12.5, primitive-assumption existence:** a demand selection and all three
-coincident welfare measures exist under the regional no-income-effect condition. -/
-theorem problem_12_5_exists {u : (Fin k → ℝ) → ℝ}
+/-- **Problem 12.3, consumer sellers:** exact EV and CV integrate compensated net sales,
+at new and old utility respectively. Ordinary seller surplus uses uncompensated net sales. -/
+theorem problem_12_3_consumer {u : (Fin k → ℝ) → ℝ}
     (hu : ContinuousOn u (nonnegOrthant k))
-    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
-    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
-    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
-      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
-        (indirectUtility u (PriceLine p i b) y))) :
-    ∃ d : ℝ → ℝ, (∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y) ∧
-      IntervalIntegrable d volume b a ∧
-      ConsumerSurplusChange d a b =
-        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
-      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
-        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
-  obtain ⟨d, hd⟩ := exists_marshallianGood_selection hu hp i hy
-  exact ⟨d, hd, problem_12_5 hu hl hp i ha hb hy hn d
-    (fun t ht => hd t ((lt_min ha hb).trans_le ht.1))⟩
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {cash : ℝ} (hc : 0 ≤ cash) {e p : Fin k → ℝ}
+    (he : e ∈ nonnegOrthant k) (hp : StrictlyPositive p) (i : Fin k)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hnew hold : ℝ → ℝ)
+    (hn : ∀ t ∈ Set.uIcc a b, hnew t ∈ HicksianGood u p i
+      (indirectUtility u (PriceLine p i b) (EndowmentIncome cash e (PriceLine p i b))) t)
+    (ho : ∀ t ∈ Set.uIcc a b, hold t ∈ HicksianGood u p i
+      (indirectUtility u (PriceLine p i a) (EndowmentIncome cash e (PriceLine p i a))) t) :
+    EndowedEquivalentVariation u cash e (PriceLine p i a) (PriceLine p i b) =
+      ProducerSurplusChange (fun t => e i - hnew t) a b ∧
+    EndowedCompensatingVariation u cash e (PriceLine p i a) (PriceLine p i b) =
+      ProducerSurplusChange (fun t => e i - hold t) a b := by
+  have hpa := priceLine_positive hp i ha
+  have hpb := priceLine_positive hp i hb
+  have hya := endowmentIncome_nonneg hc he hpa
+  have hyb := endowmentIncome_nonneg hc he hpb
+  have hev := (proposition_12_9 hu hl hpa hpb hyb).1
+  have hcv := (proposition_12_9 hu hl hpa hpb hya).2
+  have hrev := endowmentIncome_price_change cash e p i a b
+  obtain ⟨hin, hnv⟩ := hicksian_integral_on_interval u hp i _ hnew ha hb hn
+  obtain ⟨hio, hov⟩ := hicksian_integral_on_interval u hp i _ hold ha hb ho
+  rw [seller_surplus_net_quantity _ _ _ _ hin, seller_surplus_net_quantity _ _ _ _ hio]
+  unfold EndowedEquivalentVariation EndowedCompensatingVariation ConsumerSurplusChange
+  rw [hev, hcv, intervalIntegral.integral_symm a b (f := hnew),
+    intervalIntegral.integral_symm a b (f := hold), hnv, hov]
+  constructor <;> linarith
 
-/-- A singleton quantity function is constant exactly when it is both monotone and
-antitone on the region, as described immediately after Definition 12.13. -/
-theorem normal_and_inferior_iff_constant (d : ℝ → ℝ) (W : Set ℝ) :
-    MonotoneOn d W ∧ AntitoneOn d W ↔ ∀ x ∈ W, ∀ y ∈ W, d x = d y := by
-  constructor
-  · rintro ⟨hm, ha⟩ x hx y hy
-    rcases le_total x y with h | h
-    · exact le_antisymm (hm hx hy h) (ha hx hy h)
-    · exact le_antisymm (ha hy hx h) (hm hy hx h)
-  · intro hc
+/-- Input demand is the negative of the firm's netput supply, reversing integration limits. -/
+theorem buyer_surplus_neg_supply (s : ℝ → ℝ) (a b : ℝ) :
+    ConsumerSurplusChange (fun t => -s t) a b = ProducerSurplusChange s a b := by
+  unfold ConsumerSurplusChange ProducerSurplusChange
+  rw [intervalIntegral.integral_neg, intervalIntegral.integral_symm a b]
+  simp
+
+/-- **Problem 12.3, firm buyers:** buyer surplus from input demand is an exact profit change. -/
+theorem problem_12_3_firm {Y : Set (Fin k → ℝ)} (hY : ProductionAssumptions Y)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) {a b : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (s : ℝ → ℝ)
+    (hs : ∀ t ∈ Set.uIcc a b, s t ∈ OutputSupply Y p i t) :
+    ConsumerSurplusChange (fun t => -s t) a b =
+      Production.profit Y (PriceLine p i b) - Production.profit Y (PriceLine p i a) := by
+  rw [buyer_surplus_neg_supply]
+  exact (corollary_12_4 hY hp i ha hb s hs).2
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Regional normal and inferior consumer-surplus bounds
+
+Kreps I, Proposition 12.15 and Figure 12.3, pp. 302–303. Singleton quantities are
+required only for the good under discussion and only on the relevant price/income/
+utility region. The proof derives Marshallian integrability from projected demand
+continuity. It handles a price rise, price fall, equal prices and income zero.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory
+
+variable {k : ℕ}
+
+/-- Antitone utility and normal target dependence bracket the signed Marshallian integral
+between the two endpoint-utility integrals, for either direction of the price change. -/
+theorem integral_target_comparison (V : ℝ → ℝ) (H : ℝ → ℝ → ℝ) (d : ℝ → ℝ)
+    (a b : ℝ) (hV : AntitoneOn V (Set.uIcc a b))
+    (hH : ∀ t ∈ Set.uIcc a b, MonotoneOn (H t) (Set.uIcc (V a) (V b)))
+    (hd : ∀ t ∈ Set.uIcc a b, d t = H t (V t))
+    (hid : IntervalIntegrable d volume b a)
+    (hio : IntervalIntegrable (fun t => H t (V a)) volume b a)
+    (hin : IntervalIntegrable (fun t => H t (V b)) volume b a) :
+    (∫ t in b..a, d t) ≤ (∫ t in b..a, H t (V b)) ∧
+      (∫ t in b..a, H t (V a)) ≤ (∫ t in b..a, d t) := by
+  rcases le_total b a with hba | hab
+  · have hs : Set.Icc b a = Set.uIcc a b := (Set.uIcc_of_ge hba).symm
     constructor
-    · intro x hx y hy _
-      exact (hc x hx y hy).le
-    · intro x hx y hy _
-      exact (hc y hy x hx).le
+    · apply intervalIntegral.integral_mono_on hba hid hin
+      intro t ht
+      have ht' := hs ▸ ht
+      rw [hd t ht']
+      exact hH t ht' (hV.mapsTo_uIcc ht') Set.right_mem_uIcc
+        (hV Set.right_mem_uIcc ht' ht.1)
+    · apply intervalIntegral.integral_mono_on hba hio hid
+      intro t ht
+      have ht' := hs ▸ ht
+      rw [hd t ht']
+      exact hH t ht' Set.left_mem_uIcc (hV.mapsTo_uIcc ht')
+        (hV ht' Set.left_mem_uIcc ht.2)
+  · have hs : Set.Icc a b = Set.uIcc a b := (Set.uIcc_of_le hab).symm
+    have hnd : (∫ t in a..b, H t (V b)) ≤ ∫ t in a..b, d t := by
+      apply intervalIntegral.integral_mono_on hab hin.symm hid.symm
+      intro t ht
+      have ht' := hs ▸ ht
+      rw [hd t ht']
+      exact hH t ht' Set.right_mem_uIcc (hV.mapsTo_uIcc ht')
+        (hV ht' Set.right_mem_uIcc ht.2)
+    have hdo : (∫ t in a..b, d t) ≤ ∫ t in a..b, H t (V a) := by
+      apply intervalIntegral.integral_mono_on hab hid.symm hio.symm
+      intro t ht
+      have ht' := hs ▸ ht
+      rw [hd t ht']
+      exact hH t ht' (hV.mapsTo_uIcc ht') Set.left_mem_uIcc
+        (hV Set.left_mem_uIcc ht' ht.1)
+    rw [intervalIntegral.integral_symm a b (f := d),
+      intervalIntegral.integral_symm a b (f := fun t => H t (V b)),
+      intervalIntegral.integral_symm a b (f := fun t => H t (V a))]
+    exact ⟨neg_le_neg hnd, neg_le_neg hdo⟩
+
+/-- Inferior target dependence reverses both signed integral inequalities. -/
+theorem integral_target_comparison_inferior (V : ℝ → ℝ) (H : ℝ → ℝ → ℝ) (d : ℝ → ℝ)
+    (a b : ℝ) (hV : AntitoneOn V (Set.uIcc a b))
+    (hH : ∀ t ∈ Set.uIcc a b, AntitoneOn (H t) (Set.uIcc (V a) (V b)))
+    (hd : ∀ t ∈ Set.uIcc a b, d t = H t (V t))
+    (hid : IntervalIntegrable d volume b a)
+    (hio : IntervalIntegrable (fun t => H t (V a)) volume b a)
+    (hin : IntervalIntegrable (fun t => H t (V b)) volume b a) :
+    (∫ t in b..a, H t (V b)) ≤ (∫ t in b..a, d t) ∧
+      (∫ t in b..a, d t) ≤ (∫ t in b..a, H t (V a)) := by
+  have hm : ∀ t ∈ Set.uIcc a b, MonotoneOn (fun v => -H t v) (Set.uIcc (V a) (V b)) :=
+    fun t ht _ hv _ hw hvw => neg_le_neg (hH t ht hv hw hvw)
+  have he := integral_target_comparison V (fun t v => -H t v) (fun t => -d t) a b hV hm
+    (fun t ht => congrArg Neg.neg (hd t ht)) hid.neg hio.neg hin.neg
+  simpa only [intervalIntegral.integral_neg, neg_le_neg_iff] using he
+
+/-- **Figure 12.3:** when price rises, normal demand lies between compensated demand
+at new and old utility. The same regional singleton convention as Proposition 12.15 applies. -/
+theorem figure_12_3_integrand_order {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k)
+    {a b y : ℝ} (ha : 0 < a) (hab : a ≤ b) (hy : 0 ≤ y)
+    (d : ℝ → ℝ) (H : ℝ → ℝ → ℝ)
+    (hd : ∀ t ∈ Set.Icc a b, MarshallianGood u i (PriceLine p i t) y = {d t})
+    (hh : ∀ t ∈ Set.Icc a b, ∀ v ∈
+      Set.uIcc (indirectUtility u (PriceLine p i a) y) (indirectUtility u (PriceLine p i b) y),
+      HicksianGood u p i v t = {H t v})
+    (hm : ∀ t ∈ Set.Icc a b, MonotoneOn (H t)
+      (Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y))) :
+    ∀ t ∈ Set.Icc a b,
+      H t (indirectUtility u (PriceLine p i b) y) ≤ d t ∧
+        d t ≤ H t (indirectUtility u (PriceLine p i a) y) := by
+  let V := fun t => indirectUtility u (PriceLine p i t) y
+  have hV := indirectUtility_priceLine_antitone hu hp i hy
+  intro t ht
+  have hta : 0 < t := ha.trans_le ht.1
+  have hb : 0 < b := ha.trans_le hab
+  have hba : V b ≤ V a := hV ha hb hab
+  have hbt : V b ≤ V t := hV hta hb ht.2
+  have hta' : V t ≤ V a := hV ha hta ht.1
+  have hvt : V t ∈ Set.uIcc (V a) (V b) := by
+    rw [Set.uIcc_of_ge hba]
+    exact ⟨hbt, hta'⟩
+  have he : d t = H t (V t) := by
+    have hmem : d t ∈ MarshallianGood u i (PriceLine p i t) y := by rw [hd t ht]; rfl
+    rw [marshallianGood_eq_hicksianQuantity hu hl i (priceLine_positive hp i hta) hy] at hmem
+    change d t ∈ HicksianGood u p i (V t) t at hmem
+    rw [hh t ht _ hvt] at hmem
+    exact hmem
+  rw [he]
+  exact ⟨hm t ht Set.right_mem_uIcc hvt hbt, hm t ht hvt Set.left_mem_uIcc hta'⟩
+
+/-- **Proposition 12.15:** regional normality gives `EV ≥ ΔCS ≥ CV`; regional inferiority
+gives `EV ≤ ΔCS ≤ CV`. All integrability is derived from primitive consumer hypotheses and
+the book's projected-singleton convention; no full-bundle uniqueness is required. -/
+theorem proposition_12_15 {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y) (d : ℝ → ℝ) (H : ℝ → ℝ → ℝ)
+    (hds : ∀ t ∈ Set.uIcc a b, MarshallianGood u i (PriceLine p i t) y = {d t})
+    (hhs : ∀ t ∈ Set.uIcc a b, ∀ v ∈
+      Set.uIcc (indirectUtility u (PriceLine p i a) y) (indirectUtility u (PriceLine p i b) y),
+      HicksianGood u p i v t = {H t v}) :
+    (HicksNormalGoodOn u i (PriceLine p i '' Set.uIcc a b)
+        (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+          (indirectUtility u (PriceLine p i b) y)) →
+      ConsumerSurplusChange d a b ≤
+          EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
+        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y ≤
+          ConsumerSurplusChange d a b) ∧
+    (HicksInferiorGoodOn u i (PriceLine p i '' Set.uIcc a b)
+        (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+          (indirectUtility u (PriceLine p i b) y)) →
+      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ≤
+          ConsumerSurplusChange d a b ∧
+        ConsumerSurplusChange d a b ≤
+          CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y) := by
+  let V := fun t => indirectUtility u (PriceLine p i t) y
+  have htpos : ∀ t ∈ Set.uIcc a b, 0 < t := fun _ ht => (lt_min ha hb).trans_le ht.1
+  have hV : AntitoneOn V (Set.uIcc a b) :=
+    (indirectUtility_priceLine_antitone hu hp i hy).mono (fun t ht => htpos t ht)
+  have hHmem : ∀ t ∈ Set.uIcc a b, ∀ v ∈ Set.uIcc (V a) (V b),
+      H t v ∈ HicksianGood u p i v t := by
+    intro t ht v hv
+    rw [hhs t ht v hv]
+    rfl
+  have hd : ∀ t ∈ Set.uIcc a b, d t = H t (V t) := by
+    intro t ht
+    have hdmem : d t ∈ MarshallianGood u i (PriceLine p i t) y := by rw [hds t ht]; rfl
+    rw [marshallianGood_eq_hicksianQuantity hu hl i (priceLine_positive hp i (htpos t ht)) hy]
+      at hdmem
+    change d t ∈ HicksianGood u p i (V t) t at hdmem
+    rw [hhs t ht _ (hV.mapsTo_uIcc ht)] at hdmem
+    exact hdmem
+  have hn : ∀ t ∈ Set.uIcc b a, H t (V b) ∈ HicksianGood u p i (V b) t := by
+    intro t ht
+    exact hHmem t (by rwa [Set.uIcc_comm]) _ Set.right_mem_uIcc
+  have ho : ∀ t ∈ Set.uIcc b a, H t (V a) ∈ HicksianGood u p i (V a) t := by
+    intro t ht
+    exact hHmem t (by rwa [Set.uIcc_comm]) _ Set.left_mem_uIcc
+  have hid : IntervalIntegrable d volume b a := by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_comm]
+    exact marshallian_quantity_continuousOn hu hp i ha hb hy d hds
+  have hio := (hicksian_integral_on_interval u hp i _ _ hb ha ho).1
+  have hin := (hicksian_integral_on_interval u hp i _ _ hb ha hn).1
+  obtain ⟨he, hc⟩ := corollary_12_11 hu hl hp i ha hb hy _ _ hn ho
+  rw [he, hc]
+  constructor
+  · intro hm
+    have hm' : ∀ t ∈ Set.uIcc a b, MonotoneOn (H t) (Set.uIcc (V a) (V b)) := by
+      intro t ht v hv w hw hvw
+      rcases hvw.eq_or_lt with rfl | hlt
+      · exact le_rfl
+      · exact hm _ ⟨t, ht, rfl⟩ v hv w hw hlt _ (hHmem t ht v hv) _ (hHmem t ht w hw)
+    exact integral_target_comparison V H d a b hV hm' hd hid hio hin
+  · intro hm
+    have hm' : ∀ t ∈ Set.uIcc a b, AntitoneOn (H t) (Set.uIcc (V a) (V b)) := by
+      intro t ht v hv w hw hvw
+      rcases hvw.eq_or_lt with rfl | hlt
+      · exact le_rfl
+      · exact hm _ ⟨t, ht, rfl⟩ v hv w hw hlt _ (hHmem t ht v hv) _ (hHmem t ht w hw)
+    exact integral_target_comparison_inferior V H d a b hV hm' hd hid hio hin
 
 end Kreps.ProducerConsumerSurplus
 
@@ -11341,17 +15155,162 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.HicksianGood
 #print axioms Kreps.ProducerConsumerSurplus.proposition_12_10b
 #print axioms Kreps.ProducerConsumerSurplus.proposition_12_10b_singleton
-#print axioms Kreps.ProducerConsumerSurplus.ProducerSurplusChange
-#print axioms Kreps.ProducerConsumerSurplus.ConsumerSurplusChange
-#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse
-#print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse
-#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_sum
-#print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum
-#print axioms Kreps.ProducerConsumerSurplus.integral_congr_off_countable
-#print axioms Kreps.ProducerConsumerSurplus.integral_selections_eq
-#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent
-#print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent
-#print axioms Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions
+#print axioms Kreps.ProducerConsumerSurplus.Production.NoFreeLunch
+#print axioms Kreps.ProducerConsumerSurplus.Production.InactionPossible
+#print axioms Kreps.ProducerConsumerSurplus.Production.FreeDisposal
+#print axioms Kreps.ProducerConsumerSurplus.Production.Irreversible
+#print axioms Kreps.ProducerConsumerSurplus.Production.NonincreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.NondecreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.ConstantReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.Additive
+#print axioms Kreps.ProducerConsumerSurplus.Production.IsConvexCone
+#print axioms Kreps.ProducerConsumerSurplus.Production.noFreeLunch_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.freeDisposal_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.inaction_of_nonincreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_empty
+#print axioms Kreps.ProducerConsumerSurplus.Production.constantReturns_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.additive_nsmul
+#print axioms Kreps.ProducerConsumerSurplus.Production.nonincreasingReturns_of_convex
+#print axioms Kreps.ProducerConsumerSurplus.Production.isConvexCone_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_B_1
+#print axioms Kreps.ProducerConsumerSurplus.Production.extendVec
+#print axioms Kreps.ProducerConsumerSurplus.Production.extendVec_smul
+#print axioms Kreps.ProducerConsumerSurplus.Production.extendVec_add
+#print axioms Kreps.ProducerConsumerSurplus.Production.extendVec_inj
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2_general
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_B_2
+#print axioms Kreps.ProducerConsumerSurplus.Production.example_5_B_1
+#print axioms Kreps.ProducerConsumerSurplus.Production.IsTransformationFunction
+#print axioms Kreps.ProducerConsumerSurplus.Production.partialAt
+#print axioms Kreps.ProducerConsumerSurplus.Production.MRT
+#print axioms Kreps.ProducerConsumerSurplus.Production.mrt_slope
+#print axioms Kreps.ProducerConsumerSurplus.Production.isTransformationFunction_halfPlane
+#print axioms Kreps.ProducerConsumerSurplus.Production.inputsOf
+#print axioms Kreps.ProducerConsumerSurplus.Production.singleOutputSet
+#print axioms Kreps.ProducerConsumerSurplus.Production.inputsOf_extendVec
+#print axioms Kreps.ProducerConsumerSurplus.Production.mem_singleOutputSet
+#print axioms Kreps.ProducerConsumerSurplus.Production.extendVec_inputsOf
+#print axioms Kreps.ProducerConsumerSurplus.Production.partialF
+#print axioms Kreps.ProducerConsumerSurplus.Production.MRTS
+#print axioms Kreps.ProducerConsumerSurplus.Production.exercise_5_B_2
+#print axioms Kreps.ProducerConsumerSurplus.Production.exercise_5_B_3
+#print axioms Kreps.ProducerConsumerSurplus.Production.exercise_5_B_1
+#print axioms Kreps.ProducerConsumerSurplus.Production.figure_5_B_8
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit
+#print axioms Kreps.ProducerConsumerSurplus.Production.supply
+#print axioms Kreps.ProducerConsumerSurplus.Production.le_profitFn
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_le
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_eq_coe
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_eq_top
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_lt_top_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_eq_of_mem_supply
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_eq_of_mem_supply
+#print axioms Kreps.ProducerConsumerSurplus.Production.mem_supply_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_eq_neg_supportFn
+#print axioms Kreps.ProducerConsumerSurplus.Production.supply_eq_neg_supportArgmin
+#print axioms Kreps.ProducerConsumerSurplus.Production.bddAbove_iff_bddBelow_neg
+#print axioms Kreps.ProducerConsumerSurplus.Production.oneForOneTech
+#print axioms Kreps.ProducerConsumerSurplus.Production.example_5_C_profit_oneForOne
+#print axioms Kreps.ProducerConsumerSurplus.Production.exercise_5_C_1
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_i
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii
+#print axioms Kreps.ProducerConsumerSurplus.Production.exercise_5_C_2
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_ii_real
+#print axioms Kreps.ProducerConsumerSurplus.Production.nonneg_of_bdd_freeDisposal
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_nonneg
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iii_counterexample
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_iv
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_convex
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_v_strict
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi
+#print axioms Kreps.ProducerConsumerSurplus.Production.hotellingCounterexampleSet
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vi_nonconvex_counterexample
+#print axioms Kreps.ProducerConsumerSurplus.Production.law_of_supply
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_psd
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_euler
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii
+#print axioms Kreps.ProducerConsumerSurplus.Production.IncreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.PositiveDecreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.PositiveConstantReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.DecreasingReturns
+#print axioms Kreps.ProducerConsumerSurplus.Production.decreasingReturns_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.increasingReturns_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.positiveConstantReturns_iff
+#print axioms Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_book
+#print axioms Kreps.ProducerConsumerSurplus.Production.constantReturns_iff_positive_and_zero
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_1
+#print axioms Kreps.ProducerConsumerSurplus.Production.corollary_9_2
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_3_homogeneity
+#print axioms Kreps.ProducerConsumerSurplus.Production.profitFn_zero
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_3_convex
+#print axioms Kreps.ProducerConsumerSurplus.Production.ProfitSubgradient
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_3_subgradient
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_4
+#print axioms Kreps.ProducerConsumerSurplus.Production.ImprovedCombination
+#print axioms Kreps.ProducerConsumerSurplus.Production.dot_pos_of_nonneg_ne_zero
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_5
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_6
+#print axioms Kreps.ProducerConsumerSurplus.Production.lemma_9_12
+#print axioms Kreps.ProducerConsumerSurplus.Production.corollary_9_13
+#print axioms Kreps.ProducerConsumerSurplus.Production.supply_cyclic
+#print axioms Kreps.ProducerConsumerSurplus.Production.deriv_cyclic
+#print axioms Kreps.ProducerConsumerSurplus.Production.sum_range_cast_id
+#print axioms Kreps.ProducerConsumerSurplus.Production.thinCycle
+#print axioms Kreps.ProducerConsumerSurplus.Production.thinCycle_bound
+#print axioms Kreps.ProducerConsumerSurplus.Production.cyclic_symm
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm
+#print axioms Kreps.ProducerConsumerSurplus.Production.abs_dotProduct_le_norm
+#print axioms Kreps.ProducerConsumerSurplus.Production.hotelling_of_continuousAt
+#print axioms Kreps.ProducerConsumerSurplus.Production.supply_continuousAt_of_single
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general
+#print axioms Kreps.ProducerConsumerSurplus.Production.ssY
+#print axioms Kreps.ProducerConsumerSurplus.Production.ssSupply
+#print axioms Kreps.ProducerConsumerSurplus.Production.ssSupply_mem_supply
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_symm_instance
+#print axioms Kreps.ProducerConsumerSurplus.Production.ss_supply_eq
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_5_C_1_vii_general_instance
+#print axioms Kreps.ProducerConsumerSurplus.Production.normalizedPlan
+#print axioms Kreps.ProducerConsumerSurplus.Production.RecessionProperty
+#print axioms Kreps.ProducerConsumerSurplus.Production.FinitePositiveProfit
+#print axioms Kreps.ProducerConsumerSurplus.Production.nonpos_of_positive_tests
+#print axioms Kreps.ProducerConsumerSurplus.Production.recession_of_finitePositiveProfit
+#print axioms Kreps.ProducerConsumerSurplus.Production.norm_normalizedPlan
+#print axioms Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_of_recession
+#print axioms Kreps.ProducerConsumerSurplus.Production.recession_iff_finitePositiveProfit
+#print axioms Kreps.ProducerConsumerSurplus.Production.RationalizesProduction
+#print axioms Kreps.ProducerConsumerSurplus.Production.ProductionInequalities
+#print axioms Kreps.ProducerConsumerSurplus.Production.ProductionUpperSet
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_10_bounds
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_10
+#print axioms Kreps.ProducerConsumerSurplus.Production.FreeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.subset_freeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.freeDisposal_freeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.convex_freeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_min
+#print axioms Kreps.ProducerConsumerSurplus.Production.freeDisposalHull_eq_add
+#print axioms Kreps.ProducerConsumerSurplus.Production.isClosed_freeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_bound_freeDisposalHull
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_11_rationalizes
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_11
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_11_minimal
+#print axioms Kreps.ProducerConsumerSurplus.Production.problem_9_6
+#print axioms Kreps.ProducerConsumerSurplus.Production.bounded_profit_upper_section
+#print axioms Kreps.ProducerConsumerSurplus.Production.compact_profit_upper_section
+#print axioms Kreps.ProducerConsumerSurplus.Production.supply_nonempty_of_locally_finite
+#print axioms Kreps.ProducerConsumerSurplus.Production.finitePositiveProfit_eventually
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_7
+#print axioms Kreps.ProducerConsumerSurplus.Production.recession_of_compact_generator
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_11_recession
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_continuousOn_of_finite
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_continuousAt_of_locally_finite
+#print axioms Kreps.ProducerConsumerSurplus.Production.ProfitUpperSection
+#print axioms Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections_of_locally_finite
+#print axioms Kreps.ProducerConsumerSurplus.Production.locally_bounded_profit_upper_sections
+#print axioms Kreps.ProducerConsumerSurplus.Production.profit_upper_sections_sequentialUpper
+#print axioms Kreps.ProducerConsumerSurplus.Production.lemma_9_8
+#print axioms Kreps.ProducerConsumerSurplus.Production.proposition_9_9
 #print axioms Kreps.ProducerConsumerSurplus.EquivalentVariation
 #print axioms Kreps.ProducerConsumerSurplus.CompensatingVariation
 #print axioms Kreps.ProducerConsumerSurplus.expenditure_zero_bundle
@@ -11363,28 +15322,6 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.compensatingVariation_unique
 #print axioms Kreps.ProducerConsumerSurplus.variations_nonneg_of_price_fall
 #print axioms Kreps.ProducerConsumerSurplus.variations_nonpos_of_price_rise
-#print axioms Kreps.ProducerConsumerSurplus.priceLine_positive
-#print axioms Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn
-#print axioms Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support
-#print axioms Kreps.ProducerConsumerSurplus.hicksian_quantity_support
-#print axioms Kreps.ProducerConsumerSurplus.hicksian_selection_antitone
-#print axioms Kreps.ProducerConsumerSurplus.integral_of_support_on_interval
-#print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval
-#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d_selection
-#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d
-#print axioms Kreps.ProducerConsumerSurplus.corollary_12_11
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_denominator_pos
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_budget_iff
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_bound
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_reference_optimal
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_demand_iff
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_preferences
 #print axioms Kreps.ProducerConsumerSurplus.MarshallianGood
 #print axioms Kreps.ProducerConsumerSurplus.HicksianQuantity
 #print axioms Kreps.ProducerConsumerSurplus.SingleQuantityOn
@@ -11400,6 +15337,27 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.lemma_12_14
 #print axioms Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_monotoneOn
 #print axioms Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_antitoneOn
+#print axioms Kreps.ProducerConsumerSurplus.ProducerSurplusChange
+#print axioms Kreps.ProducerConsumerSurplus.ConsumerSurplusChange
+#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse
+#print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse
+#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_sum
+#print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum
+#print axioms Kreps.ProducerConsumerSurplus.integral_congr_off_countable
+#print axioms Kreps.ProducerConsumerSurplus.integral_selections_eq
+#print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent
+#print axioms Kreps.ProducerConsumerSurplus.surplus_integral_of_countable_exceptions
+#print axioms Kreps.ProducerConsumerSurplus.priceLine_positive
+#print axioms Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn
+#print axioms Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_quantity_support
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_selection_antitone
+#print axioms Kreps.ProducerConsumerSurplus.integral_of_support_on_interval
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d_selection
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d
+#print axioms Kreps.ProducerConsumerSurplus.corollary_12_11
 #print axioms Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn
 #print axioms Kreps.ProducerConsumerSurplus.noIncomeEffects_marshallian_eq
 #print axioms Kreps.ProducerConsumerSurplus.priceLine_mono
@@ -11409,3 +15367,96 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.exists_marshallianGood_selection
 #print axioms Kreps.ProducerConsumerSurplus.problem_12_5_exists
 #print axioms Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant
+#print axioms Kreps.ProducerConsumerSurplus.projected_selection_continuousAt
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_priceLine_sequentialUpper
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_priceLine_local_bound
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_priceLine_upperHemicontinuousAt
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10c
+#print axioms Kreps.ProducerConsumerSurplus.walrasian_subtype_mem_iff
+#print axioms Kreps.ProducerConsumerSurplus.marshallianGood_eq_subtype_image
+#print axioms Kreps.ProducerConsumerSurplus.marshallian_quantity_continuousOn
+#print axioms Kreps.ProducerConsumerSurplus.ProductionAssumptions
+#print axioms Kreps.ProducerConsumerSurplus.profitSupply_eq_supply
+#print axioms Kreps.ProducerConsumerSurplus.exists_outputSupply_selection
+#print axioms Kreps.ProducerConsumerSurplus.supply_singleton_off_countable
+#print axioms Kreps.ProducerConsumerSurplus.profit_priceLine_continuousOn
+#print axioms Kreps.ProducerConsumerSurplus.profit_priceLine_subgradient
+#print axioms Kreps.ProducerConsumerSurplus.supply_priceLine_sequentialUpper
+#print axioms Kreps.ProducerConsumerSurplus.supply_priceLine_upperHemicontinuousAt
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_3
+#print axioms Kreps.ProducerConsumerSurplus.corollary_12_4
+#print axioms Kreps.ProducerConsumerSurplus.corollary_12_6
+#print axioms Kreps.ProducerConsumerSurplus.outputSupply_eq_derivative
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_1
+#print axioms Kreps.ProducerConsumerSurplus.CostTechnology
+#print axioms Kreps.ProducerConsumerSurplus.CostPlan
+#print axioms Kreps.ProducerConsumerSurplus.priceLine_two_goods
+#print axioms Kreps.ProducerConsumerSurplus.costTechnology_profit
+#print axioms Kreps.ProducerConsumerSurplus.cost_output_mem_iff
+#print axioms Kreps.ProducerConsumerSurplus.costTechnology_isClosed
+#print axioms Kreps.ProducerConsumerSurplus.costTechnology_eq_image
+#print axioms Kreps.ProducerConsumerSurplus.compact_costTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.SmoothTechnology
+#print axioms Kreps.ProducerConsumerSurplus.smoothTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_smooth
+#print axioms Kreps.ProducerConsumerSurplus.FlatTechnology
+#print axioms Kreps.ProducerConsumerSurplus.flatTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_flat
+#print axioms Kreps.ProducerConsumerSurplus.KinkTechnology
+#print axioms Kreps.ProducerConsumerSurplus.kinkTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_kink
+#print axioms Kreps.ProducerConsumerSurplus.GapTechnology
+#print axioms Kreps.ProducerConsumerSurplus.gapTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_gap
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_gap_missing
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_2_crossing_impossible
+#print axioms Kreps.ProducerConsumerSurplus.FactorTechnology
+#print axioms Kreps.ProducerConsumerSurplus.FactorPlan
+#print axioms Kreps.ProducerConsumerSurplus.factorTechnology_assumptions
+#print axioms Kreps.ProducerConsumerSurplus.factor_plan_profit
+#print axioms Kreps.ProducerConsumerSurplus.factor_technology_profit
+#print axioms Kreps.ProducerConsumerSurplus.factor_plan_optimal
+#print axioms Kreps.ProducerConsumerSurplus.factor_profit_formula
+#print axioms Kreps.ProducerConsumerSurplus.empirical_factor_market
+#print axioms Kreps.ProducerConsumerSurplus.empirical_factor_market_optimal
+#print axioms Kreps.ProducerConsumerSurplus.notional_factor_market_optimal
+#print axioms Kreps.ProducerConsumerSurplus.empirical_supply_area
+#print axioms Kreps.ProducerConsumerSurplus.notional_supply_area
+#print axioms Kreps.ProducerConsumerSurplus.factor_price_warning
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_1_level_areas
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_1_signed_areas
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_denominator_pos
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_budget_iff
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_bound
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_reference_optimal
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_demand_iff
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_preferences
+#print axioms Kreps.ProducerConsumerSurplus.marshallianGood_zero
+#print axioms Kreps.ProducerConsumerSurplus.hicksianQuantity_zero
+#print axioms Kreps.ProducerConsumerSurplus.globally_inferior_zero
+#print axioms Kreps.ProducerConsumerSurplus.marshallianGood_nonneg
+#print axioms Kreps.ProducerConsumerSurplus.projected_slutsky
+#print axioms Kreps.ProducerConsumerSurplus.income_partial_nonneg
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_quantity_deriv_nonpos
+#print axioms Kreps.ProducerConsumerSurplus.normal_good_slope_comparison
+#print axioms Kreps.ProducerConsumerSurplus.EndowmentIncome
+#print axioms Kreps.ProducerConsumerSurplus.endowmentIncome_nonneg
+#print axioms Kreps.ProducerConsumerSurplus.endowmentIncome_price_change
+#print axioms Kreps.ProducerConsumerSurplus.EndowedEquivalentVariation
+#print axioms Kreps.ProducerConsumerSurplus.EndowedCompensatingVariation
+#print axioms Kreps.ProducerConsumerSurplus.endowedEquivalentVariation_indifference
+#print axioms Kreps.ProducerConsumerSurplus.endowedCompensatingVariation_indifference
+#print axioms Kreps.ProducerConsumerSurplus.seller_surplus_net_quantity
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_3_consumer
+#print axioms Kreps.ProducerConsumerSurplus.buyer_surplus_neg_supply
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_3_firm
+#print axioms Kreps.ProducerConsumerSurplus.integral_target_comparison
+#print axioms Kreps.ProducerConsumerSurplus.integral_target_comparison_inferior
+#print axioms Kreps.ProducerConsumerSurplus.figure_12_3_integrand_order
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_15

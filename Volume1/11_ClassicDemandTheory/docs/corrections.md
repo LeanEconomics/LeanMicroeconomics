@@ -5,8 +5,8 @@
 This checkpoint does not complete Chapter 11. The source map enumerates the
 outstanding numbered statements, literal examples and problems. Imported MWG
 propositions with stronger assumptions are not substituted for Kreps' local results.
-In particular, the local identities do not prove the primitive differentiability
-theorem in Proposition 11.1 or the bordered-Hessian theorem in Proposition 11.10.
+Proposition 11.1 now follows from primitive smoothness and local uniqueness; the
+bordered-Hessian theorem in Proposition 11.10 remains open.
 
 ## Local demand and derivative assumptions
 
@@ -28,8 +28,8 @@ The displayed ratio requires a nonzero income derivative. Kreps discusses the
 zero-over-zero case on p. 263. `roys_identity_local` states the cross-multiplied
 identity without division, then supplies the ratio only under the nonzero condition.
 Thus a representation change that makes marginal utility zero does not silently
-produce an invalid division. Proving the chapter's primitive derivative formula and
-its literal representation examples remains separate work.
+produce an invalid division. The primitive derivative formula and Corollaries
+11.2–11.3 are now proved; the literal representation examples remain open.
 
 ## Slutsky matrix orientation
 
@@ -61,9 +61,9 @@ The nearby reference printed as “A6.1” on p. 534 is read as A7.1.
 
 ## Reuse and audit totals
 
-The total theorem count includes 568 theorems in 45 whole-module prerequisite copies
-and five selected existing envelope proofs. The other 33 theorems are the chapter's
-indirect-utility, local-demand, Slutsky, implicit-function and literal-example proofs. These counts
+The total theorem count includes 644 theorems in 53 whole-module prerequisite copies
+and five selected existing envelope proofs. The other 101 theorems establish the
+chapter results and supporting arguments described in the source map. These counts
 measure Lean declarations rather than textbook propositions. Complete copy provenance
 and the exact source revision are recorded in the third-party notices.
 
@@ -82,3 +82,30 @@ include all real target levels and empty upper contours through extended expendi
 Corollary 11.6 constructs the actual supremum-based `HullUtility` of Chapter 10 and
 separately proves preservation of local nonsatiation when present. Proposition 11.7
 states an attained maximum (`IsGreatest`), not just an equality of formal suprema.
+
+
+## Boundary smoothness and the envelope
+
+Proposition 11.1 assumes `ContDiffOn ℝ 1` on the entire nonnegative orthant. The
+within-domain derivative is unique, including at a boundary optimum. A convex-domain
+mean-value estimate supplies the two-point little-o remainder; no differentiable
+ambient extension is assumed. The proof repairs budgets by adjusting a positively
+consumed coordinate and uses continuity, not differentiability, of local demand.
+Corollary 11.2 identifies every multiplier satisfying the consumed-good first-order
+conditions; it does not postulate the desired income derivative as a hypothesis.
+
+## Candidate normalization, exact Jackson condition, and Problem 11.5
+
+`CandidateIndirect` includes normalization at zero and unbounded income utility,
+matching Proposition 11.8. The inverse expenditure is defined by a real infimum;
+its inverse identities, monotonicity, continuity, concavity and homogeneity are proved.
+Recovered utility is the actual attained maximum in (11.6), including all real target
+levels. The budget maximum is attained even before continuity is established.
+
+`IndirectJacksonCondition` states (11.7) with `v ≥ 0` and a strict final inequality.
+A separate lemma proves equivalence to a positive-target weak-inequality formulation
+by splitting the positive slack in half. The exact printed condition is used in the
+numbered theorem. Problem 11.5 additionally proves local nonsatiation and exact range
+`[0,∞)` for recovered utility, and proves both inverse identities. Restricting the
+primitive side to monotone quasiconcave utilities is necessary for identification;
+the full primitive class only identifies its comprehensive convex contours.

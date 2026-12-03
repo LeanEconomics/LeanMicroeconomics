@@ -2,10 +2,12 @@
 
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 15,
 “General Equilibrium, Efficiency, and the Core,” printed pp. 358–385.
-This is a partial checkpoint. A checked supporting result does not close an entire section.
-The audit verifies the statements listed here; it does not certify the pending source obligations.
+All numbered propositions and explicit exercise requests are covered, with Proposition 15.4
+corrected as recorded below. The parenthetical uniqueness assertion in Problem 15.11(c)
+remains pending; producing the exact equilibrium and proving its efficiency are complete.
+The audit verifies the listed statements, not that remaining assertion.
 
-The source text was read in full. Rendered pages 360, 362–363, 365, 372–373, 377, 382–384 were used to
+The source text was read in full. Rendered pages 360, 362–363, 365, 372–373, 377–379, 382–385 were used to
 check price inequalities, the quasi-equilibrium definition, redistribution, averaging,
 transfer budgets and the example exercises. In particular, `p ≥ 0` is not replaced by
 strict positivity.
@@ -38,42 +40,44 @@ depend on every consumer's consumption and every firm's production.
 
 | Source | Status | Details |
 | --- | --- | --- |
-| p. 362, exact resource equality removes the sign restriction on prices | Partial | Exact-clearing budget recovery is proved in 15.5(c); a separate equality-feasibility first-welfare wrapper remains pending |
+| p. 362, exact resource equality removes the sign restriction on prices | Proved | `first_welfare_exact` gives the first welfare theorem on the exact-resource comparison set for arbitrary real prices; 15.5(c) recovers budgets |
 | p. 366, quasi-equilibrium need not be equilibrium | Proved | `quasiOnly_quasi` supports the efficient boundary allocation at `(1,0)`; `problem_15_4_no_redistribution` rules out full equilibrium at every real price vector under every redistribution |
-| pp. 367, 370, Edgeworth core segment versus equilibrium points | Partial | Core efficiency and individual rationality proved; the precise earlier diagram's segment and non-equilibrium core points remain pending |
-| pp. 368–369, weak versus strict blocking and counterobjections | Partial | Weak blocking is used throughout; the positive-allocation conversion requested in Problem 15.6 remains pending. Counterobjections/bargaining sets are explanatory discussion, not a proved theorem in this chapter |
+| pp. 367, 370, Edgeworth core segment versus equilibrium points | Proved | `twoConsumer_core_iff` identifies the core as the efficient set above both endowment indifference curves for nondecreasing preferences. `core_need_not_be_walrasian` supplies an explicit nonequilibrium core point. Figure 14.2(b) has no numerical utility specification |
+| pp. 368–369, weak versus strict blocking and counterobjections | Proved conversion; contextual discussion | `problem_15_6` shrinks a strictly improved member's positive bundle, then uses continuity and local insatiability to make every member strictly better off. Counterobjections/bargaining sets are explanatory discussion, not a theorem stated in this chapter |
 | pp. 369–370, the five coalition production rights | Proved | `ruleOne`–`ruleFive` retain their different ownership rules; `coalition_value_bound` derives the needed value inequality from profit maximization |
 | p. 371, replica economy and equal-treatment allocation | Defined | `replica`, `EqualTreatment`, `typeAllocation` |
-| p. 372, nesting of replica cores | Pending | Embed blocking coalitions from `N` copies into every larger replica |
+| p. 372, nesting of replica cores | Proved | `replica_blocking_mono` embeds the actual coalition using `Fin.castLE`; `replica_core_antitone` gives core nesting for every larger replica |
 | p. 372, equilibrium remains in every replica core | Proved | `replica_equilibrium` and `equilibrium_in_all_replica_cores`, using Chapter 15's exact weak core |
 | pp. 373–377, improving net trades and rational approximation | Proved | `ImprovingTrades`, `ImprovingHull` give (15.3)–(15.4). `exists_rounding` constructs integer multiplicities by scaling and floors; strict negativity survives bounded rounding errors. `replica_core_disjoint` builds the actual blocking coalition in a sufficiently large replica, retaining repeated trade occurrences of one type. Separation derives nonzero prices |
-| pp. 378–379, differential alternative proof | Pending | Interior efficient allocations, marginal-utility price ratios, removal of one overcompensated type, and explicit large-replica blocking allocation |
-| pp. 379–380, continuum economies | Pending formal extension | The source sketches Aumann/core equivalence and sends technical hypotheses to external references; no complete nonatomic theorem is claimed here |
+| pp. 378–379, differential alternative proof | Proved | `efficient_common_marginals` derives supporting marginal-utility prices from efficiency and primitive assumptions. `differential_large_replica` constructs the coalition excluding one overcompensated copy and its exact allocation; `differential_core_convergence` concludes equilibrium at original endowments |
+| pp. 379–380, continuum economies | Contextual sketch | The text refers the nonatomic hypotheses and proofs to external sources and states no complete theorem to formalize here. This chapter does not claim to prove Aumann's nonatomic theorem |
 | pp. 380–383, consumption externalities and Lindahl transfers | Proved definitions and theorem | Full activity domain and literal transfers formalized; the historical/political discussion and Coase statement are explanatory, not formal theorem claims |
 
 ## Problems
 
 | Problem | Status | Details |
 | --- | --- | --- |
-| 15.1, p. 383 | Pending | Restrict aggregate feasibility to the nonnegative orthant; track which separation/sign arguments survive and how to recover prices |
+| 15.1, p. 383 | Proved | `problem_15_1_feasibility` proves the exact equivalence of allocation feasibility. Restricted aggregate convexity, first-welfare value bounds, and the complete second-welfare conclusion follow. `problem_15_1_negative_normal` shows why an arbitrary restricted-set separator need not have nonnegative coordinates |
 | 15.2(a–c), pp. 383–384 | Proved | Literal endowments `(2,0)`, `(1,3)` and printed square-root/cubic utilities. At prices `(1,1)` the unique equilibrium allocation is `(1,1)` for each consumer. Giving Alice `(2,2)` is a strict feasible Pareto improvement. Bob's local insatiability fails |
-| 15.3, p. 384 | Partial | `convex_strictlyPreferredAggregates` proves the convexity used in the separation argument. A comparison with weak Pareto superiority under the same primitive assumptions remains pending |
+| 15.3, p. 384 | Proved | `problem_15_3` gives convexity of strict aggregate improvements and equality of their weak supporting bounds with ordinary Pareto improvements, using local insatiability for the limiting implication |
 | 15.4, p. 384 | Proved | Explicit two-person, two-good exchange example with utilities `sqrt(x₁) + x₂` and `x₁`, social endowment `(1,1)` and allocation `((0,1),(1,0))`. Continuous convex locally insatiable preferences, Pareto efficiency and quasi-equilibrium are proved; no redistribution makes this allocation Walrasian, even allowing arbitrary real prices |
 | 15.5, p. 384 | Proved | The complete value-separation proof of Proposition 15.8 is `equilibrium_inCore` specialized by `proposition_15_8` |
-| 15.6, p. 384 | Pending | Convert weak blocking into strict blocking using a strictly positive bundle of a strictly improved coalition member, continuity and local insatiability |
+| 15.6, p. 384 | Proved | `problem_15_6`: exact positive-donor-bundle construction, continuity for that donor and local insatiability for every member; `strictBlocks_blocks` supplies the converse implication |
 | 15.7, p. 384 | Proved | Proposition 15.9 proof for all stated cases, including zero-profit CRS and explicit five-rule instantiation |
 | 15.8, pp. 384–385 | Proved | `identical_budget_unique` and `problem_15_8` use only the two identical consumers' budgets and strict convexity; no coalition argument |
 | 15.9, p. 385 | Proved | `problem_15_9` derives strict product-order monotonicity from nondecreasing strictly quasiconcave utility |
 | 15.10, p. 385 | Proved | `replica_core_disjoint` labels arbitrary finite convex-combination occurrences separately instead of averaging trades by type; `all_replica_cores_quasi` uses local insatiability for the supporting limit. `proposition_15_12` adds the full interior-consumer exclusion clause |
-| 15.11(a–c), p. 385 | Pending | Literal logarithmic externality economy: entire efficient set, all ordinary Walrasian equilibria and the unique Lindahl equilibrium |
-| 15.12, p. 385 | Pending source interpretation | Identify and explain the front-cover design from the source image |
+| 15.11(a), p. 385 | Proved | `problem_15_11a` characterizes the entire efficient set by clipped rational planner formulas, including zero-weight endpoints and ruling out disposal |
+| 15.11(b), p. 385 | Proved | `problem_15_11b_equilibria`: all prices are positive multiples of `(1,1)` and both consumers receive `(2,2)`. `problem_15_11b_inefficient` proves this allocation is not efficient |
+| 15.11(c), p. 385 | Requested witness and efficiency proved; uniqueness assertion pending | `problem_15_11c_lindahl` gives exact algebraic prices/transfers and allocation with full-plan global optimization; `problem_15_11c_efficient` proves efficiency. The parenthetical assertion that this is the only equilibrium has not yet been proved |
+| 15.12, p. 385 | Interpreted; mathematical identities proved | The author's public student guide identifies the Edgeworth-box/improving-net-trade picture. `CoverGeometry` proves opposite net trades, the zero midpoint and the translated budget hyperplane; the convex-hull separation argument is already formalized in `CoreSeparation`. See [exercise notes](exercise-notes.md) |
 
 ## Dependencies and consistency
 
 `GeneralEquilibrium/Basic.lean` is an attributed local copy of Chapter 14's primitives and
 elementary equilibrium results, with its source snapshot hash in the header. Seven full local
-copies retain the earlier consumer/preference interfaces. All eight mappings are supplied to
-the root consistency audit. The finite-averaging proofs and proportional-shrink lemma are
+copies retain the earlier consumer/preference interfaces. All nine mappings are supplied to
+the root consistency audit. A ninth full copy preserves Chapter 8's supporting-welfare-weights separation proof. The finite-averaging proofs and proportional-shrink lemma are
 selected, attributed MWG proofs, not whole-file copies. Three selected finite-dimensional
 separation proofs are also attributed to MWG Chapter 3. The boundary example adapts the
 MWG Chapter 16 construction to Kreps's feasibility and arbitrary private endowments.
@@ -102,3 +106,11 @@ the exact aggregate-endowment version of 15.11 without importing the stronger MW
 `locallyInsatiable_of_demand` and `demand_locallyNonsatiated` prove equivalence of the
 Chapter 14 metric formulation with the earlier Euclidean demand-theory convention.
 These are mathematical bridges rather than an unexplained new insatiability predicate.
+
+The literal externality utility is exactly the printed logarithmic formula, including Bob's
+coefficient `1/2` on Alice's first-good consumption. Its efficient frontier is proved using
+Chapter 8 supporting weights and unique constrained logarithmic maximization. Boundary
+allocations are included by clipping, not discarded through interiority assumptions.
+All ordinary equilibrium prices are derived to be strictly positive before using small
+feasible budget trades to prove equal relative prices. The exact Lindahl witness verifies
+both consumers' optimization over all individually admissible full plans.

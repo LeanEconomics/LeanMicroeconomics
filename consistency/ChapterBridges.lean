@@ -594,4 +594,23 @@ theorem figure_utility_supplies_welfare_preferences :
   · exact fun x _ => ExpenditureMinimization.figure_utility_properties.2.2.1
       (ExpenditureMinimization.FigureUtility x)
 
+/-- Chapter 12's producer correspondence is the original Chapter 9 supply, not
+just a parallel definition with matching notation. -/
+theorem original_firm_supply_agrees_with_surplus {k : ℕ}
+    (Y : Set (Fin k → ℝ)) (p : Fin k → ℝ) :
+    ProducerConsumerSurplus.ProfitSupply Y p = CompetitiveFirms.supply Y p := rfl
+
+/-- Chapter 9's primitive recession technology supports Chapter 12's exact integral
+identity, expressed using the original Chapter 9 profit function. -/
+theorem original_firm_profit_change_is_surplus {k : ℕ} {Y : Set (Fin k → ℝ)}
+    (hc : IsClosed Y) (hn : Y.Nonempty) (hr : CompetitiveFirms.RecessionProperty Y)
+    {p : Fin k → ℝ} (hp : CompetitiveFirms.ConsumerChoice.StrictlyPositive p)
+    (i : Fin k) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (s : ℝ → ℝ)
+    (hs : ∀ t ∈ Set.uIcc a b,
+      s t ∈ ProducerConsumerSurplus.OutputSupply Y p i t) :
+    ProducerConsumerSurplus.ProducerSurplusChange s a b =
+      CompetitiveFirms.profit Y (ProducerConsumerSurplus.PriceLine p i b) -
+        CompetitiveFirms.profit Y (ProducerConsumerSurplus.PriceLine p i a) :=
+  (ProducerConsumerSurplus.corollary_12_4 ⟨hc, hn, hr⟩ hp i ha hb s hs).2
+
 end Kreps.Compatibility
