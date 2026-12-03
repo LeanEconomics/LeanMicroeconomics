@@ -1,6 +1,6 @@
 # Source review and conventions
 
-No textbook correction is claimed by this checkpoint. The source was reviewed through
+Source qualifications and boundary conventions are recorded explicitly. The source was reviewed through
 printed pp. 386–436, with image checks for Definitions 16.6–16.7, Proposition 16.8 the constrained welfare statement, the pricing formulas on pp. 411–412, Figure 16.1 on p. 388, Table 16.1 on p. 415, and the real-dividend construction on p. 419. Extracted text is only a navigation aid.
 
 - Contingencies retain date tags, even when two successive information cells are equal.
@@ -91,3 +91,23 @@ The remaining construction and example obligations are listed in `source-map.md`
   derive from rigorous logarithm series bounds, with no numerical axioms.
 - Alice’s post-trade wish to cancel the levy is a fixed-portfolio counterfactual.
   Bob’s resulting infeasibility is proved and retained, as discussed on p. 430.
+
+## Positive payments in Problem 16.10
+
+The formula and indexing on printed p. 435 were checked against the rendered page.
+The theorem takes “pays a dividend in every time-T contingency” to mean a strictly
+positive payment there. This is stronger than the general nonnegative-dividend
+convention of Assumption 16.5 and is explicit in `problem_16_10`.
+
+The distinction is necessary. `zeroLowestDividendMarket` has two terminal states,
+primary dividends (0,1), and the one prescribed call struck at zero, also (0,1).
+Both initially cost one. Strictly positive state prices prove economic viability;
+`zeroLowestDividendMarket_bookSecurities` verifies 16.5. Every transfer to the
+zero-dividend state is zero, so the transfer space cannot have dimension N−1.
+This is a counterexample to the zero-payment relaxation, rather than a claim
+that the exercise's positive-payment interpretation is false.
+
+The completed theorem has no sorted-state restriction: a finite increasing
+enumeration is constructed from distinct dividends and then used only inside
+the proof. Nor are terminal spanning, proportional state prices or dynamic
+completeness assumed; all three are proved from the printed payoff family.

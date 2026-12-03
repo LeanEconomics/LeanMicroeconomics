@@ -69,6 +69,9 @@ import TimeAndUncertainty.AliceBobNumerics
 import TimeAndUncertainty.AliceBobRegularity
 import TimeAndUncertainty.EquityCompleteness
 
+import TimeAndUncertainty.TerminalSpanning
+import TimeAndUncertainty.CallOptions
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

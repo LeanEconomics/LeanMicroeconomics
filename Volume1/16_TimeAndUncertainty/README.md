@@ -6,16 +6,8 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
-| §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `StateClaims`, `InformationStateClaims` | State-based completeness, explicit viability and exact original-state indexing/trading bridges. |
-| `DebtExamples` | Issue-only, retradable and subtree-specific fixed-date debt constructions with primitive restrictions. |
-| `HypotheticalPreferences`, `HypotheticalDemand` | Literal utility, regularity, marginal formulas and actual spot-demand comparative statics. |
-| `ExpectedDynamicChoice` | Realized-path conditional ranking, independence from unrealized plans and an ordinal nonseparability proof. |
-| `DelayedProduction` | Delayed and random production, storage costs/spoilage, scalable technologies and fulfillment on realized paths. |
-| `ShiftedLogUtility` | Global logarithmic supporting inequality, optimality certificates and boundary-safe consumer regularity. |
-| `EquityExchange`, `EquityCompleteness` | Exact initial equity wealth, zero-supply savings, unit-supply equity and derived consolidated budgets. |
-| `AliceBob`, `AliceBobWelfare`, `AliceBobRegularity` | Literal equilibria, production set, all maintained consumer hypotheses, welfare and shareholder incentives. |
-| `LogarithmBounds`, `AliceBobNumerics` | Rational series certificates for every printed Table 16.2 numerical entry. |
-| `Information`, `InformationTree`, `Figure16` |
+| Problem 16.10, p. 435 | Proved: the literal primary/call family with arbitrary state labels and positive terminal payments gives full dynamic completeness; a viable boundary example disproves the zero-payment relaxation. | `TerminalSpanning`, `CallOptions` |
+| §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `Information`, `InformationTree`, `Figure16` |
 | Delayed production and storage, pp. 389–391 | Proved: input/output timing, state-dependent yields, three-period storage costs and exact spoilage; formalized the no-breach assumption on realized paths. | `DelayedProduction` |
 | Hypothetical preferences, pp. 401–402 | Proved: the literal utility is continuous, strictly increasing and concave; exact marginal utilities, existence of conditional demand and its weak comparative statics, preference reversal and incompatibility with expected-utility path rankings. | `HypotheticalPreferences`, `HypotheticalDemand`, `ExpectedDynamicChoice` |
 | Proposition 16.2, p. 391 | Proved: all four conclusions in the full production economy, using the existing Chapters 14–15 ownership, wealth, profit-maximization and welfare definitions; prices begin unrestricted. | `StampedProduction`, `ProductionWelfare`, `GeneralEquilibrium` |
@@ -34,10 +26,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Lemma 16.11; Problem 16.5, pp. 411–412, 433 | Proved: viable prices equal discounted future dividends; the converse price construction is viable; positivity is exactly a positive future payout. | `PresentValue`, `SecurityPricing` |
 | Proposition 16.12, pp. 412–413 | Proved: EPPPE and Walrasian consumption allocations coincide, with prices and market-clearing portfolios constructed from the primitive assumptions. | `ReverseEquilibrium`, `CompleteEquivalence` |
 | Proposition 16.13, pp. 414–416 | Proved: the number of immediate successors cannot exceed the number of securities with a positive future dividend; trading extension, liquidation and successor rank are derived. | `SubtreeCashFlows`, `SuccessorRank` |
-| §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `MonetaryRescaling` | Independent positive currency rescaling and explicit price/portfolio formulas. |
-| `ExpectedUtility`, `ExpectedInsatiability` | State paths, cell probabilities and the exact expected-utility insatiability characterization. |
-| `LocalDividendBasis` | Primitive dividend independence, actual edge-claim portfolios and completeness. |
-| `RealDividends` |
+| §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `RealDividends` |
 | Table 16.1, p. 415 | Proved: every entry is calculated from the literal tree, with maxima over the sixteen realized state histories. | `MarketCounts` |
 | Assumption 16.5; claim constructions, pp. 403–404, 413–414 | Proved: all primitive restrictions for literal full, state-based, rolling and fixed-date debt structures; all three claim families are complete at every viable quote vector. | `SecuritiesAssumptions`, `FullClaims`, `RollingClaims`, `StateClaims`, `DebtExamples` |
 | Problem 16.12, pp. 417–418, 436 | Proved: arbitrary positive full-claim prices support the original consumption allocation, with explicit spots, portfolios and a general EPPPE bridge. | `PriceIndeterminacy`, `FullClaims` |
@@ -57,6 +46,19 @@ with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 | Module | Purpose |
 | --- | --- |
+| `TerminalSpanning`, `CallOptions` | Proves Problem 16.10 for the literal primary/call family, arbitrary labels and positive terminal payments; derives dynamic completeness and verifies the zero-payment boundary counterexample. |
+| `StateClaims`, `InformationStateClaims` | State-based completeness, explicit viability and exact original-state indexing/trading bridges. |
+| `DebtExamples` | Issue-only, retradable and subtree-specific fixed-date debt constructions with primitive restrictions. |
+| `HypotheticalPreferences`, `HypotheticalDemand` | Literal utility, regularity, marginal formulas and actual spot-demand comparative statics. |
+| `ExpectedDynamicChoice` | Realized-path conditional ranking, independence from unrealized plans and an ordinal nonseparability proof. |
+| `DelayedProduction` | Delayed and random production, storage costs/spoilage, scalable technologies and fulfillment on realized paths. |
+| `ShiftedLogUtility` | Global logarithmic supporting inequality, optimality certificates and boundary-safe consumer regularity. |
+| `EquityExchange`, `EquityCompleteness` | Exact initial equity wealth, zero-supply savings, unit-supply equity and derived consolidated budgets. |
+| `AliceBob`, `AliceBobWelfare`, `AliceBobRegularity` | Literal equilibria, production set, all maintained consumer hypotheses, welfare and shareholder incentives. |
+| `LogarithmBounds`, `AliceBobNumerics` | Rational series certificates for every printed Table 16.2 numerical entry. |
+| `MonetaryRescaling` | Independent positive currency rescaling and explicit price/portfolio formulas. |
+| `ExpectedUtility`, `ExpectedInsatiability` | State paths, cell probabilities and the exact expected-utility insatiability characterization. |
+| `LocalDividendBasis` | Primitive dividend independence, actual edge-claim portfolios and completeness. |
 | `FuturesBudgets`, `FuturesEquilibria` | Literal wheat-futures budgets, positive prices, equilibrium correspondence and spot rescaling. |
 | `CashClaims` | Monetary claims, primitive budget equivalence and exact clearing portfolios under weaker insatiability. |
 | `RealDividends` | Wheat dividend valuation, normalized budgets and complete-market equilibrium correspondence. |
@@ -108,6 +110,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The preceding checkpoint passed 509 declaration axiom audits (303 theorems across
-47 modules). The expanded checkpoint is undergoing its full verification.
+Current verified counts and exact source hashes are recorded in
+`verification/verification.json`.
 The observed checks are recorded in `verification/verification.json`.
