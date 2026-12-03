@@ -1,6 +1,7 @@
 # Chapter 9 source inventory
 
-Kreps, *Microeconomic Foundations I*, pp. 197–232. This chapter is **in progress**.
+Kreps, *Microeconomic Foundations I*, pp. 197–232. The chapter source inventory is **complete**,
+with the qualifications and open-ended exercise scope recorded below.
 The proof audit covers implemented statements only. The inventory includes all
 26 numbered items, all 15 problems and the explicit mathematical challenges.
 Names below are in `Kreps.CompetitiveFirms`.
@@ -31,6 +32,7 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Proposition 9.20, pp. 217–218 | General support-function duality and compactness | Complete, `proposition_9_20_a`, `proposition_9_20_b`, `proposition_9_20_c`, together with the extended convexity/homogeneity results of 9.3. Part b uses bounded-above objective values, equivalent to real finite support under the standing nonempty-set convention; it also covers empty sets explicitly. Part c derives a compact convex representation and attainment from convexity and homogeneity on the whole price space. |
 | Corollary 9.21, p. 219 | Hotelling derivative and unique optimum | Complete with explicit local finiteness, `proposition_9_21`. Closedness and nonemptiness plus local finite differentiability yield a unique optimum and its derivative. |
 | Proposition 9.22, pp. 220–221 | Singleton supply iff differentiability | Complete with the local-finiteness proviso used in the printed proof, `proposition_9_22`, `proposition_9_22_iff`. Neither convexity nor global recession nor uniqueness away from the reference price is assumed. |
+| p. 221 | Efficient segments, supporting prices, subgradients and nondifferentiability | Complete with explicit qualification: `boundarySegment_not_improvedCombination` and the efficient-segment counterexample show that a strictly positive supporting price does not follow from the geometric prose. `midpoint_support_endpoints`, `supply_segment_subgradient` and `supported_segment_not_differentiable` give the precise supported-segment conclusions, including infeasible convex combinations and the necessary local-finiteness condition. See corrections. |
 | Section 9.8, pp. 219–222 | Symmetry, curvature and integrability criteria | Complete practical criteria: `smooth_profit_iff` and `smooth_supply_iff` prove both directions and construct closed convex disposal technology with recession, actual attained profit and singleton supply. The twice differentiable condition is explicit as differentiability of profit and its gradient; no extra continuous-second-derivative condition is imposed. `convex_of_gradient_derivative_nonnegative` supplies the convexity argument. The preceding discussion of implicit equations points forward to Chapter 11 and is covered there by its separate inventory. |
 | Proposition 9.23, p. 224 | Input-requirement geometry and counterexamples | Complete, `proposition_9_23_a` through `proposition_9_23_e`, fiber corollaries, and all three counterexamples in `InputGeometryExamples`. `InputGraph` uses positive input quantities; signing the input coordinate preserves closedness and convexity. Empty fibers outside the feasible-output domain make the ambient closed-graph convention explicit. |
 | Proposition 9.24a–f, p. 225 | Nonnegative cost, attainment, convex demand, concavity, homogeneity, feasible supergradients | Complete, `proposition_9_24_a` through `proposition_9_24_f`. `compact_cost_sublevel` supplies actual attainment from closedness and positive prices. |
@@ -39,8 +41,8 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Proposition 9.25, p. 227 | Weak and strict cost monotonicity from nesting | Complete, `proposition_9_25_weak`, `proposition_9_25_strong`. |
 | Proposition 9.26, p. 228 | Joint lower semicontinuity and continuity in output and prices | Complete, `proposition_9_26_lower`, `proposition_9_26_continuous`. These general parameter-space theorems specialize to the book’s `Y°` and in fact do not require nesting: nonnegative inputs and positive prices bound the relevant minimizing sequences. Both semicontinuity directions and the argmin closed graph are proved separately. |
 | p. 226, unnumbered exercise | Afriat analogue for fixed-output input requirements | Complete: `input_data_rationalization` gives exact necessary and sufficient inequalities; `input_data_bounds` identifies every rationalizer; `finite_input_data_rationalization` constructs the closed convex comprehensive hull, whose minimality is `comprehensive_input_data_minimal`. Nonnegative inputs are enforced explicitly, and nonnegative prices suffice for the hull construction. |
-| p. 228, challenge 1 | Nesting and an equivalent local input/output improvement condition | Open. |
-| p. 228, challenge 2 | Continuity of input requirements reconstructed from cost | Open. |
+| p. 228, challenge 1 | Nesting and an equivalent local input/output improvement condition | Complete: `input_challenge_1_literal` proves the exact equivalence on Y°; `input_challenge_1` additionally chooses the improving output inside Y°. Both preserve strict improvement in every output coordinate and arbitrary input neighborhoods; `input_challenge_1_book` gives the exact sequential Definition A4.2b equivalent on Y°. |
+| p. 228, challenge 2 | Continuity of input requirements reconstructed from cost | Complete: `input_challenge_2` proves lower hemicontinuity, the sequential closed-graph upper condition, and nesting on the full strictly positive output domain, including zero input dimension. `input_challenge_2_book_continuous` states both exact Definition A4.2 sequential conditions. Normalization and positive price perturbations handle limiting zero prices. |
 
 ## Examples and exercises
 
@@ -67,7 +69,7 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Problem 9.12, p. 232 | Proposition 9.24a–i | Complete, the statements and proofs of `proposition_9_24_a` through `proposition_9_24_i`. |
 | Problem 9.13, p. 232 | Proposition 9.26 | Complete via `proposition_9_26_lower`, `proposition_9_26_continuous`. |
 | Problem 9.14, p. 232 | Convexity of cost in output | Complete, `problem_9_14`: closed convex joint input-output possibilities yield a convex output-cost function at positive prices, on the full feasible output domain. |
-| Problem 9.15, p. 232 | Production-function formulation of technology and optimization | Partial prerequisites in `Basic`, `ProfitFOC`, `Cost`; exact Kreps formulation remains open. |
+| Problem 9.15, p. 232 | Production-function formulation of technology and optimization | Complete for the requested development in `ProductionFunctions`: exact output-first signed vectors and nonnegative-output supremum; attainment and fiber recovery from closedness, boundedness and disposal; exact closedness, convexity, disposal, returns and additivity characterizations; profit-value and full supply equivalence; necessary and sufficient concave first-order conditions; input-requirement and attained cost bridges. The open-ended request is answered by these explicit results, without claiming every possible production-function extension. |
 
 ## Foundations and source review
 
@@ -76,6 +78,9 @@ are listed in the [notices](../THIRD_PARTY_NOTICES.md). Their inclusion does not
 complete coverage of Appendix 3, Appendix 4 or Appendix 5. All current copies retain
 their source statements and proof bodies under namespace/import substitutions.
 
-Printed pages 198, 201, 203–204, 206, 208, 210, 212–216, 218–220, 222, 224–228, 230 and 232 were checked visually.
-The full chapter text was read to establish this inventory. Remaining mathematical
-constructions require page-image review before their formalization is marked complete.
+Printed pages 198, 201, 203–204, 206, 208, 210, 212–216, 218–222, 224–228, 230 and 232 were checked visually.
+The full chapter text was read to establish this inventory. Both continuity challenges,
+the production-function formulation and the supporting-price correction were checked
+against rendered pages. An independent agent reviewed the p. 221 counterexample and
+its limited interpretation before completion. The chapter passed the unchanged full
+verifier and all 14 verifier regression tests.

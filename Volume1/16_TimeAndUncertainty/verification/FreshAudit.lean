@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Quotient
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Data.Setoid.Basic
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 set_option autoImplicit false
 
 /-
@@ -2949,6 +2950,1003 @@ theorem proposition_16_2_exchange [Nonempty H] {w : K}
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Arbitrary positive prices for full contingent financial claims
+
+Kreps I, the italicized claim on p. 417 and Problem 16.12, p. 436. Starting with an
+equilibrium, every strictly positive vector of claim prices supports the same
+consumption allocation. Future spot prices are rescaled and new clearing positions
+are explicitly constructed from net expenditures. The nominal units, not the real
+allocation or preferences, change.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N K H : Type*}
+
+/-- Spot prices implementing a prescribed positive claim-price vector. -/
+noncomputable def claimAdjustedSpot (p : Option N → K → ℝ) (q : N → ℝ) : Option N → K → ℝ
+  | none => p none
+  | some n => fun k => p (some n) k / q n
+
+/-- Adjusting future spot units exactly offsets the chosen monetary claim prices. -/
+theorem claimAdjustedSpot_prices (p : Option N → K → ℝ) {q : N → ℝ}
+    (hq : ∀ n, 0 < q n) : CashClaimsPrices (claimAdjustedSpot p q) q = p := by
+  funext n k
+  cases n with
+  | none => rfl
+  | some n =>
+    simp only [CashClaimsPrices, claimAdjustedSpot, Pi.smul_apply, smul_eq_mul]
+    field_simp [(hq n).ne']
+
+variable [Fintype N] [Fintype K] [Fintype H]
+
+/-- Any prescribed positive claim prices support a Walrasian allocation, with explicit
+spot prices and exactly clearing portfolios. No separate equilibrium existence is assumed. -/
+theorem walrasian_to_cashClaims_at_prices {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {p : Option N → K → ℝ} {q : N → ℝ}
+    (he : WalrasianExchange u e p x) (hl : ∀ h, BundleLNS (u h))
+    (hq : ∀ n, 0 < q n) :
+    CashClaimsEquilibrium u e (claimAdjustedSpot p q) q x
+      (fun h => CashClaimsPosition (claimAdjustedSpot p q) (e h) (x h)) := by
+  let r := claimAdjustedSpot p q
+  have hr : ∀ n k, 0 ≤ r n k := by
+    intro n k
+    cases n with
+    | none => exact he.price_nonnegative none k
+    | some n => exact div_nonneg (he.price_nonnegative (some n) k) (hq n).le
+  have hp := claimAdjustedSpot_prices p hq
+  refine ⟨hr, fun n => (hq n).le, ?_, ?_, he.clearing, ?_⟩
+  · intro h
+    apply cashClaims_position_feasible (he.consumption_nonnegative h)
+    rw [hp]
+    exact he.budget h
+  · intro h z v hv
+    apply he.optimal h z hv.1
+    have hb := cashClaims_budget_implies_consolidated (fun n => (hq n).le) hv
+    rwa [hp] at hb
+  · intro n
+    let π : Option N → ℝ := Option.elim' 1 q
+    have hπ : ∀ m, 0 < π m := by
+      intro m
+      cases m with
+      | none => exact zero_lt_one
+      | some m => exact hq m
+    have hfactor : (fun m k => π m * r m k) = CashClaimsPrices r q := by
+      funext m k
+      cases m <;> simp [π, CashClaimsPrices]
+    have hwal : WalrasianExchange u e (fun m k => π m * r m k) x := by
+      rw [hfactor]
+      change WalrasianExchange u e (CashClaimsPrices (claimAdjustedSpot p q) q) x
+      rw [hp]
+      exact he
+    have hz := congrFun (required_transfers_sum_zero hπ hr hwal hl) (some n)
+    simpa only [Finset.sum_apply, Pi.zero_apply, CashClaimsPosition] using hz
+
+/-- **Problem 16.12:** full contingent financial claims can have any strictly positive
+prices in an equilibrium with exactly the original consumption allocation. -/
+theorem problem_16_12 {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {r : Option N → K → ℝ} {q q' : N → ℝ}
+    {y : H → N → ℝ} (he : CashClaimsEquilibrium u e r q x y)
+    (hu : RegularConsumers u) (hq' : ∀ n, 0 < q' n) :
+    CashClaimsEquilibrium u e (claimAdjustedSpot (CashClaimsPrices r q) q') q' x
+      (fun h => CashClaimsPosition (claimAdjustedSpot (CashClaimsPrices r q) q') (e h) (x h)) :=
+  walrasian_to_cashClaims_at_prices (cashClaims_to_walrasian he)
+    (fun h => (hu.1 h).2.2) hq'
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Full contingent claims as securities on the actual event tree
+
+Kreps I, pp. 404 and 413, and Problem 16.12, p. 436. One security per noninitial
+contingency trades only at the root and pays one unit at its named contingency.
+Legitimate holdings are constant along the tree. This gives an explicit bridge
+between the general `Securities`/`EPPPE` model and the literal monetary-claims budgets.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N : Type*}
+
+/-- Full financial contingent claims, with root trading and a single unit payout. -/
+noncomputable def fullClaims (T : EventTree (Option N)) (q : N → ℝ) :
+    Securities (Option N) N := by
+  classical
+  exact ⟨T.predecessor, fun n _ => n = none, fun n s => if n = none then q s else 0,
+    fun n s => if n = some s then 1 else 0⟩
+
+/-- On a tree rooted at `none`, every other contingency has an immediate predecessor. -/
+theorem fullClaims_predecessor (T : EventTree (Option N)) (hr : T.root = none) (n : N) :
+    ∃ p, T.predecessor (some n) = some p := by
+  cases hp : T.predecessor (some n) with
+  | none =>
+    have he := (T.root_unique (some n) hp).trans hr
+    cases he
+  | some p => exact ⟨p, rfl⟩
+
+/-- An initially chosen contingent-claim position can be carried unchanged through the tree. -/
+theorem fullClaims_constant_legitimate (T : EventTree (Option N)) (hr : T.root = none)
+    (q v : N → ℝ) : Legitimate (fullClaims T q) (fun _ => v) := by
+  intro n s hn
+  cases n with
+  | none => exact (hn rfl).elim
+  | some n =>
+    obtain ⟨p, hp⟩ := fullClaims_predecessor T hr n
+    simp [inherited, fullClaims, hp]
+
+/-- Since all trading occurs initially, every legitimate claim holding equals its root holding. -/
+theorem fullClaims_holdings (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} {y : Option N → N → ℝ} (hy : Legitimate (fullClaims T q) y)
+    (n : Option N) (s : N) : y n s = y none s := by
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    cases hp : T.predecessor n with
+    | none =>
+      rw [(T.root_unique n hp).trans hr]
+    | some p =>
+      have hn : n ≠ none := by
+        intro he
+        have hroot : T.predecessor none = none := hr ▸ T.root_predecessor
+        rw [he, hroot] at hp
+        cases hp
+      have he := hy n s hn
+      change y n s = (T.predecessor n).elim 0 (fun m => y m s) at he
+      rw [he]
+      simp only [hp, Option.elim_some]
+      exact ih p (T.earlier n p hp)
+
+variable [Fintype N]
+
+/-- The root pays the sum of claim purchase costs; each later contingency receives its claim. -/
+theorem fullClaims_transfer (T : EventTree (Option N)) (hr : T.root = none)
+    (q v : N → ℝ) (n : Option N) :
+    transfer (fullClaims T q) (fun _ => v) n = n.elim (-(q ⬝ᵥ v)) v := by
+  classical
+  cases n with
+  | none =>
+    have hp : T.predecessor none = none := hr ▸ T.root_predecessor
+    simp [transfer, fullClaims, inherited, hp, dotProduct, Finset.sum_neg_distrib]
+  | some n =>
+    obtain ⟨p, hp⟩ := fullClaims_predecessor T hr n
+    simp [transfer, fullClaims, inherited, hp]
+
+/-- General dynamic-security budgets specialize to exactly the two financial-claims budgets. -/
+theorem fullClaims_feasible_iff {K : Type*} [Fintype K]
+    (T : EventTree (Option N)) (hr : T.root = none) (q : N → ℝ)
+    (r e x : Option N → K → ℝ) (v : N → ℝ) :
+    FeasiblePlan (fullClaims T q) r e x (fun _ => v) ↔ CashClaimsBudget r q e x v := by
+  constructor
+  · rintro ⟨_, hx, hb⟩
+    refine ⟨hx, ?_, fun n => ?_⟩
+    · have h := hb none
+      rw [fullClaims_transfer T hr] at h
+      dsimp at h
+      linarith
+    · simpa only [fullClaims_transfer T hr, Option.elim_some] using hb (some n)
+  · rintro ⟨hx, hb, hf⟩
+    refine ⟨fullClaims_constant_legitimate T hr q v, hx, fun n => ?_⟩
+    rw [fullClaims_transfer T hr]
+    cases n with
+    | none => dsimp; linarith
+    | some n => exact hf n
+
+/-- One unit of a named claim gives its exact negative root cost and unit future payoff. -/
+theorem fullClaims_unit_transfer [DecidableEq N] (T : EventTree (Option N))
+    (hr : T.root = none) (q : N → ℝ) (s : N) :
+    transfer (fullClaims T q) (fun _ => Pi.single s 1) =
+      Pi.single none (-q s) + Pi.single (some s) 1 := by
+  funext n
+  cases n <;> simp [fullClaims_transfer T hr, dotProduct, Pi.single_apply, eq_comm]
+
+/-- Positive claim quotes give a strictly positive pricing vector with root coordinate one. -/
+theorem fullClaims_pricing (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} (hq : ∀ s, 0 < q s) :
+    (Option.elim' 1 q) ∈ PricingVectors (transferSpace (fullClaims T q)) := by
+  constructor
+  · intro n
+    cases n with
+    | none => exact zero_lt_one
+    | some n => exact hq n
+  · intro ξ hξ
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace _ _).mp hξ
+    have he : y = fun _ => y none := by
+      funext n s
+      exact fullClaims_holdings T hr hy n s
+    rw [he]
+    simp [dotProduct, Fintype.sum_option, fullClaims_transfer T hr]
+
+/-- Viability forces every full contingent-claim quote to be strictly positive. -/
+theorem fullClaims_price_positive (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} (hv : Viable (fullClaims T q)) (s : N) : 0 < q s := by
+  classical
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  have hm : Pi.single none (-q s) + Pi.single (some s) 1 ∈
+      transferSpace (fullClaims T q) := by
+    exact (mem_transferSpace _ _).mpr ⟨fun _ => Pi.single s 1,
+      fullClaims_constant_legitimate T hr q _, fullClaims_unit_transfer T hr q s⟩
+  have hz := hπ.2 _ hm
+  simp [dotProduct, mul_add, Finset.sum_add_distrib, Pi.single_apply] at hz
+  nlinarith [hπ.1 none, hπ.1 (some s)]
+
+/-- Full contingent claims are viable exactly at strictly positive root prices. -/
+theorem fullClaims_viable_iff (T : EventTree (Option N)) (hr : T.root = none) (q : N → ℝ) :
+    Viable (fullClaims T q) ↔ ∀ s, 0 < q s := by
+  exact ⟨fun hv => fullClaims_price_positive T hr hv,
+    fun hq => viable_of_pricing (fullClaims_pricing T hr hq)⟩
+
+/-- The full contingent-claim structure on p. 413 is complete at every viable price vector. -/
+theorem fullClaims_complete (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} (hv : Viable (fullClaims T q)) :
+    Module.finrank ℝ (transferSpace (fullClaims T q)) = Fintype.card (Option N) - 1 := by
+  classical
+  apply (lemma_16_10 hv none).mpr
+  intro n hn
+  cases n with
+  | none => exact (hn rfl).elim
+  | some s =>
+    refine ⟨-q s, neg_neg_of_pos (fullClaims_price_positive T hr hv s), ?_⟩
+    exact (mem_transferSpace _ _).mpr ⟨fun _ => Pi.single s 1,
+      fullClaims_constant_legitimate T hr q _, fullClaims_unit_transfer T hr q s⟩
+
+variable {K H : Type*} [Fintype K] [Fintype H]
+
+/-- A general EPPPE in full contingent claims is exactly a monetary-claims equilibrium
+after recording each consumer's root holdings. -/
+theorem fullClaims_to_cashClaims (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {r : Option N → K → ℝ}
+    {y : H → Option N → N → ℝ} (he : EPPPE (fullClaims T q) u e r x y)
+    (hq : ∀ s, 0 ≤ q s) : CashClaimsEquilibrium u e r q x (fun h => y h none) := by
+  refine ⟨he.spot_nonnegative, hq, ?_, ?_, he.goods_clearing,
+    fun s => he.securities_clearing none s⟩
+  · intro h
+    apply (fullClaims_feasible_iff T hr q r (e h) (x h) (y h none)).mp
+    have hy : y h = fun _ => y h none := by
+      funext n s
+      exact fullClaims_holdings T hr (he.feasible h).1 n s
+    rw [← hy]
+    exact he.feasible h
+  · intro h z v hv
+    exact he.optimal h z (fun _ => v) ((fullClaims_feasible_iff T hr q r (e h) z v).mpr hv)
+
+/-- A monetary-claims equilibrium gives a full EPPPE by carrying the root portfolios unchanged. -/
+theorem cashClaims_to_fullClaims (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {r : Option N → K → ℝ} {y : H → N → ℝ}
+    (he : CashClaimsEquilibrium u e r q x y) :
+    EPPPE (fullClaims T q) u e r x (fun h _ => y h) := by
+  refine ⟨he.spot_nonnegative, fun h => (fullClaims_feasible_iff T hr q r _ _ _).mpr
+    (he.feasible h), ?_, he.goods_clearing, fun _ s => he.claims_clearing s⟩
+  intro h z v hv
+  have hy : v = fun _ => v none := by
+    funext n s
+    exact fullClaims_holdings T hr hv.1 n s
+  rw [hy] at hv
+  exact he.optimal h z (v none) ((fullClaims_feasible_iff T hr q r (e h) z _).mp hv)
+
+/-- **Problem 16.12, EPPPE formulation:** arbitrary positive claim prices preserve the
+consumption allocation in the full general-security model on the original event tree. -/
+theorem problem_16_12_epppe (T : EventTree (Option N)) (hr : T.root = none)
+    {q q' : N → ℝ} {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {r : Option N → K → ℝ}
+    {y : H → Option N → N → ℝ} (he : EPPPE (fullClaims T q) u e r x y)
+    (hu : RegularConsumers u) (hq' : ∀ s, 0 < q' s) :
+    ∃ (r' : Option N → K → ℝ) (y' : H → Option N → N → ℝ),
+      EPPPE (fullClaims T q') u e r' x y' := by
+  have hv := (proposition_16_8b (fullClaims T q)).1.mpr (epppe_noArbitrage he hu.2)
+  have hq := fullClaims_price_positive T hr hv
+  have hc := fullClaims_to_cashClaims T hr he (fun s => (hq s).le)
+  exact ⟨_, _, cashClaims_to_fullClaims T hr (problem_16_12 hc hu hq')⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Transfers along the edges of an event tree
+
+Kreps I, complete contingent-claim constructions, pp. 413–414 and Problem 16.6,
+p. 433. Local unit transfers can be chained into root-to-node claims. The cash
+flows of a buy-and-hold plan are also recorded directly, including its initial cost.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S : Type*}
+
+/-- Every contingency descends from the unique initial contingency. -/
+theorem root_mem_ancestry (T : EventTree N) (n : N) : T.root ∈ ancestry T n := by
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    cases hp : T.predecessor n with
+    | none =>
+      rw [T.root_unique n hp]
+      exact self_mem_ancestry T T.root
+    | some p =>
+      rw [ancestry_step T hp]
+      exact List.mem_cons_of_mem _ (ih p (T.earlier n p hp))
+
+open Classical in
+/-- A buy-and-hold portfolio is inherited exactly at strict successor contingencies. -/
+theorem buyAndHold_inherited (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (n m : N) (s t : S) :
+    inherited A (buyAndHold T n s) m t =
+      if t = s ∧ StrictDescendant T n m then 1 else 0 := by
+  cases hp : T.predecessor m with
+  | none =>
+    have hm := T.root_unique m hp
+    subst m
+    simp [inherited, ht, T.root_predecessor, not_strictDescendant_root]
+  | some p =>
+    simp [inherited, ht, hp, buyAndHold, strictDescendant_step T hp]
+
+variable [Fintype S]
+
+open Classical in
+/-- The plan pays its purchase price once and receives its strict-future dividends. -/
+theorem buyAndHold_transfer (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (n m : N) (s : S) :
+    transfer A (buyAndHold T n s) m =
+      (if m = n then -A.price m s else 0) +
+        (if StrictDescendant T n m then A.dividend m s else 0) := by
+  classical
+  have he : ∀ t, A.price m t *
+      (inherited A (buyAndHold T n s) m t - buyAndHold T n s m t) =
+      -A.price m t * positionChange A (buyAndHold T n s) m t := by
+    intro t
+    unfold positionChange
+    ring
+  unfold transfer
+  simp_rw [he, buyAndHold_change T A ht, buyAndHold_inherited T A ht]
+  by_cases hm : m = n <;> by_cases hd : StrictDescendant T n m <;>
+    simp [hm, hd, Finset.sum_add_distrib, ite_and, mul_ite, ite_mul]
+
+/-- Negative-cost unit transfers along every edge generate all negative-cost root claims. -/
+theorem root_claims_of_edge_claims [DecidableEq N] (T : EventTree N)
+    (M : Submodule ℝ (N → ℝ))
+    (he : ∀ n p, T.predecessor n = some p →
+      ∃ a : ℝ, a < 0 ∧ Pi.single p a + Pi.single n 1 ∈ M) :
+    ∀ n, n ≠ T.root → ∃ a : ℝ, a < 0 ∧ Pi.single T.root a + Pi.single n 1 ∈ M := by
+  intro n
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    intro hn
+    cases hp : T.predecessor n with
+    | none => exact (hn (T.root_unique n hp)).elim
+    | some p =>
+      obtain ⟨a, ha, ham⟩ := he n p hp
+      by_cases hpr : p = T.root
+      · exact ⟨a, ha, hpr ▸ ham⟩
+      · obtain ⟨b, hb, hbm⟩ := ih p (T.earlier n p hp) hpr
+        refine ⟨(-a) * b, mul_neg_of_pos_of_neg (neg_pos.mpr ha) hb, ?_⟩
+        have hm := M.add_mem (M.smul_mem (-a) hbm) ham
+        have hid : (-a) • ((Pi.single T.root b : N → ℝ) + Pi.single p 1) +
+            (Pi.single p a + Pi.single n 1) =
+            Pi.single T.root ((-a) * b) + Pi.single n 1 := by
+          funext m
+          simp only [Pi.add_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul]
+          split_ifs <;> ring
+        rwa [hid] at hm
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Rolling contingent claims
+
+Kreps I, pp. 404 and 413–414, and Problem 16.6, p. 433. Each nonroot node has a
+unit claim traded only at its immediate predecessor. Its actual transfer is the
+purchase cost at that predecessor followed by one unit at its named node. Viability
+forces each quote to be positive, and chaining these edge transfers proves completeness.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N : Type*}
+
+/-- A unit claim for every noninitial contingency, traded only at its immediate predecessor. -/
+noncomputable def rollingClaims (T : EventTree (Option N)) (q : N → ℝ) :
+    Securities (Option N) N := by
+  classical
+  exact ⟨T.predecessor, fun n s => T.predecessor (some s) = some n,
+    fun n s => if T.predecessor (some s) = some n then q s else 0,
+    fun n s => if n = some s then 1 else 0⟩
+
+variable [Fintype N]
+
+open Classical in
+/-- A rolling claim's entire future dividend value is its single named payout. -/
+theorem rollingClaims_future_value (T : EventTree (Option N)) (q : N → ℝ)
+    (π : Option N → ℝ) (n : Option N) (s : N) :
+    futureDividendValue T (rollingClaims T q) π n s =
+      if StrictDescendant T n (some s) then π (some s) else 0 := by
+  classical
+  simp [futureDividendValue, rollingClaims, mul_ite, ← ite_and, and_comm]
+  simp [ite_and]
+
+/-- Unit quotes give an explicit viable rolling-claim market on every finite event tree. -/
+theorem rollingClaims_one_viable (T : EventTree (Option N)) :
+    Viable (rollingClaims T (fun _ => 1)) := by
+  apply (lemma_16_11b T (rollingClaims T (fun _ => 1)) rfl
+    (fun _ => zero_lt_one) ?_).1
+  intro n s hn
+  change T.predecessor (some s) = some n at hn
+  have hd : StrictDescendant T n (some s) :=
+    (strictDescendant_step T hn n).mpr (self_mem_ancestry T n)
+  rw [presentValuePrice, rollingClaims_future_value]
+  simp [rollingClaims, hn, hd]
+
+open Classical in
+/-- Buying one rolling claim releases its precise local unit-transfer vector. -/
+theorem rollingClaims_unit_transfer (T : EventTree (Option N)) (q : N → ℝ)
+    {s : N} {p : Option N} (hp : T.predecessor (some s) = some p) :
+    transfer (rollingClaims T q) (buyAndHold T p s) =
+      Pi.single p (-q s) + Pi.single (some s) 1 := by
+  classical
+  have hps : p ≠ some s := by
+    intro he
+    have h := T.earlier (some s) p hp
+    rw [he] at h
+    exact (lt_irrefl _ h)
+  funext m
+  rw [buyAndHold_transfer T (rollingClaims T q) rfl]
+  by_cases hm : m = p
+  · subst m
+    simp [rollingClaims, hp, StrictDescendant, hps]
+  · by_cases hs : m = some s
+    · subst m
+      have hd : StrictDescendant T p (some s) :=
+        (strictDescendant_step T hp p).mpr (self_mem_ancestry T p)
+      simp [rollingClaims, hm, hd]
+    · simp [rollingClaims, hm, hs]
+
+open Classical in
+/-- Each rolling unit-transfer vector is attained by a legitimate buy-and-hold plan. -/
+theorem rollingClaims_edge_mem (T : EventTree (Option N)) (q : N → ℝ)
+    {s : N} {p : Option N} (hp : T.predecessor (some s) = some p) :
+    Pi.single p (-q s) + Pi.single (some s) 1 ∈ transferSpace (rollingClaims T q) := by
+  classical
+  exact (mem_transferSpace _ _).mpr ⟨buyAndHold T p s,
+    buyAndHold_legitimate T (rollingClaims T q) rfl hp,
+    rollingClaims_unit_transfer T q hp⟩
+
+/-- The quote of a viable rolling claim equals the positive ratio of its two node prices. -/
+theorem rollingClaims_price_ratio (T : EventTree (Option N)) {q : N → ℝ}
+    {π : Option N → ℝ} (hπ : π ∈ PricingVectors (transferSpace (rollingClaims T q)))
+    {s : N} {p : Option N} (hp : T.predecessor (some s) = some p) :
+    q s = π (some s) / π p := by
+  classical
+  have hz := hπ.2 _ (rollingClaims_edge_mem T q hp)
+  rw [dotProduct_add, dotProduct_single, dotProduct_single] at hz
+  apply (eq_div_iff (hπ.1 p).ne').mpr
+  linarith
+
+/-- Every rolling-claim quote is strictly positive in a viable market. -/
+theorem rollingClaims_price_positive (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} (hv : Viable (rollingClaims T q)) (s : N) : 0 < q s := by
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  obtain ⟨p, hp⟩ := fullClaims_predecessor T hr s
+  rw [rollingClaims_price_ratio T hπ hp]
+  exact div_pos (hπ.1 (some s)) (hπ.1 p)
+
+/-- **Problem 16.6, rolling claims:** the literal predecessor-to-node securities
+give complete markets at every viable vector of quotes. -/
+theorem problem_16_6_rolling (T : EventTree (Option N)) (hr : T.root = none)
+    {q : N → ℝ} (hv : Viable (rollingClaims T q)) :
+    Module.finrank ℝ (transferSpace (rollingClaims T q)) = Fintype.card (Option N) - 1 := by
+  classical
+  apply (lemma_16_10 hv T.root).mpr
+  apply root_claims_of_edge_claims T
+  intro n p hp
+  cases n with
+  | none =>
+    have he : T.predecessor none = none := hr ▸ T.root_predecessor
+    rw [he] at hp
+    cases hp
+  | some s =>
+    exact ⟨-q s, neg_neg_of_pos (rollingClaims_price_positive T hr hv s),
+      rollingClaims_edge_mem T q hp⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Assumption 16.5 and concrete claim structures
+
+Kreps I, Assumption 16.5 and the contingent-claim examples, pp. 403–404. The
+ex-dividend convention is already part of `transfer`. The remaining restrictions
+are nonnegative dividends, no trading at terminal contingencies and earlier trading
+before every nonzero payout. Terminal means having no strict future contingency;
+on the book's finite information trees these are exactly the final-date nodes.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S : Type*}
+
+/-- Assumption 16.5 on an event tree, retaining the already implemented ex-dividend convention. -/
+def BookSecurities (T : EventTree N) (A : Securities N S) : Prop :=
+  A.predecessor = T.predecessor ∧ (∀ n s, 0 ≤ A.dividend n s) ∧
+    (∀ n s, A.trades n s → ∃ m, StrictDescendant T n m) ∧
+    (∀ n s, A.dividend n s ≠ 0 → ∃ m, StrictDescendant T m n ∧ A.trades m s)
+
+/-- A nonzero root dividend is excluded by the required earlier trading opportunity. -/
+theorem bookSecurities_root_dividend {T : EventTree N} {A : Securities N S}
+    (h : BookSecurities T A) (s : S) : A.dividend T.root s = 0 := by
+  by_contra hn
+  obtain ⟨m, hm, _⟩ := h.2.2.2 T.root s hn
+  exact not_strictDescendant_root T m hm
+
+/-- Full contingent claims satisfy every restriction in Assumption 16.5. -/
+theorem fullClaims_bookSecurities (T : EventTree (Option N)) (hr : T.root = none)
+    (q : N → ℝ) : BookSecurities T (fullClaims T q) := by
+  classical
+  have hs : ∀ s : N, StrictDescendant T none (some s) := by
+    intro s
+    exact ⟨hr ▸ root_mem_ancestry T (some s), by simp⟩
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    simp only [fullClaims]
+    split_ifs <;> norm_num
+  · intro n s hn
+    change n = none at hn
+    subst n
+    exact ⟨some s, hs s⟩
+  · intro n s hn
+    have he : n = some s := by
+      by_contra he
+      simp [fullClaims, he] at hn
+    subst n
+    exact ⟨none, hs s, rfl⟩
+
+/-- Rolling claims satisfy every restriction in Assumption 16.5. -/
+theorem rollingClaims_bookSecurities (T : EventTree (Option N)) (hr : T.root = none)
+    (q : N → ℝ) : BookSecurities T (rollingClaims T q) := by
+  classical
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    simp only [rollingClaims]
+    split_ifs <;> norm_num
+  · intro n s hn
+    change T.predecessor (some s) = some n at hn
+    exact ⟨some s, (strictDescendant_step T hn n).mpr (self_mem_ancestry T n)⟩
+  · intro n s hn
+    have he : n = some s := by
+      by_contra he
+      simp [rollingClaims, he] at hn
+    subst n
+    obtain ⟨p, hp⟩ := fullClaims_predecessor T hr s
+    exact ⟨p, (strictDescendant_step T hp p).mpr (self_mem_ancestry T p), hp⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Cash-flow values within an event subtree
+
+Kreps I, Proposition 16.13, pp. 414–416. Extending trading at present-value prices
+preserves every originally legitimate plan's cash flows. A portfolio restricted to
+one successor subtree has zero total state-price value, giving the liquidation
+identity used in the successor-rank argument.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+/-- An ancestor of an ancestor is an ancestor on the primitive predecessor tree. -/
+theorem ancestry_trans (T : EventTree N) {a b c : N}
+    (hab : a ∈ ancestry T b) (hbc : b ∈ ancestry T c) : a ∈ ancestry T c := by
+  induction c using (measure T.date).wf.induction with
+  | h c ih =>
+    cases hp : T.predecessor c with
+    | none =>
+      have hc := T.root_unique c hp
+      subst c
+      have hb : b = T.root := by simpa [ancestry_root] using hbc
+      exact hb ▸ hab
+    | some p =>
+      rw [ancestry_step T hp, List.mem_cons] at hbc ⊢
+      rcases hbc with rfl | hb
+      · exact (List.mem_cons.mp (ancestry_step T hp ▸ hab))
+      · exact Or.inr (ih p (T.earlier c p hp) hb)
+
+/-- Strict ancestral order strictly increases the date rank. -/
+theorem strictDescendant_date_lt (T : EventTree N) {n m : N}
+    (h : StrictDescendant T n m) : T.date n < T.date m := by
+  cases hp : T.predecessor m with
+  | none =>
+    have hm := T.root_unique m hp
+    subst m
+    exact (not_strictDescendant_root T n h).elim
+  | some p =>
+    exact (ancestor_date_le T ((strictDescendant_step T hp n).mp h)).trans_lt
+      (T.earlier m p hp)
+
+/-- Distinct immediate successors cannot lie in each other's subtrees. -/
+theorem siblings_ancestry_iff (T : EventTree N) {n m p : N}
+    (hn : T.predecessor n = some p) (hm : T.predecessor m = some p) :
+    n ∈ ancestry T m ↔ n = m := by
+  rw [ancestry_step T hm, List.mem_cons]
+  exact ⟨fun h => h.resolve_right (not_mem_predecessor_ancestry T hn), Or.inl⟩
+
+open Classical in
+/-- Keep a portfolio only in the selected subtree, including its initial node. -/
+noncomputable def cutPortfolio (T : EventTree N) (n : N) (y : N → S → ℝ)
+    (m : N) (s : S) : ℝ := if n ∈ ancestry T m then y m s else 0
+
+open Classical in
+/-- Cutting a portfolio removes precisely the holdings entering the subtree's first node. -/
+theorem inherited_cutPortfolio (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (n m : N) (y : N → S → ℝ) (s : S) :
+    inherited A (cutPortfolio T n y) m s =
+      if StrictDescendant T n m then inherited A y m s else 0 := by
+  cases hp : T.predecessor m with
+  | none => simp [inherited, ht, hp]
+  | some p => simp [inherited, ht, hp, cutPortfolio, strictDescendant_step T hp]
+
+variable [Fintype S]
+
+/-- The value of inherited securities, including the dividend just paid at that node. -/
+def inheritedValue (A : Securities N S) (y : N → S → ℝ) (n : N) : ℝ :=
+  ∑ s, inherited A y n s * (A.price n s + A.dividend n s)
+
+open Classical in
+/-- Cutting removes the subtree-entry liquidation value and otherwise preserves its cash flows. -/
+theorem cutPortfolio_transfer (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (n m : N) (y : N → S → ℝ) :
+    transfer A (cutPortfolio T n y) m =
+      (if n ∈ ancestry T m then transfer A y m else 0) -
+        (if m = n then inheritedValue A y m else 0) := by
+  classical
+  by_cases hm : m = n
+  · subst m
+    simp only [transfer, inherited_cutPortfolio T A ht, StrictDescendant,
+      ne_eq, not_true_eq_false, and_false, ite_false, cutPortfolio, self_mem_ancestry,
+      ite_true, inheritedValue]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro s _
+    ring
+  · by_cases hn : n ∈ ancestry T m
+    · simp [transfer, inherited_cutPortfolio T A ht, cutPortfolio, StrictDescendant,
+        hn, hm, Ne.symm hm]
+    · simp [transfer, inherited_cutPortfolio T A ht, cutPortfolio, StrictDescendant, hn, hm]
+
+variable [Fintype N]
+
+/-- Extend every trading opportunity, quoting the present value of the original dividends. -/
+noncomputable def tradingExtension (T : EventTree N) (A : Securities N S) (π : N → ℝ) :
+    Securities N S := { A with trades := fun _ _ => True, price := presentValuePrice T A π }
+
+/-- The chosen positive state-price vector prices every portfolio in the extended market. -/
+theorem tradingExtension_pricing (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ} (hπ : ∀ n, 0 < π n) :
+    π ∈ PricingVectors (transferSpace (tradingExtension T A π)) := by
+  apply presentValue_pricing T (tradingExtension T A π) ht hπ
+  intro n s _
+  rfl
+
+/-- Extended prices agree wherever trades occur, so every original legitimate plan has
+exactly the same cash flows after trading opportunities are extended. -/
+theorem tradingExtension_transfer (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) {y : N → S → ℝ} (hy : Legitimate A y) :
+    transfer (tradingExtension T A π) y = transfer A y := by
+  funext n
+  apply Finset.sum_congr rfl
+  intro s _
+  change presentValuePrice T A π n s * (inherited A y n s - y n s) +
+      inherited A y n s * A.dividend n s =
+    A.price n s * (inherited A y n s - y n s) + inherited A y n s * A.dividend n s
+  by_cases hs : A.trades n s
+  · rw [lemma_16_11a_formula T A ht hπ hs]
+  · rw [hy n s hs]
+    simp
+
+/-- Extending trading opportunities at the derived prices cannot remove an attainable transfer. -/
+theorem tradingExtension_space_le (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) :
+    transferSpace A ≤ transferSpace (tradingExtension T A π) := by
+  intro ξ hξ
+  obtain ⟨y, hy, he⟩ := (mem_transferSpace _ _).mp hξ
+  exact (mem_transferSpace _ _).mpr ⟨y, fun _ _ h => (h trivial).elim,
+    (tradingExtension_transfer T A ht hπ hy).trans he⟩
+
+/-- In a complete market the trading extension leaves the entire attainable space unchanged. -/
+theorem tradingExtension_space_eq (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) :
+    transferSpace (tradingExtension T A π) = transferSpace A := by
+  let : Nonempty N := ⟨T.root⟩
+  apply le_antisymm ?_ (tradingExtension_space_le T A ht hπ)
+  intro ξ hξ
+  exact (complete_mem_iff hπ hd ξ).mpr ((tradingExtension_pricing T A ht hπ.1).2 ξ hξ)
+
+open Classical in
+/-- The state-price value of all cash flows in a node's subtree, including that node. -/
+noncomputable def subtreeValue (T : EventTree N) (π ξ : N → ℝ) (n : N) : ℝ :=
+  ∑ m, if n ∈ ancestry T m then π m * ξ m else 0
+
+/-- Subtree valuation is additive in the transfer stream. -/
+theorem subtreeValue_add (T : EventTree N) (π ξ η : N → ℝ) (n : N) :
+    subtreeValue T π (ξ + η) n = subtreeValue T π ξ n + subtreeValue T π η n := by
+  classical
+  simp only [subtreeValue, Pi.add_apply, mul_add, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro m _
+  split_ifs <;> simp
+
+open Classical in
+/-- A single payment contributes exactly when its node lies in the selected subtree. -/
+theorem subtreeValue_single (T : EventTree N) (π : N → ℝ) (n m : N) (a : ℝ) :
+    subtreeValue T π (Pi.single m a) n =
+      if n ∈ ancestry T m then π m * a else 0 := by
+  classical
+  unfold subtreeValue
+  have he : ∀ k, (if n ∈ ancestry T k then π k * (Pi.single m a : N → ℝ) k else 0) =
+      if k = m then (if n ∈ ancestry T k then π k * a else 0) else 0 := by
+    intro k
+    by_cases hk : k = m <;> simp [hk]
+  simp_rw [he]
+  simp
+
+open Classical in
+/-- A root-financed unit claim affects exactly its own immediate-successor subtree. -/
+theorem subtreeValue_root_claim (T : EventTree N) (π : N → ℝ) (a : ℝ) {n m p : N}
+    (hn : T.predecessor n = some p) (hm : T.predecessor m = some p) :
+    subtreeValue T π (Pi.single T.root a + Pi.single m 1) n =
+      if n = m then π m else 0 := by
+  have hnr : n ≠ T.root := by
+    intro he
+    rw [he, T.root_predecessor] at hn
+    cases hn
+  rw [subtreeValue_add, subtreeValue_single, subtreeValue_single]
+  simp [ancestry_root, hnr, siblings_ancestry_iff T hn hm]
+
+/-- The subtree's cash-flow value equals the value of the securities entering its first node.
+This derives the liquidation identity from the primitive cash-flow and present-value formulas. -/
+theorem subtree_value_eq_inherited (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ} (hπ : ∀ n, 0 < π n)
+    (y : N → S → ℝ) (n : N) :
+    subtreeValue T π (transfer (tradingExtension T A π) y) n =
+      π n * inheritedValue (tradingExtension T A π) y n := by
+  classical
+  have hp := tradingExtension_pricing T A ht hπ
+  have hl : Legitimate (tradingExtension T A π) (cutPortfolio T n y) :=
+    fun _ _ h => (h trivial).elim
+  have hz := hp.2 _ ((mem_transferSpace _ _).mpr ⟨cutPortfolio T n y, hl, rfl⟩)
+  simp only [dotProduct, cutPortfolio_transfer T (tradingExtension T A π) ht,
+    mul_sub, mul_ite, mul_zero, Finset.sum_sub_distrib] at hz
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hz
+  exact sub_eq_zero.mp hz
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The lower bound on nondefunct securities
+
+Kreps I, Proposition 16.13, pp. 414–416. Completeness supplies root-financed claims
+for each immediate successor. The subtree cash-flow identity derives their liquidation
+values from inherited portfolios. Defunct securities have zero successor payoff,
+so the successor payoff map restricted to nondefunct securities must be surjective.
+The dimension bound then gives the source's necessary number of securities.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+/-- The immediate successor contingencies of a node. -/
+abbrev ImmediateSuccessor (T : EventTree N) (n : N) := {m : N // T.predecessor m = some n}
+
+/-- A nondefunct security has a nonzero dividend at some strict future contingency. -/
+def Nondefunct (T : EventTree N) (A : Securities N S) (n : N) (s : S) : Prop :=
+  ∃ m, StrictDescendant T n m ∧ A.dividend m s ≠ 0
+
+/-- The finite security index remaining after the defunct securities are removed. -/
+abbrev LiveSecurity (T : EventTree N) (A : Securities N S) (n : N) :=
+  {s : S // Nondefunct T A n s}
+
+/-- A successor of a strict successor is a strict successor of the original node. -/
+theorem strictDescendant_trans (T : EventTree N) {a b c : N}
+    (hab : StrictDescendant T a b) (hbc : StrictDescendant T b c) :
+    StrictDescendant T a c := by
+  refine ⟨ancestry_trans T hab.1 hbc.1, ?_⟩
+  intro he
+  have h := (strictDescendant_date_lt T hab).trans (strictDescendant_date_lt T hbc)
+  rw [he] at h
+  exact lt_irrefl _ h
+
+variable [Fintype N] [Fintype S]
+
+omit [Fintype S] in
+/-- Defunct securities have neither a dividend nor continuation value at an immediate successor. -/
+theorem defunct_successor_payoff_zero (T : EventTree N) (A : Securities N S) (π : N → ℝ)
+    {n : N} {s : S} (hs : ¬ Nondefunct T A n s) (m : ImmediateSuccessor T n) :
+    presentValuePrice T A π m.val s + A.dividend m.val s = 0 := by
+  classical
+  have hz : ∀ k, StrictDescendant T n k → A.dividend k s = 0 := by
+    intro k hk
+    by_contra he
+    exact hs ⟨k, hk, he⟩
+  have hnm : StrictDescendant T n m.val :=
+    (strictDescendant_step T m.property n).mpr (self_mem_ancestry T n)
+  have hv : futureDividendValue T A π m.val s = 0 := by
+    apply Finset.sum_eq_zero
+    intro k _
+    by_cases hk : StrictDescendant T m.val k
+    · simp [hk, hz k (strictDescendant_trans T hnm hk)]
+    · simp [hk]
+  simp [presentValuePrice, hv, hz m.val hnm]
+
+open Classical in
+/-- Sum the inherited portfolio's successor payoffs using only nondefunct securities. -/
+theorem live_successor_payoff_sum (T : EventTree N) (A : Securities N S) (π : N → ℝ)
+    (n : N) (v : S → ℝ) (m : ImmediateSuccessor T n) :
+    (∑ s, v s * (presentValuePrice T A π m.val s + A.dividend m.val s)) =
+      ∑ s : LiveSecurity T A n,
+        v s.val * (presentValuePrice T A π m.val s.val + A.dividend m.val s.val) := by
+  classical
+  apply Finset.sum_congr_set {s | Nondefunct T A n s}
+  · intro s hs
+    rfl
+  · intro s hs
+    rw [defunct_successor_payoff_zero T A π hs m, mul_zero]
+
+/-- State-price-weighted immediate-successor payoff of an inherited nondefunct portfolio. -/
+noncomputable def successorPayoff (T : EventTree N) (A : Securities N S) (π : N → ℝ)
+    (n : N) : (LiveSecurity T A n → ℝ) →ₗ[ℝ] (ImmediateSuccessor T n → ℝ) := by
+  classical
+  exact
+    { toFun := fun v m => π m.val * ∑ s : LiveSecurity T A n,
+        v s * (presentValuePrice T A π m.val s.val + A.dividend m.val s.val)
+      map_add' := by
+        intro v w
+        funext m
+        simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib, mul_add]
+        ring
+      map_smul' := by
+        intro a v
+        funext m
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply,
+          mul_assoc, ← Finset.mul_sum]
+        ring }
+
+/-- Completeness forces the local payoff map to reach every successor contingent value. -/
+theorem successorPayoff_surjective (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (n : N) :
+    Function.Surjective (successorPayoff T A π n) := by
+  classical
+  let : Nonempty N := ⟨T.root⟩
+  have hv : Viable A := viable_of_pricing hπ
+  let L := successorPayoff T A π n
+  have hunit : ∀ j : ImmediateSuccessor T n, ∃ v, L v = Pi.single j 1 := by
+    intro j
+    have hj : j.val ≠ T.root := by
+      intro he
+      have hp := j.property
+      rw [he, T.root_predecessor] at hp
+      cases hp
+    obtain ⟨a, _, hm⟩ := (lemma_16_10 hv T.root).mp hd j.val hj
+    obtain ⟨y, hy, he⟩ := (mem_transferSpace _ _).mp hm
+    let v : LiveSecurity T A n → ℝ := fun s => y n s.val
+    have hL : L v = Pi.single j (π j.val) := by
+      funext i
+      have hz := subtree_value_eq_inherited T A ht hπ.1 y i.val
+      rw [tradingExtension_transfer T A ht hπ hy, he,
+        subtreeValue_root_claim T π a i.property j.property] at hz
+      have hpay : π i.val * inheritedValue (tradingExtension T A π) y i.val = L v i := by
+        change π i.val * (∑ s, (A.predecessor i.val).elim 0 (fun m => y m s) *
+          (presentValuePrice T A π i.val s + A.dividend i.val s)) = _
+        rw [ht, i.property]
+        simp only [Option.elim_some]
+        rw [live_successor_payoff_sum T A π n (y n) i]
+        rfl
+      rw [hpay] at hz
+      simpa only [Pi.single_apply, Subtype.ext_iff] using hz.symm
+    refine ⟨(π j.val)⁻¹ • v, ?_⟩
+    rw [map_smul, hL]
+    funext i
+    by_cases hi : i = j <;> simp [hi, (hπ.1 j.val).ne']
+  choose v hv using hunit
+  intro z
+  refine ⟨∑ j, z j • v j, ?_⟩
+  change L (∑ j, z j • v j) = z
+  rw [map_sum]
+  simp_rw [map_smul, hv]
+  funext i
+  simp [Finset.sum_apply, Pi.single_apply]
+
+open Classical in
+/-- Every viable complete market has at least as many nondefunct securities as
+immediate successors, even without imposing nonnegativity on the dividend streams. -/
+theorem nondefunct_security_bound (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hv : Viable A)
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (n : N) :
+    Fintype.card (ImmediateSuccessor T n) ≤ Fintype.card (LiveSecurity T A n) := by
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  have h := LinearMap.finrank_le_finrank_of_surjective
+    (successorPayoff_surjective T A ht hπ hd n)
+  simpa using h
+
+omit [Fintype N] [Fintype S] in
+/-- Under Assumption 16.5 a nonzero future dividend is exactly a strictly positive one. -/
+theorem nondefunct_iff_positive (T : EventTree N) (A : Securities N S)
+    (hd : ∀ n s, 0 ≤ A.dividend n s) (n : N) (s : S) :
+    Nondefunct T A n s ↔ ∃ m, StrictDescendant T n m ∧ 0 < A.dividend m s := by
+  constructor
+  · rintro ⟨m, hm, hs⟩
+    exact ⟨m, hm, lt_of_le_of_ne (hd m s) (Ne.symm hs)⟩
+  · rintro ⟨m, hm, hs⟩
+    exact ⟨m, hm, hs.ne'⟩
+
+open Classical in
+/-- **Proposition 16.13, literal statement:** a viable complete market has at least
+as many securities with a strictly positive future dividend as immediate successors. -/
+theorem proposition_16_13 (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hdiv : ∀ n s, 0 ≤ A.dividend n s)
+    (hv : Viable A) (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (n : N) :
+    Fintype.card (ImmediateSuccessor T n) ≤
+      Fintype.card {s : S // ∃ m, StrictDescendant T n m ∧ 0 < A.dividend m s} := by
+  have hc : Fintype.card (LiveSecurity T A n) =
+      Fintype.card {s : S // ∃ m, StrictDescendant T n m ∧ 0 < A.dividend m s} :=
+    Fintype.card_congr (Equiv.subtypeEquivRight (nondefunct_iff_positive T A hdiv n))
+  rw [← hc]
+  exact nondefunct_security_bound T A ht hv hd n
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -3221,3 +4219,65 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.weakly_preferred_expenditure_ge
 #print axioms Kreps.TimeAndUncertainty.walrasian_exchange_pareto
 #print axioms Kreps.TimeAndUncertainty.proposition_16_2_exchange
+#print axioms Kreps.TimeAndUncertainty.claimAdjustedSpot
+#print axioms Kreps.TimeAndUncertainty.claimAdjustedSpot_prices
+#print axioms Kreps.TimeAndUncertainty.walrasian_to_cashClaims_at_prices
+#print axioms Kreps.TimeAndUncertainty.problem_16_12
+#print axioms Kreps.TimeAndUncertainty.fullClaims
+#print axioms Kreps.TimeAndUncertainty.fullClaims_predecessor
+#print axioms Kreps.TimeAndUncertainty.fullClaims_constant_legitimate
+#print axioms Kreps.TimeAndUncertainty.fullClaims_holdings
+#print axioms Kreps.TimeAndUncertainty.fullClaims_transfer
+#print axioms Kreps.TimeAndUncertainty.fullClaims_feasible_iff
+#print axioms Kreps.TimeAndUncertainty.fullClaims_unit_transfer
+#print axioms Kreps.TimeAndUncertainty.fullClaims_pricing
+#print axioms Kreps.TimeAndUncertainty.fullClaims_price_positive
+#print axioms Kreps.TimeAndUncertainty.fullClaims_viable_iff
+#print axioms Kreps.TimeAndUncertainty.fullClaims_complete
+#print axioms Kreps.TimeAndUncertainty.fullClaims_to_cashClaims
+#print axioms Kreps.TimeAndUncertainty.cashClaims_to_fullClaims
+#print axioms Kreps.TimeAndUncertainty.problem_16_12_epppe
+#print axioms Kreps.TimeAndUncertainty.root_mem_ancestry
+#print axioms Kreps.TimeAndUncertainty.buyAndHold_inherited
+#print axioms Kreps.TimeAndUncertainty.buyAndHold_transfer
+#print axioms Kreps.TimeAndUncertainty.root_claims_of_edge_claims
+#print axioms Kreps.TimeAndUncertainty.rollingClaims
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_future_value
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_one_viable
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_unit_transfer
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_edge_mem
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_price_ratio
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_price_positive
+#print axioms Kreps.TimeAndUncertainty.problem_16_6_rolling
+#print axioms Kreps.TimeAndUncertainty.BookSecurities
+#print axioms Kreps.TimeAndUncertainty.bookSecurities_root_dividend
+#print axioms Kreps.TimeAndUncertainty.fullClaims_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.rollingClaims_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.ancestry_trans
+#print axioms Kreps.TimeAndUncertainty.strictDescendant_date_lt
+#print axioms Kreps.TimeAndUncertainty.siblings_ancestry_iff
+#print axioms Kreps.TimeAndUncertainty.cutPortfolio
+#print axioms Kreps.TimeAndUncertainty.inherited_cutPortfolio
+#print axioms Kreps.TimeAndUncertainty.inheritedValue
+#print axioms Kreps.TimeAndUncertainty.cutPortfolio_transfer
+#print axioms Kreps.TimeAndUncertainty.tradingExtension
+#print axioms Kreps.TimeAndUncertainty.tradingExtension_pricing
+#print axioms Kreps.TimeAndUncertainty.tradingExtension_transfer
+#print axioms Kreps.TimeAndUncertainty.tradingExtension_space_le
+#print axioms Kreps.TimeAndUncertainty.tradingExtension_space_eq
+#print axioms Kreps.TimeAndUncertainty.subtreeValue
+#print axioms Kreps.TimeAndUncertainty.subtreeValue_add
+#print axioms Kreps.TimeAndUncertainty.subtreeValue_single
+#print axioms Kreps.TimeAndUncertainty.subtreeValue_root_claim
+#print axioms Kreps.TimeAndUncertainty.subtree_value_eq_inherited
+#print axioms Kreps.TimeAndUncertainty.ImmediateSuccessor
+#print axioms Kreps.TimeAndUncertainty.Nondefunct
+#print axioms Kreps.TimeAndUncertainty.LiveSecurity
+#print axioms Kreps.TimeAndUncertainty.strictDescendant_trans
+#print axioms Kreps.TimeAndUncertainty.defunct_successor_payoff_zero
+#print axioms Kreps.TimeAndUncertainty.live_successor_payoff_sum
+#print axioms Kreps.TimeAndUncertainty.successorPayoff
+#print axioms Kreps.TimeAndUncertainty.successorPayoff_surjective
+#print axioms Kreps.TimeAndUncertainty.nondefunct_security_bound
+#print axioms Kreps.TimeAndUncertainty.nondefunct_iff_positive
+#print axioms Kreps.TimeAndUncertainty.proposition_16_13

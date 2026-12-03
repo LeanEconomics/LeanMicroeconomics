@@ -21,6 +21,10 @@ import Mathlib.Order.CompleteLatticeIntervals
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Convex.Quasiconvex
+import Mathlib.Analysis.Real.Pi.Irrational
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Topology.Order.IsLUB
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 set_option autoImplicit false
 
 /-
@@ -4507,6 +4511,1185 @@ theorem perpetualMotion_one_for_one (e : Fin 2 → ℝ) (he : ∀ i, 0 ≤ e i) 
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Tarski's theorem fails on the rational unit interval
+
+Kreps I, Appendix 8, p. 540. Rational sequences starting at zero and one bracket `π/4`.
+The literal step map moves to the next sequence point on the same side of the cut.
+It is monotone and has no fixed point. Averaging this map with the identity makes it
+strictly increasing without introducing a fixed point.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- The two rational bracketing sequences specified in the source. -/
+structure RationalBracketing (a : ℝ) where
+  /-- Increasing rational approximants. -/
+  lower : ℕ → ℚ
+  /-- Decreasing rational approximants. -/
+  upper : ℕ → ℚ
+  /-- The lower sequence starts at zero. -/
+  lower_zero : lower 0 = 0
+  /-- The upper sequence starts at one. -/
+  upper_zero : upper 0 = 1
+  /-- The lower sequence is strictly increasing. -/
+  lower_strictMono : StrictMono lower
+  /-- The upper sequence is strictly decreasing. -/
+  upper_strictAnti : StrictAnti upper
+  /-- Every lower approximant remains below the cut. -/
+  lower_lt : ∀ n, (lower n : ℝ) < a
+  /-- Every upper approximant remains above the cut. -/
+  lt_upper : ∀ n, a < (upper n : ℝ)
+  /-- The lower sequence converges to the cut. -/
+  lower_tendsto : Tendsto (fun n => (lower n : ℝ)) atTop (𝓝 a)
+  /-- The upper sequence converges to the cut. -/
+  upper_tendsto : Tendsto (fun n => (upper n : ℝ)) atTop (𝓝 a)
+
+/-- Density of the rationals supplies the source's sequences with their exact initial values. -/
+theorem rationalBracketing_exists {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    Nonempty (RationalBracketing a) := by
+  have hm : Monotone ((↑) : ℚ → ℝ) := fun _ _ h => Rat.cast_le.mpr h
+  obtain ⟨l, hl, hla, hllim⟩ := Rat.denseRange_cast.exists_seq_strictMono_tendsto_of_lt hm ha0
+  obtain ⟨u, hu, hau, hulim⟩ := Rat.denseRange_cast.exists_seq_strictAnti_tendsto_of_lt hm ha1
+  let low : ℕ → ℚ := fun n => Nat.casesOn n 0 l
+  let up : ℕ → ℚ := fun n => Nat.casesOn n 1 u
+  refine ⟨⟨low, up, rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  · apply strictMono_nat_of_lt_succ
+    intro n
+    cases n with
+    | zero => exact_mod_cast (hla 0).1
+    | succ n => exact hl (Nat.lt_succ_self n)
+  · apply strictAnti_nat_of_succ_lt
+    intro n
+    cases n with
+    | zero => exact_mod_cast (hau 0).2
+    | succ n => exact hu (Nat.lt_succ_self n)
+  · intro n
+    cases n with
+    | zero => simpa [low] using ha0
+    | succ n => exact (hla n).2
+  · intro n
+    cases n with
+    | zero => simpa [up] using ha1
+    | succ n => exact (hau n).1
+  · apply (tendsto_add_atTop_iff_nat 1).mp
+    simpa only [low, Function.comp_def] using hllim
+  · apply (tendsto_add_atTop_iff_nat 1).mp
+    simpa only [up, Function.comp_def] using hulim
+
+/-- Rational numbers in the closed unit interval. -/
+abbrev RationalUnitInterval := Set.Icc (0 : ℚ) 1
+
+/-- Both bracketing sequences stay in the rational unit interval. -/
+theorem RationalBracketing.mem_interval {a : ℝ} (b : RationalBracketing a) (n : ℕ) :
+    b.lower n ∈ Set.Icc (0 : ℚ) 1 ∧ b.upper n ∈ Set.Icc (0 : ℚ) 1 := by
+  have hl0 : 0 ≤ b.lower n := by
+    simpa only [b.lower_zero] using b.lower_strictMono.monotone (Nat.zero_le n)
+  have hu1 : b.upper n ≤ 1 := by
+    simpa only [b.upper_zero] using b.upper_strictAnti.antitone (Nat.zero_le n)
+  have hcross : b.lower n < b.upper n := by exact_mod_cast (b.lower_lt n).trans (b.lt_upper n)
+  exact ⟨⟨hl0, hcross.le.trans hu1⟩, ⟨hl0.trans hcross.le, hu1⟩⟩
+
+/-- Every rational below the cut is overtaken by a lower approximant. -/
+theorem RationalBracketing.exists_lower_above {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : (q : ℝ) < a) : ∃ n, q < b.lower n := by
+  obtain ⟨n, hn⟩ := (b.lower_tendsto.eventually (eventually_gt_nhds hq)).exists
+  exact ⟨n, Rat.cast_lt.mp hn⟩
+
+/-- Every rational above the cut is passed by an upper approximant. -/
+theorem RationalBracketing.exists_upper_below {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : a < (q : ℝ)) : ∃ n, b.upper n < q := by
+  obtain ⟨n, hn⟩ := (b.upper_tendsto.eventually (eventually_lt_nhds hq)).exists
+  exact ⟨n, Rat.cast_lt.mp hn⟩
+
+/-- The next point of the lower sequence, exactly as specified on p. 540. -/
+noncomputable def RationalBracketing.nextLower {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : (q : ℝ) < a) : ℚ := b.lower (Nat.find (b.exists_lower_above q hq))
+
+/-- The next point of the upper sequence, exactly as specified on p. 540. -/
+noncomputable def RationalBracketing.nextUpper {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : a < (q : ℝ)) : ℚ := b.upper (Nat.find (b.exists_upper_below q hq))
+
+/-- The lower step moves strictly to the right. -/
+theorem RationalBracketing.lt_nextLower {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : (q : ℝ) < a) : q < b.nextLower q hq :=
+  Nat.find_spec (b.exists_lower_above q hq)
+
+/-- The upper step moves strictly to the left. -/
+theorem RationalBracketing.nextUpper_lt {a : ℝ} (b : RationalBracketing a)
+    (q : ℚ) (hq : a < (q : ℝ)) : b.nextUpper q hq < q :=
+  Nat.find_spec (b.exists_upper_below q hq)
+
+/-- The least crossing index yields exactly the source's lower bracketing interval. -/
+theorem RationalBracketing.nextLower_bracket {a : ℝ} (b : RationalBracketing a)
+    (q : RationalUnitInterval) (hq : (q : ℚ) < a) :
+    ∃ n, b.lower n ≤ q ∧ (q : ℚ) < b.lower (n + 1) ∧
+      b.nextLower q hq = b.lower (n + 1) := by
+  have hs := Nat.find_spec (b.exists_lower_above q hq)
+  cases hi : Nat.find (b.exists_lower_above q hq) with
+  | zero =>
+    rw [hi, b.lower_zero] at hs
+    exact (not_lt_of_ge q.property.1 hs).elim
+  | succ n =>
+    have hn : n < Nat.find (b.exists_lower_above q hq) := by rw [hi]; omega
+    exact ⟨n, le_of_not_gt (Nat.find_min _ hn), hi ▸ hs, by simp only [nextLower, hi]⟩
+
+/-- The least crossing index yields exactly the source's upper bracketing interval. -/
+theorem RationalBracketing.nextUpper_bracket {a : ℝ} (b : RationalBracketing a)
+    (q : RationalUnitInterval) (hq : a < (q : ℚ)) :
+    ∃ n, (q : ℚ) ≤ b.upper n ∧ b.upper (n + 1) < q ∧
+      b.nextUpper q hq = b.upper (n + 1) := by
+  have hs := Nat.find_spec (b.exists_upper_below q hq)
+  cases hi : Nat.find (b.exists_upper_below q hq) with
+  | zero =>
+    rw [hi, b.upper_zero] at hs
+    exact (not_lt_of_ge q.property.2 hs).elim
+  | succ n =>
+    have hn : n < Nat.find (b.exists_upper_below q hq) := by rw [hi]; omega
+    exact ⟨n, le_of_not_gt (Nat.find_min _ hn), hi ▸ hs, by simp only [nextUpper, hi]⟩
+
+/-- An irrational cut cannot equal a rational input, so every nonlower input is above it. -/
+theorem irrational_above_of_not_below {a : ℝ} (ha : Irrational a) (q : ℚ)
+    (hq : ¬ (q : ℝ) < a) : a < (q : ℝ) :=
+  lt_of_le_of_ne (le_of_not_gt hq) (fun he => ha ⟨q, he.symm⟩)
+
+/-- The book's literal monotone step map on the rational unit interval. -/
+noncomputable def irrationalStep {a : ℝ} (ha : Irrational a) (b : RationalBracketing a)
+    (q : RationalUnitInterval) : RationalUnitInterval := by
+  classical
+  exact if hq : (q : ℚ) < a then
+    ⟨b.nextLower q hq, (b.mem_interval _).1⟩
+  else
+    ⟨b.nextUpper q (irrational_above_of_not_below ha q hq), (b.mem_interval _).2⟩
+
+/-- Larger inputs have weakly larger least lower crossing indices. -/
+theorem RationalBracketing.nextLower_mono {a : ℝ} (b : RationalBracketing a)
+    {q r : ℚ} (hq : (q : ℝ) < a) (hr : (r : ℝ) < a) (hqr : q ≤ r) :
+    b.nextLower q hq ≤ b.nextLower r hr :=
+  b.lower_strictMono.monotone (Nat.find_mono fun _ hn => hqr.trans_lt hn)
+
+/-- Larger inputs have weakly larger upper step values. -/
+theorem RationalBracketing.nextUpper_mono {a : ℝ} (b : RationalBracketing a)
+    {q r : ℚ} (hq : a < (q : ℝ)) (hr : a < (r : ℝ)) (hqr : q ≤ r) :
+    b.nextUpper q hq ≤ b.nextUpper r hr :=
+  b.upper_strictAnti.antitone (Nat.find_mono fun _ hn => hn.trans_le hqr)
+
+/-- The step map is nondecreasing across each branch and across the irrational cut. -/
+theorem irrationalStep_monotone {a : ℝ} (ha : Irrational a) (b : RationalBracketing a) :
+    Monotone (irrationalStep ha b) := by
+  intro q r hqr
+  change (q : ℚ) ≤ r at hqr
+  unfold irrationalStep
+  split_ifs with hq hr hr
+  · exact b.nextLower_mono hq hr hqr
+  · change b.nextLower q hq ≤ b.nextUpper r (irrational_above_of_not_below ha r hr)
+    exact_mod_cast ((b.lower_lt _).trans (b.lt_upper _)).le
+  · exact (hq ((Rat.cast_le.mpr hqr).trans_lt hr)).elim
+  · exact b.nextUpper_mono (irrational_above_of_not_below ha q hq)
+      (irrational_above_of_not_below ha r hr) hqr
+
+/-- Neither branch of the step map can fix its input. -/
+theorem irrationalStep_no_fixedPoint {a : ℝ} (ha : Irrational a) (b : RationalBracketing a)
+    (q : RationalUnitInterval) : irrationalStep ha b q ≠ q := by
+  intro hf
+  have he := congrArg Subtype.val hf
+  unfold irrationalStep at he
+  split_ifs at he with hq
+  · exact (ne_of_gt (b.lt_nextLower q hq)) he
+  · exact (ne_of_lt (b.nextUpper_lt q (irrational_above_of_not_below ha q hq))) he
+
+/-- The source's strictly increasing modification: average the step map with the identity. -/
+noncomputable def strictIrrationalStep {a : ℝ} (ha : Irrational a) (b : RationalBracketing a)
+    (q : RationalUnitInterval) : RationalUnitInterval :=
+  ⟨((q : ℚ) + (irrationalStep ha b q : ℚ)) / 2, by
+    constructor <;> linarith [q.property.1, q.property.2,
+      (irrationalStep ha b q).property.1, (irrationalStep ha b q).property.2]⟩
+
+/-- Averaging any monotone step map with the identity makes the result strictly increasing. -/
+theorem strictIrrationalStep_strictMono {a : ℝ} (ha : Irrational a) (b : RationalBracketing a) :
+    StrictMono (strictIrrationalStep ha b) := by
+  intro q r hqr
+  have hf := irrationalStep_monotone ha b hqr.le
+  change (q : ℚ) < r at hqr
+  change (irrationalStep ha b q : ℚ) ≤ irrationalStep ha b r at hf
+  change ((q : ℚ) + (irrationalStep ha b q : ℚ)) / 2 <
+    ((r : ℚ) + (irrationalStep ha b r : ℚ)) / 2
+  linarith
+
+/-- The strictly increasing modification still has no fixed point. -/
+theorem strictIrrationalStep_no_fixedPoint {a : ℝ} (ha : Irrational a) (b : RationalBracketing a)
+    (q : RationalUnitInterval) : strictIrrationalStep ha b q ≠ q := by
+  intro hf
+  have he := congrArg Subtype.val hf
+  change ((q : ℚ) + (irrationalStep ha b q : ℚ)) / 2 = q at he
+  apply irrationalStep_no_fixedPoint ha b q
+  apply Subtype.ext
+  linarith
+
+/-- The rational cut explicitly used to demonstrate the missing supremum on p. 540. -/
+def rationalIntervalCut (a : ℝ) : Set RationalUnitInterval := {q | ((q : ℚ) : ℝ) ≤ a}
+
+/-- The cut below a positive number contains the interval's minimum. -/
+theorem rationalIntervalCut_nonempty {a : ℝ} (ha : 0 < a) :
+    (rationalIntervalCut a).Nonempty := by
+  refine ⟨⟨0, by constructor <;> norm_num⟩, ?_⟩
+  change ((0 : ℚ) : ℝ) ≤ a
+  simpa only [Rat.cast_zero] using ha.le
+
+/-- An irrational cut inside the rational unit interval has no least upper bound there. -/
+theorem rationalIntervalCut_no_lub {a : ℝ} (ha : Irrational a) (ha0 : 0 < a) (ha1 : a < 1) :
+    ¬ ∃ s : RationalUnitInterval, IsLUB (rationalIntervalCut a) s := by
+  rintro ⟨s, hs⟩
+  have hne : ((s : ℚ) : ℝ) ≠ a := fun he => ha ⟨s, he⟩
+  rcases lt_or_gt_of_ne hne with hsa | has
+  · obtain ⟨q, hsq, hqa⟩ := exists_rat_btwn hsa
+    have hs0 : (0 : ℝ) ≤ (s : ℚ) := by exact_mod_cast s.property.1
+    have hq0 : (0 : ℚ) ≤ q := by exact_mod_cast (hs0.trans hsq.le)
+    have hq1 : q ≤ (1 : ℚ) := by exact_mod_cast (hqa.trans ha1).le
+    let q' : RationalUnitInterval := ⟨q, hq0, hq1⟩
+    have hqs : q' ≤ s := hs.1 (show q' ∈ rationalIntervalCut a from hqa.le)
+    exact not_le_of_gt (Rat.cast_lt.mp hsq) hqs
+  · obtain ⟨q, haq, hqs⟩ := exists_rat_btwn has
+    have hs1 : ((s : ℚ) : ℝ) ≤ 1 := by exact_mod_cast s.property.2
+    have hq0 : (0 : ℚ) ≤ q := by exact_mod_cast (ha0.trans haq).le
+    have hq1 : q ≤ (1 : ℚ) := by exact_mod_cast (hqs.le.trans hs1)
+    let q' : RationalUnitInterval := ⟨q, hq0, hq1⟩
+    have hsq : s ≤ q' := hs.2 (by
+      intro r hr
+      change (r : ℚ) ≤ q
+      exact Rat.cast_le.mp (hr.trans haq.le))
+    exact not_le_of_gt (Rat.cast_lt.mp hqs) hsq
+
+/-- The source's exact irrational cut lies strictly between zero and one. -/
+theorem pi_quarter_properties : Irrational (Real.pi / 4) ∧
+    0 < Real.pi / 4 ∧ Real.pi / 4 < 1 := by
+  refine ⟨?_, by positivity, ?_⟩
+  · simpa only [Nat.cast_ofNat] using
+      (irrational_div_natCast_iff (x := Real.pi) (n := 4)).mpr ⟨by norm_num, irrational_pi⟩
+  · linarith [Real.pi_lt_four]
+
+/-- Fixed bracketing sequences for the literal `π/4` construction, derived from density. -/
+noncomputable def piQuarterBracketing : RationalBracketing (Real.pi / 4) :=
+  Classical.choice (rationalBracketing_exists pi_quarter_properties.2.1 pi_quarter_properties.2.2)
+
+/-- The literal monotone fixed-point-free self-map requested in Appendix 8. -/
+noncomputable def piQuarterStep : RationalUnitInterval → RationalUnitInterval :=
+  irrationalStep pi_quarter_properties.1 piQuarterBracketing
+
+/-- The `π/4` map is monotone and has no fixed point, despite the domain having both endpoints. -/
+theorem piQuarterStep_properties : Monotone piQuarterStep ∧ ∀ q, piQuarterStep q ≠ q :=
+  ⟨irrationalStep_monotone _ _, irrationalStep_no_fixedPoint _ _⟩
+
+/-- The literal `π/4` cut is nonempty but has no supremum within the rational interval. -/
+theorem piQuarterCut_no_supremum : (rationalIntervalCut (Real.pi / 4)).Nonempty ∧
+    ¬ ∃ s : RationalUnitInterval, IsLUB (rationalIntervalCut (Real.pi / 4)) s :=
+  ⟨rationalIntervalCut_nonempty pi_quarter_properties.2.1,
+    rationalIntervalCut_no_lub pi_quarter_properties.1
+      pi_quarter_properties.2.1 pi_quarter_properties.2.2⟩
+
+/-- The strictly increasing modification suggested by the source, with no fixed point. -/
+theorem piQuarter_strict_modification :
+    ∃ f : RationalUnitInterval → RationalUnitInterval, StrictMono f ∧ ∀ q, f q ≠ q :=
+  ⟨strictIrrationalStep pi_quarter_properties.1 piQuarterBracketing,
+    strictIrrationalStep_strictMono _ _, strictIrrationalStep_no_fixedPoint _ _⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Brouwer as the singleton case of Kakutani
+
+Kreps I, Appendix 8, pp. 535–536. This exports the reverse relationship using the
+fully proved local Kakutani theorem. The final statement accepts a continuous self-map
+of the exact compact convex subtype, as in Proposition A8.2.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A continuous ambient self-map gives a singleton correspondence satisfying all
+Kakutani hypotheses, so its fixed point follows directly from that theorem. -/
+theorem brouwer_from_singleton_kakutani {k : ℕ} {S : Set (Fin k → ℝ)}
+    (hne : S.Nonempty) (hc : IsCompact S) (hv : Convex ℝ S)
+    {f : (Fin k → ℝ) → Fin k → ℝ} (hf : ContinuousOn f S) (hm : Set.MapsTo f S S) :
+    ∃ x ∈ S, f x = x := by
+  have hu : UpperSemicontinuousCorrespondence S (fun x => {f x}) := by
+    intro xs ys x y hxs hx hys hxl hyl
+    have heq : ys = fun n => f (xs n) := funext fun n => Set.mem_singleton_iff.mp (hys n)
+    rw [heq] at hyl
+    have hfl := (hf x hx).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨hxl, Eventually.of_forall hxs⟩)
+    exact Set.mem_singleton_iff.mpr (tendsto_nhds_unique hyl hfl)
+  obtain ⟨x, hx, hfix⟩ := proposition_A8_3 hne hc hv hu
+    (fun x _ => Set.singleton_nonempty (f x)) (fun x _ => convex_singleton (f x))
+    (fun x hx y hy => Set.mem_singleton_iff.mp hy ▸ hm hx)
+  exact ⟨x, hx, (Set.mem_singleton_iff.mp hfix).symm⟩
+
+/-- The source's exact subtype version of Brouwer is a corollary of Kakutani. -/
+theorem brouwer_subtype_from_kakutani {k : ℕ} {S : Set (Fin k → ℝ)}
+    (hne : S.Nonempty) (hc : IsCompact S) (hv : Convex ℝ S)
+    {f : S → S} (hf : Continuous f) : ∃ x, f x = x := by
+  classical
+  let g : (Fin k → ℝ) → Fin k → ℝ := fun x =>
+    if hx : x ∈ S then (f ⟨x, hx⟩ : Fin k → ℝ) else x
+  have hg : ContinuousOn g S := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    convert continuous_subtype_val.comp hf using 1
+    ext x
+    simp only [Set.domRestrict, Function.comp_apply, g, dite_eq_left x.property]
+  have hmap : Set.MapsTo g S S := by
+    intro x hx
+    simpa only [g, dite_eq_left hx] using (f ⟨x, hx⟩).property
+  obtain ⟨x, hx, heq⟩ := brouwer_from_singleton_kakutani hne hc hv hg hmap
+  refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
+  simpa only [g, dite_eq_left hx] using heq
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby, KrepsFoundations contributors
+-/
+
+/-!
+# The literal ray construction in Figure A8.1
+
+Kreps I, Appendix 8, p. 536. Starting at `y = f x`, the ray through `x` reaches the
+unit sphere at the explicit quadratic root below. Its parameter is nonnegative beyond
+`x`, the endpoint is on the sphere, boundary points are fixed, and the construction
+is continuous whenever `x ≠ f x`. The final no-retraction result is derived from the
+independently proved Brouwer theorem, rather than assumed.
+
+The quadratic identities adapt the attributed local `FixedPoint/BrouwerBall.lean`,
+originally Robert Kirkby's LeanEconomics proof at revision
+`04deccaf63f7e95d0d23c50fed44c7ea69f57e5a`. Here they are exported for arbitrary pairs
+of points and for continuous maps, without the upstream smooth approximation step.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Metric
+open scoped RealInnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Squared length of the direction from the ray's origin to its through-point. -/
+noncomputable def rayQuadraticA (x y : E) : ℝ := ⟪x - y, x - y⟫
+
+/-- Linear term in the sphere-intersection equation based at the through-point. -/
+noncomputable def rayQuadraticB (x y : E) : ℝ := ⟪x, x - y⟫
+
+/-- Constant term in the sphere-intersection equation. -/
+noncomputable def rayQuadraticC (x : E) : ℝ := ⟪x, x⟫ - 1
+
+/-- Discriminant of the ray/sphere intersection. -/
+noncomputable def rayDiscriminant (x y : E) : ℝ :=
+  rayQuadraticB x y ^ 2 - rayQuadraticA x y * rayQuadraticC x
+
+/-- The outward root, measured from `x` along the direction `x-y`. -/
+noncomputable def rayExtensionParameter (x y : E) : ℝ :=
+  (-rayQuadraticB x y + Real.sqrt (rayDiscriminant x y)) / rayQuadraticA x y
+
+/-- The point where the ray from `y` through `x` reaches the unit sphere. -/
+noncomputable def ballRayEndpoint (x y : E) : E :=
+  x + rayExtensionParameter x y • (x - y)
+
+/-- Distinct ray points give a positive quadratic coefficient. -/
+theorem rayQuadraticA_pos {x y : E} (hne : x ≠ y) : 0 < rayQuadraticA x y := by
+  rw [rayQuadraticA, real_inner_self_eq_norm_sq]
+  have hd : x - y ≠ 0 := sub_ne_zero.mpr hne
+  positivity
+
+/-- The identity relating the linear coefficient to the distances of the two ray points. -/
+theorem rayQuadratic_identity (x y : E) :
+    2 * rayQuadraticB x y = ‖x‖ ^ 2 - ‖y‖ ^ 2 + rayQuadraticA x y := by
+  simp only [rayQuadraticB, rayQuadraticA, inner_sub_left, inner_sub_right,
+    real_inner_self_eq_norm_sq, real_inner_comm x y]
+  ring
+
+/-- On the unit ball, the discriminant is nonnegative and at least the squared linear term. -/
+theorem rayDiscriminant_bounds {x y : E} (hx : ‖x‖ ≤ 1) :
+    0 ≤ rayDiscriminant x y ∧ rayQuadraticB x y ^ 2 ≤ rayDiscriminant x y := by
+  have ha : 0 ≤ rayQuadraticA x y := real_inner_self_nonneg
+  have hc : rayQuadraticC x ≤ 0 := by
+    rw [rayQuadraticC, real_inner_self_eq_norm_sq]
+    nlinarith [norm_nonneg x]
+  have hprod := mul_nonpos_of_nonneg_of_nonpos ha hc
+  dsimp [rayDiscriminant]
+  constructor <;> nlinarith [sq_nonneg (rayQuadraticB x y)]
+
+/-- The ray goes outward from `x`; it does not reverse toward `y`. -/
+theorem rayExtensionParameter_nonneg {x y : E} (hx : ‖x‖ ≤ 1) (hne : x ≠ y) :
+    0 ≤ rayExtensionParameter x y := by
+  have hD := rayDiscriminant_bounds (y := y) hx
+  have hs := Real.sq_sqrt hD.1
+  have hs0 := Real.sqrt_nonneg (rayDiscriminant x y)
+  have hb : rayQuadraticB x y ≤ Real.sqrt (rayDiscriminant x y) := by nlinarith
+  exact div_nonneg (by linarith) (rayQuadraticA_pos hne).le
+
+/-- The formula really lies on the ray from `y` through `x`, at or beyond `x`. -/
+theorem ballRayEndpoint_on_ray {x y : E} (hx : ‖x‖ ≤ 1) (hne : x ≠ y) :
+    ∃ t : ℝ, 1 ≤ t ∧ ballRayEndpoint x y = y + t • (x - y) := by
+  refine ⟨1 + rayExtensionParameter x y, by linarith [rayExtensionParameter_nonneg hx hne], ?_⟩
+  simp only [ballRayEndpoint, add_smul, one_smul]
+  abel
+
+/-- Substitution of the outward quadratic root gives a point exactly on the unit sphere. -/
+theorem ballRayEndpoint_norm {x y : E} (hx : ‖x‖ ≤ 1) (hne : x ≠ y) :
+    ‖ballRayEndpoint x y‖ = 1 := by
+  have ha := rayQuadraticA_pos hne
+  have hD := (rayDiscriminant_bounds (y := y) hx).1
+  let s := Real.sqrt (rayDiscriminant x y)
+  let l := rayExtensionParameter x y
+  have hs2 : s ^ 2 = rayQuadraticB x y ^ 2 - rayQuadraticA x y * rayQuadraticC x :=
+    Real.sq_sqrt hD
+  have hl : l * rayQuadraticA x y = s - rayQuadraticB x y := by
+    dsimp [l, rayExtensionParameter, s]
+    field_simp
+    ring
+  have hinner : ⟪ballRayEndpoint x y, ballRayEndpoint x y⟫ =
+      ⟪x, x⟫ + 2 * l * rayQuadraticB x y + l ^ 2 * rayQuadraticA x y := by
+    simp only [ballRayEndpoint, rayQuadraticB, rayQuadraticA, l, inner_add_left,
+      inner_add_right, inner_smul_left, inner_smul_right, real_inner_comm x (x - y)]
+    simp only [RCLike.conj_to_real]
+    ring
+  have hkey : rayQuadraticA x y *
+      (2 * l * rayQuadraticB x y + l ^ 2 * rayQuadraticA x y + rayQuadraticC x) = 0 := by
+    linear_combination (l * rayQuadraticA x y + s + rayQuadraticB x y) * hl + hs2
+  have hkey' := (mul_eq_zero.mp hkey).resolve_left ha.ne'
+  have hnormsq : ‖ballRayEndpoint x y‖ ^ 2 = 1 := by
+    rw [← real_inner_self_eq_norm_sq, hinner]
+    dsimp [rayQuadraticC] at hkey'
+    linarith
+  nlinarith [norm_nonneg (ballRayEndpoint x y)]
+
+/-- If the through-point is already on the boundary and the origin is in the ball,
+the outward ray endpoint is that through-point. -/
+theorem ballRayEndpoint_boundary {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ ≤ 1) :
+    ballRayEndpoint x y = x := by
+  have hc : rayQuadraticC x = 0 := by simp [rayQuadraticC, hx]
+  have hb : 0 ≤ rayQuadraticB x y := by
+    have hr := rayQuadratic_identity x y
+    have ha : 0 ≤ rayQuadraticA x y := real_inner_self_nonneg
+    rw [hx] at hr
+    nlinarith [norm_nonneg y]
+  have hl : rayExtensionParameter x y = 0 := by
+    simp only [rayExtensionParameter, rayDiscriminant, hc, mul_zero, sub_zero,
+      Real.sqrt_sq hb, neg_add_cancel, zero_div]
+  simp only [ballRayEndpoint, hl, zero_smul, add_zero]
+
+/-- The ray map is continuous for a continuous map with no coincidences on the ball. -/
+theorem ballRayEndpoint_continuous {f : E → E}
+    (hf : ContinuousOn f (closedBall 0 1))
+    (hne : ∀ x ∈ closedBall (0 : E) 1, f x ≠ x) :
+    ContinuousOn (fun x => ballRayEndpoint x (f x)) (closedBall 0 1) := by
+  have hu : ContinuousOn (fun x => x - f x) (closedBall 0 1) := continuousOn_id.sub hf
+  have ha : ContinuousOn (fun x => ⟪x - f x, x - f x⟫) (closedBall 0 1) := hu.inner hu
+  have hb : ContinuousOn (fun x => ⟪x, x - f x⟫) (closedBall 0 1) :=
+    continuousOn_id.inner hu
+  have hc : ContinuousOn (fun x : E => ⟪x, x⟫ - (1 : ℝ)) (closedBall 0 1) :=
+    (continuousOn_id.inner continuousOn_id).sub continuousOn_const
+  have hD := (hb.pow 2).sub (ha.mul hc)
+  have hl := (hb.neg.add hD.sqrt).div ha (fun x hx => (rayQuadraticA_pos (hne x hx).symm).ne')
+  exact continuousOn_id.add (hl.smul hu)
+
+/-- There is no continuous retraction of a finite-dimensional ball onto its boundary.
+This derives the obstruction independently from the proved Brouwer theorem. -/
+theorem no_continuous_ball_retraction [FiniteDimensional ℝ E] {r : E → E}
+    (hc : ContinuousOn r (closedBall 0 1))
+    (hs : ∀ x ∈ closedBall (0 : E) 1, ‖r x‖ = 1)
+    (hi : ∀ x : E, ‖x‖ = 1 → r x = x) : False := by
+  obtain ⟨x, hx, hfix⟩ := FixedPoint.brouwer_closedBall hc.neg (fun x hx => by
+    rw [mem_closedBall_zero_iff]
+    change ‖-r x‖ ≤ 1
+    rw [norm_neg, hs x hx])
+  change -r x = x at hfix
+  have hxnorm : ‖x‖ = 1 := by
+    calc
+      ‖x‖ = ‖-r x‖ := congrArg norm hfix.symm
+      _ = 1 := by rw [norm_neg, hs x hx]
+  rw [hi x hxnorm] at hfix
+  have hsmul : (2 : ℝ) • x = 0 := by
+    rw [two_smul]
+    exact neg_eq_iff_add_eq_zero.mp hfix
+  have hxzero : x = 0 := (smul_eq_zero.mp hsmul).resolve_left (by norm_num)
+  rw [hxzero, norm_zero] at hxnorm
+  norm_num at hxnorm
+
+/-- Figure A8.1's construction and contradiction, for the literal two-dimensional disk. -/
+theorem figure_A8_1 {f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+    (hf : ContinuousOn f (closedBall 0 1)) (hm : Set.MapsTo f (closedBall 0 1) (closedBall 0 1)) :
+    ∃ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, f x = x := by
+  by_contra hn
+  push Not at hn
+  apply no_continuous_ball_retraction (ballRayEndpoint_continuous hf hn)
+  · intro x hx
+    exact ballRayEndpoint_norm (mem_closedBall_zero_iff.mp hx) (hn x hx).symm
+  · intro x hx
+    exact ballRayEndpoint_boundary hx
+      (mem_closedBall_zero_iff.mp (hm (mem_closedBall_zero_iff.mpr hx.le)))
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Welfare and coalition blocking in the exchange exercises
+
+Kreps I, Problem 14.1, p. 355. These native definitions specialize the coalition
+and welfare notions used in Chapter 15 to economies without firms. Their logical
+clauses agree with `ParetoEfficient` and `definition_15_7` there; no later chapter
+is imported. Blocking permits weak gains for all members and a strict gain for one.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+variable {H : Type*} [Fintype H] {k : ℕ}
+
+/-- Pareto efficiency among all socially feasible allocations, including disposal. -/
+def ExchangeEfficient (E : Economy H Empty k) (x : H → Fin k → ℝ) : Prop :=
+  SociallyFeasible E x ∧ ∀ y, SociallyFeasible E y →
+    (∀ h, E.utility h (x h) ≤ E.utility h (y h)) →
+      ∀ h, E.utility h (y h) ≤ E.utility h (x h)
+
+/-- A pure-exchange coalition can redistribute its own aggregate endowment. -/
+def ExchangeCoalitionFeasible (E : Economy H Empty k) (S : Finset H)
+    (y : H → Fin k → ℝ) : Prop :=
+  (∀ h ∈ S, y h ∈ E.consumption h) ∧
+    ∀ i, (∑ h ∈ S, y h i) ≤ ∑ h ∈ S, E.endowment h i
+
+/-- The exchange core excludes every weakly improving coalition with a strict gainer. -/
+def ExchangeCore (E : Economy H Empty k) (x : H → Fin k → ℝ) : Prop :=
+  SociallyFeasible E x ∧ ∀ S : Finset H, S.Nonempty → ∀ y,
+    ExchangeCoalitionFeasible E S y → (∀ h ∈ S, E.utility h (x h) ≤ E.utility h (y h)) →
+      ∀ h ∈ S, E.utility h (y h) ≤ E.utility h (x h)
+
+/-- The grand coalition makes every core allocation Pareto efficient. -/
+theorem exchangeCore_efficient {E : Economy H Empty k} {x} (hx : ExchangeCore E x) :
+    ExchangeEfficient E x := by
+  refine ⟨hx.1, fun y hy hw h => ?_⟩
+  obtain ⟨hy, z, hz, hc⟩ := hy
+  exact hx.2 Finset.univ ⟨h, Finset.mem_univ _⟩ y
+    ⟨fun j _ => hy j, by simpa using hc⟩ (fun j _ => hw j) h (Finset.mem_univ _)
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Consumers interested in different goods
+
+Kreps I, Problem 14.1(b), p. 355. Each consumer owns ten units of each good and
+cares only about the good with her own index. The unique efficient and core
+allocation gives each consumer twenty units of her desired good. Equilibrium
+prices are exactly the strictly positive multiples of `(1,1)`.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The literal two-household special-good economy in Problem 14.1(b). -/
+noncomputable def specialGoodsEconomy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun h y => y h
+  endowment := fun _ _ => 10
+  endowment_mem := fun _ _ => by norm_num
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The southeast-corner allocation: all of each good goes to its interested consumer. -/
+def specialGoodsAllocation (h i : Fin 2) : ℝ := if h = i then 20 else 0
+
+/-- Alice's coordinates parameterize the literal twenty-by-twenty Edgeworth box. -/
+def specialGoodsBoxAllocation (q : Fin 2 → ℝ) (h : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 then q else fun i => 20 - q i
+
+/-- Every point of the closed box gives a nonnegative no-waste allocation. -/
+theorem specialGoods_box (q : Fin 2 → ℝ) :
+    SociallyFeasible specialGoodsEconomy (specialGoodsBoxAllocation q) ↔
+      q ∈ Set.Icc 0 (fun _ => 20) := by
+  constructor
+  · intro hx
+    constructor
+    · intro i
+      simpa [specialGoodsEconomy, specialGoodsBoxAllocation] using hx.1 0 i
+    · intro i
+      have hh := hx.1 1 i
+      change 0 ≤ specialGoodsBoxAllocation q 1 i at hh
+      simp only [specialGoodsBoxAllocation, one_ne_zero, ite_false] at hh
+      linarith
+  · intro hq
+    refine ⟨?_, Empty.elim, (fun f => nomatch f), ?_⟩
+    · intro h i
+      change 0 ≤ specialGoodsBoxAllocation q h i
+      fin_cases h
+      · exact hq.1 i
+      · exact sub_nonneg.mpr (hq.2 i)
+    · intro i
+      norm_num [specialGoodsEconomy, specialGoodsBoxAllocation, Fin.sum_univ_two]
+
+/-- In the box Alice has vertical indifference lines and Bob horizontal ones:
+their utilities at Alice's box coordinate `q` are exactly `q₁` and `20-q₂`. -/
+theorem specialGoods_box_utilities (q : Fin 2 → ℝ) :
+    specialGoodsEconomy.utility 0 (specialGoodsBoxAllocation q 0) = q 0 ∧
+      specialGoodsEconomy.utility 1 (specialGoodsBoxAllocation q 1) = 20 - q 1 := by
+  simp [specialGoodsEconomy, specialGoodsBoxAllocation]
+
+/-- The southeast-corner allocation uses precisely the available quantities. -/
+theorem specialGoods_feasible : SociallyFeasible specialGoodsEconomy specialGoodsAllocation := by
+  refine ⟨fun h i => ?_, Empty.elim, (fun f => nomatch f), fun i => ?_⟩
+  · dsimp [specialGoodsEconomy, specialGoodsAllocation]
+    split_ifs <;> norm_num
+  · fin_cases i <;> norm_num [specialGoodsAllocation, specialGoodsEconomy, Fin.sum_univ_two]
+
+/-- No feasible allocation gives any consumer more than twenty of her desired good. -/
+theorem specialGoods_feasible_bound {x : Fin 2 → Fin 2 → ℝ}
+    (hx : SociallyFeasible specialGoodsEconomy x) (h : Fin 2) : x h h ≤ 20 := by
+  obtain ⟨hm, z, hz, hc⟩ := hx
+  have hc' := hc h
+  norm_num [specialGoodsEconomy, Fin.sum_univ_two] at hc'
+  fin_cases h
+  · have hn := hm 1 0
+    change 0 ≤ x 1 0 at hn
+    change x 0 0 + x 1 0 ≤ 20 at hc'
+    change x 0 0 ≤ 20
+    linarith
+  · have hn := hm 0 1
+    change 0 ≤ x 0 1 at hn
+    change x 0 1 + x 1 1 ≤ 20 at hc'
+    change x 1 1 ≤ 20
+    linarith
+
+/-- If both consumers attain twenty, feasibility fixes every coordinate of the allocation. -/
+theorem specialGoods_allocation_of_diagonal {x : Fin 2 → Fin 2 → ℝ}
+    (hx : SociallyFeasible specialGoodsEconomy x) (hd : ∀ h, x h h = 20) :
+    x = specialGoodsAllocation := by
+  obtain ⟨hm, z, hz, hc⟩ := hx
+  have h0 := hc 0
+  have h1 := hc 1
+  simp [specialGoodsEconomy, Fin.sum_univ_two] at h0 h1
+  have hn01 : 0 ≤ x 0 1 := hm 0 1
+  have hn10 : 0 ≤ x 1 0 := hm 1 0
+  have hd0 := hd 0
+  have hd1 := hd 1
+  funext h i
+  fin_cases h <;> fin_cases i <;> simp only [specialGoodsAllocation, ite_true, ite_false,
+    Fin.zero_eta, Fin.mk_one, Fin.isValue, zero_ne_one, one_ne_zero] <;> linarith
+
+/-- The entire Pareto-efficient set in the pathological Edgeworth box is one corner. -/
+theorem specialGoods_efficient_iff (x : Fin 2 → Fin 2 → ℝ) :
+    ExchangeEfficient specialGoodsEconomy x ↔ x = specialGoodsAllocation := by
+  constructor
+  · intro hx
+    apply specialGoods_allocation_of_diagonal hx.1
+    intro h
+    apply le_antisymm (specialGoods_feasible_bound hx.1 h)
+    have hh := hx.2 specialGoodsAllocation specialGoods_feasible
+      (fun j => by simpa [specialGoodsEconomy, specialGoodsAllocation] using
+        specialGoods_feasible_bound hx.1 j) h
+    simpa [specialGoodsEconomy, specialGoodsAllocation] using hh
+  · rintro rfl
+    refine ⟨specialGoods_feasible, fun y hy _ h => ?_⟩
+    simpa [specialGoodsEconomy, specialGoodsAllocation] using specialGoods_feasible_bound hy h
+
+/-- A coalition cannot allocate more than twenty units of any good to one member. -/
+theorem specialGoods_coalition_bound {S : Finset (Fin 2)} {y : Fin 2 → Fin 2 → ℝ}
+    (hy : ExchangeCoalitionFeasible specialGoodsEconomy S y) {h : Fin 2} (hh : h ∈ S) :
+    y h h ≤ 20 := by
+  have hs : y h h ≤ ∑ j ∈ S, y j h :=
+    Finset.single_le_sum (fun j hj => hy.1 j hj h) hh
+  have hc := hy.2 h
+  have hcard : S.card ≤ 2 := by
+    simpa using Finset.card_le_card (Finset.subset_univ S)
+  have hsum : (∑ j ∈ S, specialGoodsEconomy.endowment j h) ≤ 20 := by
+    simp only [specialGoodsEconomy, Finset.sum_const, nsmul_eq_mul]
+    have hn : (S.card : ℝ) ≤ 2 := by exact_mod_cast hcard
+    nlinarith
+  exact hs.trans (hc.trans hsum)
+
+/-- The complete core answer to Problem 14.1(b), without a no-disposal restriction. -/
+theorem problem_14_1b_core (x : Fin 2 → Fin 2 → ℝ) :
+    ExchangeCore specialGoodsEconomy x ↔ x = specialGoodsAllocation := by
+  constructor
+  · intro hx
+    exact (specialGoods_efficient_iff x).mp (exchangeCore_efficient hx)
+  · rintro rfl
+    refine ⟨specialGoods_feasible, fun S _ y hy _ h hh => ?_⟩
+    simpa [specialGoodsEconomy, specialGoodsAllocation] using specialGoods_coalition_bound hy hh
+
+/-- Each household strictly desires its indexed good on the full nonnegative orthant. -/
+theorem specialGoods_desirable (h : Fin 2) :
+    StrictlyDesirableGood (specialGoodsEconomy.consumption h)
+      (specialGoodsEconomy.utility h) h := by
+  intro y hy t ht
+  constructor
+  · intro j
+    change 0 ≤ y j + t * (Pi.single h (1 : ℝ) : Fin 2 → ℝ) j
+    exact add_nonneg (hy j) (mul_nonneg ht.le (by by_cases hj : j = h <;> simp [hj]))
+  · simpa [specialGoodsEconomy] using lt_add_of_pos_right (y h) ht
+
+/-- The literal economy's equilibrium prices are strictly positive in both goods. -/
+theorem specialGoods_prices_positive {p x z}
+    (he : WalrasianEquilibrium specialGoodsEconomy p x z) : ∀ i, 0 < p i :=
+  fun i => proposition_14_5_part1 he (specialGoods_desirable i)
+
+/-- At an equilibrium each consumer spends all wealth on her one desired good. -/
+theorem specialGoods_demand_value {p x z}
+    (he : WalrasianEquilibrium specialGoodsEconomy p x z) (h : Fin 2) :
+    p h * x h h = 10 * (p 0 + p 1) := by
+  have hp := specialGoods_prices_positive he
+  let w := 10 * (p 0 + p 1)
+  have hw : 0 < w := mul_pos (by norm_num) (add_pos (hp 0) (hp 1))
+  let y : Fin 2 → ℝ := Pi.single h (w / p h)
+  have hy : y ∈ specialGoodsEconomy.consumption h := by
+    intro i
+    dsimp [y]
+    by_cases hi : i = h
+    · subst i; simpa using (div_pos hw (hp h)).le
+    · simp [hi]
+  have hwealth : wealth specialGoodsEconomy p z h = w := by
+    simp [wealth, specialGoodsEconomy, dotProduct, Fin.sum_univ_two, w]
+    ring
+  have hb : p ⬝ᵥ y ≤ wealth specialGoodsEconomy p z h := by
+    rw [hwealth]
+    dsimp [y]
+    rw [dotProduct_single, mul_div_cancel₀ _ (hp h).ne']
+  have ho := he.consumer_optimal h y hy hb
+  change y h ≤ x h h at ho
+  simp only [y, Pi.single_eq_same] at ho
+  have hlow : w ≤ p h * x h h := by
+    have hh := (div_le_iff₀ (hp h)).mp ho
+    nlinarith
+  have hbudget := he.budget h
+  rw [hwealth] at hbudget
+  have hupper : p h * x h h ≤ p ⬝ᵥ x h :=
+    Finset.single_le_sum (fun i _ => mul_nonneg (hp i).le (he.consumption_mem h i))
+      (Finset.mem_univ h)
+  exact le_antisymm (hupper.trans hbudget) hlow
+
+/-- Market clearing forces the two prices to coincide. -/
+theorem specialGoods_prices_equal {p x z}
+    (he : WalrasianEquilibrium specialGoodsEconomy p x z) : p 0 = p 1 := by
+  have hp := specialGoods_prices_positive he
+  have h0 := specialGoods_demand_value he 0
+  have h1 := specialGoods_demand_value he 1
+  have hb0 := specialGoods_feasible_bound he.sociallyFeasible 0
+  have hb1 := specialGoods_feasible_bound he.sociallyFeasible 1
+  have hm0 := mul_le_mul_of_nonneg_left hb0 (hp 0).le
+  have hm1 := mul_le_mul_of_nonneg_left hb1 (hp 1).le
+  linarith
+
+/-- Every equilibrium allocation is the southeast corner. -/
+theorem specialGoods_equilibrium_allocation {p x z}
+    (he : WalrasianEquilibrium specialGoodsEconomy p x z) : x = specialGoodsAllocation := by
+  have hp := specialGoods_prices_positive he
+  have heq := specialGoods_prices_equal he
+  apply specialGoods_allocation_of_diagonal he.sociallyFeasible
+  intro h
+  have hd := specialGoods_demand_value he h
+  have hc : p 0 = p h := by fin_cases h <;> simp [heq]
+  rw [← heq, hc] at hd
+  have hh : p h * x h h = p h * 20 := by linarith
+  exact (mul_left_cancel₀ (hp h).ne' hh)
+
+/-- The complete equilibrium characterization for the literal special-good economy. -/
+theorem problem_14_1b_equilibrium (p : Fin 2 → ℝ) (x : Fin 2 → Fin 2 → ℝ)
+    (z : Empty → Fin 2 → ℝ) :
+    WalrasianEquilibrium specialGoodsEconomy p x z ↔
+      0 < p 0 ∧ p 1 = p 0 ∧ x = specialGoodsAllocation := by
+  constructor
+  · intro he
+    exact ⟨specialGoods_prices_positive he 0, (specialGoods_prices_equal he).symm,
+      specialGoods_equilibrium_allocation he⟩
+  · rintro ⟨hp, heq, rfl⟩
+    refine ⟨specialGoods_feasible.1, ?_, ?_, (fun f => nomatch f),
+      (fun f => nomatch f), ?_⟩
+    · intro h
+      fin_cases h <;> simp [wealth, specialGoodsEconomy, specialGoodsAllocation,
+        dotProduct, Fin.sum_univ_two, heq] <;> linarith
+    · intro h y hy hb
+      change y h ≤ specialGoodsAllocation h h
+      simp only [specialGoodsAllocation, ite_true]
+      have hbudget : p 0 * (y 0 + y 1) ≤ 20 * p 0 := by
+        simp only [wealth, specialGoodsEconomy, dotProduct, Fin.sum_univ_two] at hb
+        simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero, heq] at hb
+        nlinarith
+      have hsum : y 0 + y 1 ≤ 20 := by nlinarith
+      have hn0 : 0 ≤ y 0 := hy 0
+      have hn1 : 0 ≤ y 1 := hy 1
+      fin_cases h
+      · change y 0 ≤ 20
+        linarith
+      · change y 1 ≤ 20
+        linarith
+    · intro i
+      fin_cases i <;> norm_num [specialGoodsAllocation, specialGoodsEconomy, Fin.sum_univ_two]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Logarithmic demands for the literal exchange exercises
+
+Kreps I, Problem 14.2, p. 355. Logarithms are evaluated on the strictly positive
+consumption domain. The elementary tangent inequalities adapt the four lemmas in
+Chapter 15's `LogSupport.lean`, revision `6bc0e45b7758f02d56449ad9ebf6c6b8572b4ddd`.
+The expenditure-share calculation agrees with Chapter 3's positive logarithmic
+demand formula; here it is expressed in the ambient coordinates of `Economy`.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+variable {k : ℕ}
+
+/-- The domain of the ordinary unshifted logarithmic utility in the exercise. -/
+def positiveLogDomain (k : ℕ) : Set (Fin k → ℝ) := {x | ∀ i, 0 < x i}
+
+/-- A weighted sum of ordinary logarithms, restricted to `positiveLogDomain`. -/
+noncomputable def logExchangeUtility (a x : Fin k → ℝ) : ℝ :=
+  ∑ i, a i * Real.log (x i)
+
+/-- A positive logarithm lies below its tangent line. -/
+theorem logExchange_tangent {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    Real.log b - Real.log a ≤ (b - a) / a := by
+  have hh := Real.log_le_sub_one_of_pos (div_pos hb ha)
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- The logarithmic tangent bound is strict away from its contact point. -/
+theorem logExchange_tangent_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : b ≠ a) :
+    Real.log b - Real.log a < (b - a) / a := by
+  have hdiv : b / a ≠ 1 := fun he => hne ((div_eq_one_iff_eq ha.ne').mp he)
+  have hh := Real.log_lt_sub_one_of_pos (div_pos hb ha) hdiv
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- Weighted supporting inequalities prove global logarithmic optimality. -/
+theorem logExchange_support {a x y : Fin k → ℝ} (ha : ∀ i, 0 < a i)
+    (hx : x ∈ positiveLogDomain k) (hy : y ∈ positiveLogDomain k)
+    (hb : ∑ i, (a i / x i) * (y i - x i) ≤ 0) :
+    logExchangeUtility a y ≤ logExchangeUtility a x := by
+  have hh : ∑ i, a i * (Real.log (y i) - Real.log (x i)) ≤
+      ∑ i, (a i / x i) * (y i - x i) := by
+    apply Finset.sum_le_sum
+    intro i _
+    convert mul_le_mul_of_nonneg_left (logExchange_tangent (hx i) (hy i)) (ha i).le using 1
+    ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hh hb
+  exact hh.trans hb |> sub_nonpos.mp
+
+/-- The support is strict whenever a positive-weight coordinate differs. -/
+theorem logExchange_support_strict {a x y : Fin k → ℝ} (ha : ∀ i, 0 < a i)
+    (hx : x ∈ positiveLogDomain k) (hy : y ∈ positiveLogDomain k)
+    (hb : ∑ i, (a i / x i) * (y i - x i) ≤ 0) (hne : y ≠ x) :
+    logExchangeUtility a y < logExchangeUtility a x := by
+  obtain ⟨j, hj⟩ : ∃ j, y j ≠ x j := Function.ne_iff.mp hne
+  have hh : ∑ i, a i * (Real.log (y i) - Real.log (x i)) <
+      ∑ i, (a i / x i) * (y i - x i) := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      convert mul_le_mul_of_nonneg_left (logExchange_tangent (hx i) (hy i)) (ha i).le using 1
+      ring
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      convert mul_lt_mul_of_pos_left (logExchange_tangent_strict (hx j) (hy j) hj)
+        (ha j) using 1
+      ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hh hb
+  exact sub_neg.mp (hh.trans_le hb)
+
+/-- Raising any positive-weight good raises logarithmic utility. -/
+theorem logExchange_desirable {a : Fin k → ℝ} (ha : ∀ i, 0 < a i) (j : Fin k) :
+    StrictlyDesirableGood (positiveLogDomain k) (logExchangeUtility a) j := by
+  intro y hy t ht
+  refine ⟨?_, ?_⟩
+  · intro i
+    change 0 < y i + t * (Pi.single j (1 : ℝ) : Fin k → ℝ) i
+    exact add_pos_of_pos_of_nonneg (hy i)
+      (mul_nonneg ht.le (by by_cases hi : i = j <;> simp [hi]))
+  · apply Finset.sum_lt_sum
+    · intro i _
+      by_cases hi : i = j
+      · subst i
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]
+        exact mul_le_mul_of_nonneg_left
+          (Real.log_le_log (hy j) (le_add_of_nonneg_right ht.le)) (ha j).le
+      · simp [hi]
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]
+      exact mul_lt_mul_of_pos_left (Real.log_lt_log (hy j) (lt_add_of_pos_right _ ht)) (ha j)
+
+/-- The normalized expenditure-share bundle. -/
+noncomputable def logShareBundle (a p : Fin k → ℝ) (w : ℝ) : Fin k → ℝ :=
+  fun i => a i * w / p i
+
+/-- Positive weights, wealth and prices put the share bundle in the logarithmic domain. -/
+theorem logShareBundle_positive {a p : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w) :
+    logShareBundle a p w ∈ positiveLogDomain k :=
+  fun i => div_pos (mul_pos (ha i) hw) (hp i)
+
+/-- Each coordinate receives exactly its utility weight's share of wealth. -/
+theorem logShareBundle_value {a p : Fin k → ℝ} {w : ℝ} (hp : ∀ i, 0 < p i) (i : Fin k) :
+    p i * logShareBundle a p w i = a i * w := by
+  exact mul_div_cancel₀ _ (hp i).ne'
+
+/-- Weights summing to one make the share bundle exhaust wealth. -/
+theorem logShareBundle_budget {a p : Fin k → ℝ} {w : ℝ}
+    (hp : ∀ i, 0 < p i) (hs : ∑ i, a i = 1) : p ⬝ᵥ logShareBundle a p w = w := by
+  simp only [dotProduct, logShareBundle_value hp, ← Finset.sum_mul, hs, one_mul]
+
+/-- The gradient at the share bundle is price divided by wealth. -/
+theorem logShareBundle_gradient {a p : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w) (i : Fin k) :
+    a i / logShareBundle a p w i = p i / w := by
+  dsimp [logShareBundle]
+  field_simp [(ha i).ne', (hp i).ne', hw.ne']
+
+/-- Any affordable positive bundle lies below the share bundle's supporting hyperplane. -/
+theorem logShareBundle_support {a p y : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hb : p ⬝ᵥ y ≤ w) :
+    ∑ i, (a i / logShareBundle a p w i) * (y i - logShareBundle a p w i) ≤ 0 := by
+  simp only [logShareBundle_gradient ha hp hw]
+  have he : (∑ i, (p i / w) * (y i - logShareBundle a p w i)) =
+      (p ⬝ᵥ y - p ⬝ᵥ logShareBundle a p w) / w := by
+    simp only [dotProduct, ← Finset.sum_sub_distrib, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [he, logShareBundle_budget hp hs]
+  exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hb) hw.le
+
+/-- The share bundle maximizes utility over the complete positive budget. -/
+theorem logShareBundle_optimal {a p y : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hy : y ∈ positiveLogDomain k) (hb : p ⬝ᵥ y ≤ w) :
+    logExchangeUtility a y ≤ logExchangeUtility a (logShareBundle a p w) :=
+  logExchange_support ha (logShareBundle_positive ha hp hw) hy
+    (logShareBundle_support ha hp hw hs hb)
+
+/-- Every global optimizer is the explicit share bundle; no first-order condition is assumed. -/
+theorem logShareBundle_unique {a p x : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hx : x ∈ positiveLogDomain k) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y ∈ positiveLogDomain k, p ⬝ᵥ y ≤ w →
+      logExchangeUtility a y ≤ logExchangeUtility a x) : x = logShareBundle a p w := by
+  by_contra hn
+  have hstrict := logExchange_support_strict ha (logShareBundle_positive ha hp hw) hx
+    (logShareBundle_support ha hp hw hs hb) hn
+  exact not_lt_of_ge
+    (ho _ (logShareBundle_positive ha hp hw) (logShareBundle_budget hp hs).le) hstrict
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Alice and Bob's logarithmic exchange economy
+
+Kreps I, Problem 14.2, p. 355. Alice's weights are `(0.4,0.6)` and Bob's are
+`(0.5,0.5)`, with endowments `(10,10)` and `(5,10)`. The full equilibrium set,
+including the positive price scale, is derived from primitive consumer optimality.
+Ordinary logarithms are used only on their strictly positive consumption domain,
+as in Chapter 3's positive logarithmic demand problem.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The literal utility coefficients, represented by exact rational real numbers. -/
+noncomputable def aliceBobWeights (h : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 then ![2 / 5, 3 / 5] else ![1 / 2, 1 / 2]
+
+/-- The unequal endowments specified in Problem 14.2. -/
+def aliceBobEndowment (h : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 then ![10, 10] else ![5, 10]
+
+/-- Both logarithmic utility weights are positive. -/
+theorem aliceBobWeights_positive (h i : Fin 2) : 0 < aliceBobWeights h i := by
+  fin_cases h <;> fin_cases i <;> norm_num [aliceBobWeights]
+
+/-- Each consumer's utility weights sum to one. -/
+theorem aliceBobWeights_sum (h : Fin 2) : ∑ i, aliceBobWeights h i = 1 := by
+  fin_cases h <;> norm_num [aliceBobWeights, Fin.sum_univ_two]
+
+/-- The literal exchange economy with the true domain of its ordinary logarithms. -/
+noncomputable def aliceBobEconomy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => positiveLogDomain 2
+  utility := fun h => logExchangeUtility (aliceBobWeights h)
+  endowment := aliceBobEndowment
+  endowment_mem := by
+    intro h i
+    fin_cases h <;> fin_cases i <;> norm_num [aliceBobEndowment]
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The unique equilibrium consumption allocation. -/
+noncomputable def aliceBobAllocation (h : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 then ![70 / 9, 210 / 17] else ![65 / 9, 130 / 17]
+
+/-- Logarithmic monotonicity forces every equilibrium price to be strictly positive. -/
+theorem aliceBob_prices_positive {p x z}
+    (he : WalrasianEquilibrium aliceBobEconomy p x z) : ∀ i, 0 < p i := by
+  intro i
+  exact proposition_14_5_part1 he (h := 0)
+    (logExchange_desirable (aliceBobWeights_positive 0) i)
+
+/-- Positive prices give strictly positive wealth to both endowed consumers. -/
+theorem aliceBob_wealth_positive {p : Fin 2 → ℝ} (hp : ∀ i, 0 < p i)
+    (z : Empty → Fin 2 → ℝ) (h : Fin 2) : 0 < wealth aliceBobEconomy p z h := by
+  have hp0 := hp 0
+  have hp1 := hp 1
+  fin_cases h <;> norm_num [wealth, aliceBobEconomy, aliceBobEndowment, dotProduct,
+    Fin.sum_univ_two] <;> positivity
+
+/-- Equilibrium optimality implies the full expenditure-share demand formula. -/
+theorem aliceBob_equilibrium_demand {p x z}
+    (he : WalrasianEquilibrium aliceBobEconomy p x z) (h : Fin 2) :
+    x h = logShareBundle (aliceBobWeights h) p (wealth aliceBobEconomy p z h) :=
+  logShareBundle_unique (aliceBobWeights_positive h) (aliceBob_prices_positive he)
+    (aliceBob_wealth_positive (aliceBob_prices_positive he) z h)
+    (aliceBobWeights_sum h) (he.consumption_mem h) (he.budget h) (he.consumer_optimal h)
+
+/-- The four equilibrium expenditure equations, prior to imposing market clearing. -/
+theorem aliceBob_equilibrium_values {p x z}
+    (he : WalrasianEquilibrium aliceBobEconomy p x z) (h i : Fin 2) :
+    p i * x h i = aliceBobWeights h i * wealth aliceBobEconomy p z h := by
+  rw [aliceBob_equilibrium_demand he h]
+  exact logShareBundle_value (aliceBob_prices_positive he) i
+
+/-- Both market inequalities force the unique relative price, `p₁/p₂ = 18/17`. -/
+theorem aliceBob_equilibrium_price_ratio {p x z}
+    (he : WalrasianEquilibrium aliceBobEconomy p x z) : 17 * p 0 = 18 * p 1 := by
+  have hp := aliceBob_prices_positive he
+  have h00 := aliceBob_equilibrium_values he 0 0
+  have h10 := aliceBob_equilibrium_values he 1 0
+  have h01 := aliceBob_equilibrium_values he 0 1
+  have h11 := aliceBob_equilibrium_values he 1 1
+  norm_num [aliceBobWeights, wealth, aliceBobEconomy, aliceBobEndowment,
+    dotProduct, Fin.sum_univ_two] at h00 h10 h01 h11
+  have hc0 : x 0 0 + x 1 0 ≤ 15 := by
+    have hh := he.clearing 0
+    norm_num [aliceBobEconomy, aliceBobEndowment, Fin.sum_univ_two] at hh
+    exact hh
+  have hc1 : x 0 1 + x 1 1 ≤ 20 := by
+    have hh := he.clearing 1
+    norm_num [aliceBobEconomy, aliceBobEndowment, Fin.sum_univ_two] at hh
+    exact hh
+  have hm0 := mul_le_mul_of_nonneg_left hc0 (hp 0).le
+  have hm1 := mul_le_mul_of_nonneg_left hc1 (hp 1).le
+  nlinarith
+
+/-- The equilibrium allocation is fixed, independently of the positive price scale. -/
+theorem aliceBob_equilibrium_allocation {p x z}
+    (he : WalrasianEquilibrium aliceBobEconomy p x z) : x = aliceBobAllocation := by
+  have hp := aliceBob_prices_positive he
+  have hr := aliceBob_equilibrium_price_ratio he
+  funext h i
+  have hv := aliceBob_equilibrium_values he h i
+  apply mul_left_cancel₀ (hp i).ne'
+  fin_cases h <;> fin_cases i <;>
+    norm_num [aliceBobWeights, wealth, aliceBobEconomy, aliceBobEndowment,
+      dotProduct, Fin.sum_univ_two] at hv
+  · change p 0 * x 0 0 = p 0 * (70 / 9)
+    nlinarith
+  · change p 1 * x 0 1 = p 1 * (210 / 17)
+    nlinarith
+  · change p 0 * x 1 0 = p 0 * (65 / 9)
+    nlinarith
+  · change p 1 * x 1 1 = p 1 * (130 / 17)
+    nlinarith
+
+/-- At the representative prices `(18,17)`, the explicit allocation is equilibrium. -/
+theorem aliceBob_representative_equilibrium (z : Empty → Fin 2 → ℝ) :
+    WalrasianEquilibrium aliceBobEconomy ![18, 17] aliceBobAllocation z := by
+  have hp : ∀ i : Fin 2, 0 < (![18, 17] : Fin 2 → ℝ) i := by
+    intro i; fin_cases i <;> norm_num
+  have hd (h : Fin 2) : aliceBobAllocation h =
+      logShareBundle (aliceBobWeights h) ![18, 17] (wealth aliceBobEconomy ![18, 17] z h) := by
+    funext i
+    fin_cases h <;> fin_cases i <;> norm_num [aliceBobAllocation, aliceBobWeights,
+      logShareBundle, wealth, aliceBobEconomy, aliceBobEndowment, dotProduct, Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_, (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro h
+    rw [hd h]
+    exact logShareBundle_positive (aliceBobWeights_positive h) hp
+      (aliceBob_wealth_positive hp z h)
+  · intro h
+    rw [hd h]
+    exact (logShareBundle_budget hp (aliceBobWeights_sum h)).le
+  · intro h y hy hb
+    change logExchangeUtility (aliceBobWeights h) y ≤
+      logExchangeUtility (aliceBobWeights h) (aliceBobAllocation h)
+    rw [hd h]
+    exact logShareBundle_optimal (aliceBobWeights_positive h) hp
+      (aliceBob_wealth_positive hp z h) (aliceBobWeights_sum h) hy hb
+  · intro i
+    fin_cases i <;> norm_num [aliceBobAllocation, aliceBobEconomy, aliceBobEndowment,
+      Fin.sum_univ_two]
+
+/-- **Problem 14.2:** every equilibrium, and every positive price rescaling of the solution. -/
+theorem problem_14_2 (p : Fin 2 → ℝ) (x : Fin 2 → Fin 2 → ℝ) (z : Empty → Fin 2 → ℝ) :
+    WalrasianEquilibrium aliceBobEconomy p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = ![18 * t, 17 * t] ∧ x = aliceBobAllocation := by
+  constructor
+  · intro he
+    refine ⟨p 0 / 18, div_pos (aliceBob_prices_positive he 0) (by norm_num), ?_,
+      aliceBob_equilibrium_allocation he⟩
+    have hr := aliceBob_equilibrium_price_ratio he
+    funext i
+    fin_cases i
+    · change p 0 = 18 * (p 0 / 18)
+      ring
+    · change p 1 = 17 * (p 0 / 18)
+      linarith
+  · rintro ⟨t, ht, rfl, rfl⟩
+    have he := proposition_14_4a (aliceBob_representative_equilibrium z) ht
+    convert he using 1
+    funext i
+    fin_cases i <;> simp <;> ring
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -4801,3 +5984,112 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.reciprocalTechnology_no_resource_bound
 #print axioms Kreps.GeneralEquilibrium.perpetualMotion_11_tenths
 #print axioms Kreps.GeneralEquilibrium.perpetualMotion_one_for_one
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.mk
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lower
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.upper
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lower_zero
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.upper_zero
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lower_strictMono
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.upper_strictAnti
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lower_lt
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lt_upper
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lower_tendsto
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.upper_tendsto
+#print axioms Kreps.GeneralEquilibrium.rationalBracketing_exists
+#print axioms Kreps.GeneralEquilibrium.RationalUnitInterval
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.mem_interval
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.exists_lower_above
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.exists_upper_below
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextLower
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextUpper
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.lt_nextLower
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextUpper_lt
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextLower_bracket
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextUpper_bracket
+#print axioms Kreps.GeneralEquilibrium.irrational_above_of_not_below
+#print axioms Kreps.GeneralEquilibrium.irrationalStep
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextLower_mono
+#print axioms Kreps.GeneralEquilibrium.RationalBracketing.nextUpper_mono
+#print axioms Kreps.GeneralEquilibrium.irrationalStep_monotone
+#print axioms Kreps.GeneralEquilibrium.irrationalStep_no_fixedPoint
+#print axioms Kreps.GeneralEquilibrium.strictIrrationalStep
+#print axioms Kreps.GeneralEquilibrium.strictIrrationalStep_strictMono
+#print axioms Kreps.GeneralEquilibrium.strictIrrationalStep_no_fixedPoint
+#print axioms Kreps.GeneralEquilibrium.rationalIntervalCut
+#print axioms Kreps.GeneralEquilibrium.rationalIntervalCut_nonempty
+#print axioms Kreps.GeneralEquilibrium.rationalIntervalCut_no_lub
+#print axioms Kreps.GeneralEquilibrium.pi_quarter_properties
+#print axioms Kreps.GeneralEquilibrium.piQuarterBracketing
+#print axioms Kreps.GeneralEquilibrium.piQuarterStep
+#print axioms Kreps.GeneralEquilibrium.piQuarterStep_properties
+#print axioms Kreps.GeneralEquilibrium.piQuarterCut_no_supremum
+#print axioms Kreps.GeneralEquilibrium.piQuarter_strict_modification
+#print axioms Kreps.GeneralEquilibrium.brouwer_from_singleton_kakutani
+#print axioms Kreps.GeneralEquilibrium.brouwer_subtype_from_kakutani
+#print axioms Kreps.GeneralEquilibrium.rayQuadraticA
+#print axioms Kreps.GeneralEquilibrium.rayQuadraticB
+#print axioms Kreps.GeneralEquilibrium.rayQuadraticC
+#print axioms Kreps.GeneralEquilibrium.rayDiscriminant
+#print axioms Kreps.GeneralEquilibrium.rayExtensionParameter
+#print axioms Kreps.GeneralEquilibrium.ballRayEndpoint
+#print axioms Kreps.GeneralEquilibrium.rayQuadraticA_pos
+#print axioms Kreps.GeneralEquilibrium.rayQuadratic_identity
+#print axioms Kreps.GeneralEquilibrium.rayDiscriminant_bounds
+#print axioms Kreps.GeneralEquilibrium.rayExtensionParameter_nonneg
+#print axioms Kreps.GeneralEquilibrium.ballRayEndpoint_on_ray
+#print axioms Kreps.GeneralEquilibrium.ballRayEndpoint_norm
+#print axioms Kreps.GeneralEquilibrium.ballRayEndpoint_boundary
+#print axioms Kreps.GeneralEquilibrium.ballRayEndpoint_continuous
+#print axioms Kreps.GeneralEquilibrium.no_continuous_ball_retraction
+#print axioms Kreps.GeneralEquilibrium.figure_A8_1
+#print axioms Kreps.GeneralEquilibrium.ExchangeEfficient
+#print axioms Kreps.GeneralEquilibrium.ExchangeCoalitionFeasible
+#print axioms Kreps.GeneralEquilibrium.ExchangeCore
+#print axioms Kreps.GeneralEquilibrium.exchangeCore_efficient
+#print axioms Kreps.GeneralEquilibrium.specialGoodsEconomy
+#print axioms Kreps.GeneralEquilibrium.specialGoodsAllocation
+#print axioms Kreps.GeneralEquilibrium.specialGoodsBoxAllocation
+#print axioms Kreps.GeneralEquilibrium.specialGoods_box
+#print axioms Kreps.GeneralEquilibrium.specialGoods_box_utilities
+#print axioms Kreps.GeneralEquilibrium.specialGoods_feasible
+#print axioms Kreps.GeneralEquilibrium.specialGoods_feasible_bound
+#print axioms Kreps.GeneralEquilibrium.specialGoods_allocation_of_diagonal
+#print axioms Kreps.GeneralEquilibrium.specialGoods_efficient_iff
+#print axioms Kreps.GeneralEquilibrium.specialGoods_coalition_bound
+#print axioms Kreps.GeneralEquilibrium.problem_14_1b_core
+#print axioms Kreps.GeneralEquilibrium.specialGoods_desirable
+#print axioms Kreps.GeneralEquilibrium.specialGoods_prices_positive
+#print axioms Kreps.GeneralEquilibrium.specialGoods_demand_value
+#print axioms Kreps.GeneralEquilibrium.specialGoods_prices_equal
+#print axioms Kreps.GeneralEquilibrium.specialGoods_equilibrium_allocation
+#print axioms Kreps.GeneralEquilibrium.problem_14_1b_equilibrium
+#print axioms Kreps.GeneralEquilibrium.positiveLogDomain
+#print axioms Kreps.GeneralEquilibrium.logExchangeUtility
+#print axioms Kreps.GeneralEquilibrium.logExchange_tangent
+#print axioms Kreps.GeneralEquilibrium.logExchange_tangent_strict
+#print axioms Kreps.GeneralEquilibrium.logExchange_support
+#print axioms Kreps.GeneralEquilibrium.logExchange_support_strict
+#print axioms Kreps.GeneralEquilibrium.logExchange_desirable
+#print axioms Kreps.GeneralEquilibrium.logShareBundle
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_positive
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_value
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_budget
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_gradient
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_support
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_optimal
+#print axioms Kreps.GeneralEquilibrium.logShareBundle_unique
+#print axioms Kreps.GeneralEquilibrium.aliceBobWeights
+#print axioms Kreps.GeneralEquilibrium.aliceBobEndowment
+#print axioms Kreps.GeneralEquilibrium.aliceBobWeights_positive
+#print axioms Kreps.GeneralEquilibrium.aliceBobWeights_sum
+#print axioms Kreps.GeneralEquilibrium.aliceBobEconomy
+#print axioms Kreps.GeneralEquilibrium.aliceBobAllocation
+#print axioms Kreps.GeneralEquilibrium.aliceBob_prices_positive
+#print axioms Kreps.GeneralEquilibrium.aliceBob_wealth_positive
+#print axioms Kreps.GeneralEquilibrium.aliceBob_equilibrium_demand
+#print axioms Kreps.GeneralEquilibrium.aliceBob_equilibrium_values
+#print axioms Kreps.GeneralEquilibrium.aliceBob_equilibrium_price_ratio
+#print axioms Kreps.GeneralEquilibrium.aliceBob_equilibrium_allocation
+#print axioms Kreps.GeneralEquilibrium.aliceBob_representative_equilibrium
+#print axioms Kreps.GeneralEquilibrium.problem_14_2

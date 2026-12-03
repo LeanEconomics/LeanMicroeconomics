@@ -613,4 +613,27 @@ theorem original_firm_profit_change_is_surplus {k : ℕ} {Y : Set (Fin k → ℝ
         CompetitiveFirms.profit Y (ProducerConsumerSurplus.PriceLine p i a) :=
   (ProducerConsumerSurplus.corollary_12_4 ⟨hc, hn, hr⟩ hp i ha hb s hs).2
 
+/-- Chapter 14's exchange core uses precisely the coalition blocking convention of Chapter 15. -/
+theorem exchange_core_agrees {H : Type*} [Fintype H] {k : ℕ}
+    (E : GeneralEquilibrium.Economy H Empty k) (x : H → Fin k → ℝ) :
+    GeneralEquilibrium.ExchangeCore E x ↔
+      EfficiencyAndCore.ExchangeCore (welfareEconomy E) x := by
+  rw [EfficiencyAndCore.definition_15_7]
+  rfl
+
+/-- Chapter 14's exchange efficiency agrees with the general Chapter 15 welfare definition. -/
+theorem exchange_efficiency_agrees {H : Type*} [Fintype H] {k : ℕ}
+    (E : GeneralEquilibrium.Economy H Empty k) (x : H → Fin k → ℝ) :
+    GeneralEquilibrium.ExchangeEfficient E x ↔
+      EfficiencyAndCore.ParetoEfficient (welfareEconomy E) x := by
+  constructor
+  · intro hx
+    refine ⟨hx.1, fun y hy hd => ?_⟩
+    obtain ⟨h, hh⟩ := hd.2
+    exact (not_lt_of_ge (hx.2 y hy hd.1 h)) hh
+  · intro hx
+    refine ⟨hx.1, fun y hy hw h => ?_⟩
+    by_contra hn
+    exact hx.2 y hy ⟨hw, h, lt_of_not_ge hn⟩
+
 end Kreps.Compatibility

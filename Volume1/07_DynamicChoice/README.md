@@ -10,17 +10,17 @@ It also develops nonnegative discrete Bellman theory, positive-reward convergenc
 signed quasi-integrable convergence on general measurable path spaces. Bounded-discounted
 optimal values and upper/lower history envelopes have uniform convergence proofs.
 The new path-law construction works on arbitrary measurable coordinate spaces and proves
-the signed tower law. A6.7 and A6.8 strategy verification are proved for a common countable
-history-type interface; its adapter from varying partial-history spaces remains pending.
+the signed tower law. A6.7 and A6.8 strategy verification use date-indexed countable partial-history spaces.
+`TrajectoryOptimality` connects these results directly to the constructed path laws.
 The [source map](docs/source-map.md) records the additional additive representation in
 Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 304 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 277 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 313 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 286 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 450 named declarations across 32 modules.
+compilation and the transitive-axiom audit of all 461 named declarations across 33 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -54,9 +54,10 @@ The generated verification record identifies the checked source snapshot.
 | [DelayedLoss](DynamicChoice/DelayedLoss.lean) | 8 | Literal delayed-loss counterexample to interchanging horizon limits and optimization. |
 | [OneSidedConvergence](DynamicChoice/OneSidedConvergence.lean) | 11 | Signed monotone and antitone convergence with one finite uniform bound, expectation order and infinite constants. |
 | [NegativeEnvelopes](DynamicChoice/NegativeEnvelopes.lean) | 2 | Negative-reward upper convergence, including utility equal to minus infinity. |
-| [ConditionalPaths](DynamicChoice/ConditionalPaths.lean) | 10 | General Ionescu–Tulcea conditional path laws, finite marginals, uniqueness, consistency and signed tower laws. |
-| [SignedOptimality](DynamicChoice/SignedOptimality.lean) | 11 | One-step conservation and no-improvement imply their finite iterations; A6.7 verification on common countable history spaces. |
+| [ConditionalPaths](DynamicChoice/ConditionalPaths.lean) | 11 | General Ionescu–Tulcea conditional path laws, finite marginals, uniqueness, consistency and signed tower laws. |
+| [SignedOptimality](DynamicChoice/SignedOptimality.lean) | 14 | Signed value recursion, optimality implies conservation, unimprovability equivalence, finite iteration and A6.7 verification on date-indexed histories. |
 | [SignedRewardOptimality](DynamicChoice/SignedRewardOptimality.lean) | 4 | Positive, negative and bounded-discounted strategy-optimality implications through the signed interface. |
+| [TrajectoryOptimality](DynamicChoice/TrajectoryOptimality.lean) | 5 | Constructed dependent-history model, perfect recall and direct verification theorems for strategy-dependent infinite trajectory laws. |
 
 The original nonnegative Bellman interface permits infinite history and strategy spaces.
 Its tower and pasting laws are explicit assumptions, with concrete witnesses in
@@ -72,10 +73,12 @@ limit of finite real reward sums, allowing mixed signs and either infinite endpo
 `SignedOptimality` derives both A6.7 sufficiency arguments from supported conditional
 probability kernels and their one-step composition law. It proves finite iteration from
 the conserving/unimprovable definitions, then uses one-sided monotone convergence.
-Partial histories use a common countable type, matching the source's countability
-qualification but still requiring an adapter for varying date-indexed history spaces.
-The fully observed persistent-state construction witnesses the interface. Finite-action
-existence and the remaining signed Bellman equivalences are not claimed here.
+Each date has its own countable partial-history type. `trajectoryProblem` supplies all
+support and composition laws from Ionescu–Tulcea, and proves perfect recall. Consequently
+`constructed_conserving_optimal` and `constructed_unimprovable_optimal` apply directly to
+given measurable strategy transitions. Countable coordinate spaces suffice; complete
+infinite trajectories may be uncountable. Finite-action existence and optimality implying
+unimprovability still require the pending signed Bellman/pasting development.
 
 The bounded-discounted optimal-value estimate is `δ^N M / (1 - δ)` and the envelope
 estimate is `2 M δ^N / (1 - δ)`. The real/extended bridge identifies their utilities and

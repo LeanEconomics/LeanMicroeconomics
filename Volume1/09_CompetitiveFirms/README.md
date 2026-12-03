@@ -1,23 +1,25 @@
 # Competitive Firms
 
-Work in progress for Kreps, *Microeconomic Foundations I*, Chapter 9,
+Formalization of Kreps, *Microeconomic Foundations I*, Chapter 9,
 “Competitive and Profit-Maximizing Firms”, pp. 197–232.
 
 This independent project uses the pinned Lean and Mathlib `v4.34.0` environment.
-All numbered Chapter 9 results are implemented. The development covers production,
+All numbered Chapter 9 results, all 15 problems and the explicit mathematical
+challenges have completed their source review and proof audit. The development covers production,
 finite-data rationalization,
 recession and profit existence, technology recovery, all-price support duality,
 local profit differentiability, fixed-output costs and cost nesting. Local profit
 finiteness is explicit where the printed differentiability proof requires it.
 The [source map](docs/source-map.md) records exact coverage and remaining work,
-including the integrability discussion and remaining examples, exercises and challenges.
+including the precise scope of open-ended exercises and the documented source qualifications.
 
-The checkpoint passed the full build, fresh source elaboration and all 1,103 declaration
-axiom audits (837 theorems). All 14 verifier regression tests passed.
+The checkpoint passed the full build, fresh source elaboration and all 1,165 declaration
+axiom audits (890 theorems). All 14 verifier regression tests passed.
 
-The library contains 212 chapter-specific theorems and 625 attributed
-prerequisite theorems across 69 modules. These totals describe the implemented
-checkpoint; they do not establish complete coverage of Chapter 9.
+The library contains 265 chapter-specific theorems and 625 attributed
+prerequisite theorems across 73 modules. The
+[source map](docs/source-map.md) records the exact coverage and source qualifications;
+open-ended exercises have the specific formal conclusions listed there.
 See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 
 | Module | Theorems | Contents |
@@ -91,6 +93,10 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 | [UpperTechnologyRecession](CompetitiveFirms/UpperTechnologyRecession.lean) | 4 | The upper identified technology and recession |
 | [SmoothCriteria](CompetitiveFirms/SmoothCriteria.lean) | 11 | Exact smooth profit and supply criteria, p. 222 |
 | [InputData](CompetitiveFirms/InputData.lean) | 5 | Fixed-output input rationalization and identified-set bounds, p. 226 |
+| [InputImprovement](CompetitiveFirms/InputImprovement.lean) | 8 | Nesting and exact local input/output improvement equivalence, p. 228 |
+| [RecoveredContinuity](CompetitiveFirms/RecoveredContinuity.lean) | 8 | Recovered input continuity, nesting and both Appendix 4 sequential conditions |
+| [ProductionFunctions](CompetitiveFirms/ProductionFunctions.lean) | 24 | Production functions: exact output-first encoding, recovery, geometry, profit and cost |
+| [NortheastBoundary](CompetitiveFirms/NortheastBoundary.lean) | 13 | Efficient-segment price qualification, subgradients and nondifferentiability, p. 221 |
 
 From this directory, run the standard build and proof audit.
 

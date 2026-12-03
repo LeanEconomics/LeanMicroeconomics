@@ -30,6 +30,13 @@ import GeneralEquilibrium.EquilibriumContinuity
 import GeneralEquilibrium.ResourceBoundedExistence
 import GeneralEquilibrium.ResourceBoundedExamples
 import GeneralEquilibrium.ProductionBounds
+import GeneralEquilibrium.RationalTarskiExample
+import GeneralEquilibrium.FixedPointRelations
+import GeneralEquilibrium.BallRayRetraction
+import GeneralEquilibrium.ExchangeWelfare
+import GeneralEquilibrium.SpecialGoodsExchange
+import GeneralEquilibrium.LogExchangeDemand
+import GeneralEquilibrium.AliceBobExchange
 
 /-!
 # General equilibrium

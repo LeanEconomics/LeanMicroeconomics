@@ -20,10 +20,10 @@ namespace Kreps.DynamicChoice
 open Filter MeasureTheory
 open scoped ENNReal NNReal Topology
 
-variable {Ω H P : Type*}
+variable {Ω S P : Type*}
 
 /-- Positive rewards have lower-convergent utility in the signed extended-real domain. -/
-theorem positive_rewards_ereal_lower_convergence (history : ℕ → Ω → H)
+theorem positive_rewards_ereal_lower_convergence (history : ℕ → Ω → S)
     (r : ℕ → Ω → ℝ≥0∞) (hr : RewardAdapted history r) (ω : Ω) :
     Tendsto (fun t => lowerHistoryEnvelope history
       (fun η => (totalReward r η : EReal)) t ω) atTop (𝓝 (totalReward r ω : EReal)) := by
@@ -43,13 +43,14 @@ theorem positive_rewards_ereal_lower_convergence (history : ℕ → Ω → H)
   · exact fun t => lowerHistoryEnvelope_le_utility history
       (fun η => (totalReward r η : EReal)) t ω
 
-variable [MeasurableSpace Ω] [MeasurableSpace H] [Countable H] [MeasurableSingletonClass H]
+variable {H : ℕ → Type*} [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+  [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
 
 /-- **Proposition A6.8(a)**: with positive rewards, every unimprovable strategy is optimal. -/
-theorem proposition_A6_8a (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
-    (r : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (r n)) (hr : RewardAdapted D.history r)
+theorem proposition_A6_8a (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.record)
+    (r : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (r n)) (hr : RewardAdapted D.record r)
     {σ : P} (hσ : SignedUnimprovable D (fun ω => (totalReward r ω : EReal)) σ)
-    (t : ℕ) (h : H) :
+    (t : ℕ) (h : H t) :
     signedPathValue D (fun ω => (totalReward r ω : EReal)) σ t h =
       signedOptimalValue D (fun ω => (totalReward r ω : EReal)) t h := by
   have hu : Measurable (fun ω => (totalReward r ω : EReal)) :=
@@ -58,14 +59,14 @@ theorem proposition_A6_8a (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.
   · intro ω
     simpa only [NNReal.coe_zero, EReal.coe_zero, neg_zero] using
       EReal.coe_ennreal_nonneg (totalReward r ω)
-  · exact positive_rewards_ereal_lower_convergence D.history r hr
+  · exact positive_rewards_ereal_lower_convergence D.record r hr
   · exact hσ
 
 /-- **Proposition A6.8(b)**: with negative rewards, every conserving strategy is optimal. -/
-theorem proposition_A6_8b (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
-    (c : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (c n)) (hc : RewardAdapted D.history c)
+theorem proposition_A6_8b (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.record)
+    (c : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (c n)) (hc : RewardAdapted D.record c)
     {σ : P} (hσ : SignedConserving D (fun ω => -(totalReward c ω : EReal)) σ)
-    (t : ℕ) (h : H) :
+    (t : ℕ) (h : H t) :
     signedPathValue D (fun ω => -(totalReward c ω : EReal)) σ t h =
       signedOptimalValue D (fun ω => -(totalReward c ω : EReal)) t h := by
   have hu : Measurable (fun ω => -(totalReward c ω : EReal)) :=
@@ -74,17 +75,17 @@ theorem proposition_A6_8b (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.
   · intro ω
     simpa only [NNReal.coe_zero, EReal.coe_zero, EReal.neg_le_zero] using
       EReal.coe_ennreal_nonneg (totalReward c ω)
-  · exact negative_rewards_upper_convergence D.history c hc
+  · exact negative_rewards_upper_convergence D.record c hc
   · exact hσ
 
 /-- **Proposition A6.8(c)**: either verification condition suffices for bounded discounting. -/
-theorem proposition_A6_8c (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
-    (r : ℕ → Ω → ℝ) (hm : ∀ n, Measurable (r n)) (hr : SignedRewardAdapted D.history r)
+theorem proposition_A6_8c (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.record)
+    (r : ℕ → Ω → ℝ) (hm : ∀ n, Measurable (r n)) (hr : SignedRewardAdapted D.record r)
     {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (M : ℝ≥0)
     (hb : ∀ n ω, ‖r n ω‖ ≤ (M : ℝ)) {σ : P}
     (hσ : SignedConserving D (fun ω => (discountedTotal δ r ω : EReal)) σ ∨
       SignedUnimprovable D (fun ω => (discountedTotal δ r ω : EReal)) σ)
-    (t : ℕ) (h : H) :
+    (t : ℕ) (h : H t) :
     signedPathValue D (fun ω => (discountedTotal δ r ω : EReal)) σ t h =
       signedOptimalValue D (fun ω => (discountedTotal δ r ω : EReal)) t h := by
   let K : ℝ≥0 := ⟨(M : ℝ) / (1 - δ), div_nonneg M.coe_nonneg (sub_pos.mpr hδ').le⟩
@@ -97,8 +98,8 @@ theorem proposition_A6_8c (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.
     exact EReal.coe_le_coe (abs_le.mp (discountedTotal_norm_le hδ hδ' r hb ω)).1
   rcases hσ with hc | hi
   · exact conserving_optimal_upper_convergent D hh hu K hp
-      (discounted_upper_envelope_converges D.history r hr hδ hδ' hb) hc t h
+      (discounted_upper_envelope_converges D.record r hr hδ hδ' hb) hc t h
   · exact unimprovable_optimal_lower_convergent D hh hu K hn
-      (discounted_lower_envelope_converges D.history r hr hδ hδ' hb) hi t h
+      (discounted_lower_envelope_converges D.record r hr hδ hδ' hb) hi t h
 
 end Kreps.DynamicChoice

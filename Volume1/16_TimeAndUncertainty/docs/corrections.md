@@ -46,3 +46,13 @@ The remaining construction and example obligations are listed in `source-map.md`
 - Figure 16.1's counts are the cardinalities of its quotient information cells.
   Table 16.1 is computed from these partitions; the numerical counting theorem
   does not stand in for the open completeness proofs of the securities constructions.
+
+- Financial price indeterminacy is proved in both the literal claims vocabulary and
+  the general EPPPE vocabulary. The bridge derives constant holdings from the absence
+  of later trading, rather than assuming equivalent budgets or equilibrium notions.
+- Rolling-claim completeness uses actual locally attainable transfers. No spanning
+  condition is substituted for the source's predecessor-to-node security construction.
+
+- Proposition 16.13 counts securities with a strictly positive future dividend, as
+  printed. An intermediate nonzero-dividend bound is separate; nonnegativity bridges
+  the two. The proof derives liquidation and successor spanning from completeness.

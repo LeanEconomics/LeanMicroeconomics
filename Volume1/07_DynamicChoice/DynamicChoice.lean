@@ -35,6 +35,7 @@ import DynamicChoice.NegativeEnvelopes
 import DynamicChoice.ConditionalPaths
 import DynamicChoice.SignedOptimality
 import DynamicChoice.SignedRewardOptimality
+import DynamicChoice.TrajectoryOptimality
 
 /-!
 # Dynamic choice

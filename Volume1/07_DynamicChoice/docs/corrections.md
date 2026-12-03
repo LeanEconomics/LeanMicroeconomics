@@ -56,7 +56,9 @@ selector merely from pointwise existence. The signed composition and verificatio
 theorems assume a uniform bound on the represented history domain; restriction to a
 common full-probability subset, when used in the source, must be supplied by an adapter.
 
-`SignedPathProblem` currently uses a common countable history type at every date.
-The general constructor separately uses varying partial-history spaces. Their adapter
-remains pending and is explicitly distinguished from the proved A6.7 verification
-argument. The source's finite-action existence assertion is likewise still pending.
+`SignedPathProblem` uses a date-indexed family of partial-history types. The disjoint
+union of dated observations supplies the history-envelope interface, and `trajectoryProblem`
+constructs the probability support and composition laws from Ionescu–Tulcea transitions.
+Countable coordinate spaces ensure countable finite prefixes; their infinite product
+can be uncountable. This closes the varying-history adapter obligation. The source's
+finite-action existence assertion and general strategy-pasting argument remain pending.

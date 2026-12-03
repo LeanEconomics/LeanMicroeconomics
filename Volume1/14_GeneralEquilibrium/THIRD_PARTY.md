@@ -33,6 +33,15 @@ source hashes are for the git blob (LF), independent of a Windows checkout's lin
 endings. A source comparison removed comments/imports/whitespace and inverted only
 the namespace substitution; all five declaration/proof comparisons passed.
 
+`GeneralEquilibrium/BallRayRetraction.lean` also adapts the quadratic identities and
+sphere-intersection calculation from
+[`BrouwerBall.lean` at that same revision](https://github.com/LeanEconomics/LeanEconomics/blob/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/BrouwerBall.lean).
+Its header retains Robert Kirkby's copyright and authorship. This adaptation exports
+the coefficients for arbitrary pairs of points, derives the outward-ray property,
+and proves continuity for the original continuous map instead of a smooth
+approximation. These are modified excerpts, not another normalized full-file copy;
+their exact local declarations and source hash are covered by the chapter audit.
+
 ## Related results reviewed
 
 The MWG Appendix M.I implementation in Chapter 8 and the equilibrium-existence
@@ -57,3 +66,17 @@ definitions were inspected when formalizing 14.10 and the zero-profit observatio
 The local assumptions use Mathlib quasi-concavity plus the same strict-mixture clause
 in ambient coordinates, and explicit ray closure, respectively. These are native
 chapter statements; no additional chapter dependency or full-file copy is introduced.
+
+`LogExchangeDemand.lean` adapts the four elementary logarithmic support arguments
+from Chapter 15's `LogSupport.lean`, at repository revision
+`6bc0e45b7758f02d56449ad9ebf6c6b8572b4ddd`, to positive-weight ambient-coordinate
+utilities. Its share-demand formula was checked against Chapter 3's
+`PositiveLogDemand.lean` and `CobbDouglasDemand.lean`; both use the same explicitly
+positive domain for ordinary logarithms. These are attributed excerpt adaptations,
+not full-file copies or added Lake dependencies.
+
+The native definitions in `ExchangeWelfare.lean` were compared with Chapter 15's
+`Core.lean` at revision `25f4ac4ae9c831080f46756a37acc98164f7fa0c` and its welfare
+definitions. `ExchangeCore` is the pure-exchange no-blocking characterization in
+`definition_15_7`, and `ExchangeEfficient` is the equivalent no-Pareto-improvement
+form. The economy type and disposal feasibility remain the original Chapter 14 ones.

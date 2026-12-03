@@ -48,3 +48,36 @@ This inventory is provisional while Chapter 9 remains in progress.
   for arbitrary finite strictly positive-price observations by constructing a ray
   with one positive coordinate. In one dimension the observation `(p,z)=(1,0)`
   yields the negative half-line, which satisfies recession; the exception is proved.
+
+## The supporting-price qualification on p. 221
+
+An efficient straight segment need not be supported at a strictly positive price.
+`BoundarySegmentTechnology` is the set of triples satisfying
+`z₀ ≤ 1`, `z₁ ≤ 1`, and `z₂ ≤ -max(0, z₀ + z₁)²`.
+It is closed, convex, free-disposal and satisfies the recession condition.
+Every `(t, -t, 0)` with `-1 ≤ t ≤ 1` is feasible and strongly Pareto efficient.
+Yet for `-1/2 ≤ t ≤ 1/2` none maximizes profit at any strictly positive price:
+raising the first coordinate by a small ε and reducing the third by ε² improves
+profit. The nonnegative price `(0, 0, 1)` does support the segment.
+
+Thus the prose can yield boundary-price support without the strictly positive
+support needed to invoke the open-price differentiability discussion. The formal
+counterexample also fails the exact `ImprovedCombination` condition of 9.5.
+Other segments of this same technology can have positive-price multiple optima.
+The corrected implication starts with a supporting price at a segment midpoint;
+it proves both endpoints optimal and every convex combination a subgradient,
+even when that combination is not feasible. Nondifferentiability follows at
+prices where the real profit function is locally finite.
+
+## Problem 9.15: fibers and the production-function domain
+
+The literal nonnegative-output supremum defines a finite nonnegative production
+function only for nonempty bounded output fibers. Closedness then supplies
+attainment, and output disposal supplies the whole recovered fiber. These
+requirements are explicit rather than hidden in a real-valued supremum default.
+The output-first hypograph includes negative output for free disposal; the
+supremum formula itself includes only nonnegative outputs, exactly as printed.
+All function properties are restricted to nonnegative input quantities.
+The differentiable specialization uses an ambient differentiable extension at
+the input optimum; the geometric and optimization equivalences need no such
+extension regularity.

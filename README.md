@@ -21,16 +21,16 @@ underscore, for example `import ChoicePreferenceUtility` for Chapter 1.
 | [Volume1/04_RevealedPreference](Volume1/04_RevealedPreference/README.md) | 4. Revealed Preference and Afriat’s Theorem | 137 theorems / 192 declarations; fresh audit passed | [Chapter overview](Volume1/04_RevealedPreference/README.md) |
 | [Volume1/05_ChoiceUnderUncertainty](Volume1/05_ChoiceUnderUncertainty/README.md) | 5. Choice under Uncertainty | 276 theorems / 415 declarations; fresh audit passed | [Chapter overview](Volume1/05_ChoiceUnderUncertainty/README.md) |
 | [Volume1/06_UtilityForMoney](Volume1/06_UtilityForMoney/README.md) | 6. Utility for Money | 458 theorems / 629 declarations; fresh audit passed | [Chapter overview](Volume1/06_UtilityForMoney/README.md) |
-| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 304 theorems / 450 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
+| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 313 theorems / 461 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
 | [Volume1/08_SocialChoiceEfficiency](Volume1/08_SocialChoiceEfficiency/README.md) | 8. Social Choice and Efficiency | 292 theorems / 417 declarations; fresh audit passed | [Chapter overview](Volume1/08_SocialChoiceEfficiency/README.md) |
-| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms (in progress) | 837 theorems / 1103 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
+| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms | 890 theorems / 1165 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
 | [Volume1/10_ExpenditureMinimization](Volume1/10_ExpenditureMinimization/README.md) | 10. The Expenditure-Minimization Problem | 746 theorems / 988 declarations; fresh audit passed | [Chapter overview](Volume1/10_ExpenditureMinimization/README.md) |
 | [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 750 theorems / 1016 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
 | [Volume1/12_ProducerConsumerSurplus](Volume1/12_ProducerConsumerSurplus/README.md) | 12. Producer and Consumer Surplus | 787 theorems / 1053 declarations; fresh audit passed | [Chapter overview](Volume1/12_ProducerConsumerSurplus/README.md) |
 | [Volume1/13_Aggregation](Volume1/13_Aggregation/README.md) | 13. Aggregation (in progress) | 710 theorems / 953 declarations; fresh audit passed | [Chapter overview](Volume1/13_Aggregation/README.md) |
-| [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 196 theorems / 293 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
+| [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 266 theorems / 402 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
 | [Volume1/15_EfficiencyAndCore](Volume1/15_EfficiencyAndCore/README.md) | 15. General Equilibrium, Efficiency, and the Core | 310 theorems / 508 declarations; fresh audit passed | [Chapter overview](Volume1/15_EfficiencyAndCore/README.md) |
-| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 144 theorems / 271 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
+| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 194 theorems / 333 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
 
 Counts cover each complete independent project, including attributed local prerequisites.
 Declarations include theorems, definitions and generated structure constants. Chapter
@@ -40,8 +40,8 @@ Chapters 1–6 are complete within the scope recorded in their source maps, incl
 their mathematical exercises, examples and documented corrections. Chapters 5–6
 passed source review, full builds, fresh compilation and all declaration axiom
 audits on 2026-11-07. The appendix inventories record the foundations covered
-by each project. Chapters 8, 10, 12 and 15 also completed their source inventories and fresh audits
-on 2026-12-03. Chapters 7, 9, 11, 13, 14 and 16 have audited partial checkpoints, with open results
+by each project. Chapters 8–10, 12 and 15 also completed their source inventories and fresh audits
+on 2026-12-03. Chapters 7, 11, 13, 14 and 16 have audited partial checkpoints, with open results
 and exercises listed in their source maps. Parallel development continues toward full coverage.
 An audit establishes the listed proofs' validity. Complete source coverage requires closing
 the remaining entries in each chapter's inventory.

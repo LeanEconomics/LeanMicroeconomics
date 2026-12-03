@@ -137,4 +137,17 @@ theorem conditionalPathLaw_expectation (κ : HistoryTransition X)
   · exact extendedExpectation_comp_lower _ _ _ hu K hl
   · exact extendedExpectation_comp_upper _ _ _ hu K hu'
 
+/-- The constructed path measure is supported on histories extending its conditioning history. -/
+theorem conditionalPathLaw_support [∀ n, MeasurableSingletonClass (X n)]
+    (κ : HistoryTransition X) [∀ t, IsMarkovKernel (κ t)] (t : ℕ)
+    (h : PartialHistory X t) :
+    ∀ᵐ ω ∂conditionalPathLaw κ t h, frestrictLe t ω = h := by
+  have hm : (conditionalPathLaw κ t h).map (frestrictLe t) = Measure.dirac h := by
+    rw [conditionalPathLaw, Kernel.traj_map_frestrictLe_apply,
+      Kernel.partialTraj_self, Kernel.id_apply]
+  apply ae_of_ae_map (μ := conditionalPathLaw κ t h) (p := fun k => k = h)
+    (measurable_frestrictLe t).aemeasurable
+  rw [hm]
+  simpa only [Filter.EventuallyEq, Function.const_apply, id_eq] using (ae_eq_dirac (a := h) id)
+
 end Kreps.DynamicChoice

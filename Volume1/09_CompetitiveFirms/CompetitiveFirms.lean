@@ -81,6 +81,14 @@ import CompetitiveFirms.SmoothCriteria
 
 import CompetitiveFirms.InputData
 
+import CompetitiveFirms.InputImprovement
+
+import CompetitiveFirms.RecoveredContinuity
+
+import CompetitiveFirms.ProductionFunctions
+
+import CompetitiveFirms.NortheastBoundary
+
 /-!
 # Competitive firms
 

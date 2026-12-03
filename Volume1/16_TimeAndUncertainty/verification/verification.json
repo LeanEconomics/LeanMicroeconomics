@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T15:27:33.374769+00:00",
-  "theorems": 144,
+  "checked_at_utc": "2026-12-03T15:53:56.790251+00:00",
+  "theorems": 194,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -25,9 +25,16 @@
     "TimeAndUncertainty/InsatiabilityExamples.lean": 5,
     "TimeAndUncertainty/Figure16.lean": 3,
     "TimeAndUncertainty/MarketCounts.lean": 6,
-    "TimeAndUncertainty/ExchangeWelfare.lean": 5
+    "TimeAndUncertainty/ExchangeWelfare.lean": 5,
+    "TimeAndUncertainty/PriceIndeterminacy.lean": 3,
+    "TimeAndUncertainty/FullClaims.lean": 13,
+    "TimeAndUncertainty/TreeTransfers.lean": 4,
+    "TimeAndUncertainty/RollingClaims.lean": 7,
+    "TimeAndUncertainty/SecuritiesAssumptions.lean": 3,
+    "TimeAndUncertainty/SubtreeCashFlows.lean": 13,
+    "TimeAndUncertainty/SuccessorRank.lean": 7
   },
-  "audited_declarations": 271,
+  "audited_declarations": 333,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -1383,6 +1390,316 @@
       "name": "Kreps.TimeAndUncertainty.proposition_16_2_exchange",
       "kind": "theorem",
       "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.claimAdjustedSpot",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PriceIndeterminacy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.claimAdjustedSpot_prices",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PriceIndeterminacy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_cashClaims_at_prices",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PriceIndeterminacy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_12",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PriceIndeterminacy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_predecessor",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_constant_legitimate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_holdings",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_feasible_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_unit_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_price_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_viable_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_to_cashClaims",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cashClaims_to_fullClaims",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_12_epppe",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FullClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.root_mem_ancestry",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeTransfers.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.buyAndHold_inherited",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeTransfers.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.buyAndHold_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeTransfers.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.root_claims_of_edge_claims",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/TreeTransfers.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims",
+      "kind": "def",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_future_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_one_viable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_unit_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_edge_mem",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_price_ratio",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_price_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_6_rolling",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RollingClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.BookSecurities",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SecuritiesAssumptions.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bookSecurities_root_dividend",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecuritiesAssumptions.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fullClaims_bookSecurities",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecuritiesAssumptions.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.rollingClaims_bookSecurities",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecuritiesAssumptions.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestry_trans",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.strictDescendant_date_lt",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.siblings_ancestry_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cutPortfolio",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.inherited_cutPortfolio",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.inheritedValue",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cutPortfolio_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingExtension",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingExtension_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingExtension_transfer",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingExtension_space_le",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingExtension_space_eq",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subtreeValue",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subtreeValue_add",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subtreeValue_single",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subtreeValue_root_claim",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.subtree_value_eq_inherited",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SubtreeCashFlows.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ImmediateSuccessor",
+      "kind": "abbrev",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Nondefunct",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.LiveSecurity",
+      "kind": "abbrev",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.strictDescendant_trans",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.defunct_successor_payoff_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.live_successor_payoff_sum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.successorPayoff",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.successorPayoff_surjective",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.nondefunct_security_bound",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.nondefunct_iff_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_13",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SuccessorRank.lean"
     }
   ],
   "full_build": "passed",
@@ -2650,6 +2967,302 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.claimAdjustedSpot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.claimAdjustedSpot_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_cashClaims_at_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_predecessor": [],
+    "Kreps.TimeAndUncertainty.fullClaims_constant_legitimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_holdings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_unit_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_price_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_viable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_to_cashClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cashClaims_to_fullClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_12_epppe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.root_mem_ancestry": [
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.buyAndHold_inherited": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.buyAndHold_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.root_claims_of_edge_claims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_future_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_one_viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_unit_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_edge_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_price_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_price_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_6_rolling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.BookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bookSecurities_root_dividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fullClaims_bookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.rollingClaims_bookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestry_trans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.strictDescendant_date_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.siblings_ancestry_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cutPortfolio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.inherited_cutPortfolio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.inheritedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cutPortfolio_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingExtension_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingExtension_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingExtension_space_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingExtension_space_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subtreeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subtreeValue_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subtreeValue_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subtreeValue_root_claim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.subtree_value_eq_inherited": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ImmediateSuccessor": [],
+    "Kreps.TimeAndUncertainty.Nondefunct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.LiveSecurity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.strictDescendant_trans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.defunct_successor_payoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.live_successor_payoff_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.successorPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.successorPayoff_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.nondefunct_security_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.nondefunct_iff_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2677,16 +3290,23 @@
     "TimeAndUncertainty/Figure16.lean": "58d2e32197f26b8fa234514550cc74b7e536b4e4011ada7e8eb871329dc3dabc",
     "TimeAndUncertainty/MarketCounts.lean": "83f6370eac6ac072d806e3f726600a8b9be19ff04813a8954dbf5867b62cb042",
     "TimeAndUncertainty/ExchangeWelfare.lean": "b717140bd466f0495f17221e50322eea1ad12eb3cda258bd8fa6cea01fd80bb5",
-    "TimeAndUncertainty.lean": "11307c1f10bf0b9cc74db40466c6b1e6fde2658996d4c459a49f1b8246bd0f0a",
+    "TimeAndUncertainty/PriceIndeterminacy.lean": "9a04d53f5faa3371e068b51f4bf75f40337a67088381e767ede93a620faab967",
+    "TimeAndUncertainty/FullClaims.lean": "b3cdd8c2b58b9ab38a80713a7589bd871577cca467a2decf47c0b18c6e461730",
+    "TimeAndUncertainty/TreeTransfers.lean": "05264bab511aa7b53f66b317300a19486b101362f7c27d4d1ed618f38a184efd",
+    "TimeAndUncertainty/RollingClaims.lean": "3674f9d325bfc3a2ff41d2f08a068c0a835850664ecff69d4a29996fd8547f1a",
+    "TimeAndUncertainty/SecuritiesAssumptions.lean": "25c0a70eb65459396591f6ca4e7313b397db92ae08cb6825e90edd28a3448862",
+    "TimeAndUncertainty/SubtreeCashFlows.lean": "e990ca0b547fc358bd6b0a43819cf4ec278875f3734bc0e381ffd7bf2e604be5",
+    "TimeAndUncertainty/SuccessorRank.lean": "4cbda96a39be7cd2d68e1bc66cb9710b1ac5f4a742e7afe2e164da8701f8fd2f",
+    "TimeAndUncertainty.lean": "fab97319661e1d97041d3f7fa9efa295901c63a757dc1d1a7eceb19c38cf5acf",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "944b63f3ac16019974c228a7abe3c71ed13bc25eec2bf53cf301c82a30e1f5ae",
+    "proof-manifest.json": "8b357a69212ec9a9c23c17d7c6a6059bc8ba221c6fb3d4b8cdc2ce4d68f7cff3",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "cb15a18f2a0af766860c3b704ef205cf7a054fc26aa786acbe4289f8f4d7a302",
+  "fresh_audit_sha256": "e94c70859104c8c8a7042c2a16ddccef2d3d8d15108e82e14689eff3224537da",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; unrestricted-price pure-exchange Proposition 16.2; Definition 16.3 and full Proposition 16.4; complete Problem 16.2; Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12 including normalized real dividends; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5 and exchange part of 16.13. Remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; unrestricted-price pure-exchange Proposition 16.2; Definition 16.3 and full Proposition 16.4; complete Problem 16.2; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, rolling part of 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full contingent claims and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge included. Remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

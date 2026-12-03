@@ -18,8 +18,11 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Lemma 16.10, p. 411 | Proved: root-to-node unit transfers with negative root cost characterize completeness. | `CompleteMarkets`, `EquilibriumConsequences` |
 | Lemma 16.11; Problem 16.5, pp. 411–412, 433 | Proved: viable prices equal discounted future dividends; the converse price construction is viable; positivity is exactly a positive future payout. | `PresentValue`, `SecurityPricing` |
 | Proposition 16.12, pp. 412–413 | Proved: EPPPE and Walrasian consumption allocations coincide, with prices and market-clearing portfolios constructed from the primitive assumptions. | `ReverseEquilibrium`, `CompleteEquivalence` |
+| Proposition 16.13, pp. 414–416 | Proved: the number of immediate successors cannot exceed the number of securities with a positive future dividend; trading extension, liquidation and successor rank are derived. | `SubtreeCashFlows`, `SuccessorRank` |
 | §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `RealDividends` |
 | Table 16.1, p. 415 | Proved: every entry is calculated from the literal tree, with maxima over the sixteen realized state histories. | `MarketCounts` |
+| Assumption 16.5; claim constructions, pp. 403–404, 413–414 | Formalized: primitive security restrictions, literal full and rolling claims; proved completeness at every viable quote vector. State-based claims remain open. | `SecuritiesAssumptions`, `FullClaims`, `RollingClaims` |
+| Problem 16.12, pp. 417–418, 436 | Proved: arbitrary positive full-claim prices support the original consumption allocation, with explicit spots, portfolios and a general EPPPE bridge. | `PriceIndeterminacy`, `FullClaims` |
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
 | Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
@@ -40,6 +43,10 @@ proofs use Mathlib directly; no earlier chapter source files are copied into thi
 | `InsatiabilityExamples` | A regular corn-only consumer separating Assumptions 16.1 and 16.1'. |
 | `Figure16`, `MarketCounts` | Exact information partitions, node counts and all computed Table 16.1 entries. |
 | `ExchangeWelfare` | Primitive unrestricted price signs, budget exhaustion and exchange Pareto efficiency. |
+| `PriceIndeterminacy`, `FullClaims` | Arbitrary claim prices, literal securities, budget/equilibrium bridges and completeness. |
+| `TreeTransfers`, `RollingClaims` | Buy-and-hold cash flows, chained edge transfers, rolling-claim completeness and viability witness. |
+| `SecuritiesAssumptions` | Assumption 16.5 and its proof for the literal full and rolling claim structures. |
+| `SubtreeCashFlows`, `SuccessorRank` | Trading extension, subtree liquidation identity and the primitive nondefunct-security lower bound. |
 | `Information` | Information partitions as equivalence relations, quotient cells and date tags. |
 | `EventTree`, `InformationTree` | Finite predecessor trees derived from information partitions and ancestral-chain proofs. |
 | `PresentValue`, `SecurityPricing` | Cash-flow telescoping, buy-and-hold plans, exact pricing formula and viable price construction. |
@@ -78,6 +85,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 271 declaration
-axiom audits: **144 theorems across 24 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 333 declaration
+axiom audits: **194 theorems across 31 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

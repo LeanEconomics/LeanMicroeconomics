@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 289 complete-copy checks, 63 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 10,732 named declarations passed
+The 2026-12-03 audit passed 289 complete-copy checks, 65 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 10,978 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -38,8 +38,8 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Demand → equilibrium → contingent consumption | The Euclidean and ambient local-insatiability conventions are proved equivalent; contingent bundle values equal the finite product-space dot product. |
 | Environment and proof policy | All sixteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
 
-Chapters 8, 10, 12 and 15 have completed source inventories.
-Chapters 7, 9, 11, 13, 14 and 16 remain
+Chapters 8–10, 12 and 15 have completed source inventories.
+Chapters 7, 11, 13, 14 and 16 remain
 partial developments; their source maps identify the remaining coverage. The joint audit
 checks the implemented interfaces and copied foundations in every chapter.
 
@@ -87,3 +87,6 @@ copy and dependency mutations) and the joint proof audit in its RevealedPreferen
 Source correspondence and chapter coverage remain documented in the chapter source maps.
 The check proves the specified interfaces compose; future APIs should add their own bridge
 statements and copy mappings when they reuse or adapt these foundations.
+
+The Chapter 14 exchange-core and exchange-efficiency notions are explicitly bridged
+to Chapter 15, using the existing economy transport and its coalition-blocking convention.

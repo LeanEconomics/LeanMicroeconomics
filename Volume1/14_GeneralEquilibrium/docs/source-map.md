@@ -3,7 +3,7 @@
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 14, printed pp. 329–357,
 and Appendix 8, pp. 535–542. This is a **partial checkpoint**, not chapter completion.
 The local PDF's page index is printed page plus 20; formulas on pp. 339, 342, 345, 348,
-349, 351, 354, 356, 357, 537 and 538 were also inspected as rendered pages.
+349, 351, 354, 355, 356, 357, 536, 537, 538 and 540 were also inspected as rendered pages.
 
 “Proved” refers to the statement in the named Lean declaration. “Open” means that
 no result is being claimed for that obligation. Auxiliary analytic results are
@@ -45,8 +45,9 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 | Source | Status | Formalization or remaining obligation |
 | --- | --- | --- |
-| 14.1(a–b), p. 355 | Open | Strictly convex boundary-efficient examples, mixed interior/boundary case, and the special-good consumers' complete core/equilibrium characterization. |
-| 14.2 | Open | Alice/Bob literal logarithmic exchange equilibrium, with their different coefficients and endowments. |
+| 14.1(a), p. 355 | Open | Strictly convex boundary-efficient examples and mixed interior/boundary case. |
+| 14.1(b), p. 355 | Proved | `specialGoodsEconomy` uses the full orthant, indexed-good utilities and the literal `(10,10)` endowments. `specialGoods_box` and `specialGoods_box_utilities` characterize the twenty-by-twenty box and vertical/horizontal indifference lines. `specialGoods_efficient_iff` and `problem_14_1b_core` prove the southeast corner is the entire efficient set and core, including disposal. `problem_14_1b_equilibrium` proves all equilibria have that allocation and exactly equal strictly positive prices. Coalition blocking uses the same weak-gain/one-strict-gain convention as Chapter 15. |
+| 14.2, p. 355 | Proved on the explicit logarithm domain | `aliceBobEconomy` uses the exact weights `(0.4,0.6)` and `(0.5,0.5)`, endowments `(10,10)` and `(5,10)`, and strictly positive consumption where ordinary logarithms are defined. `logShareBundle_unique` derives demands from global optimality. `problem_14_2` proves the complete equilibrium set: prices `t(18,17)` for `t>0`, Alice's allocation `(70/9,210/17)` and Bob's `(65/9,130/17)`. This is the same positive-domain convention used in Chapter 3; no artificial value of `log 0` enters a consumer menu. |
 | 14.3 | Open | Three-good linear production economy, including reversed ownership. |
 | 14.4 | Open | The changed endowments in the preceding production economy. |
 | 14.5 | Open | Literal nonlinear technologies and complete equilibrium calculation. |
@@ -64,23 +65,27 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | A8.1, p. 535 | Proved | `proposition_A8_1`, the interval result by intermediate values. |
 | A8.2, p. 535 | Proved | `proposition_A8_2`, nonempty compact convex subsets of arbitrary finite-dimensional commodity space, with self-map domain the exact subtype. |
 | A8.3, p. 535 | Proved | `proposition_A8_3`; the book's sequential upper condition is converted to closed graph and Kakutani is fully proved. |
-| Brouwer/Kakutani relationship, pp. 535–536 | Partial | Local proofs derive Kakutani from Brouwer through Schauder and approximate selections. The reverse singleton-correspondence wrapper remains to be exported. |
-| Figure A8.1 and retraction discussion, p. 536 | Analytic proof supplied; literal diagram construction open | `FixedPoint.no_C1_retraction` and the ball proof implement Rogers' analytic route. A separate exact continuous ray/retraction presentation of the figure remains open. |
+| Brouwer/Kakutani relationship, pp. 535–536 | Proved | Local proofs derive Kakutani from Brouwer through Schauder and approximate selections. `brouwer_from_singleton_kakutani` and `brouwer_subtype_from_kakutani` construct the reverse singleton-correspondence argument, including every Kakutani hypothesis and the exact subtype-domain wrapper. |
+| Figure A8.1 and retraction discussion, p. 536 | Proved literal construction | `ballRayEndpoint` gives the explicit outward quadratic root. `ballRayEndpoint_on_ray`, `ballRayEndpoint_norm`, `ballRayEndpoint_boundary` and `ballRayEndpoint_continuous` establish the construction directly for continuous maps without coincidences. `no_continuous_ball_retraction` derives the obstruction from the independently proved analytic Brouwer foundation, and `figure_A8_1` assembles the literal two-dimensional disk argument. The obstruction is proved, not assumed; this is not claimed as a second independent foundation. |
 | A8.4, p. 537 | Proved with explicit nonemptiness | `corollary_A8_4`, arbitrary topological spaces homeomorphic to nonempty compact convex Euclidean subsets. Empty domains require the correction below. |
 | A8.5–A8.6, pp. 537–538 | Proved | `IsContraction`, `proposition_A8_6`, `banach_iteration`; arbitrary complete metric spaces, uniqueness, convergence and the geometric error estimate. The real contraction constant need not initially be nonnegative; replacing it by its maximum with zero is proved internally. |
 | A8.7–A8.8, p. 538 | Proved | `ContractiveCorrespondence`, `proposition_A8_8`; exact nonempty compact-valued domain, Hausdorff contraction and nearest-point iteration on a complete metric space. `nadler_all_points_fixed` formalizes the loss of uniqueness. |
 | A8.9, pp. 538–539 | Standard definitions | Mathlib `PartialOrder`, `IsLUB`, `SemilatticeSup` provide the stated notions with their laws. |
 | A8.10, p. 539 | Proved | `proposition_A8_10` uses a bottom and least upper bounds of all nonempty subsets; these imply the book's remaining order hypotheses. Produces a greatest fixed point and proves it is the supremum of all fixed points. |
 | Cube and unbounded-domain examples, p. 540 | Proved | `tarski_cube`, `translation_no_fixed_point`, `negative_translation_no_fixed_point`. |
-| Rational interval and π/4 construction, p. 540 | Open | Exact rational bracketing sequences, monotone fixed-point-free step map, no rational supremum, and strictly increasing modification. |
+| Rational interval and π/4 construction, p. 540 | Proved | `rationalBracketing_exists` constructs both strict rational sequences from density with initial values zero and one. `nextLower_bracket` and `nextUpper_bracket` prove the literal interval formulas. `piQuarterStep_properties` proves the resulting map is monotone and has no fixed point. `piQuarterCut_no_supremum` proves the specified nonempty rational cut has no least upper bound in the domain. `piQuarter_strict_modification` proves that averaging the step map with the identity gives a strictly increasing fixed-point-free self-map. |
 | A8.11, p. 541 | Proved | `proposition_A8_11`; each value contains its supremum and satisfies the specified join condition; monotonicity of the supremum selection is derived. |
 | p. 542 | No additional mathematical item | Blank continuation page in the source cache. |
 
 ## Verification boundary
 
-The manifest lists all 27 Lean modules; the root imports every one. The verifier and
+The manifest lists all 34 Lean modules; the root imports every one. The verifier and
 its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
 `fixed-point-provenance.json`; all declarations and proof terms are identical after
 namespace normalization and removal of imports/comments, with focused imports replacing
 the upstream umbrella import. These files are freshly elaborated and included in the
 same transitive-axiom audit; they are not trusted as opaque external results.
+`BallRayRetraction` separately adapts quadratic identities from `FixedPoint/BrouwerBall`;
+its changed statements and proofs are attributed as excerpts, not counted among the
+five normalized full copies. The Appendix 8 inventory is complete with the explicit
+nonempty-domain correction to A8.4; the Chapter 14 obligations above remain open.

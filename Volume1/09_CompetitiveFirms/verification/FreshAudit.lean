@@ -15608,6 +15608,1059 @@ theorem comprehensive_input_data_minimal {I : Type*} {k : ℕ}
 
 end Kreps.CompetitiveFirms
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Local input improvements and correspondence continuity
+
+Kreps, Chapter 9, p. 228, challenge 1. Nesting identifies lower hemicontinuity
+on Y° with arbitrarily nearby inputs capable of strictly greater output in every
+coordinate. The improving output can itself be chosen in Y° by interpolation.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- Every relative neighborhood contains an output vector strictly larger in every coordinate. -/
+def LocallyHigherOutputs {m : ℕ} (D : Set (Fin m → ℝ)) (y : Fin m → ℝ) : Prop :=
+  ∀ U ∈ 𝓝[D] y, ∃ z ∈ U ∩ D, ∀ i, y i < z i
+
+/-- A downward feasible domain admits nearby strict improvements below any dominating point. -/
+theorem locallyHigherOutputs_of_dominated {m : ℕ} {D : Set (Fin m → ℝ)}
+    (hD : ∀ z ∈ D, ∀ w, 0 ≤ w → w ≤ z → w ∈ D)
+    {y : Fin m → ℝ} (hy : 0 ≤ y)
+    (hdom : ∃ z ∈ D, ∀ i, y i < z i) : LocallyHigherOutputs D y := by
+  obtain ⟨z, hz, hyz⟩ := hdom
+  let l := fun t : ℝ => y + t • (z - y)
+  have hlmem : ∀ t ∈ Set.Icc (0 : ℝ) 1, l t ∈ D := by
+    intro t ht
+    apply hD z hz
+    · intro i
+      dsimp [l]
+      exact add_nonneg (hy i) (mul_nonneg ht.1 (sub_nonneg.mpr (hyz i).le))
+    · intro i
+      dsimp [l]
+      nlinarith [hyz i, ht.1, ht.2]
+  have hl : Tendsto l (𝓝[>] (0 : ℝ)) (𝓝[D] y) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · have h : Continuous l := by dsimp [l]; fun_prop
+      have h' : Tendsto l (𝓝[>] (0 : ℝ)) (𝓝 (l 0)) :=
+        (h.continuousAt (x := (0 : ℝ))).tendsto.mono_left nhdsWithin_le_nhds
+      simpa only [l, zero_smul, add_zero] using h'
+    · filter_upwards [self_mem_nhdsWithin,
+        (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds]
+        with t ht ht1
+      exact hlmem t ⟨ht.le, ht1.le⟩
+  intro U hU
+  have hpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  obtain ⟨t, ht, hUt, ht1⟩ :=
+    (hpos.and ((hl.eventually hU).and
+      ((eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono
+        nhdsWithin_le_nhds))).exists
+  refine ⟨l t, ⟨hUt, hlmem t ⟨ht.le, ht1.le⟩⟩, ?_⟩
+  intro i
+  dsimp [l]
+  have htpos : (0 : ℝ) < t := ht
+  nlinarith [hyz i]
+
+/-- Nested input requirements are lower hemicontinuous exactly when local improvements exist. -/
+theorem nested_input_local_improvement_iff {m n : ℕ}
+    {D : Set (Fin m → ℝ)} {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hn : ∀ y ∈ D, ∀ y' ∈ D, y' ≤ y → V y ⊆ V y')
+    {y : Fin m → ℝ} (hup : LocallyHigherOutputs D y) :
+    LowerHemicontinuousWithinAt V D y ↔
+      ∀ x ∈ V y, ∀ U ∈ 𝓝 x, ∃ z ∈ D, ∃ x' ∈ V z ∩ U, ∀ i, y i < z i := by
+  constructor
+  · intro hl x hx U hU
+    obtain ⟨W, hWU, hWo, hxW⟩ := mem_nhds_iff.mp hU
+    have h := (lowerHemicontinuousWithinAt_iff.mp hl) W hWo ⟨x, hx, hxW⟩
+    obtain ⟨z, hz, hyz⟩ := hup {z | (V z ∩ W).Nonempty} h
+    obtain ⟨x', hx', hx'W⟩ := hz.1
+    exact ⟨z, hz.2, x', ⟨hx', hWU hx'W⟩, hyz⟩
+  · intro hi
+    apply lowerHemicontinuousWithinAt_iff.mpr
+    intro U hU hhit
+    obtain ⟨x, hx, hxU⟩ := hhit
+    obtain ⟨z, hz, x', hx', hyz⟩ := hi x hx U (hU.mem_nhds hxU)
+    have hbelow : ∀ᶠ q in 𝓝 y, q ≤ z := by
+      change ∀ᶠ q in 𝓝 y, ∀ i, q i ≤ z i
+      rw [eventually_all]
+      intro i
+      have h := (continuous_apply i).continuousAt.eventually (eventually_lt_nhds (hyz i))
+      exact h.mono fun _ hq => hq.le
+    filter_upwards [hbelow.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with q hq hqD
+    exact ⟨x', hn z hz q hqD hq hx'.1, hx'.2⟩
+
+/-- The domain Y° of Proposition 9.26: nonnegative outputs strictly dominated by feasible
+outputs. -/
+def InteriorFeasibleOutputs {m n : ℕ} (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    Set (Fin m → ℝ) := {y | 0 ≤ y ∧ ∃ z, (V z).Nonempty ∧ ∀ i, y i < z i}
+
+/-- The domain Y° has arbitrarily nearby coordinatewise strict output improvements. -/
+theorem interiorFeasibleOutputs_locallyHigher {m n : ℕ}
+    (V : (Fin m → ℝ) → Set (Fin n → ℝ)) {y : Fin m → ℝ}
+    (hy : y ∈ InteriorFeasibleOutputs V) :
+    LocallyHigherOutputs (InteriorFeasibleOutputs V) y := by
+  apply locallyHigherOutputs_of_dominated
+  · intro z hz w hw hwz
+    obtain ⟨z', hz', hzz'⟩ := hz.2
+    exact ⟨hw, z', hz', fun i => (hwz i).trans_lt (hzz' i)⟩
+  · exact hy.1
+  · obtain ⟨z, hz, hyz⟩ := hy.2
+    let w : Fin m → ℝ := fun i => (y i + z i) / 2
+    refine ⟨w, ⟨?_, z, hz, ?_⟩, ?_⟩
+    · intro i
+      have h := hy.1 i
+      change 0 ≤ (y i + z i) / 2
+      change 0 ≤ y i at h
+      linarith [hyz i]
+    · intro i
+      dsimp [w]
+      linarith [hyz i]
+    · intro i
+      dsimp [w]
+      linarith [hyz i]
+
+/-- Challenge 1, p. 228, with the improving output chosen inside Y°. -/
+theorem input_challenge_1 {m n : ℕ}
+    {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hn : ∀ y y', 0 ≤ y' → y' ≤ y → V y ⊆ V y')
+    {y : Fin m → ℝ} (hy : y ∈ InteriorFeasibleOutputs V) :
+    LowerHemicontinuousWithinAt V (InteriorFeasibleOutputs V) y ↔
+      ∀ x ∈ V y, ∀ U ∈ 𝓝 x, ∃ z ∈ InteriorFeasibleOutputs V,
+        ∃ x' ∈ V z ∩ U, ∀ i, y i < z i :=
+  nested_input_local_improvement_iff (fun z _ w hw hle => hn z w hw.1 hle)
+    (interiorFeasibleOutputs_locallyHigher V hy)
+
+/-- Challenge 1, p. 228: nesting makes lower hemicontinuity equivalent to local strict output
+improvement. -/
+theorem input_challenge_1_literal {m n : ℕ}
+    {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hn : ∀ y y', 0 ≤ y' → y' ≤ y → V y ⊆ V y')
+    {y : Fin m → ℝ} (hy : y ∈ InteriorFeasibleOutputs V) :
+    LowerHemicontinuousWithinAt V (InteriorFeasibleOutputs V) y ↔
+      ∀ x ∈ V y, ∀ U ∈ 𝓝 x, ∃ z, ∃ x' ∈ V z ∩ U, ∀ i, y i < z i := by
+  rw [input_challenge_1 hn hy]
+  constructor
+  · intro h x hx U hU
+    obtain ⟨z, _, x', hx', hlt⟩ := h x hx U hU
+    exact ⟨z, x', hx', hlt⟩
+  · intro h x hx U hU
+    obtain ⟨z, x', hx', hlt⟩ := h x hx U hU
+    let w : Fin m → ℝ := fun i => (y i + z i) / 2
+    have hw : 0 ≤ w := by
+      intro i
+      have h := hy.1 i
+      change 0 ≤ y i at h
+      change 0 ≤ (y i + z i) / 2
+      linarith [hlt i]
+    have hwz : ∀ i, w i < z i := fun i => by dsimp [w]; linarith [hlt i]
+    have hyw : ∀ i, y i < w i := fun i => by dsimp [w]; linarith [hlt i]
+    refine ⟨w, ⟨hw, z, ⟨x', hx'.1⟩, hwz⟩, x', ?_, hyw⟩
+    exact ⟨hn z w hw (fun i => (hwz i).le) hx'.1, hx'.2⟩
+
+/-- Lower hemicontinuity is exactly Definition A4.2b in first-countable spaces.
+The converse uses the eventual-membership version of the Mathlib sequence criterion. -/
+theorem lowerHemicontinuous_iff_sequentialLower {P X : Type*}
+    [TopologicalSpace P] [TopologicalSpace X] [FirstCountableTopology P]
+    [FirstCountableTopology X] (V : P → Set X) :
+    LowerHemicontinuous V ↔ Consumer.SequentialLower V := by
+  constructor
+  · intro h p p0 hp x hx
+    exact LowerHemicontinuousAt.exists_seq_tendsto (h p0) hp hx
+  · intro h p0
+    apply lowerHemicontinuousAt_iff.mpr
+    intro U hU hhit
+    obtain ⟨x, hx, hxU⟩ := hhit
+    by_contra hn
+    obtain ⟨p, hp, hpU⟩ := exists_seq_forall_of_frequently (not_eventually.mp hn)
+    obtain ⟨xs, hxs, hlim⟩ := h p p0 hp x hx
+    obtain ⟨j, hj, hjU⟩ := (hxs.and (hlim.eventually (hU.mem_nhds hxU))).exists
+    exact hpU j ⟨xs j, hj, hjU⟩
+
+/-- Restricting to the output domain converts relative lower hemicontinuity to an ordinary one. -/
+theorem lowerHemicontinuousWithinAt_iff_subtype {m n : ℕ}
+    (V : (Fin m → ℝ) → Set (Fin n → ℝ)) {D : Set (Fin m → ℝ)} {y : Fin m → ℝ}
+    (hy : y ∈ D) : LowerHemicontinuousWithinAt V D y ↔
+      LowerHemicontinuousAt (fun z : D => V z.val) ⟨y, hy⟩ := by
+  simp only [lowerHemicontinuousWithinAt_iff, lowerHemicontinuousAt_iff,
+    nhdsWithin_eq_map_subtype_coe hy, eventually_map]
+
+/-- Challenge 1, p. 228, in the exact sequential convention of Definition A4.2b on Y°. -/
+theorem input_challenge_1_book {m n : ℕ}
+    {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hn : ∀ y y', 0 ≤ y' → y' ≤ y → V y ⊆ V y') :
+    Consumer.SequentialLower (fun y : InteriorFeasibleOutputs V => V y.val) ↔
+      ∀ y ∈ InteriorFeasibleOutputs V, ∀ x ∈ V y, ∀ U ∈ 𝓝 x,
+        ∃ z, ∃ x' ∈ V z ∩ U, ∀ i, y i < z i := by
+  rw [← lowerHemicontinuous_iff_sequentialLower]
+  constructor
+  · intro h y hy
+    exact (input_challenge_1_literal hn hy).mp
+      ((lowerHemicontinuousWithinAt_iff_subtype V hy).mpr (h ⟨y, hy⟩))
+  · intro h y
+    exact (lowerHemicontinuousWithinAt_iff_subtype V y.property).mp
+      ((input_challenge_1_literal hn y.property).mpr (h y y.property))
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuity of input requirements recovered from cost
+
+Kreps, Chapter 9, p. 228, challenge 2. Positive prices are normalized before a
+compactness argument; perturbation into the strictly positive orthant handles
+boundary price limits. This proves lower hemicontinuity without requiring a
+compact input set. The upper conclusion is the sequential closed-graph condition
+used in Appendix 4, not the stronger open-set upper hemicontinuity convention.
+The final wrapper proves both of the book's sequential continuity conditions.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- Nonnegative concave degree-one candidate cost is nondecreasing in input prices. -/
+theorem candidateCost_monotone_prices {n : ℕ} {C : (Fin n → ℝ) → ℝ}
+    (hC : ∀ p, StrictlyPositive p → 0 ≤ C p)
+    (hc : ConcaveOn ℝ (posPrices n) C) (hh : HD1OnPos C) : MonotoneOnPos C := by
+  intro p q hp hpq
+  have hq := integ_strictlyPositive_of_le hp hpq
+  obtain ⟨x, hx⟩ := ((proposition_9_24_i hC hc hh).2.2.2 q hq).1
+  have he : q ⬝ᵥ x = C q := (supportFn_eq_of_mem_argmin hx).symm.trans
+    ((proposition_9_24_i hC hc hh).2.2.2 q hq).2
+  exact (hx.1.2 p hp).trans ((Finset.sum_le_sum fun i _ =>
+    mul_le_mul_of_nonneg_right (hpq i) (hx.1.1 i)).trans_eq he)
+
+/-- Normalize positive prices onto the compact nonnegative unit simplex. -/
+theorem normalized_positive_price {n : ℕ} [NeZero n] {p : Fin n → ℝ}
+    (hp : StrictlyPositive p) :
+    0 < ∑ i, p i ∧ StrictlyPositive ((∑ i, p i)⁻¹ • p) ∧
+      (∑ i, ((∑ j, p j)⁻¹ • p) i) = 1 ∧
+      (∑ i, p i)⁻¹ • p ∈ Set.Icc (0 : Fin n → ℝ) 1 := by
+  have hsum : 0 < ∑ i, p i := Finset.sum_pos (fun i _ => hp i) Finset.univ_nonempty
+  have hpos : StrictlyPositive ((∑ i, p i)⁻¹ • p) :=
+    fun i => mul_pos (inv_pos.mpr hsum) (hp i)
+  have he : (∑ i, ((∑ j, p j)⁻¹ • p) i) = 1 := by
+    simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, inv_mul_cancel₀ hsum.ne']
+  refine ⟨hsum, hpos, he, fun i => (hpos i).le, fun i => ?_⟩
+  have h := Finset.single_le_sum (fun j _ => (hpos j).le) (Finset.mem_univ i)
+  exact h.trans_eq he
+
+/-- Every strictly augmented feasible input stays feasible at sufficiently nearby parameters. -/
+theorem recoveredSet_strict_approximation {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] {n : ℕ} [NeZero n] (C : P → (Fin n → ℝ) → ℝ)
+    (hm : ∀ y, MonotoneOnPos (C y)) (hh : ∀ y, HD1OnPos (C y))
+    (hc : Continuous (fun q : P × posPrices n => C q.1 q.2))
+    {y : P} {x : Fin n → ℝ} (hx : x ∈ recoveredSet (C y)) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ y' in 𝓝 y, x + ε • (1 : Fin n → ℝ) ∈ recoveredSet (C y') := by
+  classical
+  let x' := x + ε • (1 : Fin n → ℝ)
+  have hx' : 0 ≤ x' := fun i => add_nonneg (hx.1 i) (by simpa using hε.le)
+  by_contra hn
+  have hfreq : ∃ᶠ y' in 𝓝 y, x' ∉ recoveredSet (C y') := not_eventually.mp hn
+  obtain ⟨ys, hys, hy⟩ := mem_closure_iff_seq_limit.mp hfreq.mem_closure
+  have hbad : ∀ j, ∃ p : Fin n → ℝ, StrictlyPositive p ∧ p ⬝ᵥ x' < C (ys j) p := by
+    intro j
+    by_contra h
+    push Not at h
+    exact hys j ⟨hx', h⟩
+  choose p hp hval using hbad
+  let r := fun j => (∑ i, p j i)⁻¹ • p j
+  have hr := fun j => normalized_positive_price (hp j)
+  have hrval : ∀ j, r j ⬝ᵥ x' < C (ys j) (r j) := by
+    intro j
+    dsimp [r]
+    rw [hh _ _ (hp j) _ (inv_pos.mpr (hr j).1), smul_dotProduct, smul_eq_mul]
+    exact mul_lt_mul_of_pos_left (hval j) (inv_pos.mpr (hr j).1)
+  obtain ⟨q, hq, φ, hφ, hlim⟩ :=
+    (isCompact_Icc : IsCompact (Set.Icc (0 : Fin n → ℝ) 1)).tendsto_subseq
+      (fun j => (hr j).2.2.2)
+  have hsumq : ∑ i, q i = 1 := by
+    have ht : Tendsto (fun j => ∑ i, r (φ j) i) atTop (𝓝 (∑ i, q i)) :=
+      tendsto_finsetSum _ fun i _ => (continuous_apply i).continuousAt.tendsto.comp hlim
+    have he : (fun j => ∑ i, r (φ j) i) = fun _ => (1 : ℝ) :=
+      funext fun j => (hr (φ j)).2.2.1
+    rw [he] at ht
+    exact tendsto_nhds_unique ht tendsto_const_nhds
+  let s := ∑ i, x i
+  have hs : 0 ≤ s := Finset.sum_nonneg fun i _ => hx.1 i
+  let δ := ε / (2 * (1 + s))
+  have hδ : 0 < δ := div_pos hε (by positivity)
+  have hδs : δ * s < ε := by
+    have he : δ * (2 * (1 + s)) = ε := div_mul_cancel₀ _ (by positivity)
+    nlinarith
+  have hqδ : StrictlyPositive (q + δ • (1 : Fin n → ℝ)) := by
+    intro i
+    change 0 < q i + δ * 1
+    exact add_pos_of_nonneg_of_pos (hq.1 i) (by simpa using hδ)
+  have hrδ : ∀ j, StrictlyPositive (r j + δ • (1 : Fin n → ℝ)) := by
+    intro j i
+    change 0 < r j i + δ * 1
+    have h := (hr j).2.1 i
+    nlinarith
+  have hprice : Tendsto (fun j =>
+      (⟨r (φ j) + δ • (1 : Fin n → ℝ), hrδ (φ j)⟩ : posPrices n)) atTop
+      (𝓝 ⟨q + δ • (1 : Fin n → ℝ), hqδ⟩) := by
+    apply tendsto_subtype_rng.mpr
+    exact hlim.add_const _
+  have hcost : Tendsto (fun j => C (ys (φ j)) (r (φ j) + δ • (1 : Fin n → ℝ)))
+      atTop (𝓝 (C y (q + δ • (1 : Fin n → ℝ)))) :=
+    hc.continuousAt.tendsto.comp ((hy.comp hφ.tendsto_atTop).prodMk_nhds hprice)
+  have hdot : Tendsto (fun j => r (φ j) ⬝ᵥ x') atTop (𝓝 (q ⬝ᵥ x')) :=
+    (by fun_prop : Continuous fun r : Fin n → ℝ => r ⬝ᵥ x').continuousAt.tendsto.comp hlim
+  have hle : q ⬝ᵥ x' ≤ C y (q + δ • (1 : Fin n → ℝ)) := by
+    apply le_of_tendsto_of_tendsto hdot hcost
+    exact Eventually.of_forall fun j => (hrval (φ j)).le.trans
+      (hm _ _ _ (hr (φ j)).2.1 (fun i => by
+        change r (φ j) i ≤ r (φ j) i + δ * 1
+        linarith))
+  have hub := hx.2 _ hqδ
+  have hdotq : q ⬝ᵥ x' = q ⬝ᵥ x + ε := by
+    simp only [x', dotProduct_add, dotProduct_smul, smul_eq_mul, dotProduct_one, hsumq,
+      mul_one]
+  have hdotx : (q + δ • (1 : Fin n → ℝ)) ⬝ᵥ x = q ⬝ᵥ x + δ * s := by
+    simp only [s, add_dotProduct, smul_dotProduct, smul_eq_mul, one_dotProduct]
+  rw [hdotq] at hle
+  rw [hdotx] at hub
+  linarith
+
+/-- Jointly continuous homogeneous monotone costs recover lower hemicontinuous input sets. -/
+theorem recoveredSet_lowerHemicontinuous {P : Type*} [TopologicalSpace P]
+    [FirstCountableTopology P] {n : ℕ} [NeZero n] (C : P → (Fin n → ℝ) → ℝ)
+    (hm : ∀ y, MonotoneOnPos (C y)) (hh : ∀ y, HD1OnPos (C y))
+    (hc : Continuous (fun q : P × posPrices n => C q.1 q.2)) :
+    LowerHemicontinuous (fun y => recoveredSet (C y)) := by
+  intro y
+  apply lowerHemicontinuousAt_iff.mpr
+  intro U hU hhit
+  obtain ⟨x, hx, hxU⟩ := hhit
+  have hl : Tendsto (fun ε : ℝ => x + ε • (1 : Fin n → ℝ)) (𝓝[>] 0) (𝓝 x) := by
+    have h : Continuous (fun ε : ℝ => x + ε • (1 : Fin n → ℝ)) := by fun_prop
+    simpa only [zero_smul, add_zero] using
+      (h.continuousAt (x := (0 : ℝ))).tendsto.mono_left
+        (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  have hpos : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
+  obtain ⟨ε, hε, hεU⟩ := (hpos.and (hl.eventually (hU.mem_nhds hxU))).exists
+  filter_upwards [recoveredSet_strict_approximation C hm hh hc hx hε] with z hz
+  exact ⟨x + ε • (1 : Fin n → ℝ), hz, hεU⟩
+
+/-- Jointly continuous costs recover the closed-graph upper condition of Definition A4.2a. -/
+theorem recoveredSet_sequentialUpper {P : Type*} [TopologicalSpace P] {n : ℕ}
+    (C : P → (Fin n → ℝ) → ℝ)
+    (hc : Continuous (fun q : P × posPrices n => C q.1 q.2)) :
+    Consumer.SequentialUpper (fun y => recoveredSet (C y)) := by
+  intro ys xs y x hy hx hmem
+  refine ⟨?_, ?_⟩
+  · exact isClosed_Ici.mem_of_tendsto hx (Eventually.of_forall fun j => (hmem j).1)
+  · intro p hp
+    have hc' : Tendsto (fun j => C (ys j) p) atTop (𝓝 (C y p)) :=
+      hc.continuousAt.tendsto.comp
+        (hy.prodMk_nhds (tendsto_const_nhds (x := (⟨p, hp⟩ : posPrices n))))
+    have hd : Tendsto (fun j => p ⬝ᵥ xs j) atTop (𝓝 (p ⬝ᵥ x)) :=
+      (by fun_prop : Continuous fun x : Fin n → ℝ => p ⬝ᵥ x).continuousAt.tendsto.comp hx
+    exact le_of_tendsto_of_tendsto hc' hd (Eventually.of_forall fun j => (hmem j).2 p hp)
+
+/-- In the zero-input dimension, degree-one candidate cost recovers the full singleton space. -/
+theorem recoveredSet_zero_goods (C : (Fin 0 → ℝ) → ℝ) (hh : HD1OnPos C) :
+    recoveredSet C = Set.univ := by
+  have h := hh 0 (fun i => Fin.elim0 i) 2 (by norm_num)
+  simp only [smul_zero] at h
+  have h0 : C 0 = 0 := by linarith
+  apply Set.eq_univ_of_forall
+  intro x
+  refine ⟨fun i => Fin.elim0 i, ?_⟩
+  intro p _
+  have hp : p = 0 := Subsingleton.elim _ _
+  rw [hp, h0, zero_dotProduct]
+
+/-- Challenge 2, p. 228: recovered requirements satisfy both continuity conditions and nesting. -/
+theorem input_challenge_2 {m n : ℕ}
+    (C : (Fin m → ℝ) → (Fin n → ℝ) → ℝ)
+    (hC : ∀ y, StrictlyPositive y → ∀ p, StrictlyPositive p → 0 ≤ C y p)
+    (hv : ∀ y, StrictlyPositive y → ConcaveOn ℝ (posPrices n) (C y))
+    (hh : ∀ y, StrictlyPositive y → HD1OnPos (C y))
+    (hy : ∀ y z, StrictlyPositive y → StrictlyPositive z → y ≤ z →
+      ∀ p, StrictlyPositive p → C y p ≤ C z p)
+    (hc : Continuous (fun q : posPrices m × posPrices n => C q.1 q.2)) :
+    Consumer.SequentialUpper (fun y : posPrices m => recoveredSet (C y.val)) ∧
+      LowerHemicontinuous (fun y : posPrices m => recoveredSet (C y.val)) ∧
+      ∀ y z : posPrices m, y.val ≤ z.val → recoveredSet (C z.val) ⊆ recoveredSet (C y.val) := by
+  by_cases hn : n = 0
+  · subst n
+    have he : ∀ y : posPrices m, recoveredSet (C y.val) = Set.univ :=
+      fun y => recoveredSet_zero_goods _ (hh y y.property)
+    refine ⟨recoveredSet_sequentialUpper _ hc, ?_, ?_⟩
+    · intro y
+      apply lowerHemicontinuousAt_iff.mpr
+      intro U _ hhit
+      exact Eventually.of_forall fun z => by simpa only [he y, he z] using hhit
+    · intro y z _
+      rw [he y, he z]
+  · let : NeZero n := ⟨hn⟩
+    refine ⟨recoveredSet_sequentialUpper _ hc, ?_, ?_⟩
+    · exact recoveredSet_lowerHemicontinuous _
+        (fun y => candidateCost_monotone_prices (hC y y.property)
+          (hv y y.property) (hh y y.property)) (fun y => hh y y.property) hc
+    · intro y z hyz x hx
+      exact ⟨hx.1, fun p hp => (hy y z y.property z.property hyz p hp).trans (hx.2 p hp)⟩
+
+/-- Challenge 2 in the exact sequential continuity vocabulary of Appendix 4, Definition A4.2. -/
+theorem input_challenge_2_book_continuous {m n : ℕ}
+    (C : (Fin m → ℝ) → (Fin n → ℝ) → ℝ)
+    (hC : ∀ y, StrictlyPositive y → ∀ p, StrictlyPositive p → 0 ≤ C y p)
+    (hv : ∀ y, StrictlyPositive y → ConcaveOn ℝ (posPrices n) (C y))
+    (hh : ∀ y, StrictlyPositive y → HD1OnPos (C y))
+    (hy : ∀ y z, StrictlyPositive y → StrictlyPositive z → y ≤ z →
+      ∀ p, StrictlyPositive p → C y p ≤ C z p)
+    (hc : Continuous (fun q : posPrices m × posPrices n => C q.1 q.2)) :
+    Consumer.SequentialUpper (fun y : posPrices m => recoveredSet (C y.val)) ∧
+      Consumer.SequentialLower (fun y : posPrices m => recoveredSet (C y.val)) := by
+  have h := input_challenge_2 C hC hv hh hy hc
+  exact ⟨h.1, fun ys y hy x hx =>
+    LowerHemicontinuousAt.exists_seq_tendsto (h.2.1 y) hy hx⟩
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The firm specified by a production function
+
+Kreps, Problem 9.15, p. 232. The output good occupies the first coordinate exactly
+as printed. Functions are represented by ambient real extensions; their economic
+domain is the nonnegative input orthant, and recovery of a nonnegative output
+supremum explicitly requires nonnegative feasible output. Negative net output is
+retained in the hypograph to express free disposal, while the defining output fiber
+is nonnegative. Nonempty bounded fibers and closedness derive actual attainment.
+
+Geometry is translated into monotonicity, upper semicontinuity, concavity,
+homogeneity, scale inequalities and superadditivity. Profit and conditional input
+demand use the existing chapter definitions; first-order sufficiency uses the
+attributed calculus lemmas already available in ProfitFOC.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- Problem 9.15: output is the first coordinate, followed by the negatives of input quantities. -/
+def productionPlan {n : ℕ} (y : ℝ) (x : Fin n → ℝ) : Fin (n + 1) → ℝ :=
+  Fin.cons y (-x)
+
+/-- Read the nonnegative input quantities from the last n signed coordinates. -/
+def productionInputs {n : ℕ} (z : Fin (n + 1) → ℝ) : Fin n → ℝ :=
+  fun i => -z i.succ
+
+/-- The production-function hypograph, with output disposal and nonnegative input quantities. -/
+def productionTechnology {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    Set (Fin (n + 1) → ℝ) := {z | 0 ≤ productionInputs z ∧ z 0 ≤ f (productionInputs z)}
+
+/-- Reading the input quantities of an encoded production plan recovers the original inputs. -/
+theorem productionInputs_plan {n : ℕ} (y : ℝ) (x : Fin n → ℝ) :
+    productionInputs (productionPlan y x) = x := by
+  ext i
+  simp [productionInputs, productionPlan]
+
+/-- Every signed vector is recovered from its first output coordinate and input quantities. -/
+theorem productionPlan_inputs {n : ℕ} (z : Fin (n + 1) → ℝ) :
+    productionPlan (z 0) (productionInputs z) = z := by
+  ext i
+  refine Fin.cases ?_ (fun j => ?_) i <;> simp [productionPlan, productionInputs]
+
+/-- A plan belongs to the technology exactly when inputs are nonnegative and output is feasible. -/
+theorem productionTechnology_mem {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    {y : ℝ} {x : Fin n → ℝ} :
+    productionPlan y x ∈ productionTechnology f ↔ 0 ≤ x ∧ y ≤ f x := by
+  change 0 ≤ productionInputs (productionPlan y x) ∧
+    productionPlan y x 0 ≤ f (productionInputs (productionPlan y x)) ↔ _
+  rw [productionInputs_plan]
+  rfl
+
+/-- Adding signed production plans adds their outputs and their input quantities. -/
+theorem productionPlan_add {n : ℕ} (y v : ℝ) (x w : Fin n → ℝ) :
+    productionPlan y x + productionPlan v w = productionPlan (y + v) (x + w) := by
+  ext i
+  refine Fin.cases ?_ (fun j => ?_) i <;> simp [productionPlan, add_comm]
+
+/-- Scaling a signed production plan scales its output and input quantities. -/
+theorem productionPlan_smul {n : ℕ} (a y : ℝ) (x : Fin n → ℝ) :
+    a • productionPlan y x = productionPlan (a * y) (a • x) := by
+  ext i
+  refine Fin.cases ?_ (fun j => ?_) i <;> simp [productionPlan, smul_eq_mul]
+
+/-- The exact supremum in Problem 9.15 recovers a nonnegative production function. -/
+theorem productionFunction_recovered {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    {x : Fin n → ℝ} (hx : 0 ≤ x) (hf : 0 ≤ f x) :
+    sSup {y : ℝ | 0 ≤ y ∧ productionPlan y x ∈ productionTechnology f} = f x := by
+  have he : {y : ℝ | 0 ≤ y ∧ productionPlan y x ∈ productionTechnology f} =
+      Set.Icc 0 (f x) := by ext y; simp [productionTechnology_mem, hx]
+  rw [he, csSup_Icc hf]
+
+/-- Free disposal is equivalent to monotonicity of the production function on nonnegative
+inputs. -/
+theorem productionTechnology_freeDisposal {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    FreeDisposal (productionTechnology f) ↔ MonotoneOn f (Set.Ici 0) := by
+  constructor
+  · intro h x hx w hw hxw
+    have hmem : productionPlan (f x) w ∈ productionTechnology f := by
+      apply h _ (productionTechnology_mem.mpr ⟨hx, le_rfl⟩)
+      intro i
+      refine Fin.cases ?_ (fun j => ?_) i
+      · simp [productionPlan]
+      · simpa [productionPlan] using neg_le_neg (hxw j)
+    exact (productionTechnology_mem.mp hmem).2
+  · intro h z hz w hw
+    have hi : productionInputs z ≤ productionInputs w := fun i => neg_le_neg (hw i.succ)
+    exact ⟨hz.1.trans hi, (hw 0).trans (hz.2.trans (h hz.1 (hz.1.trans hi) hi))⟩
+
+/-- A production-function technology is convex exactly when its production function is concave. -/
+theorem productionTechnology_convex {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    Convex ℝ (productionTechnology f) ↔ ConcaveOn ℝ (Set.Ici 0) f := by
+  constructor
+  · intro h
+    refine ⟨convex_Ici 0, fun x hx w hw a b ha hb hab => ?_⟩
+    have hm := h (productionTechnology_mem.mpr ⟨hx, le_rfl⟩)
+      (productionTechnology_mem.mpr ⟨hw, le_rfl⟩) ha hb hab
+    rw [productionPlan_smul, productionPlan_smul, productionPlan_add,
+      productionTechnology_mem] at hm
+    exact hm.2
+  · intro h z hz w hw a b ha hb hab
+    have he : productionInputs (a • z + b • w) =
+        a • productionInputs z + b • productionInputs w := by ext i; simp [productionInputs]; ring
+    refine ⟨?_, ?_⟩
+    · rw [he]
+      exact add_nonneg (smul_nonneg ha hz.1) (smul_nonneg hb hw.1)
+    · change a * z 0 + b * w 0 ≤ _
+      rw [he]
+      exact (add_le_add (mul_le_mul_of_nonneg_left hz.2 ha)
+        (mul_le_mul_of_nonneg_left hw.2 hb)).trans (h.2 hz.1 hw.1 ha hb hab)
+
+/-- Closedness is equivalent to upper semicontinuity on the full nonnegative input orthant. -/
+theorem productionTechnology_closed {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    IsClosed (productionTechnology f) ↔ UpperSemicontinuousOn f (Set.Ici 0) := by
+  rw [upperSemicontinuousOn_iff_isClosed_hypograph isClosed_Ici]
+  constructor
+  · intro h
+    have hc : Continuous (fun p : (Fin n → ℝ) × ℝ => productionPlan p.2 p.1) := by
+      apply continuous_pi
+      intro i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp only [productionPlan, Fin.cons_zero,
+        Fin.cons_succ, Pi.neg_apply] <;> fun_prop
+    have he : {p : (Fin n → ℝ) × ℝ | p.1 ∈ Set.Ici 0 ∧ p.2 ≤ f p.1} =
+        (fun p : (Fin n → ℝ) × ℝ => productionPlan p.2 p.1) ⁻¹' productionTechnology f := by
+      ext p
+      exact productionTechnology_mem.symm
+    rw [he]
+    exact h.preimage hc
+  · intro h
+    have hc : Continuous (fun z : Fin (n + 1) → ℝ => (productionInputs z, z 0)) := by
+      unfold productionInputs
+      fun_prop
+    exact h.preimage hc
+
+/-- Technology feasibility under a fixed scale is equivalent to the corresponding output
+inequality. -/
+theorem productionTechnology_scale {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    {a : ℝ} (ha : 0 ≤ a) :
+    (∀ z ∈ productionTechnology f, a • z ∈ productionTechnology f) ↔
+      ∀ x, 0 ≤ x → a * f x ≤ f (a • x) := by
+  constructor
+  · intro h x hx
+    have hm := h _ (productionTechnology_mem.mpr ⟨hx, le_rfl⟩)
+    rw [productionPlan_smul, productionTechnology_mem] at hm
+    exact hm.2
+  · intro h z hz
+    rw [← productionPlan_inputs z] at hz ⊢
+    rw [productionTechnology_mem] at hz
+    rw [productionPlan_smul, productionTechnology_mem]
+    exact ⟨smul_nonneg ha hz.1, (mul_le_mul_of_nonneg_left hz.2 ha).trans (h _ hz.1)⟩
+
+/-- Decreasing returns, including zero contraction, in production-function form. -/
+theorem productionTechnology_decreasingReturns {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    NonincreasingReturns (productionTechnology f) ↔
+      ∀ a : ℝ, 0 ≤ a → a ≤ 1 → ∀ x, 0 ≤ x → a * f x ≤ f (a • x) := by
+  constructor
+  · intro h a ha ha1
+    exact (productionTechnology_scale ha).mp (fun z hz => h z hz a ha ha1)
+  · intro h z hz a ha ha1
+    exact (productionTechnology_scale ha).mpr (h a ha ha1) z hz
+
+/-- Increasing returns in production-function form, including the unit scale. -/
+theorem productionTechnology_increasingReturns {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    NondecreasingReturns (productionTechnology f) ↔
+      ∀ a : ℝ, 1 ≤ a → ∀ x, 0 ≤ x → a * f x ≤ f (a • x) := by
+  constructor
+  · intro h a ha
+    exact (productionTechnology_scale (zero_le_one.trans ha)).mp (fun z hz => h z hz a ha)
+  · intro h z hz a ha
+    exact (productionTechnology_scale (zero_le_one.trans ha)).mpr (h a ha) z hz
+
+/-- Additivity of technology is equivalent to superadditivity on nonnegative inputs. -/
+theorem productionTechnology_additive {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    Additive (productionTechnology f) ↔
+      ∀ x, 0 ≤ x → ∀ w, 0 ≤ w → f x + f w ≤ f (x + w) := by
+  constructor
+  · intro h x hx w hw
+    have hm := h _ (productionTechnology_mem.mpr ⟨hx, le_rfl⟩)
+      _ (productionTechnology_mem.mpr ⟨hw, le_rfl⟩)
+    rw [productionPlan_add, productionTechnology_mem] at hm
+    exact hm.2
+  · intro h z hz v hv
+    rw [← productionPlan_inputs z] at hz ⊢
+    rw [← productionPlan_inputs v] at hv ⊢
+    rw [productionTechnology_mem] at hz hv
+    rw [productionPlan_add, productionTechnology_mem]
+    exact ⟨add_nonneg hz.1 hv.1, (add_le_add hz.2 hv.2).trans (h _ hz.1 _ hv.1)⟩
+
+/-- Constant returns, including zero scale, is equivalent to positive degree-one homogeneity. -/
+theorem productionTechnology_constantReturns {n : ℕ} (f : (Fin n → ℝ) → ℝ) :
+    ConstantReturns (productionTechnology f) ↔
+      ∀ x, 0 ≤ x → ∀ a : ℝ, 0 < a → f (a • x) = a * f x := by
+  constructor
+  · intro h
+    have hscale : ∀ a : ℝ, 0 ≤ a → ∀ x, 0 ≤ x → a * f x ≤ f (a • x) :=
+      fun a ha => (productionTechnology_scale ha).mp (fun z hz => h z hz a ha)
+    intro x hx a ha
+    apply le_antisymm
+    · have h := hscale a⁻¹ (inv_nonneg.mpr ha.le) (a • x) (smul_nonneg ha.le hx)
+      rw [inv_smul_smul₀ ha.ne'] at h
+      have h' := mul_le_mul_of_nonneg_left h ha.le
+      simpa only [← mul_assoc, mul_inv_cancel₀ ha.ne', one_mul] using h'
+    · exact hscale a ha.le x hx
+  · intro h z hz a ha
+    apply (productionTechnology_scale ha).mpr ?_ z hz
+    intro x hx
+    rcases ha.eq_or_lt with he | hp
+    · subst a
+      have h0 := h 0 le_rfl 2 (by norm_num)
+      simp only [smul_zero] at h0
+      simp only [zero_smul, zero_mul]
+      linarith
+    · exact (h x hx a hp).ge
+
+/-- For nonnegative output at zero input, no free production is equivalent to f(0) = 0. -/
+theorem productionTechnology_noFreeLunch {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    (hf : 0 ≤ f 0) : NoFreeLunch (productionTechnology f) ↔ f 0 = 0 := by
+  constructor
+  · intro h
+    have hm : productionPlan (f 0) 0 ∈ productionTechnology f :=
+      productionTechnology_mem.mpr ⟨le_rfl, le_rfl⟩
+    have hn : 0 ≤ productionPlan (f 0) (0 : Fin n → ℝ) := by
+      intro i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp [productionPlan, hf]
+    have he := congrFun (h _ hm hn) 0
+    simpa [productionPlan] using he
+  · intro h z hz hn
+    have hi : productionInputs z = 0 := by
+      ext i
+      exact le_antisymm (neg_nonpos.mpr (hn i.succ)) (hz.1 i)
+    ext i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · have ho := hz.2
+      rw [hi, h] at ho
+      exact le_antisymm ho (hn 0)
+    · have he := congrFun hi j
+      dsimp [productionInputs] at he
+      change z j.succ = 0
+      linarith
+
+/-- Nonnegative output at zero input ensures the shutdown option. -/
+theorem productionTechnology_shutdown {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    (hf : 0 ≤ f 0) : InactionPossible (productionTechnology f) := by
+  change 0 ≤ productionInputs 0 ∧ 0 ≤ f (productionInputs 0)
+  have he : productionInputs (0 : Fin (n + 1) → ℝ) = 0 := by
+    ext i
+    simp [productionInputs]
+  rw [he]
+  exact ⟨le_rfl, hf⟩
+
+/-- The signed netput dot product equals output revenue minus input expenditure. -/
+theorem productionPlan_profit {n : ℕ} (q y : ℝ) (r x : Fin n → ℝ) :
+    Fin.cons q r ⬝ᵥ productionPlan y x = q * y - r ⬝ᵥ x := by
+  simp [productionPlan, dotProduct, Fin.sum_univ_succ, Finset.sum_neg_distrib]
+  ring
+
+/-- At a positive output price, supply is exactly frontier production with profit-maximizing
+inputs. -/
+theorem productionTechnology_supply {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    {q : ℝ} (hq : 0 < q) (r : Fin n → ℝ) (z : Fin (n + 1) → ℝ) :
+    z ∈ supply (productionTechnology f) (Fin.cons q r) ↔
+      0 ≤ productionInputs z ∧ z 0 = f (productionInputs z) ∧
+      ∀ x, 0 ≤ x → q * f x - r ⬝ᵥ x ≤
+        q * f (productionInputs z) - r ⬝ᵥ productionInputs z := by
+  constructor
+  · intro hz
+    have he : z 0 = f (productionInputs z) := by
+      have hh := hz.2 (productionPlan (f (productionInputs z)) (productionInputs z))
+        (productionTechnology_mem.mpr ⟨hz.1.1, le_rfl⟩)
+      rw [productionPlan_profit, ← productionPlan_inputs z, productionPlan_profit] at hh
+      simp only [productionInputs_plan] at hh
+      exact le_antisymm hz.1.2 ((mul_le_mul_iff_right₀ hq).mp (by linarith))
+    refine ⟨hz.1.1, he, ?_⟩
+    intro x hx
+    have hh := hz.2 (productionPlan (f x) x) (productionTechnology_mem.mpr ⟨hx, le_rfl⟩)
+    rw [productionPlan_profit, ← productionPlan_inputs z, productionPlan_profit, he] at hh
+    exact hh
+  · rintro ⟨hx, he, hm⟩
+    refine ⟨⟨hx, he.le⟩, ?_⟩
+    intro w hw
+    have h := hm (productionInputs w) hw.1
+    rw [← productionPlan_inputs w, ← productionPlan_inputs z, productionPlan_profit,
+      productionPlan_profit]
+    have hl := mul_le_mul_of_nonneg_left hw.2 hq.le
+    rw [he]
+    linarith
+
+/-- The extended-real profit value equals the input-only supremum, even when it is infinite. -/
+theorem productionTechnology_profit {n : ℕ} (f : (Fin n → ℝ) → ℝ)
+    {q : ℝ} (hq : 0 ≤ q) (r : Fin n → ℝ) :
+    profitFn (productionTechnology f) (Fin.cons q r) =
+      ⨆ x, ⨆ (_ : 0 ≤ x), ((q * f x - r ⬝ᵥ x : ℝ) : EReal) := by
+  apply le_antisymm
+  · apply profitFn_le
+    intro z hz
+    have h := le_iSup₂ (f := fun x (_ : 0 ≤ x) =>
+      ((q * f x - r ⬝ᵥ x : ℝ) : EReal)) (productionInputs z) hz.1
+    apply le_trans ?_ h
+    apply EReal.coe_le_coe_iff.mpr
+    rw [← productionPlan_inputs z, productionPlan_profit]
+    rw [productionInputs_plan]
+    exact sub_le_sub_right (mul_le_mul_of_nonneg_left hz.2 hq) _
+  · apply iSup₂_le
+    intro x hx
+    have h := le_profitFn (p := Fin.cons q r)
+      (productionTechnology_mem.mpr (show 0 ≤ x ∧ f x ≤ f x from ⟨hx, le_rfl⟩))
+    rwa [productionPlan_profit] at h
+
+/-- Fixed-output requirements are precisely the chapter's existing production-function input
+sets. -/
+theorem productionTechnology_inputs {n : ℕ} (f : (Fin n → ℝ) → ℝ) (y : ℝ) :
+    {x | productionPlan y x ∈ productionTechnology f} = inputReq f y := by
+  ext x
+  exact productionTechnology_mem
+
+/-- Concavity makes the marginal-product inequalities and complementary slackness necessary and
+sufficient. -/
+theorem productionFunction_optimal_iff_foc {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    (hc : ConcaveOn ℝ (Set.Ici 0) f) {q : ℝ} (hq : 0 < q)
+    {r x : Fin n → ℝ} (hx : 0 ≤ x) (hd : DifferentiableAt ℝ f x) :
+    productionPlan (f x) x ∈ supply (productionTechnology f) (Fin.cons q r) ↔
+      (∀ i, q * partialF f x i ≤ r i) ∧
+        (fun i => q * partialF f x i - r i) ⬝ᵥ x = 0 := by
+  rw [productionTechnology_supply hq]
+  rw [productionInputs_plan]
+  simp only [productionPlan, Fin.cons_zero, hx, true_and]
+  constructor
+  · intro h
+    have hf := foc_5_C_2 hx h hd
+    exact ⟨hf.1, hf.2.2⟩
+  · rintro ⟨hle, he⟩
+    exact foc_5_C_2_sufficient hc hq.le hx hd hle he
+
+/-- The nonnegative output fiber used in the literal supremum formula of Problem 9.15. -/
+def productionFiber {n : ℕ} (Z : Set (Fin (n + 1) → ℝ)) (x : Fin n → ℝ) :
+    Set ℝ := {y | 0 ≤ y ∧ productionPlan y x ∈ Z}
+
+/-- The supremum of nonnegative feasible outputs at a fixed input vector (Problem 9.15). -/
+noncomputable def productionFunction {n : ℕ}
+    (Z : Set (Fin (n + 1) → ℝ)) (x : Fin n → ℝ) : ℝ := sSup (productionFiber Z x)
+
+/-- Closed technology with a nonempty bounded output fiber attains the defining output supremum. -/
+theorem productionFunction_attained {n : ℕ} {Z : Set (Fin (n + 1) → ℝ)}
+    (hZ : IsClosed Z) {x : Fin n → ℝ} (hne : (productionFiber Z x).Nonempty)
+    (hb : BddAbove (productionFiber Z x)) :
+    0 ≤ productionFunction Z x ∧ productionPlan (productionFunction Z x) x ∈ Z := by
+  have hc : Continuous (fun y : ℝ => productionPlan y x) := by
+    apply continuous_pi
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i <;> simp only [productionPlan, Fin.cons_zero,
+      Fin.cons_succ] <;> fun_prop
+  have hclosed : IsClosed (productionFiber Z x) := isClosed_Ici.inter (hZ.preimage hc)
+  exact hclosed.csSup_mem hne hb
+
+/-- Output disposal recovers the original nonnegative output fiber from its production function. -/
+theorem productionFunction_representation {n : ℕ} {Z : Set (Fin (n + 1) → ℝ)}
+    (hZ : IsClosed Z) (hdisp : FreeDisposal Z) {x : Fin n → ℝ}
+    (hne : (productionFiber Z x).Nonempty) (hb : BddAbove (productionFiber Z x))
+    {y : ℝ} (hy : 0 ≤ y) :
+    productionPlan y x ∈ Z ↔ y ≤ productionFunction Z x := by
+  constructor
+  · intro hm
+    exact le_csSup hb ⟨hy, hm⟩
+  · intro h
+    apply hdisp _ (productionFunction_attained hZ hne hb).2
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact h
+    · exact le_rfl
+
+/-- Upper semicontinuity and positive input prices give an actual cost-minimizing input vector. -/
+theorem productionFunction_cost_attainment {n : ℕ} {f : (Fin n → ℝ) → ℝ}
+    (hf : UpperSemicontinuousOn f (Set.Ici 0)) {y : ℝ}
+    (hne : ∃ x, 0 ≤ x ∧ y ≤ f x) {r : Fin n → ℝ} (hr : StrictlyPositive r) :
+    ∃ x, x ∈ condDemand f r y ∧ r ⬝ᵥ x = costFn f r y := by
+  have hcl : IsClosed (inputReq f y) := by
+    rw [← productionTechnology_inputs]
+    have hc : Continuous (fun x : Fin n → ℝ => productionPlan y x) := by
+      apply continuous_pi
+      intro i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp only [productionPlan, Fin.cons_zero,
+        Fin.cons_succ, Pi.neg_apply] <;> fun_prop
+    exact ((productionTechnology_closed f).mpr hf).preimage hc
+  obtain ⟨x, hx⟩ := proposition_9_24_b hcl (inputReq_subset_nonneg f y) hne hr
+  exact ⟨x, hx, (supportFn_eq_of_mem_argmin hx).symm⟩
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Efficient segments, supporting prices and differentiability
+
+Kreps, p. 221. An efficient straight segment need not have a strictly positive
+supporting price, even for closed convex free-disposal technology satisfying the
+recession condition. The explicit three-good example distinguishes nonnegative
+support from support in the open price domain. The positive-price interpretation
+of the informal converse therefore needs a supporting-price qualification.
+
+The remaining claims are proved without a convexity assumption on the technology:
+a supported midpoint makes both endpoints optimal, all their convex combinations
+are subgradients, and distinct endpoints imply nondifferentiability wherever profit
+is locally finite. See docs/corrections.md for the precise scope.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- A closed convex disposal technology with an efficient segment supported only at zero input
+prices. -/
+def BoundarySegmentTechnology : Set (Fin 3 → ℝ) :=
+  {z | z 0 ≤ 1 ∧ z 1 ≤ 1 ∧ z 2 ≤ -(max 0 (z 0 + z 1)) ^ 2}
+
+/-- The efficient line segment (t, -t, 0) used to examine the converse discussion on p. 221. -/
+def boundaryPlan (t : ℝ) : Fin 3 → ℝ := ![t, -t, 0]
+
+/-- The whole line segment between t = -1 and t = 1 is technologically feasible. -/
+theorem boundaryPlan_mem {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 1) :
+    boundaryPlan t ∈ BoundarySegmentTechnology := by
+  change t ≤ 1 ∧ -t ≤ 1 ∧ 0 ≤ -(max 0 (t + -t)) ^ 2
+  refine ⟨ht.2, by linarith [ht.1], ?_⟩
+  norm_num
+
+/-- No feasible plan weakly dominates a point on the segment unless it is that point. -/
+theorem boundaryPlan_efficient {t : ℝ} {w : Fin 3 → ℝ}
+    (hw : w ∈ BoundarySegmentTechnology) (hle : boundaryPlan t ≤ w) :
+    w = boundaryPlan t := by
+  have h0 : t ≤ w 0 := hle 0
+  have h1 : -t ≤ w 1 := hle 1
+  have h2 : 0 ≤ w 2 := hle 2
+  have hm : 0 ≤ w 0 + w 1 := by linarith
+  have hquad := hw.2.2
+  rw [max_eq_right hm] at hquad
+  have hs : w 0 + w 1 = 0 := by nlinarith [sq_nonneg (w 0 + w 1)]
+  ext i
+  fin_cases i
+  · change w 0 = t
+    linarith
+  · change w 1 = -t
+    linarith
+  · change w 2 = 0
+    nlinarith [sq_nonneg (w 0 + w 1)]
+
+/-- Every point in the central segment fails to maximize profit at every strictly positive
+price. -/
+theorem boundaryPlan_not_positive_supply {t : ℝ}
+    (ht : t ∈ Set.Icc (-(1 / 2) : ℝ) (1 / 2))
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    boundaryPlan t ∉ supply BoundarySegmentTechnology p := by
+  let e := min (1 / 4 : ℝ) (p 0 / (2 * p 2))
+  have hp2 := hp 2
+  have he : 0 < e := lt_min (by norm_num) (div_pos (hp 0) (by positivity))
+  have he1 : e ≤ 1 / 4 := min_le_left _ _
+  have hep : 2 * p 2 * e ≤ p 0 := by
+    have h := min_le_right (1 / 4 : ℝ) (p 0 / (2 * p 2))
+    have hmul := (le_div_iff₀ (show 0 < 2 * p 2 by positivity)).mp h
+    nlinarith
+  let w : Fin 3 → ℝ := ![t + e, -t, -e ^ 2]
+  have hw : w ∈ BoundarySegmentTechnology := by
+    change t + e ≤ 1 ∧ -t ≤ 1 ∧ -e ^ 2 ≤ -(max 0 (t + e + -t)) ^ 2
+    have hsum : t + e + -t = e := by ring
+    rw [hsum, max_eq_right he.le]
+    exact ⟨by linarith [ht.2], by linarith [ht.1], le_rfl⟩
+  intro hs
+  have h := hs.2 w hw
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, boundaryPlan, w] at h
+  have hmul := mul_le_mul_of_nonneg_right hep he.le
+  have hpos := mul_pos (hp 0) he
+  change p 0 * (t + e) + (p 1 * -t + (p 2 * -e ^ 2 + 0)) ≤
+    p 0 * t + (p 1 * -t + (p 2 * 0 + 0)) at h
+  nlinarith
+
+/-- The counterexample technology is closed. -/
+theorem boundarySegment_closed : IsClosed BoundarySegmentTechnology := by
+  exact (isClosed_le (continuous_apply 0) continuous_const).inter
+    ((isClosed_le (continuous_apply 1) continuous_const).inter
+      (isClosed_le (continuous_apply 2) (by fun_prop)))
+
+/-- The counterexample permits free disposal in every coordinate. -/
+theorem boundarySegment_freeDisposal : FreeDisposal BoundarySegmentTechnology := by
+  intro z hz w hw
+  have hm : max 0 (w 0 + w 1) ≤ max 0 (z 0 + z 1) :=
+    max_le_max le_rfl (add_le_add (hw 0) (hw 1))
+  refine ⟨(hw 0).trans hz.1, (hw 1).trans hz.2.1, ?_⟩
+  have hsq := sq_le_sq₀ (le_max_left 0 (w 0 + w 1)) (le_max_left 0 (z 0 + z 1))
+  exact (hw 2).trans (hz.2.2.trans (neg_le_neg (hsq.mpr hm)))
+
+/-- The counterexample is convex, so its efficient segment is not an artifact of nonconvexity. -/
+theorem boundarySegment_convex : Convex ℝ BoundarySegmentTechnology := by
+  have hlin : ConvexOn ℝ (Set.univ : Set (Fin 3 → ℝ)) (fun z => z 0 + z 1) := by
+    refine ⟨convex_univ, ?_⟩
+    intro x _ y _ a b _ _ _
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    linarith
+  have hm : ConvexOn ℝ (Set.univ : Set (Fin 3 → ℝ))
+      (fun z => max 0 (z 0 + z 1)) := (convexOn_const 0 convex_univ).sup hlin
+  have hsq := hm.pow (fun _ _ => le_max_left _ _) 2
+  intro x hx y hy a b ha hb hab
+  have hv := hsq.2 (Set.mem_univ x) (Set.mem_univ y) ha hb hab
+  change (max 0 ((a • x + b • y) 0 + (a • x + b • y) 1)) ^ 2 ≤
+    a * (max 0 (x 0 + x 1)) ^ 2 + b * (max 0 (y 0 + y 1)) ^ 2 at hv
+  refine ⟨?_, ?_, ?_⟩
+  · change a * x 0 + b * y 0 ≤ 1
+    nlinarith [mul_le_mul_of_nonneg_left hx.1 ha, mul_le_mul_of_nonneg_left hy.1 hb]
+  · change a * x 1 + b * y 1 ≤ 1
+    nlinarith [mul_le_mul_of_nonneg_left hx.2.1 ha, mul_le_mul_of_nonneg_left hy.2.1 hb]
+  · change a * x 2 + b * y 2 ≤ _
+    nlinarith [mul_le_mul_of_nonneg_left hx.2.2 ha, mul_le_mul_of_nonneg_left hy.2.2 hb]
+
+/-- The counterexample satisfies Kreps's recession condition and has finite positive-price
+profits. -/
+theorem boundarySegment_recession : RecessionProperty BoundarySegmentTechnology := by
+  apply recession_of_finitePositiveProfit
+  intro p hp
+  refine ⟨p 0 + p 1, ?_⟩
+  rintro _ ⟨z, hz, rfl⟩
+  have h0 := mul_le_mul_of_nonneg_left hz.1 (hp 0).le
+  have h1 := mul_le_mul_of_nonneg_left hz.2.1 (hp 1).le
+  have h2 : p 2 * z 2 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (hp 2).le
+    (hz.2.2.trans (neg_nonpos.mpr (sq_nonneg _)))
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue]
+  linarith
+
+/-- A nonnegative supporting price with two zero coordinates supports the whole segment. -/
+theorem boundaryPlan_zero_price_supply {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 1) :
+    boundaryPlan t ∈ supply BoundarySegmentTechnology ![0, 0, 1] := by
+  refine ⟨boundaryPlan_mem ht, ?_⟩
+  intro z hz
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, boundaryPlan]
+  change 0 * z 0 + (0 * z 1 + (1 * z 2 + 0)) ≤
+    0 * t + (0 * -t + (1 * 0 + 0))
+  nlinarith [hz.2.2, sq_nonneg (max 0 (z 0 + z 1))]
+
+/-- Convex combinations of the displayed efficient plans remain on the displayed line. -/
+theorem boundaryPlan_affine (t s a : ℝ) :
+    a • boundaryPlan t + (1 - a) • boundaryPlan s = boundaryPlan (a * t + (1 - a) * s) := by
+  ext i
+  fin_cases i <;> dsimp [boundaryPlan] <;> ring
+
+/-- The counterexample fails the exact improved-combination condition of Proposition 9.5. -/
+theorem boundarySegment_not_improvedCombination :
+    ¬ ImprovedCombination BoundarySegmentTechnology := by
+  intro h
+  have h0 := boundaryPlan_mem (show (0 : ℝ) ∈ Set.Icc (-1) 1 by constructor <;> norm_num)
+  have h1 := boundaryPlan_mem (show (1 / 2 : ℝ) ∈ Set.Icc (-1) 1 by
+    constructor <;> norm_num)
+  have hne : boundaryPlan 0 ≠ boundaryPlan (1 / 2) := by
+    intro he
+    have h := congrFun he 0
+    norm_num [boundaryPlan] at h
+  obtain ⟨a, d, _, _, hd, hdne, hm⟩ := h _ h0 _ h1 hne
+  rw [add_assoc, boundaryPlan_affine] at hm
+  have he := boundaryPlan_efficient hm (show boundaryPlan (a * 0 + (1 - a) * (1 / 2)) ≤
+    d + boundaryPlan (a * 0 + (1 - a) * (1 / 2)) from le_add_of_nonneg_left hd)
+  exact hdne (add_right_cancel (he.trans (zero_add _).symm))
+
+/-- A price supporting the midpoint of two feasible plans supports both endpoint plans. -/
+theorem midpoint_support_endpoints {n : ℕ} {Z : Set (Fin n → ℝ)}
+    {z w p : Fin n → ℝ} (hz : z ∈ Z) (hw : w ∈ Z)
+    (hm : ∀ v ∈ Z, p ⬝ᵥ v ≤ p ⬝ᵥ ((1 / 2 : ℝ) • z + (1 / 2 : ℝ) • w)) :
+    z ∈ supply Z p ∧ w ∈ supply Z p := by
+  have hz' := hm z hz
+  have hw' := hm w hw
+  simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at hz' hw'
+  constructor
+  · refine ⟨hz, fun v hv => ?_⟩
+    have h := hm v hv
+    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at h
+    linarith
+  · refine ⟨hw, fun v hv => ?_⟩
+    have h := hm v hv
+    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at h
+    linarith
+
+/-- Every convex combination of two optimal plans is a profit subgradient, even if it is
+infeasible. -/
+theorem supply_segment_subgradient {n : ℕ} {Z : Set (Fin n → ℝ)}
+    {z w p : Fin n → ℝ} (hz : z ∈ supply Z p) (hw : w ∈ supply Z p)
+    {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1) :
+    ProfitSubgradient Z p (a • z + (1 - a) • w) := by
+  have he : p ⬝ᵥ w = p ⬝ᵥ z := le_antisymm (hz.2 w hw.1) (hw.2 z hz.1)
+  constructor
+  · rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, he]
+    have hv : a * (p ⬝ᵥ z) + (1 - a) * (p ⬝ᵥ z) = p ⬝ᵥ z := by ring
+    rw [hv]
+    exact ((mem_supply_iff).mp hz).2
+  · intro q _
+    have hval : q ⬝ᵥ (a • z + (1 - a) • w) ≤ max (q ⬝ᵥ z) (q ⬝ᵥ w) := by
+      rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+      have h1 := mul_le_mul_of_nonneg_left (le_max_left (q ⬝ᵥ z) (q ⬝ᵥ w)) ha
+      have h2 := mul_le_mul_of_nonneg_left (le_max_right (q ⬝ᵥ z) (q ⬝ᵥ w))
+        (sub_nonneg.mpr ha1)
+      nlinarith
+    apply (EReal.coe_le_coe_iff.mpr hval).trans
+    rcases le_total (q ⬝ᵥ z) (q ⬝ᵥ w) with h | h
+    · rw [max_eq_right h]
+      exact le_profitFn hw.1
+    · rw [max_eq_left h]
+      exact le_profitFn hz.1
+
+/-- Two distinct supported endpoints imply nondifferentiability where profit is locally finite. -/
+theorem supported_segment_not_differentiable {n : ℕ} {Z : Set (Fin n → ℝ)}
+    (hcl : IsClosed Z) {z w p : Fin n → ℝ} (hz : z ∈ Z) (hw : w ∈ Z)
+    (hne : z ≠ w)
+    (hm : ∀ v ∈ Z, p ⬝ᵥ v ≤ p ⬝ᵥ ((1 / 2 : ℝ) • z + (1 / 2 : ℝ) • w))
+    (hfin : ∀ᶠ q in 𝓝 p, BddAbove ((fun v => q ⬝ᵥ v) '' Z)) :
+    ¬ DifferentiableAt ℝ (profit Z) p := by
+  intro hd
+  obtain ⟨v, hv, _⟩ := proposition_9_21 hcl ⟨z, hz⟩ hfin hd
+  obtain ⟨hzp, hwp⟩ := midpoint_support_endpoints hz hw hm
+  rw [hv, Set.mem_singleton_iff] at hzp hwp
+  exact hne (hzp.trans hwp.symm)
+
+end Kreps.CompetitiveFirms
+
 set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.NoFreeLunch
 #print axioms Kreps.CompetitiveFirms.InactionPossible
@@ -16712,3 +17765,65 @@ set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.input_cost_bound_comprehensiveHull
 #print axioms Kreps.CompetitiveFirms.finite_input_data_rationalization
 #print axioms Kreps.CompetitiveFirms.comprehensive_input_data_minimal
+#print axioms Kreps.CompetitiveFirms.LocallyHigherOutputs
+#print axioms Kreps.CompetitiveFirms.locallyHigherOutputs_of_dominated
+#print axioms Kreps.CompetitiveFirms.nested_input_local_improvement_iff
+#print axioms Kreps.CompetitiveFirms.InteriorFeasibleOutputs
+#print axioms Kreps.CompetitiveFirms.interiorFeasibleOutputs_locallyHigher
+#print axioms Kreps.CompetitiveFirms.input_challenge_1
+#print axioms Kreps.CompetitiveFirms.input_challenge_1_literal
+#print axioms Kreps.CompetitiveFirms.lowerHemicontinuous_iff_sequentialLower
+#print axioms Kreps.CompetitiveFirms.lowerHemicontinuousWithinAt_iff_subtype
+#print axioms Kreps.CompetitiveFirms.input_challenge_1_book
+#print axioms Kreps.CompetitiveFirms.candidateCost_monotone_prices
+#print axioms Kreps.CompetitiveFirms.normalized_positive_price
+#print axioms Kreps.CompetitiveFirms.recoveredSet_strict_approximation
+#print axioms Kreps.CompetitiveFirms.recoveredSet_lowerHemicontinuous
+#print axioms Kreps.CompetitiveFirms.recoveredSet_sequentialUpper
+#print axioms Kreps.CompetitiveFirms.recoveredSet_zero_goods
+#print axioms Kreps.CompetitiveFirms.input_challenge_2
+#print axioms Kreps.CompetitiveFirms.input_challenge_2_book_continuous
+#print axioms Kreps.CompetitiveFirms.productionPlan
+#print axioms Kreps.CompetitiveFirms.productionInputs
+#print axioms Kreps.CompetitiveFirms.productionTechnology
+#print axioms Kreps.CompetitiveFirms.productionInputs_plan
+#print axioms Kreps.CompetitiveFirms.productionPlan_inputs
+#print axioms Kreps.CompetitiveFirms.productionTechnology_mem
+#print axioms Kreps.CompetitiveFirms.productionPlan_add
+#print axioms Kreps.CompetitiveFirms.productionPlan_smul
+#print axioms Kreps.CompetitiveFirms.productionFunction_recovered
+#print axioms Kreps.CompetitiveFirms.productionTechnology_freeDisposal
+#print axioms Kreps.CompetitiveFirms.productionTechnology_convex
+#print axioms Kreps.CompetitiveFirms.productionTechnology_closed
+#print axioms Kreps.CompetitiveFirms.productionTechnology_scale
+#print axioms Kreps.CompetitiveFirms.productionTechnology_decreasingReturns
+#print axioms Kreps.CompetitiveFirms.productionTechnology_increasingReturns
+#print axioms Kreps.CompetitiveFirms.productionTechnology_additive
+#print axioms Kreps.CompetitiveFirms.productionTechnology_constantReturns
+#print axioms Kreps.CompetitiveFirms.productionTechnology_noFreeLunch
+#print axioms Kreps.CompetitiveFirms.productionTechnology_shutdown
+#print axioms Kreps.CompetitiveFirms.productionPlan_profit
+#print axioms Kreps.CompetitiveFirms.productionTechnology_supply
+#print axioms Kreps.CompetitiveFirms.productionTechnology_profit
+#print axioms Kreps.CompetitiveFirms.productionTechnology_inputs
+#print axioms Kreps.CompetitiveFirms.productionFunction_optimal_iff_foc
+#print axioms Kreps.CompetitiveFirms.productionFiber
+#print axioms Kreps.CompetitiveFirms.productionFunction
+#print axioms Kreps.CompetitiveFirms.productionFunction_attained
+#print axioms Kreps.CompetitiveFirms.productionFunction_representation
+#print axioms Kreps.CompetitiveFirms.productionFunction_cost_attainment
+#print axioms Kreps.CompetitiveFirms.BoundarySegmentTechnology
+#print axioms Kreps.CompetitiveFirms.boundaryPlan
+#print axioms Kreps.CompetitiveFirms.boundaryPlan_mem
+#print axioms Kreps.CompetitiveFirms.boundaryPlan_efficient
+#print axioms Kreps.CompetitiveFirms.boundaryPlan_not_positive_supply
+#print axioms Kreps.CompetitiveFirms.boundarySegment_closed
+#print axioms Kreps.CompetitiveFirms.boundarySegment_freeDisposal
+#print axioms Kreps.CompetitiveFirms.boundarySegment_convex
+#print axioms Kreps.CompetitiveFirms.boundarySegment_recession
+#print axioms Kreps.CompetitiveFirms.boundaryPlan_zero_price_supply
+#print axioms Kreps.CompetitiveFirms.boundaryPlan_affine
+#print axioms Kreps.CompetitiveFirms.boundarySegment_not_improvedCombination
+#print axioms Kreps.CompetitiveFirms.midpoint_support_endpoints
+#print axioms Kreps.CompetitiveFirms.supply_segment_subgradient
+#print axioms Kreps.CompetitiveFirms.supported_segment_not_differentiable

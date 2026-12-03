@@ -8,8 +8,9 @@ Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 existence under boundary divergence (14.12) are proved. Resource-bounded existence
 (14.10) is proved with closed consumption sets explicit, together with a counterexample
 on the printed nonclosed domain. Mas-Colell's realization theorem (14.13), and several
-examples and exercises remain
-open. The complete [source map](docs/source-map.md) separates these obligations
+examples and exercises remain open. The Appendix 8 inventory is complete, including
+the literal rational interval and disk-ray constructions. The complete
+[source map](docs/source-map.md) separates the remaining economic obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
 consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved corrections.
 
@@ -34,11 +35,18 @@ consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved cor
 | `ProductionBounds` | Proves zero equilibrium profits under constant returns and failure of the resource bound in both reciprocal-production examples. |
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
+| `ExchangeWelfare` | Proves that the pure-exchange core implies Pareto efficiency under the chapter's disposal convention. |
+| `SpecialGoodsExchange` | Proves the complete box, efficient-set, core and equilibrium characterizations in Problem 14.1(b). |
+| `LogExchangeDemand` | Proves the unique positive-domain logarithmic demand formula from global utility maximization. |
+| `AliceBobExchange` | Proves all equilibria of the literal Problem 14.2 economy, including its unique allocation and every positive price scale. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
 | `NormalizedCounterexample` | Proves that normalized nonzero prices also fail to preserve equilibrium when limiting wealth vanishes. |
 | `EquilibriumContinuity` | Proves equilibrium limits under strict budget feasibility, with positive-wealth and positive-endowment specializations. |
 | `Appendix8` | Proves interval fixed points, Brouwer, Kakutani, homeomorphic transport, Banach, Tarski, and Zhou. |
 | `Nadler` | Proves the compact-valued contraction theorem on arbitrary complete metric spaces. |
+| `RationalTarskiExample` | Proves the literal rational π/4 step map, its missing supremum, and a strictly increasing fixed-point-free modification. |
+| `FixedPointRelations` | Proves Brouwer from Kakutani by constructing the singleton correspondence and checking its hypotheses. |
+| `BallRayRetraction` | Proves the literal disk-ray construction, its continuity and boundary behavior, and the no-retraction contradiction. |
 | `FixedPoint/BrouwerRetraction` | Proves the analytic obstruction to retracting a ball onto its sphere. |
 | `FixedPoint/BrouwerBall` | Proves Brouwer's theorem on the closed ball. |
 | `FixedPoint/Brouwer` | Proves Brouwer's theorem on compact convex finite-dimensional sets. |
@@ -91,6 +99,25 @@ The local fixed-point foundation is attributed in [THIRD_PARTY.md](THIRD_PARTY.m
 There is no dependency on another chapter or on the external LeanEconomics package.
 The external proofs have the same Lean and Mathlib pins as this project.
 
+The disk-ray formula is proved directly for continuous maps. Its intersection,
+continuity and boundary properties do not use a fixed-point assumption or conclusion.
+The no-retraction obstruction is then derived from the independently proved analytic
+Brouwer foundation; this presentation does not claim another independent foundation.
+The rational interval example constructs both bracketing sequences from density,
+including their prescribed initial values, and verifies the exact next-interval rules.
+
+Problem 14.1(b) uses the full nonnegative orthant and permits disposal. Its box is
+twenty by twenty; Alice's indifference lines are vertical and Bob's horizontal.
+The only efficient or core allocation gives each consumer twenty units of her
+desired good. Equilibrium prices are precisely equal strictly positive prices.
+The native coalition definitions match Chapter 15's weak-blocking convention.
+
+Problem 14.2 uses ordinary logarithms on strictly positive bundles, following the
+same explicit domain convention as Chapter 3. Prices are exactly positive multiples
+of `(18,17)`. Alice consumes `(70/9,210/17)` and Bob `(65/9,130/17)`.
+Optimality and uniqueness are proved globally using logarithmic support inequalities;
+the result does not assume first-order conditions or market-clearing conclusions.
+
 ## Verification
 
 From this directory:
@@ -102,7 +129,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 27 modules, and transitive-axiom audits of all 293 declarations (196 theorems).
+of all 34 modules, and transitive-axiom audits of all 402 declarations (266 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.
