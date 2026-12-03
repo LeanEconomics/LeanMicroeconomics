@@ -16,6 +16,13 @@ the committed source and destination; no uncommitted source is attributed to the
 same `1d3b13b` revision. `scale_down_improvement` in `QuasiEquilibrium.lean` is adapted from
 `exp_exists_scale_down` in MWG Chapter 3 `ExpBasic.lean` at that revision.
 
+`SeparationSupport.lean` adapts three selected results from MWG Chapter 3
+`AppendixMG.lean` at the same `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83` revision:
+`appendixMG_exists_ne_zero_vec`, `theorem_M_G_3` and `theorem_M_G_2_ii`.
+`QuasiOnlyExample.lean` adapts the construction and proof ideas of MWG Chapter 16
+`QuasiExample.lean` at that revision to Kreps's inequality feasibility and arbitrary
+redistributions. These are selected adaptations, not normalized whole-file copies.
+
 The copied verification scripts retain the unchanged DynamicProgramming baseline identified
 in the root `PROVENANCE.md`. The mathematical source is cited by result and printed page;
 textbook prose and figures are not redistributed. Human direction and AI assistance follow

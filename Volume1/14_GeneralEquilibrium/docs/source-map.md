@@ -2,8 +2,8 @@
 
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 14, printed pp. 329–357,
 and Appendix 8, pp. 535–542. This is a **partial checkpoint**, not chapter completion.
-The local PDF's page index is printed page plus 20; formulas on pp. 339, 354, 357,
-537 and 538 were also inspected as rendered pages.
+The local PDF's page index is printed page plus 20; formulas on pp. 339, 342, 348,
+354, 356, 357, 537 and 538 were also inspected as rendered pages.
 
 “Proved” refers to the statement in the named Lean declaration. “Open” means that
 no result is being claimed for that obligation. Auxiliary analytic results are
@@ -30,9 +30,9 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | Definition 14.7 | Formalized parameter form | `strategySet`, `GeneralizedNash`; own-action utility is `u i a b`. Dependence only on the opponents is a special case of the more general full-profile parameter used in the theorem. |
 | Heads/tails example, pp. 339–340 | Proved | `headsTails_no_feasible_profile` gives the literal equality/opposite-choice constraints; payoffs cannot repair infeasibility. |
 | Proposition 14.8 | Proved parameter form | `proposition_14_8`; heterogeneous finite-dimensional actions, compact convex nonempty sets, nonempty convex constraint values, closed graph and companion sequences, joint `ContinuousOn`, and `QuasiconcaveOn`. Best responses and their product are constructed, not assumed. |
-| Proposition 14.9 | Open | Construct the bounded economy's auctioneer/consumer/firm game, prove continuity of endogenous profit wealth and its budget sets, then infer market clearing from the simplex vertices. |
+| Proposition 14.9 | Proved | `BoundedEconomyHyp`, `boundedGame_nash_exists`, `boundedGame_isWalrasian`, `proposition_14_9`; compact convex sets, interior endowments, continuous quasi-concave utilities and zero production imply equilibrium. Profit attainment and continuity, budget continuity, all generalized-game hypotheses and market clearing are derived. Positive commodity dimension is explicit; arbitrary compact convex consumption sets include the book's orthant case. `lossActionEconomy_hyp` supplies a witness. |
 | Proposition 14.10 and pp. 345–347 examples | Open | Closed bounded truncation, nonbinding optimality under semi-strict convexity, pure-exchange specialization, and perpetual-motion technology examples. |
-| Proposition 14.11 (DGKN), pp. 348–349 | Open | Exact bounded, upper-semicontinuous convex-valued excess-demand correspondence on the closed simplex; weak Walras inequality. |
+| Proposition 14.11 (DGKN), pp. 348–349 | Proved | `proposition_14_11`; uniformly bounded, upper-semicontinuous, nonempty convex-valued correspondence on the closed simplex with the weak Walras inequality. The Debreu product correspondence and all Kakutani hypotheses are constructed; the auctioneer argmax is proved equivalent to positive weight only on maximal coordinates. |
 | Proposition 14.12, pp. 349–351 | Open | Strict simplex, lower bound and boundary divergence; correspondence-valued existence and all limiting steps. |
 | Leontief multiplicity example, p. 352 | Proved | `leontief_every_simplex_price`; literal complementary unit endowments and common minimum utility. Includes the closed-simplex endpoints and distinct boundary prices. |
 | Closed equilibrium-set observations, p. 352 | Open | Closedness for continuous excess demand and the appropriate limit argument for full economy data. |
@@ -49,8 +49,8 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | 14.4 | Open | The changed endowments in the preceding production economy. |
 | 14.5 | Open | Literal nonlinear technologies and complete equilibrium calculation. |
 | 14.6 | Proved | `problem_14_6` proves nonemptiness, convexity and closed graph of the pasted correspondence; the result is used in 14.8. |
-| 14.7 | Open | Explain and formally exhibit loss of the needed budget continuity when current firm actions replace maximized profits. |
-| 14.8 | Open | Literal maximum-and-normalization price map, its continuity/self-map property and Brouwer equilibrium argument. |
+| 14.7 | Proved obstruction | `lossActionEconomy_hyp`, `lossAction_original_budget_nonempty`, `problem_14_7_current_profit_budget_empty`; the explicit economy satisfies all 14.9 hypotheses, but the feasible current firm action of minus two makes current-profit wealth minus one and the consumer's constraint empty. Maximized-profit wealth is one. Thus the modified game's constraints need not satisfy 14.8 away from equilibrium; this does not assert absence of equilibrium. |
+| 14.8 | Proved | `priceUpdateWeights` is the literal maximum of the old price and old price plus excess demand; `brouwerPriceUpdate` divides by its sum. Continuity on the closed simplex, the self-map property, fixed-point implications under weak Walras, and existence are proved in `problem_14_8`. |
 | 14.9 | Open | Interior/boundary correspondence, upper semicontinuity under divergence, Kakutani and zero excess demand. |
 | 14.10 | Proved | `prescribedExcessDemand` is exactly `d(p,Q) * (qᵢ/pᵢ - 1)`; continuity, Walras' law, exact zero set and equivalence to nonpositive excess demand are proved. `euclideanDistanceTo` uses the canonical ℓ² realization, so the distance in the formula is Euclidean, even though coordinate vectors otherwise carry Lean's standard sup norm. |
 | 14.11 | Counterexample supplied; corrected theorem open | The requested proof of the unqualified 14.14 is impossible in the unrestricted price codomain; see corrections. |
@@ -76,7 +76,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 ## Verification boundary
 
-The manifest lists all 13 Lean modules; the root imports every one. The verifier and
+The manifest lists all 19 Lean modules; the root imports every one. The verifier and
 its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
 `fixed-point-provenance.json`; all declarations and proof terms are identical after
 namespace normalization and removal of imports/comments, with focused imports replacing

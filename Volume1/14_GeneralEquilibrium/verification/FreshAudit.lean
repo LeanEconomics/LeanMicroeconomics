@@ -2164,6 +2164,851 @@ theorem leontief_multiple_equilibrium_prices :
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Existence with a bounded excess-demand correspondence
+
+Kreps I, Proposition 14.11 (Debreu–Gale–Kuhn–Nikaido), pp. 348–349.
+The product correspondence combines excess demand with the auctioneer's maximizers on the
+closed price simplex. Compactness, convexity, nonemptiness and the closed graph are derived;
+Kakutani then supplies the fixed point. Only the weak Walras inequality is assumed.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+/-- The nonnegative unit price simplex is closed. -/
+theorem priceSimplex_isClosed (k : ℕ) : IsClosed (priceSimplex k) := by
+  have heq : priceSimplex k = (⋂ i, {p : Fin k → ℝ | 0 ≤ p i}) ∩
+      {p | ∑ i, p i = 1} := by
+    ext p
+    simp [priceSimplex]
+  rw [heq]
+  exact (isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)).inter
+    (isClosed_eq (by fun_prop) continuous_const)
+
+/-- Every simplex coordinate lies between zero and one. -/
+theorem priceSimplex_subset_cube {k : ℕ} : priceSimplex k ⊆ Set.Icc 0 1 := by
+  intro p hp
+  refine ⟨hp.1, fun i => ?_⟩
+  change p i ≤ (1 : ℝ)
+  have h := Finset.single_le_sum (fun j _ => hp.1 j) (Finset.mem_univ i)
+  simpa only [hp.2] using h
+
+/-- The price simplex is compact. -/
+theorem priceSimplex_isCompact (k : ℕ) : IsCompact (priceSimplex k) :=
+  isCompact_Icc.of_isClosed_subset (priceSimplex_isClosed k) priceSimplex_subset_cube
+
+/-- The price simplex is convex. -/
+theorem priceSimplex_convex (k : ℕ) : Convex ℝ (priceSimplex k) := by
+  intro p hp q hq a b ha hb hab
+  refine ⟨fun i => ?_, ?_⟩
+  · exact add_nonneg (mul_nonneg ha (hp.1 i)) (mul_nonneg hb (hq.1 i))
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
+      ← Finset.mul_sum, hp.2, hq.2, mul_one, hab]
+
+/-- A positive number of commodities makes the unit simplex nonempty. -/
+theorem priceSimplex_nonempty {k : ℕ} (hk : 0 < k) : (priceSimplex k).Nonempty :=
+  ⟨Pi.single ⟨0, hk⟩ 1, priceSimplex_vertex _⟩
+
+/-- Prices that maximize the value of a specified excess-demand vector. -/
+def auctioneerPrices {k : ℕ} (v : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {p | p ∈ priceSimplex k ∧ ∀ q ∈ priceSimplex k, q ⬝ᵥ v ≤ p ⬝ᵥ v}
+
+/-- The auctioneer has a maximizing price at every excess-demand vector. -/
+theorem auctioneerPrices_nonempty {k : ℕ} (hk : 0 < k) (v : Fin k → ℝ) :
+    (auctioneerPrices v).Nonempty := by
+  have hc : ContinuousOn (fun p => p ⬝ᵥ v) (priceSimplex k) := by fun_prop
+  obtain ⟨p, hp, hm⟩ :=
+    (priceSimplex_isCompact k).exists_isMaxOn (priceSimplex_nonempty hk) hc
+  exact ⟨p, hp, hm⟩
+
+/-- The auctioneer's maximizing price set is convex. -/
+theorem auctioneerPrices_convex {k : ℕ} (v : Fin k → ℝ) :
+    Convex ℝ (auctioneerPrices v) := by
+  intro p hp q hq a b ha hb hab
+  refine ⟨priceSimplex_convex k hp.1 hq.1 ha hb hab, fun r hr => ?_⟩
+  have h1 := mul_le_mul_of_nonneg_left (hp.2 r hr) ha
+  have h2 := mul_le_mul_of_nonneg_left (hq.2 r hr) hb
+  rw [add_dotProduct, smul_dotProduct, smul_dotProduct]
+  change r ⬝ᵥ v ≤ a * (p ⬝ᵥ v) + b * (q ⬝ᵥ v)
+  calc r ⬝ᵥ v = (a + b) * (r ⬝ᵥ v) := by rw [hab, one_mul]
+    _ = a * (r ⬝ᵥ v) + b * (r ⬝ᵥ v) := add_mul _ _ _
+    _ ≤ a * (p ⬝ᵥ v) + b * (q ⬝ᵥ v) := add_le_add h1 h2
+
+/-- Each excess-demand coordinate is at most the auctioneer's maximized value. -/
+theorem coordinate_le_auctioneer_value {k : ℕ} {p v : Fin k → ℝ}
+    (hp : p ∈ auctioneerPrices v) (i : Fin k) : v i ≤ p ⬝ᵥ v := by
+  simpa only [single_dotProduct, one_mul] using hp.2 _ (priceSimplex_vertex i)
+
+/-- The auctioneer characterization used literally in Debreu's proof: positive price can
+be placed only on a largest excess-demand coordinate. -/
+theorem auctioneerPrices_iff_maximal_support {k : ℕ} {p v : Fin k → ℝ} :
+    p ∈ auctioneerPrices v ↔
+      p ∈ priceSimplex k ∧ ∀ i, 0 < p i → ∀ j, v j ≤ v i := by
+  constructor
+  · intro hp
+    refine ⟨hp.1, fun i hpi j => ?_⟩
+    have hnon : ∀ l ∈ Finset.univ, 0 ≤ p l * (p ⬝ᵥ v - v l) :=
+      fun l _ => mul_nonneg (hp.1.1 l) (sub_nonneg.mpr (coordinate_le_auctioneer_value hp l))
+    have hsum : ∑ l, p l * (p ⬝ᵥ v - v l) = 0 := by
+      simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hp.1.2, one_mul]
+      exact sub_self _
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg hnon).mp hsum i (Finset.mem_univ i)
+    have heq : p ⬝ᵥ v = v i := sub_eq_zero.mp ((mul_eq_zero.mp hi).resolve_left hpi.ne')
+    exact heq ▸ coordinate_le_auctioneer_value hp j
+  · rintro ⟨hp, hs⟩
+    obtain ⟨i, hi⟩ : ∃ i, 0 < p i := by
+      by_contra hn
+      push Not at hn
+      have hz := Finset.sum_nonpos (fun i (_ : i ∈ Finset.univ) => hn i)
+      rw [hp.2] at hz
+      exact (not_le_of_gt zero_lt_one) hz
+    have heq : ∀ j, p j * v j = p j * v i := by
+      intro j
+      by_cases hj : p j = 0
+      · simp [hj]
+      · rw [le_antisymm (hs i hi j) (hs j (lt_of_le_of_ne (hp.1 j) (Ne.symm hj)) i)]
+    have hpval : p ⬝ᵥ v = v i := by
+      simp only [dotProduct, heq, ← Finset.sum_mul, hp.2, one_mul]
+    refine ⟨hp, fun q hq => ?_⟩
+    rw [hpval]
+    calc q ⬝ᵥ v ≤ ∑ j, q j * v i :=
+        Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hs i hi j) (hq.1 j)
+      _ = v i := by rw [← Finset.sum_mul, hq.2, one_mul]
+
+/-- The auctioneer correspondence has closed graph. -/
+theorem auctioneerPrices_closedGraph (k : ℕ) :
+    IsClosed {vp : (Fin k → ℝ) × (Fin k → ℝ) | vp.2 ∈ auctioneerPrices vp.1} := by
+  refine IsSeqClosed.isClosed fun s a hs ha => ?_
+  have hp := (continuous_snd.tendsto a).comp ha
+  refine ⟨(priceSimplex_isClosed k).mem_of_tendsto hp
+    (Eventually.of_forall fun n => (hs n).1), fun q hq => ?_⟩
+  have hleft : Continuous (fun w : (Fin k → ℝ) × (Fin k → ℝ) => q ⬝ᵥ w.1) := by
+    fun_prop
+  have hright : Continuous (fun w : (Fin k → ℝ) × (Fin k → ℝ) => w.2 ⬝ᵥ w.1) := by
+    fun_prop
+  exact le_of_tendsto_of_tendsto ((hleft.tendsto a).comp ha) ((hright.tendsto a).comp ha)
+    (Eventually.of_forall fun n => (hs n).2 q hq)
+
+/-- Debreu's product correspondence: new prices maximize current excess demand, while new
+excess demand belongs to the correspondence at current prices (pp. 348–349). -/
+def debreuProductMap {k : ℕ} (Z : (Fin k → ℝ) → Set (Fin k → ℝ))
+    (s : (Fin k → ℝ) × (Fin k → ℝ)) : Set ((Fin k → ℝ) × (Fin k → ℝ)) :=
+  auctioneerPrices s.2 ×ˢ Z s.1
+
+/-- Proposition 14.11: a uniformly bounded, nonempty convex-valued upper-semicontinuous
+excess-demand correspondence satisfying weak Walras' law has a nonpositive excess demand
+at some price in the closed simplex. The commodity dimension is positive. -/
+theorem proposition_14_11 {k : ℕ} (hk : 0 < k)
+    {Z : (Fin k → ℝ) → Set (Fin k → ℝ)}
+    (hu : UpperSemicontinuousCorrespondence (priceSimplex k) Z)
+    (hne : ∀ p ∈ priceSimplex k, (Z p).Nonempty)
+    (hv : ∀ p ∈ priceSimplex k, Convex ℝ (Z p))
+    (hw : ∀ p ∈ priceSimplex k, ∀ v ∈ Z p, p ⬝ᵥ v ≤ 0)
+    (hb : ∃ R : ℝ, ∀ p ∈ priceSimplex k, ∀ v ∈ Z p, ‖v‖ ≤ R) :
+    ∃ p ∈ priceSimplex k, ∃ v ∈ Z p, ∀ i, v i ≤ 0 := by
+  obtain ⟨R, hR⟩ := hb
+  let B : Set (Fin k → ℝ) := Metric.closedBall 0 (max R 0)
+  let S := priceSimplex k ×ˢ B
+  have hBc : IsCompact B := isCompact_closedBall _ _
+  have hBv : Convex ℝ B := convex_closedBall _ _
+  have hBne : B.Nonempty := ⟨0, Metric.mem_closedBall_self (le_max_right R 0)⟩
+  have hSc : IsCompact S := (priceSimplex_isCompact k).prod hBc
+  have hSv : Convex ℝ S := (priceSimplex_convex k).prod hBv
+  have hSne : S.Nonempty := (priceSimplex_nonempty hk).prod hBne
+  have hZB : ∀ p ∈ priceSimplex k, Z p ⊆ B := by
+    intro p hp v hv
+    exact mem_closedBall_zero_iff.mpr ((hR p hp v hv).trans (le_max_left R 0))
+  have hgraph : IsClosed (FixedPoint.graphOn S (debreuProductMap Z)) := by
+    refine IsSeqClosed.isClosed fun s a hs ha => ?_
+    have hin : a.1 ∈ S := hSc.isClosed.mem_of_tendsto ((continuous_fst.tendsto a).comp ha)
+      (Eventually.of_forall fun n => (hs n).1)
+    have hprice : a.2.1 ∈ auctioneerPrices a.1.2 := by
+      have hc : Continuous (fun w : ((Fin k → ℝ) × (Fin k → ℝ)) ×
+          ((Fin k → ℝ) × (Fin k → ℝ)) => (w.1.2, w.2.1)) := by fun_prop
+      exact (auctioneerPrices_closedGraph k).mem_of_tendsto ((hc.tendsto a).comp ha)
+        (Eventually.of_forall fun n => (hs n).2.1)
+    have hpp : Tendsto (fun n => (s n).1.1) atTop (𝓝 a.1.1) :=
+      ((continuous_fst.comp continuous_fst).tendsto a).comp ha
+    have hvv : Tendsto (fun n => (s n).2.2) atTop (𝓝 a.2.2) :=
+      ((continuous_snd.comp continuous_snd).tendsto a).comp ha
+    exact ⟨hin, hprice, hu _ _ _ _ (fun n => (hs n).1.1) hin.1
+      (fun n => (hs n).2.2) hpp hvv⟩
+  obtain ⟨s, hs, hfix⟩ := FixedPoint.kakutani (F := debreuProductMap Z) hSc hSv hSne
+    (fun s hs => (auctioneerPrices_nonempty hk s.2).prod (hne s.1 hs.1))
+    (fun s hs => (auctioneerPrices_convex s.2).prod (hv s.1 hs.1))
+    (fun s hs y hy => ⟨hy.1.1, hZB s.1 hs.1 hy.2⟩) hgraph
+  exact ⟨s.1, hs.1, s.2, hfix.2, fun i =>
+    (coordinate_le_auctioneer_value hfix.1 i).trans (hw s.1 hs.1 s.2 hfix.2)⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal Brouwer price update
+
+Kreps I, Problem 14.8, p. 356. The unnormalized coordinate is
+`max {pᵢ, ζᵢ(p) + pᵢ}` and division by the sum of these coordinates normalizes prices.
+The map is continuous on the closed simplex, maps that simplex into itself, and every fixed
+point has nonpositive excess demand under the weak Walras inequality. Brouwer supplies one.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open scoped BigOperators
+
+/-- The literal unnormalized coordinate in Problem 14.8. -/
+noncomputable def priceUpdateWeights {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : Fin k → ℝ := fun i => max (p i) (z p i + p i)
+
+/-- The price update of Problem 14.8, divided by its sum of coordinates. -/
+noncomputable def brouwerPriceUpdate {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : Fin k → ℝ :=
+  (∑ i, priceUpdateWeights z p i)⁻¹ • priceUpdateWeights z p
+
+/-- The maximum formula equals the old price plus the positive part of excess demand. -/
+theorem priceUpdateWeights_eq {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : priceUpdateWeights z p = p + fun i => max (z p i) 0 := by
+  ext i
+  change max (p i) (z p i + p i) = p i + max (z p i) 0
+  by_cases h : z p i ≤ 0
+  · rw [max_eq_left (by linarith), max_eq_right h, add_zero]
+  · have hp : 0 ≤ z p i := (lt_of_not_ge h).le
+    rw [max_eq_right (by linarith), max_eq_left hp]
+    ring
+
+/-- The normalizing denominator is at least one, including simplex boundary prices. -/
+theorem priceUpdateWeights_sum_ge_one {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) : 1 ≤ ∑ i, priceUpdateWeights z p i := by
+  rw [← hp.2]
+  exact Finset.sum_le_sum fun i _ => le_max_left _ _
+
+/-- The literal update maps every nonnegative normalized price to another such price. -/
+theorem brouwerPriceUpdate_mapsTo {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ) :
+    Set.MapsTo (brouwerPriceUpdate z) (priceSimplex k) (priceSimplex k) := by
+  intro p hp
+  have hpos : 0 < ∑ i, priceUpdateWeights z p i :=
+    zero_lt_one.trans_le (priceUpdateWeights_sum_ge_one z hp)
+  refine ⟨fun i => ?_, ?_⟩
+  · exact mul_nonneg (inv_nonneg.mpr hpos.le)
+      ((hp.1 i).trans (le_max_left _ _))
+  · simp only [brouwerPriceUpdate, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+    exact inv_mul_cancel₀ hpos.ne'
+
+/-- Continuity of the book's update requires continuity only on the closed simplex. -/
+theorem brouwerPriceUpdate_continuous {k : ℕ} {z : (Fin k → ℝ) → Fin k → ℝ}
+    (hz : ContinuousOn z (priceSimplex k)) :
+    ContinuousOn (brouwerPriceUpdate z) (priceSimplex k) := by
+  have hw : ContinuousOn (priceUpdateWeights z) (priceSimplex k) := by
+    apply continuousOn_pi.mpr
+    intro i
+    exact (continuous_apply i).continuousOn.sup
+      (((continuous_apply i).comp_continuousOn hz).add (continuous_apply i).continuousOn)
+  have hs : ContinuousOn (fun p => ∑ i, priceUpdateWeights z p i) (priceSimplex k) :=
+    continuousOn_finsetSum _ fun i _ => (continuous_apply i).comp_continuousOn hw
+  exact (hs.inv₀ (fun p hp =>
+    (zero_lt_one.trans_le (priceUpdateWeights_sum_ge_one z hp)).ne')).smul hw
+
+/-- Nonpositive positive-part-weighted excess demand forces every coordinate to be
+nonpositive: the positive summands would otherwise include a strictly positive square. -/
+theorem nonpositive_of_positivePart_value_nonpositive {k : ℕ} (v : Fin k → ℝ)
+    (hv : (fun i => max (v i) 0) ⬝ᵥ v ≤ 0) : ∀ i, v i ≤ 0 := by
+  have hnon : ∀ i ∈ Finset.univ, 0 ≤ max (v i) 0 * v i := by
+    intro i _
+    rcases le_total (v i) 0 with hi | hi
+    · rw [max_eq_right hi, zero_mul]
+    · rw [max_eq_left hi]; exact mul_self_nonneg _
+  intro i
+  have hi := Finset.single_le_sum hnon (Finset.mem_univ i)
+  have hterm : max (v i) 0 * v i ≤ 0 := hi.trans hv
+  by_contra hn
+  have hip : 0 < v i := lt_of_not_ge hn
+  rw [max_eq_left hip.le] at hterm
+  exact not_le_of_gt (mul_pos hip hip) hterm
+
+/-- Every fixed point of the literal map clears excess demand weakly; equality in Walras'
+law is not required. -/
+theorem brouwerPriceUpdate_fixedPoint {k : ℕ} {z : (Fin k → ℝ) → Fin k → ℝ}
+    {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) (hw : p ⬝ᵥ z p ≤ 0)
+    (hfix : brouwerPriceUpdate z p = p) : ∀ i, z p i ≤ 0 := by
+  have hs := priceUpdateWeights_sum_ge_one z hp
+  have hpos : 0 < ∑ i, priceUpdateWeights z p i := zero_lt_one.trans_le hs
+  have heq := congrArg (fun q => q ⬝ᵥ z p) hfix
+  simp only [brouwerPriceUpdate, smul_dotProduct, smul_eq_mul] at heq
+  rw [inv_mul_eq_iff_eq_mul₀ hpos.ne', priceUpdateWeights_eq, add_dotProduct] at heq
+  have hmul := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hs) hw
+  rw [priceUpdateWeights_eq] at hmul
+  apply nonpositive_of_positivePart_value_nonpositive
+  nlinarith
+
+/-- Problem 14.8: Brouwer applied to the literal normalized-maximum map gives a price
+with nonpositive excess demand for every continuous function obeying weak Walras' law. -/
+theorem problem_14_8 {k : ℕ} (hk : 0 < k) {z : (Fin k → ℝ) → Fin k → ℝ}
+    (hz : ContinuousOn z (priceSimplex k))
+    (hw : ∀ p ∈ priceSimplex k, p ⬝ᵥ z p ≤ 0) :
+    ∃ p ∈ priceSimplex k, ∀ i, z p i ≤ 0 := by
+  obtain ⟨p, hp, hfix⟩ := FixedPoint.brouwer (priceSimplex_isCompact k)
+    (priceSimplex_convex k) (priceSimplex_nonempty hk)
+    (brouwerPriceUpdate_continuous hz) (brouwerPriceUpdate_mapsTo z)
+  exact ⟨p, hp, brouwerPriceUpdate_fixedPoint hp (hw p hp) hfix⟩
+
+/-- Zero excess demand supplies a concrete instance: the update is the identity on the simplex. -/
+theorem brouwerPriceUpdate_zero {k : ℕ} {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) :
+    brouwerPriceUpdate (fun _ => 0) p = p := by
+  have hw : priceUpdateWeights (fun _ => 0) p = p := by
+    ext i
+    simp [priceUpdateWeights]
+  simp only [brouwerPriceUpdate, hw, hp.2, inv_one, one_smul]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Budget continuity for the bounded economy
+
+Kreps I, proof of Proposition 14.9, pp. 342–344. Income is endogenous and may include
+maximized profits. The lower-continuity argument uses a strictly affordable bundle, then
+mixes toward it by a coefficient tending to zero. No demand or equilibrium is assumed.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A budget constraint within a specified consumption space and price-dependent wealth. -/
+def linearBudget {k : ℕ} (X : Set (Fin k → ℝ)) (w : (Fin k → ℝ) → ℝ)
+    (p : Fin k → ℝ) : Set (Fin k → ℝ) := {y | y ∈ X ∧ p ⬝ᵥ y ≤ w p}
+
+/-- Convex consumption spaces give convex budget sets at arbitrary real prices. -/
+theorem linearBudget_convex {k : ℕ} {X : Set (Fin k → ℝ)} (hX : Convex ℝ X)
+    (w : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ) : Convex ℝ (linearBudget X w p) := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨hX hx.1 hy.1 ha hb hab, ?_⟩
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul]
+  change a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤ w p
+  calc a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤ a * w p + b * w p :=
+      add_le_add (mul_le_mul_of_nonneg_left hx.2 ha) (mul_le_mul_of_nonneg_left hy.2 hb)
+    _ = w p := by rw [← add_mul, hab, one_mul]
+
+/-- Closed consumption spaces and continuous wealth give a closed budget graph. -/
+theorem linearBudget_closedGraph {k : ℕ} {X P : Set (Fin k → ℝ)}
+    (hX : IsClosed X) (hP : IsClosed P) {w : (Fin k → ℝ) → ℝ} (hw : Continuous w) :
+    IsClosed {v : (Fin k → ℝ) × (Fin k → ℝ) | v.1 ∈ P ∧ v.2 ∈ linearBudget X w v.1} := by
+  exact (hP.preimage continuous_fst).inter ((hX.preimage continuous_snd).inter
+    (isClosed_le (by fun_prop) (hw.comp continuous_fst)))
+
+/-- The companion-sequence step of Proposition 14.9: a strictly affordable bundle implies
+lower continuity of the budget correspondence, including at a binding budget. -/
+theorem linearBudget_companion {k : ℕ} {X P : Set (Fin k → ℝ)} (hX : Convex ℝ X)
+    {w : (Fin k → ℝ) → ℝ} (hw : ContinuousOn w P)
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ} (hps : ∀ n, ps n ∈ P) (hp : p ∈ P)
+    (hlim : Tendsto ps atTop (𝓝 p)) {y : Fin k → ℝ} (hy : y ∈ linearBudget X w p)
+    (hslater : ∃ x ∈ X, p ⬝ᵥ x < w p) :
+    ∃ ys : ℕ → Fin k → ℝ, (∀ᶠ n in atTop, ys n ∈ linearBudget X w (ps n)) ∧
+      Tendsto ys atTop (𝓝 y) := by
+  obtain ⟨x, hx, hstrict⟩ := hslater
+  have hwlim : Tendsto (fun n => w (ps n)) atTop (𝓝 (w p)) :=
+    (hw p hp).tendsto.comp (tendsto_nhdsWithin_iff.mpr
+      ⟨hlim, Eventually.of_forall hps⟩)
+  have hcy : Tendsto (fun n => ps n ⬝ᵥ y) atTop (𝓝 (p ⬝ᵥ y)) :=
+    ((show Continuous (fun q => q ⬝ᵥ y) by fun_prop).tendsto p).comp hlim
+  have hcx : Tendsto (fun n => ps n ⬝ᵥ x) atTop (𝓝 (p ⬝ᵥ x)) :=
+    ((show Continuous (fun q => q ⬝ᵥ x) by fun_prop).tendsto p).comp hlim
+  rcases lt_or_eq_of_le hy.2 with hylt | hyeq
+  · refine ⟨fun _ => y, ?_, tendsto_const_nhds⟩
+    have he := (hwlim.sub hcy).eventually (lt_mem_nhds (sub_pos.mpr hylt))
+    exact he.mono fun n hn => ⟨hy.1, (sub_pos.mp hn).le⟩
+  · let t : ℕ → ℝ := fun n => max 0 (ps n ⬝ᵥ y - w (ps n)) /
+      (ps n ⬝ᵥ y - ps n ⬝ᵥ x)
+    have hden : 0 < p ⬝ᵥ y - p ⬝ᵥ x := by rw [hyeq]; exact sub_pos.mpr hstrict
+    have htlim : Tendsto t atTop (𝓝 (0 : ℝ)) := by
+      have hn := (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)).max
+        (hcy.sub hwlim)
+      have ht := hn.div (hcy.sub hcx) hden.ne'
+      convert ht using 1
+      simp only [hyeq, sub_self, max_self, zero_div]
+    have hdpos := (hcy.sub hcx).eventually (lt_mem_nhds hden)
+    have hxcheap := (hwlim.sub hcx).eventually (lt_mem_nhds (sub_pos.mpr hstrict))
+    refine ⟨fun n => (1 - t n) • y + t n • x, ?_, ?_⟩
+    · filter_upwards [hdpos, hxcheap] with n hnD hnC
+      have ht0 : 0 ≤ t n := div_nonneg (le_max_left _ _) hnD.le
+      have ht1 : t n ≤ 1 := (div_le_one hnD).mpr
+        (max_le hnD.le (by linarith))
+      have htprod : t n * (ps n ⬝ᵥ y - ps n ⬝ᵥ x) =
+          max 0 (ps n ⬝ᵥ y - w (ps n)) := div_mul_cancel₀ _ hnD.ne'
+      refine ⟨hX hy.1 hx (sub_nonneg.mpr ht1) ht0 (by ring), ?_⟩
+      rw [dotProduct_add, dotProduct_smul, dotProduct_smul]
+      change (1 - t n) * (ps n ⬝ᵥ y) + t n * (ps n ⬝ᵥ x) ≤ w (ps n)
+      have hmax := le_max_right 0 (ps n ⬝ᵥ y - w (ps n))
+      nlinarith
+    · have h1 : Tendsto (fun n => (1 : ℝ) - t n) atTop (𝓝 1) := by
+        simpa using tendsto_const_nhds.sub htlim
+      have h2 := (h1.smul (tendsto_const_nhds (x := y))).add
+        (htlim.smul (tendsto_const_nhds (x := x)))
+      simpa only [one_smul, zero_smul, add_zero] using h2
+
+/-- An interior endowment has a strictly cheaper neighboring bundle at every normalized
+nonnegative price. This is the strict-feasibility fact used in the bounded economy. -/
+theorem interior_endowment_strictly_affordable {k : ℕ} {X : Set (Fin k → ℝ)}
+    {e p : Fin k → ℝ} (he : e ∈ interior X) (hp : p ∈ priceSimplex k)
+    {w : ℝ} (hw : p ⬝ᵥ e ≤ w) : ∃ x ∈ X, p ⬝ᵥ x < w := by
+  classical
+  obtain ⟨i, hi⟩ : ∃ i, 0 < p i := by
+    by_contra hn
+    push Not at hn
+    have hz := Finset.sum_nonpos (fun i (_ : i ∈ Finset.univ) => hn i)
+    rw [hp.2] at hz
+    exact (not_le_of_gt zero_lt_one) hz
+  obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp he)
+  let d : Fin k → ℝ := Pi.single i 1
+  have hd : ‖d‖ = 1 := by simp [d, Pi.norm_single]
+  have hmem : e - (r / 2) • d ∈ X := by
+    apply hb
+    rw [Metric.mem_ball, dist_eq_norm]
+    have heq : e - (r / 2) • d - e = -((r / 2) • d) := by abel
+    rw [heq, norm_neg, norm_smul, hd, mul_one, Real.norm_of_nonneg (by positivity)]
+    linarith
+  refine ⟨_, hmem, ?_⟩
+  rw [dotProduct_sub, dotProduct_smul]
+  simp only [d, dotProduct_single, mul_one, smul_eq_mul]
+  have hprod : 0 < (r / 2) * p i := mul_pos (half_pos hr) hi
+  linarith
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The bounded economy's generalized game
+
+Kreps I, Proposition 14.9, pp. 342–344. The players are an auctioneer, the households and
+the firms. Household budgets use maximized profits, as in the source, rather than profits
+at the current actions of the firm players. Compactness supplies finite attained profit
+maxima, and their continuity follows from the maximum theorem.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- The economic primitive hypotheses of Proposition 14.9. -/
+structure BoundedEconomyHyp (E : Economy H F k) : Prop where
+  /-- Compact consumption spaces. -/
+  consumption_compact : ∀ h, IsCompact (E.consumption h)
+  /-- Convex consumption spaces. -/
+  consumption_convex : ∀ h, Convex ℝ (E.consumption h)
+  /-- Endowments are interior to consumption spaces. -/
+  endowment_interior : ∀ h, E.endowment h ∈ interior (E.consumption h)
+  /-- Utilities are continuous on their consumption spaces. -/
+  utility_continuous : ∀ h, ContinuousOn (E.utility h) (E.consumption h)
+  /-- Preferences are convex, represented by quasi-concave utility. -/
+  utility_quasiconcave : ∀ h, QuasiconcaveOn ℝ (E.consumption h) (E.utility h)
+  /-- Compact technologies. -/
+  production_compact : ∀ f, IsCompact (E.production f)
+  /-- Convex technologies. -/
+  production_convex : ∀ f, Convex ℝ (E.production f)
+  /-- Doing nothing is feasible for every firm. -/
+  production_zero : ∀ f, (0 : Fin k → ℝ) ∈ E.production f
+
+/-- The maximal profit used in the consumer players' budget constraints. -/
+noncomputable def boundedProfit (E : Economy H F k) (f : F) (p : Fin k → ℝ) : ℝ :=
+  sSup ((fun y => p ⬝ᵥ y) '' E.production f)
+
+/-- Compact nonempty technologies make the profit supremum finite and attained. -/
+theorem boundedProfit_attained {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    (f : F) (p : Fin k → ℝ) : ∃ y ∈ E.production f,
+    boundedProfit E f p = p ⬝ᵥ y ∧ ∀ z ∈ E.production f, p ⬝ᵥ z ≤ p ⬝ᵥ y :=
+  (hE.production_compact f).exists_sSup_image_eq_and_ge (E.production_nonempty f)
+    (by fun_prop)
+
+/-- A maximizing plan realizes the profit function. -/
+theorem boundedProfit_eq_of_max {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    {f : F} {p z : Fin k → ℝ} (hz : z ∈ E.production f)
+    (hm : ∀ y ∈ E.production f, p ⬝ᵥ y ≤ p ⬝ᵥ z) : boundedProfit E f p = p ⬝ᵥ z := by
+  obtain ⟨y, hy, hv, hbest⟩ := boundedProfit_attained hE f p
+  rw [hv]
+  exact le_antisymm (hm y hy) (hbest z hz)
+
+/-- The zero production plan guarantees nonnegative maximized profits at every price. -/
+theorem boundedProfit_nonnegative {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    (f : F) (p : Fin k → ℝ) : 0 ≤ boundedProfit E f p := by
+  obtain ⟨y, _, hv, hm⟩ := boundedProfit_attained hE f p
+  rw [hv]
+  simpa only [dotProduct_zero] using hm 0 (hE.production_zero f)
+
+/-- Maximized profit is continuous for a compact fixed technology. -/
+theorem boundedProfit_continuous {E : Economy H F k} (hE : BoundedEconomyHyp E) (f : F) :
+    Continuous (boundedProfit E f) :=
+  (hE.production_compact f).continuous_sSup (by fun_prop)
+
+/-- Endogenous wealth based on maximized profits, as specified on p. 342. -/
+noncomputable def boundedWealth (E : Economy H F k) (h : H) (p : Fin k → ℝ) : ℝ :=
+  p ⬝ᵥ E.endowment h + ∑ f, E.share h f * boundedProfit E f p
+
+/-- This maximized-profit wealth is continuous in prices. -/
+theorem boundedWealth_continuous {E : Economy H F k} (hE : BoundedEconomyHyp E) (h : H) :
+    Continuous (boundedWealth E h) := by
+  apply Continuous.add (by fun_prop)
+  exact continuous_finsetSum _ fun f _ => continuous_const.mul (boundedProfit_continuous hE f)
+
+/-- Nonnegative profit distributions make the endowment affordable. -/
+theorem endowment_value_le_boundedWealth {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    (h : H) (p : Fin k → ℝ) : p ⬝ᵥ E.endowment h ≤ boundedWealth E h p :=
+  le_add_of_nonneg_right (Finset.sum_nonneg fun f _ =>
+    mul_nonneg (E.share_nonneg h f) (boundedProfit_nonnegative hE f p))
+
+/-- Every consumer player has a strictly affordable bundle at every normalized price. -/
+theorem boundedWealth_strictly_affordable {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    (h : H) {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) :
+    ∃ x ∈ E.consumption h, p ⬝ᵥ x < boundedWealth E h p :=
+  interior_endowment_strictly_affordable (hE.endowment_interior h) hp
+    (endowment_value_le_boundedWealth hE h p)
+
+/-- The auctioneer, household and firm players in the game of Proposition 14.9. -/
+abbrev EconomyPlayer (H F : Type*) := Option (H ⊕ F)
+
+/-- The strategy sets: price simplex, consumption spaces and technologies. -/
+def boundedActions (E : Economy H F k) : EconomyPlayer H F → Set (Fin k → ℝ)
+  | none => priceSimplex k
+  | some (Sum.inl h) => E.consumption h
+  | some (Sum.inr f) => E.production f
+
+/-- The household allocation extracted from a strategy profile. -/
+def gameConsumption (a : EconomyPlayer H F → Fin k → ℝ) (h : H) : Fin k → ℝ :=
+  a (some (Sum.inl h))
+
+/-- The production plans extracted from a strategy profile. -/
+def gameProduction (a : EconomyPlayer H F → Fin k → ℝ) (f : F) : Fin k → ℝ :=
+  a (some (Sum.inr f))
+
+/-- Constraints use maximized profits, while firms and the auctioneer are unconstrained
+beyond their respective full strategy sets. -/
+def boundedConstraints (E : Economy H F k) : EconomyPlayer H F →
+    (EconomyPlayer H F → Fin k → ℝ) → Set (Fin k → ℝ)
+  | none, _ => priceSimplex k
+  | some (Sum.inl h), a => linearBudget (E.consumption h) (boundedWealth E h) (a none)
+  | some (Sum.inr f), _ => E.production f
+
+/-- The utilities of the auctioneer, households and firms, p. 342. -/
+noncomputable def boundedPayoff (E : Economy H F k) : EconomyPlayer H F →
+    (EconomyPlayer H F → Fin k → ℝ) → (Fin k → ℝ) → ℝ
+  | none, a, p => p ⬝ᵥ (-excessSupply E (gameConsumption a) (gameProduction a))
+  | some (Sum.inl h), _, x => E.utility h x
+  | some (Sum.inr _), a, z => a none ⬝ᵥ z
+
+/-- A linear dot-product objective is quasi-concave on every convex feasible domain. -/
+theorem dotProduct_quasiconcave {X : Set (Fin k → ℝ)} (hX : Convex ℝ X)
+    (p : Fin k → ℝ) : QuasiconcaveOn ℝ X (fun x => p ⬝ᵥ x) := by
+  apply quasiconcaveOn_iff_min_le.mpr
+  refine ⟨hX, fun x _ y _ a b ha hb hab => ?_⟩
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul]
+  change min (p ⬝ᵥ x) (p ⬝ᵥ y) ≤ a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y)
+  calc min (p ⬝ᵥ x) (p ⬝ᵥ y) =
+      a * min (p ⬝ᵥ x) (p ⬝ᵥ y) + b * min (p ⬝ᵥ x) (p ⬝ᵥ y) := by
+        rw [← add_mul, hab, one_mul]
+    _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left (min_le_left _ _) ha)
+      (mul_le_mul_of_nonneg_left (min_le_right _ _) hb)
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Walrasian equilibrium from bounded economic primitives
+
+Kreps I, Proposition 14.9, pp. 342–344. All generalized-game hypotheses are derived from
+the compact convex economic primitives and interior endowments. The auctioneer's optimality
+and the aggregate budget inequality then establish commodity-by-commodity market clearing.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- The auctioneer/household/firm game satisfies Proposition 14.8 under the primitive
+hypotheses of the bounded economy theorem. -/
+theorem boundedGame_nash_exists {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    (hk : 0 < k) :
+    ∃ a, GeneralizedNash (boundedActions E) (boundedConstraints E) (boundedPayoff E) a := by
+  have hAc : ∀ i, IsCompact (boundedActions E i) := by
+    rintro (_ | (h | f))
+    · exact priceSimplex_isCompact k
+    · exact hE.consumption_compact h
+    · exact hE.production_compact f
+  have hSc : IsCompact (strategySet (boundedActions E)) := isCompact_univ_pi hAc
+  refine proposition_14_8 (boundedActions E) (boundedConstraints E) (boundedPayoff E)
+    ?_ hAc ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · rintro (_ | (h | f))
+    · exact priceSimplex_nonempty hk
+    · exact ⟨E.endowment h, E.endowment_mem h⟩
+    · exact E.production_nonempty f
+  · rintro (_ | (h | f))
+    · exact priceSimplex_convex k
+    · exact hE.consumption_convex h
+    · exact hE.production_convex f
+  · rintro (_ | (h | f)) a _ y hy
+    · exact hy
+    · exact hy.1
+    · exact hy
+  · rintro (_ | (h | f)) a ha
+    · exact priceSimplex_nonempty hk
+    · obtain ⟨x, hx, hc⟩ := boundedWealth_strictly_affordable hE h (ha none (Set.mem_univ _))
+      exact ⟨x, hx, hc.le⟩
+    · exact E.production_nonempty f
+  · rintro (_ | (h | f)) a _
+    · exact priceSimplex_convex k
+    · exact linearBudget_convex (hE.consumption_convex h) _ _
+    · exact hE.production_convex f
+  · rintro (_ | (h | f))
+    · exact hSc.isClosed.prod (priceSimplex_isClosed k)
+    · have hbudget := linearBudget_closedGraph (hE.consumption_compact h).isClosed
+        (priceSimplex_isClosed k) (boundedWealth_continuous hE h)
+      refine IsSeqClosed.isClosed fun s a hs ha => ?_
+      have hstate := hSc.isClosed.mem_of_tendsto ((continuous_fst.tendsto a).comp ha)
+        (Eventually.of_forall fun n => (hs n).1)
+      have hp : Continuous (fun v : ((EconomyPlayer H F → Fin k → ℝ) × (Fin k → ℝ)) =>
+          (v.1 none, v.2)) := by fun_prop
+      have hb := hbudget.mem_of_tendsto ((hp.tendsto a).comp ha)
+        (Eventually.of_forall fun n =>
+          ⟨(hs n).1 none (Set.mem_univ _), (hs n).2⟩)
+      exact ⟨hstate, hb.2⟩
+    · exact hSc.isClosed.prod (hE.production_compact f).isClosed
+  · rintro (_ | (h | f)) a a₀ ha ha₀ hlim b hb
+    · exact ⟨fun _ => b, Eventually.of_forall fun _ => hb, tendsto_const_nhds⟩
+    · apply linearBudget_companion (hE.consumption_convex h)
+        (boundedWealth_continuous hE h).continuousOn
+        (fun n => ha n none (Set.mem_univ _)) (ha₀ none (Set.mem_univ _))
+        (((continuous_apply none).tendsto a₀).comp hlim) hb
+      exact boundedWealth_strictly_affordable hE h (ha₀ none (Set.mem_univ _))
+    · exact ⟨fun _ => b, Eventually.of_forall fun _ => hb, tendsto_const_nhds⟩
+  · rintro (_ | (h | f))
+    · change ContinuousOn
+        (fun v : (EconomyPlayer H F → Fin k → ℝ) × (Fin k → ℝ) =>
+          v.2 ⬝ᵥ (-excessSupply E (gameConsumption v.1) (gameProduction v.1))) _
+      have hc : Continuous (fun v : (EconomyPlayer H F → Fin k → ℝ) × (Fin k → ℝ) =>
+          v.2 ⬝ᵥ (-excessSupply E (gameConsumption v.1) (gameProduction v.1))) := by
+        unfold excessSupply gameConsumption gameProduction
+        fun_prop
+      exact hc.continuousOn
+    · exact (hE.utility_continuous h).comp continuousOn_snd (fun _ hx => hx.2)
+    · dsimp only [boundedPayoff]
+      fun_prop
+  · rintro (_ | (h | f)) a _
+    · let v := -excessSupply E (gameConsumption a) (gameProduction a)
+      change QuasiconcaveOn ℝ (priceSimplex k) (fun p => p ⬝ᵥ v)
+      have heq : (fun p => p ⬝ᵥ v) = (fun p => v ⬝ᵥ p) :=
+        funext fun p => dotProduct_comm p v
+      rw [heq]
+      exact dotProduct_quasiconcave (priceSimplex_convex k) v
+    · exact hE.utility_quasiconcave h
+    · exact dotProduct_quasiconcave (hE.production_convex f) (a none)
+
+/-- At a Nash profile every firm's action realizes its maximized profit, so the two
+wealth formulas agree. -/
+theorem boundedGame_wealth_eq {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    {a : EconomyPlayer H F → Fin k → ℝ}
+    (ha : GeneralizedNash (boundedActions E) (boundedConstraints E) (boundedPayoff E) a)
+    (h : H) : boundedWealth E h (a none) = wealth E (a none) (gameProduction a) h := by
+  unfold boundedWealth wealth
+  congr 1
+  apply Finset.sum_congr rfl
+  intro f _
+  have hf := ha.2 (some (Sum.inr f))
+  rw [boundedProfit_eq_of_max hE hf.1 hf.2]
+  rfl
+
+/-- Nash equilibria of the bounded game are Walrasian equilibria: maximizers solve the
+individual problems, and the auctioneer's simplex deviations enforce market clearing. -/
+theorem boundedGame_isWalrasian {E : Economy H F k} (hE : BoundedEconomyHyp E)
+    {a : EconomyPlayer H F → Fin k → ℝ}
+    (ha : GeneralizedNash (boundedActions E) (boundedConstraints E) (boundedPayoff E) a) :
+    WalrasianEquilibrium E (a none) (gameConsumption a) (gameProduction a) := by
+  have hbudget : ∀ h, a none ⬝ᵥ gameConsumption a h ≤
+      wealth E (a none) (gameProduction a) h := by
+    intro h
+    have hb := (ha.2 (some (Sum.inl h))).1.2
+    rw [← boundedGame_wealth_eq hE ha h]
+    exact hb
+  constructor
+  · intro h
+    exact (ha.2 (some (Sum.inl h))).1.1
+  · exact hbudget
+  · intro h y hy hb
+    apply (ha.2 (some (Sum.inl h))).2 y
+    refine ⟨hy, ?_⟩
+    rw [boundedGame_wealth_eq hE ha h]
+    exact hb
+  · intro f
+    exact (ha.2 (some (Sum.inr f))).1
+  · intro f y hy
+    exact (ha.2 (some (Sum.inr f))).2 y hy
+  · intro i
+    have hsum := Finset.sum_le_sum (fun h (_ : h ∈ Finset.univ) => hbudget h)
+    rw [aggregate_wealth] at hsum
+    have hvalue : a none ⬝ᵥ (-excessSupply E (gameConsumption a) (gameProduction a)) ≤ 0 := by
+      rw [dotProduct_neg, value_excessSupply]
+      linarith
+    have hmax : a none ∈ auctioneerPrices
+        (-excessSupply E (gameConsumption a) (gameProduction a)) := ha.2 none
+    have hi := (coordinate_le_auctioneer_value hmax i).trans hvalue
+    change -(excessSupply E (gameConsumption a) (gameProduction a) i) ≤ 0 at hi
+    exact sub_nonneg.mp (neg_nonpos.mp hi)
+
+/-- Proposition 14.9: the bounded economy has a Walrasian equilibrium, derived entirely
+from compactness, convexity, continuous convex preferences and interior endowments. -/
+theorem proposition_14_9 {E : Economy H F k} (hE : BoundedEconomyHyp E) (hk : 0 < k) :
+    ∃ p ∈ priceSimplex k, ∃ x z, WalrasianEquilibrium E p x z := by
+  obtain ⟨a, ha⟩ := boundedGame_nash_exists hE hk
+  exact ⟨a none, ha.1 none (Set.mem_univ _), gameConsumption a, gameProduction a,
+    boundedGame_isWalrasian hE ha⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Why the bounded game uses maximized profits
+
+Kreps I, Problem 14.7, p. 356. A one-consumer, one-firm, one-good economy satisfies every
+primitive assumption of Proposition 14.9: `X=[0,2]`, `e=1`, `u(x)=x`, `Z=[-2,0]`, full ownership.
+At price one the firm's feasible action `z=-2` would give the consumer wealth `-1`, making
+the modified constraint empty. Maximized profit is zero and the original budget is nonempty.
+Thus the proposed replacement destroys a hypothesis needed for Proposition 14.8 away from
+equilibrium, even in an economy satisfying all the bounded-economy assumptions.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The compact one-good economy used to test the modified constraint in Problem 14.7. -/
+def lossActionEconomy : Economy Unit Unit 1 where
+  consumption := fun _ => Set.Icc 0 2
+  utility := fun _ x => x 0
+  endowment := fun _ _ => 1
+  endowment_mem := by intro h; constructor <;> intro i <;> norm_num
+  production := fun _ => Set.Icc (fun _ => -2) 0
+  production_nonempty := by intro f; exact ⟨0, by constructor <;> intro i <;> norm_num⟩
+  share := fun _ _ => 1
+  share_nonneg := by intros; norm_num
+  share_sum := by intro f; simp
+
+/-- The example satisfies every hypothesis of the bounded-economy existence theorem. -/
+theorem lossActionEconomy_hyp : BoundedEconomyHyp lossActionEconomy := by
+  constructor
+  · intro h; exact isCompact_Icc
+  · intro h; exact convex_Icc _ _
+  · intro h
+    apply mem_interior_iff_mem_nhds.mpr
+    refine Metric.mem_nhds_iff.mpr ⟨1, zero_lt_one, ?_⟩
+    intro y hy
+    have hb : ∀ i, |y i - 1| < 1 := by
+      intro i
+      have hi := norm_le_pi_norm (y - fun _ : Fin 1 => (1 : ℝ)) i
+      have hd : ‖y - fun _ : Fin 1 => (1 : ℝ)‖ < 1 := by
+        simpa only [Metric.mem_ball, dist_eq_norm, lossActionEconomy] using hy
+      simpa only [Real.norm_eq_abs, Pi.sub_apply] using hi.trans_lt hd
+    constructor
+    · intro i
+      change (0 : ℝ) ≤ y i
+      have hi := (abs_lt.mp (hb i)).1
+      linarith
+    · intro i
+      change y i ≤ (2 : ℝ)
+      have hi := (abs_lt.mp (hb i)).2
+      linarith
+  · intro h; exact (continuous_apply 0).continuousOn
+  · intro h
+    change QuasiconcaveOn ℝ (Set.Icc (0 : Fin 1 → ℝ) 2) (fun x => x 0)
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul] using
+      dotProduct_quasiconcave (convex_Icc (0 : Fin 1 → ℝ) 2) (fun _ => 1)
+  · intro f; exact isCompact_Icc
+  · intro f; exact convex_Icc _ _
+  · intro f; constructor <;> intro i <;> norm_num
+
+/-- The example has a Walrasian equilibrium by the primitive existence theorem. -/
+theorem lossActionEconomy_equilibrium :
+    ∃ p ∈ priceSimplex 1, ∃ x z, WalrasianEquilibrium lossActionEconomy p x z :=
+  proposition_14_9 lossActionEconomy_hyp (by norm_num)
+
+/-- The firm is allowed to undertake the loss-making action `-2`. -/
+theorem lossAction_feasible : (fun _ : Fin 1 => (-2 : ℝ)) ∈ lossActionEconomy.production () := by
+  constructor <;> intro i <;> norm_num
+
+/-- The profit-maximizing firm instead chooses zero production and earns zero profit. -/
+theorem lossAction_maximizedProfit :
+    boundedProfit lossActionEconomy () (fun _ => 1) = 0 := by
+  have hz : (0 : Fin 1 → ℝ) ∈ lossActionEconomy.production () :=
+    lossActionEconomy_hyp.production_zero ()
+  have hm : ∀ y ∈ lossActionEconomy.production (), (fun _ => (1 : ℝ)) ⬝ᵥ y ≤
+      (fun _ => (1 : ℝ)) ⬝ᵥ (0 : Fin 1 → ℝ) := by
+    intro y hy
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul, Pi.zero_apply] using hy.2 0
+  simpa only [dotProduct_zero] using boundedProfit_eq_of_max lossActionEconomy_hyp hz hm
+
+/-- The original game gives the consumer wealth exactly one. -/
+theorem lossAction_original_wealth_one :
+    boundedWealth lossActionEconomy () (fun _ => 1) = 1 := by
+  simp only [boundedWealth, Fintype.sum_unique]
+  rw [lossAction_maximizedProfit]
+  norm_num [lossActionEconomy, dotProduct]
+
+/-- With maximized profits, the consumer's wealth is one and her endowment is affordable. -/
+theorem lossAction_original_budget_nonempty :
+    (linearBudget (lossActionEconomy.consumption ())
+      (boundedWealth lossActionEconomy ()) (fun _ => 1)).Nonempty := by
+  refine ⟨fun _ => 1, lossActionEconomy.endowment_mem (), ?_⟩
+  exact endowment_value_le_boundedWealth lossActionEconomy_hyp () _
+
+/-- Problem 14.7: using the firm's current feasible action instead of its maximized profit
+can make the consumer's budget set empty, invalidating the nonempty-constraint hypothesis. -/
+theorem problem_14_7_current_profit_budget_empty :
+    {y : Fin 1 → ℝ | y ∈ lossActionEconomy.consumption () ∧
+      (fun _ => (1 : ℝ)) ⬝ᵥ y ≤
+        wealth lossActionEconomy (fun _ => 1) (fun _ _ => -2) ()} = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro y hy
+  have hl : 0 ≤ y 0 := hy.1.1 0
+  have hb := hy.2
+  norm_num [wealth, lossActionEconomy, dotProduct, Fin.sum_univ_one] at hb
+  linarith
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -2292,3 +3137,69 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.leontief_optimal
 #print axioms Kreps.GeneralEquilibrium.leontief_every_simplex_price
 #print axioms Kreps.GeneralEquilibrium.leontief_multiple_equilibrium_prices
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_isClosed
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_subset_cube
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_isCompact
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_convex
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_nonempty
+#print axioms Kreps.GeneralEquilibrium.auctioneerPrices
+#print axioms Kreps.GeneralEquilibrium.auctioneerPrices_nonempty
+#print axioms Kreps.GeneralEquilibrium.auctioneerPrices_convex
+#print axioms Kreps.GeneralEquilibrium.coordinate_le_auctioneer_value
+#print axioms Kreps.GeneralEquilibrium.auctioneerPrices_iff_maximal_support
+#print axioms Kreps.GeneralEquilibrium.auctioneerPrices_closedGraph
+#print axioms Kreps.GeneralEquilibrium.debreuProductMap
+#print axioms Kreps.GeneralEquilibrium.proposition_14_11
+#print axioms Kreps.GeneralEquilibrium.priceUpdateWeights
+#print axioms Kreps.GeneralEquilibrium.brouwerPriceUpdate
+#print axioms Kreps.GeneralEquilibrium.priceUpdateWeights_eq
+#print axioms Kreps.GeneralEquilibrium.priceUpdateWeights_sum_ge_one
+#print axioms Kreps.GeneralEquilibrium.brouwerPriceUpdate_mapsTo
+#print axioms Kreps.GeneralEquilibrium.brouwerPriceUpdate_continuous
+#print axioms Kreps.GeneralEquilibrium.nonpositive_of_positivePart_value_nonpositive
+#print axioms Kreps.GeneralEquilibrium.brouwerPriceUpdate_fixedPoint
+#print axioms Kreps.GeneralEquilibrium.problem_14_8
+#print axioms Kreps.GeneralEquilibrium.brouwerPriceUpdate_zero
+#print axioms Kreps.GeneralEquilibrium.linearBudget
+#print axioms Kreps.GeneralEquilibrium.linearBudget_convex
+#print axioms Kreps.GeneralEquilibrium.linearBudget_closedGraph
+#print axioms Kreps.GeneralEquilibrium.linearBudget_companion
+#print axioms Kreps.GeneralEquilibrium.interior_endowment_strictly_affordable
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.mk
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.consumption_compact
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.consumption_convex
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.endowment_interior
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.utility_continuous
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.utility_quasiconcave
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.production_compact
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.production_convex
+#print axioms Kreps.GeneralEquilibrium.BoundedEconomyHyp.production_zero
+#print axioms Kreps.GeneralEquilibrium.boundedProfit
+#print axioms Kreps.GeneralEquilibrium.boundedProfit_attained
+#print axioms Kreps.GeneralEquilibrium.boundedProfit_eq_of_max
+#print axioms Kreps.GeneralEquilibrium.boundedProfit_nonnegative
+#print axioms Kreps.GeneralEquilibrium.boundedProfit_continuous
+#print axioms Kreps.GeneralEquilibrium.boundedWealth
+#print axioms Kreps.GeneralEquilibrium.boundedWealth_continuous
+#print axioms Kreps.GeneralEquilibrium.endowment_value_le_boundedWealth
+#print axioms Kreps.GeneralEquilibrium.boundedWealth_strictly_affordable
+#print axioms Kreps.GeneralEquilibrium.EconomyPlayer
+#print axioms Kreps.GeneralEquilibrium.boundedActions
+#print axioms Kreps.GeneralEquilibrium.gameConsumption
+#print axioms Kreps.GeneralEquilibrium.gameProduction
+#print axioms Kreps.GeneralEquilibrium.boundedConstraints
+#print axioms Kreps.GeneralEquilibrium.boundedPayoff
+#print axioms Kreps.GeneralEquilibrium.dotProduct_quasiconcave
+#print axioms Kreps.GeneralEquilibrium.boundedGame_nash_exists
+#print axioms Kreps.GeneralEquilibrium.boundedGame_wealth_eq
+#print axioms Kreps.GeneralEquilibrium.boundedGame_isWalrasian
+#print axioms Kreps.GeneralEquilibrium.proposition_14_9
+#print axioms Kreps.GeneralEquilibrium.lossActionEconomy
+#print axioms Kreps.GeneralEquilibrium.lossActionEconomy_hyp
+#print axioms Kreps.GeneralEquilibrium.lossActionEconomy_equilibrium
+#print axioms Kreps.GeneralEquilibrium.lossAction_feasible
+#print axioms Kreps.GeneralEquilibrium.lossAction_maximizedProfit
+#print axioms Kreps.GeneralEquilibrium.lossAction_original_wealth_one
+#print axioms Kreps.GeneralEquilibrium.lossAction_original_budget_nonempty
+#print axioms Kreps.GeneralEquilibrium.problem_14_7_current_profit_budget_empty

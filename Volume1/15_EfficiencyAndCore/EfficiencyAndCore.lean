@@ -16,6 +16,10 @@ import EfficiencyAndCore.Welfare
 import EfficiencyAndCore.QuasiEquilibrium
 import EfficiencyAndCore.Core
 import EfficiencyAndCore.Lindahl
+import EfficiencyAndCore.SeparationSupport
+import EfficiencyAndCore.WelfareSupport
+import EfficiencyAndCore.Redistribution
+import EfficiencyAndCore.QuasiOnlyExample
 import EfficiencyAndCore.Replicas
 import EfficiencyAndCore.SatiationExample
 

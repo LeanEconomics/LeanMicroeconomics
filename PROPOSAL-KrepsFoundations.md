@@ -48,8 +48,8 @@ theorems.
 
 On 2026-12-03, parallel work began on Chapters 7–16. Chapters 7–16 now have audited
 partial checkpoints. Their source maps list all open results, examples and exercises.
-The sixteen-chapter joint audit passed 263 copy checks, 56 compatibility theorems and
-9,053 declaration checks. This extends the verified interfaces while the chapter
+The sixteen-chapter joint audit passed 263 copy checks, 59 compatibility theorems and
+9,234 declaration checks. This extends the verified interfaces while the chapter
 agents continue closing their source inventories.
 
 ---

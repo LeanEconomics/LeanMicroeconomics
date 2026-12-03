@@ -13,6 +13,8 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Proposition 16.8(c), pp. 407–408 | Proved: positive prices span the annihilator, have dimension `N − dim M`, and characterize attainable transfers. | `PricingCone`, `CompleteMarkets` |
 | Proposition 16.9, pp. 408–409 | Proved: completeness gives the consolidated budget and converts EPPPE into Walrasian equilibrium. | `CompleteMarkets`, `DynamicEconomy`, `EquilibriumConsequences` |
 | Lemma 16.10, p. 411 | Proved: root-to-node unit transfers with negative root cost characterize completeness. | `CompleteMarkets`, `EquilibriumConsequences` |
+| Lemma 16.11; Problem 16.5, pp. 411–412, 433 | Proved: viable prices equal discounted future dividends; the converse price construction is viable; positivity is exactly a positive future payout. | `PresentValue`, `SecurityPricing` |
+| Proposition 16.12, pp. 412–413 | Proved: EPPPE and Walrasian consumption allocations coincide, with prices and market-clearing portfolios constructed from the primitive assumptions. | `ReverseEquilibrium`, `CompleteEquivalence` |
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
 | Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
@@ -28,6 +30,9 @@ proofs use Mathlib directly; no earlier chapter source files are copied into thi
 | Module | Purpose |
 | --- | --- |
 | `Information` | Information partitions as equivalence relations, quotient cells and date tags. |
+| `EventTree`, `InformationTree` | Finite predecessor trees derived from information partitions and ancestral-chain proofs. |
+| `PresentValue`, `SecurityPricing` | Cash-flow telescoping, buy-and-hold plans, exact pricing formula and viable price construction. |
+| `ReverseEquilibrium`, `CompleteEquivalence` | Walrasian budget exhaustion, zero-sum portfolio choices and full complete-market equivalence. |
 | `FinancialMarkets` | Legitimate portfolios, transfer linear map and attainable subspace. |
 | `StatePrices` | Compact-simplex separation and strictly positive pricing vectors. |
 | `CompleteMarkets` | Dimension criterion, consolidated budgets and explicit Arrow transfers. |
@@ -43,7 +48,9 @@ The strict- and weak-radius conventions are proved equivalent; the property is t
 so choosing an equivalent finite-dimensional norm does not change it. Cone dimension is
 explicitly the dimension of its linear span. The financial results permit arbitrary finite
 predecessor/trading data; in particular they apply to the book's finite information trees.
-The tree primitives and financial-market data are separate structures at this checkpoint.
+The event-tree primitives are constructed from the information partitions; compatibility
+with financial-market predecessors is an explicit equality. Cash-flow identities and
+market-clearing portfolio choices are proved from these primitives.
 
 ## Verification
 
@@ -60,6 +67,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 119 declaration
-axiom audits: **55 theorems across 10 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 175 declaration
+axiom audits: **92 theorems across 16 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

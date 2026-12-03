@@ -5,9 +5,10 @@ Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 15,
 This is a partial checkpoint. A checked supporting result does not close an entire section.
 The audit verifies the statements listed here; it does not certify the pending source obligations.
 
-The source text was read in full. Rendered pages 360, 362–363, 372, 382–383 were used to
-check price inequalities, the quasi-equilibrium definition, averaging, transfer budgets and
-the literal cubic example. In particular, `p ≥ 0` is not replaced by strict positivity.
+The source text was read in full. Rendered pages 360, 362–363, 365, 372, 382–384 were used to
+check price inequalities, the quasi-equilibrium definition, redistribution, averaging,
+transfer budgets and the example exercises. In particular, `p ≥ 0` is not replaced by
+strict positivity.
 
 ## Numbered results and definitions
 
@@ -18,7 +19,7 @@ the literal cubic example. In particular, `p ≥ 0` is not replaced by strict po
 | Definition 15.3, pp. 362–363 | Defined | `QuasiEquilibrium`, including the printed `p ≠ 0` requirement and all conditions (a)–(d) |
 | Proposition 15.4, p. 363 | Corrected and proved | Forward implication requires `p ≠ 0`, derived from one insatiable consumer when available; the printed omission has a continuous-utility counterexample. Individual and aggregate positive-wealth converses use the exact orthant/continuity assumptions |
 | Proposition 15.5(a–c), pp. 363–364 | Proved | Individual and aggregate spending inequalities; budgets recovered from nonnegative prices with disposal, or arbitrary prices with exact clearing |
-| Proposition 15.6, pp. 364–366 | Pending | Full second welfare theorem: primitive convexity/LNS separation, nonzero nonnegative support, feasible production profit maximization, and actual redistribution of endowments and ownership shares; the zero-total-value case must be included |
+| Proposition 15.6, pp. 364–366 | Proved | `proposition_15_6`: primitive convex preferences, convex technology and local insatiability yield nonzero nonnegative supporting prices, feasible profit-maximizing production and actual redistribution of endowments and ownership shares. Finite nonempty consumer population; no continuity or closedness needed. Uniform ownership weights cover the zero-total-value case |
 | Definition 15.7(a–b), p. 367 | Defined and bridged | Pure-exchange coalition feasibility and core; equivalence between the book's contrapositive definition and no weak blocking; core implies Pareto efficiency and individual rationality |
 | Proposition 15.8, p. 368 | Proved | `proposition_15_8`, using weak improvement for every coalition member and strict improvement for at least one; no convexity assumed |
 | Proposition 15.9(a–b), p. 370 | Proved | All five production-rights rules are explicit. Rules 1, 3 and 5 give core membership; zero-profit CRS technologies cover all five. `proposition_15_9b_all` requires no assumed coalition-value inequality |
@@ -38,7 +39,7 @@ depend on every consumer's consumption and every firm's production.
 | Source | Status | Details |
 | --- | --- | --- |
 | p. 362, exact resource equality removes the sign restriction on prices | Partial | Exact-clearing budget recovery is proved in 15.5(c); a separate equality-feasibility first-welfare wrapper remains pending |
-| p. 366, quasi-equilibrium need not be equilibrium | Pending | The zero-wealth obstruction and Problem 15.4's two-person/two-good construction remain to be formalized |
+| p. 366, quasi-equilibrium need not be equilibrium | Proved | `quasiOnly_quasi` supports the efficient boundary allocation at `(1,0)`; `problem_15_4_no_redistribution` rules out full equilibrium at every real price vector under every redistribution |
 | pp. 367, 370, Edgeworth core segment versus equilibrium points | Partial | Core efficiency and individual rationality proved; the precise earlier diagram's segment and non-equilibrium core points remain pending |
 | pp. 368–369, weak versus strict blocking and counterobjections | Partial | Weak blocking is used throughout; the positive-allocation conversion requested in Problem 15.6 remains pending. Counterobjections/bargaining sets are explanatory discussion, not a proved theorem in this chapter |
 | pp. 369–370, the five coalition production rights | Proved | `ruleOne`–`ruleFive` retain their different ownership rules; `coalition_value_bound` derives the needed value inequality from profit maximization |
@@ -56,8 +57,8 @@ depend on every consumer's consumption and every firm's production.
 | --- | --- | --- |
 | 15.1, p. 383 | Pending | Restrict aggregate feasibility to the nonnegative orthant; track which separation/sign arguments survive and how to recover prices |
 | 15.2(a–c), pp. 383–384 | Proved | Literal endowments `(2,0)`, `(1,3)` and printed square-root/cubic utilities. At prices `(1,1)` the unique equilibrium allocation is `(1,1)` for each consumer. Giving Alice `(2,2)` is a strict feasible Pareto improvement. Bob's local insatiability fails |
-| 15.3, p. 384 | Pending | Explain and formalize why strict Pareto superiority is convenient for separation |
-| 15.4, p. 384 | Pending | Explicit two-person, two-good pure-exchange Pareto optimum that cannot be decentralized as full equilibrium under any redistribution |
+| 15.3, p. 384 | Partial | `convex_strictlyPreferredAggregates` proves the convexity used in the separation argument. A comparison with weak Pareto superiority under the same primitive assumptions remains pending |
+| 15.4, p. 384 | Proved | Explicit two-person, two-good exchange example with utilities `sqrt(x₁) + x₂` and `x₁`, social endowment `(1,1)` and allocation `((0,1),(1,0))`. Continuous convex locally insatiable preferences, Pareto efficiency and quasi-equilibrium are proved; no redistribution makes this allocation Walrasian, even allowing arbitrary real prices |
 | 15.5, p. 384 | Proved | The complete value-separation proof of Proposition 15.8 is `equilibrium_inCore` specialized by `proposition_15_8` |
 | 15.6, p. 384 | Pending | Convert weak blocking into strict blocking using a strictly positive bundle of a strictly improved coalition member, continuity and local insatiability |
 | 15.7, p. 384 | Proved | Proposition 15.9 proof for all stated cases, including zero-profit CRS and explicit five-rule instantiation |
@@ -73,7 +74,16 @@ depend on every consumer's consumption and every firm's production.
 elementary equilibrium results, with its source snapshot hash in the header. Seven full local
 copies retain the earlier consumer/preference interfaces. All eight mappings are supplied to
 the root consistency audit. The finite-averaging proofs and proportional-shrink lemma are
-selected, attributed MWG proofs, not whole-file copies.
+selected, attributed MWG proofs, not whole-file copies. Three selected finite-dimensional
+separation proofs are also attributed to MWG Chapter 3. The boundary example adapts the
+MWG Chapter 16 construction to Kreps's feasibility and arbitrary private endowments.
+
+For Proposition 15.6, local insatiability supplies the limit of strict improvements using
+open neighborhoods of the finite-product value functional. This implements the limiting
+step on p. 365 without choosing an explicit sequence. Downward comprehensive aggregate
+feasibility gives nonnegative prices. The resulting `proportionalEconomy` preserves each
+commodity's total endowment, all utility and consumption sets, and all production sets;
+its ownership shares and individual wealth are proved, not assumed.
 
 `locallyInsatiable_of_demand` and `demand_locallyNonsatiated` prove equivalence of the
 Chapter 14 metric formulation with the earlier Euclidean demand-theory convention.

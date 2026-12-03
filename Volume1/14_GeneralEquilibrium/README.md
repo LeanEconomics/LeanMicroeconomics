@@ -3,8 +3,9 @@
 This independent Lean project formalizes Kreps, *Microeconomic Foundations I*,
 Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 
-**Status: audited partial checkpoint.** Economic existence from primitives
-(Propositions 14.9–14.10), the excess-demand existence results (14.11–14.12),
+**Status: audited partial checkpoint.** Bounded-economy existence from primitives
+(Proposition 14.9) and the correspondence-valued DGKN lemma (14.11) are proved.
+Unbounded-economy existence (14.10), boundary-divergence existence (14.12),
 Mas-Colell's realization theorem (14.13), and several examples and exercises remain
 open. The complete [source map](docs/source-map.md) separates these obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
@@ -17,6 +18,12 @@ unnormalized-price issue in Proposition 14.14.
 | `Basic` | Proves equilibrium feasibility, price homogeneity, budget exhaustion, nonzero prices, and aggregate Walras' law. |
 | `PriceProperties` | Proves nonnegative and strictly positive price conditions and complementary slackness. |
 | `GeneralizedGames` | Proves generalized-game existence, the product-correspondence construction, and the heads/tails pathology. |
+| `ExcessDemandExistence` | Proves correspondence-valued DGKN existence on the closed simplex under the weak Walras inequality. |
+| `BrouwerPriceUpdate` | Proves the literal maximum-and-normalization price construction and Brouwer argument in Problem 14.8. |
+| `BoundedBudgetContinuity` | Proves closed budget graphs and companion sequences from strict feasibility, including binding budgets. |
+| `BoundedEconomy` | Proves profit attainment, continuous maximized-profit wealth, and strict budget feasibility for the bounded game. |
+| `BoundedEquilibriumExistence` | Proves bounded-economy equilibrium existence from economic primitives through the constructed generalized game. |
+| `BoundedEconomyExample` | Proves a primitive-hypothesis witness and the empty-budget obstruction to current-profit constraints in Problem 14.7. |
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
@@ -43,6 +50,13 @@ use the closed-graph and companion-sequence forms of upper and lower continuity;
 utility is continuous on the actual strategy domain and quasi-concave in the
 candidate own action. No Nash equilibrium or fixed-point conclusion is assumed.
 
+`BoundedEconomyHyp` requires compact convex consumption and production sets,
+interior endowments, continuous quasi-concave utility, and zero production feasibility.
+The proof derives attained continuous profit functions, strictly feasible budgets,
+the generalized game's hypotheses, and market clearing. A positive number of goods
+is explicit in the simplex existence results. The bounded-economy theorem also permits
+consumption sets beyond the nonnegative orthant; the book's case is included.
+
 The local fixed-point foundation is attributed in [THIRD_PARTY.md](THIRD_PARTY.md).
 There is no dependency on another chapter or on the external LeanEconomics package.
 The external proofs have the same Lean and Mathlib pins as this project.
@@ -58,7 +72,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 13 modules, and transitive-axiom audits of all 127 declarations (85 theorems).
+of all 19 modules, and transitive-axiom audits of all 193 declarations (127 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

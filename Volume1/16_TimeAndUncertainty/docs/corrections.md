@@ -1,8 +1,7 @@
 # Source review and conventions
 
 No textbook correction is claimed by this checkpoint. The source was reviewed through
-printed pp. 386–436, with image checks for Definitions 16.6–16.7, Proposition 16.8 and the
-constrained welfare statement. Extracted text is only a navigation aid.
+printed pp. 386–436, with image checks for Definitions 16.6–16.7, Proposition 16.8 the constrained welfare statement, and the pricing formulas on pp. 411–412. Extracted text is only a navigation aid.
 
 - Contingencies retain date tags, even when two successive information cells are equal.
 - Securities are held after trading; dividends are paid to inherited holdings, including
@@ -19,7 +18,15 @@ constrained welfare statement. Extracted text is only a navigation aid.
   arbitrary ambient-price extensions. No continuity of utility is added to Proposition 16.15.
 - Market clearing follows the printed weak commodity inequalities and exact zero net
   supply of financial securities. The Problem 16.4 example genuinely uses permitted disposal.
-- The information-tree representation is not yet linked by a constructor to the securities
-  predecessor field. Financial theorems apply more generally to any finite predecessor data.
+- `informationEventTree` constructs the predecessor tree from the original information
+  partitions. Finiteness of contingencies is proved from finite states and the finite horizon.
+- Formula (16.4) sums strictly future dividends. The current dividend is paid to inherited
+  holdings and is excluded from the ex-dividend purchase price.
+- The full cash-flow telescoping identity is proved by ancestral holdings and finite sum
+  interchange. It does not assume the desired price formula or a portfolio valuation identity.
+- The reverse equilibrium proof derives Walrasian budget equality from local insatiability,
+  proves aggregate required transfers vanish, and constructs portfolios whose sum is zero.
+- Proposition 16.12 requires completeness at every viable price system, as printed. A viable
+  price system is then explicitly constructed from state prices equal to one.
 
 The remaining construction and example obligations are listed in `source-map.md`.

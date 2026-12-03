@@ -16,6 +16,13 @@ Definition 15.3. `zeroPrice_counterexample` proves both statements.
 using Chapter 14's result. The positive-wealth converse is proved under the book's continuity
 and orthant assumptions, without requiring local insatiability or positive prices.
 
+The separate Problem 15.4 construction shows why the quasi-equilibrium conclusion in
+Proposition 15.6 cannot generally be strengthened. Its preferences are continuous, convex
+and locally insatiable, but the efficient boundary allocation gives the first consumer zero
+wealth at supporting prices `(1,0)`. An explicit affordable strict improvement exists at
+every real price vector, so changing individual endowments cannot restore full equilibrium.
+This verifies the book's qualification; it is not an additional source correction.
+
 ## The two core conventions must remain distinct
 
 Kreps Definition 15.7 uses weak improvement for everyone and strict improvement for someone.

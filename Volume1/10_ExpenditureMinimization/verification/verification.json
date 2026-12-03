@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T12:48:13.284751+00:00",
-  "theorems": 640,
+  "checked_at_utc": "2026-12-03T13:07:11.178692+00:00",
+  "theorems": 662,
   "module_theorems": {
     "ExpenditureMinimization/ConsumerDemand/Prerequisites.lean": 1,
     "ExpenditureMinimization/ConsumerDemand/BudgetSets.lean": 13,
@@ -55,9 +55,11 @@
     "ExpenditureMinimization/ClosedHull.lean": 9,
     "ExpenditureMinimization/UtilityRecovery.lean": 11,
     "ExpenditureMinimization/CandidateUtility.lean": 12,
-    "ExpenditureMinimization/JacksonRecovery.lean": 15
+    "ExpenditureMinimization/JacksonRecovery.lean": 15,
+    "ExpenditureMinimization/Semicontinuity.lean": 12,
+    "ExpenditureMinimization/DiscontinuousUtility.lean": 10
   },
-  "audited_declarations": 867,
+  "audited_declarations": 892,
   "declarations": [
     {
       "name": "Kreps.ExpenditureMinimization.ConsumerDemand.Complete",
@@ -4393,6 +4395,131 @@
       "name": "Kreps.ExpenditureMinimization.proposition_10_17_existence",
       "kind": "theorem",
       "module": "ExpenditureMinimization/JacksonRecovery.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_constraint_graph",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_closed_contour",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_attained",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.FeasibleExpenditureDomain",
+      "kind": "abbrev",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_lower",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.locallyNonsatiated_strict_feasible_cost",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.locallyNonsatiated_expenditure_upper",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_locallyNonsatiated_expenditure_continuous",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.problem_10_3",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.upperSemicontinuous_consumer_attained",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.problem_10_6_upper_consumer_inequality",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.problem_10_6_upper_expenditure_inequality",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.problem_10_6_upper_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/Semicontinuity.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.JumpScalar",
+      "kind": "def",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.JumpUtility",
+      "kind": "def",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpScalar_strictMono",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_upperSemicontinuous",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_unbounded",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_hicksian",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_expenditure",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_indirect",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_failures",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_zero",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.jumpUtility_not_continuous",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/DiscontinuousUtility.lean"
     }
   ],
   "full_build": "passed",
@@ -8545,6 +8672,131 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_constraint_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_closed_contour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.FeasibleExpenditureDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.locallyNonsatiated_strict_feasible_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.locallyNonsatiated_expenditure_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_locallyNonsatiated_expenditure_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.problem_10_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.upperSemicontinuous_consumer_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.problem_10_6_upper_consumer_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.problem_10_6_upper_expenditure_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.problem_10_6_upper_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.JumpScalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.JumpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpScalar_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_upperSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_hicksian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_failures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.jumpUtility_not_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -8602,16 +8854,18 @@
     "ExpenditureMinimization/UtilityRecovery.lean": "00b014ab93161bbc904d42c51fe558f221745408a26e3b7d1ceaa508eaaff678",
     "ExpenditureMinimization/CandidateUtility.lean": "cf9e876edb02a23d361f1443e33af7acef6016c98e59b5b02f2cdea78fc17f3c",
     "ExpenditureMinimization/JacksonRecovery.lean": "1ac99b5a44827f0b054cbab3b000b8c86f750cf8b4e9b2c8d8f81308349a47fc",
-    "ExpenditureMinimization.lean": "b91f284790e2482fbf576d912dabf3123c90faebfbb0787f28066c278d32ed8d",
+    "ExpenditureMinimization/Semicontinuity.lean": "63c1e10016045f2459c45d91d5b3fb2237fbdf4d9403bcf91b6f49fe977fc9bb",
+    "ExpenditureMinimization/DiscontinuousUtility.lean": "83cac6d85403bc99d18d185a11c725b2d5010420b91287a7df89bb3c8327c9b0",
+    "ExpenditureMinimization.lean": "6b7f34b1e6ff24e048d2728157f24d53b959fc8a37a22ea7a36665bec69280e6",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "da71f454fabbad77bafa52459ea94d07ffa33071ecef9b07a900d3336e75ebb8",
     "lake-manifest.json": "e8a7dd900707c7d970435ece19deccfa513eed5975676b7f0ff23eec079ea714",
-    "proof-manifest.json": "c3e521cd61daa93f76316005f387916c05a5c7fcd66e1e73506d5c60b75ee813",
+    "proof-manifest.json": "c9bb709f866dd04af1e33c31f70efcbd97113804553ebc4732f04cb4f9ce8a03",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "d476db6d9904f4a02be30c0e24d511d3c4445a3da23e929fe02baa5ef1fd0128",
+  "fresh_audit_sha256": "e1cc47bad715dea4f282962e5c7a9c5b87aedd167e982af0bebccb52d0e1a67f",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 10. All numbered Propositions 10.2\u201310.18, full continuous utility recovery and candidate-expenditure/Jackson correspondence, and Problems 10.1,10.2,10.5,10.7,10.8. Figure 10.2 and remaining exercises are pending as detailed in docs/source-map.md.",
+  "scope": "Partial Chapter 10. All numbered Propositions 10.2\u201310.18, full continuous utility recovery and candidate-expenditure/Jackson correspondence, and Problems 10.1,10.2,10.3,10.5,10.7,10.8. Figure 10.2 and remaining exercises are pending as detailed in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 10, pp.233\u2013257."
 }

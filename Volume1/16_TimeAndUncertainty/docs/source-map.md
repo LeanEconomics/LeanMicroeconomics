@@ -8,7 +8,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Source | Status and precise coverage |
 | --- | --- |
-| §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. Finite-state tree constructor and Figure 16.1 instance remain open. |
+| §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. `informationEventTree` constructs the predecessor tree, and `contingency_finite` proves finiteness. The literal Figure 16.1 instance remains open. |
 | §16.2; Assumption 16.1, pp. 389–390 | Contingent-value arithmetic and pure-exchange Walrasian structure formalized. Full production economy, wheat-coordinate insatiability predicate and reduction to Chapters 14–15 remain open. |
 | Proposition 16.2, p. 391 | OPEN: primitive price sign/strict wheat price, budget exhaustion and production-economy welfare wrapper. |
 | Definition 16.3, pp. 393–394 | OPEN: contingent wheat futures and the precise futures-market budget definition. The general financial EPPPE definition does not substitute for this. |
@@ -23,8 +23,8 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Proposition 16.9(a), pp. 408–409 | COMPLETE: `proposition_16_9a` and `feasiblePlan_iff_consolidated`, from the actual dimension condition and any positive pricing vector. |
 | Proposition 16.9(b), p. 409 | COMPLETE: `proposition_16_9b` derives state prices from EPPPE and produces a pure-exchange Walrasian equilibrium. |
 | Lemma 16.10, p. 411 | COMPLETE: `lemma_16_10` states the exact negative-root-payment/unit-node-transfer criterion in both directions. |
-| Lemma 16.11(a,b), pp. 411–412 | OPEN: successor-dividend present-value formula, positivity iff a future dividend is positive, and the converse pricing construction. |
-| Proposition 16.12, pp. 412–413 | OPEN: converse construction of EPPPE with market-clearing portfolios and selection of viable prices for arbitrary guaranteed-complete securities. Proposition 16.9 covers only the forward implication. |
+| Lemma 16.11(a,b), pp. 411–412 | COMPLETE: `lemma_16_11a_formula`, `lemma_16_11a_positive`, `lemma_16_11b`, and `presentValue_market`; exact ancestral telescoping, legitimate buy-and-hold witness, positive future-payout criterion, and explicit viable price construction. |
+| Proposition 16.12, pp. 412–413 | COMPLETE: `proposition_16_12`; viable present-value prices are constructed, `walrasian_budget_equality` and `required_transfers_sum_zero` derive the transfer constraints, and `zeroSum_preimages`/`walrasian_to_epppe` construct market-clearing portfolios. Both implications use the primitive source hypotheses. |
 | Proposition 16.13, pp. 414–416 | OPEN: nondefunct-security lower bound, extension of trading dates, liquidation and successor-rank proof. |
 | §16.5, pp. 418–420 | `wheat_price_normalization` proves the price-factorization identities. Full real-dividend correspondence is OPEN. |
 | Definition 16.14, pp. 422–423 | `netTradeSet`, `NonnegativePrice`, `ConstrainedLNS`, `ConstrainedEquilibrium`; strict/weak radius bridge proved. The theorem holds without adding the introductory nonzero-purchasable-bundle assumption. |
@@ -57,7 +57,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.2(a–c), p. 432 | OPEN: relation of Assumptions 16.1 and 16.1', financial-claims version of 16.4 and exact proof amendments. |
 | 16.3, p. 433 | OPEN: subjective expected-utility sufficient/necessary conditions for contingency-specific global insatiability. |
 | 16.4, p. 433 | COMPLETE: `problem_16_4_counterexample` and `problem_16_4_budget_binds`. The explicit counterexample checks all consumer assumptions and actual equilibrium, not just budget arithmetic. |
-| 16.5, p. 433 | OPEN: full Lemma 16.11 including summation/reindexing on the tree. |
+| 16.5, p. 433 | COMPLETE: full Lemma 16.11, `transfer_presentValue_identity`, and the buy-and-hold proof of the converse and price-positivity criterion. |
 | 16.6, p. 433 | OPEN: state-based and rolling financial claims always complete at viable prices. |
 | 16.7, p. 433 | OPEN: independent successor dividend patterns imply completeness. |
 | 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |

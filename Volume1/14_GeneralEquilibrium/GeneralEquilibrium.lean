@@ -16,6 +16,12 @@ import GeneralEquilibrium.GeneralizedGames
 import GeneralEquilibrium.EquilibriumSets
 import GeneralEquilibrium.CorrespondenceCounterexample
 import GeneralEquilibrium.LiteralExamples
+import GeneralEquilibrium.ExcessDemandExistence
+import GeneralEquilibrium.BrouwerPriceUpdate
+import GeneralEquilibrium.BoundedBudgetContinuity
+import GeneralEquilibrium.BoundedEconomy
+import GeneralEquilibrium.BoundedEquilibriumExistence
+import GeneralEquilibrium.BoundedEconomyExample
 
 /-!
 # General equilibrium

@@ -1,7 +1,7 @@
 # Chapter 10 source map
 
 The chapter is in progress. Entries marked pending identify obligations to complete
-before reporting the chapter as fully formalized. The checkpoint passed a full build, fresh compilation and all 867 declaration axiom
+before reporting the chapter as fully formalized. The checkpoint passed a full build, fresh compilation and all 892 declaration axiom
 checks on 2026-12-03. All 14 verifier regression tests passed. Supporting copies retain
 their source citations and are listed separately in the module inventory.
 
@@ -28,9 +28,10 @@ their source citations and are listed separately in the module inventory.
 | 10.18, pp. 254–255 | Both expenditure/indirect-utility identities and both demand identities | `ConsumerDuality.lean`, verified, including both lower endpoints |
 | Problem 10.1, p. 255 | Full proof of 10.2 | `Basic.lean`, verified |
 | Problem 10.2, p. 255 | Two failures of closedness without the required hull/domain hypotheses | Both explicit hyperbola counterexamples, closedness proofs and missing-limit witnesses in `ClosedHullCounterexamples.lean`, verified |
-| Problems 10.3–10.4, p. 256 | Upper semicontinuous utility and exact continuity/insatiability dependencies | Pending |
+| Problem 10.3, p. 256 | Upper semicontinuous utility gives price continuity and joint lower semicontinuity | `problem_10_3` in `Semicontinuity.lean`, verified on the full normalized target domain; supporting results cover all feasible targets |
+| Problem 10.4, p. 256 | Exact continuity/insatiability dependencies | Partial: upper semicontinuity gives attainment and joint lower semicontinuity; local insatiability alone gives joint upper semicontinuity; together they give continuous expenditure. `DiscontinuousUtility.lean` proves binding utility and strict target increase can still fail. Remaining correspondence/strict-convexity dependencies are pending |
 | Problem 10.5, p. 256 | Jackson's monotonicity convention and local insatiability | `problem_10_5` in `MonotonicityConvention.lean`, verified from the Chapter 2 equivalence |
-| Problem 10.6, p. 256 | Weakened duality under the three relaxed regularity combinations | Continuous expenditure-to-consumer direction without local insatiability verified in `ConsumerDuality.lean`; remaining semicontinuity cases pending |
+| Problem 10.6, p. 256 | Weakened duality under the three relaxed regularity combinations | Continuous expenditure-to-consumer pair in `ConsumerDuality.lean`; upper semicontinuous utility gives both weak value inequalities, and adding local insatiability gives the full consumer-to-expenditure pair, in `Semicontinuity.lean`. The jump example disproves the reverse value identity even with local insatiability. Remaining demand-correspondence inclusions and failures are pending |
 | Problem 10.7, p. 256 | Normal and Hicks-normal goods, with correspondence quantifiers | `Normality.lean` proves normal implies Hicks-normal with continuity alone, and equivalence with local insatiability. Zero income and zero-bundle utility are included |
 | Problem 10.8, pp. 256–257 | Modified problems, equivalence and failures without extra hypotheses | Continuity-only forward implication, constant-utility counterexample to the converse, and equivalence under local insatiability in `ConsumerDuality.lean`, verified |
 | Problem 10.9, p. 257 | Modified expenditure function with a reference bundle | Pending |

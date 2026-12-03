@@ -523,4 +523,49 @@ theorem candidate_expenditure_supplies_equilibrium_utility {k : ℕ}
   demand_insatiability_supplies_equilibrium
     (ExpenditureMinimization.candidateUtility_locallyNonsatiated h)
 
+/-- Constructed expenditure utility has the convex preferences required by welfare theory. -/
+theorem candidate_expenditure_supplies_convex_welfare_preferences {k : ℕ}
+    {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : ExpenditureMinimization.CandidateSystem e I) :
+    EfficiencyAndCore.ClassicalDemand.PrefConvex
+      (EfficiencyAndCore.ConsumerChoice.nonnegOrthant k)
+      (EfficiencyAndCore.ClassicalDemand.utilityPref
+        (ExpenditureMinimization.CandidateUtility e I)) :=
+  fun x _ => ExpenditureMinimization.candidateUtility_quasiconcave h
+    (ExpenditureMinimization.CandidateUtility e I x)
+
+/-- Chapter 15's explicit redistribution theorem accepts Chapter 14's actual economy
+through the same transport used by the first welfare theorem. -/
+theorem original_economy_admits_welfare_redistribution {H F : Type*}
+    [Fintype H] [Fintype F] [Nonempty H] {k : ℕ}
+    {E : GeneralEquilibrium.Economy H F k}
+    (hX : ∀ h, E.consumption h = EfficiencyAndCore.ConsumerChoice.nonnegOrthant k)
+    (hY : ∀ f, Convex ℝ (E.production f))
+    (hc : ∀ h, EfficiencyAndCore.ClassicalDemand.PrefConvex (E.consumption h)
+      (EfficiencyAndCore.ClassicalDemand.utilityPref (E.utility h)))
+    (hu : ∀ h, GeneralEquilibrium.LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {x : H → Fin k → ℝ} (hx : EfficiencyAndCore.ParetoEfficient (welfareEconomy E) x) :
+    ∃ E' : EfficiencyAndCore.GeneralEquilibrium.Economy H F k,
+      E'.consumption = E.consumption ∧ E'.utility = E.utility ∧
+      E'.production = E.production ∧ (∑ h, E'.endowment h) = (∑ h, E.endowment h) ∧
+      ∃ (p : Fin k → ℝ) (z : F → Fin k → ℝ), 0 ≤ p ∧
+        EfficiencyAndCore.QuasiEquilibrium E' p x z :=
+  EfficiencyAndCore.proposition_15_6 hX hY hc hu hx
+
+/-- Chapter 11's original value and demand definitions retain the valid duality pair
+under the weaker upper-semicontinuity assumptions established in Chapter 10. -/
+theorem classic_demand_upperSemicontinuous_duality {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (ClassicDemandTheory.ConsumerChoice.nonnegOrthant k))
+    (hl : ClassicDemandTheory.ClassicalDemand.LocallyNonsatiated
+      (ClassicDemandTheory.ConsumerChoice.nonnegOrthant k)
+      (ClassicDemandTheory.ClassicalDemand.utilityPref u))
+    {p : Fin k → ℝ} (hp : ClassicDemandTheory.ConsumerChoice.StrictlyPositive p)
+    {y : ℝ} (hy : 0 ≤ y) :
+    ClassicDemandTheory.ClassicalDemand.hicksianDemand u p
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p y) =
+      ClassicDemandTheory.ClassicalDemand.walrasianDemand u p y ∧
+      ClassicDemandTheory.ClassicalDemand.expenditure u p
+        (ClassicDemandTheory.ClassicalDemand.indirectUtility u p y) = y :=
+  ExpenditureMinimization.problem_10_6_upper_locallyNonsatiated hu hl hp hy
+
 end Kreps.Compatibility

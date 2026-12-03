@@ -1234,6 +1234,689 @@ theorem problem_16_4_budget_binds {A : Securities N S}
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite event trees and ancestral holdings
+
+Kreps I, §16.1 and Lemma 16.11, pp. 386–388 and 411–412. The primitive tree data
+consist of the root, immediate predecessor, and a decreasing date rank. Acyclicity and
+ancestral decompositions are proved from these data, not assumed as pricing identities.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N : Type*}
+
+/-- The immediate-predecessor representation of a finite information tree. -/
+structure EventTree (N : Type*) where
+  root : N
+  predecessor : N → Option N
+  date : N → ℕ
+  root_predecessor : predecessor root = none
+  root_unique : ∀ n, predecessor n = none → n = root
+  earlier : ∀ n p, predecessor n = some p → date p < date n
+
+/-- A node's ancestry, ordered from that node back to the root. -/
+def ancestry (T : EventTree N) (n : N) : List N :=
+  n :: (match _h : T.predecessor n with
+    | none => []
+    | some p => ancestry T p)
+termination_by T.date n
+decreasing_by exact T.earlier n p _h
+
+/-- At the root, the ancestry consists solely of the root. -/
+theorem ancestry_root (T : EventTree N) : ancestry T T.root = [T.root] := by
+  rw [ancestry, T.root_predecessor]
+
+/-- At a nonroot node, ancestry consists of that node and its predecessor's ancestry. -/
+theorem ancestry_step (T : EventTree N) {n p : N} (h : T.predecessor n = some p) :
+    ancestry T n = n :: ancestry T p := by
+  rw [ancestry, h]
+
+/-- Every ancestor has date no later than its descendant. -/
+theorem ancestor_date_le (T : EventTree N) {n m : N} (h : m ∈ ancestry T n) :
+    T.date m ≤ T.date n := by
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    cases hp : T.predecessor n with
+    | none =>
+      have hn := T.root_unique n hp
+      subst n
+      have hm : m = T.root := by simpa [ancestry_root] using h
+      rw [hm]
+    | some p =>
+      rw [ancestry_step T hp, List.mem_cons] at h
+      rcases h with he | hm
+      · subst m
+        exact le_rfl
+      · exact (ih p (T.earlier n p hp) hm).trans (T.earlier n p hp).le
+
+/-- No node can occur in its predecessor's ancestry. -/
+theorem not_mem_predecessor_ancestry (T : EventTree N) {n p : N}
+    (h : T.predecessor n = some p) : n ∉ ancestry T p := by
+  intro hn
+  exact (not_le_of_gt (T.earlier n p h)) (ancestor_date_le T hn)
+
+/-- A node's ancestry never repeats a contingency. -/
+theorem ancestry_nodup (T : EventTree N) (n : N) : (ancestry T n).Nodup := by
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    rw [ancestry]
+    cases hp : T.predecessor n with
+    | none => simp
+    | some p =>
+      exact List.nodup_cons.mpr ⟨not_mem_predecessor_ancestry T hp, ih p (T.earlier n p hp)⟩
+
+/-- Every node is in its own ancestry. -/
+theorem self_mem_ancestry (T : EventTree N) (n : N) : n ∈ ancestry T n := by
+  rw [ancestry]
+  exact List.mem_cons_self
+
+/-- Strict descendants are the successor contingencies appearing in formula (16.4). -/
+def StrictDescendant (T : EventTree N) (n m : N) : Prop := n ∈ ancestry T m ∧ n ≠ m
+
+/-- Strict ancestry at a node is precisely ancestry at its immediate predecessor. -/
+theorem strictDescendant_step (T : EventTree N) {m p : N}
+    (h : T.predecessor m = some p) (n : N) :
+    StrictDescendant T n m ↔ n ∈ ancestry T p := by
+  rw [StrictDescendant, ancestry_step T h, List.mem_cons]
+  constructor
+  · rintro ⟨he | hm, hn⟩
+    · exact (hn he).elim
+    · exact hm
+  · intro hn
+    refine ⟨Or.inr hn, ?_⟩
+    rintro rfl
+    exact not_mem_predecessor_ancestry T h hn
+
+/-- There are no strict ancestors of a root. -/
+theorem not_strictDescendant_root (T : EventTree N) (n : N) :
+    ¬ StrictDescendant T n T.root := by
+  simp [StrictDescendant, ancestry_root]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# From information partitions to a predecessor tree
+
+Kreps I, §16.1, pp. 386–388. The tree used in the security-pricing proofs is built
+from the primitive refining information partitions. No descendant or pricing identities
+are imposed as extra axioms on the information structure.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {Ω : Type*} {T : ℕ}
+
+/-- The preceding date, available for each positive date. -/
+def precedingDate (t : Fin (T + 1)) : Fin (T + 1) :=
+  ⟨t.val - 1, (Nat.sub_le _ _).trans_lt t.isLt⟩
+
+/-- The preceding date is weakly earlier, including the convention at date0. -/
+theorem precedingDate_le (t : Fin (T + 1)) : precedingDate t ≤ t := Nat.sub_le _ _
+
+/-- At a positive date, the preceding date is strictly earlier. -/
+theorem precedingDate_lt {t : Fin (T + 1)} (h : 0 < t.val) : precedingDate t < t := by
+  change t.val - 1 < t.val
+  omega
+
+/-- The unique immediate predecessor obtained by passing to the preceding information cell. -/
+def informationPredecessor (I : InformationStructure Ω T) (f : Contingency I) :
+    Option (Contingency I) :=
+  if 0 < f.1.val then
+    some ⟨precedingDate f.1, ancestor I (precedingDate_le f.1) f.2⟩
+  else none
+
+/-- A date0 contingency has no predecessor. -/
+theorem informationPredecessor_root (I : InformationStructure Ω T) (ω : Ω) :
+    informationPredecessor I ⟨0, Quotient.mk _ ω⟩ = none := by
+  simp [informationPredecessor]
+
+/-- Every contingency with no predecessor is the unique initial information cell. -/
+theorem informationPredecessor_none (I : InformationStructure Ω T) (ω : Ω)
+    (f : Contingency I) (h : informationPredecessor I f = none) :
+    f = ⟨0, Quotient.mk _ ω⟩ := by
+  rcases f with ⟨t, q⟩
+  have ht : t = 0 := by
+    by_contra ht
+    have hp : 0 < t.val := by
+      have : t.val ≠ 0 := fun he => ht (Fin.ext he)
+      omega
+    simp [informationPredecessor, hp] at h
+  subst t
+  congr 1
+  exact initial_unique I q (Quotient.mk _ ω)
+
+/-- The predecessor constructed from information partitions has strictly smaller date. -/
+theorem informationPredecessor_earlier (I : InformationStructure Ω T)
+    (f g : Contingency I) (h : informationPredecessor I f = some g) : g.1.val < f.1.val := by
+  unfold informationPredecessor at h
+  split_ifs at h with hp
+  · have he := Option.some.inj h
+    rw [← he]
+    exact precedingDate_lt hp
+
+/-- The book's information partitions produce the exact event-tree primitives used in
+Lemma 16.11. The arbitrary state chooses a representative of the unique root cell only. -/
+def informationEventTree (I : InformationStructure Ω T) (ω : Ω) : EventTree (Contingency I) where
+  root := ⟨0, Quotient.mk _ ω⟩
+  predecessor := informationPredecessor I
+  date := fun f => f.1.val
+  root_predecessor := informationPredecessor_root I ω
+  root_unique := informationPredecessor_none I ω
+  earlier := informationPredecessor_earlier I
+
+/-- The root information contingency does not depend on which state represents its cell. -/
+theorem informationEventTree_root_independent (I : InformationStructure Ω T) (ω ν : Ω) :
+    (informationEventTree I ω).root = (informationEventTree I ν).root := by
+  change (⟨0, Quotient.mk _ ω⟩ : Contingency I) = ⟨0, Quotient.mk _ ν⟩
+  congr 1
+  exact initial_unique I _ _
+
+/-- Finite states and a finite time horizon yield a finite contingent-commodity index set. -/
+theorem contingency_finite [Finite Ω] (I : InformationStructure Ω T) : Finite (Contingency I) := by
+  infer_instance
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Summing cash flows on an event tree
+
+Kreps I, Lemma 16.11 and Problem 16.5, pp. 411–412 and 433. Holdings telescope into
+past changes. Exchanging the finite sums then expresses the value of all cash flows
+in terms of each trading increment and the strictly future dividends of that security.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+/-- The change in holdings at a node, after paying inherited dividends. -/
+def positionChange (A : Securities N S) (y : N → S → ℝ) (n : N) (s : S) : ℝ :=
+  y n s - inherited A y n s
+
+/-- A legitimate plan has zero position change where a security cannot trade. -/
+theorem positionChange_zero {A : Securities N S} {y : N → S → ℝ}
+    (hy : Legitimate A y) {n : N} {s : S} (h : ¬ A.trades n s) :
+    positionChange A y n s = 0 := by
+  simp [positionChange, hy n s h]
+
+/-- Holdings telescope into changes along the actual ancestral chain. -/
+theorem positionChange_sum_ancestry [DecidableEq N] (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (y : N → S → ℝ) (n : N) (s : S) :
+    ∑ m ∈ (ancestry T n).toFinset, positionChange A y m s = y n s := by
+  induction n using (measure T.date).wf.induction with
+  | h n ih =>
+    cases hp : T.predecessor n with
+    | none =>
+      have hn := T.root_unique n hp
+      subst n
+      simp [ancestry_root, positionChange, inherited, ht, T.root_predecessor]
+    | some p =>
+      have hn : n ∉ (ancestry T p).toFinset := by
+        simpa using not_mem_predecessor_ancestry T hp
+      rw [ancestry_step T hp, List.toFinset_cons, Finset.sum_insert hn,
+        ih p (T.earlier n p hp)]
+      simp [positionChange, inherited, ht, hp]
+
+variable [Fintype N]
+
+open Classical in
+/-- Inherited holdings sum precisely the changes at strict predecessor contingencies. -/
+theorem inherited_eq_sum (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (y : N → S → ℝ) (n : N) (s : S) :
+    inherited A y n s = ∑ m, if StrictDescendant T m n then positionChange A y m s else 0 := by
+  classical
+  cases hp : T.predecessor n with
+  | none =>
+    have hn := T.root_unique n hp
+    subst n
+    simp [inherited, ht, T.root_predecessor, not_strictDescendant_root]
+  | some p =>
+    simp only [inherited, ht, hp, Option.elim_some, strictDescendant_step T hp]
+    rw [← positionChange_sum_ancestry T A ht y p s]
+    rw [← Finset.sum_filter]
+    congr 1
+    ext m
+    simp
+
+/-- The undiscounted state-price value of strictly future dividends. -/
+noncomputable def futureDividendValue (T : EventTree N) (A : Securities N S)
+    (π : N → ℝ) (n : N) (s : S) : ℝ := by
+  classical
+  exact ∑ m, if StrictDescendant T n m then π m * A.dividend m s else 0
+
+/-- Formula (16.4): divide future dividend value by the current contingency price. -/
+noncomputable def presentValuePrice (T : EventTree N) (A : Securities N S)
+    (π : N → ℝ) (n : N) (s : S) : ℝ := futureDividendValue T A π n s / π n
+
+/-- Reordering dividend payments by the trades that created the inherited positions. -/
+theorem weighted_inherited_dividends (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (π : N → ℝ) (y : N → S → ℝ) (s : S) :
+    (∑ n, π n * (inherited A y n s * A.dividend n s)) =
+      ∑ m, positionChange A y m s * futureDividendValue T A π m s := by
+  classical
+  simp only [inherited_eq_sum T A ht, futureDividendValue, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro m _
+  apply Finset.sum_congr rfl
+  intro n _
+  split_ifs <;> ring
+
+variable [Fintype S]
+
+/-- The finite-tree telescoping identity behind Lemma 16.11 and Problem 16.5. -/
+theorem transfer_presentValue_identity (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (π : N → ℝ) (y : N → S → ℝ) :
+    π ⬝ᵥ transfer A y = ∑ n, ∑ s, positionChange A y n s *
+      (futureDividendValue T A π n s - π n * A.price n s) := by
+  classical
+  calc
+    π ⬝ᵥ transfer A y = ∑ s, ((∑ n, π n * (inherited A y n s * A.dividend n s)) -
+        ∑ n, π n * A.price n s * positionChange A y n s) := by
+      simp only [dotProduct, transfer, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro s _
+      apply Finset.sum_congr rfl
+      intro n _
+      unfold positionChange
+      ring
+    _ = ∑ s, ∑ n, positionChange A y n s *
+        (futureDividendValue T A π n s - π n * A.price n s) := by
+      simp only [weighted_inherited_dividends T A ht, ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro s _
+      apply Finset.sum_congr rfl
+      intro n _
+      ring
+    _ = _ := Finset.sum_comm
+
+/-- **Lemma 16.11(b), orthogonality:** the source's present-value formula prices every
+legitimate portfolio at zero, even when securities trade only at selected contingencies. -/
+theorem presentValue_pricing (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ} (hπ : ∀ n, 0 < π n)
+    (hq : ∀ n s, A.trades n s → A.price n s = presentValuePrice T A π n s) :
+    π ∈ PricingVectors (transferSpace A) := by
+  refine ⟨hπ, ?_⟩
+  intro x hx
+  obtain ⟨y, hy, rfl⟩ := (mem_transferSpace A x).mp hx
+  rw [transfer_presentValue_identity T A ht]
+  apply Finset.sum_eq_zero
+  intro n _
+  apply Finset.sum_eq_zero
+  intro s _
+  by_cases h : A.trades n s
+  · rw [hq n s h, presentValuePrice, mul_div_cancel₀ _ (hπ n).ne', sub_self, mul_zero]
+  · rw [positionChange_zero hy h, zero_mul]
+
+/-- **Lemma 16.11(b):** the present-value construction gives an economically viable market. -/
+theorem lemma_16_11b (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ} (hπ : ∀ n, 0 < π n)
+    (hq : ∀ n s, A.trades n s → A.price n s = presentValuePrice T A π n s) :
+    Viable A ∧ π ∈ PricingVectors (transferSpace A) := by
+  let : Nonempty N := ⟨T.root⟩
+  have hp := presentValue_pricing T A ht hπ hq
+  exact ⟨viable_of_pricing hp, hp⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Viable security prices equal the present value of future dividends
+
+Kreps I, Lemma 16.11(a) and Problem 16.5, pp. 411–412 and 433. Buying one unit
+at a trading contingency and holding it through every successor is a legitimate plan.
+Its state-price value gives formula (16.4), including zero-value defunct securities.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+open Classical in
+/-- Buy one unit of a security at `n`, then retain it throughout that node's subtree. -/
+noncomputable def buyAndHold (T : EventTree N) (n : N) (s : S) (m : N) (t : S) : ℝ :=
+  if t = s ∧ n ∈ ancestry T m then 1 else 0
+
+open Classical in
+/-- The buy-and-hold plan changes its position exactly once. -/
+theorem buyAndHold_change (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (n m : N) (s t : S) :
+    positionChange A (buyAndHold T n s) m t = if m = n ∧ t = s then 1 else 0 := by
+  by_cases hs : t = s
+  · subst t
+    cases hp : T.predecessor m with
+    | none =>
+      have hm := T.root_unique m hp
+      subst m
+      simp [positionChange, inherited, ht, T.root_predecessor, buyAndHold, ancestry_root,
+        eq_comm]
+    | some p =>
+      by_cases hm : n = m
+      · subst n
+        have hn := not_mem_predecessor_ancestry T hp
+        simp [positionChange, inherited, ht, hp, buyAndHold, self_mem_ancestry, hn]
+      · simp [positionChange, inherited, ht, hp, buyAndHold, ancestry_step T hp,
+          hm, Ne.symm hm]
+  · unfold positionChange inherited
+    rw [ht]
+    cases T.predecessor m <;> simp [buyAndHold, hs]
+
+/-- Buying at a permitted trading contingency and never changing the position is legitimate. -/
+theorem buyAndHold_legitimate (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {n : N} {s : S} (h : A.trades n s) :
+    Legitimate A (buyAndHold T n s) := by
+  classical
+  intro m t hmt
+  apply sub_eq_zero.mp
+  change positionChange A (buyAndHold T n s) m t = 0
+  rw [buyAndHold_change T A ht]
+  split_ifs with he
+  · rcases he with ⟨rfl, rfl⟩
+    exact (hmt h).elim
+  · rfl
+
+variable [Fintype N] [Fintype S]
+
+/-- **Lemma 16.11(a), formula (16.4):** every positive pricing vector gives the same
+present-value price for each security at every contingency where it trades. -/
+theorem lemma_16_11a_formula (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) {n : N} {s : S} (h : A.trades n s) :
+    A.price n s = presentValuePrice T A π n s := by
+  classical
+  have hy := buyAndHold_legitimate T A ht h
+  have he := hπ.2 _ ((mem_transferSpace A _).mpr ⟨buyAndHold T n s, hy, rfl⟩)
+  rw [transfer_presentValue_identity T A ht] at he
+  simp [buyAndHold_change T A ht, ite_and, Finset.sum_ite_irrel] at he
+  unfold presentValuePrice
+  apply (eq_div_iff (hπ.1 n).ne').mpr
+  linarith
+
+omit [Fintype S] in
+/-- A nonnegative dividend stream has positive future value exactly when some strict
+successor pays a positive dividend; no positive payout is required at the current node. -/
+theorem futureDividendValue_pos_iff (T : EventTree N) (A : Securities N S)
+    {π : N → ℝ} (hπ : ∀ n, 0 < π n) (hd : ∀ n s, 0 ≤ A.dividend n s) (n : N) (s : S) :
+    0 < futureDividendValue T A π n s ↔
+      ∃ m, StrictDescendant T n m ∧ 0 < A.dividend m s := by
+  classical
+  have hn : ∀ m ∈ (Finset.univ : Finset N),
+      0 ≤ if StrictDescendant T n m then π m * A.dividend m s else 0 := by
+    intro m _
+    split_ifs
+    · exact mul_nonneg (hπ m).le (hd m s)
+    · exact le_rfl
+  rw [futureDividendValue, Finset.sum_pos_iff_of_nonneg hn]
+  constructor
+  · rintro ⟨m, _, hm⟩
+    by_cases h : StrictDescendant T n m
+    · refine ⟨m, h, ?_⟩
+      simp only [h, ite_true] at hm
+      exact (mul_pos_iff_of_pos_left (hπ m)).mp hm
+    · simp [h] at hm
+  · rintro ⟨m, hm, hdpos⟩
+    exact ⟨m, Finset.mem_univ m, by simp [hm, mul_pos (hπ m) hdpos]⟩
+
+/-- **Lemma 16.11(a), positivity:** a viable security has positive price precisely
+when it pays at some strict successor. Defunct securities have zero value. -/
+theorem lemma_16_11a_positive (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hv : Viable A)
+    (hd : ∀ n s, 0 ≤ A.dividend n s) {n : N} {s : S} (h : A.trades n s) :
+    0 < A.price n s ↔ ∃ m, StrictDescendant T n m ∧ 0 < A.dividend m s := by
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  rw [lemma_16_11a_formula T A ht hπ h, presentValuePrice,
+    div_pos_iff_of_pos_right (hπ.1 n)]
+  exact futureDividendValue_pos_iff T A hπ.1 hd n s
+
+/-- Formula (16.4) implies nonnegative prices at all trading contingencies. -/
+theorem viable_security_price_nonnegative (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hv : Viable A)
+    (hd : ∀ n s, 0 ≤ A.dividend n s) {n : N} {s : S} (h : A.trades n s) :
+    0 ≤ A.price n s := by
+  classical
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  rw [lemma_16_11a_formula T A ht hπ h, presentValuePrice]
+  apply div_nonneg _ (hπ.1 n).le
+  apply Finset.sum_nonneg
+  intro m _
+  split_ifs
+  · exact mul_nonneg (hπ.1 m).le (hd m s)
+  · exact le_rfl
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Constructing equilibrium portfolios under complete markets
+
+Kreps I, Proposition 16.12, pp. 412–413. Local insatiability gives Walras' law.
+The required wealth transfers then sum to zero. A portfolio correction assigned to
+one consumer clears every security market while retaining every consumer's transfers.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+open Module
+
+/-- Preimages of a zero-sum family can themselves be chosen to sum to zero. -/
+theorem zeroSum_preimages {H V W : Type*} [Fintype H] [Nonempty H]
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (L : V →ₗ[ℝ] W) (x : H → W) (hx : ∀ h, x h ∈ LinearMap.range L)
+    (hs : ∑ h, x h = 0) : ∃ y : H → V, (∀ h, L (y h) = x h) ∧ ∑ h, y h = 0 := by
+  classical
+  choose v hv using hx
+  obtain ⟨h₀⟩ := ‹Nonempty H›
+  let total := ∑ h, v h
+  have ht : L total = 0 := by simp [total, map_sum, hv, hs]
+  let y : H → V := fun h => v h - if h = h₀ then total else 0
+  refine ⟨y, fun h => ?_, ?_⟩
+  · dsimp [y]
+    rw [map_sub]
+    split_ifs <;> simp [hv, ht]
+  · simp [y, Finset.sum_sub_distrib, total]
+
+variable {N K H S : Type*} [Fintype N] [Fintype K] [Fintype H] [Fintype S]
+
+/-- Contingent-bundle valuation is continuous. -/
+theorem contingentValue_continuous (p : N → K → ℝ) : Continuous (contingentValue p) := by
+  unfold contingentValue
+  apply continuous_finsetSum
+  intro n _
+  exact (dotLinear (p n)).continuous_of_finiteDimensional.comp (continuous_apply n)
+
+/-- The full contingent-commodity budget binds under ordinary local insatiability. -/
+theorem walrasian_budget_equality {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {p : N → K → ℝ} (he : WalrasianExchange u e p x)
+    (hl : ∀ h, BundleLNS (u h)) (h : H) :
+    contingentValue p (x h) = contingentValue p (e h) := by
+  by_contra hn
+  have hlt := lt_of_le_of_ne (he.budget h) hn
+  have hop : IsOpen {z | contingentValue p z < contingentValue p (e h)} :=
+    isOpen_lt (contingentValue_continuous p) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hop (x h) hlt
+  obtain ⟨z, hz, hd, hu⟩ := hl h (x h) (he.consumption_nonnegative h) ε hε
+  exact (not_lt_of_ge (he.optimal h z hz (hb hd).le)) hu
+
+/-- Nonpositive contingency excess expenditures with zero positive weighted sum each vanish. -/
+theorem weighted_zero_of_nonpositive {π c : N → ℝ} (hπ : ∀ n, 0 < π n)
+    (hc : ∀ n, c n ≤ 0) (hs : π ⬝ᵥ c = 0) : c = 0 := by
+  funext n
+  have hn := (Finset.sum_eq_zero_iff_of_nonpos
+    (fun m (_ : m ∈ Finset.univ) => mul_nonpos_of_nonneg_of_nonpos (hπ m).le (hc m))).mp hs
+      n (Finset.mem_univ n)
+  exact (mul_eq_zero.mp hn).resolve_left (hπ n).ne'
+
+/-- Required spot-market transfers sum to zero when Walrasian budgets bind. -/
+theorem required_transfers_sum_zero {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {r : N → K → ℝ} {π : N → ℝ}
+    (hπ : ∀ n, 0 < π n) (hr : ∀ n k, 0 ≤ r n k)
+    (he : WalrasianExchange u e (fun n k => π n * r n k) x)
+    (hl : ∀ h, BundleLNS (u h)) :
+    (∑ h, fun n => r n ⬝ᵥ (x h n - e h n)) = 0 := by
+  apply weighted_zero_of_nonpositive hπ
+  · intro n
+    simp only [Finset.sum_apply, dotProduct, Pi.sub_apply]
+    rw [Finset.sum_comm]
+    apply Finset.sum_nonpos
+    intro k _
+    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    exact sub_nonpos.mpr (mul_le_mul_of_nonneg_left (he.clearing n k) (hr n k))
+  · rw [dotProduct_sum]
+    apply Finset.sum_eq_zero
+    intro h _
+    rw [← contingentValue_sub, walrasian_budget_equality he hl h, sub_self]
+
+/-- Construct an EPPPE at any fixed viable complete security market and its positive
+state prices, from the corresponding Walrasian allocation. -/
+theorem walrasian_to_epppe [Nonempty N] [Nonempty H] {A : Securities N S}
+    {π : N → ℝ} (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ} {r : N → K → ℝ}
+    (hr : ∀ n k, 0 ≤ r n k)
+    (he : WalrasianExchange u e (fun n k => π n * r n k) x)
+    (hl : ∀ h, BundleLNS (u h)) : ∃ y, EPPPE A u e r x y := by
+  classical
+  let m : H → N → ℝ := fun h n => r n ⬝ᵥ (x h n - e h n)
+  let L : tradingSpace A →ₗ[ℝ] (N → ℝ) :=
+    (transferLinear A).comp (tradingSpace A).subtype
+  have hm : ∀ h, m h ∈ LinearMap.range L := by
+    intro h
+    have hv : π ⬝ᵥ m h = 0 := by
+      change π ⬝ᵥ (fun n => r n ⬝ᵥ (x h n - e h n)) = 0
+      rw [← contingentValue_sub, walrasian_budget_equality he hl h, sub_self]
+    have hmem := (complete_mem_iff hπ hd (m h)).mpr hv
+    obtain ⟨v, hv, hvm⟩ := (mem_transferSpace A (m h)).mp hmem
+    exact ⟨⟨v, hv⟩, hvm⟩
+  obtain ⟨v, hv, hsum⟩ := zeroSum_preimages L m hm
+    (required_transfers_sum_zero hπ.1 hr he hl)
+  let y : H → N → S → ℝ := fun h => (v h).val
+  have htrans : ∀ h, transfer A (y h) = m h := hv
+  refine ⟨y, hr, fun h => ?_, fun h z w hw => ?_, he.clearing, fun n s => ?_⟩
+  · refine ⟨(v h).property, he.consumption_nonnegative h, fun n => ?_⟩
+    rw [htrans]
+    dsimp [m]
+    rw [dotProduct_sub]
+    linarith
+  · have hb := ((feasiblePlan_iff_consolidated hπ hd r (e h) z).mp ⟨w, hw⟩).2
+    rw [← contingentValue_sub] at hb
+    exact he.optimal h z hw.2.1 (by linarith)
+  · have hs := congrArg (fun z : tradingSpace A => (z.val n s)) hsum
+    simpa [y] using hs
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The complete-markets equilibrium equivalence
+
+Kreps I, Proposition 16.12, pp. 412–413. Security prices are constructed from strictly
+positive state prices by Lemma 16.11, and market-clearing portfolios are constructed
+from Walrasian allocations. Completeness is required at every viable price system,
+exactly as in the book.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Module
+
+variable {N S : Type*}
+
+/-- Change security prices while holding dividends, trading opportunities and the tree fixed. -/
+def reprice (A : Securities N S) (q : N → S → ℝ) : Securities N S := {A with price := q}
+
+variable [Fintype N] [Fintype S]
+
+omit [Fintype S] in
+/-- Changing quoted prices leaves the present value of the specified dividends unchanged. -/
+theorem futureDividendValue_reprice (T : EventTree N) (A : Securities N S)
+    (q : N → S → ℝ) (π : N → ℝ) (n : N) (s : S) :
+    futureDividendValue T (reprice A q) π n s = futureDividendValue T A π n s := rfl
+
+/-- The present-value construction supplies viable prices for every financial security structure. -/
+theorem presentValue_market (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ} (hπ : ∀ n, 0 < π n) :
+    Viable (reprice A (presentValuePrice T A π)) ∧
+      π ∈ PricingVectors (transferSpace (reprice A (presentValuePrice T A π))) := by
+  apply lemma_16_11b T (reprice A (presentValuePrice T A π)) ht hπ
+  intro n s _
+  rfl
+
+/-- The hypothesis of Proposition 16.12: the security structure is complete at every
+viable price system, not just at a presupposed equilibrium. -/
+def UniversallyComplete (A : Securities N S) : Prop :=
+  ∀ q : N → S → ℝ, Viable (reprice A q) →
+    finrank ℝ (transferSpace (reprice A q)) = Fintype.card N - 1
+
+variable {K H : Type*} [Fintype K] [Fintype H] [Nonempty H]
+
+/-- **Proposition 16.12:** the sets of EPPPE consumption allocations and Walrasian
+consumption allocations coincide when every viable price system gives complete markets. -/
+theorem proposition_16_12 (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hcomplete : UniversallyComplete A)
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ}
+    (hu : RegularConsumers u) :
+    (∃ (q : N → S → ℝ) (r : N → K → ℝ) (y : H → N → S → ℝ),
+      EPPPE (reprice A q) u e r x y) ↔
+    ∃ p : N → K → ℝ, WalrasianExchange u e p x := by
+  let : Nonempty N := ⟨T.root⟩
+  constructor
+  · rintro ⟨q, r, y, he⟩
+    have hv := (proposition_16_8b (reprice A q)).1.mpr (epppe_noArbitrage he hu.2)
+    obtain ⟨π, _, hp⟩ := proposition_16_9b he hu.2 (hcomplete q hv)
+    exact ⟨fun n k => π n * r n k, hp⟩
+  · rintro ⟨p, hp⟩
+    let π : N → ℝ := fun _ => 1
+    let q := presentValuePrice T A π
+    have hπ : ∀ n, 0 < π n := fun _ => zero_lt_one
+    obtain ⟨hv, hprices⟩ := presentValue_market T A ht hπ
+    have hwal : WalrasianExchange u e (fun n k => π n * p n k) x := by
+      simpa only [π, one_mul] using hp
+    obtain ⟨y, hy⟩ := walrasian_to_epppe hprices (hcomplete q hv)
+      hp.price_nonnegative hwal (fun h => (hu.1 h).2.2)
+    exact ⟨q, p, y, hy⟩
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -1354,3 +2037,59 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.problem_16_4_counterexample
 #print axioms Kreps.TimeAndUncertainty.ContingencyLNS
 #print axioms Kreps.TimeAndUncertainty.problem_16_4_budget_binds
+#print axioms Kreps.TimeAndUncertainty.EventTree
+#print axioms Kreps.TimeAndUncertainty.EventTree.mk
+#print axioms Kreps.TimeAndUncertainty.EventTree.root
+#print axioms Kreps.TimeAndUncertainty.EventTree.predecessor
+#print axioms Kreps.TimeAndUncertainty.EventTree.date
+#print axioms Kreps.TimeAndUncertainty.EventTree.root_predecessor
+#print axioms Kreps.TimeAndUncertainty.EventTree.root_unique
+#print axioms Kreps.TimeAndUncertainty.EventTree.earlier
+#print axioms Kreps.TimeAndUncertainty.ancestry
+#print axioms Kreps.TimeAndUncertainty.ancestry_root
+#print axioms Kreps.TimeAndUncertainty.ancestry_step
+#print axioms Kreps.TimeAndUncertainty.ancestor_date_le
+#print axioms Kreps.TimeAndUncertainty.not_mem_predecessor_ancestry
+#print axioms Kreps.TimeAndUncertainty.ancestry_nodup
+#print axioms Kreps.TimeAndUncertainty.self_mem_ancestry
+#print axioms Kreps.TimeAndUncertainty.StrictDescendant
+#print axioms Kreps.TimeAndUncertainty.strictDescendant_step
+#print axioms Kreps.TimeAndUncertainty.not_strictDescendant_root
+#print axioms Kreps.TimeAndUncertainty.precedingDate
+#print axioms Kreps.TimeAndUncertainty.precedingDate_le
+#print axioms Kreps.TimeAndUncertainty.precedingDate_lt
+#print axioms Kreps.TimeAndUncertainty.informationPredecessor
+#print axioms Kreps.TimeAndUncertainty.informationPredecessor_root
+#print axioms Kreps.TimeAndUncertainty.informationPredecessor_none
+#print axioms Kreps.TimeAndUncertainty.informationPredecessor_earlier
+#print axioms Kreps.TimeAndUncertainty.informationEventTree
+#print axioms Kreps.TimeAndUncertainty.informationEventTree_root_independent
+#print axioms Kreps.TimeAndUncertainty.contingency_finite
+#print axioms Kreps.TimeAndUncertainty.positionChange
+#print axioms Kreps.TimeAndUncertainty.positionChange_zero
+#print axioms Kreps.TimeAndUncertainty.positionChange_sum_ancestry
+#print axioms Kreps.TimeAndUncertainty.inherited_eq_sum
+#print axioms Kreps.TimeAndUncertainty.futureDividendValue
+#print axioms Kreps.TimeAndUncertainty.presentValuePrice
+#print axioms Kreps.TimeAndUncertainty.weighted_inherited_dividends
+#print axioms Kreps.TimeAndUncertainty.transfer_presentValue_identity
+#print axioms Kreps.TimeAndUncertainty.presentValue_pricing
+#print axioms Kreps.TimeAndUncertainty.lemma_16_11b
+#print axioms Kreps.TimeAndUncertainty.buyAndHold
+#print axioms Kreps.TimeAndUncertainty.buyAndHold_change
+#print axioms Kreps.TimeAndUncertainty.buyAndHold_legitimate
+#print axioms Kreps.TimeAndUncertainty.lemma_16_11a_formula
+#print axioms Kreps.TimeAndUncertainty.futureDividendValue_pos_iff
+#print axioms Kreps.TimeAndUncertainty.lemma_16_11a_positive
+#print axioms Kreps.TimeAndUncertainty.viable_security_price_nonnegative
+#print axioms Kreps.TimeAndUncertainty.zeroSum_preimages
+#print axioms Kreps.TimeAndUncertainty.contingentValue_continuous
+#print axioms Kreps.TimeAndUncertainty.walrasian_budget_equality
+#print axioms Kreps.TimeAndUncertainty.weighted_zero_of_nonpositive
+#print axioms Kreps.TimeAndUncertainty.required_transfers_sum_zero
+#print axioms Kreps.TimeAndUncertainty.walrasian_to_epppe
+#print axioms Kreps.TimeAndUncertainty.reprice
+#print axioms Kreps.TimeAndUncertainty.futureDividendValue_reprice
+#print axioms Kreps.TimeAndUncertainty.presentValue_market
+#print axioms Kreps.TimeAndUncertainty.UniversallyComplete
+#print axioms Kreps.TimeAndUncertainty.proposition_16_12

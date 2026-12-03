@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T12:04:53.804345+00:00",
-  "theorems": 55,
+  "checked_at_utc": "2026-12-03T13:02:24.477882+00:00",
+  "theorems": 92,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -11,9 +11,15 @@
     "TimeAndUncertainty/DynamicEconomy.lean": 2,
     "TimeAndUncertainty/Viability.lean": 8,
     "TimeAndUncertainty/EquilibriumConsequences.lean": 4,
-    "TimeAndUncertainty/BudgetSlack.lean": 7
+    "TimeAndUncertainty/BudgetSlack.lean": 7,
+    "TimeAndUncertainty/EventTree.lean": 8,
+    "TimeAndUncertainty/InformationTree.lean": 7,
+    "TimeAndUncertainty/PresentValue.lean": 7,
+    "TimeAndUncertainty/SecurityPricing.lean": 6,
+    "TimeAndUncertainty/ReverseEquilibrium.lean": 6,
+    "TimeAndUncertainty/CompleteEquivalence.lean": 3
   },
-  "audited_declarations": 119,
+  "audited_declarations": 175,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -609,6 +615,286 @@
       "name": "Kreps.TimeAndUncertainty.problem_16_4_budget_binds",
       "kind": "theorem",
       "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.root",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.predecessor",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.date",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.root_predecessor",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.root_unique",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EventTree.earlier",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestry",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestry_root",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestry_step",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestor_date_le",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.not_mem_predecessor_ancestry",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestry_nodup",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.self_mem_ancestry",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.StrictDescendant",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.strictDescendant_step",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.not_strictDescendant_root",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EventTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.precedingDate",
+      "kind": "def",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.precedingDate_le",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.precedingDate_lt",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationPredecessor",
+      "kind": "def",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationPredecessor_root",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationPredecessor_none",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationPredecessor_earlier",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationEventTree",
+      "kind": "def",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.informationEventTree_root_independent",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.contingency_finite",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InformationTree.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.positionChange",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.positionChange_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.positionChange_sum_ancestry",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.inherited_eq_sum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futureDividendValue",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.presentValuePrice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.weighted_inherited_dividends",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.transfer_presentValue_identity",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.presentValue_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_11b",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PresentValue.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.buyAndHold",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.buyAndHold_change",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.buyAndHold_legitimate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_11a_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futureDividendValue_pos_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_11a_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.viable_security_price_nonnegative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SecurityPricing.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.zeroSum_preimages",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.contingentValue_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_budget_equality",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.weighted_zero_of_nonpositive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.required_transfers_sum_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_epppe",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ReverseEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.reprice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CompleteEquivalence.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.futureDividendValue_reprice",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteEquivalence.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.presentValue_market",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteEquivalence.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UniversallyComplete",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CompleteEquivalence.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_12",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteEquivalence.lean"
     }
   ],
   "full_build": "passed",
@@ -1189,6 +1475,220 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EventTree": [],
+    "Kreps.TimeAndUncertainty.EventTree.mk": [],
+    "Kreps.TimeAndUncertainty.EventTree.root": [],
+    "Kreps.TimeAndUncertainty.EventTree.predecessor": [],
+    "Kreps.TimeAndUncertainty.EventTree.date": [],
+    "Kreps.TimeAndUncertainty.EventTree.root_predecessor": [],
+    "Kreps.TimeAndUncertainty.EventTree.root_unique": [],
+    "Kreps.TimeAndUncertainty.EventTree.earlier": [],
+    "Kreps.TimeAndUncertainty.ancestry": [],
+    "Kreps.TimeAndUncertainty.ancestry_root": [
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestry_step": [
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestor_date_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.not_mem_predecessor_ancestry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestry_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.self_mem_ancestry": [
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.StrictDescendant": [],
+    "Kreps.TimeAndUncertainty.strictDescendant_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.not_strictDescendant_root": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.precedingDate": [],
+    "Kreps.TimeAndUncertainty.precedingDate_le": [],
+    "Kreps.TimeAndUncertainty.precedingDate_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationPredecessor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationPredecessor_root": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationPredecessor_none": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationPredecessor_earlier": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationEventTree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.informationEventTree_root_independent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.contingency_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.positionChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.positionChange_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.positionChange_sum_ancestry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.inherited_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futureDividendValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.presentValuePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.weighted_inherited_dividends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.transfer_presentValue_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.presentValue_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_11b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.buyAndHold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.buyAndHold_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.buyAndHold_legitimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_11a_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futureDividendValue_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_11a_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.viable_security_price_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.zeroSum_preimages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.contingentValue_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_budget_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.weighted_zero_of_nonpositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.required_transfers_sum_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_epppe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.reprice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.futureDividendValue_reprice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.presentValue_market": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UniversallyComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -1202,16 +1702,22 @@
     "TimeAndUncertainty/Viability.lean": "fd4e27dacde0e4423af3ee1cc3544e01835a6440ef7dc6305017a42125eca577",
     "TimeAndUncertainty/EquilibriumConsequences.lean": "38c5b7ff4524cbff0f367a1b9a84f07fcefbc7d91eb679daee290b27b0121286",
     "TimeAndUncertainty/BudgetSlack.lean": "12f584a68ecdb5c91afe7fd6a038e8da296d49e8f6270533822aed7ae7341a2a",
-    "TimeAndUncertainty.lean": "c76cf76142e9082834444581d9d18d40fa68ddc89e6a541c133a2d7537725735",
+    "TimeAndUncertainty/EventTree.lean": "9b50a596e096300771405c2f15c06eea13a28972774a6d740c4bc4a1b87f53ef",
+    "TimeAndUncertainty/InformationTree.lean": "66a2a7fdc2c56b4948ed204e0c99e2f239d3ea09a9fe698436ecf623bb2e4ca2",
+    "TimeAndUncertainty/PresentValue.lean": "077bd40da2cb08637d469aa869bfeb30b41a62ebb49112811b29a15099e80b86",
+    "TimeAndUncertainty/SecurityPricing.lean": "ed0dbe17c075c0f87c924d94ab50957616974f85855dce3a7858e9c079d1e350",
+    "TimeAndUncertainty/ReverseEquilibrium.lean": "c30afa870d218d5ff32bcfc7e46565a003c1d2fc044a6ae5f8c0ac7d8b19316a",
+    "TimeAndUncertainty/CompleteEquivalence.lean": "7d461a5b5e8e0944657cf332fe029260b864e093455bacdfd4467da534cd2d23",
+    "TimeAndUncertainty.lean": "8fbca85efa72a004b59289d5e73ca9f8d11c8ffcce5ee6b25323d4e11fb4c1bf",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "ce0881a42eec2dfdda68dab36809cd3550cf35d5d9c9cbdab599549ab59e4ca4",
+    "proof-manifest.json": "cd0dfab578a0a1f92b1fc21d910b50a4aeddb9bde6bfe462fab44242ad7e23e1",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "478f92ec8ae82ac2f79cff3c35667717e102919d27be830d4ee25e93dddb261e",
+  "fresh_audit_sha256": "c15190f3a7187011adf35bd7ce4408e35c9795fea3a426a64e22b40980fad232",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: refining information partitions, Definitions 16.6\u201316.7, full Proposition 16.8, Proposition 16.9, Lemma 16.10, Definition 16.14 and Proposition 16.15, Problem 16.4 and the exchange part of Problem 16.13. Full remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: refining information partitions with finite event-tree construction; Definitions 16.6\u201316.7; full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5 and exchange part of 16.13. Full remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

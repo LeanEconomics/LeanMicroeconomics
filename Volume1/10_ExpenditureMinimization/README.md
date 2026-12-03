@@ -1,8 +1,8 @@
 # The Expenditure-Minimization Problem
 
 This independent package develops Chapter 10 of Kreps I, pp. 233–257. Work is in progress.
-The checkpoint has 640 theorems and 867 audited declarations across 54 modules.
-Of these, 119 theorems are new Chapter 10 results and 521 are attributed prerequisites.
+The checkpoint has 662 theorems and 892 audited declarations across 56 modules.
+Of these, 141 theorems are new Chapter 10 results and 521 are attributed prerequisites.
 The full build, fresh compilation, axiom audit and all 14 verifier tests passed on
 2026-12-03. The [source map](docs/source-map.md) lists implemented statements and remaining obligations.
 
@@ -36,6 +36,8 @@ Chapters 2–3 and 5. All copied material is compiled and audited in this packag
 | `UtilityRecovery` | 11 | Attained utility, exact contours, continuity, local insatiability and uniqueness |
 | `CandidateUtility` | 12 | Attained construction from candidate expenditure and all Proposition 10.16 properties |
 | `JacksonRecovery` | 15 | Jackson's condition, continuity equivalence, inverse identities, exact range and uniqueness |
+| `Semicontinuity` | 12 | Attainment, expenditure semicontinuity and duality under weaker utility assumptions |
+| `DiscontinuousUtility` | 10 | Normalized unbounded jump utility, exact demand and failures of binding and strictness |
 | `ClassicalDemand/` | 236 | Attributed prerequisite modules |
 | `ConsumerChoice/` | 111 | Attributed prerequisite modules |
 | `ConsumerDemand/` | 60 | Attributed prerequisite modules |

@@ -65,6 +65,10 @@ import ExpenditureMinimization.UtilityRecovery
 import ExpenditureMinimization.CandidateUtility
 import ExpenditureMinimization.JacksonRecovery
 
+import ExpenditureMinimization.Semicontinuity
+
+import ExpenditureMinimization.DiscontinuousUtility
+
 /-!
 # Chapter 10 expenditure minimization and its prerequisites
 
