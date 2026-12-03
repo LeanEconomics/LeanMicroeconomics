@@ -131,8 +131,9 @@ requirements, bridging to their definitions rather than duplicating them.
 | [GameTheory/04_KnowledgeEquilibrium](GameTheory/04_KnowledgeEquilibrium/README.md) | 5. Knowledge and Equilibrium | 396 theorems / 540 declarations; fresh audit passed | [Project overview](GameTheory/04_KnowledgeEquilibrium/README.md) |
 | [GameTheory/05_PerfectInformation](GameTheory/05_PerfectInformation/README.md) | 6. Extensive Games with Perfect Information | 700 theorems / 1059 declarations; fresh audit passed | [Project overview](GameTheory/05_PerfectInformation/README.md) |
 | [GameTheory/06_BargainingGames](GameTheory/06_BargainingGames/README.md) | 7. Bargaining Games | 819 theorems / 1082 declarations; fresh audit passed | [Project overview](GameTheory/06_BargainingGames/README.md) |
+| [GameTheory/07_RepeatedGames](GameTheory/07_RepeatedGames/README.md) | 8. Repeated Games | 570 theorems / 780 declarations; fresh audit passed | [Project overview](GameTheory/07_RepeatedGames/README.md) |
 
-Osborne and Rubinstein projects 01–06 are implemented.
+Osborne and Rubinstein projects 01–07 are implemented.
 
 ## Build and verify
 
