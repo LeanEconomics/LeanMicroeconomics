@@ -17,7 +17,7 @@ The operating cash flow is (-1,2,2). Borrowing one bond produces dividends
 (0,2,0). Both plans are legitimate and clear all firm books, have nonnegative
 dividends and present value one. Both corresponding equities have fair initial
 quote one, and adjoining either preserves the original market's completeness.
-This verifies the financing/accounting foundations, not a full production EPPPE.
+`ProductionEquilibriumExample` extends both financing plans to full EPPPEs.
 -/
 
 namespace Kreps.TimeAndUncertainty

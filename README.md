@@ -30,7 +30,7 @@ underscore, for example `import ChoicePreferenceUtility` for Chapter 1.
 | [Volume1/13_Aggregation](Volume1/13_Aggregation/README.md) | 13. Aggregation (in progress) | 833 theorems / 1104 declarations; fresh audit passed | [Chapter overview](Volume1/13_Aggregation/README.md) |
 | [Volume1/14_GeneralEquilibrium](Volume1/14_GeneralEquilibrium/README.md) | 14. General Equilibrium (in progress) | 561 theorems / 791 declarations; fresh audit passed | [Chapter overview](Volume1/14_GeneralEquilibrium/README.md) |
 | [Volume1/15_EfficiencyAndCore](Volume1/15_EfficiencyAndCore/README.md) | 15. General Equilibrium, Efficiency, and the Core | 310 theorems / 508 declarations; fresh audit passed | [Chapter overview](Volume1/15_EfficiencyAndCore/README.md) |
-| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 571 theorems / 891 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
+| [Volume1/16_TimeAndUncertainty](Volume1/16_TimeAndUncertainty/README.md) | 16. Time and Uncertainty (in progress) | 592 theorems / 933 declarations; fresh audit passed | [Chapter overview](Volume1/16_TimeAndUncertainty/README.md) |
 
 Counts cover each complete independent project, including attributed local prerequisites.
 Declarations include theorems, definitions and generated structure constants. Chapter

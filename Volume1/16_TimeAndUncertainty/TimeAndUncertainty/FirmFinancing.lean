@@ -16,10 +16,10 @@ one may distribute all value at any chosen terminal node. The fixed-price
 Modigliani–Miller cash-flow identity and fixed-shareholder budget independence
 are proved, using the existing transfer space and consolidated-budget results.
 
-These are building blocks for the general firms theorem, not a complete
-dynamic production equilibrium correspondence. Consumer/firm market clearing,
-endogenous equity quotes, initial-owner optimality and the subsequent-owner
-technology caveat must still be assembled and verified in that theorem.
+These building blocks are assembled into the dynamic production equilibrium
+correspondence and general-equilibrium financing invariance in
+`ProductionEquilibriumCorrespondence`. The subsequent-owner technology caveat
+remains a separate open source obligation.
 -/
 
 namespace Kreps.TimeAndUncertainty

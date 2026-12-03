@@ -10838,10 +10838,10 @@ one may distribute all value at any chosen terminal node. The fixed-price
 Modigliani–Miller cash-flow identity and fixed-shareholder budget independence
 are proved, using the existing transfer space and consolidated-budget results.
 
-These are building blocks for the general firms theorem, not a complete
-dynamic production equilibrium correspondence. Consumer/firm market clearing,
-endogenous equity quotes, initial-owner optimality and the subsequent-owner
-technology caveat must still be assembled and verified in that theorem.
+These building blocks are assembled into the dynamic production equilibrium
+correspondence and general-equilibrium financing invariance in
+`ProductionEquilibriumCorrespondence`. The subsequent-owner technology caveat
+remains a separate open source obligation.
 -/
 
 namespace Kreps.TimeAndUncertainty
@@ -11243,7 +11243,7 @@ The operating cash flow is (-1,2,2). Borrowing one bond produces dividends
 (0,2,0). Both plans are legitimate and clear all firm books, have nonnegative
 dividends and present value one. Both corresponding equities have fair initial
 quote one, and adjoining either preserves the original market's completeness.
-This verifies the financing/accounting foundations, not a full production EPPPE.
+`ProductionEquilibriumExample` extends both financing plans to full EPPPEs.
 -/
 
 namespace Kreps.TimeAndUncertainty
@@ -11318,6 +11318,741 @@ theorem financedExample_dividend_values :
     ![1, (1 / 2 : ℝ), 1 / 2] ⬝ᵥ ![0, 1, 1] = 1 ∧
     ![1, (1 / 2 : ℝ), 1 / 2] ⬝ᵥ ![0, 2, 0] = 1 := by
   norm_num [dotProduct, Fin.sum_univ_succ]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Full household budgets with initial equity
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436.
+
+Exact household-budget equivalence uses the existing Chapter 14 economy and its ownership and
+wealth definitions.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S F K H : Type*} [Fintype N] [Fintype S] [Fintype F] [Fintype K] [Fintype H]
+
+/-- A household trades exogenous securities and actual firm shares, including its initial
+ownership in each local consumption budget. -/
+def FirmConsumerPlan (A : Securities N S) (B : Securities N F) (r : N → K → ℝ)
+    (e x : N → K → ℝ) (initial : F → ℝ) (y : N → S → ℝ) (stock : N → F → ℝ) : Prop :=
+  LegitimateEquity B initial stock ∧
+    IncomeFeasiblePlan A r e x (initialEquityCash B initial stock) y
+
+/-- Complete exogenous markets consolidate the full household budget, including arbitrary
+legitimate equity trading, into endowment and initial dividend wealth. -/
+theorem firmConsumerPlan_iff [Nonempty N] {A : Securities N S} {B : Securities N F}
+    {π : N → ℝ} (hA : π ∈ PricingVectors (transferSpace A))
+    (hB : π ∈ PricingVectors (transferSpace B))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (e x : N → K → ℝ) (initial : F → ℝ) :
+    (∃ y stock, FirmConsumerPlan A B r e x initial y stock) ↔ NonnegativeBundle x ∧
+      contingentValue (fun n k => π n * r n k) x ≤
+        contingentValue (fun n k => π n * r n k) e +
+          ∑ f, initial f * (π ⬝ᵥ (fun n => B.dividend n f)) := by
+  constructor
+  · rintro ⟨y, stock, hstock, hy⟩
+    have h := (incomeFeasiblePlan_iff hA hd r e x _).mp ⟨y, hy⟩
+    rw [initialEquityCash_value B initial stock hB hstock] at h
+    exact h
+  · rintro ⟨hx, hbudget⟩
+    have hstock := initialEquity_constant_legitimate B initial
+    have hbudget' : NonnegativeBundle x ∧
+        contingentValue (fun n k => π n * r n k) x ≤
+          contingentValue (fun n k => π n * r n k) e +
+            π ⬝ᵥ initialEquityCash B initial (fun _ => initial) := by
+      rw [initialEquityCash_value B initial _ hB hstock]
+      exact ⟨hx, hbudget⟩
+    obtain ⟨y, hy⟩ := (incomeFeasiblePlan_iff hA hd r e x _).mpr hbudget'
+    exact ⟨y, (fun _ => initial), hstock, hy⟩
+
+/-- Cleared firm books replace dividend wealth by the present value of actual production. -/
+theorem firmConsumerPlan_production_iff [Nonempty N] {A : Securities N S}
+    {B : Securities N F} {π : N → ℝ}
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hB : π ∈ PricingVectors (transferSpace B))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (e x : N → K → ℝ) (initial : F → ℝ)
+    (z : F → N → K → ℝ) (finance : F → N → S → ℝ)
+    (hf : ∀ f, FirmBooksClear A (firmOperatingCash r (z f)) (fun n => B.dividend n f)
+      (finance f)) :
+    (∃ y stock, FirmConsumerPlan A B r e x initial y stock) ↔ NonnegativeBundle x ∧
+      contingentValue (fun n k => π n * r n k) x ≤
+        contingentValue (fun n k => π n * r n k) e +
+          ∑ f, initial f * contingentValue (fun n k => π n * r n k) (z f) := by
+  rw [firmConsumerPlan_iff hA hB hd]
+  simp_rw [firmBooksClear_value hA (hf _), firmOperatingCash_contingentValue]
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-- The dynamic household budget is exactly the attributed Chapter 14 budget, with the original
+economy, ownership shares and endogenous profit income. -/
+theorem firmConsumerPlan_walrasian_budget [Nonempty N] (E : Economy H F (Fintype.card (N × K)))
+    {A : Securities N S} {B : Securities N F} {π : N → ℝ}
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hB : π ∈ PricingVectors (transferSpace B))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hX : ∀ h, E.consumption h = Set.Ici 0) (r : N → K → ℝ)
+    (z : F → Fin (Fintype.card (N × K)) → ℝ) (finance : F → N → S → ℝ)
+    (hf : ∀ f, FirmBooksClear A (firmOperatingCash r (relabelConsumption.symm (z f)))
+      (fun n => B.dividend n f) (finance f))
+    (h : H) (x : Fin (Fintype.card (N × K)) → ℝ) :
+    (∃ y stock, FirmConsumerPlan A B r (relabelConsumption.symm (E.endowment h))
+      (relabelConsumption.symm x) (E.share h) y stock) ↔
+    x ∈ E.consumption h ∧ relabelConsumption (fun n k => π n * r n k) ⬝ᵥ x ≤
+      wealth E (relabelConsumption (fun n k => π n * r n k)) z h := by
+  rw [firmConsumerPlan_production_iff hA hB hd r _ _ _ _ finance hf]
+  have hv (v : Fin (Fintype.card (N × K)) → ℝ) :
+      contingentValue (fun n k => π n * r n k) (relabelConsumption.symm v) =
+        relabelConsumption (fun n k => π n * r n k) ⬝ᵥ v := by
+    rw [← contingentValue_relabel, Equiv.apply_symm_apply]
+  have hn : NonnegativeBundle (relabelConsumption.symm x) ↔ x ∈ E.consumption h := by
+    rw [← relabelConsumption_nonnegative, Equiv.apply_symm_apply, hX]
+    rfl
+  simp only [hn, hv, wealth]
+
+
+/-- Increasing every firm's operating present value weakly expands every initial owner's
+attainable consumption set, for any cleared financing plans and fairly priced equity. -/
+theorem initial_shareholder_profit_monotone [Nonempty N]
+    (E : Economy H F (Fintype.card (N × K))) {A : Securities N S}
+    {B₁ B₂ : Securities N F} {π : N → ℝ}
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hB₁ : π ∈ PricingVectors (transferSpace B₁))
+    (hB₂ : π ∈ PricingVectors (transferSpace B₂))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (z₁ z₂ : F → N → K → ℝ)
+    (finance₁ finance₂ : F → N → S → ℝ)
+    (hf₁ : ∀ f, FirmBooksClear A (firmOperatingCash r (z₁ f))
+      (fun n => B₁.dividend n f) (finance₁ f))
+    (hf₂ : ∀ f, FirmBooksClear A (firmOperatingCash r (z₂ f))
+      (fun n => B₂.dividend n f) (finance₂ f))
+    (hz : ∀ f, contingentValue (fun n k => π n * r n k) (z₁ f) ≤
+      contingentValue (fun n k => π n * r n k) (z₂ f)) (h : H) (v : N → K → ℝ) :
+    (∃ y stock, FirmConsumerPlan A B₁ r (relabelConsumption.symm (E.endowment h))
+      v (E.share h) y stock) →
+    ∃ y stock, FirmConsumerPlan A B₂ r (relabelConsumption.symm (E.endowment h))
+      v (E.share h) y stock := by
+  rw [firmConsumerPlan_production_iff hA hB₁ hd r _ _ _ z₁ finance₁ hf₁,
+    firmConsumerPlan_production_iff hA hB₂ hd r _ _ _ z₂ finance₂ hf₂]
+  rintro ⟨hv, hb⟩
+  refine ⟨hv, hb.trans (add_le_add (le_refl _) ?_)⟩
+  exact Finset.sum_le_sum fun f _ => mul_le_mul_of_nonneg_left (hz f) (E.share_nonneg h f)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Dynamic production equilibrium
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436.
+
+Firms clear their books contingency by contingency. Actual equity holdings have supply one;
+exogenous financial positions clear jointly across firms and consumers. The forward
+correspondence uses the original Chapter 14 equilibrium definition.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S F K H : Type*} [Fintype N] [Fintype S] [Fintype F] [Fintype K] [Fintype H]
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+variable (E : Economy H F (Fintype.card (N × K))) (T : EventTree N)
+  (A : Securities N S) (B : Securities N F) (π : N → ℝ) (r : N → K → ℝ)
+  (x : H → Fin (Fintype.card (N × K)) → ℝ) (z : F → Fin (Fintype.card (N × K)) → ℝ)
+  (finance : F → N → S → ℝ) (consumerFinance : H → N → S → ℝ)
+  (stock : H → N → F → ℝ)
+
+/-- The production EPPPE of pp. 426–427: legitimate financing with balanced books, endogenous
+fairly priced equity, initial ownership, global optimization, goods clearing, joint
+financial clearing, and equity supply one. -/
+structure ProductionEPPPE : Prop where
+  financial_predecessor : A.predecessor = T.predecessor
+  equity_predecessor : B.predecessor = T.predecessor
+  equity_trades : ∀ n f, B.trades n f ↔ ¬ Terminal T n
+  spot_nonnegative : ∀ n k, 0 ≤ r n k
+  financial_pricing : π ∈ PricingVectors (transferSpace A)
+  equity_pricing : π ∈ PricingVectors (transferSpace B)
+  firm_feasible : ∀ f, z f ∈ E.production f
+  firm_financed : ∀ f, FirmBooksClear A (firmOperatingCash r (relabelConsumption.symm (z f)))
+    (fun n => B.dividend n f) (finance f)
+  firm_optimal : ∀ f v, v ∈ E.production f →
+    firmNetPresentProfit π r (relabelConsumption.symm v) T.root ≤
+      firmNetPresentProfit π r (relabelConsumption.symm (z f)) T.root
+  consumer_feasible : ∀ h, FirmConsumerPlan A B r (relabelConsumption.symm (E.endowment h))
+    (relabelConsumption.symm (x h)) (E.share h) (consumerFinance h) (stock h)
+  consumer_optimal : ∀ h v y shares,
+    FirmConsumerPlan A B r (relabelConsumption.symm (E.endowment h))
+      (relabelConsumption.symm v) (E.share h) y shares → E.utility h v ≤ E.utility h (x h)
+  goods_clearing : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+  financial_clearing : ∀ n s, (∑ h, consumerFinance h n s) + (∑ f, finance f n s) = 0
+  equity_clearing : ∀ n f, ∑ h, stock h n f = 1
+
+/-- Every complete-market production EPPPE is a Walrasian equilibrium of the original Chapter 14
+economy at state-price-weighted spot prices. -/
+theorem productionEPPPE_to_walrasian
+    (he : ProductionEPPPE E T A B π r x z finance consumerFinance stock)
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hX : ∀ h, E.consumption h = Set.Ici 0) :
+    WalrasianEquilibrium E (relabelConsumption (fun n k => π n * r n k)) x z := by
+  let : Nonempty N := ⟨T.root⟩
+  have hb (h : H) (v : Fin (Fintype.card (N × K)) → ℝ) :=
+    firmConsumerPlan_walrasian_budget E he.financial_pricing he.equity_pricing hd hX r z finance
+      he.firm_financed h v
+  have hfeas (h : H) := (hb h (x h)).mp
+    ⟨consumerFinance h, stock h, he.consumer_feasible h⟩
+  refine ⟨fun h => (hfeas h).1, fun h => (hfeas h).2, ?_, he.firm_feasible, ?_,
+    he.goods_clearing⟩
+  · intro h v hv hbudget
+    obtain ⟨y, shares, hy⟩ := (hb h v).mpr ⟨hv, hbudget⟩
+    exact he.consumer_optimal h v y shares hy
+  · intro f v hv
+    have h := (firmNetPresentProfit_order π r _ _ T.root
+      (he.financial_pricing.1 T.root)).mp (he.firm_optimal f v hv)
+    simpa only [← contingentValue_relabel, Equiv.apply_symm_apply] using h
+
+/-- In a production EPPPE, each traded equity quote is the present value of its future
+dividends, as required on p. 427. -/
+theorem productionEPPPE_equity_quotes
+    (he : ProductionEPPPE E T A B π r x z finance consumerFinance stock) (n : N)
+    (hn : ¬ Terminal T n) (f : F) : B.price n f = presentValuePrice T B π n f :=
+  lemma_16_11a_formula T B he.equity_predecessor he.equity_pricing
+    ((he.equity_trades n f).mpr hn)
+
+/-- Local insatiability and complementary slackness give exact spot-value clearing at every
+contingency, even when zero-price goods may be freely disposed of. -/
+theorem production_spot_value_clearing
+    (he : WalrasianEquilibrium E (relabelConsumption (fun n k => π n * r n k)) x z)
+    (hπ : ∀ n, 0 < π n) (hr : ∀ n k, 0 ≤ r n k)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (n : N) :
+    (∑ h, firmOperatingCash r (relabelConsumption.symm (x h)) n) =
+      (∑ h, firmOperatingCash r (relabelConsumption.symm (E.endowment h)) n) +
+        ∑ f, firmOperatingCash r (relabelConsumption.symm (z f)) n := by
+  have hp : ∀ i, 0 ≤ relabelConsumption (fun n k => π n * r n k) i := by
+    intro i
+    exact mul_nonneg (hπ _).le (hr _ _)
+  have hk (k : K) : r n k *
+      ((∑ h, E.endowment h (stampedCommodity N K (n, k))) +
+        (∑ f, z f (stampedCommodity N K (n, k))) -
+          ∑ h, x h (stampedCommodity N K (n, k))) = 0 := by
+    have hc := equilibrium_complementarity he hp hu (stampedCommodity N K (n, k))
+    simp only [relabelConsumption, Equiv.coe_fn_mk, Equiv.symm_apply_apply,
+      excessSupply] at hc
+    apply (mul_eq_zero.mp (show π n * (r n k * _) = 0 by
+      simpa only [mul_assoc] using hc)).resolve_left (hπ n).ne'
+  simp only [firmOperatingCash, dotProduct, relabelConsumption, Equiv.coe_fn_symm_mk]
+  rw [Finset.sum_comm, Finset.sum_comm (f := fun h k => r n k * _),
+    Finset.sum_comm (f := fun f k => r n k * _), ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  have hh := hk k
+  simp only [mul_sub, mul_add, Finset.mul_sum] at hh
+  linarith
+
+open Classical in
+/-- Equities trade at every nonterminal node and quote the present value of future dividends. -/
+noncomputable def firmEquityMarket (dividend : F → N → ℝ) : Securities N F where
+  predecessor := T.predecessor
+  trades n _ := ¬ Terminal T n
+  dividend n f := dividend f n
+  price n f := (∑ m, if StrictDescendant T n m then π m * dividend f m else 0) / π n
+
+/-- Present-value equity quotes share the exogenous market's positive state prices. -/
+theorem firmEquityMarket_pricing (dividend : F → N → ℝ) (hp : ∀ n, 0 < π n) :
+    π ∈ PricingVectors (transferSpace (firmEquityMarket T π dividend)) := by
+  apply presentValue_pricing T _ rfl hp
+  intro n f _
+  rfl
+
+omit [Fintype N] in
+/-- Retaining initial ownership yields exactly initial-share-weighted dividends at each node. -/
+theorem initialEquityCash_constant (B : Securities N F) (initial : F → ℝ) (n : N) :
+    initialEquityCash B initial (fun _ => initial) n = ∑ f, initial f * B.dividend n f := by
+  rw [initialEquityCash_decomposition]
+  have hz : (fun (_ : N) (f : F) => initial f - initial f) = 0 := by ext; simp
+  rw [hz]
+  have ht : transfer B 0 = 0 := (transferLinear B).map_zero
+  rw [ht, Pi.zero_apply, add_zero]
+
+
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Production equilibrium correspondence and financing invariance
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436.
+
+The reverse direction constructs jointly clearing portfolios for consumers and firms. Arbitrary
+nonnegative dividends of the right present value are supported. Any specified financing plan
+can then be retained by moving a zero-transfer portfolio to a household. This proves allocation
+equivalence and financing/dividend invariance; the separate subsequent-owner technology caveat
+remains open.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S F K H : Type*} [Fintype N] [Fintype S] [Fintype F] [Fintype K] [Fintype H]
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+variable (E : Economy H F (Fintype.card (N × K))) (T : EventTree N)
+  (A : Securities N S) (B : Securities N F) (π : N → ℝ) (r : N → K → ℝ)
+  (x : H → Fin (Fintype.card (N × K)) → ℝ) (z : F → Fin (Fintype.card (N × K)) → ℝ)
+  (finance : F → N → S → ℝ) (consumerFinance : H → N → S → ℝ)
+  (stock : H → N → F → ℝ)
+
+/-- Any nonnegative dividend schedules with the correct production value implement a Walrasian
+allocation as a production EPPPE. Consumer and firm portfolios are chosen jointly to clear
+every financial market. -/
+theorem walrasian_to_productionEPPPE [Nonempty H]
+    (hp : A.predecessor = T.predecessor)
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hr : ∀ n k, 0 ≤ r n k) (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (he : WalrasianEquilibrium E (relabelConsumption (fun n k => π n * r n k)) x z)
+    (dividend : F → N → ℝ) (hδ : ∀ f n, 0 ≤ dividend f n)
+    (hvalue : ∀ f, π ⬝ᵥ dividend f =
+      π ⬝ᵥ firmOperatingCash r (relabelConsumption.symm (z f))) :
+    ∃ finance consumerFinance, ProductionEPPPE E T A (firmEquityMarket T π dividend)
+      π r x z finance consumerFinance (fun h _ => E.share h) := by
+  classical
+  let : Nonempty N := ⟨T.root⟩
+  let cash (v : Fin (Fintype.card (N × K)) → ℝ) :=
+    firmOperatingCash r (relabelConsumption.symm v)
+  have hv (v : Fin (Fintype.card (N × K)) → ℝ) :
+      π ⬝ᵥ cash v = relabelConsumption (fun n k => π n * r n k) ⬝ᵥ v := by
+    rw [firmOperatingCash_contingentValue, ← contingentValue_relabel, Equiv.apply_symm_apply]
+  let income : H → N → ℝ := fun h n => ∑ f, E.share h f * dividend f n
+  have hinc (h : H) : π ⬝ᵥ income h =
+      ∑ f, E.share h f * (π ⬝ᵥ cash (z f)) := by
+    simp only [income, dotProduct, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro f _
+    calc
+      _ = E.share h f * (π ⬝ᵥ dividend f) := by
+        simp only [dotProduct, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro n _
+        ring
+      _ = _ := by rw [hvalue]; simp only [dotProduct, Finset.mul_sum, cash]
+  let m : H ⊕ F → N → ℝ := Sum.elim
+    (fun h => cash (x h) - cash (E.endowment h) - income h)
+    (fun f => dividend f - cash (z f))
+  let L : tradingSpace A →ₗ[ℝ] (N → ℝ) :=
+    (transferLinear A).comp (tradingSpace A).subtype
+  have hm : ∀ i, m i ∈ LinearMap.range L := by
+    intro i
+    have hz : π ⬝ᵥ m i = 0 := by
+      cases i with
+      | inl h =>
+        change π ⬝ᵥ (cash (x h) - cash (E.endowment h) - income h) = 0
+        rw [dotProduct_sub, dotProduct_sub, hinc]
+        simp_rw [hv]
+        have hb := proposition_14_4b he (hu h)
+        dsimp [wealth] at hb
+        linarith
+      | inr f =>
+        change π ⬝ᵥ (dividend f - cash (z f)) = 0
+        rw [dotProduct_sub, hvalue, sub_self]
+    obtain ⟨v, hleg, htrans⟩ := (mem_transferSpace A _).mp
+      ((complete_mem_iff hA hd _).mpr hz)
+    exact ⟨⟨v, hleg⟩, htrans⟩
+  have hsum : ∑ i, m i = 0 := by
+    funext n
+    have hi : ∑ h, income h n = ∑ f, dividend f n := by
+      dsimp [income]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro f _
+      rw [← Finset.sum_mul, E.share_sum, one_mul]
+    have hc := production_spot_value_clearing E π r x z he hA.1 hr hu n
+    simp only [Fintype.sum_sum_type, Finset.sum_apply, m, Sum.elim_inl, Sum.elim_inr,
+      Pi.sub_apply, Finset.sum_sub_distrib, Pi.zero_apply]
+    rw [hi]
+    change ((∑ h, cash (x h) n) - (∑ h, cash (E.endowment h) n) -
+      (∑ f, dividend f n)) + ((∑ f, dividend f n) - ∑ f, cash (z f) n) = 0
+    linarith
+  obtain ⟨v, htrans, hclear⟩ := zeroSum_preimages L m hm hsum
+  let finance : F → N → S → ℝ := fun f => (v (Sum.inr f)).val
+  let cons : H → N → S → ℝ := fun h => (v (Sum.inl h)).val
+  have hf : ∀ f, FirmBooksClear A (cash (z f)) (dividend f) (finance f) := by
+    intro f
+    refine ⟨(v (Sum.inr f)).property, hδ f, ?_⟩
+    intro n
+    have ht : transfer A (finance f) = dividend f - cash (z f) := htrans (Sum.inr f)
+    rw [ht, Pi.sub_apply]
+    ring
+  have hB := firmEquityMarket_pricing T π dividend hA.1
+  refine ⟨finance, cons, hp, rfl, fun _ _ => Iff.rfl, hr, hA, hB,
+    he.production_mem, hf, ?_, ?_, ?_, he.clearing, ?_, ?_⟩
+  · intro f w hw
+    apply (firmNetPresentProfit_order π r _ _ T.root (hA.1 T.root)).mpr
+    simpa only [← contingentValue_relabel, Equiv.apply_symm_apply] using he.firm_optimal f w hw
+  · intro h
+    refine ⟨initialEquity_constant_legitimate _ _, (v (Sum.inl h)).property, ?_, ?_⟩
+    · rw [← relabelConsumption_nonnegative, Equiv.apply_symm_apply]
+      simpa only [hX, Set.mem_Ici] using he.consumption_mem h
+    · intro n
+      rw [initialEquityCash_constant]
+      have ht : transfer A (cons h) = cash (x h) - cash (E.endowment h) - income h :=
+        htrans (Sum.inl h)
+      rw [ht]
+      change cash (x h) n ≤ cash (E.endowment h) n + income h n +
+        (cash (x h) n - cash (E.endowment h) n - income h n)
+      linarith
+  · intro h w y shares hw
+    have hb := (firmConsumerPlan_walrasian_budget E hA hB hd hX r z finance hf h w).mp
+      ⟨y, shares, hw⟩
+    exact he.consumer_optimal h w hb.1 hb.2
+  · intro n s
+    have hc := congrArg (fun w : tradingSpace A => w.val n s) hclear
+    simpa only [Fintype.sum_sum_type, Submodule.coe_add, Submodule.coe_sum,
+      Finset.sum_apply, Pi.add_apply, Submodule.coe_zero, Pi.zero_apply] using hc
+  · intro n f
+    exact E.share_sum f
+
+
+
+open Classical in
+/-- When zero production is feasible, the entire firm value can be distributed at any selected
+contingency, in particular a terminal node. -/
+theorem productionEPPPE_single_payout [Nonempty H]
+    (hp : A.predecessor = T.predecessor)
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hr : ∀ n k, 0 ≤ r n k) (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (he : WalrasianEquilibrium E (relabelConsumption (fun n k => π n * r n k)) x z)
+    (h0 : ∀ f, 0 ∈ E.production f) (payout : N) :
+    ∃ finance consumerFinance, ProductionEPPPE E T A
+      (firmEquityMarket T π (fun f => Pi.single payout
+        ((π ⬝ᵥ firmOperatingCash r (relabelConsumption.symm (z f))) / π payout)))
+      π r x z finance consumerFinance (fun h _ => E.share h) := by
+  apply walrasian_to_productionEPPPE E T A π r x z hp hA hd hr hX hu he
+  · intro f n
+    have hv : 0 ≤ π ⬝ᵥ firmOperatingCash r (relabelConsumption.symm (z f)) := by
+      rw [firmOperatingCash_contingentValue, ← contingentValue_relabel, Equiv.apply_symm_apply]
+      exact equilibrium_profit_nonneg he (h0 f)
+    by_cases hn : n = payout <;> simp [hn, div_nonneg hv (hA.1 payout).le]
+  · intro f
+    simp [dotProduct_single, mul_div_cancel₀ _ (hA.1 payout).ne']
+
+/-- At fixed complete exogenous security prices and nonnegative spot prices, production EPPPE
+allocations are exactly the original Walrasian allocations. -/
+theorem productionEPPPE_allocation_iff [Nonempty H]
+    (hp : A.predecessor = T.predecessor)
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hr : ∀ n k, 0 ≤ r n k) (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f) :
+    (∃ B finance consumerFinance stock,
+      ProductionEPPPE E T A B π r x z finance consumerFinance stock) ↔
+    WalrasianEquilibrium E (relabelConsumption (fun n k => π n * r n k)) x z := by
+  constructor
+  · rintro ⟨B, finance, cons, stock, he⟩
+    exact productionEPPPE_to_walrasian E T A B π r x z finance cons stock he hd hX
+  · intro he
+    obtain ⟨payout, _⟩ := terminal_descendant T T.root
+    obtain ⟨finance, cons, hf⟩ :=
+      productionEPPPE_single_payout E T A π r x z hp hA hd hr hX hu he h0 payout.val
+    exact ⟨_, finance, cons, _, hf⟩
+
+/-- Changing dividend timing or contingency while preserving present value preserves the
+equilibrium consumption and production allocation at fixed spot and exogenous security
+prices. -/
+theorem productionEPPPE_dividend_invariance [Nonempty H]
+    (he : ProductionEPPPE E T A B π r x z finance consumerFinance stock)
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (dividend : F → N → ℝ) (hδ : ∀ f n, 0 ≤ dividend f n)
+    (hv : ∀ f, π ⬝ᵥ dividend f = π ⬝ᵥ (fun n => B.dividend n f)) :
+    ∃ finance' cons', ProductionEPPPE E T A (firmEquityMarket T π dividend)
+      π r x z finance' cons' (fun h _ => E.share h) := by
+  apply walrasian_to_productionEPPPE E T A π r x z he.financial_predecessor
+    he.financial_pricing hd he.spot_nonnegative hX hu
+    (productionEPPPE_to_walrasian E T A B π r x z finance consumerFinance stock he hd hX)
+    dividend hδ
+  intro f
+  exact (hv f).trans (firmBooksClear_value he.financial_pricing (he.firm_financed f))
+
+/-- **Problem 16.15, p. 436 (allocation correspondence):** primitive Assumption 16.1 derives
+nonnegative spot prices and implements every original Walrasian allocation in the dynamic
+firms model. -/
+theorem problem_16_15_allocations [Nonempty H]
+    (hp : A.predecessor = T.predecessor)
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (h0 : ∀ f, 0 ∈ E.production f) {w : K}
+    (hu : ProductionRegularConsumers E (stampedWheat (N := N) w))
+    (p : Fin (Fintype.card (N × K)) → ℝ)
+    (he : WalrasianEquilibrium E p x z) :
+    ∃ r B finance consumerFinance stock,
+      ProductionEPPPE E T A B π r x z finance consumerFinance stock ∧
+        relabelConsumption (fun n k => π n * r n k) = p := by
+  classical
+  let r : N → K → ℝ := fun n k => p (stampedCommodity N K (n, k)) / π n
+  have hprice : relabelConsumption (fun n k => π n * r n k) = p := by
+    funext i
+    simp [relabelConsumption, r, mul_div_cancel₀ _ (hA.1 _).ne']
+  have hpnonneg := (production_equilibrium_consequences he hu).1
+  have hr : ∀ n k, 0 ≤ r n k := fun n k => div_nonneg (hpnonneg _) (hA.1 n).le
+  obtain ⟨B, finance, cons, stock, hf⟩ :=
+    (productionEPPPE_allocation_iff E T A π r x z hp hA hd hr
+      (fun h => (hu.1 h).1) (fun h => (hu.1 h).2.2.2) h0).mpr (hprice.symm ▸ he)
+  exact ⟨r, B, finance, cons, stock, hf, hprice⟩
+
+
+
+/-- Any specified financing portfolio clearing the same firm books can be retained in
+equilibrium by reallocating a zero-transfer portfolio to a household; equity holdings and
+real allocations are unchanged. -/
+theorem productionEPPPE_replace_finance [Nonempty H]
+    (he : ProductionEPPPE E T A B π r x z finance consumerFinance stock)
+    (finance' : F → N → S → ℝ)
+    (hf : ∀ f, FirmBooksClear A (firmOperatingCash r (relabelConsumption.symm (z f)))
+      (fun n => B.dividend n f) (finance' f)) :
+    ∃ cons', ProductionEPPPE E T A B π r x z finance' cons' stock := by
+  classical
+  obtain ⟨h₀⟩ := ‹Nonempty H›
+  let d : N → S → ℝ := ∑ f, (finance f - finance' f)
+  have hd : Legitimate A d := (tradingSpace A).sum_mem fun f _ =>
+    (tradingSpace A).sub_mem (he.firm_financed f).1 (hf f).1
+  have ht : transfer A d = 0 := by
+    change transferLinear A (∑ f, (finance f - finance' f)) = 0
+    rw [map_sum]
+    apply Finset.sum_eq_zero
+    intro f _
+    rw [map_sub]
+    funext n
+    change transfer A (finance f) n - transfer A (finance' f) n = 0
+    linarith [(he.firm_financed f).2.2 n, (hf f).2.2 n]
+  let cons' : H → N → S → ℝ := fun h => consumerFinance h + if h = h₀ then d else 0
+  have hc : ∀ h, FirmConsumerPlan A B r (relabelConsumption.symm (E.endowment h))
+      (relabelConsumption.symm (x h)) (E.share h) (cons' h) (stock h) := by
+    intro h
+    have ho := he.consumer_feasible h
+    refine ⟨ho.1, ?_, ho.2.2.1, ?_⟩
+    · apply (tradingSpace A).add_mem ho.2.1
+      split_ifs
+      · exact hd
+      · exact (tradingSpace A).zero_mem
+    · have htrans : transfer A (cons' h) = transfer A (consumerFinance h) := by
+        change transferLinear A (consumerFinance h + _) = _
+        rw [map_add]
+        by_cases hh : h = h₀
+        · rw [ite_eq_left hh]
+          change transfer A (consumerFinance h) + transfer A d = _
+          rw [ht, add_zero]
+        · rw [ite_eq_right hh, map_zero, add_zero]
+          rfl
+      intro n
+      rw [htrans]
+      exact ho.2.2.2 n
+  refine ⟨cons', he.financial_predecessor, he.equity_predecessor, he.equity_trades,
+    he.spot_nonnegative, he.financial_pricing, he.equity_pricing, he.firm_feasible,
+    hf, he.firm_optimal, hc, he.consumer_optimal, he.goods_clearing, ?_, he.equity_clearing⟩
+  intro n s
+  have hsum : ∑ h, cons' h = (∑ h, consumerFinance h) + d := by
+    simp [cons', Finset.sum_add_distrib]
+  have hs := congrArg (fun y : N → S → ℝ => y n s) hsum
+  simp only [Finset.sum_apply, Pi.add_apply, d, Pi.sub_apply] at hs
+  rw [Finset.sum_sub_distrib] at hs
+  linarith [he.financial_clearing n s]
+
+/-- **General-equilibrium Modigliani–Miller, p. 427:** any specified book-clearing financing and
+dividend plans support the same real allocation at fixed spot and exogenous security prices,
+with equity repriced by present value. -/
+theorem productionEPPPE_modigliani_miller [Nonempty H]
+    (he : ProductionEPPPE E T A B π r x z finance consumerFinance stock)
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (dividend : F → N → ℝ) (finance' : F → N → S → ℝ)
+    (hf : ∀ f, FirmBooksClear A (firmOperatingCash r (relabelConsumption.symm (z f)))
+      (dividend f) (finance' f)) :
+    ∃ cons', ProductionEPPPE E T A (firmEquityMarket T π dividend)
+      π r x z finance' cons' (fun h _ => E.share h) := by
+  obtain ⟨fin, cons, hnew⟩ := productionEPPPE_dividend_invariance E T A B π r x z
+    finance consumerFinance stock he hd hX hu dividend (fun f => (hf f).2.1)
+    (fun f => (firmBooksClear_value he.financial_pricing (hf f)).trans
+      (firmBooksClear_value he.financial_pricing (he.firm_financed f)).symm)
+  exact productionEPPPE_replace_finance E T A _ π r x z fin cons _ hnew finance' hf
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Two financed production equilibria
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436. A concrete witness
+extends the existing firm-financing examples to full production equilibria.
+The same firm output (-1,2,2) and consumption (1,4,4) are supported by both
+financing/dividend plans. This exercises the reverse equilibrium construction,
+joint clearing, initial ownership, and retention of specified firm portfolios.
+-/
+
+namespace Kreps.TimeAndUncertainty
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-- State-price-weighted spot prices (1,1/2,1/2), in the existing stamped-commodity enumeration. -/
+noncomputable def financingExamplePrice : Fin (Fintype.card (Fin 3 × Unit)) → ℝ :=
+  relabelConsumption (fun n (_ : Unit) => ![1, (1 / 2 : ℝ), 1 / 2] n)
+
+/-- The productive plan uses one unit initially and delivers two units in each terminal state. -/
+noncomputable def financingExampleOutput : Fin (Fintype.card (Fin 3 × Unit)) → ℝ :=
+  relabelConsumption (fun n (_ : Unit) => ![-1, (2 : ℝ), 2] n)
+
+/-- One consumer owns one firm, has endowment two at each node, linear strictly increasing
+utility, and technology consisting of inactivity or the specified productive plan. -/
+noncomputable def financingExampleEconomy : Economy Unit Unit (Fintype.card (Fin 3 × Unit)) where
+  consumption _ := Set.Ici 0
+  utility _ v := financingExamplePrice ⬝ᵥ v
+  endowment _ _ := 2
+  endowment_mem _ := by intro i; norm_num
+  production _ := {0, financingExampleOutput}
+  production_nonempty _ := ⟨0, by simp⟩
+  share _ _ := 1
+  share_nonneg _ _ := by norm_num
+  share_sum _ := by simp
+
+/-- The productive plan earns present-value profit one. -/
+theorem financingExample_profit : financingExamplePrice ⬝ᵥ financingExampleOutput = 1 := by
+  rw [financingExamplePrice, financingExampleOutput, contingentValue_relabel]
+  norm_num [contingentValue, dotProduct, Fin.sum_univ_succ]
+
+/-- The original Chapter 14 equilibrium has production (-1,2,2), consumption (1,4,4), and prices
+(1,1/2,1/2). -/
+theorem financingExample_walrasian : WalrasianEquilibrium financingExampleEconomy
+    financingExamplePrice (fun _ => (fun _ => 2) + financingExampleOutput)
+    (fun _ => financingExampleOutput) := by
+  have hw : wealth financingExampleEconomy financingExamplePrice
+      (fun _ => financingExampleOutput) () =
+        financingExamplePrice ⬝ᵥ ((fun _ => 2) + financingExampleOutput) := by
+    simp [wealth, financingExampleEconomy, dotProduct_add]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h i
+    change 0 ≤ 2 + ![-1, (2 : ℝ), 2] (((stampedCommodity (Fin 3) Unit).symm i).1)
+    generalize ((stampedCommodity (Fin 3) Unit).symm i).1 = n
+    fin_cases n <;> norm_num
+  · intro h
+    cases h
+    exact hw.ge
+  · intro h v _ hb
+    cases h
+    change financingExamplePrice ⬝ᵥ v ≤ _
+    rw [hw] at hb
+    exact hb
+  · intro f
+    exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
+  · intro f v hv
+    change v ∈ ({0, financingExampleOutput} : Set _) at hv
+    rcases hv with rfl | hv
+    · simpa only [dotProduct_zero, financingExample_profit] using (by norm_num : (0 : ℝ) ≤ 1)
+    · exact le_of_eq (congrArg (fun w => financingExamplePrice ⬝ᵥ w)
+        (Set.mem_singleton_iff.mp hv))
+  · intro i
+    simp [financingExampleEconomy]
+
+/-- The example satisfies local insatiability on the full nonnegative consumption orthant. -/
+theorem financingExample_lns (h : Unit) :
+    LocallyInsatiableOn (financingExampleEconomy.consumption h)
+      (financingExampleEconomy.utility h) := by
+  intro v hv ε hε
+  let w := v + (fun _ => ε / 2)
+  refine ⟨w, ?_, ?_, ?_⟩
+  · intro i
+    exact add_nonneg (hv i) (by positivity)
+  · rw [dist_eq_norm]
+    have he : w - v = fun _ => ε / 2 := by ext; simp [w]
+    rw [he, pi_norm_const, Real.norm_eq_abs, abs_of_pos (by positivity)]
+    linarith
+  · change financingExamplePrice ⬝ᵥ v < financingExamplePrice ⬝ᵥ w
+    rw [show w = v + (fun _ => ε / 2) from rfl, dotProduct_add]
+    apply lt_add_of_pos_right
+    have hp : ∀ i, 0 < financingExamplePrice i := by
+      intro i
+      change 0 < ![1, (1 / 2 : ℝ), 1 / 2] (((stampedCommodity (Fin 3) Unit).symm i).1)
+      generalize ((stampedCommodity (Fin 3) Unit).symm i).1 = n
+      fin_cases n <;> norm_num
+    exact Finset.sum_pos (fun i _ => mul_pos (hp i) (by positivity)) Finset.univ_nonempty
+
+/-- Every specified book-clearing financing plan for the productive cash flow supports an actual
+production EPPPE, with jointly clearing household portfolios and equity supply one. -/
+theorem financingExample_equilibrium (d : Fin 3 → ℝ) (finance : Fin 3 → Fin 2 → ℝ)
+    (hf : FirmBooksClear (twoStateBondArrow (1 / 2)) ![-1, 2, 2] d finance) :
+    ∃ cons, ProductionEPPPE financingExampleEconomy twoTerminalTree
+      (twoStateBondArrow (1 / 2)) (firmEquityMarket twoTerminalTree ![1, 1 / 2, 1 / 2]
+        (fun (_ : Unit) => d)) ![1, 1 / 2, 1 / 2] (fun _ (_ : Unit) => 1)
+      (fun _ => (fun _ => 2) + financingExampleOutput) (fun _ => financingExampleOutput)
+      (fun _ => finance) cons (fun _ _ _ => 1) := by
+  have hA : ![1, (1 / 2 : ℝ), 1 / 2] ∈ PricingVectors
+      (transferSpace (twoStateBondArrow (1 / 2))) := by
+    convert twoStateBondArrow_pricing (by norm_num : (0 : ℝ) < 1 / 2)
+      (by norm_num : (1 / 2 : ℝ) < 1) using 1
+    norm_num
+  have hcash : firmOperatingCash (fun _ (_ : Unit) => (1 : ℝ))
+      (relabelConsumption.symm financingExampleOutput) = ![-1, 2, 2] := by
+    funext n
+    simp [financingExampleOutput, firmOperatingCash, dotProduct]
+  have he : WalrasianEquilibrium financingExampleEconomy
+      (relabelConsumption (fun n (_ : Unit) => ![1, (1 / 2 : ℝ), 1 / 2] n * 1))
+      (fun _ => (fun _ => 2) + financingExampleOutput) (fun _ => financingExampleOutput) := by
+    simpa only [mul_one, financingExamplePrice] using financingExample_walrasian
+  obtain ⟨fin, cons, hnew⟩ := walrasian_to_productionEPPPE financingExampleEconomy
+    twoTerminalTree (twoStateBondArrow (1 / 2)) ![1, 1 / 2, 1 / 2] (fun _ (_ : Unit) => 1)
+    _ _ rfl hA (twoStateBondArrow_complete (by norm_num) (by norm_num))
+    (by intros; norm_num) (fun _ => rfl) financingExample_lns he (fun _ => d)
+    (fun _ => hf.2.1) (fun _ => by rw [hcash]; exact firmBooksClear_value hA hf)
+  exact productionEPPPE_replace_finance financingExampleEconomy twoTerminalTree
+    (twoStateBondArrow (1 / 2)) _ _ _ _ _ fin cons _ hnew (fun _ => finance)
+    (fun _ => by rw [hcash]; exact hf)
+
+/-- Both literal financing witnesses support the same production and consumption allocation:
+borrowing one bond pays dividends (0,1,1), while borrowing two bonds and buying two Arrow
+claims pays (0,2,0). -/
+theorem financingExample_two_equilibria :
+    (∃ cons, ProductionEPPPE financingExampleEconomy twoTerminalTree
+      (twoStateBondArrow (1 / 2)) (firmEquityMarket twoTerminalTree ![1, 1 / 2, 1 / 2]
+        (fun (_ : Unit) => ![0, 1, 1])) ![1, 1 / 2, 1 / 2] (fun _ (_ : Unit) => 1)
+      (fun _ => (fun _ => 2) + financingExampleOutput) (fun _ => financingExampleOutput)
+      (fun _ _ => ![-1, 0]) cons (fun _ _ _ => 1)) ∧
+    (∃ cons, ProductionEPPPE financingExampleEconomy twoTerminalTree
+      (twoStateBondArrow (1 / 2)) (firmEquityMarket twoTerminalTree ![1, 1 / 2, 1 / 2]
+        (fun (_ : Unit) => ![0, 2, 0])) ![1, 1 / 2, 1 / 2] (fun _ (_ : Unit) => 1)
+      (fun _ => (fun _ => 2) + financingExampleOutput) (fun _ => financingExampleOutput)
+      (fun _ _ => ![-2, 2]) cons (fun _ _ _ => 1)) :=
+  ⟨financingExample_equilibrium _ _ borrowing_finances_production,
+    financingExample_equilibrium _ _ state_debt_finances_production⟩
 
 end Kreps.TimeAndUncertainty
 
@@ -12213,3 +12948,45 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.financedExampleEquity_pricing
 #print axioms Kreps.TimeAndUncertainty.financedExampleEquity_complete
 #print axioms Kreps.TimeAndUncertainty.financedExample_dividend_values
+#print axioms Kreps.TimeAndUncertainty.FirmConsumerPlan
+#print axioms Kreps.TimeAndUncertainty.firmConsumerPlan_iff
+#print axioms Kreps.TimeAndUncertainty.firmConsumerPlan_production_iff
+#print axioms Kreps.TimeAndUncertainty.firmConsumerPlan_walrasian_budget
+#print axioms Kreps.TimeAndUncertainty.initial_shareholder_profit_monotone
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.mk
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.financial_predecessor
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.equity_predecessor
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.equity_trades
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.spot_nonnegative
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.financial_pricing
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.equity_pricing
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.firm_feasible
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.firm_financed
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.firm_optimal
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.consumer_feasible
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.consumer_optimal
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.goods_clearing
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.financial_clearing
+#print axioms Kreps.TimeAndUncertainty.ProductionEPPPE.equity_clearing
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_to_walrasian
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_equity_quotes
+#print axioms Kreps.TimeAndUncertainty.production_spot_value_clearing
+#print axioms Kreps.TimeAndUncertainty.firmEquityMarket
+#print axioms Kreps.TimeAndUncertainty.firmEquityMarket_pricing
+#print axioms Kreps.TimeAndUncertainty.initialEquityCash_constant
+#print axioms Kreps.TimeAndUncertainty.walrasian_to_productionEPPPE
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_single_payout
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_allocation_iff
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_dividend_invariance
+#print axioms Kreps.TimeAndUncertainty.problem_16_15_allocations
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_replace_finance
+#print axioms Kreps.TimeAndUncertainty.productionEPPPE_modigliani_miller
+#print axioms Kreps.TimeAndUncertainty.financingExamplePrice
+#print axioms Kreps.TimeAndUncertainty.financingExampleOutput
+#print axioms Kreps.TimeAndUncertainty.financingExampleEconomy
+#print axioms Kreps.TimeAndUncertainty.financingExample_profit
+#print axioms Kreps.TimeAndUncertainty.financingExample_walrasian
+#print axioms Kreps.TimeAndUncertainty.financingExample_lns
+#print axioms Kreps.TimeAndUncertainty.financingExample_equilibrium
+#print axioms Kreps.TimeAndUncertainty.financingExample_two_equilibria

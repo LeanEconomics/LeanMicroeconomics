@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 299 complete-copy checks, 72 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 12,506 named declarations passed
+The 2026-12-03 audit passed 299 complete-copy checks, 73 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 12,549 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -36,6 +36,7 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Chapter 8 → Chapter 15 | Pareto efficiency uses the same all-weak/some-strict convention. |
 | Chapter 10 → equilibrium | Utility constructed from primitive candidate expenditures supplies equilibrium local insatiability and the convex preferences required for the welfare theorem. The explicit Figure 10.2 utility witnesses these interfaces despite its discontinuity. |
 | Demand → equilibrium → contingent consumption | The Euclidean and ambient local-insatiability conventions are proved equivalent; contingent bundle values equal the finite product-space dot product. |
+| Chapter 14 → dynamic firms | The full production EPPPE allocation correspondence uses the original Chapter 14 economy, including initial ownership and endogenous profit income. Both directions are composed with the existing economy transport in a joint bridge theorem. |
 | Environment and proof policy | All sixteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
 
 Chapters 8–10, 12 and 15 have completed source inventories.
@@ -101,3 +102,10 @@ without changing their mathematical bodies. Additional compatibility theorems ch
 the exact Marshallian correspondence, the Chapter 9 recession condition, and the
 equivalence of nonpositive production excess demand with the economy transported to
 Chapter 16, preserving ownership and distributed profits.
+
+The dynamic-firms bridge additionally composes the complete-market production
+EPPPE correspondence with the Chapter 14 economy transport. It keeps original
+consumption domains, utilities, endowments, technologies and ownership shares,
+and compares the full dynamic allocation predicate to the original Walrasian
+predicate. Joint consumer/firm financial clearing and actual equity supply one
+are part of the dynamic definition; they are not replaced by assumed budgets.

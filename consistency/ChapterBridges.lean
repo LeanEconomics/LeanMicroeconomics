@@ -703,4 +703,28 @@ theorem production_aggregate_contingent_equilibrium {H F : Type*}
   exact exists_congr fun x => exists_congr fun z =>
     (contingent_production_equilibrium_agrees E p x z).symm
 
+
+/-- Dynamic firms with initial equity implement exactly the original Chapter 14 allocations. -/
+theorem dynamic_firms_chapter14_allocations {N K H F S : Type*}
+    [Fintype N] [Fintype K] [Fintype H] [Fintype F] [Fintype S] [Nonempty H]
+    (E : GeneralEquilibrium.Economy H F (Fintype.card (N × K)))
+    (T : TimeAndUncertainty.EventTree N) (A : TimeAndUncertainty.Securities N S)
+    (π : N → ℝ) (r : N → K → ℝ)
+    (x : H → Fin (Fintype.card (N × K)) → ℝ)
+    (z : F → Fin (Fintype.card (N × K)) → ℝ)
+    (hp : A.predecessor = T.predecessor)
+    (hA : π ∈ TimeAndUncertainty.PricingVectors (TimeAndUncertainty.transferSpace A))
+    (hd : Module.finrank ℝ (TimeAndUncertainty.transferSpace A) = Fintype.card N - 1)
+    (hr : ∀ n k, 0 ≤ r n k) (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (hu : ∀ h, GeneralEquilibrium.LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f) :
+    (∃ B finance consumerFinance stock,
+      TimeAndUncertainty.ProductionEPPPE (contingentProductionEconomy E) T A B π r x z
+        finance consumerFinance stock) ↔
+    GeneralEquilibrium.WalrasianEquilibrium E
+      (TimeAndUncertainty.relabelConsumption (fun n k => π n * r n k)) x z := by
+  rw [TimeAndUncertainty.productionEPPPE_allocation_iff (contingentProductionEconomy E)
+    T A π r x z hp hA hd hr hX hu h0]
+  exact contingent_production_equilibrium_agrees E _ x z
+
 end Kreps.Compatibility

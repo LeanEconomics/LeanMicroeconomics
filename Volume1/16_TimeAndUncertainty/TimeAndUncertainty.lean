@@ -105,6 +105,12 @@ import TimeAndUncertainty.InitialEquity
 
 import TimeAndUncertainty.FirmFinancingExample
 
+import TimeAndUncertainty.FirmConsumerBudgets
+import TimeAndUncertainty.ProductionEquilibrium
+import TimeAndUncertainty.ProductionEquilibriumCorrespondence
+
+import TimeAndUncertainty.ProductionEquilibriumExample
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 
