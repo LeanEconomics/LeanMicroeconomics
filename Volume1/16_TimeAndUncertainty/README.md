@@ -6,6 +6,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
+| Problem 16.9(a–d), pp. 434–435 | Proved: the literal seven-node economy has a unique Walrasian allocation and normalized prices, exact financial and real-dividend equilibria, and an explicit different incomplete-market equilibrium in part (d). | `SevenLogEconomy`, `SevenSecurities`, `SevenDynamicEquilibria` |
 | Problem 16.16, p. 436 | Proved: exact debt-financed productive equilibria with positive equity and dividends, unanimous preference for disposal, profit comparison, full Walrasian benchmark, explicit utility bounds and later shareholder conflict. | `FinancedEquity`, `ProductiveAliceBob`, `ProductiveWelfare` |
 | Problem 16.11, pp. 435–436 | Proved: viability iff full-support martingale probabilities; uniqueness iff completeness under viability; original-state conditional means, Mathlib probability bridge, and complete/incomplete/boundary examples. | `TreeConditioning`, `MartingalePricing`, `MartingaleInformation`, `MartingaleExamples` |
 | Problem 16.10, p. 435 | Proved: the literal primary/call family with arbitrary state labels and positive terminal payments gives full dynamic completeness; a viable boundary example disproves the zero-payment relaxation. | `TerminalSpanning`, `CallOptions` |
@@ -48,6 +49,7 @@ with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 | Module | Purpose |
 | --- | --- |
+| `GeneralEquilibrium/LogExchangeDemand`, `SevenLogEconomy`, `SevenSecurities`, `SevenDynamicEquilibria` | Attributed logarithmic demands and the literal seven-node economy, with exact unique Walrasian allocation and all financial/real-dividend EPPPE certificates. |
 | `FinancedEquity`, `ProductiveAliceBob`, `ProductiveWelfare` | Explicit firm financing and Problem 16.16, with positive dividends, exact equilibria, full production benchmark and shareholder welfare/incentives. |
 | `TreeConditioning`, `MartingalePricing`, `MartingaleInformation`, `MartingaleExamples` | Finite conditional means, Problem 16.11 with full support, original-state and Mathlib probability bridges, and explicit market witnesses. |
 | `TerminalSpanning`, `CallOptions` | Proves Problem 16.10 for the literal primary/call family, arbitrary labels and positive terminal payments; derives dynamic completeness and verifies the zero-payment boundary counterexample. |

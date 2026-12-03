@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T22:09:04.689268+00:00",
-  "theorems": 455,
+  "checked_at_utc": "2026-12-03T22:33:50.988142+00:00",
+  "theorems": 504,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -65,9 +65,13 @@
     "TimeAndUncertainty/MartingaleExamples.lean": 21,
     "TimeAndUncertainty/FinancedEquity.lean": 3,
     "TimeAndUncertainty/ProductiveAliceBob.lean": 7,
-    "TimeAndUncertainty/ProductiveWelfare.lean": 20
+    "TimeAndUncertainty/ProductiveWelfare.lean": 20,
+    "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean": 12,
+    "TimeAndUncertainty/SevenLogEconomy.lean": 20,
+    "TimeAndUncertainty/SevenSecurities.lean": 10,
+    "TimeAndUncertainty/SevenDynamicEquilibria.lean": 7
   },
-  "audited_declarations": 722,
+  "audited_declarations": 796,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -3678,6 +3682,376 @@
       "name": "Kreps.TimeAndUncertainty.problem_16_16",
       "kind": "theorem",
       "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.positiveLogDomain",
+      "kind": "def",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchangeUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent_strict",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support_strict",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_desirable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle",
+      "kind": "def",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_value",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_budget",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_gradient",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_support",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_optimal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenShares",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenEndowment",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPrices",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenShares_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenShares_total",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenEndowment_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPrices_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenConsumption_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenEconomy",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenWealth_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenConsumption_share",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_9a_existence",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenUtility_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_walras_prices_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_walras_demand",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_walras_aggregate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_9a_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPowers",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPowers_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility_positive",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility_log",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility_support",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_expected_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenOrdinalUtility_order",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenLogEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPredecessor",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenTree",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_ancestry",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenDividends",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenMarket",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenQuotesB",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenQuotesD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenQuotesC",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenStatePricesD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_market_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_quotesB_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_quotesC_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_quotesD_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenPersonalPricesD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_personalD_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_quotesD_incomplete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_market_bookSecurities",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_quotesB_complete",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_all_markets_viable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenSecurities.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_epppe_certificate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenHoldingsB",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenHoldingsC",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenSpotsD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenConsumptionD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sevenHoldingsD",
+      "kind": "def",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_9b",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_real_financial_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_9d",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_9c",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_different_allocation",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.seven_epppe_log_optimal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/SevenDynamicEquilibria.lean"
     }
   ],
   "full_build": "passed",
@@ -7162,6 +7536,372 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.positiveLogDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchangeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_desirable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenShares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenShares_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenShares_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenEndowment_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPrices_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenConsumption_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenWealth_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenConsumption_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_9a_existence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenUtility_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_walras_prices_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_walras_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_walras_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_9a_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPowers": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPowers_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_expected_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenOrdinalUtility_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPredecessor": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.sevenTree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_ancestry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenDividends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenQuotesB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenQuotesD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenQuotesC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenStatePricesD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_market_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_quotesB_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_quotesC_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_quotesD_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenPersonalPricesD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_personalD_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_quotesD_incomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_market_bookSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_quotesB_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_all_markets_viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_epppe_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenHoldingsB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenHoldingsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenSpotsD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenConsumptionD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sevenHoldingsD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_9b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_real_financial_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_9d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_9c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_different_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.seven_epppe_log_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -7229,16 +7969,20 @@
     "TimeAndUncertainty/FinancedEquity.lean": "dcfa3305c5387b39c986a80a9d9f89162a9d55ad59b434569ff6bf2c30a7c304",
     "TimeAndUncertainty/ProductiveAliceBob.lean": "56cc3a2335b1916a67977570c60aa104bc4e18051ef67ea707b19a79c84d6d21",
     "TimeAndUncertainty/ProductiveWelfare.lean": "0f020197a9714f17a003563c99968cde56dd5a856ff5293d6050cc16a3de550a",
-    "TimeAndUncertainty.lean": "2cec7034ba5cae74cf845ce1d0436aad12f61117d989a1779fcd74d9954ad162",
+    "TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean": "5debcee56441c9a611547c8525ef780380988632d8b9e6d8eac58c7db25703a0",
+    "TimeAndUncertainty/SevenLogEconomy.lean": "2b28720e4640f149eb6b881d75617559624545539901f3a82a305669a46f0329",
+    "TimeAndUncertainty/SevenSecurities.lean": "9d959d7adc5f3d01b41fa5d011265db53c3d5e801c75891a532cf1239b0ed71f",
+    "TimeAndUncertainty/SevenDynamicEquilibria.lean": "df3d689be0c297a06049f143b96143c89a1897392a71146dfae72439d39c9ec4",
+    "TimeAndUncertainty.lean": "249c876b2766d0d5d9d4fe3d7ecfdf2f487227e4a6b5dbd4161a60947aaad2f9",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "483c78ee0fa2d2523ae48fb2329ab14cd810c3166ada64a8e4d0cbd028796188",
+    "proof-manifest.json": "b36dd1e1e219c34998fa35139a3fa242fea3681603afec355d7c79573f9ccdcc",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "59665caef21be42f1fdca781d6d0a54ec2463c49d3c3383c9b9f88e87984f101",
+  "fresh_audit_sha256": "c66eed36c62577b1ddbe9ad13d3013547af02c34083a0d54bfc98d27d8b8c105",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

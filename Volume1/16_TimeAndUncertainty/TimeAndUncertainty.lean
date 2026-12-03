@@ -83,6 +83,13 @@ import TimeAndUncertainty.FinancedEquity
 import TimeAndUncertainty.ProductiveAliceBob
 import TimeAndUncertainty.ProductiveWelfare
 
+import TimeAndUncertainty.GeneralEquilibrium.LogExchangeDemand
+
+import TimeAndUncertainty.SevenLogEconomy
+
+import TimeAndUncertainty.SevenSecurities
+import TimeAndUncertainty.SevenDynamicEquilibria
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

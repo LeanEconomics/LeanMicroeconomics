@@ -135,3 +135,22 @@ at nodes where an asset cannot trade characterize viability. The bond is the
 numeraire, with quote one and terminal dividend one. At maturity the process
 uses the dividend. Information-cell probabilities and next-date successors are
 derived from the existing primitive information structure.
+
+## Logarithmic domains and normalization in Problem 16.9
+
+Ordinary logarithms are defined only for strictly positive consumption. Part (a)
+therefore uses the positive-domain logarithmic economy, consistently with the
+earlier Chapter 3 and Chapter 14 log examples. `seven_expected_utility` derives
+the exact source weights from its four equiprobable state paths. “Unique
+Walrasian equilibrium” is understood up to a common positive price multiplier;
+`problem_16_9a_unique` proves that precise statement. Root price one fixes it.
+
+The financial model's existing EPPPE definition permits nonnegative consumption.
+`sevenOrdinalUtility` extends the positive-domain preferences by the product
+x0^4*x1^2*x2^2*x3*x4*x5*x6. Its logarithm is four times source expected utility,
+and `sevenOrdinalUtility_order` proves the identical ordering at positive bundles.
+Any nonnegative boundary bundle has value zero and is worse than the constructed
+positive equilibrium bundle. Global optimality is proved for this full domain,
+then `seven_epppe_log_optimal` explicitly recovers the source log comparison for
+all strictly positive alternatives. Mathlib's totalized value log(0) is never
+used to rank boundary bundles economically, nor is boundary insatiability assumed.

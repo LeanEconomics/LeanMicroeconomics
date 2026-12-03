@@ -32,3 +32,9 @@ from `ParetoDominates` through `proposition_15_2`, without the unrelated standin
 predicate or demand-metric bridges. The proofs are unchanged under the receiving
 namespace and use the exact Chapter 14 economy copy. `StampedProduction` supplies
 the separate contingency-coordinate and primitive-assumption wrappers.
+
+`TimeAndUncertainty/GeneralEquilibrium/LogExchangeDemand.lean` is a whole-file
+copy of Chapter 14's `GeneralEquilibrium/LogExchangeDemand.lean` at commit
+`da61bce18850eb36f97079feef283b1570dfd0da`, with namespace/import adaptation and
+attribution only. Its positive-domain log demands and global uniqueness proofs
+supply the seven-contingency exercise; the original Chapter 15 attribution is retained.

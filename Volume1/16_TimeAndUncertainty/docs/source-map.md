@@ -61,7 +61,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.6, p. 433 | COMPLETE: `problem_16_6_rolling` uses legitimate local unit transfers and a derived root-to-node spanning argument. `problem_16_6_state` derives proportionality of all positive pricing vectors from actual viable security prices and uses the proved annihilator characterization. `problem_16_6_information` specializes to the exact original finite information structure. |
 | 16.7, p. 433 | COMPLETE: `local_dividend_unit_claim` constructs legitimate portfolios from the basis derived from cardinality and linear independence of immediate-successor dividend vectors. Positive state prices force negative purchase costs; `problem_16_7` chains the actual edge transfers and proves completeness at every viable price system. |
 | 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |
-| 16.9(a–d), pp. 434–435 | OPEN: literal seven-node logarithmic economy, unique Walrasian outcome, both financial-price vectors and real-dividend case. |
+| 16.9(a–d), pp. 434–435 | COMPLETE with logarithmic domain and price normalization explicit: the literal seven-node economy has the unique Walrasian allocation (1,4,4,9,9,9,9) per consumer and prices proportional to (1,1/8,1/8,1/36,1/36,1/36,1/36). The two financial price vectors have explicit full EPPPE certificates, including all portfolios and global optimality; part (d) is incomplete and supports a different allocation. Part (c) is proved in the existing RealEPPPE model. All securities satisfy 16.5 and all three quote systems are viable. Exact utility-order bridges preserve the book’s expected-log preferences and handle nonnegative boundary alternatives. |
 | 16.10, p. 435 | COMPLETE with positive terminal payments explicit: `problem_16_10` proves dimension N−1 for the exact primary security plus calls at all nonmaximal strikes. Increasing enumeration is derived from distinct dividends, so no sorted-label premise remains. The payoff matrix is nonsingular; actual terminal replication yields proportional pricing vectors and full event-tree completeness. `callOptionMarket_viable_quotes` and `callOptionMarket_bookSecurities` provide viability and 16.5 witnesses. A separate viable two-state example with primary dividends (0,1) satisfies 16.5 but is incomplete, documenting why zero payment cannot be added to the result. |
 | 16.11, pp. 435–436 | COMPLETE with full support and all-nonterminal trading explicit: viability iff martingale probabilities, and uniqueness iff completeness under viability; uniqueness alone implies viability and completeness. Original-state information-cell wrappers derive cell masses and next-date conditioning from the primitive partitions. Mathlib PMF preserves all weights and has full support. Bond-only and bond-plus-Arrow examples verify incomplete and complete viable cases. A free Arrow claim satisfies the equations under probabilities (0,1) but is an arbitrage, proving the full-support qualification necessary. |
 | 16.12, p. 436 | COMPLETE: `problem_16_12_epppe`, with arbitrary positive replacement quotes, unchanged consumption, explicit adjusted spot prices and portfolios. Both directions of the general-security/monetary-claims equilibrium bridge are proved. |
@@ -289,3 +289,41 @@ rational arithmetic and log tangent inequalities, not floating-point estimates.
 Alice's post-trade incentive to cancel disposal and Bob's resulting inability to
 deliver are proved at fixed prices, debt and portfolios. The counterfactual is
 not another equilibrium. The general complete-market firms theorem remains OPEN.
+
+## The literal seven-contingency economy
+
+Problem 16.9 was checked visually on pp. 434–435. Nodes are ordered as the root,
+the two date-one information cells, and the four terminal states. The securities
+pay exactly (2,7,3,5) and (12,2,4,4). Endowments and all four equiprobable
+three-date state paths are retained; `seven_expected_utility` proves the source
+utility equals three times the normalized log utility used for demand.
+
+Part (a) uses the existing Chapter 14 private-ownership economy with no firms,
+the strictly positive domain for ordinary logarithms, and attributed copies of
+its logarithmic-demand proofs. Positive equilibrium prices and unique individual
+demands are derived. Exact clearing implies the unique allocation and prices
+up to a positive common factor. With root price one the vector is
+(1,1/8,1/8,1/36,1/36,1/36,1/36), and both consumers consume (1,4,4,9,9,9,9).
+
+Part (b) has root quotes (17,22), date-one quotes (9,14) and (8,8), and spots equal
+to the normalized Walrasian prices. Its complete transfer space is proved from
+the six pricing equations. Part (c) instead has unit spot prices and quotes
+(17/36,22/36), (2,28/9), (16/9,16/9). The existing `RealEPPPE` and
+`realDividendMarket_normalized` bridge prove the real-dividend conclusion.
+
+In part (d), the prescribed state-price vector (1,1,1,1/2,1,1,1) gives quotes
+(16,16), (8,8), (8,8). Two nonproportional positive pricing vectors prove that
+the market is incomplete. An actual EPPPE has spots
+(1,2/15,2/15,8/135,4/135,4/135,4/135); Alice consumes
+(1,3,5,27/4,27/4,45/4,45/4) and Bob consumes
+(1,5,3,45/4,45/4,27/4,27/4). The different supporting pricing vectors prove
+global optimality for each consumer. All portfolios are supplied, even though
+part (b) permits their omission, and clear at every contingency.
+
+The financial certificates use the existing full nonnegative-domain EPPPE model
+with the product utility x0^4*x1^2*x2^2*x3*x4*x5*x6. Its logarithm equals four
+times the source expected utility at positive bundles; its preference ordering
+there is identical. Every nonnegative boundary bundle has utility zero, while
+the constructed interior allocations have positive utility. Consequently the
+proof handles all existing-model alternatives and explicitly implies optimality
+for the source logarithmic problem. No regularity assertion at log(0) is made.

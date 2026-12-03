@@ -19,6 +19,7 @@ import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Fintype.Sort
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 set_option autoImplicit false
 
 /-
@@ -8904,6 +8905,816 @@ theorem problem_16_16 :
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed whole-file copy of
+Volume1/14_GeneralEquilibrium/GeneralEquilibrium/LogExchangeDemand.lean
+at repository commit `da61bce18850eb36f97079feef283b1570dfd0da`.
+
+# Logarithmic demands for the literal exchange exercises
+
+Kreps I, Problem 14.2, p. 355. Logarithms are evaluated on the strictly positive
+consumption domain. The elementary tangent inequalities adapt the four lemmas in
+Chapter 15's `LogSupport.lean`, revision `6bc0e45b7758f02d56449ad9ebf6c6b8572b4ddd`.
+The expenditure-share calculation agrees with Chapter 3's positive logarithmic
+demand formula; here it is expressed in the ambient coordinates of `Economy`.
+-/
+
+namespace Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+variable {k : ℕ}
+
+/-- The domain of the ordinary unshifted logarithmic utility in the exercise. -/
+def positiveLogDomain (k : ℕ) : Set (Fin k → ℝ) := {x | ∀ i, 0 < x i}
+
+/-- A weighted sum of ordinary logarithms, restricted to `positiveLogDomain`. -/
+noncomputable def logExchangeUtility (a x : Fin k → ℝ) : ℝ :=
+  ∑ i, a i * Real.log (x i)
+
+/-- A positive logarithm lies below its tangent line. -/
+theorem logExchange_tangent {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    Real.log b - Real.log a ≤ (b - a) / a := by
+  have hh := Real.log_le_sub_one_of_pos (div_pos hb ha)
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- The logarithmic tangent bound is strict away from its contact point. -/
+theorem logExchange_tangent_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : b ≠ a) :
+    Real.log b - Real.log a < (b - a) / a := by
+  have hdiv : b / a ≠ 1 := fun he => hne ((div_eq_one_iff_eq ha.ne').mp he)
+  have hh := Real.log_lt_sub_one_of_pos (div_pos hb ha) hdiv
+  rw [Real.log_div hb.ne' ha.ne'] at hh
+  have he : b / a - 1 = (b - a) / a := by field_simp
+  rwa [he] at hh
+
+/-- Weighted supporting inequalities prove global logarithmic optimality. -/
+theorem logExchange_support {a x y : Fin k → ℝ} (ha : ∀ i, 0 < a i)
+    (hx : x ∈ positiveLogDomain k) (hy : y ∈ positiveLogDomain k)
+    (hb : ∑ i, (a i / x i) * (y i - x i) ≤ 0) :
+    logExchangeUtility a y ≤ logExchangeUtility a x := by
+  have hh : ∑ i, a i * (Real.log (y i) - Real.log (x i)) ≤
+      ∑ i, (a i / x i) * (y i - x i) := by
+    apply Finset.sum_le_sum
+    intro i _
+    convert mul_le_mul_of_nonneg_left (logExchange_tangent (hx i) (hy i)) (ha i).le using 1
+    ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hh hb
+  exact hh.trans hb |> sub_nonpos.mp
+
+/-- The support is strict whenever a positive-weight coordinate differs. -/
+theorem logExchange_support_strict {a x y : Fin k → ℝ} (ha : ∀ i, 0 < a i)
+    (hx : x ∈ positiveLogDomain k) (hy : y ∈ positiveLogDomain k)
+    (hb : ∑ i, (a i / x i) * (y i - x i) ≤ 0) (hne : y ≠ x) :
+    logExchangeUtility a y < logExchangeUtility a x := by
+  obtain ⟨j, hj⟩ : ∃ j, y j ≠ x j := Function.ne_iff.mp hne
+  have hh : ∑ i, a i * (Real.log (y i) - Real.log (x i)) <
+      ∑ i, (a i / x i) * (y i - x i) := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      convert mul_le_mul_of_nonneg_left (logExchange_tangent (hx i) (hy i)) (ha i).le using 1
+      ring
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      convert mul_lt_mul_of_pos_left (logExchange_tangent_strict (hx j) (hy j) hj)
+        (ha j) using 1
+      ring
+  simp only [mul_sub, Finset.sum_sub_distrib] at hh hb
+  exact sub_neg.mp (hh.trans_le hb)
+
+/-- Raising any positive-weight good raises logarithmic utility. -/
+theorem logExchange_desirable {a : Fin k → ℝ} (ha : ∀ i, 0 < a i) (j : Fin k) :
+    StrictlyDesirableGood (positiveLogDomain k) (logExchangeUtility a) j := by
+  intro y hy t ht
+  refine ⟨?_, ?_⟩
+  · intro i
+    change 0 < y i + t * (Pi.single j (1 : ℝ) : Fin k → ℝ) i
+    exact add_pos_of_pos_of_nonneg (hy i)
+      (mul_nonneg ht.le (by by_cases hi : i = j <;> simp [hi]))
+  · apply Finset.sum_lt_sum
+    · intro i _
+      by_cases hi : i = j
+      · subst i
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]
+        exact mul_le_mul_of_nonneg_left
+          (Real.log_le_log (hy j) (le_add_of_nonneg_right ht.le)) (ha j).le
+      · simp [hi]
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]
+      exact mul_lt_mul_of_pos_left (Real.log_lt_log (hy j) (lt_add_of_pos_right _ ht)) (ha j)
+
+/-- The normalized expenditure-share bundle. -/
+noncomputable def logShareBundle (a p : Fin k → ℝ) (w : ℝ) : Fin k → ℝ :=
+  fun i => a i * w / p i
+
+/-- Positive weights, wealth and prices put the share bundle in the logarithmic domain. -/
+theorem logShareBundle_positive {a p : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w) :
+    logShareBundle a p w ∈ positiveLogDomain k :=
+  fun i => div_pos (mul_pos (ha i) hw) (hp i)
+
+/-- Each coordinate receives exactly its utility weight's share of wealth. -/
+theorem logShareBundle_value {a p : Fin k → ℝ} {w : ℝ} (hp : ∀ i, 0 < p i) (i : Fin k) :
+    p i * logShareBundle a p w i = a i * w := by
+  exact mul_div_cancel₀ _ (hp i).ne'
+
+/-- Weights summing to one make the share bundle exhaust wealth. -/
+theorem logShareBundle_budget {a p : Fin k → ℝ} {w : ℝ}
+    (hp : ∀ i, 0 < p i) (hs : ∑ i, a i = 1) : p ⬝ᵥ logShareBundle a p w = w := by
+  simp only [dotProduct, logShareBundle_value hp, ← Finset.sum_mul, hs, one_mul]
+
+/-- The gradient at the share bundle is price divided by wealth. -/
+theorem logShareBundle_gradient {a p : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w) (i : Fin k) :
+    a i / logShareBundle a p w i = p i / w := by
+  dsimp [logShareBundle]
+  field_simp [(ha i).ne', (hp i).ne', hw.ne']
+
+/-- Any affordable positive bundle lies below the share bundle's supporting hyperplane. -/
+theorem logShareBundle_support {a p y : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hb : p ⬝ᵥ y ≤ w) :
+    ∑ i, (a i / logShareBundle a p w i) * (y i - logShareBundle a p w i) ≤ 0 := by
+  simp only [logShareBundle_gradient ha hp hw]
+  have he : (∑ i, (p i / w) * (y i - logShareBundle a p w i)) =
+      (p ⬝ᵥ y - p ⬝ᵥ logShareBundle a p w) / w := by
+    simp only [dotProduct, ← Finset.sum_sub_distrib, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [he, logShareBundle_budget hp hs]
+  exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hb) hw.le
+
+/-- The share bundle maximizes utility over the complete positive budget. -/
+theorem logShareBundle_optimal {a p y : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hy : y ∈ positiveLogDomain k) (hb : p ⬝ᵥ y ≤ w) :
+    logExchangeUtility a y ≤ logExchangeUtility a (logShareBundle a p w) :=
+  logExchange_support ha (logShareBundle_positive ha hp hw) hy
+    (logShareBundle_support ha hp hw hs hb)
+
+/-- Every global optimizer is the explicit share bundle; no first-order condition is assumed. -/
+theorem logShareBundle_unique {a p x : Fin k → ℝ} {w : ℝ}
+    (ha : ∀ i, 0 < a i) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hs : ∑ i, a i = 1) (hx : x ∈ positiveLogDomain k) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y ∈ positiveLogDomain k, p ⬝ᵥ y ≤ w →
+      logExchangeUtility a y ≤ logExchangeUtility a x) : x = logShareBundle a p w := by
+  by_contra hn
+  have hstrict := logExchange_support_strict ha (logShareBundle_positive ha hp hw) hx
+    (logShareBundle_support ha hp hw hs hb) hn
+  exact not_lt_of_ge
+    (ho _ (logShareBundle_positive ha hp hw) (logShareBundle_budget hp hs).le) hstrict
+
+end Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The seven-contingency logarithmic exchange economy
+
+Kreps I, Problem 16.9(a), pp. 434–435. The exact states, probabilities and
+endowments give the displayed expenditure shares. The actual Chapter 14 economy
+has strictly positive consumption, since ordinary logarithms are defined there.
+Its equilibrium prices are derived to be positive and unique up to a common
+positive scale; consumption is unique. The source's uniqueness claim therefore
+requires a price normalization. No demand or clearing formula is assumed.
+
+For the existing EPPPE model on the nonnegative orthant, sevenOrdinalUtility
+provides the continuous product representation. Its log is exactly four times
+source expected utility at positive bundles; every boundary bundle has utility
+zero and every interior bundle has positive utility. Supporting inequalities cover
+all nonnegative feasible alternatives without using Mathlib's log(0) convention
+as economic utility. The positive-domain logarithmic theorem remains explicit.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-- The normalized expenditure shares from the four equiprobable log-utility paths. -/
+noncomputable def sevenShares : Fin 7 → ℝ :=
+  ![1 / 3, 1 / 6, 1 / 6, 1 / 12, 1 / 12, 1 / 12, 1 / 12]
+
+/-- The literal two consumers' seven contingent endowments in Problem 16.9. -/
+def sevenEndowment : Fin 2 → Fin 7 → ℝ :=
+  ![![1, 2, 6, 9, 9, 9, 9], ![1, 6, 2, 9, 9, 9, 9]]
+
+/-- The Walrasian prices normalized to one at the initial contingency. -/
+noncomputable def sevenPrices : Fin 7 → ℝ :=
+  ![1, 1 / 8, 1 / 8, 1 / 36, 1 / 36, 1 / 36, 1 / 36]
+
+/-- The unique Walrasian consumption vector for each consumer. -/
+def sevenConsumption : Fin 7 → ℝ := ![1, 4, 4, 9, 9, 9, 9]
+
+/-- One third of the book's expected log utility, used only on positive consumption. -/
+noncomputable def sevenUtility : (Fin 7 → ℝ) → ℝ := logExchangeUtility sevenShares
+
+/-- Every contingent good has strictly positive utility weight. -/
+theorem sevenShares_positive : ∀ i, 0 < sevenShares i := by
+  intro i
+  fin_cases i <;> norm_num [sevenShares]
+
+/-- The normalized expenditure shares sum to one. -/
+theorem sevenShares_total : ∑ i, sevenShares i = 1 := by
+  norm_num [sevenShares, Fin.sum_univ_succ]
+
+/-- Every endowment coordinate is strictly positive. -/
+theorem sevenEndowment_positive : ∀ h i, 0 < sevenEndowment h i := by
+  intro h i
+  fin_cases h <;> fin_cases i <;> norm_num [sevenEndowment]
+
+/-- Every normalized equilibrium price is strictly positive. -/
+theorem sevenPrices_positive : ∀ i, 0 < sevenPrices i := by
+  intro i
+  fin_cases i <;> norm_num [sevenPrices]
+
+/-- Every equilibrium consumption coordinate lies in the true logarithmic domain. -/
+theorem sevenConsumption_positive : ∀ i, 0 < sevenConsumption i := by
+  intro i
+  fin_cases i <;> norm_num [sevenConsumption]
+
+/-- The literal exchange economy in the existing Chapter 14 model, with the strictly positive
+domain required for ordinary logarithms. -/
+noncomputable def sevenEconomy : Economy (Fin 2) Empty 7 where
+  consumption := fun _ => positiveLogDomain 7
+  utility := fun _ => sevenUtility
+  endowment := sevenEndowment
+  endowment_mem := sevenEndowment_positive
+  production := fun f => nomatch f
+  production_nonempty := fun f => nomatch f
+  share := fun _ f => nomatch f
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- Each consumer has wealth three at the normalized equilibrium prices. -/
+theorem sevenWealth_formula (h : Fin 2) :
+    wealth sevenEconomy sevenPrices (fun f => nomatch f) h = 3 := by
+  fin_cases h <;> norm_num [wealth, sevenEconomy, sevenEndowment, sevenPrices,
+    dotProduct, Fin.sum_univ_succ]
+
+/-- The proposed allocation is exactly the existing expenditure-share demand. -/
+theorem sevenConsumption_share : sevenConsumption = logShareBundle sevenShares sevenPrices 3 := by
+  funext i
+  fin_cases i <;> norm_num [sevenConsumption, logShareBundle, sevenShares, sevenPrices]
+
+/-- Problem 16.9(a), p. 434: the proposed price/allocation pair is an actual Walrasian
+equilibrium. -/
+theorem problem_16_9a_existence :
+    WalrasianEquilibrium sevenEconomy sevenPrices (fun _ => sevenConsumption)
+      (fun f => nomatch f) := by
+  refine ⟨fun _ => sevenConsumption_positive, ?_, ?_, (fun f => nomatch f),
+    (fun f => nomatch f), ?_⟩
+  · intro h
+    rw [sevenWealth_formula, sevenConsumption_share,
+      logShareBundle_budget sevenPrices_positive sevenShares_total]
+  · intro h y hy hb
+    rw [sevenWealth_formula] at hb
+    change logExchangeUtility sevenShares y ≤ logExchangeUtility sevenShares sevenConsumption
+    rw [sevenConsumption_share]
+    exact logShareBundle_optimal sevenShares_positive sevenPrices_positive (by norm_num)
+      sevenShares_total hy hb
+  · intro i
+    fin_cases i <;> norm_num [sevenEconomy, sevenEndowment, sevenConsumption, Fin.sum_univ_two]
+
+/-- Positive weighted logarithms are locally insatiable on their true domain. -/
+theorem sevenUtility_lns : LocallyInsatiableOn (positiveLogDomain 7) sevenUtility := by
+  intro x hx ε hε
+  obtain ⟨hy, hu⟩ := logExchange_desirable sevenShares_positive 0 x hx (ε / 2) (half_pos hε)
+  refine ⟨_, hy, ?_, hu⟩
+  apply (dist_pi_lt_iff hε).mpr
+  intro i
+  by_cases hi : i = 0
+  · subst i
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one,
+      Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+    linarith
+  · simpa [hi] using hε
+
+/-- Strict desirability derives positive prices in every equilibrium, without assuming them. -/
+theorem seven_walras_prices_positive {p : Fin 7 → ℝ} {x : Fin 2 → Fin 7 → ℝ}
+    (he : WalrasianEquilibrium sevenEconomy p x (fun f => nomatch f)) : ∀ i, 0 < p i := by
+  intro i
+  exact proposition_14_5_part1 (h := 0) he (logExchange_desirable sevenShares_positive i)
+
+/-- Every equilibrium consumer chooses the existing unique logarithmic share bundle. -/
+theorem seven_walras_demand {p : Fin 7 → ℝ} {x : Fin 2 → Fin 7 → ℝ}
+    (he : WalrasianEquilibrium sevenEconomy p x (fun f => nomatch f)) (h : Fin 2) :
+    x h = logShareBundle sevenShares p (p ⬝ᵥ sevenEndowment h) := by
+  have hp := seven_walras_prices_positive he
+  have hw : 0 < p ⬝ᵥ sevenEndowment h :=
+    Finset.sum_pos (fun i _ => mul_pos (hp i) (sevenEndowment_positive h i)) Finset.univ_nonempty
+  apply logShareBundle_unique sevenShares_positive hp hw sevenShares_total (he.consumption_mem h)
+  · simpa [wealth, sevenEconomy] using he.budget h
+  · intro y hy hb
+    apply he.consumer_optimal h y hy
+    simpa [wealth, sevenEconomy] using hb
+
+/-- Exact clearing identifies each good's share of total wealth. -/
+theorem seven_walras_aggregate {p : Fin 7 → ℝ} {x : Fin 2 → Fin 7 → ℝ}
+    (he : WalrasianEquilibrium sevenEconomy p x (fun f => nomatch f)) (i : Fin 7) :
+    p i * (sevenEndowment 0 i + sevenEndowment 1 i) =
+      sevenShares i * (p ⬝ᵥ sevenEndowment 0 + p ⬝ᵥ sevenEndowment 1) := by
+  have hp := seven_walras_prices_positive he
+  have hc := positive_prices_exact_clearing he hp (fun _ => sevenUtility_lns) i
+  simp only [Fin.sum_univ_two, Fintype.sum_empty, add_zero, sevenEconomy] at hc
+  rw [← hc, mul_add, seven_walras_demand he 0, seven_walras_demand he 1,
+    logShareBundle_value hp, logShareBundle_value hp, mul_add]
+
+/-- The Walrasian allocation is unique and prices are unique up to their positive root
+normalization. -/
+theorem problem_16_9a_unique {p : Fin 7 → ℝ} {x : Fin 2 → Fin 7 → ℝ}
+    (he : WalrasianEquilibrium sevenEconomy p x (fun f => nomatch f)) :
+    p = p 0 • sevenPrices ∧ x = fun _ => sevenConsumption := by
+  have hp := seven_walras_prices_positive he
+  have hroot := seven_walras_aggregate he 0
+  norm_num [sevenEndowment, sevenShares] at hroot
+  have hprice : p = p 0 • sevenPrices := by
+    funext i
+    have hi := seven_walras_aggregate he i
+    fin_cases i <;> norm_num [sevenEndowment, sevenShares, sevenPrices] at hi ⊢ <;> linarith
+  refine ⟨hprice, ?_⟩
+  funext h i
+  rw [seven_walras_demand he h]
+  have hw : p ⬝ᵥ sevenEndowment h = 3 * p 0 := by
+    rw [hprice, smul_dotProduct]
+    fin_cases h <;> norm_num [dotProduct, sevenPrices, sevenEndowment, Fin.sum_univ_succ]
+    <;> ring
+  rw [show (logShareBundle sevenShares p (p ⬝ᵥ sevenEndowment h)) i =
+    sevenShares i * (p ⬝ᵥ sevenEndowment h) / p i from rfl, hw]
+  rw [show p i = p 0 * sevenPrices i from congrFun hprice i]
+  fin_cases i <;> norm_num [sevenShares, sevenPrices, sevenConsumption]
+  all_goals field_simp [(hp 0).ne'] <;> ring
+
+/-- Integer exponents obtained by multiplying the normalized log weights by twelve. -/
+def sevenPowers : Fin 7 → ℕ := ![4, 2, 2, 1, 1, 1, 1]
+
+/-- The continuous nonnegative-orthant ordinal extension: a product of positive integer powers. -/
+noncomputable def sevenOrdinalUtility (x : Fin 7 → ℝ) : ℝ := ∏ i, x i ^ sevenPowers i
+
+/-- Every factor has a positive integer exponent. -/
+theorem sevenPowers_positive (i : Fin 7) : 0 < sevenPowers i := by
+  fin_cases i <;> decide
+
+/-- The ordinal utility is strictly positive at every positive bundle. -/
+theorem sevenOrdinalUtility_positive {x : Fin 7 → ℝ} (hx : ∀ i, 0 < x i) :
+    0 < sevenOrdinalUtility x :=
+  Finset.prod_pos (fun i _ => pow_pos (hx i) _)
+
+/-- Any zero consumption coordinate gives the boundary utility zero. -/
+theorem sevenOrdinalUtility_zero {x : Fin 7 → ℝ} {i : Fin 7} (hx : x i = 0) :
+    sevenOrdinalUtility x = 0 := by
+  apply Finset.prod_eq_zero (Finset.mem_univ i)
+  simp [hx, (sevenPowers_positive i).ne']
+
+/-- On the positive domain, the logarithm of the ordinal utility is twelve times the normalized
+log utility. -/
+theorem sevenOrdinalUtility_log {x : Fin 7 → ℝ} (hx : ∀ i, 0 < x i) :
+    Real.log (sevenOrdinalUtility x) = 12 * sevenUtility x := by
+  rw [sevenOrdinalUtility, Real.log_prod (fun i _ => (pow_pos (hx i) _).ne')]
+  simp only [Real.log_pow, sevenUtility, logExchangeUtility, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  fin_cases i <;> norm_num [sevenPowers, sevenShares] <;> ring
+
+/-- The log supporting inequality proves global ordinal optimality including all nonnegative
+boundary alternatives. -/
+theorem sevenOrdinalUtility_support {x y : Fin 7 → ℝ}
+    (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 ≤ y i)
+    (hb : ∑ i, (sevenShares i / x i) * (y i - x i) ≤ 0) :
+    sevenOrdinalUtility y ≤ sevenOrdinalUtility x := by
+  by_cases hyp : ∀ i, 0 < y i
+  · apply (Real.log_le_log_iff (sevenOrdinalUtility_positive hyp)
+      (sevenOrdinalUtility_positive hx)).mp
+    rw [sevenOrdinalUtility_log hyp, sevenOrdinalUtility_log hx]
+    exact mul_le_mul_of_nonneg_left (logExchange_support sevenShares_positive hx hyp hb)
+      (by norm_num)
+  · push Not at hyp
+    obtain ⟨i, hi⟩ := hyp
+    rw [sevenOrdinalUtility_zero (le_antisymm hi (hy i))]
+    exact (sevenOrdinalUtility_positive hx).le
+
+/-- The literal equal-probability sum over the four three-date state paths is three times the
+normalized log utility. -/
+theorem seven_expected_utility (x : Fin 7 → ℝ) :
+    (Real.log (x 0) + Real.log (x 1) + Real.log (x 3)) / 4 +
+      (Real.log (x 0) + Real.log (x 1) + Real.log (x 4)) / 4 +
+      (Real.log (x 0) + Real.log (x 2) + Real.log (x 5)) / 4 +
+      (Real.log (x 0) + Real.log (x 2) + Real.log (x 6)) / 4 = 3 * sevenUtility x := by
+  simp [sevenUtility, logExchangeUtility, sevenShares, Fin.sum_univ_succ]
+  ring
+
+/-- The product and logarithmic utilities have exactly the same weak preferences on the
+positive domain, preserving the book's expected-utility comparisons. -/
+theorem sevenOrdinalUtility_order {x y : Fin 7 → ℝ}
+    (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 < y i) :
+    sevenOrdinalUtility x ≤ sevenOrdinalUtility y ↔ sevenUtility x ≤ sevenUtility y := by
+  rw [← Real.log_le_log_iff (sevenOrdinalUtility_positive hx) (sevenOrdinalUtility_positive hy),
+    sevenOrdinalUtility_log hx, sevenOrdinalUtility_log hy]
+  constructor <;> intro h <;> linarith
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal seven-node security market
+
+Kreps I, Problem 16.9(b–d), pp. 434–435. Node order is root, first and second
+date-one information cells, then states one through four at maturity. Both
+securities trade before maturity and have exactly the printed dividend vectors.
+All three quote systems satisfy the existing present-value identities and are
+economically viable. The first is complete. In the last, distinct positive
+pricing vectors prove incompleteness after the date-one quote rows coincide.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- The literal root, two date-one cells and four terminal states, indexed in that order. -/
+def sevenPredecessor : Fin 7 → Option (Fin 7) :=
+  ![none, some 0, some 0, some 1, some 1, some 2, some 2]
+
+/-- The exact three-date event tree in Problem 16.9, with acyclicity verified. -/
+def sevenTree : EventTree (Fin 7) where
+  root := 0
+  predecessor := sevenPredecessor
+  date := ![0, 1, 1, 2, 2, 2, 2]
+  root_predecessor := rfl
+  root_unique := by
+    intro n hn
+    fin_cases n <;> norm_num [sevenPredecessor] at *
+  earlier := by
+    intro n p hn
+    fin_cases n <;> fin_cases p <;> norm_num [sevenPredecessor] at *
+
+/-- Every contingency has exactly the printed path of predecessor information cells. -/
+theorem seven_ancestry (n : Fin 7) : ancestry sevenTree n =
+    (![ [0], [1, 0], [2, 0], [3, 1, 0], [4, 1, 0], [5, 2, 0], [6, 2, 0] ] :
+      Fin 7 → List (Fin 7)) n := by
+  fin_cases n <;> simp [ancestry, sevenTree, sevenPredecessor]
+
+/-- The two literal terminal payoff vectors (2,7,3,5) and (12,2,4,4). -/
+def sevenDividends : Fin 7 → Fin 2 → ℝ :=
+  ![![0, 0], ![0, 0], ![0, 0], ![2, 12], ![7, 2], ![3, 4], ![5, 4]]
+
+/-- Both financial securities trade at each of the three preterminal contingencies and pay only
+at maturity. -/
+def sevenMarket (q : Fin 7 → Fin 2 → ℝ) : Securities (Fin 7) (Fin 2) where
+  predecessor := sevenPredecessor
+  trades := fun n _ => n.val < 3
+  price := q
+  dividend := sevenDividends
+
+/-- The exact security quotes when all node state prices are one. -/
+def sevenQuotesB : Fin 7 → Fin 2 → ℝ :=
+  ![![17, 22], ![9, 14], ![8, 8], ![0, 0], ![0, 0], ![0, 0], ![0, 0]]
+
+/-- The exact quotes when only the first terminal state price is halved; both date-one quote
+rows coincide. -/
+def sevenQuotesD : Fin 7 → Fin 2 → ℝ :=
+  ![![16, 16], ![8, 8], ![8, 8], ![0, 0], ![0, 0], ![0, 0], ![0, 0]]
+
+/-- The real-dividend quotes at unit spot prices, using the all-at-once commodity prices as
+state prices. -/
+noncomputable def sevenQuotesC : Fin 7 → Fin 2 → ℝ :=
+  ![![17 / 36, 22 / 36], ![2, 28 / 9], ![16 / 9, 16 / 9],
+    ![0, 0], ![0, 0], ![0, 0], ![0, 0]]
+
+/-- The literal state-price vector specified in part (d). -/
+noncomputable def sevenStatePricesD : Fin 7 → ℝ := ![1, 1, 1, 1 / 2, 1, 1, 1]
+
+/-- The existing present-value theorem certifies state prices for the literal market. -/
+theorem seven_market_pricing (q : Fin 7 → Fin 2 → ℝ) (π : Fin 7 → ℝ)
+    (hp : ∀ n, 0 < π n)
+    (hquote : ∀ n s, n.val < 3 → q n s = presentValuePrice sevenTree (sevenMarket q) π n s) :
+    π ∈ PricingVectors (transferSpace (sevenMarket q)) :=
+  presentValue_pricing sevenTree (sevenMarket q) rfl hp hquote
+
+/-- The part-(b) quotes are priced by the all-ones vector. -/
+theorem seven_quotesB_pricing :
+    (fun _ => (1 : ℝ)) ∈ PricingVectors (transferSpace (sevenMarket sevenQuotesB)) := by
+  apply seven_market_pricing _ _ (fun _ => zero_lt_one)
+  intro n s hn
+  fin_cases n <;> fin_cases s <;>
+    norm_num [sevenQuotesB, presentValuePrice, futureDividendValue, sevenMarket,
+      sevenDividends, StrictDescendant, seven_ancestry, Fin.sum_univ_succ] at *
+
+/-- The real-dividend quotes are priced by the normalized contingent-commodity vector. -/
+theorem seven_quotesC_pricing :
+    sevenPrices ∈ PricingVectors (transferSpace (sevenMarket sevenQuotesC)) := by
+  apply seven_market_pricing _ _ sevenPrices_positive
+  intro n s hn
+  fin_cases n <;> fin_cases s <;>
+    norm_num [sevenQuotesC, sevenPrices, presentValuePrice, futureDividendValue, sevenMarket,
+      sevenDividends, StrictDescendant, seven_ancestry, Fin.sum_univ_succ] at *
+
+/-- The part-(d) quotes are priced by its prescribed half-weight terminal vector. -/
+theorem seven_quotesD_pricing :
+    sevenStatePricesD ∈ PricingVectors (transferSpace (sevenMarket sevenQuotesD)) := by
+  refine seven_market_pricing _ _ ?_ ?_
+  · intro n
+    fin_cases n <;> norm_num [sevenStatePricesD]
+  · intro n s hn
+    fin_cases n <;> fin_cases s <;>
+      norm_num [sevenQuotesD, sevenStatePricesD, presentValuePrice, futureDividendValue,
+        sevenMarket, sevenDividends, StrictDescendant, seven_ancestry, Fin.sum_univ_succ] at *
+
+/-- The two consumers' distinct positive supporting pricing vectors in the incomplete market. -/
+noncomputable def sevenPersonalPricesD : Fin 2 → Fin 7 → ℝ :=
+  ![![1, 5 / 4, 3 / 4, 5 / 8, 5 / 4, 3 / 4, 3 / 4],
+    ![1, 3 / 4, 5 / 4, 3 / 8, 3 / 4, 5 / 4, 5 / 4]]
+
+/-- Each consumer's supporting vector annihilates every legitimate transfer at the same security
+quotes. -/
+theorem seven_personalD_pricing (h : Fin 2) :
+    sevenPersonalPricesD h ∈ PricingVectors (transferSpace (sevenMarket sevenQuotesD)) := by
+  refine seven_market_pricing _ _ ?_ ?_
+  · intro n
+    fin_cases h <;> fin_cases n <;> norm_num [sevenPersonalPricesD]
+  · intro n s hn
+    fin_cases h <;> fin_cases n <;> fin_cases s <;>
+      norm_num [sevenQuotesD, sevenPersonalPricesD, presentValuePrice, futureDividendValue,
+        sevenMarket, sevenDividends, StrictDescendant, seven_ancestry, Fin.sum_univ_succ] at *
+
+/-- Two nonproportional positive pricing vectors prove that part (d) has incomplete markets. -/
+theorem seven_quotesD_incomplete :
+    Module.finrank ℝ (transferSpace (sevenMarket sevenQuotesD)) ≠ Fintype.card (Fin 7) - 1 := by
+  intro hd
+  have he := complete_pricing_proportional (seven_personalD_pricing 0) (seven_personalD_pricing 1)
+    hd 0
+  have hn := congrFun he 1
+  norm_num [sevenPersonalPricesD] at hn
+
+/-- The literal tree, trading dates and dividend vectors satisfy Assumption 16.5. -/
+theorem seven_market_bookSecurities (q : Fin 7 → Fin 2 → ℝ) :
+    BookSecurities sevenTree (sevenMarket q) := by
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    fin_cases n <;> fin_cases s <;> norm_num [sevenMarket, sevenDividends]
+  · intro n s hn
+    refine ⟨if n = 0 then 1 else if n = 1 then 3 else 5, ?_⟩
+    fin_cases n <;>
+      norm_num [sevenMarket, StrictDescendant, seven_ancestry] at *
+  · intro n s hn
+    have hne : n ≠ 0 := by
+      rintro rfl
+      fin_cases s <;> norm_num [sevenMarket, sevenDividends] at hn
+    exact ⟨0, ⟨root_mem_ancestry sevenTree n, Ne.symm hne⟩, by norm_num [sevenMarket]⟩
+
+/-- The six pricing equations force all state prices to be proportional, proving actual
+transfer-space completeness in part (b). -/
+theorem seven_quotesB_complete :
+    Module.finrank ℝ (transferSpace (sevenMarket sevenQuotesB)) = Fintype.card (Fin 7) - 1 := by
+  apply complete_of_pricing_proportional seven_quotesB_pricing 0
+  intro σ hσ
+  have hform (n : Fin 7) (s : Fin 2) (hn : n.val < 3) :
+      σ n * sevenQuotesB n s = futureDividendValue sevenTree (sevenMarket sevenQuotesB) σ n s := by
+    have hh := lemma_16_11a_formula sevenTree (sevenMarket sevenQuotesB) rfl hσ (s := s) hn
+    change sevenQuotesB n s =
+      futureDividendValue sevenTree (sevenMarket sevenQuotesB) σ n s / σ n at hh
+    simpa only [mul_comm] using (eq_div_iff (hσ.1 n).ne').mp hh
+  have h00 := hform 0 0 (by decide)
+  have h01 := hform 0 1 (by decide)
+  have h10 := hform 1 0 (by decide)
+  have h11 := hform 1 1 (by decide)
+  have h20 := hform 2 0 (by decide)
+  have h21 := hform 2 1 (by decide)
+  norm_num [sevenQuotesB, futureDividendValue, sevenMarket, sevenDividends,
+    StrictDescendant, seven_ancestry, Fin.sum_univ_succ] at h00 h01 h10 h11 h20 h21
+  funext n
+  change σ n = (σ 0 / 1) * 1
+  simp only [div_one, mul_one]
+  fin_cases n <;> norm_num <;> linarith only [h00, h01, h10, h11, h20, h21]
+
+/-- All three quoted markets are economically viable under the chapter's original definition. -/
+theorem seven_all_markets_viable :
+    Viable (sevenMarket sevenQuotesB) ∧ Viable (sevenMarket sevenQuotesC) ∧
+      Viable (sevenMarket sevenQuotesD) :=
+  ⟨viable_of_pricing seven_quotesB_pricing, viable_of_pricing seven_quotesC_pricing,
+    viable_of_pricing seven_quotesD_pricing⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Exact financial and real-dividend equilibria for Problem 16.9
+
+Kreps I, pp. 434–435. Parts (b), (c) and (d) have full certificates in the
+existing EPPPE and RealEPPPE definitions. Every portfolio, contingency budget,
+consumer optimum and market-clearing identity is proved. The two financial
+systems have the source's prescribed state prices; part (c) values real dividends
+at unit spot prices through the existing realDividendMarket bridge.
+
+The incomplete-market case (d) uses distinct positive supporting pricing vectors
+for the two consumers, not a complete-market allocation theorem. Its explicit
+allocation differs from the unique Walrasian allocation. Optimality is global,
+using the log supporting inequality and zero value of every legitimate transfer.
+The ordinal utility representation covers the nonnegative boundary and the final
+bridge proves optimality for the book's expected-log preferences on their true
+positive domain. No fictitious economic interpretation of log(0) is used.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Positive pricing vectors and exact marginal-value identities prove global consumer
+optimality and full EPPPE from explicit clearing portfolios. -/
+theorem seven_epppe_certificate (q : Fin 7 → Fin 2 → ℝ) (r : Fin 7 → ℝ)
+    (x : Fin 2 → Fin 7 → ℝ) (y : Fin 2 → Fin 7 → Fin 2 → ℝ)
+    (σ : Fin 2 → Fin 7 → ℝ) (hr : ∀ n, 0 ≤ r n) (hx : ∀ h n, 0 < x h n)
+    (hy : ∀ h, Legitimate (sevenMarket q) (y h))
+    (hb : ∀ h n, r n * x h n = r n * sevenEndowment h n + transfer (sevenMarket q) (y h) n)
+    (hσ : ∀ h, σ h ∈ PricingVectors (transferSpace (sevenMarket q)))
+    (hg : ∀ h n, sevenShares n / x h n = σ h n * r n / 3)
+    (hc : ∀ n, ∑ h, x h n = ∑ h, sevenEndowment h n)
+    (hs : ∀ n s, ∑ h, y h n s = 0) :
+    EPPPE (sevenMarket q) (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) (fun n _ => r n) (fun h n _ => x h n) y := by
+  refine ⟨fun n _ => hr n, ?_, ?_, ?_, hs⟩
+  · intro h
+    refine ⟨hy h, fun n _ => (hx h n).le, ?_⟩
+    intro n
+    simpa [dotProduct] using (hb h n).le
+  · intro h z v hv
+    apply sevenOrdinalUtility_support (hx h) (fun n => hv.2.1 n ())
+    have hval : ∑ n, σ h n * (r n * (z n () - x h n)) ≤ 0 := by
+      calc
+        _ ≤ ∑ n, σ h n * (transfer (sevenMarket q) v n - transfer (sevenMarket q) (y h) n) := by
+          apply Finset.sum_le_sum
+          intro n _
+          apply mul_le_mul_of_nonneg_left _ ((hσ h).1 n).le
+          have hz := hv.2.2 n
+          simp only [dotProduct, Fintype.sum_unique] at hz
+          rw [mul_sub]
+          linarith [hb h n]
+        _ = 0 := by
+          simp only [mul_sub, Finset.sum_sub_distrib]
+          change σ h ⬝ᵥ transfer (sevenMarket q) v - σ h ⬝ᵥ transfer (sevenMarket q) (y h) = 0
+          rw [(hσ h).2 _ ((mem_transferSpace _ _).mpr ⟨v, hv.1, rfl⟩),
+            (hσ h).2 _ ((mem_transferSpace _ _).mpr ⟨y h, hy h, rfl⟩), sub_self]
+    have he : (∑ n, (sevenShares n / x h n) * (z n () - x h n)) =
+        (∑ n, σ h n * (r n * (z n () - x h n))) / 3 := by
+      rw [Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro n _
+      rw [hg]
+      ring
+    rw [he]
+    exact div_nonpos_of_nonpos_of_nonneg hval (by norm_num)
+  · intro n _
+    exact (hc n).le
+
+/-- The exact root portfolios financing the Walrasian allocation in part (b), closed at date
+one. -/
+noncomputable def sevenHoldingsB : Fin 2 → Fin 7 → Fin 2 → ℝ :=
+  fun h n s => if h = 0 then if n = 0 then (![-11 / 80, 17 / 160] : Fin 2 → ℝ) s else 0
+    else if n = 0 then (![11 / 80, -17 / 160] : Fin 2 → ℝ) s else 0
+
+/-- The real-dividend portfolios, scaled to unit commodity spot prices. -/
+noncomputable def sevenHoldingsC : Fin 2 → Fin 7 → Fin 2 → ℝ :=
+  fun h n s => 36 * sevenHoldingsB h n s
+
+/-- Exact spot prices for the incomplete-market equilibrium in part (d). -/
+noncomputable def sevenSpotsD : Fin 7 → ℝ :=
+  ![1, 2 / 15, 2 / 15, 8 / 135, 4 / 135, 4 / 135, 4 / 135]
+
+/-- The explicit different consumption allocation for the two consumers in part (d). -/
+noncomputable def sevenConsumptionD : Fin 2 → Fin 7 → ℝ :=
+  ![![1, 3, 5, 27 / 4, 27 / 4, 45 / 4, 45 / 4],
+    ![1, 5, 3, 45 / 4, 45 / 4, 27 / 4, 27 / 4]]
+
+/-- The clearing portfolios in part (d): no root trade, date-one positions carried through
+maturity. -/
+noncomputable def sevenHoldingsD : Fin 2 → Fin 7 → Fin 2 → ℝ :=
+  fun h n s =>
+    (if h = 0 then 1 else -1) *
+      (![![0, 0], ![-1 / 150, -1 / 100], ![0, 1 / 60], ![-1 / 150, -1 / 100],
+        ![-1 / 150, -1 / 100], ![0, 1 / 60], ![0, 1 / 60]] : Fin 7 → Fin 2 → ℝ) n s
+
+/-- Problem 16.9(b), pp. 434–435: a full financial EPPPE at all-ones state prices, with explicit
+trading plans. -/
+theorem problem_16_9b :
+    EPPPE (sevenMarket sevenQuotesB) (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) (fun n _ => sevenPrices n)
+      (fun _ n _ => sevenConsumption n) sevenHoldingsB := by
+  apply seven_epppe_certificate sevenQuotesB sevenPrices (fun _ => sevenConsumption)
+    sevenHoldingsB (fun _ _ => 1)
+  · exact fun n => (sevenPrices_positive n).le
+  · exact fun _ => sevenConsumption_positive
+  · intro h n s hn
+    fin_cases h <;> fin_cases n <;> fin_cases s <;>
+      norm_num [sevenMarket, sevenHoldingsB, inherited, sevenPredecessor] at *
+  · intro h n
+    fin_cases h <;> fin_cases n <;>
+      norm_num [transfer, inherited, sevenMarket, sevenQuotesB, sevenHoldingsB,
+        sevenPredecessor, sevenDividends, sevenPrices, sevenConsumption, sevenEndowment,
+        Fin.sum_univ_two]
+  · exact fun _ => seven_quotesB_pricing
+  · intro h n
+    fin_cases n <;> norm_num [sevenShares, sevenPrices, sevenConsumption]
+  · intro n
+    fin_cases n <;> norm_num [sevenEndowment, sevenConsumption, Fin.sum_univ_two]
+  · intro n s
+    fin_cases n <;> fin_cases s <;> norm_num [sevenHoldingsB, Fin.sum_univ_two]
+
+/-- The unit-spot financial budget certificate used for the real-dividend equilibrium. -/
+theorem seven_real_financial_equilibrium :
+    EPPPE (sevenMarket sevenQuotesC) (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) (fun _ _ => 1)
+      (fun _ n _ => sevenConsumption n) sevenHoldingsC := by
+  apply seven_epppe_certificate sevenQuotesC (fun _ => 1) (fun _ => sevenConsumption)
+    sevenHoldingsC (fun _ => sevenPrices)
+  · exact fun _ => zero_le_one
+  · exact fun _ => sevenConsumption_positive
+  · intro h n s hn
+    fin_cases h <;> fin_cases n <;> fin_cases s <;>
+      norm_num [sevenMarket, sevenHoldingsC, sevenHoldingsB, inherited, sevenPredecessor] at *
+  · intro h n
+    fin_cases h <;> fin_cases n <;>
+      norm_num [transfer, inherited, sevenMarket, sevenQuotesC, sevenHoldingsC, sevenHoldingsB,
+        sevenPredecessor, sevenDividends, sevenConsumption, sevenEndowment, Fin.sum_univ_two]
+  · exact fun _ => seven_quotesC_pricing
+  · intro h n
+    fin_cases n <;> norm_num [sevenShares, sevenPrices, sevenConsumption]
+  · intro n
+    fin_cases n <;> norm_num [sevenEndowment, sevenConsumption, Fin.sum_univ_two]
+  · intro n s
+    fin_cases n <;> fin_cases s <;> norm_num [sevenHoldingsC, sevenHoldingsB, Fin.sum_univ_two]
+
+/-- Problem 16.9(d), p. 435: the specified state-price vector has an explicit incomplete-market
+EPPPE with a different allocation. -/
+theorem problem_16_9d :
+    EPPPE (sevenMarket sevenQuotesD) (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) (fun n _ => sevenSpotsD n)
+      (fun h n _ => sevenConsumptionD h n) sevenHoldingsD := by
+  apply seven_epppe_certificate sevenQuotesD sevenSpotsD sevenConsumptionD
+    sevenHoldingsD sevenPersonalPricesD
+  · intro n
+    fin_cases n <;> norm_num [sevenSpotsD]
+  · intro h n
+    fin_cases h <;> fin_cases n <;> norm_num [sevenConsumptionD]
+  · intro h n s hn
+    fin_cases h <;> fin_cases n <;> fin_cases s <;>
+      norm_num [sevenMarket, sevenHoldingsD, inherited, sevenPredecessor] at *
+  · intro h n
+    fin_cases h <;> fin_cases n <;>
+      norm_num [transfer, inherited, sevenMarket, sevenQuotesD, sevenHoldingsD,
+        sevenPredecessor, sevenDividends, sevenSpotsD, sevenConsumptionD, sevenEndowment,
+        Fin.sum_univ_two]
+  · exact seven_personalD_pricing
+  · intro h n
+    fin_cases h <;> fin_cases n <;>
+      norm_num [sevenShares, sevenPersonalPricesD, sevenSpotsD, sevenConsumptionD]
+  · intro n
+    fin_cases n <;> norm_num [sevenEndowment, sevenConsumptionD, Fin.sum_univ_two]
+  · intro n s
+    fin_cases n <;> fin_cases s <;> norm_num [sevenHoldingsD, Fin.sum_univ_two]
+
+/-- Problem 16.9(c), p. 435: the Walrasian allocation is an equilibrium for real dividends in
+the existing RealEPPPE model. -/
+theorem problem_16_9c :
+    RealEPPPE (sevenMarket sevenQuotesC) ()
+      (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) (fun _ _ => 1)
+      (fun _ n _ => sevenConsumption n) sevenHoldingsC :=
+  (realEPPPE_iff _ _ _ _ _ _ _).mpr ⟨fun _ => rfl, seven_real_financial_equilibrium⟩
+
+/-- The incomplete-market equilibrium allocation differs from the unique Walrasian allocation. -/
+theorem seven_different_allocation : sevenConsumptionD 0 ≠ sevenConsumption := by
+  intro he
+  have h := congrFun he 1
+  norm_num [sevenConsumptionD, sevenConsumption] at h
+
+/-- The full-orthant EPPPE certificate also maximizes the book's expected-log preferences over
+every strictly positive feasible alternative. -/
+theorem seven_epppe_log_optimal {S : Type*} [Fintype S] (A : Securities (Fin 7) S)
+    {r : Fin 7 → Unit → ℝ} {x : Fin 2 → Fin 7 → Unit → ℝ}
+    {y : Fin 2 → Fin 7 → S → ℝ}
+    (he : EPPPE A (fun _ z => sevenOrdinalUtility (fun n => z n ()))
+      (fun h n _ => sevenEndowment h n) r x y)
+    (hx : ∀ h n, 0 < x h n ()) (h : Fin 2) (z : Fin 7 → Unit → ℝ) (v : Fin 7 → S → ℝ)
+    (hz : FeasiblePlan A r (fun n _ => sevenEndowment h n) z v)
+    (hzp : ∀ n, 0 < z n ()) :
+    sevenUtility (fun n => z n ()) ≤ sevenUtility (fun n => x h n ()) :=
+  (sevenOrdinalUtility_order hzp (hx h)).mp (he.optimal h z v hz)
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -9627,3 +10438,77 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.productive_profit_price_systems
 #print axioms Kreps.TimeAndUncertainty.productive_financed_values
 #print axioms Kreps.TimeAndUncertainty.problem_16_16
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.positiveLogDomain
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchangeUtility
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_tangent_strict
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_support_strict
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logExchange_desirable
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_positive
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_value
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_budget
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_gradient
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_support
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_optimal
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.logShareBundle_unique
+#print axioms Kreps.TimeAndUncertainty.sevenShares
+#print axioms Kreps.TimeAndUncertainty.sevenEndowment
+#print axioms Kreps.TimeAndUncertainty.sevenPrices
+#print axioms Kreps.TimeAndUncertainty.sevenConsumption
+#print axioms Kreps.TimeAndUncertainty.sevenUtility
+#print axioms Kreps.TimeAndUncertainty.sevenShares_positive
+#print axioms Kreps.TimeAndUncertainty.sevenShares_total
+#print axioms Kreps.TimeAndUncertainty.sevenEndowment_positive
+#print axioms Kreps.TimeAndUncertainty.sevenPrices_positive
+#print axioms Kreps.TimeAndUncertainty.sevenConsumption_positive
+#print axioms Kreps.TimeAndUncertainty.sevenEconomy
+#print axioms Kreps.TimeAndUncertainty.sevenWealth_formula
+#print axioms Kreps.TimeAndUncertainty.sevenConsumption_share
+#print axioms Kreps.TimeAndUncertainty.problem_16_9a_existence
+#print axioms Kreps.TimeAndUncertainty.sevenUtility_lns
+#print axioms Kreps.TimeAndUncertainty.seven_walras_prices_positive
+#print axioms Kreps.TimeAndUncertainty.seven_walras_demand
+#print axioms Kreps.TimeAndUncertainty.seven_walras_aggregate
+#print axioms Kreps.TimeAndUncertainty.problem_16_9a_unique
+#print axioms Kreps.TimeAndUncertainty.sevenPowers
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility
+#print axioms Kreps.TimeAndUncertainty.sevenPowers_positive
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility_positive
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility_zero
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility_log
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility_support
+#print axioms Kreps.TimeAndUncertainty.seven_expected_utility
+#print axioms Kreps.TimeAndUncertainty.sevenOrdinalUtility_order
+#print axioms Kreps.TimeAndUncertainty.sevenPredecessor
+#print axioms Kreps.TimeAndUncertainty.sevenTree
+#print axioms Kreps.TimeAndUncertainty.seven_ancestry
+#print axioms Kreps.TimeAndUncertainty.sevenDividends
+#print axioms Kreps.TimeAndUncertainty.sevenMarket
+#print axioms Kreps.TimeAndUncertainty.sevenQuotesB
+#print axioms Kreps.TimeAndUncertainty.sevenQuotesD
+#print axioms Kreps.TimeAndUncertainty.sevenQuotesC
+#print axioms Kreps.TimeAndUncertainty.sevenStatePricesD
+#print axioms Kreps.TimeAndUncertainty.seven_market_pricing
+#print axioms Kreps.TimeAndUncertainty.seven_quotesB_pricing
+#print axioms Kreps.TimeAndUncertainty.seven_quotesC_pricing
+#print axioms Kreps.TimeAndUncertainty.seven_quotesD_pricing
+#print axioms Kreps.TimeAndUncertainty.sevenPersonalPricesD
+#print axioms Kreps.TimeAndUncertainty.seven_personalD_pricing
+#print axioms Kreps.TimeAndUncertainty.seven_quotesD_incomplete
+#print axioms Kreps.TimeAndUncertainty.seven_market_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.seven_quotesB_complete
+#print axioms Kreps.TimeAndUncertainty.seven_all_markets_viable
+#print axioms Kreps.TimeAndUncertainty.seven_epppe_certificate
+#print axioms Kreps.TimeAndUncertainty.sevenHoldingsB
+#print axioms Kreps.TimeAndUncertainty.sevenHoldingsC
+#print axioms Kreps.TimeAndUncertainty.sevenSpotsD
+#print axioms Kreps.TimeAndUncertainty.sevenConsumptionD
+#print axioms Kreps.TimeAndUncertainty.sevenHoldingsD
+#print axioms Kreps.TimeAndUncertainty.problem_16_9b
+#print axioms Kreps.TimeAndUncertainty.seven_real_financial_equilibrium
+#print axioms Kreps.TimeAndUncertainty.problem_16_9d
+#print axioms Kreps.TimeAndUncertainty.problem_16_9c
+#print axioms Kreps.TimeAndUncertainty.seven_different_allocation
+#print axioms Kreps.TimeAndUncertainty.seven_epppe_log_optimal
