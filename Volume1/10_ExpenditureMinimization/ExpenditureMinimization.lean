@@ -57,6 +57,8 @@ import ExpenditureMinimization.Normality
 
 import ExpenditureMinimization.ClosedHullCounterexamples
 
+import ExpenditureMinimization.HullUtility
+
 /-!
 # Chapter 10 expenditure minimization and its prerequisites
 

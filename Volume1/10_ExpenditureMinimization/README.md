@@ -1,8 +1,8 @@
 # The Expenditure-Minimization Problem
 
 This independent package develops Chapter 10 of Kreps I, pp. 233–257. Work is in progress.
-The checkpoint has 584 theorems and 794 audited declarations across 49 modules.
-Of these, 63 theorems are new Chapter 10 results and 521 are attributed prerequisites.
+The checkpoint has 593 theorems and 805 audited declarations across 50 modules.
+Of these, 72 theorems are new Chapter 10 results and 521 are attributed prerequisites.
 The full build, fresh compilation, axiom audit and all 14 verifier tests passed on
 2026-12-03. The [source map](docs/source-map.md) lists implemented statements and remaining obligations.
 
@@ -31,6 +31,7 @@ Chapters 2–3 and 5. All copied material is compiled and audited in this packag
 | `MonotonicityConvention` | 1 | Jackson's monotonicity equivalence from Chapter 2 |
 | `Normality` | 3 | Equivalence of normal and Hicks-normal goods, including zero income |
 | `ClosedHullCounterexamples` | 8 | Explicit closed sets with nonclosed convex or comprehensive convex hulls |
+| `HullUtility` | 9 | Finite-valued hull utility, monotonicity, quasiconcavity and lower semicontinuity |
 | `ClassicalDemand/` | 236 | Attributed prerequisite modules |
 | `ConsumerChoice/` | 111 | Attributed prerequisite modules |
 | `ConsumerDemand/` | 60 | Attributed prerequisite modules |

@@ -1,12 +1,12 @@
 # Cross-chapter consistency
 
-Chapters 1–13 form a mathematical dependency chain while remaining independent Lake
+Chapters 1–16 form a mathematical dependency chain while remaining independent Lake
 projects, following the DynamicProgramming structure. Later chapters contain attributed
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 253 complete-copy checks, 47 compatibility theorems and
-joint fresh compilation of thirteen libraries. All 7,991 named declarations passed
+The 2026-12-03 audit passed 261 complete-copy checks, 52 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 8,578 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -30,10 +30,18 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Chapter 10 → Chapter 11 | The actual nonconvex expenditure theorem provides the derivative used in classical demand theory. |
 | Chapters 10–11 → Chapter 12 | Expenditure duality proves both surplus variation identities using the same indirect utility, including zero income. |
 | Chapter 9 → Chapter 13 | Industry profit aggregation and simultaneous attainment apply directly to the original firm profit and supply definitions. |
-| Environment and proof policy | All thirteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
+| Chapter 14 → Chapter 15 | An explicit transport between the independent economy structures applies the actual first welfare theorem to a Chapter 14 equilibrium. |
+| Chapter 8 → Chapter 15 | Pareto efficiency uses the same all-weak/some-strict convention. |
+| Demand → equilibrium → contingent consumption | The Euclidean and ambient local-insatiability conventions are proved equivalent; contingent bundle values equal the finite product-space dot product. |
+| Environment and proof policy | All sixteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
 
-Chapters 7–13 are partial developments. Their source maps record the remaining source
+Chapters 7–16 are partial developments. Their source maps record the remaining source
 coverage. Their inclusion here checks the implemented interfaces and copied foundations.
+
+Five additional fixed-point proof files from the pinned external LeanEconomics repository
+have separately verified original/adapted hashes and normalized proof bodies, documented
+in Chapter 14's provenance ledger. They are included in the fresh declaration audit but
+not counted among the 261 in-repository copies.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in
@@ -50,7 +58,7 @@ only in the results that require it, such as local insatiability.
 
 ## Reproduce
 
-First fetch the union of the thirteen chapters' external Mathlib imports in the
+First fetch the union of the sixteen chapters' external Mathlib imports in the
 `Volume1/04_RevealedPreference` dependency environment, as the CI workflow does. Then run
 from the repository root:
 

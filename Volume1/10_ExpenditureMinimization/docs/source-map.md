@@ -1,7 +1,7 @@
 # Chapter 10 source map
 
 The chapter is in progress. Entries marked pending identify obligations to complete
-before reporting the chapter as fully formalized. The checkpoint passed a full build, fresh compilation and all 794 declaration axiom
+before reporting the chapter as fully formalized. The checkpoint passed a full build, fresh compilation and all 805 declaration axiom
 checks on 2026-12-03. All 14 verifier regression tests passed. Supporting copies retain
 their source citations and are listed separately in the module inventory.
 
@@ -19,7 +19,7 @@ their source citations and are listed separately in the module inventory.
 | 10.9, pp. 241–242 | Comprehensive convex hull of a closed nonnegative set is closed | Pending |
 | 10.10, p. 242 | Comprehensive convex upper contours characterize monotone quasiconcave utility | `proposition_10_10` in `ComprehensiveHull.lean`, verified |
 | 10.11–10.12, pp. 242–244 | Expenditure equivalence exactly characterizes comprehensive convex hulls | Forward hull-to-expenditure implication in `Recovery.lean`, including empty contours with extended-real expenditure; converse pending |
-| 10.13, pp. 245–247 | Continuous monotone quasiconcave expenditure-equivalent utility, attainment and local insatiability | Pending |
+| 10.13, pp. 245–247 | Continuous monotone quasiconcave expenditure-equivalent utility, attainment and local insatiability | `HullUtility.lean` proves finiteness via Carathéodory and a compact-box maximum, monotonicity, quasiconcavity and lower semicontinuity. Attainment, upper semicontinuity, exact contour identity and local insatiability remain pending |
 | 10.14, pp. 247–248 | Recover upper contours and utility from all strictly positive prices | `Recovery.lean` proves recovery and uniqueness for continuous monotone quasiconcave utility. Construction and regularity of the general equivalent utility remain pending with 10.13 |
 | 10.15, pp. 249–250 | Candidate expenditure generates nested closed convex comprehensive contour sets and attained costs | `CandidateExpenditure.lean`, all stated conclusions verified with the price-section assumptions explicit |
 | 10.16, pp. 250–251 | Recovered utility is finite, upper semicontinuous, quasiconcave, monotone and locally insatiable | Pending |

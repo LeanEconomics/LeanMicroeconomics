@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T11:53:27.675536+00:00",
-  "theorems": 584,
+  "checked_at_utc": "2026-12-03T12:05:39.024034+00:00",
+  "theorems": 593,
   "module_theorems": {
     "ExpenditureMinimization/ConsumerDemand/Prerequisites.lean": 1,
     "ExpenditureMinimization/ConsumerDemand/BudgetSets.lean": 13,
@@ -50,9 +50,10 @@
     "ExpenditureMinimization/Recovery.lean": 7,
     "ExpenditureMinimization/MonotonicityConvention.lean": 1,
     "ExpenditureMinimization/Normality.lean": 3,
-    "ExpenditureMinimization/ClosedHullCounterexamples.lean": 8
+    "ExpenditureMinimization/ClosedHullCounterexamples.lean": 8,
+    "ExpenditureMinimization/HullUtility.lean": 9
   },
-  "audited_declarations": 794,
+  "audited_declarations": 805,
   "declarations": [
     {
       "name": "Kreps.ExpenditureMinimization.ConsumerDemand.Complete",
@@ -4023,6 +4024,61 @@
       "name": "Kreps.ExpenditureMinimization.problem_10_2",
       "kind": "theorem",
       "module": "ExpenditureMinimization/ClosedHullCounterexamples.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.comprehensiveConvexHull_bounded_witness",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.HullUtilityValues",
+      "kind": "def",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.hullUtilityValues_nonempty",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.hullUtilityValues_bddAbove",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.HullUtility",
+      "kind": "def",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.utility_le_hullUtility",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.hullUtility_monotone",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.comprehensiveConvexHull_mono",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.hullUtility_quasiconcave",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.finite_scale_down",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ExpenditureMinimization.hullUtility_lowerSemicontinuous",
+      "kind": "theorem",
+      "module": "ExpenditureMinimization/HullUtility.lean"
     }
   ],
   "full_build": "passed",
@@ -7810,6 +7866,61 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.comprehensiveConvexHull_bounded_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.HullUtilityValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.hullUtilityValues_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.hullUtilityValues_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.HullUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.utility_le_hullUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.hullUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.comprehensiveConvexHull_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.hullUtility_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.finite_scale_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ExpenditureMinimization.hullUtility_lowerSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -7862,15 +7973,16 @@
     "ExpenditureMinimization/MonotonicityConvention.lean": "b2c5882247d1ff495ab58ee630e3837966f32e42e9cc8945491d3eaef3ee84d7",
     "ExpenditureMinimization/Normality.lean": "8e8ac3a6a7f65ee51b2121f9525ecf1a31ce5f79eb3488e334afa822d81a46b5",
     "ExpenditureMinimization/ClosedHullCounterexamples.lean": "5e251420cea9e8fd2046682680dec5c25ca71484d9a4db68d86ae89133d49241",
-    "ExpenditureMinimization.lean": "a3004cc68a95983dd5e6b22e2638cc6944c37a2c46ab4bbc77aa04b3bfd8a554",
+    "ExpenditureMinimization/HullUtility.lean": "c93cea19668b4fbdf9ea3611eae45d7fa4949ec8e9bf391e9968c5d71540fb9a",
+    "ExpenditureMinimization.lean": "f10c2c64c7bb87612cb9615873d4a39fa81719294b96365b0b47dbfefd9cc874",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "da71f454fabbad77bafa52459ea94d07ffa33071ecef9b07a900d3336e75ebb8",
     "lake-manifest.json": "e8a7dd900707c7d970435ece19deccfa513eed5975676b7f0ff23eec079ea714",
-    "proof-manifest.json": "d4a75dee9e749dfb326c71ac7f54dc38b1182b12a9eb922f0961125559d7390c",
+    "proof-manifest.json": "76341484c4e97c54c42fafecc67411fe6a901cfeecfb817973aa7488f6b2bd74",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "72cff27ed4b8920776c7dc46e79bed3cb9d3cf27db3ad66a06cb58dee5088d23",
+  "fresh_audit_sha256": "a2999f9430711ae8df18545bbd6ba6b1525c2a2a772f9f7dbf89dbb4f06c07d8",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Partial Chapter 10. Basic minimization, demand continuity, nonconvex Shephard lemma, comprehensive hull formulas, regular-contour recovery, candidate-contour geometry, duality and Problems10.1,10.2,10.5,10.7,10.8. General construction/recovery results and remaining examples/exercises are pending as detailed in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 10, pp.233\u2013257."

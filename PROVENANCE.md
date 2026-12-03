@@ -126,6 +126,20 @@ between the independently defined chapter interfaces. The chapter source maps di
 audited partial results from complete source coverage; copied theorem counts do not count
 as newly formalized Kreps results.
 
+Chapter 14 additionally copies five fixed-point proof modules from LeanEconomics at
+`04deccaf63f7e95d0d23c50fed44c7ea69f57e5a`. The local declarations are freshly compiled
+and axiom-audited alongside the chapter. Its
+[fixed-point provenance ledger](Volume1/14_GeneralEquilibrium/docs/fixed-point-provenance.json)
+records immutable raw-source URLs, original and adapted SHA256 hashes, and the focused
+import adaptations. Integration independently checked all five original Git blobs and
+the equality of proof bodies after removing imports and normalizing namespaces.
+These external files are separate from the root inventory of in-repository full copies.
+
+For concurrent integration, a detached worktree freezes the published chapter snapshots
+and the completed new packages. It permits ongoing chapter work without changing the
+sources under a joint audit. Verification records refer to the exact source hashes
+published in the resulting commit, rather than uncommitted continuation work.
+
 ## Authorship, licenses and review
 
 The original formalization and supporting documentation are developed with OpenAI Codex,

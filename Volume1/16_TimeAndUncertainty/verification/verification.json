@@ -1,0 +1,1217 @@
+{
+  "checked_at_utc": "2026-12-03T12:04:53.804345+00:00",
+  "theorems": 55,
+  "module_theorems": {
+    "TimeAndUncertainty/FinancialMarkets.lean": 7,
+    "TimeAndUncertainty/Information.lean": 5,
+    "TimeAndUncertainty/StatePrices.lean": 6,
+    "TimeAndUncertainty/CompleteMarkets.lean": 8,
+    "TimeAndUncertainty/PricingCone.lean": 5,
+    "TimeAndUncertainty/ConstrainedWelfare.lean": 3,
+    "TimeAndUncertainty/DynamicEconomy.lean": 2,
+    "TimeAndUncertainty/Viability.lean": 8,
+    "TimeAndUncertainty/EquilibriumConsequences.lean": 4,
+    "TimeAndUncertainty/BudgetSlack.lean": 7
+  },
+  "audited_declarations": 119,
+  "declarations": [
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities.predecessor",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities.trades",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities.price",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Securities.dividend",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.inherited",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Legitimate",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.legitimate_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.legitimate_add",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.legitimate_smul",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.tradingSpace",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.transfer",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.transferLinear",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.transferSpace",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.mem_transferSpace",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_8a",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.NoArbitrage",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.PricingVectors",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.noArbitrage_of_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_cone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancialMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure.information",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure.initial",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure.terminal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.InformationStructure.refines",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Contingency",
+      "kind": "abbrev",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestor",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestor_mk",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestor_trans",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.initial_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminalEquiv",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.contingency_dates_distinct",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ancestor_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Information.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unitSimplex",
+      "kind": "def",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unitSimplex_convex",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unitSimplex_compact",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.single_mem_unitSimplex",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.linear_eq_dot",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_exists_of_noArbitrage",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_8b_noArbitrage",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/StatePrices.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.dotLinear",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.dotLinear_surjective",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_kernel_dimension",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.complete_mem_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_9a",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.arrowTransfer",
+      "kind": "def",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.arrowTransfer_root",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_10_necessary",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.arrowTransfer_spans",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_10_sufficient",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/CompleteMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.dotAnnihilator",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_shift",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_span_eq",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.dotAnnihilatorEquiv",
+      "kind": "def",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_8c_dimension",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_8c_membership",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricing_dimension_one_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/PricingCone.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.netTradeSet",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedLNS",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedLNS_iff_le",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.NonnegativePrice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.budget",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.weak_improvement_nonnegative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_15",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.NonnegativeBundle",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ContingencyInsatiable",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FeasiblePlan",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.spot_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.goods_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.EPPPE.securities_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.epppe_noArbitrage",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.feasiblePlan_iff_consolidated",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DynamicEconomy.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.BundleLNS",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.bundleLNS_iff_le",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.RegularConsumers",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.Viable",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricingUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricingUtility_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricingUtility_monotone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricingUtility_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.pricingUtility_contingency",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.viable_of_pricing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.noArbitrage_of_viable",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_8b",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Viability.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.contingentValue",
+      "kind": "def",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.price_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.consumption_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.budget",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.WalrasianExchange.clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.contingentValue_sub",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_9b",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.lemma_16_10",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheat_price_normalization",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/EquilibriumConsequences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackSecurities",
+      "kind": "def",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackEndowment",
+      "kind": "def",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackUtility_regular",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackUtility_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slackUtility_contingency",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slack_regularConsumers",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.slack_epppe",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_4_counterexample",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ContingencyLNS",
+      "kind": "def",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_4_budget_binds",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/BudgetSlack.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Kreps.TimeAndUncertainty.Securities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Securities.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Securities.predecessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Securities.trades": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Securities.price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Securities.dividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.inherited": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Legitimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.legitimate_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.legitimate_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.legitimate_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.tradingSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.transferLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.transferSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.mem_transferSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_8a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.NoArbitrage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.PricingVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.noArbitrage_of_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure.mk": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure.information": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure.initial": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure.terminal": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.InformationStructure.refines": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.Contingency": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.ancestor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestor_mk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ancestor_trans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.initial_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminalEquiv": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.contingency_dates_distinct": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.ancestor_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unitSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unitSimplex_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unitSimplex_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.single_mem_unitSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.linear_eq_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_exists_of_noArbitrage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_8b_noArbitrage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.dotLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.dotLinear_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_kernel_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.complete_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_9a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.arrowTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.arrowTransfer_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_10_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.arrowTransfer_spans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_10_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.dotAnnihilator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_span_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.dotAnnihilatorEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_8c_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_8c_membership": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricing_dimension_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.netTradeSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedLNS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedLNS_iff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.NonnegativePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedEquilibrium.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.weak_improvement_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.NonnegativeBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ContingencyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FeasiblePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.spot_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.goods_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.EPPPE.securities_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.epppe_noArbitrage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.feasiblePlan_iff_consolidated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.BundleLNS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.bundleLNS_iff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.RegularConsumers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.Viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricingUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricingUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricingUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricingUtility_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.pricingUtility_contingency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.viable_of_pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.noArbitrage_of_viable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_8b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.contingentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.price_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.consumption_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.WalrasianExchange.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.contingentValue_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_9b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.lemma_16_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheat_price_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackSecurities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackUtility_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackUtility_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slackUtility_contingency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slack_regularConsumers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.slack_epppe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_4_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ContingencyLNS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_4_budget_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TimeAndUncertainty/FinancialMarkets.lean": "65809be3cc26b424f274321cd009062462d999fa405407919d44ceafa78a669d",
+    "TimeAndUncertainty/Information.lean": "8ada90dc38b01b615575b20fab93967e767eb2c8ac13fcf50d34569e6dfe261a",
+    "TimeAndUncertainty/StatePrices.lean": "1e6b9ed6b71390d1a223d6ade5f78a20f12e499d7c26f03c5c98953c4e84ae92",
+    "TimeAndUncertainty/CompleteMarkets.lean": "c07aa7b0fe683c15fa033cd87e8b34b6600618ee5628c22eae7c89ce62e8c998",
+    "TimeAndUncertainty/PricingCone.lean": "c08863d110091825c82aa661d3c0e63c850285ea24b827a1f5b50517a0e671e9",
+    "TimeAndUncertainty/ConstrainedWelfare.lean": "830b66a12fe415c507975357c310e2031677117cd86191c0ca6d38ed5fbe6d24",
+    "TimeAndUncertainty/DynamicEconomy.lean": "5636e62f1176979fec046ee9fc3c40316a942921899037f589fd1b7ec1809a09",
+    "TimeAndUncertainty/Viability.lean": "fd4e27dacde0e4423af3ee1cc3544e01835a6440ef7dc6305017a42125eca577",
+    "TimeAndUncertainty/EquilibriumConsequences.lean": "38c5b7ff4524cbff0f367a1b9a84f07fcefbc7d91eb679daee290b27b0121286",
+    "TimeAndUncertainty/BudgetSlack.lean": "12f584a68ecdb5c91afe7fd6a038e8da296d49e8f6270533822aed7ae7341a2a",
+    "TimeAndUncertainty.lean": "c76cf76142e9082834444581d9d18d40fa68ddc89e6a541c133a2d7537725735",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
+    "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
+    "proof-manifest.json": "ce0881a42eec2dfdda68dab36809cd3550cf35d5d9c9cbdab599549ab59e4ca4",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "478f92ec8ae82ac2f79cff3c35667717e102919d27be830d4ee25e93dddb261e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Partial Chapter 16 checkpoint: refining information partitions, Definitions 16.6\u201316.7, full Proposition 16.8, Proposition 16.9, Lemma 16.10, Definition 16.14 and Proposition 16.15, Problem 16.4 and the exchange part of Problem 16.13. Full remaining source inventory is in docs/source-map.md.",
+  "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
+}

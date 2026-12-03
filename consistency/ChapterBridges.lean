@@ -16,6 +16,9 @@ import ExpenditureMinimization
 import ClassicDemandTheory
 import ProducerConsumerSurplus
 import Aggregation
+import GeneralEquilibrium
+import EfficiencyAndCore
+import TimeAndUncertainty
 
 /-!
 # Compatibility of the independent chapter libraries
@@ -420,5 +423,70 @@ theorem aggregate_profit_from_firm_profit {k n : ℕ}
     CompetitiveFirms.profitFn (Aggregation.Production.aggSet Y) p =
       ∑ j, CompetitiveFirms.profitFn (Y j) p :=
   Aggregation.proposition_13_1_a hne p
+
+/-- Transport the Chapter 14 economy into Chapter 15's independent local copy. -/
+def welfareEconomy {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+    (E : GeneralEquilibrium.Economy H F k) :
+    EfficiencyAndCore.GeneralEquilibrium.Economy H F k :=
+  ⟨E.consumption, E.utility, E.endowment, E.endowment_mem, E.production,
+    E.production_nonempty, E.share, E.share_nonneg, E.share_sum⟩
+
+/-- The actual equilibrium from Chapter 14 satisfies Chapter 15's first welfare theorem. -/
+theorem equilibrium_implies_welfare {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+    {E : GeneralEquilibrium.Economy H F k} {p x z}
+    (he : GeneralEquilibrium.WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, GeneralEquilibrium.LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    EfficiencyAndCore.ParetoEfficient (welfareEconomy E) x :=
+  EfficiencyAndCore.proposition_15_2
+    ⟨he.consumption_mem, he.budget, he.consumer_optimal, he.production_mem,
+      he.firm_optimal, he.clearing⟩ hp hu
+
+/-- Demand theory's Euclidean local-insatiability hypothesis supplies the equilibrium one. -/
+theorem demand_insatiability_supplies_equilibrium {k : ℕ}
+    {X : Set (Fin k → ℝ)} {u : (Fin k → ℝ) → ℝ}
+    (hu : ExpenditureMinimization.ClassicalDemand.LocallyNonsatiated X
+      (ExpenditureMinimization.ClassicalDemand.utilityPref u)) :
+    GeneralEquilibrium.LocallyInsatiableOn X u :=
+  EfficiencyAndCore.locallyInsatiable_of_demand hu
+
+/-- Chapter 15 uses the same weak-Pareto efficiency convention as Chapter 8. -/
+theorem welfare_efficiency_agrees_social_choice {H F : Type*} [Fintype H] [Fintype F]
+    {k : ℕ} (E : EfficiencyAndCore.GeneralEquilibrium.Economy H F k) (x : H → Fin k → ℝ) :
+    EfficiencyAndCore.ParetoEfficient E x ↔
+      SocialChoiceEfficiency.ParetoEfficient
+        (fun h y z => E.utility h (z h) ≤ E.utility h (y h))
+        {y | EfficiencyAndCore.GeneralEquilibrium.SociallyFeasible E y} x := by
+  constructor
+  · intro hx
+    refine ⟨hx.1, fun y hy hd => hx.2 y hy ⟨hd.1, ?_⟩⟩
+    obtain ⟨h, hh⟩ := hd.2
+    exact ⟨h, lt_of_not_ge hh.2⟩
+  · intro hx
+    refine ⟨hx.1, fun y hy hd => hx.2 y hy ⟨hd.1, ?_⟩⟩
+    obtain ⟨h, hh⟩ := hd.2
+    exact ⟨h, hh.le, not_le_of_gt hh⟩
+
+/-- Contingent consumption has the original Chapter 2 local-insatiability convention. -/
+theorem contingent_insatiability_agrees {N K : Type*} [Fintype N] [Fintype K]
+    (u : (N → K → ℝ) → ℝ) :
+    TimeAndUncertainty.BundleLNS u ↔
+      PreferenceProperties.LocallyInsatiable
+        (PreferenceProperties.UtilityPref
+          (fun x : {x : N → K → ℝ // TimeAndUncertainty.NonnegativeBundle x} => u x.val)) := by
+  rw [TimeAndUncertainty.bundleLNS_iff_le]
+  constructor
+  · intro h x ε hε
+    obtain ⟨y, hy, hd, hu⟩ := h x.val x.property ε hε
+    exact ⟨⟨y, hy⟩, hd, hu.le, not_le_of_gt hu⟩
+  · intro h x hx ε hε
+    obtain ⟨y, hd, hu⟩ := h ⟨x, hx⟩ ε hε
+    exact ⟨y.val, y.property, hd, lt_of_not_ge hu.2⟩
+
+/-- Contingent values are the same dot product on the date-state/commodity product space. -/
+theorem contingent_value_agrees_dot {N K : Type*} [Fintype N] [Fintype K]
+    (p x : N → K → ℝ) :
+    TimeAndUncertainty.contingentValue p x =
+      (fun a : N × K => p a.1 a.2) ⬝ᵥ (fun a : N × K => x a.1 a.2) := by
+  simp only [TimeAndUncertainty.contingentValue, dotProduct, Fintype.sum_prod_type]
 
 end Kreps.Compatibility

@@ -46,10 +46,10 @@ representations, the stochastic-dominance constructions and the optional stopped
 gamble. The six-chapter verification includes 48 full-copy checks and 36 compatibility
 theorems.
 
-On 2026-12-03, parallel work began on Chapters 7–16. Chapters 7–13 now have audited
+On 2026-12-03, parallel work began on Chapters 7–16. Chapters 7–16 now have audited
 partial checkpoints. Their source maps list all open results, examples and exercises.
-The thirteen-chapter joint audit passed 253 copy checks, 47 compatibility theorems and
-7,991 declaration checks. This extends the verified interfaces while the chapter
+The sixteen-chapter joint audit passed 261 copy checks, 52 compatibility theorems and
+8,578 declaration checks. This extends the verified interfaces while the chapter
 agents continue closing their source inventories.
 
 ---

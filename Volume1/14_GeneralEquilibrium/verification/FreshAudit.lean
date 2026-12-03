@@ -1,0 +1,2294 @@
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.LinearAlgebra.Matrix.Polynomial
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Tactic
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Convex.TotallyBounded
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Order.FixedPoints
+import Mathlib.Order.CompleteLatticeIntervals
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Convex.Quasiconvex
+set_option autoImplicit false
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# There is no C¹ retraction of the closed ball onto its boundary sphere
+
+Foundation for the Brouwer fixed-point theorem of SLP §17.3 (Theorem 17.3, p. 517), which the
+book quotes without proof. Mathlib has no Brouwer theorem; this module proves the analytic core of
+the argument of Milnor in the form given by C. A. Rogers, *A less strange version of Milnor's proof
+of Brouwer's fixed-point theorem*, Amer. Math. Monthly 87 (1980).
+
+`E` is a finite-dimensional real normed space and `B` its closed unit ball.
+
+* `exists_polynomial_det_id_add_smul`: `s ↦ det (id + s • A)` is a polynomial of degree at most
+  `dim E`.
+* `integral_eq_of_polynomial_of_eq_on_Ioc`: if `φ x s` is a polynomial in `s` of bounded degree
+  and `∫ φ x s dμ(x) = c` for all `s ∈ (0, δ]`, then `∫ φ x r dμ(x) = c` for every `r`
+  (Lagrange interpolation).
+* `no_C1_retraction` (Rogers' lemma): there is no map `g`, C¹ on an open neighbourhood of `B`,
+  with `‖g x‖ = 1` on `B` and `g x = x` on the unit sphere.
+
+Proof of `no_C1_retraction`. Put `f_t x = x + t (g x − x)` and `V(t) = ∫_{B°} det D f_t`.
+For small `t > 0`, `f_t` is injective on the open ball `B°` (since `g − id` is Lipschitz there),
+`det D f_t > 0`, and `f_t(B°) = B°`: the image lies in `B°`, is open (inverse function theorem),
+and is relatively closed in `B°` because `f_t` fixes the sphere. By the change of variables formula
+`V(t) = vol(B°)`. `V` is a polynomial, so `V(1) = vol(B°) > 0`; but `D f_1 = D g` is singular on
+`B°` (otherwise `g` would map a neighbourhood onto a neighbourhood of a point of the sphere), so
+`V(1) = 0`.
+-/
+
+namespace Kreps.GeneralEquilibrium.FixedPoint
+
+open Polynomial MeasureTheory Metric Set Filter Topology Module
+
+/-- For a continuous linear endomorphism `A` of a finite-dimensional real normed space `E`, the
+function `s ↦ det (id + s • A)` is a polynomial of degree at most `dim E`. -/
+theorem exists_polynomial_det_id_add_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (A : E →L[ℝ] E) :
+    ∃ p : ℝ[X], p.natDegree ≤ finrank ℝ E ∧
+      ∀ s : ℝ, p.eval s = (ContinuousLinearMap.id ℝ E + s • A).det := by
+  let b := Module.finBasis ℝ E
+  let M := LinearMap.toMatrix b b (A : E →ₗ[ℝ] E)
+  refine ⟨Matrix.det ((X : ℝ[X]) • M.map C +
+    (1 : Matrix (Fin (finrank ℝ E)) (Fin (finrank ℝ E)) ℝ).map C), ?_, fun s => ?_⟩
+  · simpa using natDegree_det_X_add_C_le M 1
+  · rw [← coe_evalRingHom, RingHom.map_det, ContinuousLinearMap.det, ← LinearMap.det_toMatrix b]
+    congr 1
+    ext i j
+    by_cases hij : i = j <;> simp [M, hij] <;> ring
+
+/-- Lagrange interpolation under the integral. Let `φ x s` be, for every `x`, a polynomial in `s`
+of degree at most `N`, integrable in `x` for every `s`. If `∫ φ x s dμ(x) = c` for all
+`s ∈ (0, δ]`, then `∫ φ x r dμ(x) = c` for every `r`. -/
+theorem integral_eq_of_polynomial_of_eq_on_Ioc {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {φ : X → ℝ → ℝ} {N : ℕ} (hpoly : ∀ x, ∃ p : ℝ[X], p.natDegree ≤ N ∧ ∀ s, p.eval s = φ x s)
+    (hint : ∀ s, Integrable (fun x => φ x s) μ) {δ c : ℝ} (hδ : 0 < δ)
+    (hc : ∀ s ∈ Ioc 0 δ, ∫ x, φ x s ∂μ = c) (r : ℝ) : ∫ x, φ x r ∂μ = c := by
+  let v : ℕ → ℝ := fun j => δ / (j + 1)
+  let S : Finset ℕ := Finset.range (N + 1)
+  have hinj : Set.InjOn v S := by
+    intro i _ j _ h
+    have hi : (0 : ℝ) < i + 1 := by positivity
+    have hj : (0 : ℝ) < j + 1 := by positivity
+    simp only [v] at h
+    rw [div_eq_div_iff hi.ne' hj.ne'] at h
+    have : (j : ℝ) + 1 = i + 1 := mul_left_cancel₀ hδ.ne' h
+    exact_mod_cast (by linarith : (i : ℝ) = j)
+  have hv : ∀ j, v j ∈ Ioc 0 δ := by
+    intro j
+    have hj : (1 : ℝ) ≤ j + 1 := by have := j.cast_nonneg (α := ℝ); linarith
+    exact ⟨by positivity, div_le_self hδ.le hj⟩
+  have key : ∀ x, φ x r = ∑ j ∈ S, φ x (v j) * (Lagrange.basis S v j).eval r := by
+    intro x
+    obtain ⟨p, hpN, hp⟩ := hpoly x
+    have hdeg : p.degree < S.card := by
+      refine (degree_le_natDegree).trans_lt ?_
+      simp only [S, Finset.card_range]
+      exact_mod_cast Nat.lt_succ_of_le hpN
+    rw [← hp r]
+    conv_lhs => rw [Lagrange.eq_interpolate hinj hdeg]
+    simp [Lagrange.interpolate_apply, eval_finsetSum, hp]
+  calc ∫ x, φ x r ∂μ = ∫ x, ∑ j ∈ S, φ x (v j) * (Lagrange.basis S v j).eval r ∂μ := by
+        simp_rw [← key]
+    _ = ∑ j ∈ S, (∫ x, φ x (v j) ∂μ) * (Lagrange.basis S v j).eval r := by
+        rw [integral_finsetSum _ fun j _ => (hint (v j)).mul_const _]
+        exact Finset.sum_congr rfl fun j _ => integral_mul_const _ _
+    _ = c * (∑ j ∈ S, Lagrange.basis S v j).eval r := by
+        simp [hc _ (hv _), eval_finsetSum, Finset.mul_sum]
+    _ = c := by
+        rw [Lagrange.sum_basis hinj ⟨0, by simp [S]⟩]
+        simp
+
+/-- A linear map `id + s • A` with `s ‖A‖ < 1` is injective, hence (in finite dimensions) has
+nonzero determinant and full range. -/
+theorem isUnit_id_add_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {A : E →L[ℝ] E} {s : ℝ} (hs : 0 ≤ s) (hA : s * ‖A‖ < 1) :
+    IsUnit ((ContinuousLinearMap.id ℝ E + s • A : E →L[ℝ] E) : E →ₗ[ℝ] E) := by
+  rw [LinearMap.isUnit_iff_ker_eq_bot, LinearMap.ker_eq_bot']
+  intro v hv
+  have hv' : v = -(s • A v) := by
+    rw [eq_neg_iff_add_eq_zero]
+    simpa using hv
+  have h1 : ‖v‖ ≤ s * ‖A‖ * ‖v‖ := by
+    calc ‖v‖ = ‖-(s • A v)‖ := by rw [← hv']
+      _ = s * ‖A v‖ := by rw [norm_neg, norm_smul, Real.norm_of_nonneg hs]
+      _ ≤ s * (‖A‖ * ‖v‖) := mul_le_mul_of_nonneg_left (A.le_opNorm v) hs
+      _ = s * ‖A‖ * ‖v‖ := by ring
+  have h2 : ‖v‖ ≤ 0 := by nlinarith [norm_nonneg v]
+  exact norm_le_zero_iff.1 h2
+
+/-- **Rogers' lemma** (no C¹ retraction of the ball onto the sphere). Let `E` be a
+finite-dimensional real normed space. There is no map `g : E → E` that is C¹ on an open set
+`U ⊇ closedBall 0 1`, takes values of norm `1` on the closed unit ball, and fixes every point of
+the unit sphere. -/
+theorem no_C1_retraction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {g : E → E} {U : Set E} (hU : IsOpen U)
+    (hBU : closedBall (0 : E) 1 ⊆ U) (hg : ContDiffOn ℝ 1 g U)
+    (hsph : ∀ x ∈ closedBall (0 : E) 1, ‖g x‖ = 1) (hid : ∀ x : E, ‖x‖ = 1 → g x = x) :
+    False := by
+  let _ : MeasurableSpace E := borel E
+  have _ : BorelSpace E := ⟨rfl⟩
+  set μ : Measure E := Measure.addHaar
+  set B := closedBall (0 : E) 1 with hB
+  set Bo := ball (0 : E) 1 with hBo
+  have hBoB : Bo ⊆ B := ball_subset_closedBall
+  set g' := fderiv ℝ g
+  have hstrict : ∀ x ∈ U, HasStrictFDerivAt g (g' x) x := fun x hx =>
+    (hg.contDiffAt (hU.mem_nhds hx)).hasStrictFDerivAt one_ne_zero
+  have hg'c : ContinuousOn g' U := hg.continuousOn_fderiv_of_isOpen hU le_rfl
+  set A : E → E →L[ℝ] E := fun x => g' x - ContinuousLinearMap.id ℝ E with hAdef
+  have hAc : ContinuousOn A U := hg'c.sub continuousOn_const
+  obtain ⟨L, hL⟩ := (isCompact_closedBall (0 : E) 1).exists_bound_of_continuousOn (hAc.mono hBU)
+  have hL0 : 0 ≤ L := (norm_nonneg _).trans (hL 0 (mem_closedBall_self zero_le_one))
+  -- `g − id` is `L`-Lipschitz on the open ball
+  have hlip : ∀ x ∈ Bo, ∀ y ∈ Bo, ‖(g y - y) - (g x - x)‖ ≤ L * ‖y - x‖ := by
+    intro x hx y hy
+    refine (convex_ball (0 : E) 1).norm_image_sub_le_of_norm_hasFDerivWithin_le
+      (f := fun z => g z - z) (f' := A) (fun z hz => ?_) (fun z hz => hL z (hBoB hz)) hx hy
+    exact ((hstrict z (hBU (hBoB hz))).hasFDerivAt.sub (hasFDerivAt_id z)).hasFDerivWithinAt
+  have hgc : ContinuousOn g B := hg.continuousOn.mono hBU
+  set δ : ℝ := 1 / (L + 2) with hδ
+  have hδ0 : 0 < δ := by positivity
+  -- the volume integral of the Jacobian of `x ↦ x + t (g x − x)`
+  have hc : ∀ t ∈ Ioc 0 δ, ∫ x in Bo, (ContinuousLinearMap.id ℝ E + t • A x).det ∂μ
+      = μ.real Bo := by
+    rintro t ⟨ht0, htδ⟩
+    have htL : t * L < 1 := by
+      calc t * L ≤ δ * L := mul_le_mul_of_nonneg_right htδ hL0
+        _ < 1 := by rw [hδ, div_mul_eq_mul_div, one_mul, div_lt_one (by linarith)]; linarith
+    have ht1 : t < 1 := by
+      calc t ≤ δ := htδ
+        _ < 1 := by rw [hδ, div_lt_one (by linarith)]; linarith
+    set F : E → E := fun x => x + t • (g x - x) with hFdef
+    have hF' : ∀ x ∈ U, HasStrictFDerivAt F (ContinuousLinearMap.id ℝ E + t • A x) x :=
+      fun x hx => (hasStrictFDerivAt_id x).add
+        (((hstrict x hx).sub (hasStrictFDerivAt_id x)).const_smul t)
+    have hunit : ∀ x ∈ B, ∀ s ∈ Icc 0 t,
+        IsUnit ((ContinuousLinearMap.id ℝ E + s • A x : E →L[ℝ] E) : E →ₗ[ℝ] E) := by
+      rintro x hx s ⟨hs0, hst⟩
+      refine isUnit_id_add_smul hs0 ?_
+      calc s * ‖A x‖ ≤ t * L := mul_le_mul hst (hL x hx) (norm_nonneg _) ht0.le
+        _ < 1 := htL
+    have hdetpos : ∀ x ∈ B, 0 < (ContinuousLinearMap.id ℝ E + t • A x).det := by
+      intro x hx
+      by_contra hneg
+      rw [not_lt] at hneg
+      set φ : ℝ → ℝ := fun s => (ContinuousLinearMap.id ℝ E + s • A x).det
+      have hφc : ContinuousOn φ (Icc 0 t) :=
+        (ContinuousLinearMap.continuous_det.comp
+          (continuous_const.add (continuous_id.smul continuous_const))).continuousOn
+      have hφ0 : φ 0 = 1 := by
+        simp only [φ, zero_smul, add_zero, ContinuousLinearMap.det, ContinuousLinearMap.coe_id]
+        exact LinearMap.det_id
+      obtain ⟨s, hs, hs0⟩ := intermediate_value_Icc' ht0.le hφc
+        ⟨hneg, by rw [hφ0]; exact zero_le_one⟩
+      exact ((LinearMap.isUnit_iff_isUnit_det _).1 (hunit x hx s hs)).ne_zero hs0
+    have hFB : ∀ x ∈ Bo, F x ∈ Bo := by
+      intro x hx
+      rw [hBo, mem_ball_zero_iff] at hx ⊢
+      have hFx : F x = (1 - t) • x + t • g x := by
+        simp only [hFdef, smul_sub, sub_smul, one_smul]
+        abel
+      rw [hFx]
+      calc ‖(1 - t) • x + t • g x‖ ≤ ‖(1 - t) • x‖ + ‖t • g x‖ := norm_add_le _ _
+        _ = (1 - t) * ‖x‖ + t * ‖g x‖ := by
+          rw [norm_smul, norm_smul, Real.norm_of_nonneg (by linarith),
+            Real.norm_of_nonneg ht0.le]
+        _ < 1 := by
+          rw [hsph x (hBoB (mem_ball_zero_iff.2 hx))]
+          nlinarith
+    have hFS : ∀ x ∈ B, x ∉ Bo → F x = x := by
+      intro x hx hxo
+      have hx1 : ‖x‖ = 1 := le_antisymm (mem_closedBall_zero_iff.1 hx)
+        (not_lt.1 fun h => hxo (mem_ball_zero_iff.2 h))
+      simp [hFdef, hid x hx1]
+    have hFcont : ContinuousOn F B := continuousOn_id.add (continuousOn_const.smul (hgc.sub
+      continuousOn_id))
+    have hopen : IsOpen (F '' Bo) := by
+      rw [isOpen_iff_mem_nhds]
+      rintro _ ⟨x, hx, rfl⟩
+      have hsurj : (ContinuousLinearMap.id ℝ E + t • A x).range = ⊤ :=
+        (LinearMap.isUnit_iff_range_eq_top _).1 (hunit x (hBoB hx) t ⟨ht0.le, le_rfl⟩)
+      rw [← (hF' x (hBU (hBoB hx))).map_nhds_eq_of_surj hsurj]
+      exact image_mem_map (isOpen_ball.mem_nhds hx)
+    have hcpt : IsCompact (F '' B) := (isCompact_closedBall (0 : E) 1).image_of_continuousOn hFcont
+    have himage : F '' Bo = Bo := by
+      refine Subset.antisymm (image_subset_iff.2 hFB) ?_
+      refine (convex_ball (0 : E) 1).isPreconnected.subset_left_of_subset_union hopen
+        hcpt.isClosed.isOpen_compl
+        (Set.disjoint_compl_right_iff_subset.2 (image_mono hBoB)) ?_ ?_
+      · intro y hy
+        by_cases h : y ∈ F '' B
+        · left
+          obtain ⟨x, hxB, rfl⟩ := h
+          by_cases hxo : x ∈ Bo
+          · exact ⟨x, hxo, rfl⟩
+          · rw [hFS x hxB hxo] at hy
+            exact absurd hy hxo
+        · exact Or.inr h
+      · exact ⟨F 0, hFB 0 (mem_ball_self one_pos), 0, mem_ball_self one_pos, rfl⟩
+    have hinjF : InjOn F Bo := by
+      intro x hx y hy hxy
+      have h1 := hlip y hy x hx
+      have h2 : x - y = t • ((g y - y) - (g x - x)) := by
+        simp only [hFdef] at hxy
+        rw [smul_sub]
+        linear_combination (norm := module) hxy
+      have h3 : ‖x - y‖ ≤ t * L * ‖x - y‖ := by
+        calc ‖x - y‖ = t * ‖(g y - y) - (g x - x)‖ := by
+              rw [h2, norm_smul, Real.norm_of_nonneg ht0.le]
+          _ ≤ t * (L * ‖x - y‖) :=
+            mul_le_mul_of_nonneg_left (by rw [norm_sub_rev]; exact h1) ht0.le
+          _ = t * L * ‖x - y‖ := by ring
+      have h4 : ‖x - y‖ ≤ 0 := by nlinarith [norm_nonneg (x - y)]
+      exact sub_eq_zero.1 (norm_le_zero_iff.1 h4)
+    have hcov := integral_image_eq_integral_abs_det_fderiv_smul μ measurableSet_ball
+      (fun x hx => (hF' x (hBU (hBoB hx))).hasFDerivAt.hasFDerivWithinAt) hinjF
+      (fun _ => (1 : ℝ))
+    rw [himage] at hcov
+    simp only [smul_eq_mul, mul_one, setIntegral_const, smul_eq_mul, mul_one] at hcov
+    rw [hcov]
+    refine setIntegral_congr_fun measurableSet_ball fun x hx => ?_
+    exact (abs_of_pos (hdetpos x (hBoB hx))).symm
+  have hint : ∀ s : ℝ,
+      Integrable (fun x => (ContinuousLinearMap.id ℝ E + s • A x).det) (μ.restrict Bo) := by
+    intro s
+    refine IntegrableOn.mono_set ?_ hBoB
+    exact (ContinuousLinearMap.continuous_det.comp_continuousOn
+      (continuousOn_const.add ((hAc.mono hBU).const_smul s))).integrableOn_compact
+      (isCompact_closedBall 0 1)
+  have h1 := integral_eq_of_polynomial_of_eq_on_Ioc (μ := μ.restrict Bo)
+    (fun x => exists_polynomial_det_id_add_smul (A x)) hint hδ0 hc 1
+  have hzero : ∀ x ∈ Bo, (ContinuousLinearMap.id ℝ E + (1 : ℝ) • A x).det = 0 := by
+    intro x hx
+    have hxU : x ∈ U := hBU (hBoB hx)
+    have hA1 : ContinuousLinearMap.id ℝ E + (1 : ℝ) • A x = g' x := by
+      simp [hAdef]
+    rw [hA1]
+    by_contra hdet
+    have hsurj : (g' x).range = ⊤ :=
+      (LinearMap.isUnit_iff_range_eq_top _).1
+        ((LinearMap.isUnit_iff_isUnit_det _).2 (Ne.isUnit hdet))
+    have hmap := (hstrict x hxU).map_nhds_eq_of_surj hsurj
+    have hmem : sphere (0 : E) 1 ∈ 𝓝 (g x) := by
+      rw [← hmap, mem_map]
+      refine mem_of_superset (isOpen_ball.mem_nhds hx) fun y hy => ?_
+      simp [hsph y (hBoB hy)]
+    obtain ⟨r, hr, hrs⟩ := Metric.mem_nhds_iff.1 hmem
+    have hgx : ‖g x‖ = 1 := hsph x (hBoB hx)
+    have hy : g x + (r / 2) • g x ∈ ball (g x) r := by
+      rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, hgx, mul_one,
+        Real.norm_of_nonneg (by positivity)]
+      linarith
+    have hy1 := hrs hy
+    rw [mem_sphere_zero_iff_norm] at hy1
+    have : ‖g x + (r / 2) • g x‖ = 1 + r / 2 := by
+      rw [← one_smul ℝ (g x), smul_smul, mul_one, ← add_smul, norm_smul, hgx, mul_one,
+        Real.norm_of_nonneg (by positivity)]
+    linarith
+  rw [setIntegral_congr_fun measurableSet_ball hzero, integral_zero] at h1
+  have hpos : 0 < μ.real Bo :=
+    ENNReal.toReal_pos (measure_ball_pos μ 0 one_pos).ne' measure_ball_lt_top.ne
+  linarith
+
+end Kreps.GeneralEquilibrium.FixedPoint
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The Brouwer fixed-point theorem for the closed unit ball
+
+SLP §17.3 (Theorem 17.3, p. 517) quotes the Brouwer fixed-point theorem without proof. This
+module proves it for the closed unit ball of a finite-dimensional real inner product space, on top
+of Rogers' lemma `no_C1_retraction` (no C¹ retraction of the ball onto the sphere).
+
+* `C1Restrictions K`: the subalgebra of `C(K, ℝ)` of restrictions of C¹ functions `E → ℝ`.
+* `exists_C1_approx_real` (Stone–Weierstrass): a real function continuous on a compact `K` is a
+  uniform limit on `K` of C¹ functions.
+* `exists_C1_approx`: the same for maps `K → E` with `E` finite-dimensional (approximate each
+  coordinate in a basis).
+* `brouwer_closedBall`: a map continuous on the closed unit ball of a finite-dimensional real inner
+  product space and mapping it into itself has a fixed point.
+* `brouwer_ball`: the special case `E = ℝⁿ = EuclideanSpace ℝ (Fin n)`.
+
+Proof of `brouwer_closedBall`. If `f` had no fixed point on the ball `B`, then
+`ε = min_B ‖f x − x‖ > 0`. A C¹ approximation `q₀` of `f` to within `η = ε/4`, rescaled to
+`q = q₀/(1 + η)`, maps `B` into `B` and has no fixed point on `B`. With `u = x − q x`, the point
+`g x = x + λ(x) u` where `λ(x) = (−⟨x, u⟩ + √D(x))/‖u‖²` and
+`D(x) = ⟨x, u⟩² − ‖u‖²(‖x‖² − 1)` solves `‖g x‖ = 1`. On `B`, `‖u‖ > 0` and `D > 0` (in the
+interior because `‖x‖ < 1`; on the sphere because `2⟨x, u⟩ = 1 − ‖q x‖² + ‖u‖² > 0`), so `g` is
+C¹ on the open set `{‖u‖² > 0, D > 0} ⊇ B`; on the sphere `λ = 0` and `g x = x`. This contradicts
+`no_C1_retraction`.
+-/
+
+namespace Kreps.GeneralEquilibrium.FixedPoint
+
+open Metric Set Filter Topology Module
+open scoped RealInnerProductSpace
+
+/-- The subalgebra of `C(K, ℝ)` consisting of the restrictions to `K` of C¹ functions `E → ℝ`. -/
+def C1Restrictions {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (K : Set E) :
+    Subalgebra ℝ C(K, ℝ) where
+  carrier := {φ | ∃ F : E → ℝ, ContDiff ℝ 1 F ∧ ∀ x : K, φ x = F x}
+  mul_mem' := by
+    rintro φ ψ ⟨F, hF, hφ⟩ ⟨G, hG, hψ⟩
+    exact ⟨fun x => F x * G x, hF.mul hG, fun x => by simp [hφ, hψ]⟩
+  add_mem' := by
+    rintro φ ψ ⟨F, hF, hφ⟩ ⟨G, hG, hψ⟩
+    exact ⟨fun x => F x + G x, hF.add hG, fun x => by simp [hφ, hψ]⟩
+  algebraMap_mem' r := ⟨fun _ => r, contDiff_const, fun x => by simp⟩
+
+/-- **Stone–Weierstrass approximation by C¹ functions.** A real function continuous on a compact
+subset `K` of a real normed space is uniformly approximable on `K` by C¹ functions. -/
+theorem exists_C1_approx_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
+    (hK : IsCompact K) {f : E → ℝ} (hf : ContinuousOn f K) {ε : ℝ} (hε : 0 < ε) :
+    ∃ F : E → ℝ, ContDiff ℝ 1 F ∧ ∀ x ∈ K, |F x - f x| < ε := by
+  have _ : CompactSpace K := isCompact_iff_compactSpace.1 hK
+  let φ : C(K, ℝ) := ⟨K.domRestrict f, hf.domRestrict⟩
+  have hsep : (C1Restrictions K).SeparatesPoints := by
+    intro x y hxy
+    obtain ⟨ℓ, hℓ⟩ := SeparatingDual.exists_separating_of_ne (R := ℝ)
+      (Subtype.coe_injective.ne hxy)
+    exact ⟨_, ⟨⟨fun z => ℓ z, ℓ.continuous.comp continuous_subtype_val⟩,
+      ⟨ℓ, ℓ.contDiff, fun z => rfl⟩, rfl⟩, hℓ⟩
+  have hdense := ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints _ hsep
+  have hmem : φ ∈ closure (C1Restrictions K : Set C(K, ℝ)) := by
+    rw [← Subalgebra.topologicalClosure_coe, hdense]
+    trivial
+  obtain ⟨ψ, ⟨F, hF, hψ⟩, hdist⟩ := Metric.mem_closure_iff.1 hmem ε hε
+  refine ⟨F, hF, fun x hx => ?_⟩
+  have h := (ContinuousMap.dist_apply_le_dist (f := φ) (g := ψ) ⟨x, hx⟩).trans_lt hdist
+  rw [hψ] at h
+  have h' : dist (f x) (F x) < ε := h
+  rw [Real.dist_eq, abs_sub_comm] at h'
+  exact h'
+
+/-- **C¹ approximation of maps into a finite-dimensional space.** A map `f : E → E`, continuous on
+a compact `K ⊆ E` with `E` finite-dimensional, is uniformly approximable on `K` by C¹ maps. -/
+theorem exists_C1_approx {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {K : Set E} (hK : IsCompact K) {f : E → E} (hf : ContinuousOn f K)
+    {ε : ℝ} (hε : 0 < ε) : ∃ F : E → E, ContDiff ℝ 1 F ∧ ∀ x ∈ K, ‖F x - f x‖ < ε := by
+  let b := Module.finBasis ℝ E
+  set Cb := ∑ i, ‖b i‖ with hCb
+  have hCb0 : 0 ≤ Cb := Finset.sum_nonneg fun i _ => norm_nonneg _
+  set η := ε / (Cb + 1) with hη
+  have hη0 : 0 < η := by positivity
+  have hcoord : ∀ i, ContinuousOn (fun x => b.repr (f x) i) K := fun i =>
+    (b.coord i).continuous_of_finiteDimensional.comp_continuousOn hf
+  choose F hF happrox using fun i => exists_C1_approx_real hK (hcoord i) hη0
+  refine ⟨fun x => ∑ i, F i x • b i, ContDiff.sum fun i _ => (hF i).smul contDiff_const, ?_⟩
+  intro x hx
+  calc ‖∑ i, F i x • b i - f x‖ = ‖∑ i, (F i x - b.repr (f x) i) • b i‖ := by
+        conv_lhs => rw [← b.sum_repr (f x)]
+        rw [← Finset.sum_sub_distrib]
+        simp only [sub_smul]
+    _ ≤ ∑ i, |F i x - b.repr (f x) i| * ‖b i‖ :=
+        norm_sum_le_of_le _ fun i _ => by rw [norm_smul, Real.norm_eq_abs]
+    _ ≤ ∑ i, η * ‖b i‖ :=
+        Finset.sum_le_sum fun i _ =>
+          mul_le_mul_of_nonneg_right (happrox i x hx).le (norm_nonneg _)
+    _ = η * Cb := by rw [hCb, Finset.mul_sum]
+    _ < ε := by
+        rw [hη, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
+        nlinarith
+
+/-- **Brouwer fixed-point theorem for the closed unit ball** of a finite-dimensional real inner
+product space: a map continuous on the closed unit ball and mapping it into itself has a fixed
+point there. -/
+theorem brouwer_closedBall {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {f : E → E} (hf : ContinuousOn f (closedBall 0 1))
+    (hmaps : MapsTo f (closedBall 0 1) (closedBall 0 1)) :
+    ∃ x ∈ closedBall (0 : E) 1, f x = x := by
+  by_contra hcon
+  have hne : ∀ x ∈ closedBall (0 : E) 1, f x ≠ x := fun x hx h => hcon ⟨x, hx, h⟩
+  set B := closedBall (0 : E) 1 with hB
+  have hBc : IsCompact B := isCompact_closedBall 0 1
+  obtain ⟨x0, hx0B, hx0min⟩ := hBc.exists_isMinOn (nonempty_closedBall.2 zero_le_one)
+    ((hf.sub continuousOn_id).norm)
+  set ε := ‖f x0 - x0‖ with hεdef
+  have hε : 0 < ε := norm_pos_iff.2 (sub_ne_zero.2 (hne x0 hx0B))
+  have hεle : ∀ x ∈ B, ε ≤ ‖f x - x‖ := fun x hx => hx0min hx
+  set η := ε / 4 with hη
+  have hη0 : 0 < η := by positivity
+  obtain ⟨q0, hq0, hq0approx⟩ := exists_C1_approx hBc hf hη0
+  set q : E → E := fun x => (1 + η)⁻¹ • q0 x with hqdef
+  have hqC : ContDiff ℝ 1 q := contDiff_const.smul hq0
+  have hfB : ∀ x ∈ B, ‖f x‖ ≤ 1 := fun x hx => mem_closedBall_zero_iff.1 (hmaps hx)
+  have hq0B : ∀ x ∈ B, ‖q0 x‖ ≤ 1 + η := by
+    intro x hx
+    calc ‖q0 x‖ = ‖(q0 x - f x) + f x‖ := by rw [sub_add_cancel]
+      _ ≤ ‖q0 x - f x‖ + ‖f x‖ := norm_add_le _ _
+      _ ≤ η + 1 := add_le_add (hq0approx x hx).le (hfB x hx)
+      _ = 1 + η := add_comm _ _
+  have hqB : ∀ x ∈ B, ‖q x‖ ≤ 1 := by
+    intro x hx
+    rw [hqdef, norm_smul, Real.norm_of_nonneg (by positivity), inv_mul_le_iff₀ (by positivity),
+      mul_one]
+    exact hq0B x hx
+  have hqne : ∀ x ∈ B, q x ≠ x := by
+    intro x hx hqx
+    have h1 : q x - q0 x = (-(η / (1 + η))) • q0 x := by
+      have h1η : (1 : ℝ) + η ≠ 0 := by positivity
+      have hcoef : (-(η / (1 + η))) = (1 + η)⁻¹ - 1 := by field_simp; ring
+      simp only [hqdef]
+      rw [hcoef, sub_smul, one_smul]
+    have h2 : ‖q x - q0 x‖ ≤ η := by
+      rw [h1, norm_smul, norm_neg, Real.norm_of_nonneg (by positivity)]
+      calc η / (1 + η) * ‖q0 x‖ ≤ η / (1 + η) * (1 + η) :=
+            mul_le_mul_of_nonneg_left (hq0B x hx) (by positivity)
+        _ = η := by field_simp
+    have h3 : ‖f x - x‖ < ε := by
+      calc ‖f x - x‖ = ‖-((q x - q0 x) + (q0 x - f x))‖ := by
+            rw [hqx]
+            congr 1
+            abel
+        _ ≤ ‖q x - q0 x‖ + ‖q0 x - f x‖ := by rw [norm_neg]; exact norm_add_le _ _
+        _ < η + η := add_lt_add_of_le_of_lt h2 (hq0approx x hx)
+        _ < ε := by linarith
+    exact absurd (hεle x hx) (not_le.2 h3)
+  -- the retraction
+  set u : E → E := fun x => x - q x with hudef
+  set a : E → ℝ := fun x => ⟪u x, u x⟫ with hadef
+  set bb : E → ℝ := fun x => ⟪x, u x⟫ with hbbdef
+  set c : E → ℝ := fun x => ⟪x, x⟫ - 1 with hcdef
+  set D : E → ℝ := fun x => bb x ^ 2 - a x * c x with hDdef
+  set lam : E → ℝ := fun x => (-bb x + Real.sqrt (D x)) / a x with hlamdef
+  set g : E → E := fun x => x + lam x • u x with hgdef
+  set U : Set E := {x | 0 < a x} ∩ {x | 0 < D x} with hUdef
+  have huC : ContDiff ℝ 1 u := contDiff_id.sub hqC
+  have haC : ContDiff ℝ 1 a := huC.inner ℝ huC
+  have hbbC : ContDiff ℝ 1 bb := contDiff_id.inner ℝ huC
+  have hcC : ContDiff ℝ 1 c := (contDiff_id.inner ℝ contDiff_id).sub contDiff_const
+  have hDC : ContDiff ℝ 1 D := (hbbC.pow 2).sub (haC.mul hcC)
+  have hUo : IsOpen U :=
+    (isOpen_lt continuous_const haC.continuous).inter (isOpen_lt continuous_const hDC.continuous)
+  -- the identity `2 ⟨x, u⟩ = ‖x‖² − ‖q x‖² + ‖u‖²`
+  have hrel : ∀ x, 2 * bb x = ‖x‖ ^ 2 - ‖q x‖ ^ 2 + a x := by
+    intro x
+    simp only [hbbdef, hadef, hudef, inner_sub_left, inner_sub_right, real_inner_self_eq_norm_sq,
+      real_inner_comm x (q x)]
+    ring
+  have haB : ∀ x ∈ B, 0 < a x := by
+    intro x hx
+    simp only [hadef, real_inner_self_eq_norm_sq]
+    have : u x ≠ 0 := sub_ne_zero.2 (hqne x hx).symm
+    positivity
+  have hBU : B ⊆ U := by
+    intro x hx
+    refine ⟨haB x hx, ?_⟩
+    have hx1 : ‖x‖ ≤ 1 := mem_closedBall_zero_iff.1 hx
+    have hq1 := hqB x hx
+    have ha := haB x hx
+    have hr := hrel x
+    have hcx : c x = ‖x‖ ^ 2 - 1 := by simp [hcdef]
+    change 0 < bb x ^ 2 - a x * c x
+    rw [hcx]
+    rcases hx1.lt_or_eq with hlt | heq
+    · have : ‖x‖ ^ 2 < 1 := by nlinarith [norm_nonneg x]
+      nlinarith [sq_nonneg (bb x)]
+    · rw [heq] at hr ⊢
+      have : 0 < bb x := by nlinarith [norm_nonneg (q x)]
+      nlinarith
+  have hgC : ContDiffOn ℝ 1 g U := by
+    intro x hx
+    have hsq : ContDiffAt ℝ 1 (fun y => Real.sqrt (D y)) x := hDC.contDiffAt.sqrt hx.2.ne'
+    have hlam : ContDiffAt ℝ 1 lam x :=
+      (hbbC.contDiffAt.neg.add hsq).div haC.contDiffAt hx.1.ne'
+    exact (contDiffAt_id.add (hlam.smul huC.contDiffAt)).contDiffWithinAt
+  have hsph : ∀ x ∈ B, ‖g x‖ = 1 := by
+    intro x hx
+    have ha := haB x hx
+    have hD := (hBU hx).2
+    set s := Real.sqrt (D x) with hs
+    have hs2 : s ^ 2 = bb x ^ 2 - a x * c x := Real.sq_sqrt hD.le
+    have h1 : lam x * a x = s - bb x := by
+      simp only [hlamdef]
+      field_simp
+      ring
+    have hinner : ⟪g x, g x⟫ = ⟪x, x⟫ + 2 * lam x * bb x + lam x ^ 2 * a x := by
+      simp only [hgdef, hbbdef, hadef, inner_add_left, inner_add_right, inner_smul_left,
+        inner_smul_right, real_inner_comm x (u x)]
+      simp only [RCLike.conj_to_real]
+      ring
+    have hkey : a x * (2 * lam x * bb x + lam x ^ 2 * a x + c x) = 0 := by
+      linear_combination (lam x * a x + s + bb x) * h1 + hs2
+    have hkey' : 2 * lam x * bb x + lam x ^ 2 * a x + c x = 0 :=
+      (mul_eq_zero.1 hkey).resolve_left ha.ne'
+    have hgg : ⟪g x, g x⟫ = 1 := by
+      rw [hinner]
+      simp only [hcdef] at hkey'
+      linarith
+    rw [real_inner_self_eq_norm_sq] at hgg
+    have := norm_nonneg (g x)
+    nlinarith
+  have hid : ∀ x : E, ‖x‖ = 1 → g x = x := by
+    intro x hx1
+    have hx : x ∈ B := mem_closedBall_zero_iff.2 hx1.le
+    have hc0 : c x = 0 := by simp [hcdef, hx1]
+    have hbb0 : 0 ≤ bb x := by
+      have hr := hrel x
+      have hq1 := hqB x hx
+      rw [hx1] at hr
+      nlinarith [norm_nonneg (q x), haB x hx]
+    have hlam0 : lam x = 0 := by
+      simp only [hlamdef, hDdef, hc0, mul_zero, sub_zero, Real.sqrt_sq hbb0, neg_add_cancel,
+        zero_div]
+    simp [hgdef, hlam0]
+  exact no_C1_retraction hUo hBU hgC hsph hid
+
+/-- **Brouwer fixed-point theorem for the closed unit ball of `ℝⁿ`.** Every map
+`f : ℝⁿ → ℝⁿ` continuous on the closed unit ball and mapping it into itself has a fixed point in
+the ball. -/
+theorem brouwer_ball (n : ℕ) {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)}
+    (hf : ContinuousOn f (closedBall 0 1)) (hmaps : MapsTo f (closedBall 0 1) (closedBall 0 1)) :
+    ∃ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, f x = x :=
+  brouwer_closedBall hf hmaps
+
+end Kreps.GeneralEquilibrium.FixedPoint
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The Brouwer fixed-point theorem
+
+SLP §17.3, Theorem 17.3 (p. 517), quoted in the book without proof: a continuous self-map of a
+nonempty, closed, bounded, convex subset of a finite-dimensional normed space has a fixed point.
+The ball case is `brouwer_closedBall`; this module reduces the general case to it.
+
+* `exists_lipschitz_retraction`: a nonempty complete convex subset `K` of a real inner product
+  space is a 1-Lipschitz retract of the whole space (nearest-point projection).
+* `brouwer_inner`: Brouwer for compact convex `K` in a finite-dimensional real inner product space
+  (extend `f` by `f ∘ P_K` and rescale `K` into the unit ball).
+* `brouwer`: Brouwer for a nonempty compact convex `K` in any finite-dimensional
+  real normed space (transport to Euclidean space along `toEuclidean`).
+* `brouwer_subtype`: the same for a continuous self-map `f : K → K` of the subtype.
+* `theorem_17_3` (**Theorem 17.3**, p. 517): the book's form, for `F` nonempty, closed, bounded
+  and convex (compact by Heine–Borel in finite dimensions) and `T : F → F` continuous.
+-/
+
+namespace Kreps.GeneralEquilibrium.FixedPoint
+
+open Metric Set Filter Topology Module
+open scoped RealInnerProductSpace
+
+/-- **Nearest-point retraction.** A nonempty complete convex subset `K` of a real inner product
+space is a retract of the whole space by a 1-Lipschitz (in particular continuous) map. -/
+theorem exists_lipschitz_retraction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} (hne : K.Nonempty) (hcpl : IsComplete K) (hconv : Convex ℝ K) :
+    ∃ P : E → E, LipschitzWith 1 P ∧ (∀ x, P x ∈ K) ∧ ∀ x ∈ K, P x = x := by
+  choose P hPK hPmin using exists_norm_eq_iInf_of_complete_convex hne hcpl hconv
+  have hvar : ∀ x, ∀ w ∈ K, ⟪x - P x, w - P x⟫ ≤ 0 := fun x =>
+    (norm_eq_iInf_iff_real_inner_le_zero hconv (hPK x)).1 (hPmin x)
+  refine ⟨P, LipschitzWith.of_dist_le_mul fun x y => ?_, hPK, fun x hx => ?_⟩
+  · rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm]
+    have h1 := hvar x (P y) (hPK y)
+    have h2 := hvar y (P x) (hPK x)
+    have h3 : ‖P x - P y‖ ^ 2 ≤ ⟪x - y, P x - P y⟫ := by
+      rw [← real_inner_self_eq_norm_sq]
+      have e1 : ⟪x - P x, P y - P x⟫ = ⟪x - y, P y - P x⟫ + ⟪y - P y, P y - P x⟫ +
+          ⟪P y - P x, P y - P x⟫ := by
+        rw [← inner_add_left, ← inner_add_left]
+        congr 1
+        abel
+      have e2 : ⟪y - P y, P x - P y⟫ = -⟪y - P y, P y - P x⟫ := by
+        rw [← inner_neg_right, neg_sub]
+      have e3 : ⟪x - y, P x - P y⟫ = -⟪x - y, P y - P x⟫ := by
+        rw [← inner_neg_right, neg_sub]
+      have e4 : ⟪P x - P y, P x - P y⟫ = ⟪P y - P x, P y - P x⟫ := by
+        rw [← inner_neg_neg, neg_sub]
+      linarith
+    have h4 : ⟪x - y, P x - P y⟫ ≤ ‖x - y‖ * ‖P x - P y‖ := real_inner_le_norm _ _
+    nlinarith [norm_nonneg (P x - P y), norm_nonneg (x - y)]
+  · have h := hvar x x hx
+    rw [real_inner_self_eq_norm_sq] at h
+    have : ‖x - P x‖ = 0 := by nlinarith [norm_nonneg (x - P x)]
+    exact (sub_eq_zero.1 (norm_eq_zero.1 this)).symm
+
+/-- **Brouwer fixed-point theorem in a finite-dimensional real inner product space.** A map
+continuous on a nonempty compact convex set `K` and mapping `K` into itself has a fixed point
+in `K`. -/
+theorem brouwer_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K)
+    (hne : K.Nonempty) {f : E → E} (hf : ContinuousOn f K) (hmaps : MapsTo f K K) :
+    ∃ x ∈ K, f x = x := by
+  obtain ⟨P, hPlip, hPK, hPid⟩ := exists_lipschitz_retraction hne hK.isComplete hconv
+  obtain ⟨R0, hR0⟩ := hK.isBounded.subset_closedBall 0
+  set R := max R0 1 with hR
+  have hR1 : 1 ≤ R := le_max_right _ _
+  have hR0' : 0 < R := by linarith
+  have hKR : ∀ x ∈ K, ‖x‖ ≤ R := fun x hx =>
+    (mem_closedBall_zero_iff.1 (hR0 hx)).trans (le_max_left _ _)
+  set h : E → E := fun y => R⁻¹ • f (P (R • y)) with hhdef
+  have hcont : ContinuousOn h (closedBall 0 1) := by
+    refine continuousOn_const.smul (hf.comp ?_ fun y _ => hPK _)
+    exact (hPlip.continuous.comp (continuous_const.smul continuous_id)).continuousOn
+  have hmapsB : MapsTo h (closedBall 0 1) (closedBall 0 1) := by
+    intro y _
+    rw [mem_closedBall_zero_iff, hhdef, norm_smul, Real.norm_of_nonneg (by positivity),
+      inv_mul_le_iff₀ hR0', mul_one]
+    exact hKR _ (hmaps (hPK _))
+  obtain ⟨y, -, hy⟩ := brouwer_closedBall hcont hmapsB
+  have hfx : f (P (R • y)) = R • y := by
+    have h1 := congrArg (fun z => R • z) hy
+    simp only [hhdef, smul_smul, mul_inv_cancel₀ hR0'.ne', one_smul] at h1
+    exact h1
+  have hxK : R • y ∈ K := hfx ▸ hmaps (hPK _)
+  refine ⟨R • y, hxK, ?_⟩
+  calc f (R • y) = f (P (R • y)) := by rw [hPid _ hxK]
+    _ = R • y := hfx
+
+/-- **Brouwer fixed-point theorem.** Let `K` be a nonempty compact convex
+subset of a finite-dimensional real normed space `E`, and `f` a map continuous on `K` with
+`f(K) ⊆ K`. Then `f` has a fixed point in `K`. -/
+theorem brouwer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty) {f : E → E}
+    (hf : ContinuousOn f K) (hmaps : MapsTo f K K) : ∃ x ∈ K, f x = x := by
+  set e := (toEuclidean : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E))) with he
+  set K' := e '' K with hK'
+  set f' := fun y => e (f (e.symm y)) with hf'
+  have hmapsK' : MapsTo e.symm K' K := by
+    rintro _ ⟨x, hx, rfl⟩
+    simpa using hx
+  have hK'c : IsCompact K' := hK.image e.continuous
+  have hK'conv : Convex ℝ K' := by
+    simpa [hK'] using hconv.linear_image e.toLinearEquiv.toLinearMap
+  have hf'c : ContinuousOn f' K' :=
+    e.continuous.comp_continuousOn (hf.comp e.symm.continuous.continuousOn hmapsK')
+  have hf'm : MapsTo f' K' K' := fun y hy => ⟨_, hmaps (hmapsK' hy), rfl⟩
+  obtain ⟨y, ⟨x, hx, rfl⟩, hy⟩ := brouwer_inner hK'c hK'conv (hne.image e) hf'c hf'm
+  refine ⟨x, hx, e.injective ?_⟩
+  simpa [hf'] using hy
+
+/-- **Brouwer fixed-point theorem, subtype form.** A continuous self-map of a nonempty compact
+convex subset `K` of a finite-dimensional real normed space has a fixed point. -/
+theorem brouwer_subtype {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K)
+    (hne : K.Nonempty) {f : K → K} (hf : Continuous f) : ∃ x : K, f x = x := by
+  classical
+  set F : E → E := fun x => if h : x ∈ K then (f ⟨x, h⟩ : E) else x with hFdef
+  have hFK : ∀ x : K, F x = f x := fun x => by simp [hFdef, x.2]
+  have hFc : ContinuousOn F K := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : K.domRestrict F = fun x : K => (f x : E) := funext hFK
+    rw [this]
+    exact continuous_subtype_val.comp hf
+  have hFm : MapsTo F K K := fun x hx => by
+    rw [hFK ⟨x, hx⟩]
+    exact (f _).2
+  obtain ⟨x, hx, hFx⟩ := brouwer hK hconv hne hFc hFm
+  refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
+  rw [← hFK ⟨x, hx⟩]
+  exact hFx
+
+/-- **Theorem 17.3 (Brouwer fixed-point theorem)**, p. 517. Let `F` be a nonempty, closed,
+bounded, convex subset of a finite-dimensional real normed space. Every continuous `T : F → F`
+has a fixed point. -/
+theorem theorem_17_3 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Set E} (hne : F.Nonempty) (hcl : IsClosed F)
+    (hbdd : Bornology.IsBounded F) (hconv : Convex ℝ F) {T : F → F} (hT : Continuous T) :
+    ∃ f : F, T f = f :=
+  brouwer_subtype (Metric.isCompact_of_isClosed_isBounded hcl hbdd) hconv hne hT
+
+end Kreps.GeneralEquilibrium.FixedPoint
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The Schauder fixed-point theorem
+
+SLP §17.4 (Theorem 17.4, p. 520) quotes a version of Schauder's theorem for spaces of bounded
+continuous functions without proof. This module proves the general theorem for real normed
+spaces, from the Brouwer theorem `brouwer`; the book's form is `theorem_17_4` in
+`FixedPointArguments.SchauderBoundedContinuous`.
+
+* `exists_approx_fixed_point`: a continuous self-map `f` of a compact convex set `K` has
+  `ε`-approximate fixed points for every `ε > 0`. Take a finite `ε`-net `{y_i} ⊆ K`, the Schauder
+  projection `P x = Σ μ_i(x) y_i / Σ μ_i(x)` with `μ_i(x) = max(0, ε − ‖x − y_i‖)` (continuous on
+  `K`, into `conv{y_i}`, with `‖P x − x‖ ≤ ε`), and a Brouwer fixed point of `P ∘ f` on the compact
+  convex set `conv{y_i}` inside the finite-dimensional span of the `y_i`.
+* `schauder`: a continuous self-map of a nonempty compact convex subset of a real normed space has
+  a fixed point (approximate fixed points plus compactness).
+* `schauder_subtype`: the same for `f : K → K`.
+* `schauder_closed`: in a real Banach space, a map `T` continuous on a nonempty closed convex set
+  `F`, with `T(F) ⊆ F` and `T(F)` relatively compact, has a fixed point (apply `schauder` to the
+  closed convex hull of `T(F)`, compact by Mazur's theorem `TotallyBounded.convexHull`).
+* `schauder_closed_subtype`: the same for `T : F → F`.
+-/
+
+namespace Kreps.GeneralEquilibrium.FixedPoint
+
+open Metric Set Filter Topology Module
+
+/-- **Approximate fixed points.** A map `f` continuous on a compact convex set `K` of a real
+normed space, with `f(K) ⊆ K`, has for every `ε > 0` a point `x ∈ K` with `‖f x − x‖ ≤ ε`. -/
+theorem exists_approx_fixed_point {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty) {f : E → E}
+    (hf : ContinuousOn f K) (hmaps : MapsTo f K K) {ε : ℝ} (hε : 0 < ε) :
+    ∃ x ∈ K, ‖f x - x‖ ≤ ε := by
+  classical
+  obtain ⟨t, htK, htfin, hcov⟩ := finite_approx_of_totallyBounded hK.totallyBounded ε hε
+  set s : Finset E := htfin.toFinset with hs
+  have hsK : (s : Set E) ⊆ K := by simpa [hs] using htK
+  have hcov' : ∀ x ∈ K, ∃ y ∈ s, ‖x - y‖ < ε := by
+    intro x hx
+    obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (hcov hx)
+    exact ⟨y, by simpa [hs] using hy, by rwa [mem_ball, dist_eq_norm] at hxy⟩
+  -- the Schauder projection
+  set μ : E → E → ℝ := fun y x => max 0 (ε - ‖x - y‖) with hμ
+  have hμ0 : ∀ y x, 0 ≤ μ y x := fun y x => le_max_left _ _
+  have hμc : ∀ y, Continuous (μ y) := fun y =>
+    continuous_const.max (continuous_const.sub (continuous_id.sub continuous_const).norm)
+  set P : E → E := fun x => (∑ y ∈ s, μ y x)⁻¹ • ∑ y ∈ s, μ y x • y with hP
+  have hsum : ∀ x ∈ K, 0 < ∑ y ∈ s, μ y x := by
+    intro x hx
+    obtain ⟨y, hy, hxy⟩ := hcov' x hx
+    refine Finset.sum_pos' (fun z _ => hμ0 z x) ⟨y, hy, ?_⟩
+    exact lt_max_of_lt_right (by linarith)
+  have hPc : ContinuousOn P K := by
+    refine ContinuousOn.smul ?_ ?_
+    · exact (continuous_finsetSum _ fun y _ => hμc y).continuousOn.inv₀
+        fun x hx => (hsum x hx).ne'
+    · exact (continuous_finsetSum _ fun y _ => (hμc y).smul continuous_const).continuousOn
+  set C : Set E := convexHull ℝ (s : Set E) with hC
+  have hPC : ∀ x ∈ K, P x ∈ C := fun x hx =>
+    s.centerMass_mem_convexHull (fun y _ => hμ0 y x) (hsum x hx) fun y hy => hy
+  have hPclose : ∀ x ∈ K, ‖P x - x‖ ≤ ε := by
+    intro x hx
+    have hS := hsum x hx
+    have hPx : P x - x = (∑ y ∈ s, μ y x)⁻¹ • ∑ y ∈ s, μ y x • (y - x) := by
+      simp only [hP, smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul]
+      rw [smul_smul, inv_mul_cancel₀ hS.ne', one_smul]
+    rw [hPx, norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hS.le), inv_mul_le_iff₀ hS]
+    calc ‖∑ y ∈ s, μ y x • (y - x)‖ ≤ ∑ y ∈ s, μ y x * ε := by
+          refine norm_sum_le_of_le _ fun y _ => ?_
+          rw [norm_smul, Real.norm_of_nonneg (hμ0 y x)]
+          by_cases hxy : ‖x - y‖ ≤ ε
+          · rw [norm_sub_rev]
+            exact mul_le_mul_of_nonneg_left hxy (hμ0 y x)
+          · have : μ y x = 0 := max_eq_left (by linarith)
+            simp [this]
+      _ = (∑ y ∈ s, μ y x) * ε := by rw [Finset.sum_mul]
+  -- Brouwer inside the span of the net
+  set V : Submodule ℝ E := Submodule.span ℝ (s : Set E) with hV
+  have hCV : C ⊆ V := convexHull_min Submodule.subset_span V.convex
+  have hPV : ∀ x, P x ∈ V := fun x =>
+    V.smul_mem _ (V.sum_mem fun y hy => V.smul_mem _ (Submodule.subset_span hy))
+  set C' : Set V := (Subtype.val : V → E) ⁻¹' C with hC'
+  have hC'img : (Subtype.val : V → E) '' C' = C := by
+    ext x
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      exact hv
+    · intro hx
+      exact ⟨⟨x, hCV hx⟩, hx, rfl⟩
+  have hCK : C ⊆ K := convexHull_min hsK hconv
+  have hC'c : IsCompact C' := by
+    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, hC'img]
+    exact s.finite_toSet.isCompact_convexHull ℝ
+  have hC'conv : Convex ℝ C' :=
+    Convex.linear_preimage (𝕜 := ℝ) (convex_convexHull ℝ (s : Set E)) V.subtype
+  have hsne : (s : Set E).Nonempty := by
+    obtain ⟨x, hx⟩ := hne
+    obtain ⟨y, hy, -⟩ := hcov' x hx
+    exact ⟨y, hy⟩
+  have hC'ne : C'.Nonempty := by
+    obtain ⟨y, hy⟩ := hsne
+    exact ⟨⟨y, Submodule.subset_span hy⟩, subset_convexHull ℝ _ hy⟩
+  set h : V → V := fun v => ⟨P (f v), hPV _⟩ with hh
+  have hhc : ContinuousOn h C' := by
+    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    refine hPc.comp (hf.comp continuous_subtype_val.continuousOn fun v hv => hCK hv) ?_
+    exact fun v hv => hmaps (hCK hv)
+  have hhm : MapsTo h C' C' := fun v hv => hPC _ (hmaps (hCK hv))
+  obtain ⟨v, hvC, hv⟩ := brouwer hC'c hC'conv hC'ne hhc hhm
+  have hvK : (v : E) ∈ K := hCK hvC
+  refine ⟨v, hvK, ?_⟩
+  have hPv : P (f v) = v := congrArg Subtype.val hv
+  calc ‖f v - v‖ = ‖P (f v) - f v‖ := by rw [hPv, norm_sub_rev]
+    _ ≤ ε := hPclose _ (hmaps hvK)
+
+/-- **Schauder fixed-point theorem.** A map continuous on a nonempty compact convex subset `K`
+of a real normed space and mapping `K` into itself has a fixed point in `K`. -/
+theorem schauder {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
+    (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty) {f : E → E}
+    (hf : ContinuousOn f K) (hmaps : MapsTo f K K) : ∃ x ∈ K, f x = x := by
+  by_contra hcon
+  have hne' : ∀ x ∈ K, f x ≠ x := fun x hx h => hcon ⟨x, hx, h⟩
+  obtain ⟨x0, hx0, hmin⟩ := hK.exists_isMinOn hne ((hf.sub continuousOn_id).norm)
+  have hδ : 0 < ‖f x0 - x0‖ := norm_pos_iff.2 (sub_ne_zero.2 (hne' x0 hx0))
+  obtain ⟨x, hx, hxε⟩ := exists_approx_fixed_point hK hconv hne hf hmaps (half_pos hδ)
+  have : ‖f x0 - x0‖ ≤ ‖f x - x‖ := hmin hx
+  linarith
+
+/-- **Schauder fixed-point theorem, subtype form.** A continuous self-map of a nonempty compact
+convex subset `K` of a real normed space has a fixed point. -/
+theorem schauder_subtype {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
+    (hK : IsCompact K) (hconv : Convex ℝ K) (hne : K.Nonempty) {f : K → K} (hf : Continuous f) :
+    ∃ x : K, f x = x := by
+  classical
+  set F : E → E := fun x => if h : x ∈ K then (f ⟨x, h⟩ : E) else x with hFdef
+  have hFK : ∀ x : K, F x = f x := fun x => by simp [hFdef, x.2]
+  have hFc : ContinuousOn F K := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : K.domRestrict F = fun x : K => (f x : E) := funext hFK
+    rw [this]
+    exact continuous_subtype_val.comp hf
+  have hFm : MapsTo F K K := fun x hx => by
+    rw [hFK ⟨x, hx⟩]
+    exact (f _).2
+  obtain ⟨x, hx, hFx⟩ := schauder hK hconv hne hFc hFm
+  refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
+  rw [← hFK ⟨x, hx⟩]
+  exact hFx
+
+/-- **Schauder fixed-point theorem, closed convex form.** In a real Banach space, let `F` be
+nonempty, closed and convex, and `T` continuous on `F` with `T(F) ⊆ F` and `T(F)` relatively
+compact. Then `T` has a fixed point in `F`. -/
+theorem schauder_closed {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : Set E} (hcl : IsClosed F) (hconv : Convex ℝ F) (hne : F.Nonempty) {T : E → E}
+    (hT : ContinuousOn T F) (hmaps : MapsTo T F F) (hcpt : IsCompact (closure (T '' F))) :
+    ∃ x ∈ F, T x = x := by
+  set K := closure (convexHull ℝ (T '' F)) with hKdef
+  have hTB : TotallyBounded (T '' F) := hcpt.totallyBounded.subset subset_closure
+  have hKc : IsCompact K := hTB.convexHull.closure.isCompact_of_isClosed isClosed_closure
+  have hKF : K ⊆ F := closure_minimal (convexHull_min (image_subset_iff.2 hmaps) hconv) hcl
+  have hKconv : Convex ℝ K := (convex_convexHull ℝ _).closure
+  have hKne : K.Nonempty := ((hne.image T).convexHull).closure
+  have hKm : MapsTo T K K := fun x hx =>
+    subset_closure (subset_convexHull ℝ _ (mem_image_of_mem T (hKF hx)))
+  obtain ⟨x, hx, hTx⟩ := schauder hKc hKconv hKne (hT.mono hKF) hKm
+  exact ⟨x, hKF hx, hTx⟩
+
+/-- **Schauder fixed-point theorem, closed convex subtype form.** In a real Banach space, a
+continuous self-map `T` of a nonempty closed convex set `F` whose range has compact closure has a
+fixed point. -/
+theorem schauder_closed_subtype {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {F : Set E} (hcl : IsClosed F) (hconv : Convex ℝ F) (hne : F.Nonempty)
+    {T : F → F} (hT : Continuous T) (hcpt : IsCompact (closure (range fun x => (T x : E)))) :
+    ∃ x : F, T x = x := by
+  classical
+  set G : E → E := fun x => if h : x ∈ F then (T ⟨x, h⟩ : E) else x with hGdef
+  have hGF : ∀ x : F, G x = T x := fun x => by simp [hGdef, x.2]
+  have hGc : ContinuousOn G F := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : F.domRestrict G = fun x : F => (T x : E) := funext hGF
+    rw [this]
+    exact continuous_subtype_val.comp hT
+  have hGm : MapsTo G F F := fun x hx => by
+    rw [hGF ⟨x, hx⟩]
+    exact (T _).2
+  have himg : G '' F = range fun x => (T x : E) := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨⟨x, hx⟩, (hGF ⟨x, hx⟩).symm⟩
+    · rintro ⟨x, rfl⟩
+      exact ⟨x, x.2, hGF x⟩
+  obtain ⟨x, hx, hGx⟩ := schauder_closed hcl hconv hne hGc hGm (himg ▸ hcpt)
+  refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
+  rw [← hGF ⟨x, hx⟩]
+  exact hGx
+
+end Kreps.GeneralEquilibrium.FixedPoint
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Kakutani's fixed-point theorem in normed spaces
+
+Kakutani (1941) proved that an upper hemicontinuous correspondence with nonempty convex values
+from a simplex into itself has a fixed point; Bohnenblust and Karlin (1950) and Glicksberg (1952)
+extended it beyond finite dimensions. This module proves the theorem for a nonempty compact convex
+subset `K` of any real normed space, with the hypothesis in its closed-graph form: `F x` nonempty
+and convex and inside `K` for `x ∈ K`, and the graph of `F` over `K` closed. It includes the
+finite-dimensional theorem as the case `FiniteDimensional ℝ E`.
+
+The proof reduces to Schauder's theorem `schauder` by approximate continuous selections (Cellina):
+
+* `exists_approx_fixedPoint`: for every `ε > 0` there is `x ∈ K` lying in the convex hull of the
+  values of `F` at points of `K` within `ε` of `x`. Take a finite `ε`-net `{cᵢ} ⊆ K`, a point
+  `yᵢ ∈ F cᵢ`, the tent weights `wᵢ(x) = max(0, ε − ‖x − cᵢ‖)`, and the continuous map
+  `g x = Σ wᵢ(x) yᵢ / Σ wᵢ(x)` of `K` into itself; a Schauder fixed point of `g` is the point.
+* `exists_uhc`: a closed graph into a compact set makes `F` upper hemicontinuous, in the form
+  `F x' ⊆ thickening δ (F a)` for `x'` near `a`.
+* `kakutani`: approximate fixed points at `ε = 1/(n+1)` have a limit `a ∈ K`; for each `δ > 0`
+  they eventually lie in the convex set `thickening δ (F a)`, so `a` lies in every
+  `cthickening δ (F a)`, hence in the closed set `F a`.
+-/
+
+namespace Kreps.GeneralEquilibrium.FixedPoint
+
+open Metric Set Filter Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The graph of a correspondence `F` over a set `K`. -/
+def graphOn {α : Type*} (K : Set α) (F : α → Set α) : Set (α × α) := {p | p.1 ∈ K ∧ p.2 ∈ F p.1}
+
+/-- The tent weight of the point `x` at the centre `c` with radius `ε`. -/
+noncomputable def tent (ε : ℝ) (c x : E) : ℝ := max 0 (ε - ‖x - c‖)
+
+omit [NormedSpace ℝ E] in
+/-- Tent weights are nonnegative. -/
+theorem tent_nonneg (ε : ℝ) (c x : E) : 0 ≤ tent ε c x := le_max_left _ _
+
+omit [NormedSpace ℝ E] in
+/-- A tent weight is positive exactly inside its defining metric ball. -/
+theorem tent_pos_iff {ε : ℝ} {c x : E} : 0 < tent ε c x ↔ dist x c < ε := by
+  rw [tent, lt_max_iff, dist_eq_norm, sub_pos]
+  exact ⟨fun h => h.resolve_left (lt_irrefl 0), Or.inr⟩
+
+omit [NormedSpace ℝ E] in
+/-- Each tent weight is continuous as a function of its evaluation point. -/
+theorem continuous_tent (ε : ℝ) (c : E) : Continuous (tent ε c) :=
+  continuous_const.max (continuous_const.sub (continuous_id.sub continuous_const).norm)
+
+omit [NormedSpace ℝ E] in
+/-- The values of a correspondence with a closed graph over `K` are closed at points of `K`. -/
+theorem isClosed_apply_of_isClosed_graphOn {K : Set E} {F : E → Set E}
+    (hgraph : IsClosed (graphOn K F)) {a : E} (ha : a ∈ K) : IsClosed (F a) := by
+  have h : F a = (fun y => (a, y)) ⁻¹' graphOn K F := by
+    ext y
+    simp [graphOn, ha]
+  rw [h]
+  exact hgraph.preimage (continuous_const.prodMk continuous_id)
+
+/-- **Approximate fixed points.** For every `ε > 0` some `x ∈ K` lies in the convex hull of the
+values of `F` at points of `K` within `ε` of `x`. -/
+theorem exists_approx_fixedPoint {K : Set E} {F : E → Set E} (hK : IsCompact K)
+    (hconv : Convex ℝ K) (hne : K.Nonempty) (hFne : ∀ x ∈ K, (F x).Nonempty)
+    (hFK : ∀ x ∈ K, F x ⊆ K) {ε : ℝ} (hε : 0 < ε) :
+    ∃ x ∈ K, x ∈ convexHull ℝ (⋃ x' ∈ K ∩ ball x ε, F x') := by
+  classical
+  obtain ⟨t, htK, htf, hcover⟩ := hK.finite_cover_balls hε
+  set T := htf.toFinset with hT
+  choose! y hy using hFne
+  set g : E → E := fun x => T.centerMass (fun c => tent ε c x) y with hg
+  have hsum : ∀ x ∈ K, 0 < ∑ c ∈ T, tent ε c x := by
+    intro x hx
+    obtain ⟨c, hc, hxc⟩ := mem_iUnion₂.1 (hcover hx)
+    exact Finset.sum_pos' (fun c _ => tent_nonneg ε c x)
+      ⟨c, htf.mem_toFinset.2 hc, tent_pos_iff.2 (mem_ball.1 hxc)⟩
+  have hgmem : ∀ x ∈ K, g x ∈ convexHull ℝ (⋃ x' ∈ K ∩ ball x ε, F x') := by
+    intro x hx
+    have hfil : ∑ c ∈ T with tent ε c x ≠ 0, tent ε c x = ∑ c ∈ T, tent ε c x :=
+      Finset.sum_filter_ne_zero T
+    change T.centerMass (fun c => tent ε c x) y ∈ _
+    rw [← Finset.centerMass_filter_ne_zero y]
+    refine Finset.centerMass_mem_convexHull _ (fun c _ => tent_nonneg ε c x)
+      (hfil ▸ hsum x hx) ?_
+    intro c hc
+    obtain ⟨hcT, hpos⟩ := Finset.mem_filter.1 hc
+    have hcK : c ∈ K := htK (htf.mem_toFinset.1 hcT)
+    refine mem_iUnion₂.2 ⟨c, ⟨hcK, ?_⟩, hy c hcK⟩
+    rw [mem_ball, dist_comm]
+    exact tent_pos_iff.1 (lt_of_le_of_ne (tent_nonneg ε c x) (Ne.symm hpos))
+  have hgK : MapsTo g K K := fun x hx =>
+    convexHull_min (iUnion₂_subset fun x' hx' => hFK x' hx'.1) hconv (hgmem x hx)
+  have hgc : ContinuousOn g K := by
+    have hs : ContinuousOn (fun x => ∑ c ∈ T, tent ε c x) K :=
+      (continuous_finsetSum T fun c _ => continuous_tent ε c).continuousOn
+    have hv : ContinuousOn (fun x => ∑ c ∈ T, tent ε c x • y c) K :=
+      (continuous_finsetSum T fun c _ => (continuous_tent ε c).smul continuous_const).continuousOn
+    exact (hs.inv₀ fun x hx => (hsum x hx).ne').smul hv
+  obtain ⟨x, hx, hfx⟩ := schauder hK hconv hne hgc hgK
+  have h := hgmem x hx
+  rw [hfx] at h
+  exact ⟨x, hx, h⟩
+
+omit [NormedSpace ℝ E] in
+/-- **A closed graph into a compact set is upper hemicontinuous**: for every `δ > 0`, the values
+of `F` at points of `K` near `a` lie in the `δ`-thickening of `F a`. -/
+theorem exists_uhc {K : Set E} {F : E → Set E} (hK : IsCompact K) (hFK : ∀ x ∈ K, F x ⊆ K)
+    (hgraph : IsClosed (graphOn K F)) {a : E} (hFa : (F a).Nonempty) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ η > 0, ∀ x' ∈ K, dist x' a < η → F x' ⊆ thickening δ (F a) := by
+  by_contra hcon
+  have hseq : ∀ n : ℕ, ∃ x' ∈ K, dist x' a < 1 / ((n : ℝ) + 1) ∧
+      ∃ y ∈ F x', δ ≤ infDist y (F a) := by
+    intro n
+    by_contra hn
+    refine hcon ⟨1 / ((n : ℝ) + 1), by positivity, fun x' hx' hd y hy => ?_⟩
+    rw [mem_thickening_iff_infDist_lt hFa]
+    by_contra hy'
+    exact hn ⟨x', hx', hd, y, hy, not_lt.1 hy'⟩
+  choose x' hx'K hx'd y hyF hyd using hseq
+  obtain ⟨b, -, φ, hφ, hlim⟩ := hK.tendsto_subseq fun n => hFK _ (hx'K n) (hyF n)
+  have hxlim : Tendsto (x' ∘ φ) atTop (𝓝 a) := by
+    refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun n => dist_nonneg)
+      (fun n => (hx'd (φ n)).le) ?_)
+    exact tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop
+  have hgr : (a, b) ∈ graphOn K F :=
+    hgraph.mem_of_tendsto (hxlim.prodMk_nhds hlim)
+      (Eventually.of_forall fun n => ⟨hx'K (φ n), hyF (φ n)⟩)
+  have h1 : δ ≤ infDist b (F a) :=
+    ge_of_tendsto (((continuous_infDist_pt (F a)).tendsto b).comp hlim)
+      (Eventually.of_forall fun n => hyd (φ n))
+  rw [infDist_zero_of_mem hgr.2] at h1
+  linarith
+
+/-- **Kakutani's fixed-point theorem** (Kakutani 1941; Bohnenblust–Karlin 1950; Glicksberg 1952).
+Let `K` be a nonempty compact convex subset of a real normed space and `F` a correspondence with
+nonempty convex values in `K` at points of `K` and a closed graph over `K`. Then `F` has a fixed
+point: some `x ∈ K` with `x ∈ F x`. -/
+theorem kakutani {K : Set E} {F : E → Set E} (hK : IsCompact K) (hconv : Convex ℝ K)
+    (hne : K.Nonempty) (hFne : ∀ x ∈ K, (F x).Nonempty) (hFconv : ∀ x ∈ K, Convex ℝ (F x))
+    (hFK : ∀ x ∈ K, F x ⊆ K) (hgraph : IsClosed (graphOn K F)) : ∃ x ∈ K, x ∈ F x := by
+  have happ : ∀ n : ℕ, ∃ x ∈ K,
+      x ∈ convexHull ℝ (⋃ x' ∈ K ∩ ball x (1 / ((n : ℝ) + 1)), F x') :=
+    fun n => exists_approx_fixedPoint hK hconv hne hFne hFK (by positivity)
+  choose x hxK hxhull using happ
+  obtain ⟨a, haK, φ, hφ, hlim⟩ := hK.tendsto_subseq hxK
+  refine ⟨a, haK, ?_⟩
+  rw [← (isClosed_apply_of_isClosed_graphOn hgraph haK).closure_eq,
+    closure_eq_iInter_cthickening]
+  refine mem_iInter₂.2 fun δ hδ => ?_
+  obtain ⟨η, hη, huhc⟩ := exists_uhc hK hFK hgraph (hFne a haK) hδ
+  have h1 : ∀ᶠ n in atTop, dist ((x ∘ φ) n) a < η / 2 :=
+    Metric.tendsto_nhds.1 hlim (η / 2) (half_pos hη)
+  have h2 : ∀ᶠ n in atTop, 1 / ((φ n : ℝ) + 1) < η / 2 :=
+    (tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop).eventually
+      (gt_mem_nhds (half_pos hη))
+  have hev : ∀ᶠ n in atTop, (x ∘ φ) n ∈ thickening δ (F a) := by
+    filter_upwards [h1, h2] with n hn1 hn2
+    refine convexHull_min ?_ ((hFconv a haK).thickening δ) (hxhull (φ n))
+    refine iUnion₂_subset fun x' hx' => huhc x' hx'.1 ?_
+    calc dist x' a ≤ dist x' (x (φ n)) + dist (x (φ n)) a := dist_triangle _ _ _
+      _ < η / 2 + η / 2 := add_lt_add ((mem_ball.1 hx'.2).trans hn2) hn1
+      _ = η := add_halves η
+  exact closure_thickening_subset_cthickening δ _ (mem_closure_of_tendsto hlim hev)
+
+/-- **Kakutani's theorem in `ℝⁿ`**, the form in which it is usually quoted. -/
+theorem kakutani_euclidean {n : ℕ} {K : Set (EuclideanSpace ℝ (Fin n))}
+    {F : EuclideanSpace ℝ (Fin n) → Set (EuclideanSpace ℝ (Fin n))} (hK : IsCompact K)
+    (hconv : Convex ℝ K) (hne : K.Nonempty) (hFne : ∀ x ∈ K, (F x).Nonempty)
+    (hFconv : ∀ x ∈ K, Convex ℝ (F x)) (hFK : ∀ x ∈ K, F x ⊆ K)
+    (hgraph : IsClosed (graphOn K F)) : ∃ x ∈ K, x ∈ F x :=
+  kakutani hK hconv hne hFne hFconv hFK hgraph
+
+end Kreps.GeneralEquilibrium.FixedPoint
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Economies and Walrasian equilibrium
+
+Kreps I, Definitions 14.2–14.3 and Proposition 14.4, pp. 329–334.
+Prices are unrestricted real vectors. Market clearing and social feasibility permit disposal.
+Consumption spaces are arbitrary sets; the orthant assumption is explicit where needed.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- The primitives of a finite private-ownership economy, pp. 329–330. -/
+structure Economy (H F : Type*) [Fintype H] [Fintype F] (k : ℕ) where
+  /-- Consumption spaces. -/
+  consumption : H → Set (Fin k → ℝ)
+  /-- Utility functions, restricted to the consumption spaces. -/
+  utility : H → (Fin k → ℝ) → ℝ
+  /-- Consumers' commodity endowments. -/
+  endowment : H → Fin k → ℝ
+  /-- Each consumer owns a bundle in her consumption space. -/
+  endowment_mem : ∀ h, endowment h ∈ consumption h
+  /-- Firms' production possibility sets. -/
+  production : F → Set (Fin k → ℝ)
+  /-- A firm has some available production plan. -/
+  production_nonempty : ∀ f, (production f).Nonempty
+  /-- Consumer ownership shares of firms. -/
+  share : H → F → ℝ
+  /-- Shares are nonnegative. -/
+  share_nonneg : ∀ h f, 0 ≤ share h f
+  /-- Consumers jointly own each entire firm. -/
+  share_sum : ∀ f, ∑ h, share h f = 1
+
+/-- Endogenous wealth from endowment and distributed profits, p. 331. -/
+noncomputable def wealth (E : Economy H F k) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : ℝ :=
+  p ⬝ᵥ E.endowment h + ∑ f, E.share h f * (p ⬝ᵥ z f)
+
+variable (E : Economy H F k) (p : Fin k → ℝ)
+  (x : H → Fin k → ℝ) (z : F → Fin k → ℝ)
+
+/-- Definition 14.2: consumer optimality, firm optimality, and market clearing with disposal. -/
+structure WalrasianEquilibrium : Prop where
+  /-- Consumption feasibility. -/
+  consumption_mem : ∀ h, x h ∈ E.consumption h
+  /-- Endogenous budget constraints. -/
+  budget : ∀ h, p ⬝ᵥ x h ≤ wealth E p z h
+  /-- Consumers maximize utility subject to their budgets. -/
+  consumer_optimal : ∀ h y, y ∈ E.consumption h →
+    p ⬝ᵥ y ≤ wealth E p z h → E.utility h y ≤ E.utility h (x h)
+  /-- Production feasibility. -/
+  production_mem : ∀ f, z f ∈ E.production f
+  /-- Firms maximize profit at the same prices. -/
+  firm_optimal : ∀ f y, y ∈ E.production f → p ⬝ᵥ y ≤ p ⬝ᵥ z f
+  /-- Free disposal of aggregate excess supply. -/
+  clearing : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Definition 14.3: an allocation is socially feasible if some production plans support it. -/
+def SociallyFeasible (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  (∀ h, x h ∈ E.consumption h) ∧ ∃ z : F → Fin k → ℝ,
+    (∀ f, z f ∈ E.production f) ∧
+      ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Every equilibrium allocation is socially feasible. -/
+theorem WalrasianEquilibrium.sociallyFeasible {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) : SociallyFeasible E x :=
+  ⟨he.consumption_mem, z, he.production_mem, he.clearing⟩
+
+/-- Endogenous wealth scales linearly with prices. -/
+theorem wealth_scale (E : Economy H F k) (a : ℝ) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : wealth E (a • p) z h = a * wealth E p z h := by
+  simp only [wealth, smul_dotProduct, smul_eq_mul, mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro f _
+  ring
+
+/-- Proposition 14.4(a): multiplying equilibrium prices by a positive scalar preserves it. -/
+theorem proposition_14_4a {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {a : ℝ} (ha : 0 < a) :
+    WalrasianEquilibrium E (a • p) x z := by
+  refine ⟨he.consumption_mem, ?_, ?_, he.production_mem, ?_, he.clearing⟩
+  · intro h
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale] using
+      mul_le_mul_of_nonneg_left (he.budget h) ha.le
+  · intro h y hy hb
+    apply he.consumer_optimal h y hy
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale, mul_le_mul_iff_right₀ ha] using hb
+  · intro f y hy
+    simpa only [smul_dotProduct, smul_eq_mul] using
+      mul_le_mul_of_nonneg_left (he.firm_optimal f y hy) ha.le
+
+/-- Local insatiability on a consumption space, with the ambient metric. -/
+def LocallyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∀ ε > 0, ∃ y ∈ X, dist y x < ε ∧ u x < u y
+
+/-- Global insatiability on a consumption space. -/
+def GloballyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∃ y ∈ X, u x < u y
+
+/-- Local insatiability implies global insatiability. -/
+theorem LocallyInsatiableOn.globally {X : Set (Fin k → ℝ)} {u}
+    (hu : LocallyInsatiableOn X u) : GloballyInsatiableOn X u := by
+  intro x hx
+  obtain ⟨y, hy, _, hbetter⟩ := hu x hx 1 zero_lt_one
+  exact ⟨y, hy, hbetter⟩
+
+/-- Proposition 14.4(b): a locally insatiable consumer exhausts endogenous wealth.
+The neighborhood argument of Proposition 3.1(d) works for arbitrary real prices. -/
+theorem proposition_14_4b {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    p ⬝ᵥ x h = wealth E p z h := by
+  apply le_antisymm (he.budget h)
+  by_contra hn
+  have hslack : p ⬝ᵥ x h < wealth E p z h := lt_of_not_ge hn
+  have hc : Continuous (fun y : Fin k → ℝ => p ⬝ᵥ y) := by fun_prop
+  have hopen : IsOpen {y : Fin k → ℝ | p ⬝ᵥ y < wealth E p z h} :=
+    isOpen_lt hc continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hopen (x h) hslack
+  obtain ⟨y, hy, hd, hu'⟩ := hu (x h) (he.consumption_mem h) ε hε
+  exact (not_lt_of_ge (he.consumer_optimal h y hy (hb hd).le)) hu'
+
+/-- Proposition 14.4(c): global insatiability excludes the zero price vector. -/
+theorem proposition_14_4c {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : GloballyInsatiableOn (E.consumption h) (E.utility h)) : p ≠ 0 := by
+  intro hp
+  obtain ⟨y, hy, hbetter⟩ := hu (x h) (he.consumption_mem h)
+  have hb : p ⬝ᵥ y ≤ wealth E p z h := by simp [hp, wealth]
+  exact (not_lt_of_ge (he.consumer_optimal h y hy hb)) hbetter
+
+/-- Profit maximizers earn nonnegative profits when doing nothing is feasible. -/
+theorem equilibrium_profit_nonneg {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} (h0 : 0 ∈ E.production f) :
+    0 ≤ p ⬝ᵥ z f := by simpa using he.firm_optimal f 0 h0
+
+/-- Nonnegative profits make a consumer's initial endowment affordable, p. 331. -/
+theorem endowment_affordable {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (h0 : ∀ f, 0 ∈ E.production f) (h : H) :
+    p ⬝ᵥ E.endowment h ≤ wealth E p z h := by
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun f _ =>
+    mul_nonneg (E.share_nonneg h f) (equilibrium_profit_nonneg he (h0 f)))
+
+/-- Aggregate wealth is aggregate endowment value plus aggregate profit. -/
+theorem aggregate_wealth (E : Economy H F k) (p : Fin k → ℝ) (z : F → Fin k → ℝ) :
+    ∑ h, wealth E p z h = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  simp only [wealth, Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro f _
+  rw [← Finset.sum_mul, E.share_sum, one_mul]
+
+/-- Proposition 14.4(e), aggregate Walras' law. -/
+theorem proposition_14_4e_walras {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    (∑ h, p ⬝ᵥ x h) = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  calc (∑ h, p ⬝ᵥ x h) = ∑ h, wealth E p z h :=
+      Finset.sum_congr rfl fun h _ => proposition_14_4b he (hu h)
+    _ = _ := aggregate_wealth E p z
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Equilibrium prices
+
+Kreps I, Proposition 14.4(d–e) and Proposition 14.5, pp. 333–335.
+The statements isolate the one-commodity conditions used in the printed proofs.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Aggregate excess supply of a commodity. -/
+noncomputable def excessSupply (E : Economy H F k) (x : H → Fin k → ℝ)
+    (z : F → Fin k → ℝ) (i : Fin k) : ℝ :=
+  (∑ h, E.endowment h i) + (∑ f, z f i) - ∑ h, x h i
+
+/-- Market clearing means nonnegative aggregate excess supply. -/
+theorem excessSupply_nonneg {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (i : Fin k) : 0 ≤ excessSupply E x z i :=
+  sub_nonneg.mpr (he.clearing i)
+
+/-- The value of aggregate excess supply, expanding the finite sums. -/
+theorem value_excessSupply (E : Economy H F k) (p : Fin k → ℝ)
+    (x : H → Fin k → ℝ) (z : F → Fin k → ℝ) :
+    p ⬝ᵥ excessSupply E x z =
+      (∑ h, p ⬝ᵥ E.endowment h) + (∑ f, p ⬝ᵥ z f) - ∑ h, p ⬝ᵥ x h := by
+  simp only [dotProduct, excessSupply, mul_sub, mul_add, Finset.mul_sum,
+    Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [Finset.sum_comm, Finset.sum_comm (f := fun i f => p i * z f i),
+    Finset.sum_comm (f := fun i h => p i * x h i)]
+
+/-- Each component's price times excess supply is zero under aggregate Walras' law. -/
+theorem equilibrium_complementarity {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 ≤ p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (i : Fin k) :
+    p i * excessSupply E x z i = 0 := by
+  have hw : p ⬝ᵥ excessSupply E x z = 0 := by
+    rw [value_excessSupply, proposition_14_4e_walras he hu, sub_self]
+  have hnon : ∀ j ∈ Finset.univ, 0 ≤ p j * excessSupply E x z j :=
+    fun j _ => mul_nonneg (hp j) (excessSupply_nonneg he j)
+  exact (Finset.sum_eq_zero_iff_of_nonneg hnon).mp hw i (Finset.mem_univ i)
+
+/-- Proposition 14.4(e): a good in strict excess supply has zero price. -/
+theorem proposition_14_4e_free_good {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 ≤ p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) {i : Fin k}
+    (hs : 0 < excessSupply E x z i) : p i = 0 :=
+  (mul_eq_zero.mp (equilibrium_complementarity he hp hu i)).resolve_right hs.ne'
+
+/-- Strictly positive prices imply exact clearing under local insatiability. -/
+theorem positive_prices_exact_clearing {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 < p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (i : Fin k) :
+    (∑ h, x h i) = (∑ h, E.endowment h i) + ∑ f, z f i := by
+  have hcomp := equilibrium_complementarity he (fun j => (hp j).le) hu i
+  have hz := (mul_eq_zero.mp hcomp).resolve_left (hp i).ne'
+  exact (sub_eq_zero.mp hz).symm
+
+/-- A firm can freely dispose of a particular commodity. -/
+def FreeDisposalGood (Z : Set (Fin k → ℝ)) (i : Fin k) : Prop :=
+  ∀ y ∈ Z, ∀ t : ℝ, 0 ≤ t → y - t • Pi.single i 1 ∈ Z
+
+/-- Proposition 14.4(d), firm case: free disposal of a good excludes a negative price. -/
+theorem proposition_14_4d_firm {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} {i : Fin k}
+    (hfd : FreeDisposalGood (E.production f) i) : 0 ≤ p i := by
+  have h := he.firm_optimal f (z f - Pi.single i 1)
+    (by simpa using hfd (z f) (he.production_mem f) 1 zero_le_one)
+  simp only [dotProduct_sub, dotProduct_single, mul_one] at h
+  linarith
+
+/-- Proposition 14.4(d), consumer case: nondecreasing globally insatiable utility on the
+nonnegative orthant excludes negative prices. -/
+theorem proposition_14_4d_consumer {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hX : E.consumption h = Set.Ici 0)
+    (hu : GloballyInsatiableOn (E.consumption h) (E.utility h))
+    (hmono : MonotoneOn (E.utility h) (E.consumption h)) (i : Fin k) : 0 ≤ p i := by
+  classical
+  by_contra hn
+  have hpi : p i < 0 := lt_of_not_ge hn
+  obtain ⟨y, hy, hbetter⟩ := hu (x h) (he.consumption_mem h)
+  let t : ℝ := (|p ⬝ᵥ y - wealth E p z h| + 1) / (-p i)
+  have ht : 0 ≤ t := div_nonneg (by positivity) (neg_nonneg.mpr hpi.le)
+  have hnew : y + t • Pi.single i 1 ∈ E.consumption h := by
+    rw [hX] at hy ⊢
+    intro j
+    change 0 ≤ y j + t * (Pi.single i (1 : ℝ) : Fin k → ℝ) j
+    exact add_nonneg (hy j) (mul_nonneg ht (by by_cases hji : j = i <;> simp [hji]))
+  have hle : y ≤ y + t • Pi.single i 1 := by
+    intro j
+    change y j ≤ y j + t * (Pi.single i (1 : ℝ) : Fin k → ℝ) j
+    exact le_add_of_nonneg_right (mul_nonneg ht (by by_cases hji : j = i <;> simp [hji]))
+  have htp : t * p i = -(|p ⬝ᵥ y - wealth E p z h| + 1) := by
+    dsimp [t]
+    field_simp [hpi.ne]
+  have hb : p ⬝ᵥ (y + t • Pi.single i 1) ≤ wealth E p z h := by
+    rw [dotProduct_add, dotProduct_smul, dotProduct_single]
+    simp only [smul_eq_mul, mul_one, htp]
+    linarith [le_abs_self (p ⬝ᵥ y - wealth E p z h)]
+  have hopt := he.consumer_optimal h _ hnew hb
+  exact not_lt_of_ge hopt (hbetter.trans_le (hmono hy hnew hle))
+
+/-- Strict desirability of a good: increasing it alone strictly increases utility. -/
+def StrictlyDesirableGood (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ)
+    (i : Fin k) : Prop :=
+  ∀ y ∈ X, ∀ t : ℝ, 0 < t → y + t • Pi.single i 1 ∈ X ∧ u y < u (y + t • Pi.single i 1)
+
+/-- Proposition 14.5, part 1: a strictly desirable commodity has strictly positive price. -/
+theorem proposition_14_5_part1 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H} {i : Fin k}
+    (hi : StrictlyDesirableGood (E.consumption h) (E.utility h) i) : 0 < p i := by
+  by_contra hn
+  have hn' : p i ≤ 0 := le_of_not_gt hn
+  obtain ⟨hy, hbetter⟩ := hi (x h) (he.consumption_mem h) 1 zero_lt_one
+  have hb : p ⬝ᵥ (x h + (1 : ℝ) • Pi.single i 1) ≤ wealth E p z h := by
+    simp only [one_smul, dotProduct_add, dotProduct_single, mul_one]
+    linarith [he.budget h]
+  exact (not_lt_of_ge (he.consumer_optimal h _ hy hb)) hbetter
+
+/-- Proposition 14.5, part 2: an incremental input to a positively priced output also has
+positive price. The hypothesis is required at every feasible production plan as in the book. -/
+theorem proposition_14_5_part2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} {i j : Fin k} (hij : i ≠ j)
+    (hi : 0 < p i)
+    (htech : ∀ y ∈ E.production f, ∃ y' ∈ E.production f,
+      0 < y' i - y i ∧ y' j - y j < 0 ∧ ∀ l, l ≠ i → l ≠ j → y' l = y l) :
+    0 < p j := by
+  classical
+  by_contra hn
+  have hj : p j ≤ 0 := le_of_not_gt hn
+  obtain ⟨y, hy, hdi, hdj, hrest⟩ := htech (z f) (he.production_mem f)
+  have hvec : y - z f = (y i - z f i) • Pi.single i 1 +
+      (y j - z f j) • Pi.single j 1 := by
+    ext l
+    by_cases hli : l = i
+    · subst l; simp [hij]
+    by_cases hlj : l = j
+    · subst l; simp [hij.symm]
+    simp [hli, hlj, hrest l hli hlj]
+  have hval : p ⬝ᵥ y - p ⬝ᵥ z f =
+      (y i - z f i) * p i + (y j - z f j) * p j := by
+    rw [← dotProduct_sub, hvec, dotProduct_add]
+    simp only [dotProduct_smul, smul_eq_mul, dotProduct_single, mul_one]
+  have hfirst : 0 < (y i - z f i) * p i := mul_pos hdi hi
+  have hsecond : 0 ≤ (y j - z f j) * p j := mul_nonneg_of_nonpos_of_nonpos hdj.le hj
+  linarith [he.firm_optimal f y hy]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Fixed-point theory: Appendix 8
+
+Kreps I, pp. 535–542. Brouwer and Kakutani are proved through attributed local copies of
+LeanEconomics' analytic proofs. Banach is Mathlib's contraction theorem. Tarski and Zhou are
+proved directly with the book's order completeness hypotheses. See the appendix inventory for
+the remaining rational-interval construction. Nadler is proved in `Nadler.lean`.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped NNReal
+
+/-- Proposition A8.1: the interval fixed-point theorem, by the intermediate value theorem. -/
+theorem proposition_A8_1 {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc 0 1))
+    (hm : Set.MapsTo f (Set.Icc 0 1) (Set.Icc 0 1)) :
+    ∃ x ∈ Set.Icc (0 : ℝ) 1, f x = x := by
+  have hφ : ContinuousOn (fun x => f x - x) (Set.Icc 0 1) := hf.sub continuousOn_id
+  have h0 := hm (Set.left_mem_Icc.mpr zero_le_one)
+  have h1 := hm (Set.right_mem_Icc.mpr zero_le_one)
+  obtain ⟨x, hx, hx0⟩ := intermediate_value_Icc' zero_le_one hφ
+    (show (0 : ℝ) ∈ Set.Icc (f 1 - 1) (f 0 - 0) by constructor <;> linarith [h0.1, h1.2])
+  exact ⟨x, hx, by linarith [hx0]⟩
+
+/-- Proposition A8.2: Brouwer on any nonempty compact convex subset of finite-dimensional
+commodity space; the map's domain is exactly that subset. -/
+theorem proposition_A8_2 {k : ℕ} {X : Set (Fin k → ℝ)}
+    (hne : X.Nonempty) (hc : IsCompact X) (hv : Convex ℝ X)
+    {f : X → X} (hf : Continuous f) : ∃ x, f x = x :=
+  FixedPoint.brouwer_subtype hc hv hne hf
+
+/-- Kreps' sequential definition of upper semicontinuity on a compact domain (Appendix 3).
+It includes closed values because constant input sequences are permitted. -/
+def UpperSemicontinuousCorrespondence {k : ℕ} (X : Set (Fin k → ℝ))
+    (F : (Fin k → ℝ) → Set (Fin k → ℝ)) : Prop :=
+  ∀ (xs ys : ℕ → Fin k → ℝ) (x y : Fin k → ℝ),
+    (∀ n, xs n ∈ X) → x ∈ X → (∀ n, ys n ∈ F (xs n)) →
+    Tendsto xs atTop (𝓝 x) → Tendsto ys atTop (𝓝 y) → y ∈ F x
+
+/-- On a closed domain, the sequential condition gives the closed graph required by Kakutani. -/
+theorem upperSemicontinuous_closedGraph {k : ℕ} {X : Set (Fin k → ℝ)}
+    {F : (Fin k → ℝ) → Set (Fin k → ℝ)} (hX : IsClosed X)
+    (hF : UpperSemicontinuousCorrespondence X F) : IsClosed (FixedPoint.graphOn X F) := by
+  refine IsSeqClosed.isClosed fun s a hs ha => ?_
+  have hx : Tendsto (fun n => (s n).1) atTop (𝓝 a.1) := (continuous_fst.tendsto _).comp ha
+  have hy : Tendsto (fun n => (s n).2) atTop (𝓝 a.2) := (continuous_snd.tendsto _).comp ha
+  have haX := hX.mem_of_tendsto hx (Eventually.of_forall fun n => (hs n).1)
+  exact ⟨haX, hF _ _ _ _ (fun n => (hs n).1) haX (fun n => (hs n).2) hx hy⟩
+
+/-- Proposition A8.3, also Proposition 14.6: Kakutani with the book's upper-semicontinuity
+hypothesis, derived from the fully proved closed-graph theorem. -/
+theorem proposition_A8_3 {k : ℕ} {X : Set (Fin k → ℝ)}
+    (hne : X.Nonempty) (hc : IsCompact X) (hv : Convex ℝ X)
+    {F : (Fin k → ℝ) → Set (Fin k → ℝ)} (hF : UpperSemicontinuousCorrespondence X F)
+    (hneF : ∀ x ∈ X, (F x).Nonempty) (hvF : ∀ x ∈ X, Convex ℝ (F x))
+    (hm : ∀ x ∈ X, F x ⊆ X) : ∃ x ∈ X, x ∈ F x :=
+  FixedPoint.kakutani hc hv hne hneF hvF hm (upperSemicontinuous_closedGraph hc.isClosed hF)
+
+/-- Proposition 14.6, the Kakutani theorem used in Chapter 14, p. 338. -/
+theorem proposition_14_6 {k : ℕ} {X : Set (Fin k → ℝ)}
+    (hne : X.Nonempty) (hc : IsCompact X) (hv : Convex ℝ X)
+    {F : (Fin k → ℝ) → Set (Fin k → ℝ)} (hF : UpperSemicontinuousCorrespondence X F)
+    (hneF : ∀ x ∈ X, (F x).Nonempty) (hvF : ∀ x ∈ X, Convex ℝ (F x))
+    (hm : ∀ x ∈ X, F x ⊆ X) : ∃ x ∈ X, x ∈ F x :=
+  proposition_A8_3 hne hc hv hF hneF hvF hm
+
+/-- Corollary A8.4: transport Brouwer through a homeomorphism. Nonemptiness, implicit in the
+printed reference to Brouwer, is explicit; the empty space has no fixed point. -/
+theorem corollary_A8_4 {X : Type*} [TopologicalSpace X] {k : ℕ}
+    {Y : Set (Fin k → ℝ)} (hne : Y.Nonempty) (hc : IsCompact Y) (hv : Convex ℝ Y)
+    (e : X ≃ₜ Y) {f : X → X} (hf : Continuous f) : ∃ x, f x = x := by
+  obtain ⟨y, hy⟩ := proposition_A8_2 hne hc hv
+    (e.continuous.comp (hf.comp e.symm.continuous))
+  refine ⟨e.symm y, e.injective ?_⟩
+  simpa only [Function.comp_apply, Homeomorph.apply_symm_apply] using hy
+
+/-- Definition A8.5: a contraction with some real Lipschitz bound less than one. -/
+def IsContraction {X : Type*} [MetricSpace X] (f : X → X) : Prop :=
+  ∃ a : ℝ, a < 1 ∧ ∀ x y, dist (f x) (f y) ≤ a * dist x y
+
+/-- Proposition A8.6: existence and uniqueness on every nonempty complete metric space. -/
+theorem proposition_A8_6 {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    {f : X → X} (hf : IsContraction f) : ∃! x, f x = x := by
+  obtain ⟨a, ha, hdist⟩ := hf
+  let b : ℝ≥0 := ⟨max 0 a, le_max_left _ _⟩
+  have hb : ContractingWith b f := by
+    constructor
+    · exact max_lt zero_lt_one ha
+    · apply LipschitzWith.of_dist_le_mul
+      intro x y
+      exact (hdist x y).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) dist_nonneg)
+  exact ⟨hb.fixedPoint f, hb.fixedPoint_isFixedPt, fun _ hx => hb.fixedPoint_unique hx⟩
+
+/-- The convergence and geometric error estimate in the proof of A8.6, p. 538. -/
+theorem banach_iteration {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    {f : X → X} {a : ℝ≥0} (hf : ContractingWith a f) (x : X) :
+    Tendsto (fun n => f^[n] x) atTop (𝓝 (hf.fixedPoint f)) ∧
+      ∀ n, dist (f^[n] x) (hf.fixedPoint f) ≤ dist x (f x) * (a : ℝ) ^ n / (1 - a) :=
+  ⟨hf.tendsto_iterate_fixedPoint x, hf.apriori_dist_iterate_fixedPoint_le x⟩
+
+/-- Proposition A8.10, in exactly the order-completeness form of the book: a bottom element
+and suprema of all nonempty subsets suffice. The greatest fixed point is also the supremum of
+all fixed points. Binary joins and a top element follow from these hypotheses. -/
+theorem proposition_A8_10 {X : Type*} [PartialOrder X] (bottom : X)
+    (hbottom : ∀ x, bottom ≤ x)
+    (hsup : ∀ S : Set X, S.Nonempty → ∃ s, IsLUB S s)
+    {f : X → X} (hf : Monotone f) :
+    ∃ x, f x = x ∧ IsLUB {y | f y = y} x := by
+  let S : Set X := {x | x ≤ f x}
+  obtain ⟨x, hx⟩ := hsup S ⟨bottom, hbottom (f bottom)⟩
+  have hxf : x ≤ f x := hx.2 (fun y hy => hy.trans (hf (hx.1 hy)))
+  have hfx : f x ≤ x := hx.1 (hf hxf)
+  have heq : f x = x := le_antisymm hfx hxf
+  refine ⟨x, heq, ?_⟩
+  constructor
+  · intro y hy
+    exact hx.1 (le_of_eq hy.symm)
+  · intro y hy
+    exact hy heq
+
+/-- Proposition A8.11: Zhou's correspondence version of Tarski, with the printed join
+condition and attainment of the supremum of every value. -/
+theorem proposition_A8_11 {X : Type*} [SemilatticeSup X] (bottom : X)
+    (hbottom : ∀ x, bottom ≤ x)
+    (hsup : ∀ S : Set X, S.Nonempty → ∃ s, IsLUB S s)
+    {F : X → Set X} (hvalues : ∀ x, ∃ m ∈ F x, IsLUB (F x) m)
+    (hjoin : ∀ x y, y ≤ x → ∀ u ∈ F x, ∀ v ∈ F y, u ⊔ v ∈ F x) :
+    ∃ x, x ∈ F x := by
+  choose f hfmem hflub using hvalues
+  have hm : Monotone f := by
+    intro y x hyx
+    have h := (hflub x).1 (hjoin x y hyx (f x) (hfmem x) (f y) (hfmem y))
+    exact le_sup_right.trans h
+  obtain ⟨x, hx, _⟩ := proposition_A8_10 bottom hbottom hsup hm
+  exact ⟨x, by simpa only [hx] using hfmem x⟩
+
+/-- The cube example following A8.10: continuity is not needed for a monotone cube self-map. -/
+theorem tarski_cube {k : ℕ} {f : (Fin k → Set.Icc (0 : ℝ) 1) →
+    (Fin k → Set.Icc (0 : ℝ) 1)} (hf : Monotone f) : ∃ x, f x = x := by
+  let g : (Fin k → Set.Icc (0 : ℝ) 1) →o (Fin k → Set.Icc (0 : ℝ) 1) := ⟨f, hf⟩
+  exact ⟨g.gfp, g.isFixedPt_gfp⟩
+
+/-- The real-line counterexample on p. 540: without an upper bound, translation has no fixed
+point despite monotonicity and conditional completeness. -/
+theorem translation_no_fixed_point : Monotone (fun x : ℝ => x + 1) ∧
+    ¬ ∃ x : ℝ, x + 1 = x := by
+  constructor
+  · intro x y h; linarith
+  · rintro ⟨x, hx⟩; linarith
+
+/-- The nonpositive half-line example on p. 540: removing the lower bound is also fatal. -/
+theorem negative_translation_no_fixed_point :
+    Set.MapsTo (fun x : ℝ => x - 1) (Set.Iic 0) (Set.Iic 0) ∧
+      Monotone (fun x : ℝ => x - 1) ∧ ¬ ∃ x ∈ Set.Iic (0 : ℝ), x - 1 = x := by
+  refine ⟨fun x hx => by change x ≤ 0 at hx; change x - 1 ≤ 0; linarith, ?_, ?_⟩
+  · intro x y h; linarith
+  · rintro ⟨x, _, hx⟩; linarith
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Nadler's fixed-point theorem
+
+Kreps I, Definition A8.7 and Proposition A8.8, p. 538. This is the compact-valued version
+on an arbitrary nonempty complete metric space. The proof follows the requested nearest-point
+iteration, whose successive distances decrease geometrically. Uniqueness is not asserted.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology Metric
+
+/-- Definition A8.7: a correspondence is contractive in the Hausdorff metric. Nonempty
+compact values are supplied separately, ensuring Hausdorff distances are finite. -/
+def ContractiveCorrespondence {X : Type*} [MetricSpace X] (F : X → Set X) : Prop :=
+  ∃ a : ℝ, a < 1 ∧ ∀ x y, hausdorffDist (F x) (F y) ≤ a * dist x y
+
+/-- Proposition A8.8: every nonempty compact-valued Hausdorff contraction on a nonempty
+complete metric space has a fixed point. -/
+theorem proposition_A8_8 {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    {F : X → Set X} (hne : ∀ x, (F x).Nonempty) (hc : ∀ x, IsCompact (F x))
+    (hcontract : ContractiveCorrespondence F) : ∃ x, x ∈ F x := by
+  classical
+  obtain ⟨r, hr, hdist⟩ := hcontract
+  let a := max 0 r
+  have ha0 : 0 ≤ a := le_max_left _ _
+  have ha1 : a < 1 := max_lt zero_lt_one hr
+  have ha : ∀ x y, hausdorffDist (F x) (F y) ≤ a * dist x y := fun x y =>
+    (hdist x y).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) dist_nonneg)
+  choose next hnext hdnext using fun x => (hc x).exists_infDist_eq_dist (hne x) x
+  let x₀ : X := Classical.choice inferInstance
+  let xs : ℕ → X := fun n => next^[n] x₀
+  have hsucc : ∀ n, xs (n + 1) = next (xs n) := fun n => Function.iterate_succ_apply' ..
+  have hmem : ∀ n, xs (n + 1) ∈ F (xs n) := fun n => hsucc n ▸ hnext (xs n)
+  have hfinite : ∀ x y, hausdorffEDist (F x) (F y) ≠ ⊤ := fun x y =>
+    hausdorffEDist_ne_top_of_nonempty_of_bounded (hne x) (hne y)
+      (hc x).isBounded (hc y).isBounded
+  have hstep : ∀ n, dist (xs (n + 1)) (xs (n + 2)) ≤ a * dist (xs n) (xs (n + 1)) := by
+    intro n
+    calc dist (xs (n + 1)) (xs (n + 2)) = infDist (xs (n + 1)) (F (xs (n + 1))) := by
+          rw [hsucc (n + 1), hdnext]
+      _ ≤ hausdorffDist (F (xs n)) (F (xs (n + 1))) :=
+          infDist_le_hausdorffDist_of_mem (hmem n) (hfinite _ _)
+      _ ≤ a * dist (xs n) (xs (n + 1)) := ha _ _
+  have hgeom : ∀ n, dist (xs n) (xs (n + 1)) ≤ dist (xs 0) (xs 1) * a ^ n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      calc dist (xs (n + 1)) (xs (n + 1 + 1)) ≤ a * dist (xs n) (xs (n + 1)) := hstep n
+        _ ≤ a * (dist (xs 0) (xs 1) * a ^ n) := mul_le_mul_of_nonneg_left ih ha0
+        _ = dist (xs 0) (xs 1) * a ^ (n + 1) := by rw [pow_succ]; ring
+  obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_of_le_geometric a (dist (xs 0) (xs 1)) ha1 hgeom)
+  have hxsucc : Tendsto (fun n => xs (n + 1)) atTop (𝓝 x) :=
+    (tendsto_add_atTop_iff_nat 1).2 hx
+  have hbound : ∀ n, infDist (xs (n + 1)) (F x) ≤ a * dist (xs n) x := fun n =>
+    (infDist_le_hausdorffDist_of_mem (hmem n) (hfinite _ _)).trans (ha _ _)
+  have hleft := (continuous_infDist_pt (F x)).continuousAt.tendsto.comp hxsucc
+  have hright : Tendsto (fun n => a * dist (xs n) x) atTop (𝓝 (0 : ℝ)) := by
+    have hd : Tendsto (fun n => dist (xs n) x) atTop (𝓝 (dist x x)) :=
+      hx.dist tendsto_const_nhds
+    simpa only [dist_self, mul_zero] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => a) atTop (𝓝 a)).mul hd
+  have hzero : infDist x (F x) = 0 := le_antisymm
+    (le_of_tendsto_of_tendsto hleft hright (Eventually.of_forall hbound)) infDist_nonneg
+  exact ⟨x, ((hc x).isClosed.mem_iff_infDist_zero (hne x)).mpr hzero⟩
+
+/-- The nonuniqueness observation on p. 538: a constant correspondence taking the entire
+space fixes every point. If the space is compact, all hypotheses of Nadler are met. -/
+theorem nadler_all_points_fixed {X : Type*} [MetricSpace X] :
+    ContractiveCorrespondence (fun _ : X => (Set.univ : Set X)) ∧
+      ∀ x : X, x ∈ (Set.univ : Set X) := by
+  refine ⟨⟨0, zero_lt_one, fun _ _ => ?_⟩, fun x => Set.mem_univ x⟩
+  simp
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Generalized games
+
+Kreps I, Definition 14.7 and Proposition 14.8, pp. 339–341. The strategy spaces may have
+different finite dimensions. The constraints and the own-action objective use a full-profile
+parameter; the theorem also allows dependence on its own component, and thus applies to the
+book's special case where the parameter matters only through the other players' actions.
+The lower-continuity hypothesis is the companion-sequence definition from Appendix 4.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- The finite product of the players' strategy sets. -/
+def strategySet {I : Type*} {k : I → ℕ} (A : ∀ i, Set (Fin (k i) → ℝ)) :
+    Set (∀ i, Fin (k i) → ℝ) := Set.univ.pi A
+
+/-- Definition 14.7(d–e): every player chooses a feasible own-utility maximizer. -/
+def GeneralizedNash {I : Type*} {k : I → ℕ}
+    (A : ∀ i, Set (Fin (k i) → ℝ))
+    (C : ∀ i, (∀ j, Fin (k j) → ℝ) → Set (Fin (k i) → ℝ))
+    (u : ∀ i, (∀ j, Fin (k j) → ℝ) → (Fin (k i) → ℝ) → ℝ)
+    (a : ∀ i, Fin (k i) → ℝ) : Prop :=
+  a ∈ strategySet A ∧ ∀ i, a i ∈ C i a ∧ ∀ b ∈ C i a, u i a b ≤ u i a (a i)
+
+/-- Problem 14.6: component best-response graphs combine into a closed product graph. -/
+theorem productCorrespondence_closedGraph {I : Type*} {k : I → ℕ}
+    {S : Set (∀ i, Fin (k i) → ℝ)} (hS : IsClosed S)
+    {B : ∀ i, (∀ j, Fin (k j) → ℝ) → Set (Fin (k i) → ℝ)}
+    (hB : ∀ i, IsClosed {v : (∀ j, Fin (k j) → ℝ) × (Fin (k i) → ℝ) |
+      v.1 ∈ S ∧ v.2 ∈ B i v.1}) :
+    IsClosed (FixedPoint.graphOn S (fun a => Set.univ.pi (fun i => B i a))) := by
+  have heq : FixedPoint.graphOn S (fun a => Set.univ.pi (fun i => B i a)) =
+      {v : (∀ i, Fin (k i) → ℝ) × (∀ i, Fin (k i) → ℝ) | v.1 ∈ S} ∩
+        ⋂ i, (fun v => (v.1, v.2 i)) ⁻¹' {w | w.1 ∈ S ∧ w.2 ∈ B i w.1} := by
+    ext v
+    simp only [FixedPoint.graphOn, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter,
+      Set.mem_preimage, Set.mem_pi, Set.mem_univ, forall_const]
+    exact ⟨fun h => ⟨h.1, fun i => ⟨h.1, h.2 i⟩⟩,
+      fun h => ⟨h.1, fun i => (h.2 i).2⟩⟩
+  rw [heq]
+  exact (hS.preimage continuous_fst).inter (isClosed_iInter fun i =>
+    (hB i).preimage (continuous_fst.prodMk ((continuous_apply i).comp continuous_snd)))
+
+/-- Problem 14.6: the pasted correspondence is nonempty valued, convex valued and has
+closed graph, given those properties for each component correspondence. -/
+theorem problem_14_6 {I : Type*} {k : I → ℕ}
+    {S : Set (∀ i, Fin (k i) → ℝ)} (hS : IsClosed S)
+    {B : ∀ i, (∀ j, Fin (k j) → ℝ) → Set (Fin (k i) → ℝ)}
+    (hne : ∀ i a, a ∈ S → (B i a).Nonempty)
+    (hv : ∀ i a, a ∈ S → Convex ℝ (B i a))
+    (hg : ∀ i, IsClosed {v : (∀ j, Fin (k j) → ℝ) × (Fin (k i) → ℝ) |
+      v.1 ∈ S ∧ v.2 ∈ B i v.1}) :
+    (∀ a ∈ S, (Set.univ.pi (fun i => B i a)).Nonempty) ∧
+      (∀ a ∈ S, Convex ℝ (Set.univ.pi (fun i => B i a))) ∧
+      IsClosed (FixedPoint.graphOn S (fun a => Set.univ.pi (fun i => B i a))) := by
+  classical
+  refine ⟨?_, ?_, productCorrespondence_closedGraph hS hg⟩
+  · intro a ha
+    exact ⟨fun i => (hne i a ha).choose, fun i _ => (hne i a ha).choose_spec⟩
+  · intro a ha
+    exact convex_pi fun i _ => hv i a ha
+
+/-- Proposition 14.8: a generalized game satisfying compactness, convexity, continuity of
+constraints, and continuous quasi-concave utility has an equilibrium. The correspondence
+continuity is stated as closed graph and the book's feasible companion-sequence condition. -/
+theorem proposition_14_8 {I : Type*} [Finite I] {k : I → ℕ}
+    (A : ∀ i, Set (Fin (k i) → ℝ))
+    (C : ∀ i, (∀ j, Fin (k j) → ℝ) → Set (Fin (k i) → ℝ))
+    (u : ∀ i, (∀ j, Fin (k j) → ℝ) → (Fin (k i) → ℝ) → ℝ)
+    (hAne : ∀ i, (A i).Nonempty) (hAc : ∀ i, IsCompact (A i))
+    (hAv : ∀ i, Convex ℝ (A i))
+    (hCm : ∀ i a, a ∈ strategySet A → C i a ⊆ A i)
+    (hCne : ∀ i a, a ∈ strategySet A → (C i a).Nonempty)
+    (hCv : ∀ i a, a ∈ strategySet A → Convex ℝ (C i a))
+    (hCg : ∀ i, IsClosed {v : (∀ j, Fin (k j) → ℝ) × (Fin (k i) → ℝ) |
+      v.1 ∈ strategySet A ∧ v.2 ∈ C i v.1})
+    (hCl : ∀ i (a : ℕ → ∀ j, Fin (k j) → ℝ) a₀,
+      (∀ n, a n ∈ strategySet A) → a₀ ∈ strategySet A → Tendsto a atTop (𝓝 a₀) →
+      ∀ b ∈ C i a₀, ∃ bs : ℕ → Fin (k i) → ℝ,
+        (∀ᶠ n in atTop, bs n ∈ C i (a n)) ∧ Tendsto bs atTop (𝓝 b))
+    (huc : ∀ i, ContinuousOn (fun v => u i v.1 v.2) (strategySet A ×ˢ A i))
+    (huv : ∀ i a, a ∈ strategySet A → QuasiconcaveOn ℝ (A i) (u i a)) :
+    ∃ a, GeneralizedNash A C u a := by
+  classical
+  let _ := Fintype.ofFinite I
+  let S := strategySet A
+  have hSc : IsCompact S := isCompact_univ_pi hAc
+  have hSne : S.Nonempty := ⟨fun i => (hAne i).choose, fun i _ => (hAne i).choose_spec⟩
+  have hSv : Convex ℝ S := convex_pi fun i _ => hAv i
+  let B : ∀ i, (∀ j, Fin (k j) → ℝ) → Set (Fin (k i) → ℝ) :=
+    fun i a => {b | b ∈ C i a ∧ ∀ y ∈ C i a, u i a y ≤ u i a b}
+  have hBne : ∀ i a, a ∈ S → (B i a).Nonempty := by
+    intro i a ha
+    have hclosed : IsClosed (C i a) := by
+      have heq : C i a = (fun b => (a, b)) ⁻¹' {v | v.1 ∈ S ∧ v.2 ∈ C i v.1} := by
+        ext b; simp [ha]
+      rw [heq]
+      exact (hCg i).preimage (continuous_const.prodMk continuous_id)
+    have hCc := (hAc i).of_isClosed_subset hclosed (hCm i a ha)
+    have hcont : ContinuousOn (u i a) (C i a) :=
+      (huc i).comp (continuousOn_const.prodMk continuousOn_id)
+        (fun b hb => ⟨ha, hCm i a ha hb⟩)
+    exact hCc.exists_isMaxOn (hCne i a ha) hcont
+  have hBv : ∀ i a, a ∈ S → Convex ℝ (B i a) := by
+    intro i a ha b hb c hc r s hr hs hrs
+    refine ⟨hCv i a ha hb.1 hc.1 hr hs hrs, fun y hy => ?_⟩
+    exact (le_min (hb.2 y hy) (hc.2 y hy)).trans
+      ((quasiconcaveOn_iff_min_le.mp (huv i a ha)).2
+        (hCm i a ha hb.1) (hCm i a ha hc.1) hr hs hrs)
+  have hBg : ∀ i, IsClosed {v : (∀ j, Fin (k j) → ℝ) × (Fin (k i) → ℝ) |
+      v.1 ∈ S ∧ v.2 ∈ B i v.1} := by
+    intro i
+    refine IsSeqClosed.isClosed fun v w hv hw => ?_
+    have hpa := (continuous_fst.tendsto w).comp hw
+    have hwa := hSc.isClosed.mem_of_tendsto hpa (Eventually.of_forall fun n => (hv n).1)
+    have hwb := (hCg i).mem_of_tendsto hw
+      (Eventually.of_forall fun n => ⟨(hv n).1, (hv n).2.1⟩)
+    refine ⟨hwa, hwb.2, fun y hy => ?_⟩
+    obtain ⟨ys, hys, hylim⟩ := hCl i (fun n => (v n).1) w.1 (fun n => (hv n).1)
+      hwa hpa y hy
+    have hlim1 : Tendsto (fun n => u i (v n).1 (ys n)) atTop (𝓝 (u i w.1 y)) := by
+      apply ((huc i) (w.1, y) ⟨hwa, hCm i w.1 hwa hy⟩).tendsto.comp (f := fun n => ((v n).1, ys n))
+      refine tendsto_nhdsWithin_iff.mpr ⟨hpa.prodMk_nhds hylim, ?_⟩
+      exact hys.mono fun n hn => ⟨(hv n).1, hCm i _ (hv n).1 hn⟩
+    have hlim2 : Tendsto (fun n => u i (v n).1 (v n).2) atTop (𝓝 (u i w.1 w.2)) := by
+      apply ((huc i) w ⟨hwa, hCm i w.1 hwa hwb.2⟩).tendsto.comp
+      exact tendsto_nhdsWithin_iff.mpr ⟨hw,
+        Eventually.of_forall fun n => ⟨(hv n).1, hCm i _ (hv n).1 (hv n).2.1⟩⟩
+    exact le_of_tendsto_of_tendsto hlim1 hlim2 (hys.mono fun n hn => (hv n).2.2 _ hn)
+  obtain ⟨a, ha, hfix⟩ := FixedPoint.kakutani
+    (F := fun a => Set.univ.pi (fun i => B i a)) hSc hSv hSne
+    (fun a ha => ⟨fun i => (hBne i a ha).choose,
+      fun i _ => (hBne i a ha).choose_spec⟩)
+    (fun a ha => convex_pi fun i _ => hBv i a ha)
+    (fun a ha b hb i _ => hCm i a ha (hb i (Set.mem_univ i)).1)
+    (productCorrespondence_closedGraph hSc.isClosed hBg)
+  exact ⟨a, ha, fun i => hfix i (Set.mem_univ i)⟩
+
+/-- The literal two-player heads/tails feasibility pathology on pp. 339–340: player one's
+choice must equal player two's, while player two's must differ from player one's. -/
+theorem headsTails_no_feasible_profile :
+    ¬ ∃ a b : Bool, a ∈ ({b} : Set Bool) ∧ b ∈ ({!a} : Set Bool) := by
+  rintro ⟨a, b, hab, hba⟩
+  simp only [Set.mem_singleton_iff] at hab hba
+  subst b
+  cases a <;> simp at hba
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Prescribing the zeros of an excess-demand function
+
+Kreps I, Problem 14.10, p. 357. This is the literal distance-times-ratio construction requested
+in the problem. It proves the indicated mathematical step toward Mas-Colell's theorem; it does
+not assume or claim the economic realization theorem (Proposition 14.13).
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open scoped BigOperators
+
+/-- The nonnegative unit price simplex. -/
+def priceSimplex (k : ℕ) : Set (Fin k → ℝ) := {p | (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1}
+
+/-- Each unit-coordinate price vector belongs to the closed price simplex. -/
+theorem priceSimplex_vertex {k : ℕ} (i : Fin k) :
+    Pi.single i (1 : ℝ) ∈ priceSimplex k := by
+  refine ⟨fun j => ?_, by simp⟩
+  by_cases hj : j = i
+  · subst j; simp
+  · simp [hj]
+
+/-- The relative interior of the price simplex, described by strictly positive coordinates. -/
+def openPriceSimplex (k : ℕ) : Set (Fin k → ℝ) := {p | (∀ i, 0 < p i) ∧ ∑ i, p i = 1}
+
+/-- Euclidean distance from a commodity vector to a set, using the canonical `ℓ²`
+realization of the finite coordinate space rather than its default sup norm. -/
+noncomputable def euclideanDistanceTo {k : ℕ} (p : Fin k → ℝ)
+    (Q : Set (Fin k → ℝ)) : ℝ :=
+  Metric.infDist ((PiLp.homeomorph 2 (fun _ : Fin k => ℝ)).symm p)
+    ((PiLp.homeomorph 2 (fun _ : Fin k => ℝ)).symm '' Q)
+
+/-- Euclidean distance to a fixed set is a continuous function of the commodity vector. -/
+theorem euclideanDistanceTo_continuous {k : ℕ} (Q : Set (Fin k → ℝ)) :
+    Continuous (fun p => euclideanDistanceTo p Q) :=
+  (Metric.continuous_infDist_pt _).comp (PiLp.homeomorph 2 (fun _ : Fin k => ℝ)).symm.continuous
+
+/-- Euclidean distance vanishes at points of the set. -/
+theorem euclideanDistanceTo_of_mem {k : ℕ} {Q : Set (Fin k → ℝ)} {p : Fin k → ℝ}
+    (hp : p ∈ Q) : euclideanDistanceTo p Q = 0 :=
+  Metric.infDist_zero_of_mem (Set.mem_image_of_mem _ hp)
+
+/-- For a nonempty closed set, Euclidean distance is zero precisely on that set. -/
+theorem euclideanDistanceTo_zero_iff {k : ℕ} {Q : Set (Fin k → ℝ)}
+    (hQ : IsClosed Q) (hne : Q.Nonempty) (p : Fin k → ℝ) :
+    euclideanDistanceTo p Q = 0 ↔ p ∈ Q := by
+  let e := (PiLp.homeomorph 2 (fun _ : Fin k => ℝ)).symm
+  constructor
+  · intro hz
+    have hi : e p ∈ e '' Q := ((e.isClosedMap Q hQ).mem_iff_infDist_zero
+      (hne.image e)).mpr hz
+    obtain ⟨q, hq, heq⟩ := hi
+    have hqp : q = p := e.injective heq
+    simpa only [hqp] using hq
+  · exact euclideanDistanceTo_of_mem
+
+/-- The literal construction in Problem 14.10, using distance to the chosen closed set. -/
+noncomputable def prescribedExcessDemand {k : ℕ} (Q : Set (Fin k → ℝ))
+    (q p : Fin k → ℝ) : Fin k → ℝ := fun i => euclideanDistanceTo p Q * (q i / p i - 1)
+
+/-- The construction is continuous away from zero prices, including the full simplex interior. -/
+theorem prescribedExcessDemand_continuous {k : ℕ} (Q : Set (Fin k → ℝ)) (q : Fin k → ℝ) :
+    ContinuousOn (prescribedExcessDemand Q q) (openPriceSimplex k) := by
+  apply continuousOn_pi.mpr
+  intro i
+  exact (euclideanDistanceTo_continuous Q).continuousOn.mul
+    ((continuousOn_const.div (continuous_apply i).continuousOn
+      (fun p hp => (hp.1 i).ne')).sub continuousOn_const)
+
+/-- The prescribed excess demand satisfies Walras' law exactly. -/
+theorem prescribedExcessDemand_walras {k : ℕ} {Q : Set (Fin k → ℝ)} {q p : Fin k → ℝ}
+    (hq : q ∈ priceSimplex k) (hp : p ∈ openPriceSimplex k) :
+    p ⬝ᵥ prescribedExcessDemand Q q p = 0 := by
+  have hterm : ∀ i, p i * prescribedExcessDemand Q q p i =
+      euclideanDistanceTo p Q * (q i - p i) := by
+    intro i
+    unfold prescribedExcessDemand
+    field_simp [(hp.1 i).ne']
+  simp only [dotProduct, hterm, ← Finset.mul_sum, Finset.sum_sub_distrib, hq.2, hp.2,
+    sub_self, mul_zero]
+
+/-- Problem 14.10: the zero set is exactly the prescribed nonempty closed set. -/
+theorem prescribedExcessDemand_zero_iff {k : ℕ} {Q : Set (Fin k → ℝ)}
+    (hQ : IsClosed Q) {q p : Fin k → ℝ} (hq : q ∈ Q) (hp : p ∈ openPriceSimplex k) :
+    prescribedExcessDemand Q q p = 0 ↔ p ∈ Q := by
+  constructor
+  · intro hz
+    by_contra hn
+    have hd : euclideanDistanceTo p Q ≠ 0 :=
+      fun hz => hn ((euclideanDistanceTo_zero_iff hQ ⟨q, hq⟩ p).mp hz)
+    have hpq : p = q := by
+      ext i
+      have hi := congrFun hz i
+      change euclideanDistanceTo p Q * (q i / p i - 1) = 0 at hi
+      have hr := (mul_eq_zero.mp hi).resolve_left hd
+      have hratio : q i / p i = 1 := sub_eq_zero.mp hr
+      exact ((div_eq_one_iff_eq (hp.1 i).ne').mp hratio).symm
+    exact hn (hpq ▸ hq)
+  · intro hpQ
+    ext i
+    simp [prescribedExcessDemand, euclideanDistanceTo_of_mem hpQ]
+
+/-- Positive prices and Walras' law exclude strictly negative excess demand in any good
+when all excess demands are nonpositive. -/
+theorem nonpositive_excessDemand_eq_zero {k : ℕ} {p v : Fin k → ℝ}
+    (hp : ∀ i, 0 < p i) (hw : p ⬝ᵥ v = 0) (hv : ∀ i, v i ≤ 0) : v = 0 := by
+  have hterms : ∀ i ∈ Finset.univ, p i * v i ≤ 0 :=
+    fun i _ => mul_nonpos_of_nonneg_of_nonpos (hp i).le (hv i)
+  have hz := (Finset.sum_eq_zero_iff_of_nonpos hterms).mp hw
+  ext i
+  exact (mul_eq_zero.mp (hz i (Finset.mem_univ i))).resolve_left (hp i).ne'
+
+/-- Problem 14.10's last question: nonpositive excess demand gives the same price set as
+zero excess demand, so no additional equilibria are introduced. -/
+theorem prescribedExcessDemand_nonpositive_iff {k : ℕ} {Q : Set (Fin k → ℝ)}
+    (hQ : IsClosed Q) {q p : Fin k → ℝ} (hqQ : q ∈ Q) (hq : q ∈ priceSimplex k)
+    (hp : p ∈ openPriceSimplex k) :
+    (∀ i, prescribedExcessDemand Q q p i ≤ 0) ↔ p ∈ Q := by
+  constructor
+  · intro hv
+    exact (prescribedExcessDemand_zero_iff hQ hqQ hp).mp
+      (nonpositive_excessDemand_eq_zero hp.1 (prescribedExcessDemand_walras hq hp) hv)
+  · intro hpQ i
+    rw [(prescribedExcessDemand_zero_iff hQ hqQ hp).mpr hpQ]
+    exact le_rfl
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The zero-price limit in Proposition 14.14
+
+Kreps I, p. 354 and Problem 14.11, p. 357. Without normalizing prices or restricting the
+codomain to nonzero prices, the equilibrium correspondence need not have closed graph.
+This one-consumer, one-good, no-firm economy has continuous strictly increasing utility.
+For every positive endowment its equilibrium price is necessarily strictly positive, but the
+prices `1/(n+1)` converge to zero. See `docs/corrections.md`.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- One consumer values the single good; there are no firms. -/
+def oneGoodEconomy (e : ℝ) (he : 0 ≤ e) : Economy Unit Empty 1 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun _ x => x 0
+  endowment := fun _ _ => e
+  endowment_mem := fun _ _ => he
+  production := fun f => nomatch f
+  production_nonempty := fun f => nomatch f
+  share := fun _ f => nomatch f
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- There are no production plans to specify in a pure-exchange economy. -/
+def noFirms : Empty → Fin 1 → ℝ := fun f => nomatch f
+
+/-- The good is strictly desirable on the nonnegative orthant. -/
+theorem oneGood_desirable (e : ℝ) (he : 0 ≤ e) :
+    StrictlyDesirableGood ((oneGoodEconomy e he).consumption ())
+      ((oneGoodEconomy e he).utility ()) 0 := by
+  intro y hy t ht
+  have hsingle : (Pi.single (0 : Fin 1) (1 : ℝ) : Fin 1 → ℝ) = fun _ => 1 := by
+    ext i
+    fin_cases i
+    simp
+  rw [hsingle]
+  constructor
+  · intro i
+    exact add_nonneg (hy i) (by simpa using ht.le)
+  · change y 0 < y 0 + t * 1
+    linarith
+
+/-- All strictly positive prices support consumption of the entire endowment. -/
+theorem oneGood_equilibrium (e : ℝ) (he : 0 ≤ e) (p : ℝ) (hp : 0 < p) :
+    WalrasianEquilibrium (oneGoodEconomy e he) (fun _ => p) (fun _ _ => e) noFirms := by
+  constructor
+  · exact fun _ _ => he
+  · intro h
+    simp [wealth, oneGoodEconomy]
+  · intro h y _ hb
+    simp only [wealth, oneGoodEconomy, Finset.univ_eq_empty, Finset.sum_empty, add_zero,
+      dotProduct, Fin.sum_univ_one] at hb
+    exact (mul_le_mul_iff_right₀ hp).mp hb
+  · intro f; exact nomatch f
+  · intro f; exact nomatch f
+  · intro i
+    simp [oneGoodEconomy]
+
+/-- The hypothesis on equilibrium prices in Proposition 14.14 holds for this entire family. -/
+theorem oneGood_all_equilibrium_prices_positive (e : ℝ) (he : 0 ≤ e) {p x z}
+    (hw : WalrasianEquilibrium (oneGoodEconomy e he) p x z) : 0 < p 0 :=
+  proposition_14_5_part1 hw (oneGood_desirable e he)
+
+/-- Zero prices cannot be equilibrium prices for this family. -/
+theorem oneGood_zero_not_equilibrium (e : ℝ) (he : 0 ≤ e) (x : Unit → Fin 1 → ℝ) :
+    ¬ WalrasianEquilibrium (oneGoodEconomy e he) 0 x noFirms := by
+  intro hw
+  exact lt_irrefl (0 : ℝ) (oneGood_all_equilibrium_prices_positive e he hw)
+
+/-- The explicit equilibrium prices used in the counterexample. -/
+noncomputable def vanishingPrices (n : ℕ) : Fin 1 → ℝ := fun _ => 1 / ((n : ℝ) + 1)
+
+/-- Every price in the sequence is an equilibrium price at the same endowment and allocation. -/
+theorem vanishingPrices_equilibrium (n : ℕ) :
+    WalrasianEquilibrium (oneGoodEconomy 1 zero_le_one) (vanishingPrices n)
+      (fun _ _ => 1) noFirms :=
+  oneGood_equilibrium 1 zero_le_one (1 / ((n : ℝ) + 1)) (by positivity)
+
+/-- The sequence converges to the zero vector in commodity-price space. -/
+theorem vanishingPrices_tendsto_zero : Tendsto vanishingPrices atTop (𝓝 0) := by
+  exact tendsto_pi_nhds.mpr fun _ => tendsto_one_div_add_atTop_nhds_zero_nat
+
+/-- Proposition 14.14 fails in the unrestricted price codomain: even a fixed economy's
+set of equilibrium prices and the fixed allocation is not closed. -/
+theorem proposition_14_14_unnormalized_counterexample :
+    ¬ IsClosed {p : Fin 1 → ℝ |
+      WalrasianEquilibrium (oneGoodEconomy 1 zero_le_one) p (fun _ _ => 1) noFirms} := by
+  intro hc
+  have hz := hc.mem_of_tendsto vanishingPrices_tendsto_zero
+    (Eventually.of_forall vanishingPrices_equilibrium)
+  exact oneGood_zero_not_equilibrium 1 zero_le_one _ hz
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal Leontief economy
+
+Kreps I, p. 352. Alice and Bob have the common utility `min(x₁,x₂)` and complementary unit
+endowments `(1,0)` and `(0,1)`. Every price in the closed normalized simplex is an equilibrium
+price, including its endpoints. This is the book's entire example, not a selected price.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Alice and Bob each own one unit of a different good and both have Leontief utility. -/
+def leontiefEconomy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun _ y => min (y 0) (y 1)
+  endowment := fun h => Pi.single h 1
+  endowment_mem := by
+    intro h i
+    by_cases hi : i = h <;> simp [hi]
+  production := fun f => nomatch f
+  production_nonempty := fun f => nomatch f
+  share := fun _ f => nomatch f
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- Leontief utility is continuous, as asserted in the example's economic primitives. -/
+theorem leontief_utility_continuous (h : Fin 2) : Continuous (leontiefEconomy.utility h) :=
+  (continuous_apply 0).min (continuous_apply 1)
+
+/-- The diagonal bundle spends exactly the household's wealth at normalized prices. -/
+theorem leontief_budget {p : Fin 2 → ℝ} (hp : p ∈ priceSimplex 2) (h : Fin 2) :
+    p ⬝ᵥ (fun _ => p h) = p h := by
+  change (∑ i, p i * p h) = p h
+  rw [← Finset.sum_mul, hp.2, one_mul]
+
+/-- The Leontief utility of any affordable bundle is at most the value of the endowment. -/
+theorem leontief_optimal {p : Fin 2 → ℝ} (hp : p ∈ priceSimplex 2)
+    (h : Fin 2) {y : Fin 2 → ℝ} (hb : p ⬝ᵥ y ≤ p h) : min (y 0) (y 1) ≤ p h := by
+  have hsum : p 0 + p 1 = 1 := by simpa [Fin.sum_univ_two] using hp.2
+  calc min (y 0) (y 1) = p 0 * min (y 0) (y 1) + p 1 * min (y 0) (y 1) := by
+        rw [← add_mul, hsum, one_mul]
+    _ ≤ p 0 * y 0 + p 1 * y 1 := add_le_add
+        (mul_le_mul_of_nonneg_left (min_le_left _ _) (hp.1 0))
+        (mul_le_mul_of_nonneg_left (min_le_right _ _) (hp.1 1))
+    _ ≤ p h := by simpa [dotProduct, Fin.sum_univ_two] using hb
+
+/-- The example on p. 352: every nonnegative normalized price supports the allocation
+`xᴬ=(p₁,p₁)`, `xᴮ=(p₂,p₂)`. Zero prices at either endpoint are included. -/
+theorem leontief_every_simplex_price {p : Fin 2 → ℝ} (hp : p ∈ priceSimplex 2) :
+    WalrasianEquilibrium leontiefEconomy p (fun h _ => p h) (fun f => nomatch f) := by
+  constructor
+  · intro h i
+    exact hp.1 h
+  · intro h
+    simp only [wealth, Finset.univ_eq_empty, Finset.sum_empty, add_zero,
+      leontiefEconomy, dotProduct_single, mul_one, leontief_budget hp]
+    exact le_rfl
+  · intro h y _ hb
+    simp only [wealth, Finset.univ_eq_empty, Finset.sum_empty, add_zero,
+      leontiefEconomy, dotProduct_single, mul_one] at hb
+    simpa only [leontiefEconomy, min_self] using leontief_optimal hp h hb
+  · intro f; exact nomatch f
+  · intro f; exact nomatch f
+  · intro i
+    change (∑ h, p h) ≤ (∑ h : Fin 2, (Pi.single h (1 : ℝ) : Fin 2 → ℝ) i) + ∑ f : Empty, _
+    rw [hp.2]
+    fin_cases i <;> norm_num [Fin.sum_univ_two]
+
+/-- The simplex of equilibrium prices contains distinct boundary prices. -/
+theorem leontief_multiple_equilibrium_prices :
+    (Pi.single (0 : Fin 2) (1 : ℝ)) ∈ priceSimplex 2 ∧
+      (Pi.single (1 : Fin 2) (1 : ℝ)) ∈ priceSimplex 2 ∧
+      (Pi.single (0 : Fin 2) (1 : ℝ) : Fin 2 → ℝ) ≠ Pi.single 1 1 := by
+  refine ⟨priceSimplex_vertex 0, priceSimplex_vertex 1, ?_⟩
+  intro heq
+  have := congrFun heq 0
+  norm_num at this
+
+end Kreps.GeneralEquilibrium
+
+set_option linter.style.longLine false
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.isUnit_id_add_smul
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.no_C1_retraction
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.C1Restrictions
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_C1_approx_real
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_C1_approx
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.brouwer_closedBall
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.brouwer_ball
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_lipschitz_retraction
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.brouwer_inner
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.brouwer
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.brouwer_subtype
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.theorem_17_3
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_approx_fixed_point
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.schauder
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.schauder_subtype
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.schauder_closed
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.schauder_closed_subtype
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.graphOn
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.tent
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.tent_nonneg
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.tent_pos_iff
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.continuous_tent
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.isClosed_apply_of_isClosed_graphOn
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_approx_fixedPoint
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_uhc
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.kakutani
+#print axioms Kreps.GeneralEquilibrium.FixedPoint.kakutani_euclidean
+#print axioms Kreps.GeneralEquilibrium.Economy
+#print axioms Kreps.GeneralEquilibrium.Economy.mk
+#print axioms Kreps.GeneralEquilibrium.Economy.consumption
+#print axioms Kreps.GeneralEquilibrium.Economy.utility
+#print axioms Kreps.GeneralEquilibrium.Economy.endowment
+#print axioms Kreps.GeneralEquilibrium.Economy.endowment_mem
+#print axioms Kreps.GeneralEquilibrium.Economy.production
+#print axioms Kreps.GeneralEquilibrium.Economy.production_nonempty
+#print axioms Kreps.GeneralEquilibrium.Economy.share
+#print axioms Kreps.GeneralEquilibrium.Economy.share_nonneg
+#print axioms Kreps.GeneralEquilibrium.Economy.share_sum
+#print axioms Kreps.GeneralEquilibrium.wealth
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.mk
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.consumption_mem
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.budget
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.consumer_optimal
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.production_mem
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.firm_optimal
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.clearing
+#print axioms Kreps.GeneralEquilibrium.SociallyFeasible
+#print axioms Kreps.GeneralEquilibrium.WalrasianEquilibrium.sociallyFeasible
+#print axioms Kreps.GeneralEquilibrium.wealth_scale
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4a
+#print axioms Kreps.GeneralEquilibrium.LocallyInsatiableOn
+#print axioms Kreps.GeneralEquilibrium.GloballyInsatiableOn
+#print axioms Kreps.GeneralEquilibrium.LocallyInsatiableOn.globally
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4b
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4c
+#print axioms Kreps.GeneralEquilibrium.equilibrium_profit_nonneg
+#print axioms Kreps.GeneralEquilibrium.endowment_affordable
+#print axioms Kreps.GeneralEquilibrium.aggregate_wealth
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4e_walras
+#print axioms Kreps.GeneralEquilibrium.excessSupply
+#print axioms Kreps.GeneralEquilibrium.excessSupply_nonneg
+#print axioms Kreps.GeneralEquilibrium.value_excessSupply
+#print axioms Kreps.GeneralEquilibrium.equilibrium_complementarity
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4e_free_good
+#print axioms Kreps.GeneralEquilibrium.positive_prices_exact_clearing
+#print axioms Kreps.GeneralEquilibrium.FreeDisposalGood
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4d_firm
+#print axioms Kreps.GeneralEquilibrium.proposition_14_4d_consumer
+#print axioms Kreps.GeneralEquilibrium.StrictlyDesirableGood
+#print axioms Kreps.GeneralEquilibrium.proposition_14_5_part1
+#print axioms Kreps.GeneralEquilibrium.proposition_14_5_part2
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_1
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_2
+#print axioms Kreps.GeneralEquilibrium.UpperSemicontinuousCorrespondence
+#print axioms Kreps.GeneralEquilibrium.upperSemicontinuous_closedGraph
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_3
+#print axioms Kreps.GeneralEquilibrium.proposition_14_6
+#print axioms Kreps.GeneralEquilibrium.corollary_A8_4
+#print axioms Kreps.GeneralEquilibrium.IsContraction
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_6
+#print axioms Kreps.GeneralEquilibrium.banach_iteration
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_10
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_11
+#print axioms Kreps.GeneralEquilibrium.tarski_cube
+#print axioms Kreps.GeneralEquilibrium.translation_no_fixed_point
+#print axioms Kreps.GeneralEquilibrium.negative_translation_no_fixed_point
+#print axioms Kreps.GeneralEquilibrium.ContractiveCorrespondence
+#print axioms Kreps.GeneralEquilibrium.proposition_A8_8
+#print axioms Kreps.GeneralEquilibrium.nadler_all_points_fixed
+#print axioms Kreps.GeneralEquilibrium.strategySet
+#print axioms Kreps.GeneralEquilibrium.GeneralizedNash
+#print axioms Kreps.GeneralEquilibrium.productCorrespondence_closedGraph
+#print axioms Kreps.GeneralEquilibrium.problem_14_6
+#print axioms Kreps.GeneralEquilibrium.proposition_14_8
+#print axioms Kreps.GeneralEquilibrium.headsTails_no_feasible_profile
+#print axioms Kreps.GeneralEquilibrium.priceSimplex
+#print axioms Kreps.GeneralEquilibrium.priceSimplex_vertex
+#print axioms Kreps.GeneralEquilibrium.openPriceSimplex
+#print axioms Kreps.GeneralEquilibrium.euclideanDistanceTo
+#print axioms Kreps.GeneralEquilibrium.euclideanDistanceTo_continuous
+#print axioms Kreps.GeneralEquilibrium.euclideanDistanceTo_of_mem
+#print axioms Kreps.GeneralEquilibrium.euclideanDistanceTo_zero_iff
+#print axioms Kreps.GeneralEquilibrium.prescribedExcessDemand
+#print axioms Kreps.GeneralEquilibrium.prescribedExcessDemand_continuous
+#print axioms Kreps.GeneralEquilibrium.prescribedExcessDemand_walras
+#print axioms Kreps.GeneralEquilibrium.prescribedExcessDemand_zero_iff
+#print axioms Kreps.GeneralEquilibrium.nonpositive_excessDemand_eq_zero
+#print axioms Kreps.GeneralEquilibrium.prescribedExcessDemand_nonpositive_iff
+#print axioms Kreps.GeneralEquilibrium.oneGoodEconomy
+#print axioms Kreps.GeneralEquilibrium.noFirms
+#print axioms Kreps.GeneralEquilibrium.oneGood_desirable
+#print axioms Kreps.GeneralEquilibrium.oneGood_equilibrium
+#print axioms Kreps.GeneralEquilibrium.oneGood_all_equilibrium_prices_positive
+#print axioms Kreps.GeneralEquilibrium.oneGood_zero_not_equilibrium
+#print axioms Kreps.GeneralEquilibrium.vanishingPrices
+#print axioms Kreps.GeneralEquilibrium.vanishingPrices_equilibrium
+#print axioms Kreps.GeneralEquilibrium.vanishingPrices_tendsto_zero
+#print axioms Kreps.GeneralEquilibrium.proposition_14_14_unnormalized_counterexample
+#print axioms Kreps.GeneralEquilibrium.leontiefEconomy
+#print axioms Kreps.GeneralEquilibrium.leontief_utility_continuous
+#print axioms Kreps.GeneralEquilibrium.leontief_budget
+#print axioms Kreps.GeneralEquilibrium.leontief_optimal
+#print axioms Kreps.GeneralEquilibrium.leontief_every_simplex_price
+#print axioms Kreps.GeneralEquilibrium.leontief_multiple_equilibrium_prices

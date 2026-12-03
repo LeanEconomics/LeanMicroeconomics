@@ -1,0 +1,74 @@
+# Chapter 16 source map
+
+Source: Kreps, *Microeconomic Foundations I*, Chapter 16, printed pp. 386–436.
+Status: partial checkpoint. A proved theorem below has its displayed primitive hypotheses;
+no unproved conclusion is supplied as a substitute premise. Broader book coverage remains open.
+
+## Definitions and numbered results
+
+| Source | Status and precise coverage |
+| --- | --- |
+| §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. Finite-state tree constructor and Figure 16.1 instance remain open. |
+| §16.2; Assumption 16.1, pp. 389–390 | Contingent-value arithmetic and pure-exchange Walrasian structure formalized. Full production economy, wheat-coordinate insatiability predicate and reduction to Chapters 14–15 remain open. |
+| Proposition 16.2, p. 391 | OPEN: primitive price sign/strict wheat price, budget exhaustion and production-economy welfare wrapper. |
+| Definition 16.3, pp. 393–394 | OPEN: contingent wheat futures and the precise futures-market budget definition. The general financial EPPPE definition does not substitute for this. |
+| Proposition 16.4, pp. 395–398 | OPEN: both directions of the contingent-futures/Walrasian correspondence, securities-clearing construction and literal conversion formulas. |
+| Assumption 16.1', p. 399 | `RegularConsumers` formalizes continuous, nondecreasing, locally insatiable consumers and a globally insatiable consumer at each contingency. |
+| Assumption 16.5, p. 403 | Ex-dividend and zero-root-holdings conventions implemented. Dividend positivity, terminal trading exclusion and previous-trading support are not required by the proved linear results; a structure packaging all book restrictions remains open. |
+| Definition 16.6, pp. 404–405 | `EPPPE` and `FeasiblePlan`: legitimate portfolios, every budget, consumer optimality, weak goods clearing and exact zero security supply. |
+| Definition 16.7, pp. 405–406 | `transferSpace`, `NoArbitrage`, `Viable`: exact meanings, including viability as existence of a full regular economy. |
+| Proposition 16.8(a), p. 406 | COMPLETE: `transferLinear`, `mem_transferSpace`, `proposition_16_8a`. |
+| Proposition 16.8(b), pp. 406–407 | COMPLETE: `proposition_16_8b`, compact-simplex separation, equilibrium arbitrage exclusion and explicit one-consumer supporting economy. |
+| Proposition 16.8(c), pp. 407–408 | COMPLETE: `pricing_cone`, `pricing_span_eq`, `proposition_16_8c_dimension`, `proposition_16_8c_membership`, `pricing_dimension_one_iff`, `complete_mem_iff`. |
+| Proposition 16.9(a), pp. 408–409 | COMPLETE: `proposition_16_9a` and `feasiblePlan_iff_consolidated`, from the actual dimension condition and any positive pricing vector. |
+| Proposition 16.9(b), p. 409 | COMPLETE: `proposition_16_9b` derives state prices from EPPPE and produces a pure-exchange Walrasian equilibrium. |
+| Lemma 16.10, p. 411 | COMPLETE: `lemma_16_10` states the exact negative-root-payment/unit-node-transfer criterion in both directions. |
+| Lemma 16.11(a,b), pp. 411–412 | OPEN: successor-dividend present-value formula, positivity iff a future dividend is positive, and the converse pricing construction. |
+| Proposition 16.12, pp. 412–413 | OPEN: converse construction of EPPPE with market-clearing portfolios and selection of viable prices for arbitrary guaranteed-complete securities. Proposition 16.9 covers only the forward implication. |
+| Proposition 16.13, pp. 414–416 | OPEN: nondefunct-security lower bound, extension of trading dates, liquidation and successor-rank proof. |
+| §16.5, pp. 418–420 | `wheat_price_normalization` proves the price-factorization identities. Full real-dividend correspondence is OPEN. |
+| Definition 16.14, pp. 422–423 | `netTradeSet`, `NonnegativePrice`, `ConstrainedLNS`, `ConstrainedEquilibrium`; strict/weak radius bridge proved. The theorem holds without adding the introductory nonzero-purchasable-bundle assumption. |
+| Proposition 16.15, p. 423 | COMPLETE: `proposition_16_15`, with no continuity/convexity of utility added and the actual constrained local-insatiability hypothesis. |
+
+## Examples, constructions and discussions
+
+| Source | Status |
+| --- | --- |
+| Figure 16.1 and node count 33, p. 388 | OPEN: literal 16-state, five-date tree and all predecessor/successor lists. |
+| Contingency-stamped storage/production, pp. 389–391 | OPEN: explicit storage/spoilage technologies, timing and no-breach model. |
+| Futures rescalings, financial claims and market counts, pp. 398–400 | OPEN: explicit conversions and counts. |
+| Nonseparable/preferences example, pp. 400–402 | OPEN: literal hypothetical-consumption preference example and dynamic-plan comparison. |
+| Securities examples, p. 404 | OPEN: Arrow–Debreu, fixed-date debt and rolling claims as concrete securities structures. General transfer primitives are available. |
+| Supporting economy in proof 16.8(b), p. 407 | COMPLETE: one consumer, one good, endowment/spot price one, utility weighted by strictly positive state prices, zero trade. |
+| Full, state-based and rolling claims, pp. 413–414 | OPEN: exact finite-tree complete-market constructions. |
+| Table 16.1, p. 415 | OPEN: literal counts for all four market structures and every stated maximum. |
+| Security-price indeterminacy, pp. 417–418 | OPEN: full arbitrary-positive-price EPPPE construction (also Problem 16.12). |
+| Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
+| Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
+| Complete-market firms meta-proposition, pp. 425–427 | OPEN: production/financing/dividend model, equity supply one, initial shareholder ownership and Modigliani–Miller statement. |
+| Alice–Bob destruction example, pp. 427–430; Table 16.2 | OPEN: exact logarithmic preferences, endowments, equity/loan trades, equilibrium and rigorously certified numerical values. |
+| Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | OPEN: formal incentive comparisons and qualifications. |
+
+## Problems
+
+| Problem | Status |
+| --- | --- |
+| 16.1(a–c), p. 432 | OPEN: Proposition 16.2 wrapper, unrestricted-sign spot prices and strict wheat/futures prices. |
+| 16.2(a–c), p. 432 | OPEN: relation of Assumptions 16.1 and 16.1', financial-claims version of 16.4 and exact proof amendments. |
+| 16.3, p. 433 | OPEN: subjective expected-utility sufficient/necessary conditions for contingency-specific global insatiability. |
+| 16.4, p. 433 | COMPLETE: `problem_16_4_counterexample` and `problem_16_4_budget_binds`. The explicit counterexample checks all consumer assumptions and actual equilibrium, not just budget arithmetic. |
+| 16.5, p. 433 | OPEN: full Lemma 16.11 including summation/reindexing on the tree. |
+| 16.6, p. 433 | OPEN: state-based and rolling financial claims always complete at viable prices. |
+| 16.7, p. 433 | OPEN: independent successor dividend patterns imply completeness. |
+| 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |
+| 16.9(a–d), pp. 434–435 | OPEN: literal seven-node logarithmic economy, unique Walrasian outcome, both financial-price vectors and real-dividend case. |
+| 16.10, p. 435 | OPEN: primary security plus exact call-option family spans all terminal states and supports sequential completeness. |
+| 16.11, pp. 435–436 | OPEN: martingale-measure characterization and uniqueness/completeness. Full-support and conditioning conventions need explicit source review. |
+| 16.12, p. 436 | OPEN: price-indeterminacy construction. |
+| 16.13, p. 436 | COMPLETE for requested exchange theorem, via `proposition_16_15`. Optional production extension is OPEN. |
+| 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
+| 16.15, p. 436 | OPEN: fully specified firms/financial plans meta-proposition and subsequent-owner caveat. |
+| 16.16, p. 436 | OPEN: modified Alice–Bob example without negative equity prices or shareholder levies. |
+
+No numerical illustration, finite special case, assumption of an equilibrium, or copied declaration
+count is reported as completing one of these open source obligations.

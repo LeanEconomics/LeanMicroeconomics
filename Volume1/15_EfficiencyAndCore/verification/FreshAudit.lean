@@ -1,0 +1,3294 @@
+import Mathlib.Analysis.Convex.Quasiconvex
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Basic.NNReal.Basic
+import Mathlib.Tactic
+import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Data.Set.Card
+import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Topology.Order.Basic
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.MetricSpace.Basic
+set_option autoImplicit false
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `Volume1/03_ConsumerDemand/ConsumerDemand/Prerequisites.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Preference and consumption-domain prerequisites
+
+Selected definitions and elementary results copied or adapted from Chapter 2,
+commit `7d496c5`: `Basic`, `OrthantRepresentation`, `Monotonicity`,
+`ConvexPreference`, and `ConcaveUtility`. Their economic conventions are unchanged.
+Only the ingredients used by consumer demand are included in this independent
+chapter package. The mathematical source is Kreps I, Chapters 1-2, pp. 1-44.
+-/
+
+namespace Kreps.EfficiencyAndCore.ConsumerDemand
+
+variable {X : Type*}
+
+/-- Every pair of alternatives can be compared, including an alternative with itself. -/
+def Complete (r : X → X → Prop) : Prop := ∀ x y, r x y ∨ r y x
+
+/-- Weak preference is transitive. -/
+def TransitivePref (r : X → X → Prop) : Prop :=
+  ∀ x y z, r x y → r y z → r x z
+
+/-- The book's standing rationality assumption: complete and transitive preference. -/
+def Rational (r : X → X → Prop) : Prop := Complete r ∧ TransitivePref r
+
+/-- Alternatives at least as good as every feasible alternative. -/
+def PrefChoice (r : X → X → Prop) (A : Set X) : Set X :=
+  {x | x ∈ A ∧ ∀ y ∈ A, r x y}
+
+/-- Preference induced by utility, oriented with the preferred alternative first. -/
+def UtilityPref (u : X → ℝ) (x y : X) : Prop := u y ≤ u x
+
+/-- A utility represents exactly the given weak preference. -/
+def Represents (u : X → ℝ) (r : X → X → Prop) : Prop :=
+  ∀ x y, r x y ↔ u y ≤ u x
+
+/-- Strict preference is weak preference without its reverse. -/
+def Strict (r : X → X → Prop) (x y : X) : Prop := r x y ∧ ¬r y x
+
+/-- Indifference is weak preference in both directions. -/
+def Indifferent (r : X → X → Prop) (x y : X) : Prop := r x y ∧ r y x
+
+/-- Utility-induced preferences satisfy the chapter's rationality assumption. -/
+theorem utilityPref_rational (u : X → ℝ) : Rational (UtilityPref u) :=
+  ⟨fun x y => le_total (u y) (u x), fun _ _ _ hxy hyz => hyz.trans hxy⟩
+
+/-- The consumption domain includes every boundary bundle and the origin. -/
+abbrev NonnegativeOrthant (k : ℕ) := {x : Fin k → ℝ // 0 ≤ x}
+
+/-- Local insatiability uses the book's closed-ball inequality. -/
+def LocallyInsatiable [PseudoMetricSpace X] (r : X → X → Prop) : Prop :=
+  ∀ x, ∀ ε > 0, ∃ y, dist y x ≤ ε ∧ Strict r y x
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] {S : Set E}
+
+/-- A convex combination as a point of its convex consumption domain. -/
+def Mix (hS : Convex ℝ S) (x y : S) (a : ℝ) (ha : a ∈ Set.Icc 0 1) : S :=
+  ⟨a • x.val + (1 - a) • y.val,
+    hS x.property y.property ha.1 (sub_nonneg.mpr ha.2) (by ring)⟩
+
+/-- Internal convexity of a feasible menu agrees with closure under mixtures. -/
+def ConvexMenu (hS : Convex ℝ S) (A : Set S) : Prop :=
+  ∀ x ∈ A, ∀ y ∈ A, ∀ a, ∀ ha : a ∈ Set.Icc 0 1, Mix hS x y a ha ∈ A
+
+/-- Mixtures are weakly better than the worse endpoint. -/
+def ConvexPreference (hS : Convex ℝ S) (r : S → S → Prop) : Prop :=
+  ∀ x y, r x y → ∀ a, ∀ ha : a ∈ Set.Icc 0 1, r (Mix hS x y a ha) y
+
+/-- Distinct endpoints give strictly better interior mixtures than the worse endpoint. -/
+def StrictlyConvexPreference (hS : Convex ℝ S) (r : S → S → Prop) : Prop :=
+  ∀ x y, x ≠ y → r x y → ∀ a, ∀ ha : a ∈ Set.Ioo 0 1,
+    Strict r (Mix hS x y a ⟨ha.1.le, ha.2.le⟩) y
+
+/-- Jensen's concavity inequality, on the actual consumption domain. -/
+def ConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y a, ∀ ha : a ∈ Set.Icc 0 1,
+    a * u x + (1 - a) * u y ≤ u (Mix hS x y a ha)
+
+/-- The mixture's utility is at least the lesser endpoint utility. -/
+def QuasiConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y a, ∀ ha : a ∈ Set.Icc 0 1, min (u x) (u y) ≤ u (Mix hS x y a ha)
+
+/-- Distinct endpoints give a strict utility improvement over the worse one. -/
+def StrictlyQuasiConcaveUtility (hS : Convex ℝ S) (u : S → ℝ) : Prop :=
+  ∀ x y, x ≠ y → u y ≤ u x → ∀ a, ∀ ha : a ∈ Set.Ioo 0 1,
+    u y < u (Mix hS x y a ⟨ha.1.le, ha.2.le⟩)
+
+end Kreps.EfficiencyAndCore.ConsumerDemand
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `Volume1/03_ConsumerDemand/ConsumerDemand/BudgetSets.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Budget sets at positive prices
+
+Kreps I, Section 3.1 and the budget-set arguments in Proposition 3.1, pp. 50-54.
+Income is nonnegative and every commodity price is strictly positive. Feasibility
+uses weak inequalities, so zero consumption and spending exactly the available
+income are included. Nonemptiness, coordinate bounds, closedness and convexity
+are established before optimizing any utility.
+-/
+
+namespace Kreps.EfficiencyAndCore.ConsumerDemand
+
+open scoped NNReal
+
+/-- The strictly positive finite-dimensional price vectors of Section 3.1. -/
+abbrev PositivePrices (k : ℕ) := {p : Fin k → ℝ // ∀ j, 0 < p j}
+
+/-- The zero consumption bundle, feasible at every nonnegative income. -/
+def ZeroBundle (k : ℕ) : NonnegativeOrthant k := ⟨0, le_rfl⟩
+
+/-- Expenditure at constant unit prices, the finite scalar product `p · x`. -/
+def Expenditure {k : ℕ} (p : PositivePrices k) (x : NonnegativeOrthant k) : ℝ :=
+  ∑ j, p.val j * x.val j
+
+/-- The budget-feasible bundles at a strictly positive price vector and nonnegative income. -/
+def BudgetSet {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) : Set (NonnegativeOrthant k) :=
+  {x | Expenditure p x ≤ (y : ℝ)}
+
+/-- The zero bundle costs nothing. -/
+theorem expenditure_zero {k : ℕ} (p : PositivePrices k) :
+    Expenditure p (ZeroBundle k) = 0 := by simp [Expenditure, ZeroBundle]
+
+/-- Every feasible consumption expenditure is nonnegative. -/
+theorem expenditure_nonneg {k : ℕ} (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    0 ≤ Expenditure p x :=
+  Finset.sum_nonneg (fun j _ => mul_nonneg (p.property j).le (x.property j))
+
+/-- Every nonnegative-income budget set is nonempty. -/
+theorem budgetSet_nonempty {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    (BudgetSet p y).Nonempty := by
+  refine ⟨ZeroBundle k, ?_⟩
+  change Expenditure p (ZeroBundle k) ≤ (y : ℝ)
+  rw [expenditure_zero]
+  exact y.property
+
+/-- Spending on one good cannot exceed the total nonnegative expenditure. -/
+theorem commodity_expenditure_le {k : ℕ} (p : PositivePrices k)
+    (x : NonnegativeOrthant k) (j : Fin k) : p.val j * x.val j ≤ Expenditure p x :=
+  Finset.single_le_sum (fun i _ => mul_nonneg (p.property i).le (x.property i))
+    (Finset.mem_univ j)
+
+/-- Each budget-feasible coordinate is bounded by income divided by its price. -/
+theorem budgetSet_coordinate_bound {k : ℕ} (p : PositivePrices k) (y : ℝ≥0)
+    {x : NonnegativeOrthant k} (hx : x ∈ BudgetSet p y) (j : Fin k) :
+    x.val j ≤ (y : ℝ) / p.val j := by
+  apply (le_div_iff₀ (p.property j)).mpr
+  simpa only [mul_comm] using (commodity_expenditure_le p x j).trans hx
+
+/-- At zero income the zero bundle is the only feasible consumption. -/
+theorem budgetSet_zero {k : ℕ} (p : PositivePrices k) :
+    BudgetSet p 0 = {ZeroBundle k} := by
+  ext x
+  constructor
+  · intro hx
+    apply Set.mem_singleton_iff.mpr
+    apply Subtype.ext
+    funext j
+    apply le_antisymm
+    · change x.val j ≤ 0
+      simpa only [NNReal.coe_zero, zero_div] using budgetSet_coordinate_bound p 0 hx j
+    · exact x.property j
+  · rintro rfl
+    change Expenditure p (ZeroBundle k) ≤ 0
+    exact (expenditure_zero p).le
+
+/-- Expenditure is continuous in the consumption bundle. -/
+theorem expenditure_continuous {k : ℕ} (p : PositivePrices k) : Continuous (Expenditure p) := by
+  unfold Expenditure
+  apply continuous_finsetSum
+  intro j _
+  exact continuous_const.mul ((continuous_apply j).comp continuous_subtype_val)
+
+/-- Feasibility is a closed condition inside the nonnegative orthant. -/
+theorem budgetSet_isClosed {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    IsClosed (BudgetSet p y) := isClosed_le (expenditure_continuous p) continuous_const
+
+/-- Positive prices put the closed budget set inside a compact coordinate box. -/
+theorem budgetSet_isCompact {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    IsCompact (BudgetSet p y) := by
+  let b : Fin k → ℝ := fun j => (y : ℝ) / p.val j
+  have hbox : IsCompact ((Subtype.val : NonnegativeOrthant k → Fin k → ℝ) ⁻¹'
+      Set.Icc 0 b) :=
+    (isClosed_Ici (a := (0 : Fin k → ℝ))).isClosedEmbedding_subtypeVal.isCompact_preimage
+      isCompact_Icc
+  apply hbox.of_isClosed_subset (budgetSet_isClosed p y)
+  intro x hx
+  exact ⟨x.property, fun j => budgetSet_coordinate_bound p y hx j⟩
+
+/-- Expenditure of a mixture is the corresponding mixture of expenditures. -/
+theorem expenditure_mix {k : ℕ} (p : PositivePrices k) (x z : NonnegativeOrthant k)
+    (a : ℝ) (ha : a ∈ Set.Icc 0 1) :
+    Expenditure p (Mix (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) x z a ha) =
+      a * Expenditure p x + (1 - a) * Expenditure p z := by
+  change (∑ j, p.val j * (a * x.val j + (1 - a) * z.val j)) = _
+  calc
+    _ = ∑ j, (a * (p.val j * x.val j) + (1 - a) * (p.val j * z.val j)) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      rfl
+
+/-- Budget sets are convex, without any assumption on the consumer's utility. -/
+theorem budgetSet_convex {k : ℕ} (p : PositivePrices k) (y : ℝ≥0) :
+    ConvexMenu (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (BudgetSet p y) := by
+  intro x hx z hz a ha
+  have he := expenditure_mix p x z a ha
+  change Expenditure p (Mix (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) x z a ha) ≤ (y : ℝ)
+  rw [he]
+  have hx' := mul_le_mul_of_nonneg_left hx ha.1
+  have hz' := mul_le_mul_of_nonneg_left hz (sub_nonneg.mpr ha.2)
+  linarith
+
+/-- Multiply every commodity price by the same strictly positive factor. -/
+def ScalePrices {k : ℕ} (a : ℝ) (ha : 0 < a) (p : PositivePrices k) : PositivePrices k :=
+  ⟨fun j => a * p.val j, fun j => mul_pos ha (p.property j)⟩
+
+/-- Scaling all unit prices scales expenditure by the same factor. -/
+theorem expenditure_scalePrices {k : ℕ} (a : ℝ) (ha : 0 < a)
+    (p : PositivePrices k) (x : NonnegativeOrthant k) :
+    Expenditure (ScalePrices a ha p) x = a * Expenditure p x := by
+  simp only [Expenditure, ScalePrices, mul_assoc, Finset.mul_sum]
+
+/-- Simultaneous positive scaling of prices and income leaves the entire budget set unchanged. -/
+theorem budgetSet_scale {k : ℕ} (a : ℝ) (ha : 0 < a) (p : PositivePrices k) (y : ℝ≥0) :
+    BudgetSet (ScalePrices a ha p) (⟨a, ha.le⟩ * y) = BudgetSet p y := by
+  ext x
+  change Expenditure (ScalePrices a ha p) x ≤ a * (y : ℝ) ↔ _
+  rw [expenditure_scalePrices, mul_le_mul_iff_right₀ ha]
+  rfl
+
+end Kreps.EfficiencyAndCore.ConsumerDemand
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `MicroeconomicTheory/02_ConsumerChoice/MWGConsumerChoice/Commodities.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Commodities and consumption sets
+
+MWG, Sections 2.B and 2.C, pp. 17–20. A commodity vector is a point of `ℝ^L`, encoded as
+`Fin L → ℝ`. The standard consumption set is the nonnegative orthant `ℝ^L_+`; it is convex
+(p. 19). The six consumption sets drawn in Figures 2.C.1–2.C.6 are defined for `L = 2`
+(good `0` is the horizontal axis, good `1` the vertical axis), and the text's claims on
+p. 20 are proved: the sets of Figures 2.C.1, 2.C.4, 2.C.5 and 2.C.6 are convex, and those of
+Figures 2.C.2 and 2.C.3 are not.
+
+The orthant is bridged to Kreps' `NonnegativeOrthant` subtype (Kreps I, Chapter 3).
+-/
+
+namespace Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- **Section 2.C** (MWG, p. 19). The consumption set `ℝ^L_+ = {x ∈ ℝ^L : x_ℓ ≥ 0}`. -/
+def nonnegOrthant (L : ℕ) : Set (Fin L → ℝ) := {x | ∀ l, 0 ≤ x l}
+
+/-- Membership in `ℝ^L_+` is the pointwise order `0 ≤ x`. -/
+theorem mem_nonnegOrthant_iff {L : ℕ} (x : Fin L → ℝ) : x ∈ nonnegOrthant L ↔ 0 ≤ x :=
+  Iff.rfl
+
+/-- Bridge: MWG's `ℝ^L_+` is exactly the carrier of Kreps' `NonnegativeOrthant L`. -/
+theorem range_val_nonnegativeOrthant (L : ℕ) :
+    Set.range (Subtype.val : Kreps.EfficiencyAndCore.ConsumerDemand.NonnegativeOrthant L → Fin L
+    → ℝ) =
+      nonnegOrthant L := by
+  ext x
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact y.property
+  · intro hx
+    exact ⟨⟨x, hx⟩, rfl⟩
+
+/-- **Footnote 2** (MWG, p. 19). The `ℓ`th entry of `αx + (1-α)x'` is `αx_ℓ + (1-α)x'_ℓ`. -/
+theorem convexCombination_apply {L : ℕ} (x x' : Fin L → ℝ) (a : ℝ) (l : Fin L) :
+    (a • x + (1 - a) • x') l = a * x l + (1 - a) * x' l := by
+  simp [smul_eq_mul]
+
+/-- **Section 2.C** (MWG, p. 19). The consumption set `ℝ^L_+` is convex. -/
+theorem convex_nonnegOrthant (L : ℕ) : Convex ℝ (nonnegOrthant L) := by
+  intro x hx y hy a b ha hb _ l
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  exact add_nonneg (mul_nonneg ha (hx l)) (mul_nonneg hb (hy l))
+
+/-- **Figure 2.C.1** (MWG, p. 19). Bread (good `0`) and leisure (good `1`): both nonnegative
+and at most 24 hours of leisure. -/
+def figure_2_C_1_set : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ x 1 ≤ 24}
+
+/-- **Figure 2.C.2** (MWG, p. 19). Good `0` divisible, good `1` in nonnegative integer
+amounts. -/
+def figure_2_C_2_set : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ ∃ n : ℕ, x 1 = n}
+
+/-- **Figure 2.C.3** (MWG, p. 19). Bread in Washington or bread in New York at noon, but not
+both: one of the two coordinates is zero. -/
+def figure_2_C_3_set : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ (x 0 = 0 ∨ x 1 = 0)}
+
+/-- **Figure 2.C.4** (MWG, p. 19). Survival needs: at least four slices of bread in total. -/
+def figure_2_C_4_set : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ 4 ≤ x 0 + x 1}
+
+/-- **Figure 2.C.5** (MWG, p. 20). At most 16 hours of work, so leisure lies in `[8, 24]`. -/
+def figure_2_C_5_set : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ 8 ≤ x 1 ∧ x 1 ≤ 24}
+
+/-- **Figure 2.C.6** (MWG, p. 20). The consumption set `ℝ²_+`. -/
+def figure_2_C_6_set : Set (Fin 2 → ℝ) := nonnegOrthant 2
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.1 is convex. -/
+theorem convex_figure_2_C_1 : Convex ℝ figure_2_C_1_set := by
+  intro x hx y hy a b ha hb hab
+  simp only [figure_2_C_1_set, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply,
+    smul_eq_mul] at hx hy ⊢
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.4 is convex. -/
+theorem convex_figure_2_C_4 : Convex ℝ figure_2_C_4_set := by
+  intro x hx y hy a b ha hb hab
+  simp only [figure_2_C_4_set, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply,
+    smul_eq_mul] at hx hy ⊢
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.5 is convex. -/
+theorem convex_figure_2_C_5 : Convex ℝ figure_2_C_5_set := by
+  intro x hx y hy a b ha hb hab
+  simp only [figure_2_C_5_set, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply,
+    smul_eq_mul] at hx hy ⊢
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.6 is convex. -/
+theorem convex_figure_2_C_6 : Convex ℝ figure_2_C_6_set := convex_nonnegOrthant 2
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.2 is not convex: the
+midpoint of `(0,0)` and `(0,1)` has half a unit of the indivisible good. -/
+theorem not_convex_figure_2_C_2 : ¬ Convex ℝ figure_2_C_2_set := by
+  intro h
+  have h0 : (![0, 0] : Fin 2 → ℝ) ∈ figure_2_C_2_set := ⟨le_rfl, 0, by simp⟩
+  have h1 : (![0, 1] : Fin 2 → ℝ) ∈ figure_2_C_2_set := ⟨le_rfl, 1, by simp⟩
+  have hm := h h0 h1 (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num)
+  obtain ⟨_, n, hn⟩ := hm
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_one,
+    Matrix.cons_val_zero] at hn
+  norm_num at hn
+  rcases Nat.lt_or_ge n 1 with h' | h'
+  · have : n = 0 := by omega
+    subst this
+    norm_num at hn
+  · have : (1 : ℝ) ≤ n := by exact_mod_cast h'
+    linarith
+
+/-- **Section 2.C** (MWG, p. 20). The consumption set of Figure 2.C.3 is not convex: the
+midpoint of `(1,0)` and `(0,1)` consumes both goods. -/
+theorem not_convex_figure_2_C_3 : ¬ Convex ℝ figure_2_C_3_set := by
+  intro h
+  have h0 : (![1, 0] : Fin 2 → ℝ) ∈ figure_2_C_3_set := by
+    refine ⟨by simp, by simp, Or.inr (by simp)⟩
+  have h1 : (![0, 1] : Fin 2 → ℝ) ∈ figure_2_C_3_set := by
+    refine ⟨by simp, by simp, Or.inl (by simp)⟩
+  have hm := h h0 h1 (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num)
+  obtain ⟨_, _, hm⟩ := hm
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_one,
+    Matrix.cons_val_zero] at hm
+  norm_num at hm
+
+end Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of
+    `MicroeconomicTheory/02_ConsumerChoice/MWGConsumerChoice/WalrasianBudget.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Competitive budgets
+
+MWG, Section 2.D, pp. 20–23, and Exercises 2.D.1–2.D.4 (p. 36). The Walrasian budget set
+`B_{p,w} = {x ∈ ℝ^L_+ : p·x ≤ w}` (Definition 2.D.1), the budget hyperplane and its
+orthogonality to `p` (Figure 2.D.3), the effect of a price fall (Figure 2.D.2), the
+degenerate zero-wealth budget, and convexity of `B_{p,w}`. The budget set over a general
+consumption set `X` is convex when `X` is (Exercise 2.D.3(b)) and need not be otherwise
+(Exercise 2.D.3(a)); the overtime-and-tax budget set of Figure 2.D.4 is not convex
+(Exercise 2.D.4). The lifetime budget of Exercise 2.D.1 and the consumption–leisure budget
+of Exercise 2.D.2 are shown to be Walrasian budget sets.
+
+Prices are strictly positive (`p ≫ 0`, p. 20) whenever a result needs it. The set is bridged
+to Kreps' `BudgetSet` at positive prices.
+-/
+
+namespace Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- **Section 2.D** (MWG, p. 20). A price vector is strictly positive, `p ≫ 0`. -/
+def StrictlyPositive {L : ℕ} (p : Fin L → ℝ) : Prop := ∀ l, 0 < p l
+
+/-- **Definition 2.D.1** (MWG, p. 21). The Walrasian (competitive) budget set
+`B_{p,w} = {x ∈ ℝ^L_+ : p·x ≤ w}`. -/
+def budgetSet {L : ℕ} (p : Fin L → ℝ) (w : ℝ) : Set (Fin L → ℝ) :=
+  {x | x ∈ nonnegOrthant L ∧ p ⬝ᵥ x ≤ w}
+
+/-- **Definition 2.D.1** (MWG, p. 21), unfolded. -/
+theorem definition_2_D_1 {L : ℕ} (p : Fin L → ℝ) (w : ℝ) (x : Fin L → ℝ) :
+    x ∈ budgetSet p w ↔ (∀ l, 0 ≤ x l) ∧ ∑ l, p l * x l ≤ w := Iff.rfl
+
+/-- **Section 2.D** (MWG, p. 21). The budget hyperplane `{x ∈ ℝ^L : p·x = w}`. -/
+def budgetHyperplane {L : ℕ} (p : Fin L → ℝ) (w : ℝ) : Set (Fin L → ℝ) := {x | p ⬝ᵥ x = w}
+
+/-- Bridge to Kreps I, Chapter 3: at strictly positive prices and nonnegative income, the
+carrier of Kreps' `BudgetSet` is MWG's Walrasian budget set. -/
+theorem image_val_krepsBudgetSet {L : ℕ} (p :
+    Kreps.EfficiencyAndCore.ConsumerDemand.PositivePrices L)
+    (y : NNReal) :
+    Subtype.val '' Kreps.EfficiencyAndCore.ConsumerDemand.BudgetSet p y = budgetSet p.val (y : ℝ)
+    := by
+  ext x
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    exact ⟨z.property, hz⟩
+  · rintro ⟨hx, hb⟩
+    exact ⟨⟨x, hx⟩, hb, rfl⟩
+
+/-- **Section 2.D** (MWG, p. 21). With `w = 0` and `p ≫ 0` the consumer can afford only
+`x = 0`. -/
+theorem budgetSet_zero_wealth {L : ℕ} {p : Fin L → ℝ} (hp : StrictlyPositive p) :
+    budgetSet p 0 = {0} := by
+  ext x
+  constructor
+  · rintro ⟨hx, hb⟩
+    have hsum : ∀ l ∈ Finset.univ, 0 ≤ p l * x l := fun l _ => mul_nonneg (hp l).le (hx l)
+    have hz := (Finset.sum_eq_zero_iff_of_nonneg hsum).mp
+      (le_antisymm hb (Finset.sum_nonneg hsum))
+    funext l
+    have := hz l (Finset.mem_univ l)
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h (hp l).ne'
+    · simpa using h
+  · intro hx
+    rw [Set.mem_singleton_iff.mp hx]
+    exact ⟨fun _ => le_rfl, by simp⟩
+
+/-- **Figure 2.D.3** (MWG, p. 22). The price vector is orthogonal to every displacement
+`Δx = x' - x̄` within the budget hyperplane: `p·Δx = 0`. -/
+theorem budgetHyperplane_orthogonal {L : ℕ} {p : Fin L → ℝ} {w : ℝ} {x x' : Fin L → ℝ}
+    (hx : x ∈ budgetHyperplane p w) (hx' : x' ∈ budgetHyperplane p w) :
+    p ⬝ᵥ (x' - x) = 0 := by
+  have h1 : p ⬝ᵥ x = w := hx
+  have h2 : p ⬝ᵥ x' = w := hx'
+  rw [dotProduct_sub, h1, h2, sub_self]
+
+/-- **Figure 2.D.1** (MWG, p. 21). For `L = 2` the budget line is
+`x₂ = w/p₂ - (p₁/p₂) x₁`, with slope `-(p₁/p₂)`. -/
+theorem budgetLine_two_goods {p : Fin 2 → ℝ} (hp : StrictlyPositive p) (w : ℝ)
+    (x : Fin 2 → ℝ) :
+    x ∈ budgetHyperplane p w ↔ x 1 = w / p 1 - (p 0 / p 1) * x 0 := by
+  have h1 := (hp 1).ne'
+  change p ⬝ᵥ x = w ↔ _
+  simp only [dotProduct, Fin.sum_univ_two]
+  constructor
+  · intro h
+    field_simp
+    linarith
+  · intro h
+    rw [h]
+    field_simp
+    ring
+
+/-- **Figure 2.D.2** (MWG, p. 21). A fall in the price of good 2 (with `p₁` and `w` fixed)
+enlarges the budget set. -/
+theorem budgetSet_subset_of_price_fall {p : Fin 2 → ℝ} {w q : ℝ} (hq : q ≤ p 1) :
+    budgetSet p w ⊆ budgetSet ![p 0, q] w := by
+  rintro x ⟨hx, hb⟩
+  refine ⟨hx, ?_⟩
+  simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hb ⊢
+  nlinarith [hx 1]
+
+/-- **Figure 2.D.2** (MWG, p. 21). With `w > 0` and a strict fall `p̄₂ < p₂`, the budget set
+grows strictly: the new vertex `(0, w/p̄₂)` was not affordable before. -/
+theorem budgetSet_ssubset_of_price_fall {p : Fin 2 → ℝ} {w q : ℝ} (hw : 0 < w) (hq0 : 0 < q)
+    (hq : q < p 1) : budgetSet p w ⊂ budgetSet ![p 0, q] w := by
+  refine ⟨budgetSet_subset_of_price_fall hq.le, fun hsub => ?_⟩
+  have hmem : (![0, w / q] : Fin 2 → ℝ) ∈ budgetSet ![p 0, q] w := by
+    refine ⟨fun l => ?_, ?_⟩
+    · fin_cases l
+      · simp
+      · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+        positivity
+    · simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+      field_simp
+      simp
+  obtain ⟨_, hb⟩ := hsub hmem
+  simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    mul_zero, zero_add] at hb
+  have : q * w < p 1 * w := mul_lt_mul_of_pos_right hq hw
+  rw [mul_div_assoc', div_le_iff₀ hq0] at hb
+  linarith
+
+/-- **Figure 2.D.2** (MWG, p. 21). The new budget line is steeper: `p₁/p₂ < p₁/p̄₂`. -/
+theorem budgetLine_steeper {p : Fin 2 → ℝ} (hp : StrictlyPositive p) {q : ℝ} (hq0 : 0 < q)
+    (hq : q < p 1) : p 0 / p 1 < p 0 / q :=
+  div_lt_div_of_pos_left (hp 0) hq0 hq
+
+/-- **Section 2.D** (MWG, p. 22). The Walrasian budget set is convex (for every `p`, `w`). -/
+theorem convex_budgetSet {L : ℕ} (p : Fin L → ℝ) (w : ℝ) : Convex ℝ (budgetSet p w) := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨convex_nonnegOrthant L hx.1 hy.1 ha hb hab, ?_⟩
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  have h1 := mul_le_mul_of_nonneg_left hx.2 ha
+  have h2 := mul_le_mul_of_nonneg_left hy.2 hb
+  calc a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤ a * w + b * w := add_le_add h1 h2
+    _ = w := by rw [← add_mul, hab, one_mul]
+
+/-- **Exercise 2.D.3** (MWG, p. 36). The budget set over a general consumption set `X`,
+`B_{p,w} = {x ∈ X : p·x ≤ w}`. -/
+def budgetSetOn {L : ℕ} (X : Set (Fin L → ℝ)) (p : Fin L → ℝ) (w : ℝ) : Set (Fin L → ℝ) :=
+  {x | x ∈ X ∧ p ⬝ᵥ x ≤ w}
+
+/-- With `X = ℝ^L_+`, the general budget set is the Walrasian budget set. -/
+theorem budgetSetOn_nonnegOrthant {L : ℕ} (p : Fin L → ℝ) (w : ℝ) :
+    budgetSetOn (nonnegOrthant L) p w = budgetSet p w := rfl
+
+/-- **Exercise 2.D.3(b)** (MWG, p. 36). If the consumption set `X` is convex, so is
+`B_{p,w}`. -/
+theorem exercise_2_D_3b {L : ℕ} {X : Set (Fin L → ℝ)} (hX : Convex ℝ X) (p : Fin L → ℝ)
+    (w : ℝ) : Convex ℝ (budgetSetOn X p w) := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨hX hx.1 hy.1 ha hb hab, ?_⟩
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  have h1 := mul_le_mul_of_nonneg_left hx.2 ha
+  have h2 := mul_le_mul_of_nonneg_left hy.2 hb
+  calc a * (p ⬝ᵥ x) + b * (p ⬝ᵥ y) ≤ a * w + b * w := add_le_add h1 h2
+    _ = w := by rw [← add_mul, hab, one_mul]
+
+/-- **Exercise 2.D.3(a)** (MWG, p. 36). With the consumption set of Figure 2.C.3 and
+`(p, w) ≫ 0`, the budget set is not convex. -/
+theorem exercise_2_D_3a {p : Fin 2 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 < w) :
+    ¬ Convex ℝ (budgetSetOn figure_2_C_3_set p w) := by
+  intro h
+  have h0 := (hp 0).ne'
+  have h1 := (hp 1).ne'
+  have hA : (![w / p 0, 0] : Fin 2 → ℝ) ∈ budgetSetOn figure_2_C_3_set p w := by
+    refine ⟨⟨by simp only [Matrix.cons_val_zero]; exact div_nonneg hw.le (hp 0).le,
+      by simp, Or.inr (by simp)⟩, ?_⟩
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+    simp
+  have hB : (![0, w / p 1] : Fin 2 → ℝ) ∈ budgetSetOn figure_2_C_3_set p w := by
+    refine ⟨⟨by simp, by simp only [Matrix.cons_val_one]; exact div_nonneg hw.le (hp 1).le,
+      Or.inl (by simp)⟩, ?_⟩
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+    simp
+  obtain ⟨⟨_, _, hm⟩, _⟩ := h hA hB (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_one,
+    Matrix.cons_val_zero] at hm
+  rcases hm with hm | hm
+  · have : 0 < w / p 0 := div_pos hw (hp 0)
+    linarith
+  · have : 0 < w / p 1 := div_pos hw (hp 1)
+    linarith
+
+/-- **Figure 2.D.4** (MWG, p. 22). Pre-tax labour income with `ℓ` hours of leisure: wage `s`
+for the first 8 hours of work and overtime wage `s'` beyond. -/
+noncomputable def figure_2_D_4_income (s s' leisure : ℝ) : ℝ :=
+  if 16 ≤ leisure then s * (24 - leisure) else 8 * s + s' * (16 - leisure)
+
+/-- **Figure 2.D.4** (MWG, p. 22). Affordable consumption (price 1): labour income above
+`M` is taxed at rate `t`. -/
+noncomputable def figure_2_D_4_consumption (s s' t M leisure : ℝ) : ℝ :=
+  min (figure_2_D_4_income s s' leisure)
+    (M + (1 - t) * (figure_2_D_4_income s s' leisure - M))
+
+/-- **Figure 2.D.4** (MWG, p. 22). The budget set in (consumption, leisure) space:
+coordinate `0` is consumption, coordinate `1` is leisure hours. -/
+def figure_2_D_4_set (s s' t M : ℝ) : Set (Fin 2 → ℝ) :=
+  {x | 0 ≤ x 0 ∧ x 0 ≤ figure_2_D_4_consumption s s' t M (x 1) ∧ 0 ≤ x 1 ∧ x 1 ≤ 24}
+
+/-- **Exercise 2.D.4** (MWG, p. 36). The budget set of Figure 2.D.4 (wages `0 < s < s'`, a
+tax rate `t ≥ 0` on labour income above `M > 8s`) is not convex: the overtime kink at
+16 hours of leisure is convex toward the origin. -/
+theorem exercise_2_D_4 {s s' t M : ℝ} (hs : 0 < s) (hss : s < s') (ht0 : 0 ≤ t)
+    (hM : 8 * s < M) : ¬ Convex ℝ (figure_2_D_4_set s s' t M) := by
+  intro h
+  have hs' : 0 < s' := hs.trans hss
+  set e : ℝ := min 1 ((M - 8 * s) / s') with he
+  have he0 : 0 < e := lt_min one_pos (div_pos (by linarith) hs')
+  have he1 : e ≤ 1 := min_le_left _ _
+  have heM : s' * e ≤ M - 8 * s := by
+    have : e ≤ (M - 8 * s) / s' := min_le_right _ _
+    rw [le_div_iff₀ hs'] at this
+    linarith
+  -- the corner with no work
+  have hA : (![0, 24] : Fin 2 → ℝ) ∈ figure_2_D_4_set s s' t M := by
+    refine ⟨by simp, ?_, by simp, by simp⟩
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, figure_2_D_4_consumption,
+      figure_2_D_4_income]
+    norm_num
+    nlinarith
+  -- a point with a little overtime and untaxed income
+  have hyB : figure_2_D_4_income s s' (16 - e) = 8 * s + s' * e := by
+    simp only [figure_2_D_4_income]
+    split_ifs with hc
+    · linarith
+    · ring
+  have hcB : figure_2_D_4_consumption s s' t M (16 - e) = 8 * s + s' * e := by
+    simp only [figure_2_D_4_consumption, hyB]
+    apply min_eq_left
+    nlinarith
+  have hB : (![8 * s + s' * e, 16 - e] : Fin 2 → ℝ) ∈ figure_2_D_4_set s s' t M := by
+    refine ⟨?_, ?_, ?_, ?_⟩ <;>
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, hcB] <;> nlinarith
+  obtain ⟨_, hm, _, _⟩ := h hA hB (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_one,
+    Matrix.cons_val_zero] at hm
+  have hle : figure_2_D_4_consumption s s' t M (1 / 2 * 24 + 1 / 2 * (16 - e)) ≤
+      s * (24 - (1 / 2 * 24 + 1 / 2 * (16 - e))) := by
+    simp only [figure_2_D_4_consumption, figure_2_D_4_income]
+    split_ifs with hc
+    · exact min_le_left _ _
+    · exfalso
+      apply hc
+      linarith
+  nlinarith
+
+/-- **Exercise 2.D.1** (MWG, p. 36). A consumer living two periods, with wealth `w` at
+birth, who can save or borrow `σ` at interest rate `r > -1`: the lifetime budget set is the
+Walrasian budget set at present-value prices `(p₁, p₂/(1+r))`. -/
+theorem exercise_2_D_1 {p : Fin 2 → ℝ} {r w : ℝ} (hr : -1 < r) :
+    {x : Fin 2 → ℝ | x ∈ nonnegOrthant 2 ∧ ∃ σ : ℝ, p 0 * x 0 + σ = w ∧
+      p 1 * x 1 ≤ (1 + r) * σ} = budgetSet ![p 0, p 1 / (1 + r)] w := by
+  have hr' : 0 < 1 + r := by linarith
+  ext x
+  simp only [budgetSet, Set.mem_ofPred_eq, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+  constructor
+  · rintro ⟨hx, σ, h1, h2⟩
+    refine ⟨hx, ?_⟩
+    have : p 1 * x 1 / (1 + r) ≤ σ := by rw [div_le_iff₀ hr']; linarith
+    have h3 : p 1 / (1 + r) * x 1 = p 1 * x 1 / (1 + r) := by ring
+    linarith
+  · rintro ⟨hx, hb⟩
+    refine ⟨hx, w - p 0 * x 0, by ring, ?_⟩
+    have h3 : p 1 / (1 + r) * x 1 = p 1 * x 1 / (1 + r) := by ring
+    rw [h3] at hb
+    have : p 1 * x 1 / (1 + r) ≤ w - p 0 * x 0 := by linarith
+    rw [div_le_iff₀ hr'] at this
+    linarith
+
+/-- **Exercise 2.D.2** (MWG, p. 36). Consumption good `x` at price `p` and leisure `h`, with
+wage `s = 1`, 24 hours and no other wealth: `p·x ≤ 1·(24 - h)`, `0 ≤ h ≤ 24`. This is the
+Walrasian budget set at prices `(p, 1)` and wealth 24 (the bound `h ≤ 24` is implied). -/
+theorem exercise_2_D_2 {p : ℝ} (hp : 0 < p) :
+    {x : Fin 2 → ℝ | x ∈ nonnegOrthant 2 ∧ x 1 ≤ 24 ∧ p * x 0 ≤ 1 * (24 - x 1)} =
+      budgetSet ![p, 1] 24 := by
+  ext x
+  simp only [budgetSet, Set.mem_ofPred_eq, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+  constructor
+  · rintro ⟨hx, _, hb⟩
+    exact ⟨hx, by linarith⟩
+  · rintro ⟨hx, hb⟩
+    have := mul_nonneg hp.le (hx 0)
+    exact ⟨hx, by linarith, by linarith⟩
+
+end Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `MicroeconomicTheory/02_ConsumerChoice/MWGConsumerChoice/DemandBasics.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Walrasian demand: homogeneity, Walras' law and comparative-statics notation
+
+MWG, Section 2.E, pp. 23–26, and Exercises 2.E.1 (p. 23) and 2.E.7 (p. 37).
+
+* Walrasian demand correspondences and functions on the domain `p ≫ 0`, `w > 0`;
+  homogeneity of degree zero (Definition 2.E.1) and Walras' law (Definition 2.E.2), with the
+  single-valued case bridged to the singleton correspondence.
+* `B_{αp,αw} = B_{p,w}` (p. 23); Walrasian budget sets determine `(p, w)` up to scale, so a
+  homogeneous demand depends only on the budget set (the choice-structure remark, p. 24); no
+  finite set (in particular no two- or three-element set) is a Walrasian budget set.
+* Normalisations `p_ℓ = 1` and `w = 1` (p. 24).
+* Notation for derivatives: a derivative `D` of `(p, w) ↦ x(p, w)` at `(p, w)` is a
+  continuous linear map; `∂x_ℓ/∂p_k` and `∂x_ℓ/∂w` are its values at coordinate directions,
+  `D_p x` and `D_w x` collect them (pp. 25–26), and `D(v, c) = D_p x · v + c D_w x`.
+* Engel functions, wealth expansion paths, normal, inferior and Giffen goods (pp. 24–26).
+* Exercise 2.E.1: the given demand is homogeneous of degree zero for every `β`, and satisfies
+  Walras' law if and only if `β = 1`. Exercise 2.E.7.
+-/
+
+namespace Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- **Section 2.D–2.E** (MWG, pp. 21, 23). The price–wealth domain `p ≫ 0`, `w > 0`. -/
+def PWDomain {L : ℕ} (p : Fin L → ℝ) (w : ℝ) : Prop := StrictlyPositive p ∧ 0 < w
+
+/-- **Section 2.E** (MWG, p. 23). A Walrasian demand correspondence `x(p, w)`. -/
+abbrev DemandCorrespondence (L : ℕ) := (Fin L → ℝ) → ℝ → Set (Fin L → ℝ)
+
+/-- **Section 2.E** (MWG, p. 23). A single-valued Walrasian demand function `x(p, w)`. -/
+abbrev DemandFunction (L : ℕ) := (Fin L → ℝ) → ℝ → Fin L → ℝ
+
+/-- **Definition 2.E.1** (MWG, p. 23). The demand correspondence is homogeneous of degree zero:
+`x(αp, αw) = x(p, w)` for all `p ≫ 0`, `w > 0`, `α > 0`. -/
+def HomogeneousZeroCorr {L : ℕ} (x : DemandCorrespondence L) : Prop :=
+  ∀ p w α, PWDomain p w → 0 < α → x (α • p) (α * w) = x p w
+
+/-- **Definition 2.E.2** (MWG, p. 23). Walras' law: `p·x = w` for every `x ∈ x(p, w)`,
+`p ≫ 0`, `w > 0`. -/
+def WalrasLawCorr {L : ℕ} (x : DemandCorrespondence L) : Prop :=
+  ∀ p w, PWDomain p w → ∀ y ∈ x p w, p ⬝ᵥ y = w
+
+/-- **Definition 2.E.1** (MWG, p. 23) for a demand function. -/
+def HomogeneousZero {L : ℕ} (x : DemandFunction L) : Prop :=
+  ∀ p w α, PWDomain p w → 0 < α → x (α • p) (α * w) = x p w
+
+/-- **Definition 2.E.2** (MWG, p. 23) for a demand function. -/
+def WalrasLaw {L : ℕ} (x : DemandFunction L) : Prop := ∀ p w, PWDomain p w → p ⬝ᵥ x p w = w
+
+/-- The singleton correspondence of a demand function. -/
+def toCorrespondence {L : ℕ} (x : DemandFunction L) : DemandCorrespondence L :=
+  fun p w => {x p w}
+
+/-- Homogeneity of a demand function is homogeneity of its singleton correspondence. -/
+theorem homogeneousZero_iff_corr {L : ℕ} (x : DemandFunction L) :
+    HomogeneousZero x ↔ HomogeneousZeroCorr (toCorrespondence x) := by
+  constructor
+  · intro h p w α hd ha
+    simp only [toCorrespondence, h p w α hd ha]
+  · intro h p w α hd ha
+    have := h p w α hd ha
+    simpa [toCorrespondence] using this
+
+/-- Walras' law for a demand function is Walras' law for its singleton correspondence. -/
+theorem walrasLaw_iff_corr {L : ℕ} (x : DemandFunction L) :
+    WalrasLaw x ↔ WalrasLawCorr (toCorrespondence x) := by
+  constructor
+  · intro h p w hd y hy
+    rw [Set.mem_singleton_iff.mp hy]
+    exact h p w hd
+  · intro h p w hd
+    exact h p w hd _ rfl
+
+/-- Scaling preserves the domain. -/
+theorem pwDomain_smul {L : ℕ} {p : Fin L → ℝ} {w α : ℝ} (hd : PWDomain p w) (ha : 0 < α) :
+    PWDomain (α • p) (α * w) :=
+  ⟨fun l => by simpa using mul_pos ha (hd.1 l), mul_pos ha hd.2⟩
+
+/-- **Section 2.E** (MWG, p. 23). A proportional change in prices and wealth leaves the budget
+set unchanged: `B_{αp,αw} = B_{p,w}` for `α > 0`. -/
+theorem budgetSet_smul {L : ℕ} (p : Fin L → ℝ) (w : ℝ) {α : ℝ} (ha : 0 < α) :
+    budgetSet (α • p) (α * w) = budgetSet p w := by
+  ext y
+  simp only [budgetSet, Set.mem_ofPred_eq, smul_dotProduct, smul_eq_mul]
+  constructor
+  · rintro ⟨hy, hb⟩
+    exact ⟨hy, le_of_mul_le_mul_left hb ha⟩
+  · rintro ⟨hy, hb⟩
+    exact ⟨hy, mul_le_mul_of_nonneg_left hb ha.le⟩
+
+/-- The vertex `(w/p_ℓ) e_ℓ` is a budget point. -/
+theorem vertex_mem_budgetSet {L : ℕ} {p : Fin L → ℝ} {w : ℝ} (hd : PWDomain p w) (l : Fin L) :
+    Pi.single l (w / p l) ∈ budgetSet p w := by
+  refine ⟨fun k => ?_, ?_⟩
+  · by_cases hk : k = l
+    · subst hk
+      simpa using div_nonneg hd.2.le (hd.1 k).le
+    · simp [hk]
+  · rw [dotProduct_single, mul_div_cancel₀ _ (hd.1 l).ne']
+
+/-- Walrasian budget sets determine price–wealth pairs up to scale: `B_{p,w} = B_{p',w'}`
+forces `(p', w') = (w'/w)(p, w)`. -/
+theorem budgetSet_eq_imp_proportional {L : ℕ} {p p' : Fin L → ℝ} {w w' : ℝ}
+    (hd : PWDomain p w) (hd' : PWDomain p' w') (h : budgetSet p w = budgetSet p' w') :
+    p' = (w' / w) • p := by
+  funext l
+  have h1 : Pi.single l (w / p l) ∈ budgetSet p' w' := h ▸ vertex_mem_budgetSet hd l
+  have h2 : Pi.single l (w' / p' l) ∈ budgetSet p w := h ▸ vertex_mem_budgetSet hd' l
+  have b1 := h1.2
+  have b2 := h2.2
+  rw [dotProduct_single] at b1 b2
+  have hp := hd.1 l
+  have hp' := hd'.1 l
+  have hw := hd.2
+  have hw' := hd'.2
+  simp only [Pi.smul_apply, smul_eq_mul]
+  rw [mul_div_assoc', div_le_iff₀ hp] at b1
+  rw [mul_div_assoc', div_le_iff₀ hp'] at b2
+  field_simp
+  linarith
+
+/-- **Section 2.E** (MWG, p. 24). Under homogeneity of degree zero, demand depends only on the
+budget set: `B_{p,w} = B_{p',w'}` implies `x(p, w) = x(p', w')`. Hence `(𝓑^W, x(·))` is a
+choice structure. -/
+theorem demand_depends_only_on_budget {L : ℕ} {x : DemandFunction L} (hx : HomogeneousZero x)
+    {p p' : Fin L → ℝ} {w w' : ℝ} (hd : PWDomain p w) (hd' : PWDomain p' w')
+    (h : budgetSet p w = budgetSet p' w') : x p w = x p' w' := by
+  have hp := budgetSet_eq_imp_proportional hd hd' h
+  have ha : 0 < w' / w := div_pos hd'.2 hd.2
+  have hw : w' = (w' / w) * w := by field_simp [hd.2.ne']
+  calc x p w = x ((w' / w) • p) ((w' / w) * w) := (hx p w _ hd ha).symm
+    _ = x p' w' := by rw [← hp, ← hw]
+
+/-- **Section 2.E** (MWG, p. 24). The family of Walrasian budget sets
+`𝓑^W = {B_{p,w} : p ≫ 0, w > 0}`. -/
+def walrasianBudgetFamily (L : ℕ) : Set (Set (Fin L → ℝ)) :=
+  {B | ∃ p w, PWDomain p w ∧ B = budgetSet p w}
+
+/-- With at least one good, every Walrasian budget set is infinite. -/
+theorem budgetSet_infinite {L : ℕ} {p : Fin L → ℝ} {w : ℝ} (hd : PWDomain p w) (l : Fin L) :
+    (budgetSet p w).Infinite := by
+  have hpos : 0 < w / p l := div_pos hd.2 (hd.1 l)
+  let f : ℕ → Fin L → ℝ := fun n => Pi.single l ((1 / ((n : ℝ) + 1)) * (w / p l))
+  have hinj : Function.Injective f := by
+    intro a b hab
+    have := congrFun hab l
+    simp only [f, Pi.single_eq_same] at this
+    have h2 := mul_right_cancel₀ hpos.ne' this
+    have ha : (0 : ℝ) < (a : ℝ) + 1 := by positivity
+    have hb : (0 : ℝ) < (b : ℝ) + 1 := by positivity
+    field_simp at h2
+    exact_mod_cast (by linarith : (a : ℝ) = b)
+  have hmem : ∀ n, f n ∈ budgetSet p w := by
+    intro n
+    have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+    have ht0 : 0 ≤ 1 / ((n : ℝ) + 1) := by positivity
+    have ht1 : 1 / ((n : ℝ) + 1) ≤ 1 := by
+      rw [div_le_one hn]
+      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+    refine ⟨fun k => ?_, ?_⟩
+    · by_cases hk : k = l
+      · subst hk
+        simpa [f] using mul_nonneg ht0 hpos.le
+      · simp [f, hk]
+    · simp only [f]
+      rw [dotProduct_single]
+      have : p l * (1 / ((n : ℝ) + 1) * (w / p l)) = 1 / ((n : ℝ) + 1) * w := by
+        field_simp [(hd.1 l).ne']
+      rw [this]
+      nlinarith [hd.2]
+  exact Set.infinite_of_injective_forall_mem hinj hmem
+
+/-- **Section 2.E** (MWG, p. 24). With at least one good, `𝓑^W` contains no finite set; in
+particular no two- or three-element subset of `X` is a Walrasian budget set. -/
+theorem finite_not_mem_walrasianBudgetFamily {L : ℕ} (l : Fin L) {B : Set (Fin L → ℝ)}
+    (hB : B.Finite) : B ∉ walrasianBudgetFamily L := by
+  rintro ⟨p, w, hd, rfl⟩
+  exact budgetSet_infinite hd l hB
+
+/-- **Section 2.E** (MWG, p. 24). Normalisation `p_ℓ = 1`: under homogeneity of degree zero,
+`x(p, w) = x(p/p_ℓ, w/p_ℓ)`. -/
+theorem normalize_price {L : ℕ} {x : DemandFunction L} (hx : HomogeneousZero x)
+    {p : Fin L → ℝ} {w : ℝ} (hd : PWDomain p w) (l : Fin L) :
+    x ((p l)⁻¹ • p) (w / p l) = x p w ∧ ((p l)⁻¹ • p) l = 1 := by
+  have hp := hd.1 l
+  refine ⟨?_, by simp [hp.ne']⟩
+  rw [div_eq_inv_mul]
+  exact hx p w _ hd (inv_pos.mpr hp)
+
+/-- **Section 2.E** (MWG, p. 24). Normalisation `w = 1`: `x(p, w) = x(p/w, 1)`. -/
+theorem normalize_wealth {L : ℕ} {x : DemandFunction L} (hx : HomogeneousZero x)
+    {p : Fin L → ℝ} {w : ℝ} (hd : PWDomain p w) : x (w⁻¹ • p) 1 = x p w := by
+  have := hx p w w⁻¹ hd (inv_pos.mpr hd.2)
+  rwa [inv_mul_cancel₀ hd.2.ne'] at this
+
+/-! ### Derivative notation -/
+
+/-- **Section 2.E** (MWG, p. 26). The price effect `∂x_ℓ/∂p_k` read off a derivative `D` of
+`(p, w) ↦ x(p, w)`. -/
+def priceEffect {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)) (l k : Fin L) : ℝ :=
+  D (Pi.single k 1, 0) l
+
+/-- **Section 2.E** (MWG, p. 24). The wealth effect `∂x_ℓ/∂w` read off a derivative `D`. -/
+def wealthEffect {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)) (l : Fin L) : ℝ :=
+  D (0, 1) l
+
+/-- **Section 2.E** (MWG, p. 26). The matrix `D_p x(p, w)` of price effects. -/
+def priceJacobian {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)) :
+    Matrix (Fin L) (Fin L) ℝ :=
+  Matrix.of fun l k => priceEffect D l k
+
+/-- **Section 2.E** (MWG, p. 25). The vector `D_w x(p, w)` of wealth effects. -/
+def wealthJacobian {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)) : Fin L → ℝ :=
+  fun l => wealthEffect D l
+
+/-- A direction `(v, c)` decomposes along the coordinate directions. -/
+theorem prod_eq_sum_single {L : ℕ} (v : Fin L → ℝ) (c : ℝ) :
+    ((v, c) : (Fin L → ℝ) × ℝ) =
+      ∑ k, v k • ((Pi.single k 1, 0) : (Fin L → ℝ) × ℝ) + c • ((0, 1) : (Fin L → ℝ) × ℝ) := by
+  ext
+  · simp only [Prod.fst_add, Prod.fst_sum, Prod.smul_mk, smul_zero, add_zero]
+    rw [Finset.sum_apply]
+    simp [Pi.single_apply]
+  · simp [Prod.snd_sum]
+
+/-- The derivative in direction `(v, c)` is `D_p x · v + c · D_w x`, componentwise
+`∑_k (∂x_ℓ/∂p_k) v_k + (∂x_ℓ/∂w) c`. -/
+theorem deriv_apply_eq {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)) (v : Fin L → ℝ)
+    (c : ℝ) (l : Fin L) :
+    D (v, c) l = ∑ k, priceEffect D l k * v k + wealthEffect D l * c := by
+  rw [prod_eq_sum_single v c, map_add, map_sum]
+  simp only [map_smul, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+    priceEffect, wealthEffect]
+  congr 1
+  · exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+  · ring
+
+/-- Matrix form: `D(v, c) = D_p x · v + c · D_w x`. -/
+theorem deriv_apply_eq_mulVec {L : ℕ} (D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ))
+    (v : Fin L → ℝ) (c : ℝ) : D (v, c) = Matrix.mulVec (priceJacobian D) v + c • wealthJacobian D
+ := by
+  funext l
+  rw [deriv_apply_eq]
+  simp [Matrix.mulVec, dotProduct, priceJacobian, wealthJacobian, mul_comm]
+
+/-! ### Comparative statics vocabulary -/
+
+/-- **Section 2.E** (MWG, p. 24). The Engel function `w ↦ x(p̄, w)` at fixed prices. -/
+def engelFunction {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) : ℝ → Fin L → ℝ :=
+  fun w => x p w
+
+/-- **Section 2.E** (MWG, p. 24). The wealth expansion path `E_p̄ = {x(p̄, w) : w > 0}`. -/
+def wealthExpansionPath {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) : Set (Fin L → ℝ) :=
+  {y | ∃ w, 0 < w ∧ y = x p w}
+
+/-- **Section 2.E** (MWG, p. 25). Good `ℓ` is normal at `(p, w)`: `∂x_ℓ/∂w ≥ 0`. -/
+def NormalAt {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) (w : ℝ) (l : Fin L) : Prop :=
+  0 ≤ wealthEffect (fderiv ℝ (Function.uncurry x) (p, w)) l
+
+/-- **Section 2.E** (MWG, p. 25). Good `ℓ` is inferior at `(p, w)`: `∂x_ℓ/∂w < 0`. -/
+def InferiorAt {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) (w : ℝ) (l : Fin L) : Prop :=
+  wealthEffect (fderiv ℝ (Function.uncurry x) (p, w)) l < 0
+
+/-- **Section 2.E** (MWG, p. 25). Demand is normal: every good is normal at every `(p, w)`. -/
+def NormalDemand {L : ℕ} (x : DemandFunction L) : Prop :=
+  ∀ p w, PWDomain p w → ∀ l, NormalAt x p w l
+
+/-- **Section 2.E** (MWG, p. 26). Good `ℓ` is a Giffen good at `(p, w)`: `∂x_ℓ/∂p_ℓ > 0`. -/
+def GiffenAt {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) (w : ℝ) (l : Fin L) : Prop :=
+  0 < priceEffect (fderiv ℝ (Function.uncurry x) (p, w)) l l
+
+/-- A good is inferior exactly when it is not normal. -/
+theorem inferiorAt_iff_not_normalAt {L : ℕ} (x : DemandFunction L) (p : Fin L → ℝ) (w : ℝ)
+    (l : Fin L) : InferiorAt x p w l ↔ ¬ NormalAt x p w l := not_le.symm
+
+/-- Reading the effects off a known derivative. -/
+theorem priceEffect_fderiv {L : ℕ} {x : DemandFunction L} {p : Fin L → ℝ} {w : ℝ}
+    {D : ((Fin L → ℝ) × ℝ) →L[ℝ] (Fin L → ℝ)} (hD : HasFDerivAt (Function.uncurry x) D (p, w)) :
+    fderiv ℝ (Function.uncurry x) (p, w) = D := hD.fderiv
+
+/-! ### Exercises -/
+
+/-- **Exercise 2.E.1** (MWG, p. 23). The three-good demand function
+`x₁ = p₂/(p₁+p₂+p₃) · w/p₁`, `x₂ = p₃/(p₁+p₂+p₃) · w/p₂`,
+`x₃ = βp₁/(p₁+p₂+p₃) · w/p₃` (goods indexed `0, 1, 2`). -/
+noncomputable def demand_2_E_1 (β : ℝ) : DemandFunction 3 := fun p w =>
+  ![p 1 / (p 0 + p 1 + p 2) * (w / p 0), p 2 / (p 0 + p 1 + p 2) * (w / p 1),
+    β * p 0 / (p 0 + p 1 + p 2) * (w / p 2)]
+
+/-- **Exercise 2.E.1** (MWG, p. 23). The demand is homogeneous of degree zero for every `β`
+(in particular for `β = 1` and for `β ∈ (0, 1)`). -/
+theorem exercise_2_E_1_homogeneous (β : ℝ) : HomogeneousZero (demand_2_E_1 β) := by
+  intro p w α hd ha
+  have h0 := (hd.1 0).ne'
+  have h1 := (hd.1 1).ne'
+  have h2 := (hd.1 2).ne'
+  have hP : p 0 + p 1 + p 2 ≠ 0 := by have := hd.1 0; have := hd.1 1; have := hd.1 2; positivity
+  have hα := ha.ne'
+  funext l
+  fin_cases l <;> simp [demand_2_E_1] <;> field_simp
+
+/-- Expenditure on the Exercise 2.E.1 demand: `p·x = w(p₂ + p₃ + βp₁)/(p₁+p₂+p₃)`. -/
+theorem demand_2_E_1_expenditure (β : ℝ) {p : Fin 3 → ℝ} {w : ℝ} (hd : PWDomain p w) :
+    p ⬝ᵥ demand_2_E_1 β p w = w * (p 1 + p 2 + β * p 0) / (p 0 + p 1 + p 2) := by
+  have h0 := (hd.1 0).ne'
+  have h1 := (hd.1 1).ne'
+  have h2 := (hd.1 2).ne'
+  have hP : p 0 + p 1 + p 2 ≠ 0 := by have := hd.1 0; have := hd.1 1; have := hd.1 2; positivity
+  simp [dotProduct, Fin.sum_univ_three, demand_2_E_1]
+  field_simp
+
+/-- **Exercise 2.E.1** (MWG, p. 23). The demand satisfies Walras' law if and only if `β = 1`;
+so it does for `β = 1` and does not for any `β ∈ (0, 1)`. -/
+theorem exercise_2_E_1_walras_iff (β : ℝ) : WalrasLaw (demand_2_E_1 β) ↔ β = 1 := by
+  constructor
+  · intro h
+    have hd : PWDomain (fun _ : Fin 3 => (1 : ℝ)) 1 := ⟨fun _ => one_pos, one_pos⟩
+    have := h _ _ hd
+    rw [demand_2_E_1_expenditure β hd] at this
+    norm_num at this
+    linarith
+  · rintro rfl p w hd
+    rw [demand_2_E_1_expenditure 1 hd]
+    have hP : p 0 + p 1 + p 2 ≠ 0 := by
+      have := hd.1 0; have := hd.1 1; have := hd.1 2; positivity
+    field_simp
+    ring
+
+/-- **Exercise 2.E.7** (MWG, p. 37). In a two-good economy, Walras' law and
+`x₁(p, w) = αw/p₁` force `x₂(p, w) = (1 - α)w/p₂`, and the demand is homogeneous of degree
+zero. -/
+theorem exercise_2_E_7 {x : DemandFunction 2} {α : ℝ} (hW : WalrasLaw x)
+    (h1 : ∀ p w, PWDomain p w → x p w 0 = α * w / p 0) :
+    (∀ p w, PWDomain p w → x p w 1 = (1 - α) * w / p 1) ∧ HomogeneousZero x := by
+  have h2 : ∀ p w, PWDomain p w → x p w 1 = (1 - α) * w / p 1 := by
+    intro p w hd
+    have hw := hW p w hd
+    simp only [dotProduct, Fin.sum_univ_two] at hw
+    rw [h1 p w hd] at hw
+    have hp0 := (hd.1 0).ne'
+    have hp1 := (hd.1 1).ne'
+    field_simp
+    field_simp at hw
+    linarith
+  refine ⟨h2, fun p w a hd ha => ?_⟩
+  have hd' := pwDomain_smul hd ha
+  funext l
+  fin_cases l
+  · simp only [Fin.zero_eta]
+    rw [h1 _ _ hd', h1 _ _ hd]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    field_simp [ha.ne', (hd.1 0).ne']
+  · simp only [Fin.mk_one]
+    rw [h2 _ _ hd', h2 _ _ hd]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    field_simp [ha.ne', (hd.1 1).ne']
+
+end Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `Volume1/02_PreferenceProperties/PreferenceProperties/Basic.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+Local prerequisite copy from Chapter 1, commit dfb548d. Only the project namespace
+and imports are changed; mathematical statements and proofs are preserved.
+
+# Choice, preference, and utility
+
+Kreps I, §1.1, pp. 1-4: feasible choice, finite nonemptiness, choice coherence,
+complete and transitive preferences, and equations (1.1)-(1.3).
+
+Choice is extended to the empty menu by the empty set. Nonemptiness is a separate
+hypothesis, imposed only on finite nonempty menus in `FiniteNonempty`.
+`FeasibleOn` and `CoherentOn` retain restricted menu domains for Problems 1.15-1.16.
+-/
+
+namespace Kreps.EfficiencyAndCore.PreferenceProperties
+
+variable {X : Type*}
+
+/-- The complete collection of nonempty menus. -/
+def FullMenus (X : Type*) : Set (Set X) := {A | A.Nonempty}
+
+/-- A choice rule returns a set of acceptable alternatives from each menu. -/
+abbrev ChoiceRule (X : Type*) := Set X → Set X
+
+/-- Feasibility on an explicitly specified menu domain. -/
+def FeasibleOn (menus : Set (Set X)) (c : ChoiceRule X) : Prop :=
+  ∀ A ∈ menus, c A ⊆ A
+
+/-- Feasibility for the full-domain extension, including the empty menu. -/
+def Feasible (c : ChoiceRule X) : Prop := ∀ A, c A ⊆ A
+
+/-- **Definition 1.1a.** Choice is nonempty on every finite nonempty menu. -/
+def FiniteNonempty (c : ChoiceRule X) : Prop :=
+  ∀ A, A.Finite → A.Nonempty → (c A).Nonempty
+
+/-- **Definition 1.1b.** Coherence with an explicit admissible-menu domain. -/
+def CoherentOn (menus : Set (Set X)) (c : ChoiceRule X) : Prop :=
+  ∀ A ∈ menus, ∀ B ∈ menus, ∀ x ∈ A ∩ B, ∀ y ∈ A ∩ B,
+    x ∈ c A → y ∉ c A → y ∉ c B
+
+/-- **Definition 1.1b.** Full-domain choice coherence. -/
+def Coherent (c : ChoiceRule X) : Prop :=
+  ∀ A B, ∀ x ∈ A ∩ B, ∀ y ∈ A ∩ B, x ∈ c A → y ∉ c A → y ∉ c B
+
+/-- **Definition 1.1c.** Every pair of alternatives can be compared. -/
+def Complete (r : X → X → Prop) : Prop := ∀ x y, r x y ∨ r y x
+
+/-- **Definition 1.1d.** The preference relation is transitive. -/
+def TransitivePref (r : X → X → Prop) : Prop :=
+  ∀ x y z, r x y → r y z → r x z
+
+/-- Complete and transitive weak preference; indifference is allowed. -/
+def Rational (r : X → X → Prop) : Prop := Complete r ∧ TransitivePref r
+
+/-- Equation (1.2): all alternatives at least as good as every menu member. -/
+def PrefChoice (r : X → X → Prop) (A : Set X) : Set X :=
+  {x | x ∈ A ∧ ∀ y ∈ A, r x y}
+
+/-- Equation (1.3): preference induced by a real-valued utility function. -/
+def UtilityPref (u : X → ℝ) (x y : X) : Prop := u y ≤ u x
+
+/-- Equation (1.1): the full set of utility-maximizing alternatives. -/
+def UtilityChoice (u : X → ℝ) : ChoiceRule X := PrefChoice (UtilityPref u)
+
+/-- A numerical function represents preference, with the book's orientation. -/
+def Represents (u : X → ℝ) (r : X → X → Prop) : Prop :=
+  ∀ x y, r x y ↔ u y ≤ u x
+
+/-- Preference revealed by choice from pairs, including singleton pairs. -/
+def Revealed (c : ChoiceRule X) (x y : X) : Prop := x ∈ c {x, y}
+
+/-- Strict preference derived from weak preference. -/
+def Strict (r : X → X → Prop) (x y : X) : Prop := r x y ∧ ¬r y x
+
+/-- Indifference derived from weak preference. -/
+def Indifferent (r : X → X → Prop) (x y : X) : Prop := r x y ∧ r y x
+
+/-- **Definition 1.6**, p. 7: the alternatives no better than `x`. -/
+def NoBetterThan (r : X → X → Prop) (x : X) : Set X := {y | r x y}
+
+/-- Complete preferences are reflexive. -/
+theorem complete_refl {r : X → X → Prop} (hc : Complete r) (x : X) : r x x :=
+  (hc x x).elim id id
+
+/-- Choice generated by a preference relation is feasible. -/
+theorem prefChoice_feasible (r : X → X → Prop) : Feasible (PrefChoice r) :=
+  fun _ _ h => h.1
+
+/-- A feasible full-domain choice selects nothing from the empty menu. -/
+theorem feasible_empty {c : ChoiceRule X} (hc : Feasible c) : c ∅ = ∅ :=
+  Set.eq_empty_iff_forall_notMem.mpr fun _ hx => hc ∅ hx
+
+/-- Equal numerical representations give identical maximizing sets. -/
+theorem represents_choice {u : X → ℝ} {r : X → X → Prop} (hu : Represents u r) :
+    PrefChoice r = UtilityChoice u := by
+  ext A x
+  constructor
+  · rintro ⟨hx, hr⟩
+    exact ⟨hx, fun y hy => (hu x y).mp (hr y hy)⟩
+  · rintro ⟨hx, hu'⟩
+    exact ⟨hx, fun y hy => (hu x y).mpr (hu' y hy)⟩
+
+/-- The full-domain coherence condition is exactly coherence on nonempty menus. -/
+theorem coherent_iff_on_full {c : ChoiceRule X} :
+    Coherent c ↔ CoherentOn (FullMenus X) c := by
+  constructor
+  · intro h A _ B _ x hx y hy
+    exact h A B x hx y hy
+  · intro h A B x hx y hy
+    exact h A ⟨x, hx.1⟩ B ⟨x, hx.2⟩ x hx y hy
+
+end Kreps.EfficiencyAndCore.PreferenceProperties
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/Basic.lean`
+at repository commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+
+# Classical demand theory: the shared foundation
+
+MWG, Sections 3.B-3.D, pp. 40-57. This module fixes the objects used throughout Chapter 3.
+
+* The commodity space is `Fin L → ℝ` with the consumption set `X` a subset of it; the
+  default consumption set is MWG Chapter 2's `nonnegOrthant L` (`ℝ^L_+`).
+* A preference relation is a relation `r : (Fin L → ℝ) → (Fin L → ℝ) → Prop` (`r x y` reads
+  `x ≿ y`). Every property is stated *on a consumption set* `X`, i.e. quantified over the
+  bundles in `X` only, so one relation can be studied on `ℝ^L_+` or on the quasilinear domain
+  `(-∞, ∞) × ℝ^{L-1}_+` (Definition 3.B.7). Strict preference and indifference are Kreps
+  Chapter 2's `Strict` and `Indifferent` (they are the derived relations of MWG Chapter 1).
+* Definitions 3.B.1-3.B.7 and 3.C.1: rationality, monotonicity, strong monotonicity, local
+  nonsatiation (with the book's Euclidean distance, footnote 3), contour and indifference
+  sets, convexity, strict convexity, homotheticity, quasilinearity and continuity.
+* Section 3.D: the utility maximization problem on a consumption set, the Walrasian demand
+  correspondence `x(p, w)` (from a utility or directly from a preference), and the indirect
+  utility function `v(p, w) = sup {u(x) : x ∈ B_{p,w}}`.
+
+Representation of a preference by a utility on a consumption set is `RepresentsOn`.
+-/
+
+namespace Kreps.EfficiencyAndCore.ClassicalDemand
+
+open Kreps.EfficiencyAndCore.ConsumerChoice Kreps.EfficiencyAndCore.PreferenceProperties
+
+variable {L : ℕ}
+
+/-- **Footnote 3** (MWG, p. 42). The Euclidean distance `‖x - y‖ = (∑ (x_l - y_l)^2)^{1/2}`
+between two commodity bundles. -/
+noncomputable def euclidDist (x y : Fin L → ℝ) : ℝ := Real.sqrt (∑ l, (x l - y l) ^ 2)
+
+/-- The Euclidean distance is nonnegative. -/
+theorem euclidDist_nonneg (x y : Fin L → ℝ) : 0 ≤ euclidDist x y := Real.sqrt_nonneg _
+
+/-- The Euclidean distance is symmetric. -/
+theorem euclidDist_comm (x y : Fin L → ℝ) : euclidDist x y = euclidDist y x := by
+  unfold euclidDist
+  congr 1
+  exact Finset.sum_congr rfl fun l _ => by ring
+
+/-- Each coordinate difference is bounded by the Euclidean distance. -/
+theorem abs_sub_le_euclidDist (x y : Fin L → ℝ) (l : Fin L) : |x l - y l| ≤ euclidDist x y := by
+  unfold euclidDist
+  rw [← Real.sqrt_sq_eq_abs]
+  apply Real.sqrt_le_sqrt
+  exact Finset.single_le_sum (f := fun l => (x l - y l) ^ 2) (fun _ _ => sq_nonneg _)
+    (Finset.mem_univ l)
+
+/-- The sup-norm distance of Mathlib's `Fin L → ℝ` is at most the Euclidean distance. -/
+theorem dist_le_euclidDist (x y : Fin L → ℝ) : dist x y ≤ euclidDist x y := by
+  rw [dist_pi_le_iff (euclidDist_nonneg x y)]
+  intro l
+  rw [Real.dist_eq]
+  exact abs_sub_le_euclidDist x y l
+
+/-- The Euclidean distance is at most `√L` times the sup-norm distance. -/
+theorem euclidDist_le_sqrt_mul_dist (x y : Fin L → ℝ) :
+    euclidDist x y ≤ Real.sqrt L * dist x y := by
+  unfold euclidDist
+  rw [← Real.sqrt_sq dist_nonneg, ← Real.sqrt_mul (Nat.cast_nonneg L)]
+  apply Real.sqrt_le_sqrt
+  have h : ∀ l, (x l - y l) ^ 2 ≤ dist x y ^ 2 := by
+    intro l
+    rw [← sq_abs]
+    have := dist_le_pi_dist x y l
+    rw [Real.dist_eq] at this
+    exact pow_le_pow_left₀ (abs_nonneg _) this 2
+  calc ∑ l, (x l - y l) ^ 2 ≤ ∑ _l : Fin L, dist x y ^ 2 := Finset.sum_le_sum fun l _ => h l
+    _ = L * dist x y ^ 2 := by simp
+
+/-- Translating a bundle by `c` in every coordinate moves it Euclidean distance `√L |c|`. -/
+theorem euclidDist_add_const (x : Fin L → ℝ) (c : ℝ) :
+    euclidDist (x + fun _ => c) x = Real.sqrt L * |c| := by
+  unfold euclidDist
+  rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul (Nat.cast_nonneg L)]
+  congr 1
+  simp
+
+/-- A finite family of positive numbers has a common positive lower bound. -/
+theorem exists_pos_le_of_pos (f : Fin L → ℝ) (hf : ∀ l, 0 < f l) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ l, ε ≤ f l := by
+  classical
+  refine ⟨(insert 1 (Finset.univ.image f)).min' (Finset.insert_nonempty _ _), ?_, ?_⟩
+  · rw [Finset.lt_min'_iff]
+    intro y hy
+    rcases Finset.mem_insert.mp hy with h | h
+    · rw [h]
+      exact one_pos
+    · obtain ⟨l, -, rfl⟩ := Finset.mem_image.mp h
+      exact hf l
+  · intro l
+    exact Finset.min'_le _ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem f
+      (Finset.mem_univ l)))
+
+/-- **Definition 3.B.1** (MWG, p. 42). A preference relation is rational on the consumption set
+`X` if it is complete and transitive on `X`. -/
+def RationalOn (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  (∀ x ∈ X, ∀ y ∈ X, r x y ∨ r y x) ∧
+    (∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, r x y → r y z → r x z)
+
+/-- The restriction of a relation on commodity vectors to the bundles of `X`. -/
+def restrictPref (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    X → X → Prop := fun a b => r a.1 b.1
+
+/-- A utility function `u` represents `r` on `X`: `x ≿ y ⟺ u(x) ≥ u(y)` for `x, y ∈ X`
+(MWG, Definition 1.B.2, used on the consumption set throughout Chapter 3). -/
+def RepresentsOn (X : Set (Fin L → ℝ)) (u : (Fin L → ℝ) → ℝ)
+    (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, r x y ↔ u y ≤ u x
+
+/-- The preference relation represented by a utility function: `x ≿ y ⟺ u(x) ≥ u(y)`. -/
+def utilityPref (u : (Fin L → ℝ) → ℝ) (x y : Fin L → ℝ) : Prop := u y ≤ u x
+
+/-- **Definition 3.B.2** (MWG, p. 42). `≿` is monotone on `X` if `x ∈ X` and `y ≫ x` imply
+`y ≻ x`. (The book also assumes free disposal of `X`; the definition asks for `y ∈ X`.) -/
+def PrefMonotone (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, (∀ l, x l < y l) → Strict r y x
+
+/-- **Definition 3.B.2** (MWG, p. 42). `≿` is strongly monotone on `X` if `y ≥ x` and `y ≠ x`
+imply `y ≻ x`. -/
+def PrefStronglyMonotone (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, x ≤ y → y ≠ x → Strict r y x
+
+/-- **Definition 3.B.3** (MWG, p. 42). `≿` is locally nonsatiated on `X` if for every `x ∈ X`
+and `ε > 0` there is `y ∈ X` with `‖y - x‖ ≤ ε` (Euclidean distance) and `y ≻ x`. -/
+def LocallyNonsatiated (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    Prop :=
+  ∀ x ∈ X, ∀ ε : ℝ, 0 < ε → ∃ y ∈ X, euclidDist y x ≤ ε ∧ Strict r y x
+
+/-- **Section 3.B** (MWG, p. 43). The upper contour set `{y ∈ X : y ≿ x}`. -/
+def upperContour (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop)
+    (x : Fin L → ℝ) : Set (Fin L → ℝ) := {y | y ∈ X ∧ r y x}
+
+/-- **Section 3.B** (MWG, p. 43). The lower contour set `{y ∈ X : x ≿ y}`. -/
+def lowerContour (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop)
+    (x : Fin L → ℝ) : Set (Fin L → ℝ) := {y | y ∈ X ∧ r x y}
+
+/-- **Section 3.B** (MWG, p. 43). The indifference set `{y ∈ X : y ∼ x}`. -/
+def indifferenceSet (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop)
+    (x : Fin L → ℝ) : Set (Fin L → ℝ) := {y | y ∈ X ∧ Indifferent r y x}
+
+/-- **Definition 3.B.4** (MWG, p. 44). `≿` is convex on `X` if every upper contour set
+`{y ∈ X : y ≿ x}`, `x ∈ X`, is convex. -/
+def PrefConvex (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  ∀ x ∈ X, Convex ℝ (upperContour X r x)
+
+/-- **Definition 3.B.5** (MWG, p. 44). `≿` is strictly convex on `X` if `y ≿ x`, `z ≿ x` and
+`y ≠ z` imply `αy + (1 - α)z ≻ x` for all `α ∈ (0, 1)`. -/
+def PrefStrictlyConvex (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, r y x → r z x → y ≠ z → ∀ α : ℝ, 0 < α → α < 1 →
+    Strict r (α • y + (1 - α) • z) x
+
+/-- **Definition 3.B.6** (MWG, p. 45). `≿` is homothetic on `X` if `x ∼ y` implies
+`αx ∼ αy` for every `α ≥ 0`. (The book defines homotheticity for monotone `≿` on `ℝ^L_+`;
+monotonicity is a separate hypothesis wherever it is used.) -/
+def Homothetic (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, Indifferent r x y → ∀ α : ℝ, 0 ≤ α → Indifferent r (α • x) (α • y)
+
+/-- **Definition 3.B.7** (MWG, p. 45). The quasilinear consumption set
+`(-∞, ∞) × ℝ^{L-1}_+` with numeraire commodity `k`: every other coordinate is nonnegative
+(footnote 5 allows any commodity as numeraire; the book's case is `k = 1`). -/
+def quasilinearDomain (k : Fin L) : Set (Fin L → ℝ) := {x | ∀ l, l ≠ k → 0 ≤ x l}
+
+/-- The unit vector `e_k`. -/
+def unitVec (k : Fin L) : Fin L → ℝ := Pi.single k 1
+
+/-- **Definition 3.B.7** (MWG, p. 45). `≿` on `(-∞, ∞) × ℝ^{L-1}_+` is quasilinear with
+respect to commodity `k`: (i) `x ∼ y` implies `x + αe_k ∼ y + αe_k` for all `α ∈ ℝ`, and
+(ii) good `k` is desirable, `x + αe_k ≻ x` for all `x` and `α > 0`. -/
+def QuasilinearWrt (k : Fin L) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  (∀ x ∈ quasilinearDomain k, ∀ y ∈ quasilinearDomain k, Indifferent r x y →
+      ∀ α : ℝ, Indifferent r (x + α • unitVec k) (y + α • unitVec k)) ∧
+    ∀ x ∈ quasilinearDomain k, ∀ α : ℝ, 0 < α → Strict r (x + α • unitVec k) x
+
+/-- **Definition 3.C.1** (MWG, p. 46). `≿` is continuous on `X` if it is preserved under
+limits: whenever `xⁿ ≿ yⁿ` for all `n` with `xⁿ → x`, `yⁿ → y` (all in `X`), `x ≿ y`. -/
+def PrefContinuous (X : Set (Fin L → ℝ)) (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : Prop :=
+  ∀ (xs ys : ℕ → Fin L → ℝ) (x y : Fin L → ℝ), (∀ n, xs n ∈ X) → (∀ n, ys n ∈ X) →
+    x ∈ X → y ∈ X → (∀ n, r (xs n) (ys n)) →
+    Filter.Tendsto xs Filter.atTop (nhds x) → Filter.Tendsto ys Filter.atTop (nhds y) → r x y
+
+/-- **Section 3.D** (MWG, p. 50). The solution set of the utility maximization problem on the
+consumption set `X`: `max u(x)` subject to `x ∈ X`, `p·x ≤ w`. -/
+def walrasianDemandOn (X : Set (Fin L → ℝ)) (u : (Fin L → ℝ) → ℝ) (p : Fin L → ℝ)
+    (w : ℝ) : Set (Fin L → ℝ) :=
+  {x | x ∈ budgetSetOn X p w ∧ ∀ y ∈ budgetSetOn X p w, u y ≤ u x}
+
+/-- **Section 3.D** (MWG, p. 51). The Walrasian demand correspondence `x(p, w)`: the solution
+set of the UMP `max_{x ≥ 0} u(x)` subject to `p·x ≤ w`. -/
+def walrasianDemand (u : (Fin L → ℝ) → ℝ) : DemandCorrespondence L :=
+  fun p w => walrasianDemandOn (nonnegOrthant L) u p w
+
+/-- **Section 3.D** (MWG, p. 51). The Walrasian demand correspondence of a preference
+relation: the `≿`-best elements of `B_{p,w}`. -/
+def walrasianDemandPref (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) : DemandCorrespondence L :=
+  fun p w => {x | x ∈ budgetSet p w ∧ ∀ y ∈ budgetSet p w, r x y}
+
+/-- **Section 3.D** (MWG, p. 56). The value function of the UMP on `X`,
+`sup {u(x) : x ∈ X, p·x ≤ w}`; it equals `u(x*)` at every solution `x*`. -/
+noncomputable def indirectUtilityOn (X : Set (Fin L → ℝ)) (u : (Fin L → ℝ) → ℝ)
+    (p : Fin L → ℝ) (w : ℝ) : ℝ := sSup (u '' budgetSetOn X p w)
+
+/-- **Section 3.D** (MWG, p. 56). The indirect utility function `v(p, w)`. -/
+noncomputable def indirectUtility (u : (Fin L → ℝ) → ℝ) (p : Fin L → ℝ) (w : ℝ) : ℝ :=
+  indirectUtilityOn (nonnegOrthant L) u p w
+
+/-- Membership in the Walrasian demand correspondence, unfolded. -/
+theorem mem_walrasianDemand_iff (u : (Fin L → ℝ) → ℝ) (p : Fin L → ℝ) (w : ℝ)
+    (x : Fin L → ℝ) :
+    x ∈ walrasianDemand u p w ↔ x ∈ budgetSet p w ∧ ∀ y ∈ budgetSet p w, u y ≤ u x :=
+  Iff.rfl
+
+/-- The demand of a utility function is the demand of the preference it induces. -/
+theorem walrasianDemand_eq_pref (u : (Fin L → ℝ) → ℝ) :
+    walrasianDemand u = walrasianDemandPref (utilityPref u) := rfl
+
+/-- If `u` represents `≿` on `ℝ^L_+`, the utility and preference demands coincide. -/
+theorem walrasianDemand_eq_pref_of_represents {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hu : RepresentsOn (nonnegOrthant L) u r)
+    (p : Fin L → ℝ) (w : ℝ) : walrasianDemand u p w = walrasianDemandPref r p w := by
+  ext x
+  constructor
+  · rintro ⟨hx, hmax⟩
+    exact ⟨hx, fun y hy => (hu x hx.1 y hy.1).mpr (hmax y hy)⟩
+  · rintro ⟨hx, hmax⟩
+    exact ⟨hx, fun y hy => (hu x hx.1 y hy.1).mp (hmax y hy)⟩
+
+/-- The indirect utility equals the utility of any demanded bundle. -/
+theorem indirectUtilityOn_eq_of_mem {X : Set (Fin L → ℝ)} {u : (Fin L → ℝ) → ℝ}
+    {p : Fin L → ℝ} {w : ℝ} {x : Fin L → ℝ} (hx : x ∈ walrasianDemandOn X u p w) :
+    indirectUtilityOn X u p w = u x := by
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨x, hx.1, rfl⟩, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact hx.2 y hy
+
+/-- **Section 3.D** (MWG, p. 56). `v(p, w) = u(x*)` for any `x* ∈ x(p, w)`. -/
+theorem indirectUtility_eq_of_mem {u : (Fin L → ℝ) → ℝ} {p : Fin L → ℝ} {w : ℝ}
+    {x : Fin L → ℝ} (hx : x ∈ walrasianDemand u p w) : indirectUtility u p w = u x :=
+  indirectUtilityOn_eq_of_mem hx
+
+/-- Rationality on `X` is Kreps's rationality of the restricted relation. -/
+theorem rationalOn_iff_rational (X : Set (Fin L → ℝ))
+    (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    RationalOn X r ↔ Rational (restrictPref X r) := by
+  constructor
+  · rintro ⟨hc, ht⟩
+    exact ⟨fun a b => hc a.1 a.2 b.1 b.2, fun a b c => ht a.1 a.2 b.1 b.2 c.1 c.2⟩
+  · rintro ⟨hc, ht⟩
+    exact ⟨fun x hx y hy => hc ⟨x, hx⟩ ⟨y, hy⟩,
+      fun x hx y hy z hz => ht ⟨x, hx⟩ ⟨y, hy⟩ ⟨z, hz⟩⟩
+
+/-- Representation on `X` is Kreps's representation of the restricted relation. -/
+theorem representsOn_iff_represents (X : Set (Fin L → ℝ)) (u : (Fin L → ℝ) → ℝ)
+    (r : (Fin L → ℝ) → (Fin L → ℝ) → Prop) :
+    RepresentsOn X u r ↔ Represents (fun a : X => u a.1) (restrictPref X r) := by
+  constructor
+  · intro h a b
+    exact h a.1 a.2 b.1 b.2
+  · intro h x hx y hy
+    exact h ⟨x, hx⟩ ⟨y, hy⟩
+
+/-- A relation represented by a utility on `X` is rational on `X`. -/
+theorem RepresentsOn.rationalOn {X : Set (Fin L → ℝ)} {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hu : RepresentsOn X u r) : RationalOn X r := by
+  refine ⟨fun x hx y hy => ?_, fun x hx y hy z hz hxy hyz => ?_⟩
+  · rcases le_total (u y) (u x) with h | h
+    · exact Or.inl ((hu x hx y hy).mpr h)
+    · exact Or.inr ((hu y hy x hx).mpr h)
+  · exact (hu x hx z hz).mpr (((hu y hy z hz).mp hyz).trans ((hu x hx y hy).mp hxy))
+
+/-- Strict preference through a representation: `x ≻ y ⟺ u(x) > u(y)`. -/
+theorem RepresentsOn.strict_iff {X : Set (Fin L → ℝ)} {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hu : RepresentsOn X u r) {x y : Fin L → ℝ}
+    (hx : x ∈ X) (hy : y ∈ X) : Strict r x y ↔ u y < u x := by
+  rw [Strict, hu x hx y hy, hu y hy x hx, not_le]
+  exact ⟨fun h => h.2, fun h => ⟨h.le, h⟩⟩
+
+/-- Indifference through a representation: `x ∼ y ⟺ u(x) = u(y)`. -/
+theorem RepresentsOn.indifferent_iff {X : Set (Fin L → ℝ)} {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hu : RepresentsOn X u r) {x y : Fin L → ℝ}
+    (hx : x ∈ X) (hy : y ∈ X) : Indifferent r x y ↔ u x = u y := by
+  rw [Indifferent, hu x hx y hy, hu y hy x hx]
+  exact ⟨fun h => le_antisymm h.2 h.1, fun h => ⟨h.ge, h.le⟩⟩
+
+/-- A utility function represents the preference it induces, on every consumption set. -/
+theorem representsOn_utilityPref (X : Set (Fin L → ℝ)) (u : (Fin L → ℝ) → ℝ) :
+    RepresentsOn X u (utilityPref u) := fun _ _ _ _ => Iff.rfl
+
+end Kreps.EfficiencyAndCore.ClassicalDemand
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite averaging for strictly convex preferences
+
+Four selected proofs copied from MWG Chapter 18 `EqualTreatment.lean`,
+commit `1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`.
+They support Kreps Proposition 15.10 without extra monotonicity assumptions.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.ConsumerChoice Kreps.EfficiencyAndCore.ClassicalDemand
+  Kreps.EfficiencyAndCore.PreferenceProperties
+
+variable {L : ℕ}
+
+/-- With strictly convex preferences on `ℝ^L₊` the upper contour set `{y ≥ 0 : y ≿ x}` is
+convex. -/
+theorem convex_upper_of_strictlyConvex {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop}
+    (hsc : PrefStrictlyConvex (nonnegOrthant L) r) {x : Fin L → ℝ}
+    (hx : x ∈ nonnegOrthant L) : Convex ℝ {y | y ∈ nonnegOrthant L ∧ r y x} := by
+  intro y hy z hz a b ha hb hab
+  refine ⟨convex_nonnegOrthant L hy.1 hz.1 ha hb hab, ?_⟩
+  rcases ha.lt_or_eq with ha' | ha'
+  · rcases hb.lt_or_eq with hb' | hb'
+    · by_cases hyz : y = z
+      · subst hyz
+        rw [← add_smul, hab, one_smul]
+        exact hy.2
+      · have hb1 : b = 1 - a := by linarith
+        subst hb1
+        exact (hsc x hx y hy.1 z hz.1 hy.2 hz.2 hyz a ha' (by linarith)).1
+    · subst hb'
+      have ha1 : a = 1 := by linarith
+      subst ha1
+      simpa using hy.2
+  · subst ha'
+    have hb1 : b = 1 := by linarith
+    subst hb1
+    simpa using hz.2
+
+/-- A worst element: for a rational preference, finitely many bundles have a worst one. -/
+theorem exists_worst {κ : Type*} {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop}
+    (hr : RationalOn (nonnegOrthant L) r) (s : Finset κ) (hs : s.Nonempty)
+    (f : κ → Fin L → ℝ) (hf : ∀ k ∈ s, f k ∈ nonnegOrthant L) :
+    ∃ k ∈ s, ∀ j ∈ s, r (f j) (f k) := by
+  classical
+  induction hs using Finset.Nonempty.cons_induction with
+  | singleton a =>
+    refine ⟨a, Finset.mem_singleton_self a, fun j hj => ?_⟩
+    rw [Finset.mem_singleton] at hj
+    subst hj
+    have ha := hf j (Finset.mem_singleton_self j)
+    exact (hr.1 _ ha _ ha).elim id id
+  | cons a s ha hs ih =>
+    have hf' : ∀ k ∈ s, f k ∈ nonnegOrthant L := fun k hk => hf k (Finset.mem_cons_of_mem hk)
+    obtain ⟨k, hk, hkw⟩ := ih hf'
+    have hfa := hf a (Finset.mem_cons_self a s)
+    have hfk := hf' k hk
+    rcases hr.1 (f k) hfk (f a) hfa with h | h
+    · refine ⟨a, Finset.mem_cons_self a s, fun j hj => ?_⟩
+      rcases Finset.mem_cons.mp hj with rfl | hj
+      · exact (hr.1 _ hfa _ hfa).elim id id
+      · exact hr.2 _ (hf' j hj) _ hfk _ hfa (hkw j hj) h
+    · refine ⟨k, Finset.mem_cons_of_mem hk, fun j hj => ?_⟩
+      rcases Finset.mem_cons.mp hj with rfl | hj
+      · exact h
+      · exact hkw j hj
+
+/-- The average of finitely many bundles each weakly preferred to `w` is weakly preferred to `w`
+(strictly convex, hence convex, preferences). -/
+theorem avg_pref {κ : Type*} {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop}
+    (hsc : PrefStrictlyConvex (nonnegOrthant L) r) {w : Fin L → ℝ}
+    (hw : w ∈ nonnegOrthant L) (s : Finset κ) (hs : s.Nonempty) (f : κ → Fin L → ℝ)
+    (hf : ∀ k ∈ s, f k ∈ nonnegOrthant L ∧ r (f k) w) :
+    (s.card : ℝ)⁻¹ • ∑ k ∈ s, f k ∈ nonnegOrthant L ∧
+      r ((s.card : ℝ)⁻¹ • ∑ k ∈ s, f k) w := by
+  have hc : (0 : ℝ) < s.card := by exact_mod_cast hs.card_pos
+  have := (convex_upper_of_strictlyConvex hsc hw).sum_mem (t := s) (w := fun _ => (s.card : ℝ)⁻¹)
+    (z := f) (fun _ _ => inv_nonneg.mpr hc.le) (by
+      rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ hc.ne']) hf
+  rwa [← Finset.smul_sum] at this
+
+/-- **Section 18.B** (MWG, p. 656, (18.B.1)). If finitely many bundles are weakly preferred to `w`
+and two of them differ, their average is strictly preferred to `w` (strict convexity). -/
+theorem avg_strict {κ : Type*} {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop}
+    (hsc : PrefStrictlyConvex (nonnegOrthant L) r) {w : Fin L → ℝ}
+    (hw : w ∈ nonnegOrthant L) (s : Finset κ) (f : κ → Fin L → ℝ)
+    (hf : ∀ k ∈ s, f k ∈ nonnegOrthant L ∧ r (f k) w) {a b : κ} (ha : a ∈ s) (hb : b ∈ s)
+    (hab : f a ≠ f b) : Strict r ((s.card : ℝ)⁻¹ • ∑ k ∈ s, f k) w := by
+  classical
+  set c := (s.card : ℝ)⁻¹ • ∑ k ∈ s, f k with hcdef
+  -- a member different from the average
+  obtain ⟨k₀, hk₀, hne⟩ : ∃ k₀ ∈ s, f k₀ ≠ c := by
+    by_contra hall
+    push Not at hall
+    exact hab ((hall a ha).trans (hall b hb).symm)
+  have hab' : a ≠ b := fun h => hab (h ▸ rfl)
+  set s' := s.erase k₀ with hs'
+  have hs'ne : s'.Nonempty := by
+    by_cases hk : k₀ = a
+    · exact ⟨b, Finset.mem_erase.mpr ⟨fun h => hab' (hk.symm.trans h.symm), hb⟩⟩
+    · exact ⟨a, Finset.mem_erase.mpr ⟨fun h => hk h.symm, ha⟩⟩
+  have hm : (0 : ℝ) < s'.card := by exact_mod_cast hs'ne.card_pos
+  have hcard : (s.card : ℝ) = s'.card + 1 := by
+    have := Finset.card_erase_add_one hk₀
+    rw [hs']
+    exact_mod_cast this.symm
+  set d := (s'.card : ℝ)⁻¹ • ∑ k ∈ s', f k with hd
+  obtain ⟨hdX, hdR⟩ := avg_pref hsc hw s' hs'ne f fun k hk => hf k (Finset.mem_of_mem_erase hk)
+  have hcd : c = (s.card : ℝ)⁻¹ • f k₀ + (1 - (s.card : ℝ)⁻¹) • d := by
+    rw [hcdef, hd, ← Finset.add_sum_erase s f hk₀, smul_add, smul_smul, ← hs']
+    congr 2
+    rw [hcard]
+    field_simp
+    ring
+  have hfd : f k₀ ≠ d := by
+    intro h
+    apply hne
+    rw [hcd, ← h, ← add_smul, add_sub_cancel, one_smul]
+  have hn2 : (1 : ℝ) < s.card := by rw [hcard]; linarith
+  rw [hcd]
+  exact hsc w hw (f k₀) (hf k₀ hk₀).1 d hdX (hf k₀ hk₀).2 hdR hfd _ (by positivity)
+    (inv_lt_one_of_one_lt₀ hn2)
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed local copy of Chapter 14 Basic in this repository.
+Source snapshot SHA256: `f77509864ca03d677ffebaefac5be4452546912342b8d226e4f4eb7eb7717534`.
+
+# Economies and Walrasian equilibrium
+
+Kreps I, Definitions 14.2–14.3 and Proposition 14.4, pp. 329–334.
+Prices are unrestricted real vectors. Market clearing and social feasibility permit disposal.
+Consumption spaces are arbitrary sets; the orthant assumption is explicit where needed.
+-/
+
+namespace Kreps.EfficiencyAndCore.GeneralEquilibrium
+
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- The primitives of a finite private-ownership economy, pp. 329–330. -/
+structure Economy (H F : Type*) [Fintype H] [Fintype F] (k : ℕ) where
+  /-- Consumption spaces. -/
+  consumption : H → Set (Fin k → ℝ)
+  /-- Utility functions, restricted to the consumption spaces. -/
+  utility : H → (Fin k → ℝ) → ℝ
+  /-- Consumers' commodity endowments. -/
+  endowment : H → Fin k → ℝ
+  /-- Each consumer owns a bundle in her consumption space. -/
+  endowment_mem : ∀ h, endowment h ∈ consumption h
+  /-- Firms' production possibility sets. -/
+  production : F → Set (Fin k → ℝ)
+  /-- A firm has some available production plan. -/
+  production_nonempty : ∀ f, (production f).Nonempty
+  /-- Consumer ownership shares of firms. -/
+  share : H → F → ℝ
+  /-- Shares are nonnegative. -/
+  share_nonneg : ∀ h f, 0 ≤ share h f
+  /-- Consumers jointly own each entire firm. -/
+  share_sum : ∀ f, ∑ h, share h f = 1
+
+/-- Endogenous wealth from endowment and distributed profits, p. 331. -/
+noncomputable def wealth (E : Economy H F k) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : ℝ :=
+  p ⬝ᵥ E.endowment h + ∑ f, E.share h f * (p ⬝ᵥ z f)
+
+variable (E : Economy H F k) (p : Fin k → ℝ)
+  (x : H → Fin k → ℝ) (z : F → Fin k → ℝ)
+
+/-- Definition 14.2: consumer optimality, firm optimality, and market clearing with disposal. -/
+structure WalrasianEquilibrium : Prop where
+  /-- Consumption feasibility. -/
+  consumption_mem : ∀ h, x h ∈ E.consumption h
+  /-- Endogenous budget constraints. -/
+  budget : ∀ h, p ⬝ᵥ x h ≤ wealth E p z h
+  /-- Consumers maximize utility subject to their budgets. -/
+  consumer_optimal : ∀ h y, y ∈ E.consumption h →
+    p ⬝ᵥ y ≤ wealth E p z h → E.utility h y ≤ E.utility h (x h)
+  /-- Production feasibility. -/
+  production_mem : ∀ f, z f ∈ E.production f
+  /-- Firms maximize profit at the same prices. -/
+  firm_optimal : ∀ f y, y ∈ E.production f → p ⬝ᵥ y ≤ p ⬝ᵥ z f
+  /-- Free disposal of aggregate excess supply. -/
+  clearing : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Definition 14.3: an allocation is socially feasible if some production plans support it. -/
+def SociallyFeasible (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  (∀ h, x h ∈ E.consumption h) ∧ ∃ z : F → Fin k → ℝ,
+    (∀ f, z f ∈ E.production f) ∧
+      ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Every equilibrium allocation is socially feasible. -/
+theorem WalrasianEquilibrium.sociallyFeasible {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) : SociallyFeasible E x :=
+  ⟨he.consumption_mem, z, he.production_mem, he.clearing⟩
+
+/-- Endogenous wealth scales linearly with prices. -/
+theorem wealth_scale (E : Economy H F k) (a : ℝ) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : wealth E (a • p) z h = a * wealth E p z h := by
+  simp only [wealth, smul_dotProduct, smul_eq_mul, mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro f _
+  ring
+
+/-- Proposition 14.4(a): multiplying equilibrium prices by a positive scalar preserves it. -/
+theorem proposition_14_4a {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {a : ℝ} (ha : 0 < a) :
+    WalrasianEquilibrium E (a • p) x z := by
+  refine ⟨he.consumption_mem, ?_, ?_, he.production_mem, ?_, he.clearing⟩
+  · intro h
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale] using
+      mul_le_mul_of_nonneg_left (he.budget h) ha.le
+  · intro h y hy hb
+    apply he.consumer_optimal h y hy
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale, mul_le_mul_iff_right₀ ha] using hb
+  · intro f y hy
+    simpa only [smul_dotProduct, smul_eq_mul] using
+      mul_le_mul_of_nonneg_left (he.firm_optimal f y hy) ha.le
+
+/-- Local insatiability on a consumption space, with the ambient metric. -/
+def LocallyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∀ ε > 0, ∃ y ∈ X, dist y x < ε ∧ u x < u y
+
+/-- Global insatiability on a consumption space. -/
+def GloballyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∃ y ∈ X, u x < u y
+
+/-- Local insatiability implies global insatiability. -/
+theorem LocallyInsatiableOn.globally {X : Set (Fin k → ℝ)} {u}
+    (hu : LocallyInsatiableOn X u) : GloballyInsatiableOn X u := by
+  intro x hx
+  obtain ⟨y, hy, _, hbetter⟩ := hu x hx 1 zero_lt_one
+  exact ⟨y, hy, hbetter⟩
+
+/-- Proposition 14.4(b): a locally insatiable consumer exhausts endogenous wealth.
+The neighborhood argument of Proposition 3.1(d) works for arbitrary real prices. -/
+theorem proposition_14_4b {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    p ⬝ᵥ x h = wealth E p z h := by
+  apply le_antisymm (he.budget h)
+  by_contra hn
+  have hslack : p ⬝ᵥ x h < wealth E p z h := lt_of_not_ge hn
+  have hc : Continuous (fun y : Fin k → ℝ => p ⬝ᵥ y) := by fun_prop
+  have hopen : IsOpen {y : Fin k → ℝ | p ⬝ᵥ y < wealth E p z h} :=
+    isOpen_lt hc continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hopen (x h) hslack
+  obtain ⟨y, hy, hd, hu'⟩ := hu (x h) (he.consumption_mem h) ε hε
+  exact (not_lt_of_ge (he.consumer_optimal h y hy (hb hd).le)) hu'
+
+/-- Proposition 14.4(c): global insatiability excludes the zero price vector. -/
+theorem proposition_14_4c {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : GloballyInsatiableOn (E.consumption h) (E.utility h)) : p ≠ 0 := by
+  intro hp
+  obtain ⟨y, hy, hbetter⟩ := hu (x h) (he.consumption_mem h)
+  have hb : p ⬝ᵥ y ≤ wealth E p z h := by simp [hp, wealth]
+  exact (not_lt_of_ge (he.consumer_optimal h y hy hb)) hbetter
+
+/-- Profit maximizers earn nonnegative profits when doing nothing is feasible. -/
+theorem equilibrium_profit_nonneg {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} (h0 : 0 ∈ E.production f) :
+    0 ≤ p ⬝ᵥ z f := by simpa using he.firm_optimal f 0 h0
+
+/-- Nonnegative profits make a consumer's initial endowment affordable, p. 331. -/
+theorem endowment_affordable {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (h0 : ∀ f, 0 ∈ E.production f) (h : H) :
+    p ⬝ᵥ E.endowment h ≤ wealth E p z h := by
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun f _ =>
+    mul_nonneg (E.share_nonneg h f) (equilibrium_profit_nonneg he (h0 f)))
+
+/-- Aggregate wealth is aggregate endowment value plus aggregate profit. -/
+theorem aggregate_wealth (E : Economy H F k) (p : Fin k → ℝ) (z : F → Fin k → ℝ) :
+    ∑ h, wealth E p z h = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  simp only [wealth, Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro f _
+  rw [← Finset.sum_mul, E.share_sum, one_mul]
+
+/-- Proposition 14.4(e), aggregate Walras' law. -/
+theorem proposition_14_4e_walras {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    (∑ h, p ⬝ᵥ x h) = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  calc (∑ h, p ⬝ᵥ x h) = ∑ h, wealth E p z h :=
+      Finset.sum_congr rfl fun h _ => proposition_14_4b he (hu h)
+    _ = _ := aggregate_wealth E p z
+
+end Kreps.EfficiencyAndCore.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Welfare and supporting prices
+
+Kreps I, Assumption 15.1, Proposition 15.2 and equations (15.1)–(15.2), pp. 359–362.
+The economy, endogenous wealth and equilibrium definitions are the local Chapter 14 copies.
+Prices may have zero coordinates. Feasibility uses the book's free-disposal inequality.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Assumption 15.1 together with the orthant consumption convention. -/
+def Standing (E : Economy H F k) : Prop :=
+  (∀ h, E.consumption h = ConsumerChoice.nonnegOrthant k) ∧
+    (∀ h, ContinuousOn (E.utility h) (E.consumption h)) ∧
+      ∀ f, IsClosed (E.production f)
+
+/-- A strict Pareto improvement: everyone weakly gains and someone strictly gains. -/
+def ParetoDominates (E : Economy H F k) (y x : H → Fin k → ℝ) : Prop :=
+  (∀ h, E.utility h (x h) ≤ E.utility h (y h)) ∧
+    ∃ h, E.utility h (x h) < E.utility h (y h)
+
+/-- Pareto efficiency within the socially feasible allocations, p. 360. -/
+def ParetoEfficient (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  SociallyFeasible E x ∧ ∀ y, SociallyFeasible E y → ¬ ParetoDominates E y x
+
+/-- The aggregate production-feasibility set permits negative coordinates, p. 359. -/
+def AggregateFeasible (E : Economy H F k) : Set (Fin k → ℝ) :=
+  {y | ∃ z : F → Fin k → ℝ, (∀ f, z f ∈ E.production f) ∧
+    ∀ i, y i ≤ (∑ h, E.endowment h i) + ∑ f, z f i}
+
+/-- The aggregate bundle of a feasible consumption allocation is technologically feasible. -/
+theorem sociallyFeasible_sum {E : Economy H F k} {x} (hx : SociallyFeasible E x) :
+    (∑ h, x h) ∈ AggregateFeasible E := by
+  obtain ⟨_, z, hz, hc⟩ := hx
+  exact ⟨z, hz, by simpa using hc⟩
+
+/-- Local insatiability supplies a better bundle without crossing a strict budget bound. -/
+theorem better_cheaper {X : Set (Fin k → ℝ)} {u : (Fin k → ℝ) → ℝ}
+    (hu : LocallyInsatiableOn X u) {p x : Fin k → ℝ} {w : ℝ}
+    (hx : x ∈ X) (hw : p ⬝ᵥ x < w) :
+    ∃ y ∈ X, p ⬝ᵥ y < w ∧ u x < u y := by
+  have ho : IsOpen {y : Fin k → ℝ | p ⬝ᵥ y < w} :=
+    isOpen_lt (by fun_prop) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho x hw
+  obtain ⟨y, hy, hd, hu'⟩ := hu x hx ε hε
+  exact ⟨y, hy, hb hd, hu'⟩
+
+/-- A weakly preferred bundle cannot cost less than equilibrium wealth, p. 361. -/
+theorem weakly_preferred_cost {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) {y : Fin k → ℝ}
+    (hy : y ∈ E.consumption h) (hbetter : E.utility h (x h) ≤ E.utility h y) :
+    wealth E p z h ≤ p ⬝ᵥ y := by
+  by_contra hn
+  obtain ⟨y', hy', hb, hs⟩ := better_cheaper hu hy (lt_of_not_ge hn)
+  exact (not_lt_of_ge (he.consumer_optimal h y' hy' hb.le)) (hbetter.trans_lt hs)
+
+/-- A strictly preferred bundle costs strictly more than equilibrium wealth, p. 361. -/
+theorem strictly_preferred_cost {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H} {y : Fin k → ℝ}
+    (hy : y ∈ E.consumption h) (hbetter : E.utility h (x h) < E.utility h y) :
+    wealth E p z h < p ⬝ᵥ y := by
+  by_contra hn
+  exact (not_lt_of_ge (he.consumer_optimal h y hy (le_of_not_gt hn))) hbetter
+
+/-- Nonnegative prices preserve the coordinatewise feasibility order. -/
+theorem dot_mono {p a b : Fin k → ℝ} (hp : 0 ≤ p) (hab : a ≤ b) :
+    p ⬝ᵥ a ≤ p ⬝ᵥ b :=
+  Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hab i) (hp i)
+
+/-- **Equation (15.1):** aggregate feasible goods cannot exceed aggregate equilibrium wealth. -/
+theorem equation_15_1 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p) {y : Fin k → ℝ}
+    (hy : y ∈ AggregateFeasible E) : p ⬝ᵥ y ≤ ∑ h, wealth E p z h := by
+  obtain ⟨z', hz', hc⟩ := hy
+  have hbound : y ≤ (∑ h, E.endowment h) + ∑ f, z' f := by
+    intro i
+    simpa using hc i
+  calc p ⬝ᵥ y ≤ p ⬝ᵥ ((∑ h, E.endowment h) + ∑ f, z' f) := dot_mono hp hbound
+    _ = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z' f := by
+      rw [dotProduct_add, dotProduct_sum, dotProduct_sum]
+    _ ≤ (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f :=
+      add_le_add le_rfl (Finset.sum_le_sum fun f _ => he.firm_optimal f _ (hz' f))
+    _ = _ := (aggregate_wealth E p z).symm
+
+/-- **Equation (15.2):** any Pareto-improving allocation costs more than total wealth. -/
+theorem equation_15_2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) {y}
+    (hy : ∀ h, y h ∈ E.consumption h) (hd : ParetoDominates E y x) :
+    (∑ h, wealth E p z h) < p ⬝ᵥ (∑ h, y h) := by
+  rw [dotProduct_sum]
+  obtain ⟨hw, h, hh⟩ := hd
+  exact Finset.sum_lt_sum (fun h _ => weakly_preferred_cost he (hu h) (hy h) (hw h))
+    ⟨h, Finset.mem_univ h, strictly_preferred_cost he (hy h) hh⟩
+
+/-- **Proposition 15.2:** every nonnegative-price equilibrium with locally insatiable
+consumers is Pareto efficient. No convexity or strict positivity of prices is needed. -/
+theorem proposition_15_2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    ParetoEfficient E x := by
+  refine ⟨he.sociallyFeasible, fun y hy hd => ?_⟩
+  exact (not_lt_of_ge (equation_15_1 he hp (sociallyFeasible_sum hy)))
+    (equation_15_2 he hu hy.1 hd)
+
+/-- The Euclidean local-insatiability definition used in demand theory implies the
+ambient-metric definition used by Chapter 14. -/
+theorem locallyInsatiable_of_demand {X : Set (Fin k → ℝ)} {u}
+    (hu : ClassicalDemand.LocallyNonsatiated X (ClassicalDemand.utilityPref u)) :
+    LocallyInsatiableOn X u := by
+  intro x hx ε hε
+  obtain ⟨y, hy, hd, hs⟩ := hu x hx (ε / 2) (half_pos hε)
+  refine ⟨y, hy, (ClassicalDemand.dist_le_euclidDist y x).trans_lt ?_, ?_⟩
+  · exact hd.trans_lt (half_lt_self hε)
+  · exact lt_of_not_ge hs.2
+
+/-- The reverse bridge; the equivalent finite-dimensional norms preserve local insatiability. -/
+theorem demand_locallyNonsatiated {X : Set (Fin k → ℝ)} {u}
+    (hu : LocallyInsatiableOn X u) :
+    ClassicalDemand.LocallyNonsatiated X (ClassicalDemand.utilityPref u) := by
+  intro x hx ε hε
+  have hd : 0 < Real.sqrt k + 1 := by positivity
+  obtain ⟨y, hy, hdist, hbetter⟩ := hu x hx (ε / (Real.sqrt k + 1)) (div_pos hε hd)
+  refine ⟨y, hy, ?_, hbetter.le, not_le_of_gt hbetter⟩
+  have hmul := (lt_div_iff₀ hd).mp hdist
+  have he := ClassicalDemand.euclidDist_le_sqrt_mul_dist y x
+  nlinarith [dist_nonneg (x := y) (y := x)]
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Quasi-equilibrium and budget balance
+
+Kreps I, Definition 15.3 and Propositions 15.4–15.5, pp. 362–364.
+The nonzero-price requirement is explicit. Proposition 15.4's printed forward implication
+needs this qualification; `zeroPrice_counterexample` exhibits the omitted case.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open scoped BigOperators Topology
+open Filter
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+variable (E : Economy H F k) (p : Fin k → ℝ) (x : H → Fin k → ℝ)
+  (z : F → Fin k → ℝ)
+
+/-- **Definition 15.3:** a nonzero supporting price with budget feasibility and weak
+exclusion of strictly preferred bundles. -/
+structure QuasiEquilibrium : Prop where
+  /-- A supporting hyperplane must be nontrivial. -/
+  price_ne_zero : p ≠ 0
+  /-- Each consumption bundle lies in its consumption set. -/
+  consumption_mem : ∀ h, x h ∈ E.consumption h
+  /-- Condition (a), production feasibility. -/
+  production_mem : ∀ f, z f ∈ E.production f
+  /-- Condition (a), profit maximization. -/
+  firm_optimal : ∀ f y, y ∈ E.production f → p ⬝ᵥ y ≤ p ⬝ᵥ z f
+  /-- Condition (b), consumer budgets. -/
+  budget : ∀ h, p ⬝ᵥ x h ≤ wealth E p z h
+  /-- Condition (c), strictly better bundles cost at least wealth. -/
+  support : ∀ h y, y ∈ E.consumption h → E.utility h (x h) < E.utility h y →
+    wealth E p z h ≤ p ⬝ᵥ y
+  /-- Condition (d), market clearing with disposal. -/
+  clearing : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+variable {E p x z}
+
+/-- **Proposition 15.4, forward direction (corrected):** nonzero equilibrium prices
+give quasi-equilibrium. See the zero-price counterexample below. -/
+theorem proposition_15_4_forward {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z : F →
+    Fin k → ℝ}
+    (he : WalrasianEquilibrium E p x z) (hp : p ≠ 0) : QuasiEquilibrium E p x z :=
+  ⟨hp, he.consumption_mem, he.production_mem, he.firm_optimal, he.budget,
+    fun _ _ hy hb => (strictly_preferred_cost he hy hb).le, he.clearing⟩
+
+/-- Local insatiability of one consumer supplies the omitted nonzero-price hypothesis. -/
+theorem proposition_15_4_forward_of_insatiable {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k
+    → ℝ} {z : F → Fin k → ℝ}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    QuasiEquilibrium E p x z :=
+  proposition_15_4_forward he (proposition_14_4c he hu.globally)
+
+/-- Continuity preserves a strict utility improvement after a small proportional shrink.
+Adapted from MWG `exp_exists_scale_down`, commit `1d3b13b`, Chapter 3 `ExpBasic.lean`. -/
+theorem scale_down_improvement {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ConsumerChoice.nonnegOrthant k)) {y : Fin k → ℝ}
+    (hy : y ∈ ConsumerChoice.nonnegOrthant k) {t : ℝ} (ht : t < u y) :
+    ∃ a : ℝ, 0 < a ∧ a < 1 ∧ t < u (a • y) := by
+  have hpath : Tendsto (fun a : ℝ => a • y) (𝓝[<] 1)
+      (𝓝[ConsumerChoice.nonnegOrthant k] y) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · have hlim : Tendsto (fun a : ℝ => a • y) (𝓝 1) (𝓝 ((1 : ℝ) • y)) :=
+        (continuous_id.smul continuous_const).tendsto 1
+      rw [one_smul] at hlim
+      exact hlim.mono_left nhdsWithin_le_nhds
+    · filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with a ha i
+      exact mul_nonneg ha.1.le (hy i)
+  have hlim := ((hu y hy).tendsto.comp hpath).eventually (lt_mem_nhds ht)
+  have hI : ∀ᶠ a in 𝓝[<] (1 : ℝ), a ∈ Set.Ioo 0 1 := Ioo_mem_nhdsLT (by norm_num)
+  obtain ⟨a, ha, hlt⟩ := (hI.and hlim).exists
+  exact ⟨a, ha.1, ha.2, hlt⟩
+
+/-- **Proposition 15.4, individual converse:** positive wealth makes the supporting
+inequality strict, using continuity and the orthant domain. -/
+theorem proposition_15_4_individual {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z :
+    F → Fin k → ℝ}
+    (he : QuasiEquilibrium E p x z) {h : H}
+    (hX : E.consumption h = ConsumerChoice.nonnegOrthant k)
+    (hu : ContinuousOn (E.utility h) (E.consumption h))
+    (hw : 0 < wealth E p z h) {y : Fin k → ℝ} (hy : y ∈ E.consumption h)
+    (hbetter : E.utility h (x h) < E.utility h y) : wealth E p z h < p ⬝ᵥ y := by
+  have hge := he.support h y hy hbetter
+  by_contra hn
+  have heq : p ⬝ᵥ y = wealth E p z h := le_antisymm (le_of_not_gt hn) hge
+  obtain ⟨a, ha0, ha1, hau⟩ := scale_down_improvement (hX ▸ hu) (hX ▸ hy) hbetter
+  have hmem : a • y ∈ E.consumption h := by
+    rw [hX]
+    exact fun i => mul_nonneg ha0.le ((hX ▸ hy) i)
+  have hs := he.support h (a • y) hmem hau
+  rw [dotProduct_smul, smul_eq_mul, heq] at hs
+  nlinarith
+
+/-- **Proposition 15.4, converse:** positive consumer wealth turns quasi-equilibrium
+into equilibrium under the chapter's continuous-utility orthant assumptions. -/
+theorem proposition_15_4_converse {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z : F
+    → Fin k → ℝ}
+    (he : QuasiEquilibrium E p x z)
+    (hX : ∀ h, E.consumption h = ConsumerChoice.nonnegOrthant k)
+    (hu : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hw : ∀ h, 0 < wealth E p z h) : WalrasianEquilibrium E p x z := by
+  refine ⟨he.consumption_mem, he.budget, ?_, he.production_mem,
+    he.firm_optimal, he.clearing⟩
+  intro h y hy hb
+  by_contra hn
+  exact (not_lt_of_ge hb)
+    (proposition_15_4_individual he (hX h) (hu h) (hw h) hy (lt_of_not_ge hn))
+
+/-- **Proposition 15.5(a):** support alone forces expenditure to cover wealth. -/
+theorem proposition_15_5a {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z : F → Fin k
+    → ℝ}
+    (hx : ∀ h, x h ∈ E.consumption h)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (hs : ∀ h y, y ∈ E.consumption h → E.utility h (x h) < E.utility h y →
+      wealth E p z h ≤ p ⬝ᵥ y) : ∀ h, wealth E p z h ≤ p ⬝ᵥ x h := by
+  intro h
+  by_contra hn
+  obtain ⟨y, hy, hb, hi⟩ := better_cheaper (hu h) (hx h) (lt_of_not_ge hn)
+  exact (not_lt_of_ge (hs h y hy hi)) hb
+
+/-- The aggregate inequality in Proposition 15.5(a). -/
+theorem proposition_15_5a_aggregate {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z :
+    F → Fin k → ℝ}
+    (hx : ∀ h, x h ∈ E.consumption h)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (hs : ∀ h y, y ∈ E.consumption h → E.utility h (x h) < E.utility h y →
+      wealth E p z h ≤ p ⬝ᵥ y) :
+    (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f ≤ ∑ h, p ⬝ᵥ x h := by
+  rw [← aggregate_wealth E p z]
+  exact Finset.sum_le_sum fun h _ => proposition_15_5a hx hu hs h
+
+/-- A finite collection of nonnegative budget gaps summing to at most zero vanishes. -/
+theorem budgets_of_aggregate {a b : H → ℝ} (h : ∀ h, a h ≤ b h)
+    (hs : ∑ h, b h ≤ ∑ h, a h) : ∀ h, b h ≤ a h := by
+  intro j
+  by_contra hn
+  have hlt : ∑ h, a h < ∑ h, b h := Finset.sum_lt_sum (fun j _ => h j)
+    ⟨j, Finset.mem_univ j, lt_of_not_ge hn⟩
+  exact (not_lt_of_ge hs) hlt
+
+/-- **Proposition 15.5(b):** nonnegative prices and physical feasibility recover budgets. -/
+theorem proposition_15_5b {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z : F → Fin k
+    → ℝ}
+    (hx : ∀ h, x h ∈ E.consumption h)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (hs : ∀ h y, y ∈ E.consumption h → E.utility h (x h) < E.utility h y →
+      wealth E p z h ≤ p ⬝ᵥ y) (hp : 0 ≤ p)
+    (hc : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i) :
+    ∀ h, p ⬝ᵥ x h ≤ wealth E p z h := by
+  apply budgets_of_aggregate (proposition_15_5a hx hu hs)
+  rw [aggregate_wealth, ← dotProduct_sum, ← dotProduct_sum,
+    ← dotProduct_sum, ← dotProduct_add]
+  exact dot_mono hp (by intro i; simpa using hc i)
+
+/-- **Proposition 15.5(c):** exact market clearing recovers budgets for arbitrary prices. -/
+theorem proposition_15_5c {E : Economy H F k} {p : Fin k → ℝ} {x : H → Fin k → ℝ} {z : F → Fin k
+    → ℝ}
+    (hx : ∀ h, x h ∈ E.consumption h)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (hs : ∀ h y, y ∈ E.consumption h → E.utility h (x h) < E.utility h y →
+      wealth E p z h ≤ p ⬝ᵥ y)
+    (hc : (∑ h, x h) = (∑ h, E.endowment h) + ∑ f, z f) :
+    ∀ h, p ⬝ᵥ x h ≤ wealth E p z h := by
+  apply budgets_of_aggregate (proposition_15_5a hx hu hs)
+  rw [aggregate_wealth, ← dotProduct_sum, hc, dotProduct_add,
+    dotProduct_sum, dotProduct_sum]
+
+/-- A constant-utility exchange economy satisfying Assumption 15.1. -/
+def satiatedEconomy : Economy Unit Empty 1 where
+  consumption := fun _ => ConsumerChoice.nonnegOrthant 1
+  utility := fun _ _ => 0
+  endowment := fun _ => 0
+  endowment_mem := fun _ _ => le_rfl
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The zero-price counterexample obeys all standing continuity and closedness assumptions. -/
+theorem satiatedEconomy_standing : Standing satiatedEconomy :=
+  ⟨fun _ => rfl, fun _ => continuousOn_const, fun f => nomatch f⟩
+
+/-- **Correction to Proposition 15.4:** the source permits zero-price equilibria, while
+Definition 15.3 excludes them. Constant continuous utilities witness the missing hypothesis. -/
+theorem zeroPrice_counterexample :
+    WalrasianEquilibrium satiatedEconomy 0 (fun _ => 0) Empty.elim ∧
+      ¬ QuasiEquilibrium satiatedEconomy 0 (fun _ => 0) Empty.elim := by
+  refine ⟨?_, fun h => h.price_ne_zero rfl⟩
+  refine ⟨?_, ?_, ?_, (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro h
+    exact fun _ => le_rfl
+  · intro h
+    simp [wealth, satiatedEconomy]
+  · intro h y hy hb
+    exact le_rfl
+  · intro i
+    simp [satiatedEconomy]
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Coalitions, the core and production rights
+
+Kreps I, Definition 15.7 and Propositions 15.8–15.9, pp. 367–370.
+Blocking requires weak improvement for every coalition member and strict improvement for one.
+The five production-rights rules of pp. 369–370 are kept distinct.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- A coalition's aggregate fraction of each firm's shares. -/
+noncomputable def coalitionShare (E : Economy H F k) (S : Finset H) (f : F) : ℝ :=
+  ∑ h ∈ S, E.share h f
+
+/-- Feasibility for a coalition endowed with a scaled copy of each firm's technology. -/
+def CoalitionFeasible (E : Economy H F k) (capacity : Finset H → F → ℝ)
+    (S : Finset H) (y : H → Fin k → ℝ) : Prop :=
+  (∀ h ∈ S, y h ∈ E.consumption h) ∧ ∃ z : F → Fin k → ℝ,
+    (∀ f, z f ∈ E.production f) ∧ ∀ i,
+      (∑ h ∈ S, y h i) ≤ (∑ h ∈ S, E.endowment h i) + ∑ f, capacity S f * z f i
+
+/-- A nonempty coalition blocks an allocation when it can weakly improve everyone's
+utility and strictly improve at least one member's utility. -/
+def Blocks (E : Economy H F k) (capacity : Finset H → F → ℝ)
+    (S : Finset H) (x : H → Fin k → ℝ) : Prop :=
+  S.Nonempty ∧ ∃ y, CoalitionFeasible E capacity S y ∧
+    (∀ h ∈ S, E.utility h (x h) ≤ E.utility h (y h)) ∧
+      ∃ h ∈ S, E.utility h (x h) < E.utility h (y h)
+
+/-- The core relative to the specified coalition production rights. -/
+def InCore (E : Economy H F k) (capacity : Finset H → F → ℝ)
+    (x : H → Fin k → ℝ) : Prop :=
+  SociallyFeasible E x ∧ ∀ S, ¬ Blocks E capacity S x
+
+/-- **Definition 15.7(a):** coalition feasibility in a pure-exchange economy. -/
+def ExchangeCoalitionFeasible (E : Economy H Empty k) (S : Finset H)
+    (y : H → Fin k → ℝ) : Prop :=
+  (∀ h ∈ S, y h ∈ E.consumption h) ∧
+    ∀ i, (∑ h ∈ S, y h i) ≤ ∑ h ∈ S, E.endowment h i
+
+/-- With no firms, the general coalition feasibility definition is exactly Definition 15.7(a). -/
+theorem exchangeCoalitionFeasible_iff (E : Economy H Empty k) (S : Finset H) (y) :
+    CoalitionFeasible E (fun _ => Empty.elim) S y ↔ ExchangeCoalitionFeasible E S y := by
+  constructor
+  · rintro ⟨hy, z, hz, hc⟩
+    exact ⟨hy, by simpa using hc⟩
+  · rintro ⟨hy, hc⟩
+    exact ⟨hy, Empty.elim, (fun f => nomatch f), by simpa using hc⟩
+
+/-- **Definition 15.7(b):** the pure-exchange core. -/
+def ExchangeCore (E : Economy H Empty k) (x : H → Fin k → ℝ) : Prop :=
+  InCore E (fun _ => Empty.elim) x
+
+/-- The book's contrapositive definition of the exchange core equals absence of blocking. -/
+theorem definition_15_7 (E : Economy H Empty k) (x) :
+    ExchangeCore E x ↔ SociallyFeasible E x ∧
+      ∀ S : Finset H, S.Nonempty → ∀ y, ExchangeCoalitionFeasible E S y →
+        (∀ h ∈ S, E.utility h (x h) ≤ E.utility h (y h)) →
+          ∀ h ∈ S, E.utility h (y h) ≤ E.utility h (x h) := by
+  constructor
+  · rintro ⟨hx, hn⟩
+    refine ⟨hx, fun S hS y hy hw h hh => ?_⟩
+    by_contra hb
+    exact hn S ⟨hS, y, (exchangeCoalitionFeasible_iff E S y).mpr hy,
+      hw, h, hh, lt_of_not_ge hb⟩
+  · rintro ⟨hx, hn⟩
+    refine ⟨hx, fun S hb => ?_⟩
+    obtain ⟨hS, y, hy, hw, h, hh, hb⟩ := hb
+    exact (not_lt_of_ge (hn S hS y ((exchangeCoalitionFeasible_iff E S y).mp hy)
+      hw h hh)) hb
+
+/-- Aggregate wealth of a coalition, including its shares of equilibrium profits. -/
+theorem coalition_wealth (E : Economy H F k) (S : Finset H) (p : Fin k → ℝ) (z) :
+    (∑ h ∈ S, wealth E p z h) = (∑ h ∈ S, p ⬝ᵥ E.endowment h) +
+      ∑ f, coalitionShare E S f * (p ⬝ᵥ z f) := by
+  simp only [wealth, Finset.sum_add_distrib, coalitionShare]
+  congr 1
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun f _ => (Finset.sum_mul ..).symm
+
+/-- Value bound for coalition production plans whenever scaled profits do not exceed
+the coalition's ownership income. -/
+theorem coalition_value_bound {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    {capacity : Finset H → F → ℝ} {S : Finset H} {y}
+    (hy : CoalitionFeasible E capacity S y)
+    (hc : ∀ f, 0 ≤ capacity S f)
+    (hprofit : ∀ f, capacity S f * (p ⬝ᵥ z f) ≤
+      coalitionShare E S f * (p ⬝ᵥ z f)) :
+    (∑ h ∈ S, p ⬝ᵥ y h) ≤ ∑ h ∈ S, wealth E p z h := by
+  obtain ⟨_, z', hz', hphysical⟩ := hy
+  have hb : (∑ h ∈ S, y h) ≤ (∑ h ∈ S, E.endowment h) +
+      ∑ f, capacity S f • z' f := by
+    intro i
+    simpa using hphysical i
+  have hv := dot_mono hp hb
+  simp only [dotProduct_add, dotProduct_sum, dotProduct_smul, smul_eq_mul] at hv
+  rw [coalition_wealth]
+  refine hv.trans (add_le_add le_rfl (Finset.sum_le_sum fun f _ => ?_))
+  exact (mul_le_mul_of_nonneg_left (he.firm_optimal f _ (hz' f)) (hc f)).trans (hprofit f)
+
+/-- The common separating-value proof of core membership, pp. 368–370. -/
+theorem equilibrium_inCore {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    {capacity : Finset H → F → ℝ} (hc : ∀ S f, 0 ≤ capacity S f)
+    (hprofit : ∀ S f, capacity S f * (p ⬝ᵥ z f) ≤
+      coalitionShare E S f * (p ⬝ᵥ z f)) : InCore E capacity x := by
+  refine ⟨he.sociallyFeasible, fun S hb => ?_⟩
+  obtain ⟨_, y, hy, hw, h, hh, hs⟩ := hb
+  have hlt : (∑ h ∈ S, wealth E p z h) < ∑ h ∈ S, p ⬝ᵥ y h :=
+    Finset.sum_lt_sum (fun h hh => weakly_preferred_cost he (hu h) (hy.1 h hh) (hw h hh))
+      ⟨h, hh, strictly_preferred_cost he (hy.1 h hh) hs⟩
+  exact (not_lt_of_ge (coalition_value_bound he hp hy (hc S) (hprofit S))) hlt
+
+/-- **Proposition 15.8 / Problem 15.5:** a nonnegative-price exchange equilibrium with
+locally insatiable consumers belongs to the core defined by weak blocking. -/
+theorem proposition_15_8 {E : Economy H Empty k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) : ExchangeCore E x :=
+  equilibrium_inCore he hp hu (fun _ f => nomatch f) (fun _ f => nomatch f)
+
+/-- Core membership implies Pareto efficiency through the coalition of the whole. -/
+theorem exchangeCore_pareto {E : Economy H Empty k} {x} (hx : ExchangeCore E x) :
+    ParetoEfficient E x := by
+  classical
+  refine ⟨hx.1, fun y hy hd => ?_⟩
+  obtain ⟨hw, h, hh⟩ := hd
+  obtain ⟨hmem, z, hz, hc⟩ := hy
+  apply hx.2 Finset.univ
+  refine ⟨⟨h, Finset.mem_univ h⟩, y, ?_, ?_, h, Finset.mem_univ h, hh⟩
+  · exact ⟨fun h _ => hmem h, z, hz, by simpa using hc⟩
+  · exact fun h _ => hw h
+
+/-- Individual rationality is forced by singleton coalitions. -/
+theorem exchangeCore_individuallyRational {E : Economy H Empty k} {x}
+    (hx : ExchangeCore E x) (h : H) : E.utility h (E.endowment h) ≤ E.utility h (x h) := by
+  classical
+  by_contra hn
+  have hs : E.utility h (x h) < E.utility h (E.endowment h) := lt_of_not_ge hn
+  apply hx.2 {h}
+  refine ⟨Finset.singleton_nonempty h, E.endowment, ?_, ?_, h, by simp, hs⟩
+  · exact ⟨fun j _ => E.endowment_mem j, Empty.elim, (fun f => nomatch f), by simp⟩
+  · intro j hj
+    have hjh := Finset.mem_singleton.mp hj
+    subst j
+    exact hs.le
+
+/-- Rule 1, p. 369: only the grand coalition can use production. -/
+noncomputable def ruleOne : Finset H → F → ℝ := by
+  classical
+  exact fun S _ => if S = Finset.univ then 1 else 0
+
+/-- Rule 2, p. 369: every coalition has access to every firm's full technology. -/
+def ruleTwo : Finset H → F → ℝ := fun _ _ => 1
+
+/-- Rule 3, p. 369: a coalition can use a firm only if it owns all shares. -/
+noncomputable def ruleThree (E : Economy H F k) : Finset H → F → ℝ := fun S f =>
+  if coalitionShare E S f = 1 then 1 else 0
+
+/-- Rule 4, p. 369: a strict majority of shares gives control of the whole firm. -/
+noncomputable def ruleFour (E : Economy H F k) : Finset H → F → ℝ := fun S f =>
+  if 1 / 2 < coalitionShare E S f then 1 else 0
+
+/-- Rule 5, p. 369: a coalition uses each technology scaled by its shareholding. -/
+noncomputable def ruleFive (E : Economy H F k) : Finset H → F → ℝ := coalitionShare E
+
+/-- Coalition shares are nonnegative. -/
+theorem coalitionShare_nonneg (E : Economy H F k) (S : Finset H) (f : F) :
+    0 ≤ coalitionShare E S f := Finset.sum_nonneg fun h _ => E.share_nonneg h f
+
+/-- The grand coalition owns each entire firm. -/
+theorem coalitionShare_univ (E : Economy H F k) (f : F) :
+    coalitionShare E Finset.univ f = 1 := E.share_sum f
+
+/-- **Proposition 15.9(a), rule 1:** profit income cannot decrease coalition purchasing power. -/
+theorem proposition_15_9a_one {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f) : InCore E ruleOne x := by
+  apply equilibrium_inCore he hp hu
+  · intro S f
+    unfold ruleOne
+    split_ifs <;> norm_num
+  · intro S f
+    unfold ruleOne
+    split_ifs with hS
+    · simp [hS, coalitionShare_univ]
+    · simpa using mul_nonneg (coalitionShare_nonneg E S f) (equilibrium_profit_nonneg he (h0 f))
+
+/-- **Proposition 15.9(a), rule 3:** full ownership permits exactly the profits already owned. -/
+theorem proposition_15_9a_three {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f) : InCore E (ruleThree E) x := by
+  apply equilibrium_inCore he hp hu
+  · intro S f
+    unfold ruleThree
+    split_ifs <;> norm_num
+  · intro S f
+    unfold ruleThree
+    split_ifs with hS
+    · simp [hS]
+    · simpa using mul_nonneg (coalitionShare_nonneg E S f) (equilibrium_profit_nonneg he (h0 f))
+
+/-- **Proposition 15.9(a), rule 5:** proportional production rights preserve core membership. -/
+theorem proposition_15_9a_five {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    InCore E (ruleFive E) x :=
+  equilibrium_inCore he hp hu (coalitionShare_nonneg E) (fun _ _ => le_rfl)
+
+/-- Profit maximizers under constant returns and an available zero plan earn zero profit. -/
+theorem crs_profit_zero {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} (h0 : 0 ∈ E.production f)
+    (hcrs : ∀ y ∈ E.production f, ∀ a : ℝ, 0 ≤ a → a • y ∈ E.production f) :
+    p ⬝ᵥ z f = 0 := by
+  have hn := equilibrium_profit_nonneg he h0
+  have htwo := he.firm_optimal f (2 • z f)
+    (hcrs (z f) (he.production_mem f) 2 (by norm_num))
+  rw [dotProduct_smul, smul_eq_mul] at htwo
+  linarith
+
+/-- **Proposition 15.9(b):** under constant returns, every nonnegative capacity rule
+preserves core membership; in particular this covers all five printed rules. -/
+theorem proposition_15_9b {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f)
+    (hcrs : ∀ f y, y ∈ E.production f → ∀ a : ℝ, 0 ≤ a → a • y ∈ E.production f)
+    (capacity : Finset H → F → ℝ) (hc : ∀ S f, 0 ≤ capacity S f) :
+    InCore E capacity x := by
+  apply equilibrium_inCore he hp hu hc
+  intro S f
+  simp [crs_profit_zero he (h0 f) (hcrs f)]
+
+/-- **Proposition 15.9(b), all five printed rules:** constant returns permits every rule
+without an additional production-rights hypothesis. -/
+theorem proposition_15_9b_all {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h))
+    (h0 : ∀ f, 0 ∈ E.production f)
+    (hcrs : ∀ f y, y ∈ E.production f → ∀ a : ℝ, 0 ≤ a → a • y ∈ E.production f) :
+    InCore E ruleOne x ∧ InCore E ruleTwo x ∧ InCore E (ruleThree E) x ∧
+      InCore E (ruleFour E) x ∧ InCore E (ruleFive E) x := by
+  refine ⟨proposition_15_9a_one he hp hu h0, ?_, proposition_15_9a_three he hp hu h0,
+    ?_, proposition_15_9a_five he hp hu⟩
+  · exact proposition_15_9b he hp hu h0 hcrs ruleTwo (fun _ _ => zero_le_one)
+  · apply proposition_15_9b he hp hu h0 hcrs (ruleFour E)
+    intro S f
+    unfold ruleFour
+    split_ifs <;> norm_num
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Lindahl equilibrium with consumption externalities
+
+Kreps I, Section 15.5 and Proposition 15.13, pp. 380–383.
+Each consumer chooses the entire activity plan. The printed budget evaluates firm profits
+and transfer receipts at that candidate plan. Summing these budgets cancels all transfers.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- A full activity plan records everyone's consumption and every firm's production. -/
+abbrev ActivityPlan (H F : Type*) (k : ℕ) := (H → Fin k → ℝ) × (F → Fin k → ℝ)
+
+/-- Individual consumption and technological feasibility, before aggregate market clearing. -/
+def AdmissiblePlan (E : Economy H F k) : Set (ActivityPlan H F k) :=
+  {v | (∀ h, v.1 h ∈ E.consumption h) ∧ ∀ f, v.2 f ∈ E.production f}
+
+/-- A socially feasible activity plan additionally respects the aggregate resource inequality. -/
+def FeasiblePlan (E : Economy H F k) (v : ActivityPlan H F k) : Prop :=
+  v ∈ AdmissiblePlan E ∧
+    ∀ i, ∑ h, v.1 h i ≤ (∑ h, E.endowment h i) + ∑ f, v.2 f i
+
+/-- A firm's profit net of its transfer payments to consumers, p. 381. -/
+noncomputable def lindahlProfit (p : Fin k → ℝ) (q : F → H → Fin k → ℝ)
+    (f : F) (z : Fin k → ℝ) : ℝ := p ⬝ᵥ z - ∑ h, q f h ⬝ᵥ z
+
+/-- Consumer `h`'s printed Lindahl budget, moved to the left-hand side. Nonpositive
+balance means affordability. Self-transfers are excluded as in the book. -/
+noncomputable def lindahlBalance (E : Economy H F k) (p : Fin k → ℝ)
+    (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ)
+    (h : H) (v : ActivityPlan H F k) : ℝ := by
+  classical
+  exact p ⬝ᵥ v.1 h + (∑ j, if j = h then 0 else r h j ⬝ᵥ v.1 h) -
+    p ⬝ᵥ E.endowment h - (∑ f, E.share h f * lindahlProfit p q f (v.2 f)) -
+      (∑ f, q f h ⬝ᵥ v.2 f) - ∑ j, if j = h then 0 else r j h ⬝ᵥ v.1 j
+
+variable (E : Economy H F k) (u : H → ActivityPlan H F k → ℝ) (p : Fin k → ℝ)
+  (q : F → H → Fin k → ℝ) (r : H → H → Fin k → ℝ) (v : ActivityPlan H F k)
+
+/-- Lindahl equilibrium: consumers agree on their optimal full activity plan, firms maximize
+net profits, and physical markets clear with disposal, p. 382. -/
+structure LindahlEquilibrium : Prop where
+  /-- Agreed consumption and production plans are admissible and jointly feasible. -/
+  feasible : FeasiblePlan E v
+  /-- Each consumer can afford the agreed full activity plan. -/
+  budget : ∀ h, lindahlBalance E p q r h v ≤ 0
+  /-- Each consumer chooses the full vector, rather than only her own consumption. -/
+  optimal : ∀ h w, w ∈ AdmissiblePlan E → lindahlBalance E p q r h w ≤ 0 → u h w ≤ u h v
+  /-- Each firm maximizes its profit net of transfers. -/
+  firm_optimal : ∀ f z, z ∈ E.production f →
+    lindahlProfit p q f z ≤ lindahlProfit p q f (v.2 f)
+
+variable {E u p q r v}
+
+/-- Local insatiability of utilities on the full individually admissible activity space. -/
+def PlanLocallyInsatiable (E : Economy H F k) (u : ActivityPlan H F k → ℝ) : Prop :=
+  ∀ v ∈ AdmissiblePlan E, ∀ ε > 0, ∃ w ∈ AdmissiblePlan E, dist w v < ε ∧ u v < u w
+
+/-- All transfer-budget balances are continuous affine functions of the full activity plan. -/
+theorem continuous_lindahlBalance (E : Economy H F k) (p q r) (h : H) :
+    Continuous (lindahlBalance E p q r h) := by
+  classical
+  have hout : Continuous (fun v : ActivityPlan H F k =>
+      ∑ j, if j = h then (0 : ℝ) else r h j ⬝ᵥ v.1 h) := by
+    apply continuous_finsetSum
+    intro j _
+    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
+  have hin : Continuous (fun v : ActivityPlan H F k =>
+      ∑ j, if j = h then (0 : ℝ) else r j h ⬝ᵥ v.1 j) := by
+    apply continuous_finsetSum
+    intro j _
+    by_cases hj : j = h <;> simp only [hj, ite_true, ite_false] <;> fun_prop
+  unfold lindahlBalance lindahlProfit
+  fun_prop
+
+/-- Bilateral consumer transfers cancel on summation, even with arbitrary signed prices. -/
+theorem lindahl_consumer_transfers_cancel [DecidableEq H] (r : H → H → Fin k → ℝ) (x : H → Fin k
+    → ℝ) :
+    (∑ h, ∑ j, if j = h then 0 else r h j ⬝ᵥ x h) =
+      ∑ h, ∑ j, if j = h then 0 else r j h ⬝ᵥ x j := by
+  classical
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro h _
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hj : h = j
+  · simp [hj]
+  · simp [hj, Ne.symm hj]
+
+/-- The aggregate Lindahl budget reduces exactly to the physical resource-value deficit. -/
+theorem sum_lindahlBalance (E : Economy H F k) (p q r) (v : ActivityPlan H F k) :
+    (∑ h, lindahlBalance E p q r h v) =
+      (∑ h, p ⬝ᵥ v.1 h) - (∑ h, p ⬝ᵥ E.endowment h) - ∑ f, p ⬝ᵥ v.2 f := by
+  classical
+  have hshare : (∑ h, ∑ f, E.share h f * lindahlProfit p q f (v.2 f)) =
+      ∑ f, lindahlProfit p q f (v.2 f) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro f _
+    rw [← Finset.sum_mul, E.share_sum, one_mul]
+  simp only [lindahlBalance, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [hshare, lindahl_consumer_transfers_cancel]
+  simp only [lindahlProfit, Finset.sum_sub_distrib]
+  rw [Finset.sum_comm (f := fun h f => q f h ⬝ᵥ v.2 f)]
+  ring
+
+/-- A plan weakly preferred by a locally insatiable consumer has nonnegative budget balance. -/
+theorem lindahl_weakly_preferred_balance {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) {h : H}
+    (hu : PlanLocallyInsatiable E (u h)) {w : ActivityPlan H F k}
+    (hw : w ∈ AdmissiblePlan E) (hworse : u h v ≤ u h w) :
+    0 ≤ lindahlBalance E p q r h w := by
+  by_contra hn
+  have ho : IsOpen {a | lindahlBalance E p q r h a < 0} :=
+    isOpen_lt (continuous_lindahlBalance E p q r h) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho w (lt_of_not_ge hn)
+  obtain ⟨a, ha, hd, hi⟩ := hu w hw ε hε
+  exact (not_lt_of_ge (he.optimal h a ha (hb hd).le)) (hworse.trans_lt hi)
+
+/-- A strictly preferred full activity plan is strictly unaffordable. -/
+theorem lindahl_strictly_preferred_balance {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) {h : H} {w : ActivityPlan H F k}
+    (hw : w ∈ AdmissiblePlan E) (hi : u h v < u h w) :
+    0 < lindahlBalance E p q r h w := by
+  by_contra hn
+  exact (not_lt_of_ge (he.optimal h w hw (le_of_not_gt hn))) hi
+
+/-- **Proposition 15.13:** nonnegative-price Lindahl equilibrium is Pareto efficient among
+all socially feasible activity plans, even when utility depends on everyone else's activities. -/
+theorem proposition_15_13 {E : Economy H F k} {u p q r v}
+    (he : LindahlEquilibrium E u p q r v) (hp : 0 ≤ p)
+    (hu : ∀ h, PlanLocallyInsatiable E (u h)) :
+    FeasiblePlan E v ∧ ∀ w, FeasiblePlan E w →
+      ¬ ((∀ h, u h v ≤ u h w) ∧ ∃ h, u h v < u h w) := by
+  refine ⟨he.feasible, fun w hw hd => ?_⟩
+  obtain ⟨hworse, h, hbetter⟩ := hd
+  have hsum : 0 < ∑ h, lindahlBalance E p q r h w := by
+    exact Finset.sum_pos' (fun h _ => lindahl_weakly_preferred_balance he (hu h) hw.1
+      (hworse h)) ⟨h, Finset.mem_univ h, lindahl_strictly_preferred_balance he hw.1 hbetter⟩
+  rw [sum_lindahlBalance] at hsum
+  have hphysical : (∑ h, w.1 h) ≤ (∑ h, E.endowment h) + ∑ f, w.2 f := by
+    intro i
+    simpa using hw.2 i
+  have hvalue := dot_mono hp hphysical
+  simp only [dotProduct_add, dotProduct_sum] at hvalue
+  linarith
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Replica economies and equal treatment
+
+Kreps I, Proposition 15.10, pp. 371–372, and Problems 15.8–15.9, pp. 384–385.
+The proof uses the coalition of worst-treated members and averages across each type.
+Strict convexity suffices: continuity, monotonicity and local insatiability are not assumed.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+  Kreps.EfficiencyAndCore.ClassicalDemand Kreps.EfficiencyAndCore.PreferenceProperties
+open scoped BigOperators
+
+variable {H : Type*} [Fintype H] {k : ℕ}
+
+/-- The `N`-replica pure-exchange economy, with identical primitives for each type. -/
+def replica (E : Economy H Empty k) (N : ℕ) : Economy (H × Fin N) Empty k where
+  consumption := fun i => E.consumption i.1
+  utility := fun i => E.utility i.1
+  endowment := fun i => E.endowment i.1
+  endowment_mem := fun i => E.endowment_mem i.1
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- Equal treatment requires identical bundles for every copy of a consumer type. -/
+def EqualTreatment {N : ℕ} (x : H × Fin N → Fin k → ℝ) : Prop :=
+  ∀ h m n, x (h, m) = x (h, n)
+
+/-- The allocation assigning the original type bundle to every replica. -/
+def typeAllocation (x : H → Fin k → ℝ) (N : ℕ) : H × Fin N → Fin k → ℝ :=
+  fun i => x i.1
+
+omit [Fintype H] in
+/-- Type allocations have the equal-treatment property by construction. -/
+theorem typeAllocation_equalTreatment (x : H → Fin k → ℝ) (N : ℕ) :
+    EqualTreatment (typeAllocation x N) := fun _ _ _ => rfl
+
+/-- **Proposition 15.10:** every core allocation in a replica economy has equal treatment
+when each type has strictly convex preferences on the orthant. -/
+theorem proposition_15_10 (E : Economy H Empty k)
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hsc : ∀ h, PrefStrictlyConvex (nonnegOrthant k) (utilityPref (E.utility h)))
+    {N : ℕ} {x : H × Fin N → Fin k → ℝ} (hx : ExchangeCore (replica E N) x) :
+    EqualTreatment x := by
+  classical
+  intro h₀ m n
+  by_contra hne
+  have hxX : ∀ i, x i ∈ nonnegOrthant k := fun i => hX i.1 ▸ hx.1.1 i
+  have hN : (0 : ℝ) < N := by exact_mod_cast (Fin.pos m)
+  have huniv : (Finset.univ : Finset (Fin N)).Nonempty := ⟨m, Finset.mem_univ m⟩
+  have hcardN : ((Finset.univ : Finset (Fin N)).card : ℝ) = N := by simp
+  have hworst : ∀ h, ∃ w : Fin N, ∀ j, E.utility h (x (h, w)) ≤ E.utility h (x (h, j)) := by
+    intro h
+    obtain ⟨w, _, hw⟩ := exists_worst ((representsOn_utilityPref (nonnegOrthant k) (E.utility
+    h)).rationalOn)
+      Finset.univ huniv (fun j => x (h, j)) (fun j _ => hxX (h, j))
+    exact ⟨w, fun j => hw j (Finset.mem_univ j)⟩
+  choose w hw using hworst
+  let xhat : H → Fin k → ℝ := fun h => (N : ℝ)⁻¹ • ∑ j, x (h, j)
+  have hweak : ∀ h, xhat h ∈ nonnegOrthant k ∧
+      E.utility h (x (h, w h)) ≤ E.utility h (xhat h) := by
+    intro h
+    have hh := avg_pref (hsc h) (hxX (h, w h)) Finset.univ huniv (fun j => x (h, j))
+      (fun j _ => ⟨hxX (h, j), hw h j⟩)
+    simpa only [hcardN, xhat, utilityPref] using hh
+  have hstrict : E.utility h₀ (x (h₀, w h₀)) < E.utility h₀ (xhat h₀) := by
+    have hh := avg_strict (hsc h₀) (hxX (h₀, w h₀)) Finset.univ (fun j => x (h₀, j))
+      (fun j _ => ⟨hxX (h₀, j), hw h₀ j⟩) (Finset.mem_univ m) (Finset.mem_univ n) hne
+    exact lt_of_not_ge (by simpa only [hcardN, xhat, utilityPref] using hh.2)
+  let e : H ↪ H × Fin N := ⟨fun h => (h, w h), fun a b hab => (Prod.ext_iff.mp hab).1⟩
+  let S : Finset (H × Fin N) := Finset.univ.map e
+  have hmem : ∀ h, (h, w h) ∈ S := fun h => Finset.mem_map_of_mem e (Finset.mem_univ h)
+  have hS : ∀ i ∈ S, i = (i.1, w i.1) := by
+    intro i hi
+    obtain ⟨h, _, rfl⟩ := Finset.mem_map.mp hi
+    rfl
+  apply hx.2 S
+  refine ⟨⟨(h₀, w h₀), hmem h₀⟩, (fun i => xhat i.1), ?_, ?_,
+    (h₀, w h₀), hmem h₀, hstrict⟩
+  · refine ⟨fun i _ => (hX i.1).symm ▸ (hweak i.1).1, Empty.elim,
+      (fun f => nomatch f), fun i => ?_⟩
+    simp only [S, Finset.sum_map, e, replica, Finset.univ_eq_empty,
+      Finset.sum_empty, add_zero]
+    change (∑ h, xhat h i) ≤ ∑ h, E.endowment h i
+    obtain ⟨z, _, hc⟩ := hx.1.2
+    have htot : (∑ h, ∑ j, x (h, j) i) ≤ (N : ℝ) * ∑ h, E.endowment h i := by
+      have hh := hc i
+      simpa only [Fintype.sum_prod_type, replica, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, Finset.univ_eq_empty,
+        Finset.sum_empty, add_zero] using hh
+    have hb := mul_le_mul_of_nonneg_left htot (inv_nonneg.mpr hN.le)
+    simpa only [xhat, Pi.smul_apply, smul_eq_mul, Finset.sum_apply, ← Finset.mul_sum,
+      ← mul_assoc, inv_mul_cancel₀ hN.ne', one_mul] using hb
+  · intro i hi
+    rw [hS i hi]
+    exact (hweak i.1).2
+
+/-- **Problem 15.8:** strict convexity gives identical choices for identical consumers
+at the same budget; the proof uses only their common budget and utility function. -/
+theorem identical_budget_unique {u : (Fin k → ℝ) → ℝ}
+    (hsc : PrefStrictlyConvex (nonnegOrthant k) (utilityPref u))
+    {p a b : Fin k → ℝ} {w : ℝ} (ha : a ∈ nonnegOrthant k) (hb : b ∈ nonnegOrthant k)
+    (hba : p ⬝ᵥ a ≤ w) (hbb : p ⬝ᵥ b ≤ w)
+    (hoptA : ∀ y ∈ nonnegOrthant k, p ⬝ᵥ y ≤ w → u y ≤ u a)
+    (hoptB : ∀ y ∈ nonnegOrthant k, p ⬝ᵥ y ≤ w → u y ≤ u b) : a = b := by
+  by_contra hn
+  have hmid := hsc a ha a ha b hb le_rfl (hoptB a ha hba) hn (1 / 2)
+    (by norm_num) (by norm_num)
+  have hm : (1 / 2 : ℝ) • a + (1 - 1 / 2 : ℝ) • b ∈ nonnegOrthant k :=
+    convex_nonnegOrthant k ha hb (by norm_num) (by norm_num) (by norm_num)
+  have hmBudget : p ⬝ᵥ ((1 / 2 : ℝ) • a + (1 - 1 / 2 : ℝ) • b) ≤ w := by
+    rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+    linarith
+  exact hmid.2 (hoptA _ hm hmBudget)
+
+/-- **Problem 15.8, replica form:** a Walrasian equilibrium has equal treatment without
+invoking the core, local insatiability, or any other type's behavior. -/
+theorem problem_15_8 (E : Economy H Empty k)
+    (hX : ∀ h, E.consumption h = nonnegOrthant k)
+    (hsc : ∀ h, PrefStrictlyConvex (nonnegOrthant k) (utilityPref (E.utility h)))
+    {N : ℕ} {p x z} (he : WalrasianEquilibrium (replica E N) p x z) : EqualTreatment x := by
+  intro h m n
+  apply identical_budget_unique (hsc h)
+    (hX h ▸ he.consumption_mem (h, m)) (hX h ▸ he.consumption_mem (h, n))
+    (he.budget (h, m))
+  · simpa only [wealth, replica] using he.budget (h, n)
+  · intro y hy hb
+    exact he.consumer_optimal (h, m) y ((hX h).symm ▸ hy) hb
+  · intro y hy hb
+    exact he.consumer_optimal (h, n) y ((hX h).symm ▸ hy) hb
+
+/-- **Problem 15.9:** a nondecreasing strictly quasiconcave utility is strictly increasing
+in the product order on the nonnegative orthant. -/
+theorem problem_15_9 {u : (Fin k → ℝ) → ℝ}
+    (hsc : PrefStrictlyConvex (nonnegOrthant k) (utilityPref u))
+    (hm : MonotoneOn u (nonnegOrthant k)) {a b : Fin k → ℝ}
+    (ha : a ∈ nonnegOrthant k) (hb : b ∈ nonnegOrthant k) (hab : a ≤ b) (hne : a ≠ b) :
+    u a < u b := by
+  have hs := hsc a ha a ha b hb le_rfl (hm ha hb hab) hne (1 / 2)
+    (by norm_num) (by norm_num)
+  have hmid : (1 / 2 : ℝ) • a + (1 - 1 / 2 : ℝ) • b ∈ nonnegOrthant k :=
+    convex_nonnegOrthant k ha hb (by norm_num) (by norm_num) (by norm_num)
+  have hle : (1 / 2 : ℝ) • a + (1 - 1 / 2 : ℝ) • b ≤ b := by
+    intro i
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    linarith [hab i]
+  exact (lt_of_not_ge hs.2).trans_le (hm hmid hb hle)
+
+/-- Replicating an exchange equilibrium preserves prices and each type's consumption,
+as asserted on p. 372. -/
+theorem replica_equilibrium {E : Economy H Empty k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (N : ℕ) :
+    WalrasianEquilibrium (replica E N) p (typeAllocation x N) Empty.elim := by
+  refine ⟨fun i => he.consumption_mem i.1, ?_, ?_,
+    (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro i
+    simpa [wealth, replica, typeAllocation] using he.budget i.1
+  · intro i y hy hb
+    apply he.consumer_optimal i.1 y hy
+    simpa [wealth, replica] using hb
+  · intro i
+    have hc := he.clearing i
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero] at hc
+    have hm := mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
+    simpa only [Fintype.sum_prod_type, typeAllocation, replica, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum,
+      Finset.univ_eq_empty, Finset.sum_empty, add_zero] using hm
+
+/-- A nonnegative-price equilibrium remains in every replica core under local
+insatiability, p. 372. -/
+theorem equilibrium_in_all_replica_cores {E : Economy H Empty k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (N : ℕ) :
+    ExchangeCore (replica E N) (typeAllocation x N) :=
+  proposition_15_8 (replica_equilibrium he N) hp (fun i => hu i.1)
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal Alice–Bob example of Problem 15.2
+
+Kreps I, Problem 15.2, pp. 383–384. Alice has square-root utility and endowment `(2,0)`.
+Bob has the printed cubic utility and endowment `(1,3)`. At prices `(1,1)` both consume
+`(1,1)`, leaving resources unused. Giving Alice `(2,2)` is a strict Pareto improvement.
+Bob's local satiation explains why Proposition 15.2 does not apply.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open Kreps.EfficiencyAndCore.GeneralEquilibrium Kreps.EfficiencyAndCore.ConsumerChoice
+
+/-- Alice's square-root utility in the printed example. -/
+noncomputable def aliceUtility (x : Fin 2 → ℝ) : ℝ := Real.sqrt (x 0) + Real.sqrt (x 1)
+
+/-- Bob's printed one-good cubic summand. -/
+def bobCubic (t : ℝ) : ℝ := t ^ 3 - 9 * t ^ 2 + 15 * t
+
+/-- Bob's utility, the sum of his cubic evaluations of both goods. -/
+def bobUtility (x : Fin 2 → ℝ) : ℝ := bobCubic (x 0) + bobCubic (x 1)
+
+/-- The exact economy in Problem 15.2; consumer `0` is Alice and `1` is Bob. -/
+noncomputable def aliceBobEconomy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => nonnegOrthant 2
+  utility := ![aliceUtility, bobUtility]
+  endowment := ![![2, 0], ![1, 3]]
+  endowment_mem := by intro h; fin_cases h <;> intro i <;> fin_cases i <;> norm_num
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The example satisfies the chapter's standing assumptions, including continuity. -/
+theorem aliceBobEconomy_standing : Standing aliceBobEconomy := by
+  refine ⟨fun _ => rfl, ?_, fun f => nomatch f⟩
+  intro h
+  fin_cases h
+  · exact ((continuous_apply 0).sqrt.add (continuous_apply 1).sqrt).continuousOn
+  · change ContinuousOn (fun x : Fin 2 → ℝ => bobCubic (x 0) + bobCubic (x 1)) _
+    unfold bobCubic
+    fun_prop
+
+/-- On Alice's budget of two units, the square-root sum is bounded by two. -/
+theorem alice_budget_bound {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (hb : x 0 + x 1 ≤ 2) : aliceUtility x ≤ 2 := by
+  have ha := Real.sq_sqrt (hx 0)
+  have hb' := Real.sq_sqrt (hx 1)
+  have h0 := Real.sqrt_nonneg (x 0)
+  have h1 := Real.sqrt_nonneg (x 1)
+  have hd := sq_nonneg (Real.sqrt (x 0) - Real.sqrt (x 1))
+  unfold aliceUtility
+  nlinarith
+
+/-- The cubic's local maximum is seven on the entire interval relevant to Bob's budget. -/
+theorem bob_cubic_bound {t : ℝ} (ht : t ≤ 4) : bobCubic t ≤ 7 := by
+  have hp : 0 ≤ (t - 1) ^ 2 * (7 - t) := mul_nonneg (sq_nonneg _) (by linarith)
+  unfold bobCubic
+  nlinarith
+
+/-- Bob's utility is at most fourteen throughout his budget set at prices `(1,1)`. -/
+theorem bob_budget_bound {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (hb : x 0 + x 1 ≤ 4) : bobUtility x ≤ 14 := by
+  have h0 : x 0 ≤ 4 := by linarith [hx 1]
+  have h1 : x 1 ≤ 4 := by linarith [hx 0]
+  unfold bobUtility
+  linarith [bob_cubic_bound h0, bob_cubic_bound h1]
+
+/-- Alice's maximizer on her printed budget is unique. -/
+theorem alice_budget_unique {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (hb : x 0 + x 1 ≤ 2) (hu : 2 ≤ aliceUtility x) : x = ![1, 1] := by
+  have ha := Real.sq_sqrt (hx 0)
+  have hb' := Real.sq_sqrt (hx 1)
+  have h0 := Real.sqrt_nonneg (x 0)
+  have h1 := Real.sqrt_nonneg (x 1)
+  have heq : Real.sqrt (x 0) + Real.sqrt (x 1) = 2 :=
+    le_antisymm (alice_budget_bound hx hb) hu
+  have hs0 : Real.sqrt (x 0) = 1 := by
+    nlinarith [sq_nonneg (Real.sqrt (x 0) - 1), sq_nonneg (Real.sqrt (x 1) - 1)]
+  have hs1 : Real.sqrt (x 1) = 1 := by linarith
+  ext i
+  fin_cases i
+  · change x 0 = 1
+    nlinarith
+  · change x 1 = 1
+    nlinarith
+
+/-- The value seven is attained by Bob's cubic only at one within his budget range. -/
+theorem bob_cubic_unique {t : ℝ} (ht : t ≤ 4) (hu : bobCubic t = 7) : t = 1 := by
+  have hf : (t - 1) ^ 2 * (7 - t) = 0 := by unfold bobCubic at hu; nlinarith
+  have hs : (t - 1) ^ 2 = 0 := (mul_eq_zero.mp hf).resolve_right (by linarith)
+  nlinarith [sq_nonneg (t - 1)]
+
+/-- Bob's maximizer on his printed budget is unique despite his local satiation. -/
+theorem bob_budget_unique {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (hb : x 0 + x 1 ≤ 4) (hu : 14 ≤ bobUtility x) : x = ![1, 1] := by
+  have h0 : x 0 ≤ 4 := by linarith [hx 1]
+  have h1 : x 1 ≤ 4 := by linarith [hx 0]
+  have hc0 := bob_cubic_bound h0
+  have hc1 := bob_cubic_bound h1
+  have he0 : bobCubic (x 0) = 7 := by unfold bobUtility at hu; linarith
+  have he1 : bobCubic (x 1) = 7 := by unfold bobUtility at hu; linarith
+  ext i
+  fin_cases i
+  · exact bob_cubic_unique h0 he0
+  · exact bob_cubic_unique h1 he1
+
+/-- **Problem 15.2(a):** at prices `(1,1)`, both consumers optimally choose `(1,1)`. -/
+theorem problem_15_2a :
+    WalrasianEquilibrium aliceBobEconomy ![1, 1] (fun _ => ![1, 1]) Empty.elim := by
+  refine ⟨?_, ?_, ?_, (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+  · intro h i
+    fin_cases i <;> norm_num
+  · intro h
+    fin_cases h <;> norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two]
+  · intro h y hy hb
+    fin_cases h
+    · have hbudget : y 0 + y 1 ≤ 2 := by
+        norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+        exact hb
+      convert alice_budget_bound hy hbudget using 1 <;> norm_num [aliceBobEconomy, aliceUtility]
+    · have hbudget : y 0 + y 1 ≤ 4 := by
+        norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+        exact hb
+      convert bob_budget_bound hy hbudget using 1 <;>
+        norm_num [aliceBobEconomy, bobUtility, bobCubic]
+  · intro i
+    fin_cases i <;> norm_num [aliceBobEconomy, Fin.sum_univ_two]
+
+/-- The displayed consumption allocation is the only equilibrium allocation at `(1,1)`. -/
+theorem aliceBob_equilibrium_unique {x : Fin 2 → Fin 2 → ℝ} {z : Empty → Fin 2 → ℝ}
+    (he : WalrasianEquilibrium aliceBobEconomy ![1, 1] x z) : x = fun _ => ![1, 1] := by
+  funext h
+  have hb := he.budget h
+  have ho := he.consumer_optimal h ![1, 1] (by
+    intro i; fin_cases i <;> norm_num [aliceBobEconomy]) (by
+    fin_cases h <;> norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two])
+  fin_cases h
+  · apply alice_budget_unique (he.consumption_mem 0)
+    · norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+      exact hb
+    · norm_num [aliceBobEconomy, aliceUtility] at ho
+      exact ho
+  · apply bob_budget_unique (he.consumption_mem 1)
+    · norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+      exact hb
+    · norm_num [aliceBobEconomy, bobUtility, bobCubic] at ho
+      exact ho
+
+/-- Giving Alice all of the unused goods while retaining Bob's bundle is feasible. -/
+theorem aliceBob_improvement_feasible :
+    SociallyFeasible aliceBobEconomy ![![2, 2], ![1, 1]] := by
+  refine ⟨?_, Empty.elim, (fun f => nomatch f), ?_⟩
+  · intro h i
+    fin_cases h <;> fin_cases i <;> norm_num [aliceBobEconomy]
+  · intro i
+    fin_cases i <;> norm_num [aliceBobEconomy, Fin.sum_univ_two]
+
+/-- The feasible improvement makes Alice strictly better off and leaves Bob indifferent. -/
+theorem aliceBob_improvement_dominates :
+    ParetoDominates aliceBobEconomy ![![2, 2], ![1, 1]] (fun _ => ![1, 1]) := by
+  have hs : (1 : ℝ) < Real.sqrt 2 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
+  constructor
+  · intro h
+    fin_cases h
+    · simp [aliceBobEconomy, aliceUtility]
+      linarith
+    · exact le_rfl
+  · refine ⟨0, ?_⟩
+    simp [aliceBobEconomy, aliceUtility]
+    linarith
+
+/-- **Problem 15.2(b):** the exhibited equilibrium allocation is not Pareto efficient. -/
+theorem problem_15_2b : ¬ ParetoEfficient aliceBobEconomy (fun _ => ![1, 1]) := by
+  intro he
+  exact he.2 _ aliceBob_improvement_feasible aliceBob_improvement_dominates
+
+/-- **Problem 15.2(c):** Bob is not locally insatiable, as his unspent equilibrium wealth
+also certifies directly through the budget-exhaustion theorem of Chapter 14. -/
+theorem problem_15_2c :
+    ¬ LocallyInsatiableOn (aliceBobEconomy.consumption 1) (aliceBobEconomy.utility 1) := by
+  intro hu
+  have hb := proposition_14_4b problem_15_2a hu
+  norm_num [wealth, aliceBobEconomy, dotProduct, Fin.sum_univ_two] at hb
+
+end Kreps.EfficiencyAndCore
+
+set_option linter.style.longLine false
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Complete
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.TransitivePref
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Rational
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.PrefChoice
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.UtilityPref
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Represents
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Strict
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Indifferent
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.utilityPref_rational
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.NonnegativeOrthant
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.LocallyInsatiable
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Mix
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.ConvexMenu
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.ConvexPreference
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyConvexPreference
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.ConcaveUtility
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.QuasiConcaveUtility
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyQuasiConcaveUtility
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.PositivePrices
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.ZeroBundle
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.Expenditure
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.BudgetSet
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_zero
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_nonneg
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_nonempty
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.commodity_expenditure_le
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_coordinate_bound
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_zero
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_continuous
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isClosed
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isCompact
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_mix
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_convex
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.ScalePrices
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_scalePrices
+#print axioms Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_scale
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.nonnegOrthant
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.mem_nonnegOrthant_iff
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.range_val_nonnegativeOrthant
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convexCombination_apply
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_nonnegOrthant
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_1_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_2_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_3_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_4_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_5_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_6_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_1
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_4
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_5
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_6
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_2
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_3
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.StrictlyPositive
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.definition_2_D_1
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.image_val_krepsBudgetSet
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_zero_wealth
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane_orthogonal
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_two_goods
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_subset_of_price_fall
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_ssubset_of_price_fall
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_steeper
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.convex_budgetSet
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn_nonnegOrthant
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3b
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3a
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_income
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_consumption
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_set
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_4
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_1
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_2
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.PWDomain
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.DemandCorrespondence
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.DemandFunction
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZeroCorr
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLawCorr
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZero
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLaw
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.toCorrespondence
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.homogeneousZero_iff_corr
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.walrasLaw_iff_corr
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.pwDomain_smul
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_smul
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.vertex_mem_budgetSet
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_eq_imp_proportional
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.demand_depends_only_on_budget
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.walrasianBudgetFamily
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_infinite
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.finite_not_mem_walrasianBudgetFamily
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.normalize_price
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.normalize_wealth
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.wealthEffect
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.priceJacobian
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.wealthJacobian
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.prod_eq_sum_single
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq_mulVec
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.engelFunction
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.wealthExpansionPath
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.NormalAt
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.InferiorAt
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.NormalDemand
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.GiffenAt
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.inferiorAt_iff_not_normalAt
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect_fderiv
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_homogeneous
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1_expenditure
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_walras_iff
+#print axioms Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_7
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.FullMenus
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.ChoiceRule
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.FeasibleOn
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Feasible
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.FiniteNonempty
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.CoherentOn
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Coherent
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Complete
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.TransitivePref
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Rational
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.PrefChoice
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.UtilityPref
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.UtilityChoice
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Represents
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Revealed
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Strict
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.Indifferent
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.NoBetterThan
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.complete_refl
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.prefChoice_feasible
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.feasible_empty
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.represents_choice
+#print axioms Kreps.EfficiencyAndCore.PreferenceProperties.coherent_iff_on_full
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_nonneg
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_comm
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.abs_sub_le_euclidDist
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.dist_le_euclidDist
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_le_sqrt_mul_dist
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_add_const
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.exists_pos_le_of_pos
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.RationalOn
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.restrictPref
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.utilityPref
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.PrefMonotone
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.PrefStronglyMonotone
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.LocallyNonsatiated
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.upperContour
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.lowerContour
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.indifferenceSet
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.PrefConvex
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.PrefStrictlyConvex
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.Homothetic
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.quasilinearDomain
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.unitVec
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.QuasilinearWrt
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.PrefContinuous
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandOn
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandPref
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.mem_walrasianDemand_iff
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref_of_represents
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn_eq_of_mem
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility_eq_of_mem
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.rationalOn_iff_rational
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_iff_represents
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.rationalOn
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.strict_iff
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.indifferent_iff
+#print axioms Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_utilityPref
+#print axioms Kreps.EfficiencyAndCore.convex_upper_of_strictlyConvex
+#print axioms Kreps.EfficiencyAndCore.exists_worst
+#print axioms Kreps.EfficiencyAndCore.avg_pref
+#print axioms Kreps.EfficiencyAndCore.avg_strict
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.mk
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.consumption
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.utility
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment_mem
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production_nonempty
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_nonneg
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_sum
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.mk
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumption_mem
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.budget
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumer_optimal
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.production_mem
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.firm_optimal
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.clearing
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.SociallyFeasible
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.sociallyFeasible
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth_scale
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4a
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.GloballyInsatiableOn
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn.globally
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4b
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4c
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.equilibrium_profit_nonneg
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.endowment_affordable
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.aggregate_wealth
+#print axioms Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4e_walras
+#print axioms Kreps.EfficiencyAndCore.Standing
+#print axioms Kreps.EfficiencyAndCore.ParetoDominates
+#print axioms Kreps.EfficiencyAndCore.ParetoEfficient
+#print axioms Kreps.EfficiencyAndCore.AggregateFeasible
+#print axioms Kreps.EfficiencyAndCore.sociallyFeasible_sum
+#print axioms Kreps.EfficiencyAndCore.better_cheaper
+#print axioms Kreps.EfficiencyAndCore.weakly_preferred_cost
+#print axioms Kreps.EfficiencyAndCore.strictly_preferred_cost
+#print axioms Kreps.EfficiencyAndCore.dot_mono
+#print axioms Kreps.EfficiencyAndCore.equation_15_1
+#print axioms Kreps.EfficiencyAndCore.equation_15_2
+#print axioms Kreps.EfficiencyAndCore.proposition_15_2
+#print axioms Kreps.EfficiencyAndCore.locallyInsatiable_of_demand
+#print axioms Kreps.EfficiencyAndCore.demand_locallyNonsatiated
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.mk
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.price_ne_zero
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.consumption_mem
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.production_mem
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.firm_optimal
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.budget
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.support
+#print axioms Kreps.EfficiencyAndCore.QuasiEquilibrium.clearing
+#print axioms Kreps.EfficiencyAndCore.proposition_15_4_forward
+#print axioms Kreps.EfficiencyAndCore.proposition_15_4_forward_of_insatiable
+#print axioms Kreps.EfficiencyAndCore.scale_down_improvement
+#print axioms Kreps.EfficiencyAndCore.proposition_15_4_individual
+#print axioms Kreps.EfficiencyAndCore.proposition_15_4_converse
+#print axioms Kreps.EfficiencyAndCore.proposition_15_5a
+#print axioms Kreps.EfficiencyAndCore.proposition_15_5a_aggregate
+#print axioms Kreps.EfficiencyAndCore.budgets_of_aggregate
+#print axioms Kreps.EfficiencyAndCore.proposition_15_5b
+#print axioms Kreps.EfficiencyAndCore.proposition_15_5c
+#print axioms Kreps.EfficiencyAndCore.satiatedEconomy
+#print axioms Kreps.EfficiencyAndCore.satiatedEconomy_standing
+#print axioms Kreps.EfficiencyAndCore.zeroPrice_counterexample
+#print axioms Kreps.EfficiencyAndCore.coalitionShare
+#print axioms Kreps.EfficiencyAndCore.CoalitionFeasible
+#print axioms Kreps.EfficiencyAndCore.Blocks
+#print axioms Kreps.EfficiencyAndCore.InCore
+#print axioms Kreps.EfficiencyAndCore.ExchangeCoalitionFeasible
+#print axioms Kreps.EfficiencyAndCore.exchangeCoalitionFeasible_iff
+#print axioms Kreps.EfficiencyAndCore.ExchangeCore
+#print axioms Kreps.EfficiencyAndCore.definition_15_7
+#print axioms Kreps.EfficiencyAndCore.coalition_wealth
+#print axioms Kreps.EfficiencyAndCore.coalition_value_bound
+#print axioms Kreps.EfficiencyAndCore.equilibrium_inCore
+#print axioms Kreps.EfficiencyAndCore.proposition_15_8
+#print axioms Kreps.EfficiencyAndCore.exchangeCore_pareto
+#print axioms Kreps.EfficiencyAndCore.exchangeCore_individuallyRational
+#print axioms Kreps.EfficiencyAndCore.ruleOne
+#print axioms Kreps.EfficiencyAndCore.ruleTwo
+#print axioms Kreps.EfficiencyAndCore.ruleThree
+#print axioms Kreps.EfficiencyAndCore.ruleFour
+#print axioms Kreps.EfficiencyAndCore.ruleFive
+#print axioms Kreps.EfficiencyAndCore.coalitionShare_nonneg
+#print axioms Kreps.EfficiencyAndCore.coalitionShare_univ
+#print axioms Kreps.EfficiencyAndCore.proposition_15_9a_one
+#print axioms Kreps.EfficiencyAndCore.proposition_15_9a_three
+#print axioms Kreps.EfficiencyAndCore.proposition_15_9a_five
+#print axioms Kreps.EfficiencyAndCore.crs_profit_zero
+#print axioms Kreps.EfficiencyAndCore.proposition_15_9b
+#print axioms Kreps.EfficiencyAndCore.proposition_15_9b_all
+#print axioms Kreps.EfficiencyAndCore.ActivityPlan
+#print axioms Kreps.EfficiencyAndCore.AdmissiblePlan
+#print axioms Kreps.EfficiencyAndCore.FeasiblePlan
+#print axioms Kreps.EfficiencyAndCore.lindahlProfit
+#print axioms Kreps.EfficiencyAndCore.lindahlBalance
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium.mk
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium.feasible
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium.budget
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium.optimal
+#print axioms Kreps.EfficiencyAndCore.LindahlEquilibrium.firm_optimal
+#print axioms Kreps.EfficiencyAndCore.PlanLocallyInsatiable
+#print axioms Kreps.EfficiencyAndCore.continuous_lindahlBalance
+#print axioms Kreps.EfficiencyAndCore.lindahl_consumer_transfers_cancel
+#print axioms Kreps.EfficiencyAndCore.sum_lindahlBalance
+#print axioms Kreps.EfficiencyAndCore.lindahl_weakly_preferred_balance
+#print axioms Kreps.EfficiencyAndCore.lindahl_strictly_preferred_balance
+#print axioms Kreps.EfficiencyAndCore.proposition_15_13
+#print axioms Kreps.EfficiencyAndCore.replica
+#print axioms Kreps.EfficiencyAndCore.EqualTreatment
+#print axioms Kreps.EfficiencyAndCore.typeAllocation
+#print axioms Kreps.EfficiencyAndCore.typeAllocation_equalTreatment
+#print axioms Kreps.EfficiencyAndCore.proposition_15_10
+#print axioms Kreps.EfficiencyAndCore.identical_budget_unique
+#print axioms Kreps.EfficiencyAndCore.problem_15_8
+#print axioms Kreps.EfficiencyAndCore.problem_15_9
+#print axioms Kreps.EfficiencyAndCore.replica_equilibrium
+#print axioms Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores
+#print axioms Kreps.EfficiencyAndCore.aliceUtility
+#print axioms Kreps.EfficiencyAndCore.bobCubic
+#print axioms Kreps.EfficiencyAndCore.bobUtility
+#print axioms Kreps.EfficiencyAndCore.aliceBobEconomy
+#print axioms Kreps.EfficiencyAndCore.aliceBobEconomy_standing
+#print axioms Kreps.EfficiencyAndCore.alice_budget_bound
+#print axioms Kreps.EfficiencyAndCore.bob_cubic_bound
+#print axioms Kreps.EfficiencyAndCore.bob_budget_bound
+#print axioms Kreps.EfficiencyAndCore.alice_budget_unique
+#print axioms Kreps.EfficiencyAndCore.bob_cubic_unique
+#print axioms Kreps.EfficiencyAndCore.bob_budget_unique
+#print axioms Kreps.EfficiencyAndCore.problem_15_2a
+#print axioms Kreps.EfficiencyAndCore.aliceBob_equilibrium_unique
+#print axioms Kreps.EfficiencyAndCore.aliceBob_improvement_feasible
+#print axioms Kreps.EfficiencyAndCore.aliceBob_improvement_dominates
+#print axioms Kreps.EfficiencyAndCore.problem_15_2b
+#print axioms Kreps.EfficiencyAndCore.problem_15_2c

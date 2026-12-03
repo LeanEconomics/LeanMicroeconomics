@@ -1,0 +1,84 @@
+# Chapter 14 and Appendix 8 source map
+
+Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 14, printed pp. 329–357,
+and Appendix 8, pp. 535–542. This is a **partial checkpoint**, not chapter completion.
+The local PDF's page index is printed page plus 20; formulas on pp. 339, 354, 357,
+537 and 538 were also inspected as rendered pages.
+
+“Proved” refers to the statement in the named Lean declaration. “Open” means that
+no result is being claimed for that obligation. Auxiliary analytic results are
+included in the same source and axiom audits as the chapter-specific theorems.
+
+## Chapter inventory
+
+| Source | Status | Formalization or remaining obligation |
+| --- | --- | --- |
+| Economy primitives, pp. 329–330 | Proved definitions | `Basic.Economy` (in namespace `Kreps.GeneralEquilibrium`); general consumption spaces, admissible endowments, nonempty technologies and valid shares. |
+| Assumption 14.1 | Explicit hypotheses | Continuity, orthant domains and closed technologies are imposed where required, not on all economy structures; the bounded-domain exception is retained. |
+| Definition 14.2 | Proved definition | `WalrasianEquilibrium`: consumer/firm feasibility and optimality, endogenous wealth, inequality clearing; no nonzero-price assumption. |
+| Budget feasibility discussion, p. 331 | Proved | `equilibrium_profit_nonneg`, `endowment_affordable` derive feasibility when zero production is available. |
+| Constant-returns zero-profit observation, p. 332 | Open | Derive the equilibrium consequence from the technology's ray closure, without assuming zero profits. |
+| Definition 14.3 | Proved definition | `SociallyFeasible`; `WalrasianEquilibrium.sociallyFeasible`. |
+| Proposition 14.4(a) | Proved | `proposition_14_4a`, positive price scaling. |
+| Proposition 14.4(b) | Proved | `proposition_14_4b`, local-insatiability budget exhaustion at arbitrary real prices. |
+| Proposition 14.4(c) | Proved | `proposition_14_4c`, globally insatiable consumers rule out zero prices. |
+| Proposition 14.4(d) | Proved | `proposition_14_4d_consumer` and `proposition_14_4d_firm`; the latter also gives the individual-good free-disposal observation. The consumer statement uses monotonicity on the full orthant. |
+| Proposition 14.4(e) | Proved | `proposition_14_4e_walras`, `equilibrium_complementarity`, `proposition_14_4e_free_good`. |
+| Proposition 14.5, parts 1–2 | Proved | `proposition_14_5_part1` and `proposition_14_5_part2`; the incremental technology condition is quantified over every feasible plan. |
+| Section 14.3, Figures 14.1–14.2, pp. 335–338 | Open | Exact no-waste Edgeworth representation; joint budget line; interior tangency and boundary qualifications; excess-demand and efficient equilibrium diagrams; wasteful Pareto improvements. |
+| Proposition 14.6 | Proved | `proposition_14_6`, via the fully proved local Kakutani theorem. |
+| Definition 14.7 | Formalized parameter form | `strategySet`, `GeneralizedNash`; own-action utility is `u i a b`. Dependence only on the opponents is a special case of the more general full-profile parameter used in the theorem. |
+| Heads/tails example, pp. 339–340 | Proved | `headsTails_no_feasible_profile` gives the literal equality/opposite-choice constraints; payoffs cannot repair infeasibility. |
+| Proposition 14.8 | Proved parameter form | `proposition_14_8`; heterogeneous finite-dimensional actions, compact convex nonempty sets, nonempty convex constraint values, closed graph and companion sequences, joint `ContinuousOn`, and `QuasiconcaveOn`. Best responses and their product are constructed, not assumed. |
+| Proposition 14.9 | Open | Construct the bounded economy's auctioneer/consumer/firm game, prove continuity of endogenous profit wealth and its budget sets, then infer market clearing from the simplex vertices. |
+| Proposition 14.10 and pp. 345–347 examples | Open | Closed bounded truncation, nonbinding optimality under semi-strict convexity, pure-exchange specialization, and perpetual-motion technology examples. |
+| Proposition 14.11 (DGKN), pp. 348–349 | Open | Exact bounded, upper-semicontinuous convex-valued excess-demand correspondence on the closed simplex; weak Walras inequality. |
+| Proposition 14.12, pp. 349–351 | Open | Strict simplex, lower bound and boundary divergence; correspondence-valued existence and all limiting steps. |
+| Leontief multiplicity example, p. 352 | Proved | `leontief_every_simplex_price`; literal complementary unit endowments and common minimum utility. Includes the closed-simplex endpoints and distinct boundary prices. |
+| Closed equilibrium-set observations, p. 352 | Open | Closedness for continuous excess demand and the appropriate limit argument for full economy data. |
+| Proposition 14.13 and Figure 14.3 | Open | Economic realization of an arbitrary closed interior price set with continuous, strictly convex and monotone preferences. Problem 14.10 alone is not this theorem. |
+| Proposition 14.14 | Literal claim refuted; corrected theorem open | `proposition_14_14_unnormalized_counterexample`; fixed endowment, positive equilibrium prices approaching zero. A normalized/nonzero-limit version still needs the full primitive continuity proof. |
+
+## Problems
+
+| Source | Status | Formalization or remaining obligation |
+| --- | --- | --- |
+| 14.1(a–b), p. 355 | Open | Strictly convex boundary-efficient examples, mixed interior/boundary case, and the special-good consumers' complete core/equilibrium characterization. |
+| 14.2 | Open | Alice/Bob literal logarithmic exchange equilibrium, with their different coefficients and endowments. |
+| 14.3 | Open | Three-good linear production economy, including reversed ownership. |
+| 14.4 | Open | The changed endowments in the preceding production economy. |
+| 14.5 | Open | Literal nonlinear technologies and complete equilibrium calculation. |
+| 14.6 | Proved | `problem_14_6` proves nonemptiness, convexity and closed graph of the pasted correspondence; the result is used in 14.8. |
+| 14.7 | Open | Explain and formally exhibit loss of the needed budget continuity when current firm actions replace maximized profits. |
+| 14.8 | Open | Literal maximum-and-normalization price map, its continuity/self-map property and Brouwer equilibrium argument. |
+| 14.9 | Open | Interior/boundary correspondence, upper semicontinuity under divergence, Kakutani and zero excess demand. |
+| 14.10 | Proved | `prescribedExcessDemand` is exactly `d(p,Q) * (qᵢ/pᵢ - 1)`; continuity, Walras' law, exact zero set and equivalence to nonpositive excess demand are proved. `euclideanDistanceTo` uses the canonical ℓ² realization, so the distance in the formula is Euclidean, even though coordinate vectors otherwise carry Lean's standard sup norm. |
+| 14.11 | Counterexample supplied; corrected theorem open | The requested proof of the unqualified 14.14 is impossible in the unrestricted price codomain; see corrections. |
+
+## Appendix 8 inventory
+
+| Source | Status | Formalization or remaining obligation |
+| --- | --- | --- |
+| A8.1, p. 535 | Proved | `proposition_A8_1`, the interval result by intermediate values. |
+| A8.2, p. 535 | Proved | `proposition_A8_2`, nonempty compact convex subsets of arbitrary finite-dimensional commodity space, with self-map domain the exact subtype. |
+| A8.3, p. 535 | Proved | `proposition_A8_3`; the book's sequential upper condition is converted to closed graph and Kakutani is fully proved. |
+| Brouwer/Kakutani relationship, pp. 535–536 | Partial | Local proofs derive Kakutani from Brouwer through Schauder and approximate selections. The reverse singleton-correspondence wrapper remains to be exported. |
+| Figure A8.1 and retraction discussion, p. 536 | Analytic proof supplied; literal diagram construction open | `FixedPoint.no_C1_retraction` and the ball proof implement Rogers' analytic route. A separate exact continuous ray/retraction presentation of the figure remains open. |
+| A8.4, p. 537 | Proved with explicit nonemptiness | `corollary_A8_4`, arbitrary topological spaces homeomorphic to nonempty compact convex Euclidean subsets. Empty domains require the correction below. |
+| A8.5–A8.6, pp. 537–538 | Proved | `IsContraction`, `proposition_A8_6`, `banach_iteration`; arbitrary complete metric spaces, uniqueness, convergence and the geometric error estimate. The real contraction constant need not initially be nonnegative; replacing it by its maximum with zero is proved internally. |
+| A8.7–A8.8, p. 538 | Proved | `ContractiveCorrespondence`, `proposition_A8_8`; exact nonempty compact-valued domain, Hausdorff contraction and nearest-point iteration on a complete metric space. `nadler_all_points_fixed` formalizes the loss of uniqueness. |
+| A8.9, pp. 538–539 | Standard definitions | Mathlib `PartialOrder`, `IsLUB`, `SemilatticeSup` provide the stated notions with their laws. |
+| A8.10, p. 539 | Proved | `proposition_A8_10` uses a bottom and least upper bounds of all nonempty subsets; these imply the book's remaining order hypotheses. Produces a greatest fixed point and proves it is the supremum of all fixed points. |
+| Cube and unbounded-domain examples, p. 540 | Proved | `tarski_cube`, `translation_no_fixed_point`, `negative_translation_no_fixed_point`. |
+| Rational interval and π/4 construction, p. 540 | Open | Exact rational bracketing sequences, monotone fixed-point-free step map, no rational supremum, and strictly increasing modification. |
+| A8.11, p. 541 | Proved | `proposition_A8_11`; each value contains its supremum and satisfies the specified join condition; monotonicity of the supremum selection is derived. |
+| p. 542 | No additional mathematical item | Blank continuation page in the source cache. |
+
+## Verification boundary
+
+The manifest lists all 13 Lean modules; the root imports every one. The verifier and
+its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
+`fixed-point-provenance.json`; all declarations and proof terms are identical after
+namespace normalization and removal of imports/comments, with focused imports replacing
+the upstream umbrella import. These files are freshly elaborated and included in the
+same transitive-axiom audit; they are not trusted as opaque external results.

@@ -1,0 +1,3203 @@
+{
+  "checked_at_utc": "2026-12-03T12:08:23.632732+00:00",
+  "theorems": 160,
+  "module_theorems": {
+    "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean": 1,
+    "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean": 13,
+    "EfficiencyAndCore/ConsumerChoice/Commodities.lean": 10,
+    "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean": 15,
+    "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean": 20,
+    "EfficiencyAndCore/PreferenceProperties/Basic.lean": 5,
+    "EfficiencyAndCore/ClassicalDemand/Basic.lean": 18,
+    "EfficiencyAndCore/Averaging.lean": 4,
+    "EfficiencyAndCore/GeneralEquilibrium/Basic.lean": 10,
+    "EfficiencyAndCore/Welfare.lean": 10,
+    "EfficiencyAndCore/QuasiEquilibrium.lean": 12,
+    "EfficiencyAndCore/Core.lean": 16,
+    "EfficiencyAndCore/Lindahl.lean": 6,
+    "EfficiencyAndCore/Replicas.lean": 7,
+    "EfficiencyAndCore/SatiationExample.lean": 13
+  },
+  "audited_declarations": 324,
+  "declarations": [
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Complete",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.TransitivePref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Rational",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.PrefChoice",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.UtilityPref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Represents",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Strict",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Indifferent",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.utilityPref_rational",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.NonnegativeOrthant",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.LocallyInsatiable",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Mix",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.ConvexMenu",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.ConvexPreference",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyConvexPreference",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.ConcaveUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.QuasiConcaveUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyQuasiConcaveUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.PositivePrices",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.ZeroBundle",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Expenditure",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.BudgetSet",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_zero",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_nonneg",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_nonempty",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.commodity_expenditure_le",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_coordinate_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_zero",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_continuous",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isClosed",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isCompact",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_mix",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_convex",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.ScalePrices",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_scalePrices",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_scale",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.nonnegOrthant",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.mem_nonnegOrthant_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.range_val_nonnegativeOrthant",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convexCombination_apply",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_nonnegOrthant",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_1_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_2_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_3_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_4_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_5_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_6_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_1",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_4",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_5",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_6",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_2",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_3",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/Commodities.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.StrictlyPositive",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.definition_2_D_1",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.image_val_krepsBudgetSet",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_zero_wealth",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane_orthogonal",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_two_goods",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_subset_of_price_fall",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_ssubset_of_price_fall",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_steeper",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.convex_budgetSet",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn_nonnegOrthant",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3b",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3a",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_income",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_consumption",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_set",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_4",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_1",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_2",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.PWDomain",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.DemandCorrespondence",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.DemandFunction",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZeroCorr",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLawCorr",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZero",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLaw",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.toCorrespondence",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.homogeneousZero_iff_corr",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.walrasLaw_iff_corr",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.pwDomain_smul",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_smul",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.vertex_mem_budgetSet",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_eq_imp_proportional",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.demand_depends_only_on_budget",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.walrasianBudgetFamily",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_infinite",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.finite_not_mem_walrasianBudgetFamily",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.normalize_price",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.normalize_wealth",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.wealthEffect",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.priceJacobian",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.wealthJacobian",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.prod_eq_sum_single",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq_mulVec",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.engelFunction",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.wealthExpansionPath",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.NormalAt",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.InferiorAt",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.NormalDemand",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.GiffenAt",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.inferiorAt_iff_not_normalAt",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect_fderiv",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_homogeneous",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1_expenditure",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_walras_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_7",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.FullMenus",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.ChoiceRule",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.FeasibleOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Feasible",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.FiniteNonempty",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.CoherentOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Coherent",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Complete",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.TransitivePref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Rational",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.PrefChoice",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.UtilityPref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.UtilityChoice",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Represents",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Revealed",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Strict",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.Indifferent",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.NoBetterThan",
+      "kind": "def",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.complete_refl",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.prefChoice_feasible",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.feasible_empty",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.represents_choice",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PreferenceProperties.coherent_iff_on_full",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/PreferenceProperties/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_nonneg",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_comm",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.abs_sub_le_euclidDist",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.dist_le_euclidDist",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_le_sqrt_mul_dist",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_add_const",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.exists_pos_le_of_pos",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.RationalOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.restrictPref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.utilityPref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.PrefMonotone",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.PrefStronglyMonotone",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.LocallyNonsatiated",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.upperContour",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.lowerContour",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.indifferenceSet",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.PrefConvex",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.PrefStrictlyConvex",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.Homothetic",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.quasilinearDomain",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.unitVec",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.QuasilinearWrt",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.PrefContinuous",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandPref",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.mem_walrasianDemand_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref_of_represents",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn_eq_of_mem",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility_eq_of_mem",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.rationalOn_iff_rational",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_iff_represents",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.rationalOn",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.strict_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.indifferent_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_utilityPref",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ClassicalDemand/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.convex_upper_of_strictlyConvex",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Averaging.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exists_worst",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Averaging.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.avg_pref",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Averaging.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.avg_strict",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Averaging.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy",
+      "kind": "structure",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.mk",
+      "kind": "constructor",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.consumption",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.utility",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment_mem",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production_nonempty",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_nonneg",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_sum",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth",
+      "kind": "def",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium",
+      "kind": "structure",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.mk",
+      "kind": "constructor",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumption_mem",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.budget",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumer_optimal",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.production_mem",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.firm_optimal",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.clearing",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.SociallyFeasible",
+      "kind": "def",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.sociallyFeasible",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth_scale",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4a",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.GloballyInsatiableOn",
+      "kind": "def",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn.globally",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4b",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4c",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.equilibrium_profit_nonneg",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.endowment_affordable",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.aggregate_wealth",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4e_walras",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/GeneralEquilibrium/Basic.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.Standing",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ParetoDominates",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ParetoEfficient",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.AggregateFeasible",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.sociallyFeasible_sum",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.better_cheaper",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.weakly_preferred_cost",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.strictly_preferred_cost",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.dot_mono",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.equation_15_1",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.equation_15_2",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_2",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.locallyInsatiable_of_demand",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.demand_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Welfare.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium",
+      "kind": "structure",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.mk",
+      "kind": "constructor",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.price_ne_zero",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.consumption_mem",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.production_mem",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.firm_optimal",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.budget",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.support",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.QuasiEquilibrium.clearing",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_4_forward",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_4_forward_of_insatiable",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.scale_down_improvement",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_4_individual",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_4_converse",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_5a",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_5a_aggregate",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.budgets_of_aggregate",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_5b",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_5c",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.satiatedEconomy",
+      "kind": "def",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.satiatedEconomy_standing",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.zeroPrice_counterexample",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/QuasiEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.coalitionShare",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.CoalitionFeasible",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.Blocks",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.InCore",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ExchangeCoalitionFeasible",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exchangeCoalitionFeasible_iff",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ExchangeCore",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.definition_15_7",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.coalition_wealth",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.coalition_value_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.equilibrium_inCore",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_8",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exchangeCore_pareto",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exchangeCore_individuallyRational",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ruleOne",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ruleTwo",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ruleThree",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ruleFour",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ruleFive",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.coalitionShare_nonneg",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.coalitionShare_univ",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_9a_one",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_9a_three",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_9a_five",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.crs_profit_zero",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_9b",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_9b_all",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Core.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ActivityPlan",
+      "kind": "abbrev",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.AdmissiblePlan",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.FeasiblePlan",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.lindahlProfit",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.lindahlBalance",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium",
+      "kind": "structure",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium.mk",
+      "kind": "constructor",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium.feasible",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium.budget",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium.optimal",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.LindahlEquilibrium.firm_optimal",
+      "kind": "projection",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.PlanLocallyInsatiable",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.continuous_lindahlBalance",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.lindahl_consumer_transfers_cancel",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.sum_lindahlBalance",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.lindahl_weakly_preferred_balance",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.lindahl_strictly_preferred_balance",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_13",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Lindahl.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.replica",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.EqualTreatment",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.typeAllocation",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_10",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.identical_budget_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_8",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_9",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.replica_equilibrium",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bobCubic",
+      "kind": "def",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bobUtility",
+      "kind": "def",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceBobEconomy",
+      "kind": "def",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceBobEconomy_standing",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.alice_budget_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bob_cubic_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bob_budget_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.alice_budget_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bob_cubic_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.bob_budget_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_2a",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceBob_equilibrium_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceBob_improvement_feasible",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aliceBob_improvement_dominates",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_2b",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_2c",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SatiationExample.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Complete": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.TransitivePref": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Rational": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.PrefChoice": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.UtilityPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Strict": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Indifferent": [],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.utilityPref_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.NonnegativeOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.LocallyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.ConvexMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.ConvexPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyConvexPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.ConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.QuasiConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.StrictlyQuasiConcaveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.PositivePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.ZeroBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.Expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.BudgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.commodity_expenditure_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_coordinate_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.ScalePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.expenditure_scalePrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerDemand.budgetSet_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.nonnegOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.mem_nonnegOrthant_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.range_val_nonnegativeOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convexCombination_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_nonnegOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_1_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_2_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_3_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_4_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_5_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_C_6_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_figure_2_C_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.not_convex_figure_2_C_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.StrictlyPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.definition_2_D_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.image_val_krepsBudgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_zero_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetHyperplane_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_subset_of_price_fall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_ssubset_of_price_fall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetLine_steeper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.convex_budgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSetOn_nonnegOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_3a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.figure_2_D_4_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_D_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.PWDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.DemandCorrespondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.DemandFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZeroCorr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLawCorr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.HomogeneousZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.WalrasLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.toCorrespondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.homogeneousZero_iff_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.walrasLaw_iff_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.pwDomain_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.vertex_mem_budgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_eq_imp_proportional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.demand_depends_only_on_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.walrasianBudgetFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.budgetSet_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.finite_not_mem_walrasianBudgetFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.normalize_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.normalize_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.wealthEffect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.priceJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.wealthJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.prod_eq_sum_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.deriv_apply_eq_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.engelFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.wealthExpansionPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.NormalAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.InferiorAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.NormalDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.GiffenAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.inferiorAt_iff_not_normalAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.priceEffect_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.demand_2_E_1_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_1_walras_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ConsumerChoice.exercise_2_E_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.FullMenus": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.ChoiceRule": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.FeasibleOn": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Feasible": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.FiniteNonempty": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.CoherentOn": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Coherent": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Complete": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.TransitivePref": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Rational": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.PrefChoice": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.UtilityPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.UtilityChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Revealed": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Strict": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.Indifferent": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.NoBetterThan": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.complete_refl": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.prefChoice_feasible": [],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.feasible_empty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.represents_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PreferenceProperties.coherent_iff_on_full": [],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.abs_sub_le_euclidDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.dist_le_euclidDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_le_sqrt_mul_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.euclidDist_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.exists_pos_le_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.RationalOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.restrictPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.utilityPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.PrefMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.PrefStronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.LocallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.upperContour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.lowerContour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.indifferenceSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.PrefConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.PrefStrictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.Homothetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.quasilinearDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.unitVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.QuasilinearWrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.PrefContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemandPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.mem_walrasianDemand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.walrasianDemand_eq_pref_of_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtilityOn_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.indirectUtility_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.rationalOn_iff_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_iff_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.rationalOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.RepresentsOn.indifferent_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ClassicalDemand.representsOn_utilityPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.convex_upper_of_strictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exists_worst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.avg_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.avg_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.endowment_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.production_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.Economy.share_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumption_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.consumer_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.production_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.firm_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.SociallyFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.WalrasianEquilibrium.sociallyFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.wealth_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.GloballyInsatiableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.LocallyInsatiableOn.globally": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.equilibrium_profit_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.endowment_affordable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.aggregate_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.GeneralEquilibrium.proposition_14_4e_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.Standing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ParetoDominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ParetoEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.AggregateFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.sociallyFeasible_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.better_cheaper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.weakly_preferred_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.strictly_preferred_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.dot_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.equation_15_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.equation_15_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.locallyInsatiable_of_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.demand_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.price_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.consumption_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.production_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.firm_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.QuasiEquilibrium.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_4_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_4_forward_of_insatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.scale_down_improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_4_individual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_4_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_5a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_5a_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.budgets_of_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_5b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_5c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.satiatedEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.satiatedEconomy_standing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.zeroPrice_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.coalitionShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.CoalitionFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.Blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.InCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ExchangeCoalitionFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exchangeCoalitionFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ExchangeCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.definition_15_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.coalition_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.coalition_value_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.equilibrium_inCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exchangeCore_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exchangeCore_individuallyRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ruleOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ruleTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ruleThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ruleFour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ruleFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.coalitionShare_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.coalitionShare_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_9a_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_9a_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_9a_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.crs_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_9b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_9b_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ActivityPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.AdmissiblePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.FeasiblePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.lindahlProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.lindahlBalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.LindahlEquilibrium.firm_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.PlanLocallyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.continuous_lindahlBalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.lindahl_consumer_transfers_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.sum_lindahlBalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.lindahl_weakly_preferred_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.lindahl_strictly_preferred_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.replica": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.EqualTreatment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.typeAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.identical_budget_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.replica_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bobCubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bobUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceBobEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceBobEconomy_standing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.alice_budget_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bob_cubic_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bob_budget_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.alice_budget_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bob_cubic_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.bob_budget_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_2a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceBob_equilibrium_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceBob_improvement_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aliceBob_improvement_dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_2b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_2c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean": "0053230b643dfbe3a1cf179baa3b5af515bf265727f655dbaa7061aee6515ac0",
+    "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean": "4be2e64e86bc56fd070af3aee58c0da7314d869b9bed281c1d331c2e460c0a37",
+    "EfficiencyAndCore/ConsumerChoice/Commodities.lean": "5ff9920e1cfd36a2397394f0675a42fbe89a0335112b84ca6692c11211f18773",
+    "EfficiencyAndCore/ConsumerChoice/WalrasianBudget.lean": "66eae413ca9e5268c28ae716f8f5296f493f222337774d35eb949bd790913962",
+    "EfficiencyAndCore/ConsumerChoice/DemandBasics.lean": "7eb925ef250c4517958f0c0dc76a73ff8e3ac23ab74c0462a8916db5b325be6d",
+    "EfficiencyAndCore/PreferenceProperties/Basic.lean": "cb85e53affd706f34ef33b9def180f08b39017dcf12bdf943930afacf06e34a6",
+    "EfficiencyAndCore/ClassicalDemand/Basic.lean": "58bcf6f68bbd203578ea58e46f17bd82219a4c57f80ce937f40ccd802eee06a2",
+    "EfficiencyAndCore/Averaging.lean": "5b0d1d47ac37d6cfc4b5562065b4c99cbbe0a8473c46c5625b49a3449946ae5d",
+    "EfficiencyAndCore/GeneralEquilibrium/Basic.lean": "9566721278223e9089035d8abdbf9cc7240a33011847a107e9bb8cba76ace119",
+    "EfficiencyAndCore/Welfare.lean": "e1eeb1599c20df97787c126cf35ab72aafde16bab06aff3d6cedaf5e620ebbb5",
+    "EfficiencyAndCore/QuasiEquilibrium.lean": "46297fbaa6f206ad64d465f56fa80c0d7ede7c01433a782b0f91a3e2d83dfd82",
+    "EfficiencyAndCore/Core.lean": "632e6c1ac0c20a550c28523354f30b4a75042afc5597145eccaf43bb89561d4b",
+    "EfficiencyAndCore/Lindahl.lean": "1b0c2dbc809260c22dab01e6c7d2dbc5e978a375520542f8c1be31a42eb697ac",
+    "EfficiencyAndCore/Replicas.lean": "3a8dbb69d0eb009d0ca9006d2cc5891be03303f34854175eefedfdc259e2d45f",
+    "EfficiencyAndCore/SatiationExample.lean": "26f4743f30d2d6e4b657d34efd2cc08ec9971aaeb0bfc7295cedc0ddaf7265ee",
+    "EfficiencyAndCore.lean": "bacc082623752cd30be504ea5b11587f5ea65f807aa17a211670cd40a86deecb",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "8a9604b6028bdb3d0712ed4cef926d0f14ec5dbb882eb1fff828ef36c913c5e6",
+    "lake-manifest.json": "c3b1c71ed29db49144da75d503746f0dcf6fe40a671e916a29e3d788abcec9d1",
+    "proof-manifest.json": "f5d3d07d9d0533a6101e6e88c23c4de3ceb9f4a49fd10227911942fd2c1ac450",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "79849dc3d1950ccf8820ec3387e1b029deefe9d9a4864b0efd0e00b5ad7d2bfe",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Partial Chapter 15 checkpoint: exact welfare, quasi-equilibrium qualifications, weak-blocking core, all five production rights, strict-convex equal treatment, Lindahl efficiency, and literal Problem15.2. Second welfare theorem15.6, Debreu-Scarf15.11-12, and remaining exercises/examples are pending in docs/source-map.md.",
+  "source": "Kreps, Microeconomic Foundations I, Chapter15, pp.358\u2013385."
+}

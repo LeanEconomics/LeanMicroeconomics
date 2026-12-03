@@ -1,0 +1,65 @@
+# Time and Uncertainty
+
+An independent Lean formalization of David M. Kreps, *Microeconomic Foundations I*,
+Chapter 16, pp. 386–436. This is a partial checkpoint, **not a completed chapter**.
+The [source map](docs/source-map.md) inventories all remaining results, examples and problems.
+
+| Source | Checked result | Module |
+| --- | --- | --- |
+| §16.1, pp. 386–388 | Proved: tagged contingencies, refinement, unique ancestors and terminal-state identification. | `Information` |
+| Definitions 16.6–16.7, pp. 404–406 | Formalized: ex-dividend cash flows, legitimate portfolios, EPPPE, arbitrage and economic viability. | `FinancialMarkets`, `DynamicEconomy`, `Viability` |
+| Proposition 16.8(a), p. 406 | Proved: attainable transfers form a linear subspace. | `FinancialMarkets` |
+| Proposition 16.8(b), pp. 406–407 | Proved: viability, no arbitrage and strictly positive state prices are equivalent; the supporting economy is constructed. | `StatePrices`, `DynamicEconomy`, `Viability` |
+| Proposition 16.8(c), pp. 407–408 | Proved: positive prices span the annihilator, have dimension `N − dim M`, and characterize attainable transfers. | `PricingCone`, `CompleteMarkets` |
+| Proposition 16.9, pp. 408–409 | Proved: completeness gives the consolidated budget and converts EPPPE into Walrasian equilibrium. | `CompleteMarkets`, `DynamicEconomy`, `EquilibriumConsequences` |
+| Lemma 16.10, p. 411 | Proved: root-to-node unit transfers with negative root cost characterize completeness. | `CompleteMarkets`, `EquilibriumConsequences` |
+| Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
+| Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
+| Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
+
+The Lake package and library are `TimeAndUncertainty`, and the namespace is
+`Kreps.TimeAndUncertainty`. Only the outer directory carries the chapter number.
+Lean and Mathlib remain pinned to 4.34.0, with the same transitive pins as Chapters 1–15.
+This package has no Lake dependency on another chapter. The present financial and subspace
+proofs use Mathlib directly; no earlier chapter source files are copied into this checkpoint.
+
+## Library map
+
+| Module | Purpose |
+| --- | --- |
+| `Information` | Information partitions as equivalence relations, quotient cells and date tags. |
+| `FinancialMarkets` | Legitimate portfolios, transfer linear map and attainable subspace. |
+| `StatePrices` | Compact-simplex separation and strictly positive pricing vectors. |
+| `CompleteMarkets` | Dimension criterion, consolidated budgets and explicit Arrow transfers. |
+| `PricingCone` | Positive-cone span, dual-annihilator equivalence and exact dimension. |
+| `DynamicEconomy` | Full EPPPE definition and arbitrage exclusion from consumer optimality. |
+| `Viability` | Maintained consumer assumptions and the constructive supporting economy. |
+| `EquilibriumConsequences` | Walrasian conversion, exact Lemma 16.10 and wheat normalization. |
+| `ConstrainedWelfare` | Constrained local insatiability and the first constrained welfare theorem. |
+| `BudgetSlack` | The explicit counterexample and sufficient condition in Problem 16.4. |
+
+Local-insatiability definitions use the finite coordinate space's standard metric.
+The strict- and weak-radius conventions are proved equivalent; the property is topological,
+so choosing an equivalent finite-dimensional norm does not change it. Cone dimension is
+explicitly the dimension of its linear span. The financial results permit arbitrary finite
+predecessor/trading data; in particular they apply to the book's finite information trees.
+The tree primitives and financial-market data are separate structures at this checkpoint.
+
+## Verification
+
+Run from this directory:
+
+```sh
+lake build
+python -m unittest discover -s scripts -p 'test_*.py' -v
+python scripts/verify.py
+```
+
+The unchanged verifier checks every library module against `proof-manifest.json`, recompiles
+the entire source in a fresh Lean file, and audits each declaration's transitive axioms.
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
+one source snapshot; it does not establish textbook completeness.
+
+The checkpoint passed the full build, fresh source recompilation, and all 119 declaration
+axiom audits: **55 theorems across 10 modules**, with all 14 verifier tests passing.
+The observed checks are recorded in `verification/verification.json`.

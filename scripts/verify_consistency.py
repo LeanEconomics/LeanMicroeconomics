@@ -20,7 +20,8 @@ LIBRARIES = (
     "ChoicePreferenceUtility", "PreferenceProperties", "ConsumerDemand", "RevealedPreference",
     "ChoiceUnderUncertainty", "UtilityForMoney", "DynamicChoice", "SocialChoiceEfficiency",
     "CompetitiveFirms", "ExpenditureMinimization", "ClassicDemandTheory",
-    "ProducerConsumerSurplus", "Aggregation"
+    "ProducerConsumerSurplus", "Aggregation", "GeneralEquilibrium",
+    "EfficiencyAndCore", "TimeAndUncertainty"
 )
 CHAPTER_DIRS = {name: f"{number:02d}_{name}" for number, name in enumerate(LIBRARIES, start=1)}
 BASELINE = ROOT / "Volume1" / CHAPTER_DIRS["ChoicePreferenceUtility"] / "scripts/verify.py"

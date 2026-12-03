@@ -1,0 +1,1356 @@
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Tactic
+import Mathlib.Data.Fintype.Quotient
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dual.Lemmas
+set_option autoImplicit false
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Securities, trading restrictions, and attainable transfers
+
+Kreps I, Definitions 16.6(e) and 16.7, pp. 404–406. Holdings are measured after
+trading; dividends accrue to inherited holdings. `none` is the predecessor of the root.
+The linear results apply to every finite tree and every pattern of trading restrictions.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+/-- The financial market data of §16.4: predecessor, trading times, prices and dividends. -/
+structure Securities (N S : Type*) where
+  predecessor : N → Option N
+  trades : N → S → Prop
+  price : N → S → ℝ
+  dividend : N → S → ℝ
+
+/-- Holdings carried into a node; there are no initial security endowments. -/
+def inherited (A : Securities N S) (y : N → S → ℝ) (n : N) (s : S) : ℝ :=
+  (A.predecessor n).elim 0 (fun m => y m s)
+
+/-- Definition 16.6(e): holdings can change only where the security trades. -/
+def Legitimate (A : Securities N S) (y : N → S → ℝ) : Prop :=
+  ∀ n s, ¬ A.trades n s → y n s = inherited A y n s
+
+/-- Zero holdings respect every trading restriction. -/
+theorem legitimate_zero (A : Securities N S) : Legitimate A 0 := by
+  intro n s _
+  unfold inherited
+  cases A.predecessor n <;> rfl
+
+/-- Trading restrictions are preserved by portfolio addition. -/
+theorem legitimate_add (A : Securities N S) {y z : N → S → ℝ}
+    (hy : Legitimate A y) (hz : Legitimate A z) : Legitimate A (y + z) := by
+  intro n s h
+  simp only [Pi.add_apply, hy n s h, hz n s h, inherited]
+  cases A.predecessor n <;> simp
+
+/-- Trading restrictions are preserved by arbitrary scalar multiplication. -/
+theorem legitimate_smul (A : Securities N S) (a : ℝ) {y : N → S → ℝ}
+    (hy : Legitimate A y) : Legitimate A (a • y) := by
+  intro n s h
+  simp only [Pi.smul_apply, smul_eq_mul, hy n s h, inherited]
+  cases A.predecessor n <;> simp
+
+/-- The linear space of legitimate trading plans. -/
+def tradingSpace (A : Securities N S) : Submodule ℝ (N → S → ℝ) where
+  carrier := {y | Legitimate A y}
+  zero_mem' := legitimate_zero A
+  add_mem' := legitimate_add A
+  smul_mem' := legitimate_smul A
+
+variable [Fintype S]
+
+/-- Definition 16.7(a): cash released by net sales and inherited dividends. -/
+def transfer (A : Securities N S) (y : N → S → ℝ) (n : N) : ℝ :=
+  ∑ s, (A.price n s * (inherited A y n s - y n s) +
+    inherited A y n s * A.dividend n s)
+
+/-- The cash-flow operator is linear, including at the root. -/
+def transferLinear (A : Securities N S) : (N → S → ℝ) →ₗ[ℝ] (N → ℝ) where
+  toFun := transfer A
+  map_add' y z := by
+    funext n
+    simp only [transfer, Pi.add_apply, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro s _
+    simp only [inherited]
+    cases A.predecessor n <;> simp <;> ring
+  map_smul' a y := by
+    funext n
+    simp only [transfer, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro s _
+    simp only [inherited]
+    cases A.predecessor n <;> simp <;> ring
+
+/-- **Proposition 16.8(a):** feasible wealth transfers form a linear subspace. -/
+def transferSpace (A : Securities N S) : Submodule ℝ (N → ℝ) :=
+  (tradingSpace A).map (transferLinear A)
+
+/-- The subspace construction has exactly Definition 16.7(a)'s portfolio interpretation. -/
+theorem mem_transferSpace (A : Securities N S) (x : N → ℝ) :
+    x ∈ transferSpace A ↔ ∃ y, Legitimate A y ∧ transfer A y = x := Iff.rfl
+
+/-- **Proposition 16.8(a)** in the book's explicit linear-combination form. -/
+theorem proposition_16_8a (A : Securities N S) {x z : N → ℝ}
+    (hx : x ∈ transferSpace A) (hz : z ∈ transferSpace A) (a b : ℝ) :
+    a • x + b • z ∈ transferSpace A :=
+  (transferSpace A).add_mem ((transferSpace A).smul_mem a hx)
+    ((transferSpace A).smul_mem b hz)
+
+/-- Definition 16.7(b): the only nonnegative attainable wealth transfer is zero. -/
+def NoArbitrage (M : Submodule ℝ (N → ℝ)) : Prop :=
+  ∀ x ∈ M, (∀ n, 0 ≤ x n) → x = 0
+
+variable [Fintype N]
+
+/-- The strictly positive state-price functionals annihilating the transfer space. -/
+def PricingVectors (M : Submodule ℝ (N → ℝ)) : Set (N → ℝ) :=
+  {π | (∀ n, 0 < π n) ∧ ∀ x ∈ M, π ⬝ᵥ x = 0}
+
+/-- A strictly positive pricing vector rules out every arbitrage opportunity. -/
+theorem noArbitrage_of_pricing {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) : NoArbitrage M := by
+  intro x hx hnonneg
+  have hz := hπ.2 x hx
+  funext n
+  have hterm : π n * x n = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => mul_nonneg (hπ.1 i).le (hnonneg i))).mp hz
+      n (Finset.mem_univ n)
+  exact (mul_eq_zero.mp hterm).resolve_left (hπ.1 n).ne'
+
+/-- Positive linear combinations of pricing vectors remain pricing vectors, Proposition 16.8(c). -/
+theorem pricing_cone {M : Submodule ℝ (N → ℝ)} {π ρ : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hρ : ρ ∈ PricingVectors M) {a b : ℝ}
+    (ha : 0 < a) (hb : 0 < b) : a • π + b • ρ ∈ PricingVectors M := by
+  refine ⟨fun n => add_pos (mul_pos ha (hπ.1 n)) (mul_pos hb (hρ.1 n)), ?_⟩
+  intro x hx
+  simp [add_dotProduct, smul_dotProduct, hπ.2 x hx, hρ.2 x hx]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Dates, information and contingencies
+
+Kreps I, §16.1, pp. 386–388. A finite information partition is represented by its
+indistinguishability equivalence relation. Contingencies retain their date tag, even
+when no new information arrives. Refinement defines a unique ancestor at any earlier date.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {Ω : Type*} {T : ℕ}
+
+/-- The three primitive information assumptions of §16.1. -/
+structure InformationStructure (Ω : Type*) (T : ℕ) where
+  information : Fin (T + 1) → Setoid Ω
+  initial : ∀ ω ν, (information 0).r ω ν
+  terminal : ∀ ω ν, (information (Fin.last T)).r ω ν ↔ ω = ν
+  refines : ∀ s t, s ≤ t → ∀ ω ν, (information t).r ω ν → (information s).r ω ν
+
+/-- A time-stamped contingency, as required by the convention on p. 388. -/
+abbrev Contingency (I : InformationStructure Ω T) :=
+  (t : Fin (T + 1)) × Quotient (I.information t)
+
+/-- The earlier contingency containing a given later contingency. -/
+def ancestor (I : InformationStructure Ω T) {s t : Fin (T + 1)} (hst : s ≤ t) :
+    Quotient (I.information t) → Quotient (I.information s) :=
+  Quotient.map id (fun ω ν h => I.refines s t hst ω ν h)
+
+/-- Passing to an earlier date sends a state's cell to the earlier cell of that same state. -/
+theorem ancestor_mk (I : InformationStructure Ω T) {s t : Fin (T + 1)} (hst : s ≤ t)
+    (ω : Ω) : ancestor I hst (Quotient.mk _ ω) = Quotient.mk _ ω := rfl
+
+/-- The ancestor operation composes, so agents never forget information. -/
+theorem ancestor_trans (I : InformationStructure Ω T) {r s t : Fin (T + 1)}
+    (hrs : r ≤ s) (hst : s ≤ t) (q : Quotient (I.information t)) :
+    ancestor I hrs (ancestor I hst q) = ancestor I (hrs.trans hst) q := by
+  induction q using Quotient.inductionOn
+  rfl
+
+/-- There is only one initial information cell. -/
+theorem initial_unique (I : InformationStructure Ω T)
+    (x y : Quotient (I.information 0)) : x = y := by
+  induction x using Quotient.inductionOn
+  induction y using Quotient.inductionOn
+  exact Quotient.sound (I.initial _ _)
+
+/-- Terminal contingencies distinguish precisely the states of nature. -/
+def terminalEquiv (I : InformationStructure Ω T) :
+    Quotient (I.information (Fin.last T)) ≃ Ω where
+  toFun := Quotient.lift id (fun ω ν h => (I.terminal ω ν).mp h)
+  invFun := Quotient.mk _
+  left_inv q := by induction q using Quotient.inductionOn; rfl
+  right_inv _ := rfl
+
+/-- Date tagging prevents an unchanged information cell from merging different dates. -/
+theorem contingency_dates_distinct (I : InformationStructure Ω T) {s t : Fin (T + 1)}
+    (h : s ≠ t) (x : Quotient (I.information s)) (y : Quotient (I.information t)) :
+    (⟨s, x⟩ : Contingency I) ≠ ⟨t, y⟩ := fun he => h (congrArg Sigma.fst he)
+
+/-- The containing cell at an earlier date is unique; the formulation does not choose
+representative states as extra economic data. -/
+theorem ancestor_unique (I : InformationStructure Ω T) {s t : Fin (T + 1)}
+    (hst : s ≤ t) (q : Quotient (I.information t)) :
+    ∃! c : Quotient (I.information s),
+      ∀ ω, Quotient.mk (I.information t) ω = q → Quotient.mk (I.information s) ω = c := by
+  refine ⟨ancestor I hst q, ?_, ?_⟩
+  · intro ω hω
+    rw [← hω]
+    rfl
+  · intro c hc
+    induction q using Quotient.inductionOn with
+    | _ ω => exact (hc ω rfl).symm
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# No arbitrage and strictly positive state prices
+
+Kreps I, Proposition 16.8(b), pp. 406–407. The proof separates the entire transfer
+subspace from the compact simplex, so the resulting vector is strictly positive.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N : Type*} [Fintype N]
+
+/-- The nonnegative unit simplex used in the no-arbitrage separation argument. -/
+def unitSimplex : Set (N → ℝ) := {x | (∀ n, 0 ≤ x n) ∧ ∑ n, x n = 1}
+
+/-- The simplex is convex. -/
+theorem unitSimplex_convex : Convex ℝ (unitSimplex (N := N)) := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨fun n => add_nonneg (mul_nonneg ha (hx.1 n)) (mul_nonneg hb (hy.1 n)), ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
+    ← Finset.mul_sum, hx.2, hy.2, mul_one, hab]
+
+/-- The simplex is compact in the ordinary finite-dimensional topology. -/
+theorem unitSimplex_compact : IsCompact (unitSimplex (N := N)) := by
+  have hc : IsClosed (unitSimplex (N := N)) := by
+    have h1 : IsClosed {x : N → ℝ | ∀ n, 0 ≤ x n} := by
+      simp only [Set.ofPred_forall]
+      exact isClosed_iInter fun n => isClosed_le continuous_const (continuous_apply n)
+    exact h1.inter
+      (isClosed_eq (continuous_finsetSum Finset.univ fun n _ => continuous_apply n)
+        continuous_const)
+  apply IsCompact.of_isClosed_subset (isCompact_Icc : IsCompact (Set.Icc (0 : N → ℝ) 1)) hc
+  intro x hx
+  refine ⟨hx.1, fun n => ?_⟩
+  have := Finset.single_le_sum (fun i (_ : i ∈ Finset.univ) => hx.1 i) (Finset.mem_univ n)
+  simpa [hx.2] using this
+
+/-- The coordinate unit vectors belong to the simplex. -/
+theorem single_mem_unitSimplex [DecidableEq N] (n : N) : Pi.single n (1 : ℝ) ∈ unitSimplex := by
+  classical
+  refine ⟨fun m => ?_, by simp⟩
+  simp only [Pi.single_apply]
+  split_ifs <;> norm_num
+
+/-- A real linear functional on a finite coordinate space is a dot product. -/
+theorem linear_eq_dot [DecidableEq N] (f : (N → ℝ) →ₗ[ℝ] ℝ) (x : N → ℝ) :
+    f x = (fun n => f (Pi.single n 1)) ⬝ᵥ x := by
+  classical
+  have he : x = ∑ n, x n • Pi.single n (1 : ℝ) := by
+    funext m
+    simp [Finset.sum_apply, Pi.single_apply]
+  conv_lhs => rw [he]
+  simp only [map_sum, map_smul, smul_eq_mul, dotProduct]
+  exact Finset.sum_congr rfl fun n _ => mul_comm _ _
+
+/-- **Proposition 16.8(b), separation direction:** absence of arbitrage produces
+strictly positive state prices, for every finite transfer subspace. -/
+theorem pricing_exists_of_noArbitrage (M : Submodule ℝ (N → ℝ)) (h : NoArbitrage M) :
+    (PricingVectors M).Nonempty := by
+  classical
+  have hd : Disjoint (M : Set (N → ℝ)) unitSimplex := by
+    rw [Set.disjoint_left]
+    intro x hx hs
+    have he := h x hx hs.1
+    have := hs.2
+    simp [he] at this
+  obtain ⟨f, a, b, hM, hab, hs⟩ := geometric_hahn_banach_closed_compact M.convex
+    M.closed_of_finiteDimensional unitSimplex_convex unitSimplex_compact hd
+  have ha : 0 < a := by simpa using hM 0 M.zero_mem
+  have hf : ∀ x ∈ M, f x = 0 := by
+    intro x hx
+    by_contra hn
+    have he : f (((a + 1) / f x) • x) = a + 1 := by
+      rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hn]
+    have hb := hM (((a + 1) / f x) • x) (M.smul_mem _ hx)
+    linarith
+  refine ⟨fun n => f (Pi.single n 1), fun n => ?_, fun x hx => ?_⟩
+  · exact ha.trans (hab.trans (hs _ (single_mem_unitSimplex n)))
+  · exact (linear_eq_dot f.toLinearMap x).symm.trans (hf x hx)
+
+/-- **Proposition 16.8(b), financial equivalence:** no arbitrage if and only if
+there is a strictly positive functional that annihilates all attainable transfers. -/
+theorem proposition_16_8b_noArbitrage (M : Submodule ℝ (N → ℝ)) :
+    NoArbitrage M ↔ (PricingVectors M).Nonempty :=
+  ⟨pricing_exists_of_noArbitrage M, fun ⟨_, hπ⟩ => noArbitrage_of_pricing hπ⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Complete markets and the consolidated budget
+
+Kreps I, Proposition 16.8(c), Proposition 16.9(a), and Lemma 16.10, pp. 406–411.
+Completeness is the book's dimension condition, not an assumption of budget equivalence.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+open Module
+
+variable {N : Type*} [Fintype N]
+
+/-- The state-price valuation as a linear functional. -/
+def dotLinear (π : N → ℝ) : (N → ℝ) →ₗ[ℝ] ℝ where
+  toFun := fun x => π ⬝ᵥ x
+  map_add' := dotProduct_add π
+  map_smul' a x := by simp [dotProduct_smul]
+
+/-- A nonzero coordinate makes the state-price functional surjective. -/
+theorem dotLinear_surjective {π : N → ℝ} (n : N) (hn : π n ≠ 0) :
+    Function.Surjective (dotLinear π) := by
+  classical
+  intro a
+  refine ⟨Pi.single n (a / π n), ?_⟩
+  simp [dotLinear, dotProduct_single, mul_div_cancel₀ _ hn]
+
+/-- The hyperplane orthogonal to a nonzero state-price vector has codimension one. -/
+theorem pricing_kernel_dimension {π : N → ℝ} (n : N) (hn : π n ≠ 0) :
+    finrank ℝ (LinearMap.ker (dotLinear π)) + 1 = Fintype.card N := by
+  have h := (dotLinear π).finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr (dotLinear_surjective n hn), finrank_top,
+    Module.finrank_self, Module.finrank_pi] at h
+  omega
+
+/-- **Proposition 16.8(c), complete case:** with dimension `N-1`, a transfer is
+attainable precisely when its value is zero at any strictly positive state-price vector. -/
+theorem complete_mem_iff [Nonempty N] {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hd : finrank ℝ M = Fintype.card N - 1) (x : N → ℝ) :
+    x ∈ M ↔ π ⬝ᵥ x = 0 := by
+  obtain ⟨n⟩ := ‹Nonempty N›
+  have he : M = LinearMap.ker (dotLinear π) := by
+    apply Submodule.eq_of_le_of_finrank_eq (fun y hy => hπ.2 y hy)
+    have hk := pricing_kernel_dimension n (hπ.1 n).ne'
+    omega
+  rw [he]
+  rfl
+
+/-- **Proposition 16.9(a):** contingency-by-contingency financing is equivalent
+to the single state-price budget under the primitive dimension condition. Here `c n`
+is the spot-market value of net consumption in contingency `n`. -/
+theorem proposition_16_9a [Nonempty N] {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hd : finrank ℝ M = Fintype.card N - 1) (c : N → ℝ) :
+    (∃ m ∈ M, ∀ n, c n ≤ m n) ↔ π ⬝ᵥ c ≤ 0 := by
+  classical
+  constructor
+  · rintro ⟨m, hm, hc⟩
+    calc
+      π ⬝ᵥ c ≤ π ⬝ᵥ m :=
+        Finset.sum_le_sum fun n _ => mul_le_mul_of_nonneg_left (hc n) (hπ.1 n).le
+      _ = 0 := hπ.2 m hm
+  · intro hc
+    obtain ⟨n⟩ := ‹Nonempty N›
+    let a := -(π ⬝ᵥ c) / π n
+    have ha : 0 ≤ a := div_nonneg (neg_nonneg.mpr hc) (hπ.1 n).le
+    refine ⟨c + Pi.single n a, (complete_mem_iff hπ hd _).mpr ?_, fun j => ?_⟩
+    · simp only [dotProduct_add, dotProduct_single]
+      dsimp [a]
+      rw [mul_div_cancel₀ _ (hπ.1 n).ne']
+      ring
+    · simp only [Pi.add_apply, Pi.single_apply]
+      split_ifs <;> linarith
+
+/-- A unit transfer from the root to another contingency, with its uniquely priced cost. -/
+noncomputable def arrowTransfer [DecidableEq N] (π : N → ℝ) (root n : N) : N → ℝ :=
+  Pi.single n 1 - (π n / π root) • Pi.single root 1
+
+omit [Fintype N] in
+/-- The root cost in Lemma 16.10 is strictly negative. -/
+theorem arrowTransfer_root [DecidableEq N] {π : N → ℝ} (hπ : ∀ n, 0 < π n)
+    {root n : N} (hn : n ≠ root) : arrowTransfer π root n root < 0 := by
+  simp [arrowTransfer, Ne.symm hn, div_pos (hπ n) (hπ root)]
+
+/-- **Lemma 16.10, necessity:** completeness supplies every required root-to-node claim. -/
+theorem lemma_16_10_necessary [DecidableEq N] {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hd : finrank ℝ M = Fintype.card N - 1)
+    (root n : N) : arrowTransfer π root n ∈ M := by
+  let : Nonempty N := ⟨root⟩
+  apply (complete_mem_iff hπ hd _).mpr
+  simp [arrowTransfer, dotProduct_sub, dotProduct_smul, dotProduct_single,
+    div_mul_cancel₀ _ (hπ.1 root).ne']
+
+/-- Every zero-value transfer is a linear combination of root-to-node claims. -/
+theorem arrowTransfer_spans [DecidableEq N] {π : N → ℝ} {root : N}
+    {x : N → ℝ} (hx : π ⬝ᵥ x = 0) :
+    ∑ n, x n • arrowTransfer π root n = x := by
+  have hs : ∑ n, x n * (π n / π root) = 0 := by
+    calc
+      ∑ n, x n * (π n / π root) = (π ⬝ᵥ x) / π root := by
+        simp only [dotProduct, Finset.sum_div]
+        apply Finset.sum_congr rfl
+        intro n _
+        ring
+      _ = 0 := by rw [hx, zero_div]
+  funext j
+  simp only [arrowTransfer, Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
+    mul_sub, Finset.sum_sub_distrib]
+  have h1 : ∑ n, x n * (Pi.single n (1 : ℝ) : N → ℝ) j = x j := by
+    simp [Pi.single_apply]
+  rw [h1]
+  have h2 : ∑ n, x n * (π n / π root * (Pi.single root (1 : ℝ) : N → ℝ) j) = 0 := by
+    simp_rw [← mul_assoc]
+    rw [← Finset.sum_mul, hs, zero_mul]
+  rw [h2, sub_zero]
+
+/-- **Lemma 16.10, sufficiency:** all root-to-node claims force the transfer space
+to be the state-price hyperplane; the root claim is automatically zero. -/
+theorem lemma_16_10_sufficient [DecidableEq N] {M : Submodule ℝ (N → ℝ)} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (root : N)
+    (hclaim : ∀ n, n ≠ root → arrowTransfer π root n ∈ M) :
+    finrank ℝ M = Fintype.card N - 1 := by
+  have he : M = LinearMap.ker (dotLinear π) := by
+    apply le_antisymm (fun x hx => hπ.2 x hx)
+    intro x hx
+    have hx' : π ⬝ᵥ x = 0 := hx
+    rw [← arrowTransfer_spans (root := root) hx']
+    apply M.sum_mem
+    intro n _
+    apply M.smul_mem
+    by_cases hn : n = root
+    · subst n
+      simp [arrowTransfer, div_self (hπ.1 root).ne']
+    · exact hclaim n hn
+  have hk := pricing_kernel_dimension root (hπ.1 root).ne'
+  rw [he]
+  omega
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The dimension and separating power of strictly positive state prices
+
+Kreps I, Proposition 16.8(c), pp.407–408. The dimension of a cone means the dimension
+of its linear span. A positive pricing vector allows any annihilating functional to be
+shifted into the positive cone, proving that the positive part spans the whole annihilator.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+open Module
+
+variable {N : Type*} [Fintype N]
+
+/-- The dot-product annihilator of a transfer subspace. -/
+def dotAnnihilator (M : Submodule ℝ (N → ℝ)) : Submodule ℝ (N → ℝ) where
+  carrier := {ρ | ∀ x ∈ M, ρ ⬝ᵥ x = 0}
+  zero_mem' := by simp
+  add_mem' := by intro ρ σ hρ hσ x hx; simp [add_dotProduct, hρ x hx, hσ x hx]
+  smul_mem' := by intro a ρ hρ x hx; simp [smul_dotProduct, hρ x hx]
+
+/-- Any annihilating vector can be shifted into the strictly positive pricing cone. -/
+theorem pricing_shift {M : Submodule ℝ (N → ℝ)} {π ρ : N → ℝ}
+    (hπ : π ∈ PricingVectors M) (hρ : ρ ∈ dotAnnihilator M) :
+    ∃ a : ℝ, a • π + ρ ∈ PricingVectors M := by
+  let a := 1 + ∑ n, |ρ n / π n|
+  refine ⟨a, fun n => ?_, fun x hx => ?_⟩
+  · have hb : |ρ n / π n| ≤ ∑ j, |ρ j / π j| :=
+      Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) => abs_nonneg (ρ j / π j))
+        (Finset.mem_univ n)
+    have hr : -ρ n / π n < a := by
+      have hh := neg_le_abs (ρ n / π n)
+      rw [← neg_div] at hh
+      dsimp [a]
+      linarith
+    have := (div_lt_iff₀ (hπ.1 n)).mp hr
+    change 0 < a * π n + ρ n
+    linarith
+  · simp [add_dotProduct, smul_dotProduct, hπ.2 x hx, hρ x hx]
+
+/-- The strictly positive state prices span the full annihilator. -/
+theorem pricing_span_eq {M : Submodule ℝ (N → ℝ)}
+    (hne : (PricingVectors M).Nonempty) :
+    Submodule.span ℝ (PricingVectors M) = dotAnnihilator M := by
+  obtain ⟨π, hπ⟩ := hne
+  apply le_antisymm
+  · exact Submodule.span_le.mpr fun ρ hρ => hρ.2
+  · intro ρ hρ
+    obtain ⟨a, ha⟩ := pricing_shift hπ hρ
+    have hs := (Submodule.span ℝ (PricingVectors M)).sub_mem (Submodule.subset_span ha)
+      ((Submodule.span ℝ (PricingVectors M)).smul_mem a (Submodule.subset_span hπ))
+    simpa using hs
+
+/-- Coordinate dot-product annihilators agree linearly with Mathlib's dual annihilator. -/
+noncomputable def dotAnnihilatorEquiv (M : Submodule ℝ (N → ℝ)) :
+    dotAnnihilator M ≃ₗ[ℝ] M.dualAnnihilator := by
+  classical
+  exact
+    { toFun := fun ρ => ⟨dotLinear ρ, (M.mem_dualAnnihilator _).mpr ρ.property⟩
+      invFun := fun f => ⟨fun n => f.val (Pi.single n 1), by
+        intro x hx
+        exact (linear_eq_dot f.val x).symm.trans
+          ((M.mem_dualAnnihilator _).mp f.property x hx)⟩
+      left_inv := by
+        intro ρ
+        apply Subtype.ext
+        funext n
+        simp [dotLinear, dotProduct_single]
+      right_inv := by
+        intro f
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro x
+        exact (linear_eq_dot f.val x).symm
+      map_add' := by
+        intro ρ σ
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro x
+        exact add_dotProduct _ _ _
+      map_smul' := by
+        intro a ρ
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro x
+        exact smul_dotProduct _ _ _ }
+
+/-- **Proposition 16.8(c), dimension:** the positive cone has dimension `N−dim M`. -/
+theorem proposition_16_8c_dimension {M : Submodule ℝ (N → ℝ)}
+    (hne : (PricingVectors M).Nonempty) :
+    finrank ℝ (Submodule.span ℝ (PricingVectors M)) = Fintype.card N - finrank ℝ M := by
+  rw [pricing_span_eq hne, (dotAnnihilatorEquiv M).finrank_eq]
+  have h := Subspace.finrank_add_finrank_dualAnnihilator_eq M
+  rw [Module.finrank_pi] at h
+  omega
+
+/-- **Proposition 16.8(c), transfer characterization:** positive pricing vectors alone
+separate every unattainable wealth transfer, not only those of positive value. -/
+theorem proposition_16_8c_membership {M : Submodule ℝ (N → ℝ)}
+    (hne : (PricingVectors M).Nonempty) (x : N → ℝ) :
+    x ∈ M ↔ ∀ π ∈ PricingVectors M, π ⬝ᵥ x = 0 := by
+  classical
+  constructor
+  · intro hx π hπ
+    exact hπ.2 x hx
+  · intro hx
+    apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff M x).mp
+    intro f hf
+    let ρ : N → ℝ := fun n => f (Pi.single n 1)
+    have hρ : ρ ∈ dotAnnihilator M := by
+      intro y hy
+      exact (linear_eq_dot f y).symm.trans ((M.mem_dualAnnihilator f).mp hf y hy)
+    obtain ⟨π, hπ⟩ := hne
+    obtain ⟨a, ha⟩ := pricing_shift hπ hρ
+    have hax := hx _ ha
+    have hpx := hx _ hπ
+    rw [add_dotProduct, smul_dotProduct, hpx, smul_zero, zero_add] at hax
+    exact (linear_eq_dot f x).trans hax
+
+/-- Under viability, a one-dimensional pricing cone is equivalent to complete markets. -/
+theorem pricing_dimension_one_iff {M : Submodule ℝ (N → ℝ)}
+    (hne : (PricingVectors M).Nonempty) (hN : 0 < Fintype.card N) :
+    finrank ℝ (Submodule.span ℝ (PricingVectors M)) = 1 ↔
+      finrank ℝ M = Fintype.card N - 1 := by
+  rw [proposition_16_8c_dimension hne]
+  have hbound : finrank ℝ M ≤ Fintype.card N := by
+    simpa using Submodule.finrank_le M
+  omega
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Incomplete markets conducted all at once
+
+Kreps I, Definition 16.14 and Proposition 16.15, pp. 422–423; Problem 16.13.
+Net trades lie in a fixed subspace. Prices are a linear functional on that subspace.
+The welfare proof uses only constrained local insatiability and nonnegative prices.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N H : Type*} [Fintype N]
+
+/-- Net trades feasible given an endowment and the subspace of tradable commodities. -/
+def netTradeSet (M : Submodule ℝ (N → ℝ)) (e : N → ℝ) : Set M :=
+  {z | ∀ n, 0 ≤ e n + (z : N → ℝ) n}
+
+/-- Definition 16.14(c): local insatiability relative to the feasible subspace. -/
+def ConstrainedLNS {M : Submodule ℝ (N → ℝ)} (X : Set M) (u : M → ℝ) : Prop :=
+  ∀ x ∈ X, ∀ ε > 0, ∃ z ∈ X, dist z x < ε ∧ u x < u z
+
+/-- Using a strict radius or a weak radius gives the same constrained local insatiability. -/
+theorem constrainedLNS_iff_le {M : Submodule ℝ (N → ℝ)} (X : Set M) (u : M → ℝ) :
+    ConstrainedLNS X u ↔ ∀ x ∈ X, ∀ ε > 0, ∃ z ∈ X, dist z x ≤ ε ∧ u x < u z := by
+  constructor
+  · intro h x hx ε hε
+    obtain ⟨z, hz, hd, hu⟩ := h x hx ε hε
+    exact ⟨z, hz, hd.le, hu⟩
+  · intro h x hx ε hε
+    obtain ⟨z, hz, hd, hu⟩ := h x hx (ε / 2) (half_pos hε)
+    exact ⟨z, hz, hd.trans_lt (by linarith), hu⟩
+
+/-- Definition 16.14(b): a nonnegative linear price on the tradable subspace. -/
+def NonnegativePrice {M : Submodule ℝ (N → ℝ)} (p : M →ₗ[ℝ] ℝ) : Prop :=
+  ∀ m : M, (∀ n, 0 ≤ (m : N → ℝ) n) → 0 ≤ p m
+
+variable [Fintype H]
+
+variable (M : Submodule ℝ (N → ℝ)) (e : H → N → ℝ)
+    (u : H → M → ℝ) (p : M →ₗ[ℝ] ℝ) (z : H → M)
+
+/-- Definition 16.14(a), with utilities evaluated on net trades in the subspace. -/
+structure ConstrainedEquilibrium : Prop where
+  feasible : ∀ h, z h ∈ netTradeSet M (e h)
+  budget : ∀ h, p (z h) ≤ 0
+  optimal : ∀ h x, x ∈ netTradeSet M (e h) → p x ≤ 0 → u h x ≤ u h (z h)
+  clearing : ∀ n, (∑ h, ((z h : M) : N → ℝ) n) ≤ 0
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N H : Type*} [Fintype N] [Fintype H]
+
+/-- At an optimum, every feasible weak improvement has nonnegative cost.
+A strictly negative cost would leave room for a nearby strict improvement. -/
+theorem weak_improvement_nonnegative {M : Submodule ℝ (N → ℝ)} {X : Set M}
+    {u : M → ℝ} {p : M →ₗ[ℝ] ℝ} {z : M}
+    (hl : ConstrainedLNS X u) (ho : ∀ x ∈ X, p x ≤ 0 → u x ≤ u z)
+    {x : M} (hx : x ∈ X) (hu : u z ≤ u x) : 0 ≤ p x := by
+  by_contra hn
+  have hn' : p x < 0 := lt_of_not_ge hn
+  have hopen : IsOpen {v : M | p v < 0} :=
+    isOpen_lt p.continuous_of_finiteDimensional continuous_const
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen x hn'
+  obtain ⟨v, hv, hdist, huv⟩ := hl x hx ε hε
+  have hpv : p v < 0 := hball hdist
+  exact (not_lt_of_ge (ho v hv hpv.le)) (hu.trans_lt huv)
+
+/-- **Proposition 16.15** and **Problem 16.13:** no feasible collection of constrained
+net trades Pareto dominates an equilibrium. The subspace need not contain every good. -/
+theorem proposition_16_15 {M : Submodule ℝ (N → ℝ)} {e : H → N → ℝ}
+    {u : H → M → ℝ} {p : M →ₗ[ℝ] ℝ} {z : H → M}
+    (he : ConstrainedEquilibrium M e u p z) (hp : NonnegativePrice p)
+    (hl : ∀ h, ConstrainedLNS (netTradeSet M (e h)) (u h))
+    {w : H → M} (hw : ∀ h, w h ∈ netTradeSet M (e h))
+    (hc : ∀ n, (∑ h, ((w h : M) : N → ℝ) n) ≤ 0) :
+    ¬ ((∀ h, u h (z h) ≤ u h (w h)) ∧ ∃ h, u h (z h) < u h (w h)) := by
+  rintro ⟨hweak, j, hstrict⟩
+  have hn : ∀ h, 0 ≤ p (w h) := fun h =>
+    weak_improvement_nonnegative (hl h) (he.optimal h) (hw h) (hweak h)
+  have hj : 0 < p (w j) := by
+    by_contra h
+    exact (not_lt_of_ge (he.optimal j (w j) (hw j) (le_of_not_gt h))) hstrict
+  have hs : 0 < ∑ h, p (w h) :=
+    Finset.sum_pos' (fun h _ => hn h) ⟨j, Finset.mem_univ j, hj⟩
+  have hm : ∀ n, 0 ≤ ((-(∑ h, w h) : M) : N → ℝ) n := by
+    intro n
+    simpa using neg_nonneg.mpr (hc n)
+  have hprice := hp (-(∑ h, w h)) hm
+  simp only [map_neg, map_sum] at hprice
+  linarith
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Dynamic exchange economies and equilibrium
+
+Kreps I, Definition 16.6, pp. 404–405, and Proposition 16.8(b), pp. 406–407.
+The model retains each consumer's trading plan and every contingency budget.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+open Module
+
+variable {N S K H : Type*} [Fintype S] [Fintype K]
+
+/-- A nonnegative contingent consumption bundle. -/
+def NonnegativeBundle (x : N → K → ℝ) : Prop := ∀ n k, 0 ≤ x n k
+
+/-- Assumption 16.1': utility can improve by changing consumption only at contingency `n`. -/
+def ContingencyInsatiable (u : (N → K → ℝ) → ℝ) (n : N) : Prop :=
+  ∀ x, NonnegativeBundle x → ∃ z, NonnegativeBundle z ∧
+    (∀ m, m ≠ n → z m = x m) ∧ u x < u z
+
+/-- Definition 16.6(e–f): legitimate holdings and the exact local budget inequalities. -/
+def FeasiblePlan (A : Securities N S) (r : N → K → ℝ) (e x : N → K → ℝ)
+    (y : N → S → ℝ) : Prop :=
+  Legitimate A y ∧ NonnegativeBundle x ∧
+    ∀ n, r n ⬝ᵥ x n ≤ r n ⬝ᵥ e n + transfer A y n
+
+variable [Fintype H]
+
+variable (A : Securities N S) (u : H → (N → K → ℝ) → ℝ)
+    (e : H → N → K → ℝ) (r : N → K → ℝ)
+    (x : H → N → K → ℝ) (y : H → N → S → ℝ)
+
+/-- Definition 16.6: equilibrium of plans, spot/security prices, and price expectations. -/
+structure EPPPE : Prop where
+  spot_nonnegative : ∀ n k, 0 ≤ r n k
+  feasible : ∀ h, FeasiblePlan A r (e h) (x h) (y h)
+  optimal : ∀ h z v, FeasiblePlan A r (e h) z v → u h z ≤ u h (x h)
+  goods_clearing : ∀ n k, (∑ h, x h n k) ≤ ∑ h, e h n k
+  securities_clearing : ∀ n s, ∑ h, y h n s = 0
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+open Module
+
+variable {N S K H : Type*} [Fintype S] [Fintype K] [Fintype H]
+
+/-- **Proposition 16.8(b), equilibrium direction:** an arbitrage could finance a strict
+improvement at a node where some consumer is globally insatiable, contradicting optimality. -/
+theorem epppe_noArbitrage {A : Securities N S} {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {r : N → K → ℝ} {y : H → N → S → ℝ}
+    (he : EPPPE A u e r x y) (hi : ∀ n, ∃ h, ContingencyInsatiable (u h) n) :
+    NoArbitrage (transferSpace A) := by
+  classical
+  intro ξ hξ hnonneg
+  by_contra hn
+  have hex : ∃ n, 0 < ξ n := by
+    by_contra h
+    push Not at h
+    exact hn (funext fun n => le_antisymm (h n) (hnonneg n))
+  obtain ⟨n, hnpos⟩ := hex
+  obtain ⟨h, hh⟩ := hi n
+  obtain ⟨z, hz, hsame, hbetter⟩ := hh (x h) (he.feasible h).2.1
+  obtain ⟨v, hv, hvξ⟩ := (mem_transferSpace A ξ).mp hξ
+  let a := max (r n ⬝ᵥ z n - r n ⬝ᵥ x h n) 0 / ξ n
+  have ha : 0 ≤ a := div_nonneg (le_max_right _ _) hnpos.le
+  have hgain : r n ⬝ᵥ z n - r n ⬝ᵥ x h n ≤ a * ξ n := by
+    dsimp [a]
+    rw [div_mul_cancel₀ _ hnpos.ne']
+    exact le_max_left _ _
+  have htrans : ∀ m, transfer A (y h + a • v) m = transfer A (y h) m + a * ξ m := by
+    intro m
+    have hl := congrFun ((transferLinear A).map_add (y h) (a • v)) m
+    simpa only [map_smul, transferLinear, LinearMap.coe_mk, AddHom.coe_mk,
+      Pi.add_apply, Pi.smul_apply, smul_eq_mul, hvξ] using hl
+  have hf : FeasiblePlan A r (e h) z (y h + a • v) := by
+    refine ⟨legitimate_add A (he.feasible h).1 (legitimate_smul A a hv), hz, fun m => ?_⟩
+    rw [htrans]
+    have hb := (he.feasible h).2.2 m
+    by_cases hm : m = n
+    · subst m
+      linarith
+    · rw [hsame m hm]
+      linarith [mul_nonneg ha (hnonneg m)]
+  exact (not_lt_of_ge (he.optimal h z (y h + a • v) hf)) hbetter
+
+variable [Fintype N]
+
+/-- Under completeness, every consumer's budget is precisely the consolidated budget. -/
+theorem feasiblePlan_iff_consolidated [Nonempty N] {A : Securities N S}
+    {π : N → ℝ} (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (e x : N → K → ℝ) :
+    (∃ y, FeasiblePlan A r e x y) ↔
+      NonnegativeBundle x ∧ π ⬝ᵥ (fun n => r n ⬝ᵥ (x n - e n)) ≤ 0 := by
+  constructor
+  · rintro ⟨y, hy, hx, hb⟩
+    refine ⟨hx, (proposition_16_9a hπ hd _).mp ?_⟩
+    refine ⟨transfer A y, (mem_transferSpace A _).mpr ⟨y, hy, rfl⟩, fun n => ?_⟩
+    rw [dotProduct_sub]
+    linarith [hb n]
+  · rintro ⟨hx, hb⟩
+    obtain ⟨m, hm, hbound⟩ := (proposition_16_9a hπ hd _).mpr hb
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace A m).mp hm
+    refine ⟨y, hy, hx, fun n => ?_⟩
+    have := hbound n
+    rw [dotProduct_sub] at this
+    linarith
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Viability and the one-consumer supporting economy
+
+Kreps I, Definition 16.7(c) and Proposition 16.8(b), pp. 406–407.
+The witness has one consumer, one good at each contingency, endowment one,
+spot price one, and strictly positive linear utility. No equilibrium is assumed.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*} [Fintype N] [Fintype S]
+
+/-- Local insatiability on the nonnegative contingent-consumption domain. -/
+def BundleLNS {K : Type*} [Fintype K] (u : (N → K → ℝ) → ℝ) : Prop :=
+  ∀ x, NonnegativeBundle x → ∀ ε > 0, ∃ z, NonnegativeBundle z ∧
+    dist z x < ε ∧ u x < u z
+
+/-- The strict-radius convention is equivalent to the book's weak-radius convention. -/
+theorem bundleLNS_iff_le {K : Type*} [Fintype K] (u : (N → K → ℝ) → ℝ) :
+    BundleLNS u ↔ ∀ x, NonnegativeBundle x → ∀ ε > 0, ∃ z, NonnegativeBundle z ∧
+      dist z x ≤ ε ∧ u x < u z := by
+  constructor
+  · intro h x hx ε hε
+    obtain ⟨z, hz, hd, hu⟩ := h x hx ε hε
+    exact ⟨z, hz, hd.le, hu⟩
+  · intro h x hx ε hε
+    obtain ⟨z, hz, hd, hu⟩ := h x hx (ε / 2) (half_pos hε)
+    exact ⟨z, hz, hd.trans_lt (by linarith), hu⟩
+
+/-- Assumption 16.1' (p.399), retained throughout financial-securities §16.4. -/
+def RegularConsumers {H K : Type*} [Fintype K]
+    (u : H → (N → K → ℝ) → ℝ) : Prop :=
+  (∀ h, ContinuousOn (u h) {x | NonnegativeBundle x} ∧
+    MonotoneOn (u h) {x | NonnegativeBundle x} ∧ BundleLNS (u h)) ∧
+  ∀ n, ∃ h, ContingencyInsatiable (u h) n
+
+/-- Definition 16.7(c): the securities occur in some full pure-exchange equilibrium. -/
+def Viable (A : Securities N S) : Prop :=
+  ∃ (H K : ℕ), 0 < H ∧ 0 < K ∧
+    ∃ (u : Fin H → (N → Fin K → ℝ) → ℝ) (e : Fin H → N → Fin K → ℝ)
+      (r : N → Fin K → ℝ) (x : Fin H → N → Fin K → ℝ) (y : Fin H → N → S → ℝ),
+      (∀ h, NonnegativeBundle (e h)) ∧ RegularConsumers u ∧ EPPPE A u e r x y
+
+/-- The linear utility of the supporting one-good economy. -/
+def pricingUtility (π : N → ℝ) (x : N → Fin 1 → ℝ) : ℝ :=
+  ∑ n, π n * x n 0
+
+/-- The supporting utility is continuous on the whole coordinate space. -/
+theorem pricingUtility_continuous (π : N → ℝ) : Continuous (pricingUtility π) := by
+  unfold pricingUtility
+  exact continuous_finsetSum _ fun n _ =>
+    continuous_const.mul ((continuous_apply 0).comp (continuous_apply n))
+
+/-- Positive linear utility is nondecreasing. -/
+theorem pricingUtility_monotone {π : N → ℝ} (hπ : ∀ n, 0 < π n) :
+    Monotone (pricingUtility π) := by
+  intro x z hxz
+  exact Finset.sum_le_sum fun n _ => mul_le_mul_of_nonneg_left (hxz n 0) (hπ n).le
+
+/-- Adding the same small amount in every contingency strictly improves utility. -/
+theorem pricingUtility_lns [Nonempty N] {π : N → ℝ} (hπ : ∀ n, 0 < π n) :
+    BundleLNS (pricingUtility π) := by
+  intro x hx ε hε
+  let z : N → Fin 1 → ℝ := fun n k => x n k + ε / 2
+  refine ⟨z, fun n k => add_nonneg (hx n k) (by linarith), ?_, ?_⟩
+  · apply (dist_pi_lt_iff hε).mpr
+    intro n
+    apply (dist_pi_lt_iff hε).mpr
+    intro k
+    simp only [z, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+    linarith
+  · unfold pricingUtility
+    apply Finset.sum_lt_sum_of_nonempty
+    · exact Finset.univ_nonempty
+    · intro n _
+      exact mul_lt_mul_of_pos_left (by dsimp [z]; linarith) (hπ n)
+
+/-- The supporting consumer is globally insatiable separately in each contingency. -/
+theorem pricingUtility_contingency {π : N → ℝ} (hπ : ∀ n, 0 < π n) (n : N) :
+    ContingencyInsatiable (pricingUtility π) n := by
+  classical
+  intro x hx
+  let z : N → Fin 1 → ℝ := fun m k => x m k + if m = n then 1 else 0
+  refine ⟨z, fun m k => ?_, fun m hm => ?_, ?_⟩
+  · dsimp [z]
+    split_ifs <;> linarith [hx m k]
+  · funext k
+    simp [z, hm]
+  · have he : pricingUtility π z = pricingUtility π x + π n := by
+      simp [pricingUtility, z, mul_add, Finset.sum_add_distrib]
+    rw [he]
+    linarith [hπ n]
+
+/-- **Proposition 16.8(b), supporting economy:** positive state prices construct an
+actual equilibrium satisfying all the consumer assumptions in the book. -/
+theorem viable_of_pricing [Nonempty N] {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) : Viable A := by
+  refine ⟨1, 1, by decide, by decide, (fun _ => pricingUtility π), (fun _ _ _ => 1),
+    (fun _ _ => 1), (fun _ _ _ => 1), (fun _ => 0), ?_, ?_, ?_⟩
+  · intro _ _ _
+    norm_num
+  · refine ⟨fun _ => ⟨(pricingUtility_continuous π).continuousOn,
+        (pricingUtility_monotone hπ.1).monotoneOn _, pricingUtility_lns hπ.1⟩,
+      fun n => ⟨0, pricingUtility_contingency hπ.1 n⟩⟩
+  · refine ⟨fun _ _ => by norm_num, fun _ => ?_, fun _ z v hv => ?_,
+      fun _ _ => le_rfl, fun _ _ => by simp⟩
+    · refine ⟨legitimate_zero A, fun _ _ => by norm_num, fun n => ?_⟩
+      have hz := congrFun (transferLinear A).map_zero n
+      change transfer A 0 n = 0 at hz
+      rw [hz, add_zero]
+    · have hval : π ⬝ᵥ transfer A v = 0 :=
+        hπ.2 _ ((mem_transferSpace A _).mpr ⟨v, hv.1, rfl⟩)
+      have hb : ∀ n, z n 0 ≤ 1 + transfer A v n := by
+        intro n
+        simpa [dotProduct, Fin.sum_univ_one] using hv.2.2 n
+      calc
+        pricingUtility π z ≤ ∑ n, π n * (1 + transfer A v n) :=
+          Finset.sum_le_sum fun n _ => mul_le_mul_of_nonneg_left (hb n) (hπ.1 n).le
+        _ = pricingUtility π (fun _ _ => 1) := by
+          simp only [mul_add, mul_one, Finset.sum_add_distrib, pricingUtility]
+          change (∑ n, π n) + π ⬝ᵥ transfer A v = ∑ n, π n
+          rw [hval, add_zero]
+
+/-- Viability rules out arbitrage through the full equilibrium definition. -/
+theorem noArbitrage_of_viable {A : Securities N S} (h : Viable A) :
+    NoArbitrage (transferSpace A) := by
+  obtain ⟨H, K, _, _, u, e, r, x, y, _, hu, he⟩ := h
+  exact epppe_noArbitrage he hu.2
+
+/-- **Proposition 16.8(b):** viability, no arbitrage and strictly positive state prices
+are equivalent, for an arbitrary finite collection of contingencies and securities. -/
+theorem proposition_16_8b [Nonempty N] (A : Securities N S) :
+    (Viable A ↔ NoArbitrage (transferSpace A)) ∧
+      (NoArbitrage (transferSpace A) ↔ (PricingVectors (transferSpace A)).Nonempty) := by
+  refine ⟨⟨noArbitrage_of_viable, fun h => ?_⟩, proposition_16_8b_noArbitrage _⟩
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ h
+  exact viable_of_pricing hπ
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Equilibrium under complete markets
+
+Kreps I, Proposition 16.9(b) and Lemma 16.10, pp. 408–411.
+The state-price vector is obtained from equilibrium; the single budget is then derived
+from the dimension of attainable transfers.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+open Module
+
+variable {N S K H : Type*} [Fintype N] [Fintype S] [Fintype K] [Fintype H]
+
+/-- The value of a full contingent commodity bundle. -/
+def contingentValue (p x : N → K → ℝ) : ℝ := ∑ n, p n ⬝ᵥ x n
+
+variable (u : H → (N → K → ℝ) → ℝ) (e : H → N → K → ℝ)
+    (p : N → K → ℝ) (x : H → N → K → ℝ)
+
+/-- Pure-exchange Walrasian equilibrium for the all-markets-at-once commodity space. -/
+structure WalrasianExchange : Prop where
+  price_nonnegative : ∀ n k, 0 ≤ p n k
+  consumption_nonnegative : ∀ h, NonnegativeBundle (x h)
+  budget : ∀ h, contingentValue p (x h) ≤ contingentValue p (e h)
+  optimal : ∀ h z, NonnegativeBundle z →
+    contingentValue p z ≤ contingentValue p (e h) → u h z ≤ u h (x h)
+  clearing : ∀ n k, (∑ h, x h n k) ≤ ∑ h, e h n k
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+open Module
+
+variable {N S K H : Type*} [Fintype N] [Fintype S] [Fintype K] [Fintype H]
+
+/-- Combining state prices and spot prices gives the value of all net trades. -/
+theorem contingentValue_sub (π : N → ℝ) (r x e : N → K → ℝ) :
+    contingentValue (fun n k => π n * r n k) x -
+      contingentValue (fun n k => π n * r n k) e =
+      π ⬝ᵥ (fun n => r n ⬝ᵥ (x n - e n)) := by
+  simp only [contingentValue, dotProduct, Pi.sub_apply, mul_sub,
+    Finset.sum_sub_distrib, Finset.mul_sum, mul_assoc]
+
+/-- **Proposition 16.9(b):** every complete-markets EPPPE is a Walrasian allocation
+at prices `p(n,k)=π(n)r(n,k)`. No state-price vector is assumed as extra economic data. -/
+theorem proposition_16_9b [Nonempty N] {A : Securities N S}
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ}
+    {r : N → K → ℝ} {y : H → N → S → ℝ}
+    (he : EPPPE A u e r x y) (hi : ∀ n, ∃ h, ContingencyInsatiable (u h) n)
+    (hd : finrank ℝ (transferSpace A) = Fintype.card N - 1) :
+    ∃ π ∈ PricingVectors (transferSpace A),
+      WalrasianExchange u e (fun n k => π n * r n k) x := by
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (epppe_noArbitrage he hi)
+  refine ⟨π, hπ, fun n k => mul_nonneg (hπ.1 n).le (he.spot_nonnegative n k),
+    fun h => (he.feasible h).2.1, fun h => ?_, fun h z hz hb => ?_, he.goods_clearing⟩
+  · have hb := ((feasiblePlan_iff_consolidated hπ hd r (e h) (x h)).mp
+      ⟨y h, he.feasible h⟩).2
+    rw [← contingentValue_sub] at hb
+    linarith
+  · have hv : π ⬝ᵥ (fun n => r n ⬝ᵥ (z n - e h n)) ≤ 0 := by
+      rw [← contingentValue_sub]
+      linarith
+    obtain ⟨v, hfeas⟩ := (feasiblePlan_iff_consolidated hπ hd r (e h) z).mpr ⟨hz, hv⟩
+    exact he.optimal h z v hfeas
+
+/-- **Lemma 16.10**, exactly in the source's form with an unspecified negative root
+payment: viability and attainability of each unit claim characterize dimension `N−1`. -/
+theorem lemma_16_10 [DecidableEq N] {A : Securities N S} (hv : Viable A) (root : N) :
+    finrank ℝ (transferSpace A) = Fintype.card N - 1 ↔
+      ∀ n, n ≠ root → ∃ a : ℝ, a < 0 ∧
+        Pi.single root a + Pi.single n 1 ∈ transferSpace A := by
+  classical
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  constructor
+  · intro hd n hn
+    refine ⟨-(π n / π root), neg_neg_of_pos (div_pos (hπ.1 n) (hπ.1 root)), ?_⟩
+    have he : Pi.single root (-(π n / π root)) + Pi.single n (1 : ℝ) =
+        arrowTransfer π root n := by
+      funext j
+      simp only [arrowTransfer, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+        Pi.single_apply]
+      split_ifs <;> ring
+    rw [he]
+    exact lemma_16_10_necessary hπ hd root n
+  · intro hclaims
+    apply lemma_16_10_sufficient hπ root
+    intro n hn
+    obtain ⟨a, _, ha⟩ := hclaims n hn
+    have he := hπ.2 _ ha
+    simp only [dotProduct_add, dotProduct_single] at he
+    have heq : a = -(π n / π root) := by
+      apply (eq_neg_iff_add_eq_zero).mpr
+      apply (mul_left_cancel₀ (hπ.1 root).ne')
+      rw [mul_add, mul_zero, mul_div_cancel₀ _ (hπ.1 root).ne']
+      simpa only [mul_one] using he
+    have he : Pi.single root a + Pi.single n (1 : ℝ) = arrowTransfer π root n := by
+      rw [heq]
+      funext j
+      simp only [arrowTransfer, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+        Pi.single_apply]
+      split_ifs <;> ring
+    rwa [he] at ha
+
+omit [Fintype N] [Fintype K] in
+/-- §16.5: normalizing wheat spot prices recovers the original contingent prices. -/
+theorem wheat_price_normalization (p : N → K → ℝ) (wheat : K)
+    (hp : ∀ n, 0 < p n wheat) :
+    (∀ n, p n wheat / p n wheat = 1) ∧
+      ∀ n k, p n wheat * (p n k / p n wheat) = p n k :=
+  ⟨fun n => div_self (hp n).ne', fun n _ => mul_div_cancel₀ _ (hp n).ne'⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Slack contingency budgets
+
+Kreps I, Problem 16.4, p.433. With two consumers, two dates, one state and no securities,
+Alice does not value terminal consumption and discards her terminal endowment. Bob values
+both dates. All of Assumption 16.1' holds, but Alice's terminal budget is strict.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- The two-date, one-state financial structure without securities. -/
+def slackSecurities : Securities (Fin 2) (Fin 0) where
+  predecessor n := if n = 0 then none else some 0
+  trades _ _ := False
+  price _ _ := 0
+  dividend _ _ := 0
+
+/-- Alice values date0 only; Bob values both dates. -/
+def slackUtility (h : Fin 2) (x : Fin 2 → Fin 1 → ℝ) : ℝ :=
+  x 0 0 + if h = 0 then 0 else x 1 0
+
+/-- Alice has one unit at each date; Bob has one unit only at date0. -/
+def slackEndowment (h n : Fin 2) (_ : Fin 1) : ℝ := if n = 0 ∨ h = 0 then 1 else 0
+
+/-- Both consumers choose one unit at date0 and zero at date1. -/
+def slackConsumption (_ n : Fin 2) (_ : Fin 1) : ℝ := if n = 0 then 1 else 0
+
+/-- Every consumer in the counterexample has continuous, nondecreasing utility. -/
+theorem slackUtility_regular (h : Fin 2) :
+    Continuous (slackUtility h) ∧ Monotone (slackUtility h) := by
+  constructor
+  · unfold slackUtility
+    split_ifs <;> fun_prop
+  · intro x z hxz
+    unfold slackUtility
+    split_ifs
+    · exact add_le_add (hxz 0 0) le_rfl
+    · exact add_le_add (hxz 0 0) (hxz 1 0)
+
+/-- Both consumers are locally insatiable on the full nonnegative consumption space. -/
+theorem slackUtility_lns (h : Fin 2) : BundleLNS (slackUtility h) := by
+  intro x hx ε hε
+  let z : Fin 2 → Fin 1 → ℝ := fun n k => x n k + ε / 2
+  refine ⟨z, fun n k => add_nonneg (hx n k) (by linarith), ?_, ?_⟩
+  · apply (dist_pi_lt_iff hε).mpr
+    intro n
+    apply (dist_pi_lt_iff hε).mpr
+    intro k
+    simp only [z, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+    linarith
+  · dsimp [slackUtility, z]
+    split_ifs <;> linarith
+
+/-- Bob alone witnesses global insatiability separately at each contingency. -/
+theorem slackUtility_contingency (n : Fin 2) : ContingencyInsatiable (slackUtility 1) n := by
+  intro x hx
+  let z : Fin 2 → Fin 1 → ℝ := fun m k => x m k + if m = n then 1 else 0
+  refine ⟨z, fun m k => ?_, fun m hm => ?_, ?_⟩
+  · dsimp [z]
+    split_ifs <;> linarith [hx m k]
+  · funext k
+    simp [z, hm]
+  · fin_cases n <;> simp [slackUtility, z]
+
+/-- The counterexample satisfies precisely the consumer assumptions maintained in §16.4. -/
+theorem slack_regularConsumers : RegularConsumers slackUtility :=
+  ⟨fun h => ⟨(slackUtility_regular h).1.continuousOn,
+    (slackUtility_regular h).2.monotoneOn _, slackUtility_lns h⟩,
+    fun n => ⟨1, slackUtility_contingency n⟩⟩
+
+/-- The displayed consumption and zero trading plans form an actual EPPPE. -/
+theorem slack_epppe : EPPPE slackSecurities slackUtility slackEndowment
+    (fun _ _ => 1) slackConsumption (fun _ => 0) := by
+  refine ⟨fun _ _ => by norm_num, fun h => ?_, fun h z v hv => ?_,
+    fun n k => ?_, fun _ s => Fin.elim0 s⟩
+  · refine ⟨legitimate_zero slackSecurities, fun n k => ?_, fun n => ?_⟩
+    · simp [slackConsumption]
+      split_ifs <;> norm_num
+    · fin_cases h <;> fin_cases n <;>
+        simp [slackConsumption, slackEndowment, dotProduct, transfer]
+  · have h0 := hv.2.2 0
+    have h1 := hv.2.2 1
+    fin_cases h <;>
+      simp [slackUtility, slackConsumption, slackEndowment, dotProduct,
+        transfer] at h0 h1 ⊢ <;> linarith
+  · fin_cases n <;> simp [slackConsumption, slackEndowment]
+
+/-- **Problem 16.4, counterexample:** Alice's date1 budget is strict despite equilibrium
+and all maintained consumer assumptions. -/
+theorem problem_16_4_counterexample :
+    RegularConsumers slackUtility ∧
+      EPPPE slackSecurities slackUtility slackEndowment (fun _ _ => 1)
+        slackConsumption (fun _ => 0) ∧
+      (∑ k : Fin 1, (1 : ℝ) * slackConsumption 0 1 k) <
+        (∑ k : Fin 1, (1 : ℝ) * slackEndowment 0 1 k) + transfer slackSecurities 0 1 := by
+  refine ⟨slack_regularConsumers, slack_epppe, ?_⟩
+  norm_num [slackConsumption, slackEndowment, transfer, Fin.sum_univ_one]
+
+variable {N S K H : Type*} [Fintype K] [Fintype S] [Fintype H]
+
+/-- A sufficient refinement: local insatiability using consumption at this node alone. -/
+def ContingencyLNS (u : (N → K → ℝ) → ℝ) (n : N) : Prop :=
+  ∀ x, NonnegativeBundle x → ∀ ε > 0, ∃ z, NonnegativeBundle z ∧
+    (∀ m, m ≠ n → z m = x m) ∧ dist (z n) (x n) < ε ∧ u x < u z
+
+/-- **Problem 16.4, sufficient condition:** node-specific local insatiability forces
+that node's budget to bind, with the original portfolio unchanged. -/
+theorem problem_16_4_budget_binds {A : Securities N S}
+    {u : H → (N → K → ℝ) → ℝ} {e x : H → N → K → ℝ}
+    {r : N → K → ℝ} {y : H → N → S → ℝ} (he : EPPPE A u e r x y)
+    (h : H) (n : N) (hl : ContingencyLNS (u h) n) :
+    r n ⬝ᵥ x h n = r n ⬝ᵥ e h n + transfer A (y h) n := by
+  have hle := (he.feasible h).2.2 n
+  by_contra hn
+  have hlt := lt_of_le_of_ne hle hn
+  have hop : IsOpen {v : K → ℝ | r n ⬝ᵥ v < r n ⬝ᵥ e h n + transfer A (y h) n} :=
+    isOpen_lt (dotLinear (r n)).continuous_of_finiteDimensional continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hop (x h n) hlt
+  obtain ⟨z, hz, hsame, hdist, hu⟩ := hl (x h) (he.feasible h).2.1 ε hε
+  have hf : FeasiblePlan A r (e h) z (y h) := by
+    refine ⟨(he.feasible h).1, hz, fun m => ?_⟩
+    by_cases hm : m = n
+    · subst m
+      exact (hb hdist).le
+    · rw [hsame m hm]
+      exact (he.feasible h).2.2 m
+  exact (not_lt_of_ge (he.optimal h z (y h) hf)) hu
+
+end Kreps.TimeAndUncertainty
+
+set_option linter.style.longLine false
+#print axioms Kreps.TimeAndUncertainty.Securities
+#print axioms Kreps.TimeAndUncertainty.Securities.mk
+#print axioms Kreps.TimeAndUncertainty.Securities.predecessor
+#print axioms Kreps.TimeAndUncertainty.Securities.trades
+#print axioms Kreps.TimeAndUncertainty.Securities.price
+#print axioms Kreps.TimeAndUncertainty.Securities.dividend
+#print axioms Kreps.TimeAndUncertainty.inherited
+#print axioms Kreps.TimeAndUncertainty.Legitimate
+#print axioms Kreps.TimeAndUncertainty.legitimate_zero
+#print axioms Kreps.TimeAndUncertainty.legitimate_add
+#print axioms Kreps.TimeAndUncertainty.legitimate_smul
+#print axioms Kreps.TimeAndUncertainty.tradingSpace
+#print axioms Kreps.TimeAndUncertainty.transfer
+#print axioms Kreps.TimeAndUncertainty.transferLinear
+#print axioms Kreps.TimeAndUncertainty.transferSpace
+#print axioms Kreps.TimeAndUncertainty.mem_transferSpace
+#print axioms Kreps.TimeAndUncertainty.proposition_16_8a
+#print axioms Kreps.TimeAndUncertainty.NoArbitrage
+#print axioms Kreps.TimeAndUncertainty.PricingVectors
+#print axioms Kreps.TimeAndUncertainty.noArbitrage_of_pricing
+#print axioms Kreps.TimeAndUncertainty.pricing_cone
+#print axioms Kreps.TimeAndUncertainty.InformationStructure
+#print axioms Kreps.TimeAndUncertainty.InformationStructure.mk
+#print axioms Kreps.TimeAndUncertainty.InformationStructure.information
+#print axioms Kreps.TimeAndUncertainty.InformationStructure.initial
+#print axioms Kreps.TimeAndUncertainty.InformationStructure.terminal
+#print axioms Kreps.TimeAndUncertainty.InformationStructure.refines
+#print axioms Kreps.TimeAndUncertainty.Contingency
+#print axioms Kreps.TimeAndUncertainty.ancestor
+#print axioms Kreps.TimeAndUncertainty.ancestor_mk
+#print axioms Kreps.TimeAndUncertainty.ancestor_trans
+#print axioms Kreps.TimeAndUncertainty.initial_unique
+#print axioms Kreps.TimeAndUncertainty.terminalEquiv
+#print axioms Kreps.TimeAndUncertainty.contingency_dates_distinct
+#print axioms Kreps.TimeAndUncertainty.ancestor_unique
+#print axioms Kreps.TimeAndUncertainty.unitSimplex
+#print axioms Kreps.TimeAndUncertainty.unitSimplex_convex
+#print axioms Kreps.TimeAndUncertainty.unitSimplex_compact
+#print axioms Kreps.TimeAndUncertainty.single_mem_unitSimplex
+#print axioms Kreps.TimeAndUncertainty.linear_eq_dot
+#print axioms Kreps.TimeAndUncertainty.pricing_exists_of_noArbitrage
+#print axioms Kreps.TimeAndUncertainty.proposition_16_8b_noArbitrage
+#print axioms Kreps.TimeAndUncertainty.dotLinear
+#print axioms Kreps.TimeAndUncertainty.dotLinear_surjective
+#print axioms Kreps.TimeAndUncertainty.pricing_kernel_dimension
+#print axioms Kreps.TimeAndUncertainty.complete_mem_iff
+#print axioms Kreps.TimeAndUncertainty.proposition_16_9a
+#print axioms Kreps.TimeAndUncertainty.arrowTransfer
+#print axioms Kreps.TimeAndUncertainty.arrowTransfer_root
+#print axioms Kreps.TimeAndUncertainty.lemma_16_10_necessary
+#print axioms Kreps.TimeAndUncertainty.arrowTransfer_spans
+#print axioms Kreps.TimeAndUncertainty.lemma_16_10_sufficient
+#print axioms Kreps.TimeAndUncertainty.dotAnnihilator
+#print axioms Kreps.TimeAndUncertainty.pricing_shift
+#print axioms Kreps.TimeAndUncertainty.pricing_span_eq
+#print axioms Kreps.TimeAndUncertainty.dotAnnihilatorEquiv
+#print axioms Kreps.TimeAndUncertainty.proposition_16_8c_dimension
+#print axioms Kreps.TimeAndUncertainty.proposition_16_8c_membership
+#print axioms Kreps.TimeAndUncertainty.pricing_dimension_one_iff
+#print axioms Kreps.TimeAndUncertainty.netTradeSet
+#print axioms Kreps.TimeAndUncertainty.ConstrainedLNS
+#print axioms Kreps.TimeAndUncertainty.constrainedLNS_iff_le
+#print axioms Kreps.TimeAndUncertainty.NonnegativePrice
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium.mk
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium.feasible
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium.budget
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium.optimal
+#print axioms Kreps.TimeAndUncertainty.ConstrainedEquilibrium.clearing
+#print axioms Kreps.TimeAndUncertainty.weak_improvement_nonnegative
+#print axioms Kreps.TimeAndUncertainty.proposition_16_15
+#print axioms Kreps.TimeAndUncertainty.NonnegativeBundle
+#print axioms Kreps.TimeAndUncertainty.ContingencyInsatiable
+#print axioms Kreps.TimeAndUncertainty.FeasiblePlan
+#print axioms Kreps.TimeAndUncertainty.EPPPE
+#print axioms Kreps.TimeAndUncertainty.EPPPE.mk
+#print axioms Kreps.TimeAndUncertainty.EPPPE.spot_nonnegative
+#print axioms Kreps.TimeAndUncertainty.EPPPE.feasible
+#print axioms Kreps.TimeAndUncertainty.EPPPE.optimal
+#print axioms Kreps.TimeAndUncertainty.EPPPE.goods_clearing
+#print axioms Kreps.TimeAndUncertainty.EPPPE.securities_clearing
+#print axioms Kreps.TimeAndUncertainty.epppe_noArbitrage
+#print axioms Kreps.TimeAndUncertainty.feasiblePlan_iff_consolidated
+#print axioms Kreps.TimeAndUncertainty.BundleLNS
+#print axioms Kreps.TimeAndUncertainty.bundleLNS_iff_le
+#print axioms Kreps.TimeAndUncertainty.RegularConsumers
+#print axioms Kreps.TimeAndUncertainty.Viable
+#print axioms Kreps.TimeAndUncertainty.pricingUtility
+#print axioms Kreps.TimeAndUncertainty.pricingUtility_continuous
+#print axioms Kreps.TimeAndUncertainty.pricingUtility_monotone
+#print axioms Kreps.TimeAndUncertainty.pricingUtility_lns
+#print axioms Kreps.TimeAndUncertainty.pricingUtility_contingency
+#print axioms Kreps.TimeAndUncertainty.viable_of_pricing
+#print axioms Kreps.TimeAndUncertainty.noArbitrage_of_viable
+#print axioms Kreps.TimeAndUncertainty.proposition_16_8b
+#print axioms Kreps.TimeAndUncertainty.contingentValue
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.mk
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.price_nonnegative
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.consumption_nonnegative
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.budget
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.optimal
+#print axioms Kreps.TimeAndUncertainty.WalrasianExchange.clearing
+#print axioms Kreps.TimeAndUncertainty.contingentValue_sub
+#print axioms Kreps.TimeAndUncertainty.proposition_16_9b
+#print axioms Kreps.TimeAndUncertainty.lemma_16_10
+#print axioms Kreps.TimeAndUncertainty.wheat_price_normalization
+#print axioms Kreps.TimeAndUncertainty.slackSecurities
+#print axioms Kreps.TimeAndUncertainty.slackUtility
+#print axioms Kreps.TimeAndUncertainty.slackEndowment
+#print axioms Kreps.TimeAndUncertainty.slackConsumption
+#print axioms Kreps.TimeAndUncertainty.slackUtility_regular
+#print axioms Kreps.TimeAndUncertainty.slackUtility_lns
+#print axioms Kreps.TimeAndUncertainty.slackUtility_contingency
+#print axioms Kreps.TimeAndUncertainty.slack_regularConsumers
+#print axioms Kreps.TimeAndUncertainty.slack_epppe
+#print axioms Kreps.TimeAndUncertainty.problem_16_4_counterexample
+#print axioms Kreps.TimeAndUncertainty.ContingencyLNS
+#print axioms Kreps.TimeAndUncertainty.problem_16_4_budget_binds
