@@ -69,6 +69,11 @@ import Aggregation.RepresentativeAggregation
 
 import Aggregation.EndowmentComparativeStatics
 
+import Aggregation.AffineEngelCurves
+
+import Aggregation.QuasilinearBundles
+import Aggregation.QuasilinearThreshold
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

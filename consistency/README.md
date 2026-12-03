@@ -6,7 +6,7 @@ local copies of the earlier foundations they need. An earlier edit therefore doe
 automatically update every copy; the checks here detect divergence and verify composition.
 
 The 2026-12-03 audit passed 291 complete-copy checks, 69 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 11,949 named declarations passed
+joint fresh compilation of sixteen libraries. All 11,994 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).

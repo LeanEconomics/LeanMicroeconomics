@@ -7,17 +7,16 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Source | Checked result | Module |
 | --- | --- | --- |
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
-| Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `IncomeAllocation`, `RepresentativeAggregation` | Optimal income shares, attained representative utility, primitive demand aggregation and all steps of Problem 13.4. |
-| `Antonelli` |
+| Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `Antonelli` |
+| Quasilinear example, p. 313 | Corrected and proved: finite surplus attainment yields the stated high-income affine demands and aggregate distribution independence; an explicit strictly concave counterexample shows that the threshold need not exist otherwise. | `QuasilinearBundles`, `QuasilinearThreshold` |
+| Equation (13.1), pp. 312–313 | Proved: distribution independence yields common affine Engel slopes on open convex product income ranges; the converse, vector form, Walras normalization and zero-income intercept follow. | `AffineEngelCurves` |
 | Proposition 13.3; Problem 13.4(a–e), pp. 314, 327–328 | Proved: the constructed weighted-product representative utility attains its maximum and rationalizes fixed-share aggregate demand; income allocation is uniquely optimal, including zero shares and zero income, and representative preferences are homothetic. | `IncomeAllocation`, `RepresentativeAggregation` |
 | Proposition 13.4(a–e), p. 315 | Proved: the endowment consumer problem has optimizing solutions, the stated convexity/uniqueness and continuity properties, price homogeneity and Walras' law, including zero endowments. | `EndowmentDemand` |
-| Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `DebreuDecomposition` | Prescribed preliminary SMD construction and the necessary distinct-price correction. |
-| `ExcessDemand`, `CorrespondenceAggregation` |
+| Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `ExcessDemand`, `CorrespondenceAggregation` |
 | Corollary 13.7, p. 316 | Proved: strictly convex preferences yield continuous individual and aggregate excess-demand functions, homogeneous in prices and satisfying Walras' law. | `ExcessDemandFunction` |
 | Revealed preference, p. 317 | Proved: individual net trades cannot be mutually strictly affordable at two observed prices. | `ExcessDemand` |
 | Endowment-value comparative statics, p. 315 | Proved: price quasiconvexity and weak endowment monotonicity; strict endowment monotonicity under local insatiability. The separate price-antitonicity correction is below. | `EndowmentComparativeStatics` |
-| Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentComparativeStatics` | Price quasiconvexity and weak/strict endowment monotonicity for the actual CP-E value. |
-| `EndowmentPriceCounterexample` |
+| Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentPriceCounterexample` |
 | Example p. 313; Problem 13.3, p. 327 | Proved: the literal individual choices maximize explicit continuous concave locally nonsatiated utilities; their aggregates have no locally nonsatiated representative utility. | `FixedShareExample` |
 | Proposition 13.10(a,b), p. 320 | Proved: convex hull commutes with finite sums, and only dimension-many summands need convexification. | `Convexification` |
 | Definition 13.9, p. 320 | Corrected and proved: scalar radius is an extended nonnegative infimum; bounded sets have finite radius, convex sets have zero radius, and finite sets attain it. A Euclidean counterexample disproves unconditional attainment. | `InnerRadius`, `RadiusNonattainment` |
@@ -49,6 +48,11 @@ are formalized; see [corrections](docs/corrections.md). The proofs never assume 
 
 | Module or directory | Purpose |
 | --- | --- |
+| `AffineEngelCurves` | Distribution independence implies common affine Engel slopes on open convex income ranges. |
+| `QuasilinearBundles`, `QuasilinearThreshold` | Finite-target demand, common affine slopes, actual aggregate independence and the missing-threshold counterexample. |
+| `IncomeAllocation`, `RepresentativeAggregation` | Optimal income shares, attained representative utility, primitive demand aggregation and Problem 13.4. |
+| `DebreuDecomposition` | Prescribed preliminary SMD construction and the distinct-price correction. |
+| `EndowmentComparativeStatics` | Price quasiconvexity and weak/strict endowment monotonicity for the actual CP-E value. |
 | `FirmAggregation` | Chapter-numbered profit, supply and attainment statements. |
 | `Antonelli` | Full correspondence aggregation from convex homothetic preferences, including zero incomes. |
 | `EndowmentDemand` | The explicit endowment-to-income bridge and all parts of Proposition 13.4. |

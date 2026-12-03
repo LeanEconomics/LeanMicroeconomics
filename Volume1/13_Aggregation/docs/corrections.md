@@ -66,3 +66,22 @@ another price coordinate is nonzero (in particular, with positive prices and at 
 two goods). In one dimension the component is zero. The assembled `problem_13_6`
 includes the decomposition, continuity, Walras identities and corrected two-price
 property. Theorem 13.8's full preference realization remains open.
+
+## Quasilinear income thresholds on p. 313
+
+The rendered page claims that strict concavity of the nonmoney utility and uniformly
+bounded relative prices ensure an income level above which nonmoney demand is fixed.
+This needs an additional hypothesis. `QuasilinearThreshold` proves the counterexample
+`v(t)=t+1−exp(−t)`, quasilinear utility `v(x₁)+x₂`, prices `(1,2)`. The nonlinear
+component is strictly concave and increasing; total utility is continuous and locally
+insatiable. All price ratios are at most two, yet unique demand is `(income,0)` for
+every nonnegative income. No finite high-income threshold exists.
+
+This agrees with Chapter 3's existing treatment of Problem 3.9: finite nonmoney
+targets need not exist when limiting marginal utilities stay positive. The general
+corrected result in `QuasilinearBundles` requires attainment of the income-independent
+nonmoney surplus maximum. Strict concavity then proves uniqueness. At and above
+the target's purchase cost, the full demand set is the residual-numeraire formula.
+Its slope is zero on all nonmoney goods and reciprocal numeraire price on the last
+good, giving the source's aggregate distribution independence. The theorem permits
+arbitrary nonseparable nonmoney utility; separability is not added as a restriction.

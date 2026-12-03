@@ -37,3 +37,12 @@ Chapter 3's `ConsumerDemand/HomotheticDemand.lean` is additionally copied at com
 preference-based scaling of the full demand correspondence used in Antonelli's theorem.
 The source and substitutions are recorded in `docs/new-copy-mappings.json` for the
 joint consistency audit.
+
+`QuasilinearBundles` retains three definitions and three selected elementary proofs
+from Chapter 3 at `0c49aa8d029bcc844b4f59c8f0318b147742aaca`:
+`QuasiLinearDemand.lean` (`NonmoneyPrices`, `NonmoneyBundle`),
+`QuasiLinearUniqueness.lean` (`expenditure_nonmoney_split`), and
+`QuasiLinearWealth.lean` (`NumeraireResidualBundle`, `nonmoney_residualBundle`,
+`residualBundle_expenditure`). Only the namespace/import context changes. These
+are attributed excerpts, not additional whole-module copies. The general surplus,
+strict-concavity, affine-demand and aggregate arguments are new Chapter 13 work.

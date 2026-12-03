@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T20:31:58.284002+00:00",
-  "theorems": 778,
+  "checked_at_utc": "2026-12-03T20:49:35.268770+00:00",
+  "theorems": 811,
   "module_theorems": {
     "Aggregation/ClassicalDemand/AppendixMC.lean": 29,
     "Aggregation/Consumer/Prerequisites.lean": 1,
@@ -61,9 +61,12 @@
     "Aggregation/GridInnerRadius.lean": 15,
     "Aggregation/IncomeAllocation.lean": 8,
     "Aggregation/RepresentativeAggregation.lean": 26,
-    "Aggregation/EndowmentComparativeStatics.lean": 7
+    "Aggregation/EndowmentComparativeStatics.lean": 7,
+    "Aggregation/AffineEngelCurves.lean": 11,
+    "Aggregation/QuasilinearBundles.lean": 13,
+    "Aggregation/QuasilinearThreshold.lean": 9
   },
-  "audited_declarations": 1032,
+  "audited_declarations": 1077,
   "declarations": [
     {
       "name": "Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt",
@@ -5224,6 +5227,231 @@
       "name": "Kreps.Aggregation.endowmentValue_quasiconvex_prices",
       "kind": "theorem",
       "module": "Aggregation/EndowmentComparativeStatics.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.transfer_invariance_derivatives",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_of_constant_derivative",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.two_consumer_affine",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.DistributionIndependent",
+      "kind": "def",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sum_demand_update",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sum_demand_two_updates",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.distribution_pair_transfer",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.distribution_independent_affine",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_distribution_independent",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.distribution_independent_vector_affine",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_walras_slope",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.affine_zero_limit_intercept",
+      "kind": "theorem",
+      "module": "Aggregation/AffineEngelCurves.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.NonmoneyPrices",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.NonmoneyBundle",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.expenditure_nonmoney_split",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.NumeraireResidualBundle",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.nonmoney_residualBundle",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.residualBundle_expenditure",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.quasilinearUtility",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.nonmoneySurplus",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.quasilinear_budget_bound",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.residual_quasilinear_value",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.finite_surplus_target_optimal",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.finite_unique_surplus_target_demand",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.surplus_unique_of_strictConcave",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.strictly_concave_finite_target_demand",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.numeraireIncomeSlope",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.numeraireIntercept",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.residualBundle_affine",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.numeraireIncomeSlope_walras",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.quasilinear_demand_affine",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.quasilinear_aggregate_distribution_independent",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearBundles.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_hasDeriv",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_strictConcave",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_strictMono",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.utility",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.prices",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.demand",
+      "kind": "def",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.utility_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.utility_locallyInsatiable",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.price_ratios_bounded",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.demand_optimal",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.demand_unique",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.QuasilinearThreshold.no_finite_income_threshold",
+      "kind": "theorem",
+      "module": "Aggregation/QuasilinearThreshold.lean"
     }
   ],
   "full_build": "passed",
@@ -10199,6 +10427,231 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.Aggregation.transfer_invariance_derivatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_of_constant_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.two_consumer_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.DistributionIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sum_demand_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sum_demand_two_updates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.distribution_pair_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.distribution_independent_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_distribution_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.distribution_independent_vector_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_walras_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.affine_zero_limit_intercept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.NonmoneyPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.NonmoneyBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.expenditure_nonmoney_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.NumeraireResidualBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.nonmoney_residualBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.residualBundle_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.quasilinearUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.nonmoneySurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.quasilinear_budget_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.residual_quasilinear_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.finite_surplus_target_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.finite_unique_surplus_target_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.surplus_unique_of_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.strictly_concave_finite_target_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.numeraireIncomeSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.numeraireIntercept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.residualBundle_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.numeraireIncomeSlope_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.quasilinear_demand_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.quasilinear_aggregate_distribution_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_hasDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.nonlinearUtility_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.utility_locallyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.price_ratios_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.demand_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.demand_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.QuasilinearThreshold.no_finite_income_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10262,16 +10715,19 @@
     "Aggregation/IncomeAllocation.lean": "949ccd7fea75bf98f34d1f3afd0c13c6f7183e7ccbff9d1dcc09d3be85c63ba5",
     "Aggregation/RepresentativeAggregation.lean": "984627ee57293a0493c0074268c1448f60b4420d3d12af4247911c56c42c7770",
     "Aggregation/EndowmentComparativeStatics.lean": "d408e8aa6f486660f539750a82c650382ec6cabce5b0be02ca5213a2749bfa28",
-    "Aggregation.lean": "f2a52cf2666a1e5ffbd824557f6edab4c0b92147af201d542660116ef474eea4",
+    "Aggregation/AffineEngelCurves.lean": "1e044b3ad4f6bb39c2d440bb802969be1ffe4a8e762d44c326b0de57e9ee64c7",
+    "Aggregation/QuasilinearBundles.lean": "ba269202c6da6f71dc7f4c20fc4336b762e2178f6b377f39bd1c78dce6a68cfb",
+    "Aggregation/QuasilinearThreshold.lean": "5ac522937b8a9fface727330ee55d500723bbd18e627b5af1530fd74f9adfa4c",
+    "Aggregation.lean": "9a7b70cf38a0ff2cb34693149c636aa232d5df988456c741a420bff864f1ab30",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "ce5a04760a2f67870a892bf89db4bfe1a96ec88f846509c27924d64440be4785",
     "lake-manifest.json": "103c8917ab95a83d0a77337807354f00c74e8fff9523bb14180dbf8b15fb6872",
-    "proof-manifest.json": "6705d963f20e45f17158d65607959d0af5bea0c169b5f54842d647da8b9f5086",
+    "proof-manifest.json": "97fbedd4017caa7697133034f36081764ff0397c86bc14f98b78043b43300527",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "e5dec58dab68bf1c2bfd602aea9fc831da4d2ad243bc985389ed5551d9e56ee7",
+  "fresh_audit_sha256": "b5d90033360176de33a705f6f4051a685c09c3fd68b7a0fb7564351830cf0490",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Chapter 13 checkpoint: Propositions 13.1, 13.2, 13.4, Definition 13.5, Proposition 13.6 and Corollary 13.7; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1, 13.3 and 13.5; the individual excess-demand revealed-preference restriction and a counterexample to endowment-value price antitonicity on p. 315. The source map enumerates remaining obligations; this is not a complete chapter. Problem 13.6 is proved with the necessary distinct-price qualification in part (c), together with a diagonal counterexample. Problem 13.7 has exact line and Euclidean-plane grid radii, with both upper and lower bounds. Proposition 13.3 and all parts of Problem 13.4 are proved from primitive utility/preference assumptions, with attained allocation maxima, exact income-allocation uniqueness at zero shares and zero income, full demand scaling and homothetic representative preferences. All explicit comparative-statics claims after Proposition 13.4 are settled: price quasiconvexity and weak/strict endowment monotonicity are proved, while price antitonicity has the existing counterexample.",
+  "scope": "Chapter 13 checkpoint: Propositions 13.1, 13.2, 13.4, Definition 13.5, Proposition 13.6 and Corollary 13.7; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1, 13.3 and 13.5; the individual excess-demand revealed-preference restriction and a counterexample to endowment-value price antitonicity on p. 315. The source map enumerates remaining obligations; this is not a complete chapter. Problem 13.6 is proved with the necessary distinct-price qualification in part (c), together with a diagonal counterexample. Problem 13.7 has exact line and Euclidean-plane grid radii, with both upper and lower bounds. Proposition 13.3 and all parts of Problem 13.4 are proved from primitive utility/preference assumptions, with attained allocation maxima, exact income-allocation uniqueness at zero shares and zero income, full demand scaling and homothetic representative preferences. All explicit comparative-statics claims after Proposition 13.4 are settled: price quasiconvexity and weak/strict endowment monotonicity are proved, while price antitonicity has the existing counterexample. The distribution-independence argument in equation (13.1) is proved on open convex product income ranges, with common slopes, its converse, Walras normalization and the zero-income-limit intercept. The quasilinear high-income claim on p. 313 is corrected by a formal counterexample and proved for arbitrary strictly concave nonmoney utility with finite surplus attainment, yielding the printed common affine slope and aggregate distribution independence.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 13, pp. 306\u2013328."
 }

@@ -170,3 +170,13 @@ integrals; the addition transports it through signed extended utility and explic
 one-sided bounds. An upstream review should assess whether a general extended-integral
 interface would subsume these wrappers. The economic transience counterexample and
 the Hessian proofs copied from the MWG formalization are not novelty claims.
+
+Chapter 13 derives a common affine form for differentiable component functions from
+invariance of their finite sum under redistribution of the arguments. See
+[AffineEngelCurves](Volume1/13_Aggregation/Aggregation/AffineEngelCurves.lean).
+The proof uses the pinned Mathlib's derivative chain rules and
+`IsOpen.is_const_of_deriv_eq_zero`; a search found no result named for Pexider or
+distribution independence. A broader functional-equation search and review of
+weaker regularity assumptions are needed before any upstream proposal. The weighted
+income-product proof uses Mathlib's existing AM–GM inequality and equality criterion;
+those results are reused, not claimed as new. No upstream submission has been made.
