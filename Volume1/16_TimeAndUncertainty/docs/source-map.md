@@ -9,8 +9,8 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Source | Status and precise coverage |
 | --- | --- |
 | §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. `informationEventTree` constructs the predecessor tree, and `contingency_finite` proves finiteness. `figure16Information` and `figure16Tree` instantiate the exact Figure 16.1 partitions; quotient cardinalities and the printed state history are proved. |
-| §16.2; Assumption 16.1, pp. 389–390 | `WheatInsatiable` and `WheatRegularConsumers` formalize the primitive wheat-coordinate assumptions. Contingent-value arithmetic and both unrestricted-price and nonnegative-price pure-exchange equilibria are formalized. The production economy and reduction to Chapters 14–15 remain open. |
-| Proposition 16.2, p. 391 | PARTIAL: `proposition_16_2_exchange` proves all four conclusions in pure exchange, starting from unrestricted prices. `optimal_price_nonnegative` derives price signs from primitive consumer optimality and preferences. The production-economy wrapper remains OPEN. |
+| §16.2; Assumption 16.1, pp. 389–390 | COMPLETE: `WheatInsatiable`, `WheatRegularConsumers` and `ProductionRegularConsumers` express the primitive assumptions in the equivalent coordinate conventions. `stampedCommodity`, `relabelConsumption` and `contingentValue_relabel` identify the contingency × commodity space with the exact Chapter 14 production-economy coordinate space, preserving nonnegativity and budget values. |
+| Proposition 16.2, p. 391 | COMPLETE: `proposition_16_2` proves nonnegative prices, positive wheat prices, binding budgets and Pareto efficiency for the full production economy, from primitive `ProductionRegularConsumers`. It reuses the actual Chapter 14 economy/ownership/wealth and Chapter 15 welfare definitions and proofs. `proposition_16_2_exchange` remains the direct curried-coordinate exchange specialization. |
 | Definition 16.3, pp. 393–394 | COMPLETE: `FuturesBudget` is exactly both lines of (16.1), with unrestricted-sign wheat positions; `FuturesEquilibrium` includes all price, feasibility, optimality and clearing clauses. |
 | Proposition 16.4, pp. 395–398 | COMPLETE: `proposition_16_4_forward` and `proposition_16_4_reverse`, including literal price/portfolio formulas, wheat/futures price positivity, budget equivalence and derived zero aggregate futures positions. |
 | Assumption 16.1', p. 399 | `RegularConsumers` formalizes continuous, nondecreasing, locally insatiable consumers and a globally insatiable consumer at each contingency. `wheatRegularConsumers_regular` derives it from the stronger contingency-wheat assumption. |
@@ -36,12 +36,12 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | --- | --- |
 | Figure 16.1 and node count 33, p. 388 | COMPLETE: `figure16Information` specifies all five literal partitions, `figure16Tree` gives their predecessor tree, and `figure16Successors` computes every immediate successor set. `figure16_cell_counts`, `figure16_node_count` and `figure16_omega4_history` prove all printed numerical and history statements. |
 | Contingency-stamped storage/production, pp. 389–391 | OPEN: explicit storage/spoilage technologies, timing and no-breach model. |
-| Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. The literal market counts are proved in `MarketCounts`; explicit monetary rescaling formulas remain OPEN. |
+| Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. The literal market counts are proved in `MarketCounts`; `cashClaims_budget_rescale`, `cashClaims_prices_rescale` and `cashClaims_equilibrium_rescale` prove explicit independent positive currency rescaling, including current currency and all future claims/holdings. |
 | Nonseparable/preferences example, pp. 400–402 | OPEN: literal hypothetical-consumption preference example and dynamic-plan comparison. |
-| Securities examples, p. 404 | PARTIAL: `fullClaims` and `rollingClaims` give the exact Arrow–Debreu and predecessor-to-node unit-claim families, with all Assumption 16.5 restrictions proved. The fixed-date debt variants remain OPEN. |
+| Securities examples, p. 404 | COMPLETE: `fullClaims` and `rollingClaims` give the exact Arrow–Debreu and predecessor-to-node unit-claim families. `datedDebt` covers issue-only and intervening-date trading; `subtreeDebt` covers issue in one contingency and subsequent subtree trading. All Assumption 16.5 restrictions are proved. |
 | Supporting economy in proof 16.8(b), p. 407 | COMPLETE: one consumer, one good, endowment/spot price one, utility weighted by strictly positive state prices, zero trade. |
-| Full, state-based and rolling claims, pp. 413–414 | PARTIAL: `fullClaims_complete` and `problem_16_6_rolling` prove completeness at every viable quote vector on arbitrary finite event trees. Unit full-claim and rolling-claim markets have explicit viability witnesses; the state-based family remains OPEN. |
-| Table 16.1, p. 415 | COMPLETE for the table counts: `table_16_1` computes all twenty entries from the literal partitions, remaining-state sets and immediate successors. State and rolling maxima are taken over actual histories, not postulated. The full and rolling structures are proved complete; the state-based completeness proof remains open. |
+| Full, state-based and rolling claims, pp. 413–414 | COMPLETE: `fullClaims_complete`, `problem_16_6_state` and `problem_16_6_rolling` prove completeness at every viable quote vector on arbitrary finite event trees. Each family has explicit viability witnesses. `terminalStateEquiv` identifies state-based securities with the original states of nature, and the exact information-cell trading and terminal-dividend formulas are proved. |
+| Table 16.1, p. 415 | COMPLETE for the table counts: `table_16_1` computes all twenty entries from the literal partitions, remaining-state sets and immediate successors. State and rolling maxima are taken over actual histories, not postulated. All three structures are separately proved complete. |
 | Security-price indeterminacy, pp. 417–418 | COMPLETE: `problem_16_12` constructs arbitrary positive claim prices in the monetary-claims vocabulary; `problem_16_12_epppe` proves the literal general-security EPPPE statement on the original event tree. New spot prices and exactly clearing portfolios are explicitly constructed. |
 | Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
 | Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
@@ -53,13 +53,13 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Problem | Status |
 | --- | --- |
-| 16.1(a–c), p. 432 | Part (c) for contingent futures is COMPLETE: `futures_wheat_positive`, `futures_price_positive`. The Walrasian wheat-price proof is also implemented. `proposition_16_2_exchange` also proves all exchange conclusions from unrestricted prices. The production welfare wrapper and unrestricted-sign general-security-market results remain OPEN. |
+| 16.1(a–c), p. 432 | COMPLETE: `proposition_16_2` proves part (a), `problem_16_1b` derives nonnegative prices from unrestricted EPPPE, and `problem_16_1c` proves strict wheat prices for arbitrary securities. The underlying `spot_price_nonnegative`/`spot_wheat_positive` arguments permit arbitrary fixed available wealth, including transfers and firm income. Futures positivity is proved by `futures_price_positive`. |
 | 16.2(a–c), p. 432 | Parts (b,c) COMPLETE: `problem_16_2bc_forward`, `problem_16_2bc_reverse` give exact financial-claim budgets, positive claim prices and both allocation conversions under Assumption 16.1'. Part (a) COMPLETE: `wheatRegularConsumers_regular` proves the implication, and `problem_16_2a_counterexample` proves that a corn-only consumer satisfies all of 16.1' but fails 16.1. |
-| 16.3, p. 433 | OPEN: subjective expected-utility sufficient/necessary conditions for contingency-specific global insatiability. |
+| 16.3, p. 433 | COMPLETE: `expected_insatiability_iff` characterizes each contingency by positive cell probability and date-specific path-utility insatiability. `problem_16_3` gives the simultaneous characterization: full-support state probabilities and path insatiability at every date. Necessity uses actual common-history plans; sufficiency constructs an improved plan and proves the finite expected-utility inequality. |
 | 16.4, p. 433 | COMPLETE: `problem_16_4_counterexample` and `problem_16_4_budget_binds`. The explicit counterexample checks all consumer assumptions and actual equilibrium, not just budget arithmetic. |
 | 16.5, p. 433 | COMPLETE: full Lemma 16.11, `transfer_presentValue_identity`, and the buy-and-hold proof of the converse and price-positivity criterion. |
-| 16.6, p. 433 | PARTIAL: `problem_16_6_rolling` proves the rolling-claims result, using legitimate local unit transfers and a derived root-to-node spanning argument. The state-based family remains OPEN. |
-| 16.7, p. 433 | OPEN: independent successor dividend patterns imply completeness. |
+| 16.6, p. 433 | COMPLETE: `problem_16_6_rolling` uses legitimate local unit transfers and a derived root-to-node spanning argument. `problem_16_6_state` derives proportionality of all positive pricing vectors from actual viable security prices and uses the proved annihilator characterization. `problem_16_6_information` specializes to the exact original finite information structure. |
+| 16.7, p. 433 | COMPLETE: `local_dividend_unit_claim` constructs legitimate portfolios from the basis derived from cardinality and linear independence of immediate-successor dividend vectors. Positive state prices force negative purchase costs; `problem_16_7` chains the actual edge transfers and proves completeness at every viable price system. |
 | 16.8, pp. 433–434 | OPEN: almost-sure generic matrix rank, financial-securities equilibrium construction and real-dividend qualification. |
 | 16.9(a–d), pp. 434–435 | OPEN: literal seven-node logarithmic economy, unique Walrasian outcome, both financial-price vectors and real-dividend case. |
 | 16.10, p. 435 | OPEN: primary security plus exact call-option family spans all terminal states and supports sequential completeness. |
@@ -125,3 +125,48 @@ completeness. Cutting an arbitrary portfolio at a successor derives the subtree
 liquidation equation. Root-financed unit claims then give every basis vector of the
 successor payoff space; defunct securities contribute zero. Surjectivity and finite
 dimension yield the bound, without assuming the desired local rank condition.
+
+## Production-economy reuse and coordinate consistency
+
+`GeneralEquilibrium/Basic` and `GeneralEquilibrium/PriceProperties` are whole-file
+local copies of Chapter 14 at commit `e95204fd561029e4aaabf3cdb3360ef1af226b77`.
+`ProductionWelfare` selects the Chapter 15 definitions/proofs from `ParetoDominates`
+through `proposition_15_2` at that same revision. The source predicates keep firms,
+feasible production, ownership shares, endogenous profit income and disposal intact.
+
+`stampedCommodity` is a bijection from arbitrary finite contingency × commodity
+pairs to the native finite coordinate type. `relabelConsumption` is its bundle
+bijection; `relabelConsumption_nonnegative` and `contingentValue_relabel` prove the
+consumption-domain and budget-value interfaces. The designated wheat coordinates
+are distinct across contingencies. `proposition_16_2` then uses the existing general
+equilibrium and welfare results under the primitive source assumptions.
+
+## Expected utility and local dividend bases
+
+Problem 16.3 was checked visually on p. 433. States have nonnegative weights;
+normalization to a probability distribution is unnecessary for the proof, and its
+normalized special case is exactly the source statement. The common path utility
+is nondecreasing on the nonnegative orthant. Date tags and the original quotient
+cells determine the state paths; terminal revelation derives the full-support
+necessity. No expected-utility improvement is assumed in the sufficient direction.
+
+Problem 16.7 was checked on the same page. Its local dividend support, exact
+security count and linear independence are primitive hypotheses. A basis and the
+required portfolios are derived. The proof does not need the additional restriction
+that each security trades only at a single date, so it covers the printed family.
+
+## State-based claims and debt examples
+
+The state-based trading/dividend specification was checked visually on p. 413.
+`terminal_descendant` derives existence of a terminal extension of any contingency
+from finiteness. Terminal unit claims determine all relative pricing-vector values;
+`stateClaims_pricing_proportional` and the existing annihilator theorem give full
+completeness. `stateClaims_viable` explicitly constructs supporting quotes.
+`information_terminal_iff`, `terminalStateEquiv` and the trading/dividend bridges
+ensure that this finite-tree formulation has exactly the source state indexing.
+
+The three debt variants were checked visually on p. 404. Maturity can be the final
+date and issue can be date zero. Their definitions preserve the issue-only versus
+retradable distinction, and the subtree variant excludes branches outside its
+issuing contingency. The preceding opportunity to trade every nonzero dividend is
+derived from the primitive information partitions.

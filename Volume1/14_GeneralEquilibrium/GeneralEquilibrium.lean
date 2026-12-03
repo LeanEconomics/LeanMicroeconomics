@@ -37,6 +37,16 @@ import GeneralEquilibrium.ExchangeWelfare
 import GeneralEquilibrium.SpecialGoodsExchange
 import GeneralEquilibrium.LogExchangeDemand
 import GeneralEquilibrium.AliceBobExchange
+import GeneralEquilibrium.ExponentialUtility
+import GeneralEquilibrium.UnitEdgeworthBox
+import GeneralEquilibrium.BoundaryEfficientExchange
+import GeneralEquilibrium.MixedEfficientExchange
+import GeneralEquilibrium.TwoOutputUtility
+import GeneralEquilibrium.TwoOutputDemand
+import GeneralEquilibrium.TwoFirmEconomy
+import GeneralEquilibrium.LinearProductionPrimitives
+import GeneralEquilibrium.LinearProductionCharacterization
+import GeneralEquilibrium.LinearProductionEquilibrium
 
 /-!
 # General equilibrium

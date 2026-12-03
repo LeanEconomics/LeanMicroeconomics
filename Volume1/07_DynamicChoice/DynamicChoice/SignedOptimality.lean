@@ -121,7 +121,8 @@ theorem observed_expectation (D : SignedPathProblem Ω H P) (σ : P) (t : ℕ)
 
 /-- One-step conservation iterates through every finite number of periods. -/
 theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
-    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0) (hb : ∀ t h, v t h ≤ ((K : ℝ) : EReal))
+    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0)
+    (hb : (∀ t h, -((K : ℝ) : EReal) ≤ v t h) ∨ (∀ t h, v t h ≤ ((K : ℝ) : EReal)))
     (hc : ∀ t h, v t h = extendedExpectation (D.next σ t h) (v (t + 1)))
     (n t : ℕ) (h : H t) :
     v t h = extendedExpectation (D.path σ t h) (fun ω => v (t + n) (D.history (t + n) ω)) := by
@@ -130,8 +131,12 @@ theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
   | succ n ih =>
       let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
       have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
-      have ht := extendedExpectation_comp_upper (D.next σ t) (D.path σ (t + 1)) h
-        hm K (fun ω => hb _ _)
+      have ht : extendedExpectation ((D.path σ (t + 1) ∘ₖ D.next σ t) h) f =
+          extendedExpectation (D.next σ t h) (fun k =>
+            extendedExpectation (D.path σ (t + 1) k) f) := by
+        rcases hb with hl | hu
+        · exact extendedExpectation_comp_lower _ _ _ hm K (fun ω => hl _ _)
+        · exact extendedExpectation_comp_upper _ _ _ hm K (fun ω => hu _ _)
       rw [D.tower] at ht
       rw [ht, hc t h]
       apply congrArg (extendedExpectation (D.next σ t h))
@@ -143,7 +148,8 @@ theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
 
 /-- One-step no-improvement iterates through every finite block of deviations. -/
 theorem signed_no_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
-    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0) (hb : ∀ t h, -((K : ℝ) : EReal) ≤ v t h)
+    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0)
+    (hb : (∀ t h, -((K : ℝ) : EReal) ≤ v t h) ∨ (∀ t h, v t h ≤ ((K : ℝ) : EReal)))
     (hc : ∀ t h, extendedExpectation (D.next π t h) (v (t + 1)) ≤ v t h)
     (n t : ℕ) (h : H t) :
     extendedExpectation (D.path π t h) (fun ω => v (t + n) (D.history (t + n) ω)) ≤ v t h := by
@@ -152,8 +158,12 @@ theorem signed_no_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
   | succ n ih =>
       let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
       have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
-      have ht := extendedExpectation_comp_lower (D.next π t) (D.path π (t + 1)) h
-        hm K (fun ω => hb _ _)
+      have ht : extendedExpectation ((D.path π (t + 1) ∘ₖ D.next π t) h) f =
+          extendedExpectation (D.next π t h) (fun k =>
+            extendedExpectation (D.path π (t + 1) k) f) := by
+        rcases hb with hl | hu
+        · exact extendedExpectation_comp_lower _ _ _ hm K (fun ω => hl _ _)
+        · exact extendedExpectation_comp_upper _ _ _ hm K (fun ω => hu _ _)
       rw [D.tower] at ht
       rw [ht]
       apply le_trans (extendedExpectation_mono _ ?_) (hc t h)
@@ -224,7 +234,7 @@ theorem conserving_optimal_upper_convergent (D : SignedPathProblem Ω H P)
   apply ge_of_tendsto hlim
   apply Eventually.of_forall
   intro n
-  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K hv hσ n t h]
+  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K (Or.inr hv) hσ n t h]
   apply extendedExpectation_mono
   intro ω
   exact iSup_le fun π => signedPathValue_le_upperEnvelope D u π (t + n) ω
@@ -256,7 +266,8 @@ theorem unimprovable_optimal_lower_convergent (D : SignedPathProblem Ω H P)
   apply le_of_tendsto hlim
   apply Eventually.of_forall
   intro n
-  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K hv (hσ π) n t h
+  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K (Or.inl hv)
+    (hσ π) n t h
   exact (extendedExpectation_mono _ fun ω =>
     lowerEnvelope_le_signedPathValue D u σ (t + n) ω).trans hi
 

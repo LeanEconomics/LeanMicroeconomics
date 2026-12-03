@@ -36,9 +36,19 @@ consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved cor
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
 | `ExchangeWelfare` | Proves that the pure-exchange core implies Pareto efficiency under the chapter's disposal convention. |
+| `ExponentialUtility` | Proves continuity, strict monotonicity, strict concavity and global support for the exponential preferences used in Problem 14.1(a). |
+| `UnitEdgeworthBox` | Proves the unit-box feasibility representation and global supporting-price certificates for efficient divisions. |
+| `BoundaryEfficientExchange` | Proves an explicit strictly increasing, strictly concave economy whose efficient divisions all lie on the box boundary. |
+| `MixedEfficientExchange` | Proves that another such economy has both an efficient southeast corner and an explicitly computed interior efficient division. |
 | `SpecialGoodsExchange` | Proves the complete box, efficient-set, core and equilibrium characterizations in Problem 14.1(b). |
 | `LogExchangeDemand` | Proves the unique positive-domain logarithmic demand formula from global utility maximization. |
 | `AliceBobExchange` | Proves all equilibria of the literal Problem 14.2 economy, including its unique allocation and every positive price scale. |
+| `TwoOutputUtility` | Proves the continuous Cobb–Douglas representation and its exact positive-domain logarithmic preference bridge. |
+| `TwoOutputDemand` | Proves output-consumption positivity and unique global demand with zero consumption of the input good. |
+| `TwoFirmEconomy` | Proves positive prices, positive wealth and the consumer-demand implications from primitive production assumptions. |
+| `LinearProductionPrimitives` | Proves the literal technologies' properties, zero profits, unit-cost inequalities and exact market clearing. |
+| `LinearProductionCharacterization` | Proves that both firms must be active and derives the unique relative prices, allocations and production plans. |
+| `LinearProductionEquilibrium` | Proves all equilibria in Problems 14.3–14.4, including every positive price scale and reversed ownership. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
 | `NormalizedCounterexample` | Proves that normalized nonzero prices also fail to preserve equilibrium when limiting wealth vanishes. |
 | `EquilibriumContinuity` | Proves equilibrium limits under strict budget feasibility, with positive-wealth and positive-endowment specializations. |
@@ -112,11 +122,28 @@ The only efficient or core allocation gives each consumer twenty units of her
 desired good. Equilibrium prices are precisely equal strictly positive prices.
 The native coalition definitions match Chapter 15's weak-blocking convention.
 
+Problem 14.1(a) supplies two distinct preference examples on the full nonnegative
+orthant. In the first, any division off the south and east edges permits an explicit
+trade that benefits both consumers. In the second, both the southeast corner and
+the interior point `(log 2 / 3, log 2 / 3)` are efficient. Continuity, strict monotonicity
+and strict concavity of both consumers' utilities are proved globally, as are the
+supporting inequalities that certify the two efficient allocations. Strict concavity
+is also bridged to the strict quasi-concavity inequality required by the exercise.
+
 Problem 14.2 uses ordinary logarithms on strictly positive bundles, following the
 same explicit domain convention as Chapter 3. Prices are exactly positive multiples
 of `(18,17)`. Alice consumes `(70/9,210/17)` and Bob `(65/9,130/17)`.
 Optimality and uniqueness are proved globally using logarithmic support inequalities;
 the result does not assume first-order conditions or market-clearing conclusions.
+
+Problems 14.3–14.4 admit zero initial output endowments. They use the continuous
+Cobb–Douglas representation on the full orthant, with an exact logarithmic order
+bridge on positive output bundles. Positive wealth and output consumption are
+derived before using that bridge. Both exercises have prices proportional to
+`(4,3,12)`. The results characterize every consumption and production coordinate
+and prove that reversing ownership leaves the equilibrium set unchanged because
+profits are zero. A common primitive theorem covers endowments `(b,b,5)` for
+`0 ≤ b ≤ 5`, with the two source exercises as exact numerical specializations.
 
 ## Verification
 
@@ -129,7 +156,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 34 modules, and transitive-axiom audits of all 402 declarations (266 theorems).
+of all 44 modules, and transitive-axiom audits of all 514 declarations (359 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

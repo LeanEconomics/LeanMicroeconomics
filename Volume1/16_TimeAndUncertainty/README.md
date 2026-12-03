@@ -6,10 +6,16 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
-| §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `Information`, `InformationTree`, `Figure16` |
-| Proposition 16.2, p. 391, exchange case | Proved: unrestricted equilibrium prices are nonnegative, wheat prices are positive, budgets bind and allocations are Pareto efficient. The production wrapper remains open. | `ExchangeWelfare` |
+| §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `StateClaims`, `InformationStateClaims` | State-based completeness, explicit viability and exact original-state indexing/trading bridges. |
+| `DebtExamples` | Issue-only, retradable and subtree-specific fixed-date debt constructions with primitive restrictions. |
+| `Information`, `InformationTree`, `Figure16` |
+| Proposition 16.2, p. 391 | Proved: all four conclusions in the full production economy, using the existing Chapters 14–15 ownership, wealth, profit-maximization and welfare definitions; prices begin unrestricted. | `StampedProduction`, `ProductionWelfare`, `GeneralEquilibrium` |
 | Definition 16.3; Proposition 16.4, pp. 393–398 | Proved: exact wheat-futures budgets, positive wheat/futures prices, both allocation conversions and market-clearing positions; independent future spot rescaling. | `FuturesBudgets`, `FuturesEquilibria` |
+| Problem 16.1(a–c), p. 432 | Proved: production-equilibrium consequences, nonnegative spot prices from unrestricted dynamic optimality, positive wheat spot prices, and positive futures prices. | `StampedProduction`, `DynamicPriceSigns`, `FuturesEquilibria` |
 | Problem 16.2(a–c), p. 432 | Proved: the assumptions have a strict implication, witnessed by a regular corn-only consumer; monetary claims give the allocation correspondence under the weaker assumption. | `InsatiabilityExamples`, `CashClaims` |
+| Problem 16.3, p. 433 | Proved: expected utility is globally insatiable at every contingency exactly when every state has positive probability and the common path utility is insatiable at every date. | `ExpectedUtility`, `ExpectedInsatiability` |
+| Problem 16.7, p. 433 | Proved: the exact number of independent immediate-successor dividend patterns gives complete markets at every viable price system. | `LocalDividendBasis` |
+| Monetary rescaling, pp. 398–400 | Proved: independent positive currency changes preserve budgets, allocations and equilibrium, with explicit transformed claim prices and holdings. | `MonetaryRescaling` |
 | Definitions 16.6–16.7, pp. 404–406 | Formalized: ex-dividend cash flows, legitimate portfolios, EPPPE, arbitrage and economic viability. | `FinancialMarkets`, `DynamicEconomy`, `Viability` |
 | Proposition 16.8(a), p. 406 | Proved: attainable transfers form a linear subspace. | `FinancialMarkets` |
 | Proposition 16.8(b), pp. 406–407 | Proved: viability, no arbitrage and strictly positive state prices are equivalent; the supporting economy is constructed. | `StatePrices`, `DynamicEconomy`, `Viability` |
@@ -19,9 +25,12 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Lemma 16.11; Problem 16.5, pp. 411–412, 433 | Proved: viable prices equal discounted future dividends; the converse price construction is viable; positivity is exactly a positive future payout. | `PresentValue`, `SecurityPricing` |
 | Proposition 16.12, pp. 412–413 | Proved: EPPPE and Walrasian consumption allocations coincide, with prices and market-clearing portfolios constructed from the primitive assumptions. | `ReverseEquilibrium`, `CompleteEquivalence` |
 | Proposition 16.13, pp. 414–416 | Proved: the number of immediate successors cannot exceed the number of securities with a positive future dividend; trading extension, liquidation and successor rank are derived. | `SubtreeCashFlows`, `SuccessorRank` |
-| §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `RealDividends` |
+| §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `MonetaryRescaling` | Independent positive currency rescaling and explicit price/portfolio formulas. |
+| `ExpectedUtility`, `ExpectedInsatiability` | State paths, cell probabilities and the exact expected-utility insatiability characterization. |
+| `LocalDividendBasis` | Primitive dividend independence, actual edge-claim portfolios and completeness. |
+| `RealDividends` |
 | Table 16.1, p. 415 | Proved: every entry is calculated from the literal tree, with maxima over the sixteen realized state histories. | `MarketCounts` |
-| Assumption 16.5; claim constructions, pp. 403–404, 413–414 | Formalized: primitive security restrictions, literal full and rolling claims; proved completeness at every viable quote vector. State-based claims remain open. | `SecuritiesAssumptions`, `FullClaims`, `RollingClaims` |
+| Assumption 16.5; claim constructions, pp. 403–404, 413–414 | Proved: all primitive restrictions for literal full, state-based, rolling and fixed-date debt structures; all three claim families are complete at every viable quote vector. | `SecuritiesAssumptions`, `FullClaims`, `RollingClaims`, `StateClaims`, `DebtExamples` |
 | Problem 16.12, pp. 417–418, 436 | Proved: arbitrary positive full-claim prices support the original consumption allocation, with explicit spots, portfolios and a general EPPPE bridge. | `PriceIndeterminacy`, `FullClaims` |
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
@@ -30,8 +39,9 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 The Lake package and library are `TimeAndUncertainty`, and the namespace is
 `Kreps.TimeAndUncertainty`. Only the outer directory carries the chapter number.
 Lean and Mathlib remain pinned to 4.34.0, with the same transitive pins as Chapters 1–15.
-This package has no Lake dependency on another chapter. The present financial and subspace
-proofs use Mathlib directly; no earlier chapter source files are copied into this checkpoint.
+This package has no Lake dependency on another chapter. The financial and subspace proofs use Mathlib directly. The production wrapper reuses
+attributed Chapter 14 economy/price modules and selected Chapter 15 welfare results,
+with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 ## Library map
 
@@ -47,6 +57,9 @@ proofs use Mathlib directly; no earlier chapter source files are copied into thi
 | `TreeTransfers`, `RollingClaims` | Buy-and-hold cash flows, chained edge transfers, rolling-claim completeness and viability witness. |
 | `SecuritiesAssumptions` | Assumption 16.5 and its proof for the literal full and rolling claim structures. |
 | `SubtreeCashFlows`, `SuccessorRank` | Trading extension, subtree liquidation identity and the primitive nondefunct-security lower bound. |
+| `GeneralEquilibrium/Basic`, `GeneralEquilibrium/PriceProperties` | Attributed whole-file Chapter 14 economy and price-property prerequisites. |
+| `ProductionWelfare`, `StampedProduction` | Selected Chapter 15 welfare proof and the exact contingency-coordinate production wrapper. |
+| `DynamicPriceSigns` | Local price-sign arguments with arbitrary available wealth, and unrestricted EPPPE wrappers. |
 | `Information` | Information partitions as equivalence relations, quotient cells and date tags. |
 | `EventTree`, `InformationTree` | Finite predecessor trees derived from information partitions and ancestral-chain proofs. |
 | `PresentValue`, `SecurityPricing` | Cash-flow telescoping, buy-and-hold plans, exact pricing formula and viable price construction. |
@@ -85,6 +98,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 333 declaration
-axiom audits: **194 theorems across 31 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 466 declaration
+axiom audits: **270 theorems across 43 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

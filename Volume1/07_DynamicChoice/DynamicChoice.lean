@@ -36,6 +36,21 @@ import DynamicChoice.ConditionalPaths
 import DynamicChoice.SignedOptimality
 import DynamicChoice.SignedRewardOptimality
 import DynamicChoice.TrajectoryOptimality
+import DynamicChoice.ExpectationTranslation
+import DynamicChoice.SignedSelection
+import DynamicChoice.SignedBellman
+import DynamicChoice.TrajectoryPasting
+import DynamicChoice.ControlledStrategies
+import DynamicChoice.FullProbabilityRestriction
+import DynamicChoice.FiniteActionExistence
+import DynamicChoice.SignedFiniteHorizon
+import DynamicChoice.ActionStrategies
+import DynamicChoice.ZeroDiscount
+import DynamicChoice.FiniteLogSavings
+import DynamicChoice.SquareRootSavings
+import DynamicChoice.BinaryExpectations
+import DynamicChoice.ContingentSavings
+import DynamicChoice.BinaryPathLaw
 
 /-!
 # Dynamic choice

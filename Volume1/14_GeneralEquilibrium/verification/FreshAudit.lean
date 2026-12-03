@@ -25,6 +25,7 @@ import Mathlib.Analysis.Real.Pi.Irrational
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 set_option autoImplicit false
 
 /-
@@ -4861,8 +4862,7 @@ theorem brouwer_subtype_from_kakutani {k : ℕ} {S : Set (Fin k → ℝ)}
 end Kreps.GeneralEquilibrium
 
 /-
-Copyright (c) 2026 Robert Kirkby. All rights reserved.
-Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Copyright (c) 2026 Robert Kirkby and KrepsFoundations contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Kirkby, KrepsFoundations contributors
 -/
@@ -5690,6 +5690,1649 @@ theorem problem_14_2 (p : Fin 2 → ℝ) (x : Fin 2 → Fin 2 → ℝ) (z : Empt
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Strictly concave preferences for the Edgeworth examples
+
+Kreps I, Problem 14.1(a), p. 355. Two negative exponential terms give continuous,
+strictly increasing and strictly concave utilities when the nonnegative linear
+features jointly distinguish bundles. These general supporting inequalities are
+used to certify the literal boundary and interior efficiency constructions.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+variable {k : ℕ}
+
+/-- A positive weighted sum of two negative exponentials of linear consumption features. -/
+noncomputable def twoExpUtility (a b : Fin k → ℝ) (c : ℝ) (x : Fin k → ℝ) : ℝ :=
+  -Real.exp (-(a ⬝ᵥ x)) - c * Real.exp (-(b ⬝ᵥ x))
+
+/-- The two-feature utility is continuous on the entire commodity space. -/
+theorem twoExpUtility_continuous (a b : Fin k → ℝ) (c : ℝ) :
+    Continuous (twoExpUtility a b c) := by unfold twoExpUtility; fun_prop
+
+/-- An exponential term obeys its global supporting-line inequality. -/
+theorem negativeExp_support (s t : ℝ) :
+    -Real.exp (-s) + Real.exp (-t) ≤ Real.exp (-t) * (s - t) := by
+  have hh := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (t - s))
+    (Real.exp_pos (-t)).le
+  have he : Real.exp (-t) * Real.exp (t - s) = Real.exp (-s) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [he] at hh
+  nlinarith
+
+/-- Both feature gradients support the complete utility, without a local approximation. -/
+theorem twoExpUtility_support (a b : Fin k → ℝ) {c : ℝ} (hc : 0 ≤ c)
+    (x y : Fin k → ℝ) :
+    twoExpUtility a b c y - twoExpUtility a b c x ≤
+      Real.exp (-(a ⬝ᵥ x)) * (a ⬝ᵥ (y - x)) +
+        c * Real.exp (-(b ⬝ᵥ x)) * (b ⬝ᵥ (y - x)) := by
+  have ha := negativeExp_support (a ⬝ᵥ y) (a ⬝ᵥ x)
+  have hb := mul_le_mul_of_nonneg_left (negativeExp_support (b ⬝ᵥ y) (b ⬝ᵥ x)) hc
+  simp only [twoExpUtility, dotProduct_sub]
+  nlinarith
+
+/-- Distinguishing linear features make the utility strictly concave. -/
+theorem twoExpUtility_strictConcave (a b : Fin k → ℝ) {c : ℝ} (hc : 0 < c)
+    (hsep : ∀ x y : Fin k → ℝ, a ⬝ᵥ x = a ⬝ᵥ y → b ⬝ᵥ x = b ⬝ᵥ y → x = y) :
+    StrictConcaveOn ℝ Set.univ (twoExpUtility a b c) := by
+  refine ⟨convex_univ, ?_⟩
+  intro x _ y _ hxy s t hs ht hst
+  have ha := convexOn_exp.2 (Set.mem_univ (-(a ⬝ᵥ x)))
+    (Set.mem_univ (-(a ⬝ᵥ y))) hs.le ht.le hst
+  have hb := convexOn_exp.2 (Set.mem_univ (-(b ⬝ᵥ x)))
+    (Set.mem_univ (-(b ⬝ᵥ y))) hs.le ht.le hst
+  have hlin (v : Fin k → ℝ) : -(v ⬝ᵥ (s • x + t • y)) =
+      s * -(v ⬝ᵥ x) + t * -(v ⬝ᵥ y) := by
+    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul]
+    ring
+  simp only [smul_eq_mul] at ha hb
+  simp only [twoExpUtility, hlin, smul_eq_mul]
+  by_cases he : a ⬝ᵥ x = a ⬝ᵥ y
+  · have hn : -(b ⬝ᵥ x) ≠ -(b ⬝ᵥ y) := by
+      intro hh
+      exact hxy (hsep x y he (neg_injective hh))
+    have hh := strictConvexOn_exp.2 (Set.mem_univ (-(b ⬝ᵥ x)))
+      (Set.mem_univ (-(b ⬝ᵥ y))) hn hs ht hst
+    simp only [smul_eq_mul] at hh
+    have hh' := mul_lt_mul_of_pos_left hh hc
+    nlinarith
+  · have hh := strictConvexOn_exp.2 (Set.mem_univ (-(a ⬝ᵥ x)))
+      (Set.mem_univ (-(a ⬝ᵥ y))) (fun hh => he (neg_injective hh)) hs ht hst
+    simp only [smul_eq_mul] at hh
+    have hb' := mul_le_mul_of_nonneg_left hb hc.le
+    nlinarith
+
+/-- Nonnegative features preserve the bundle order in their utility values. -/
+theorem twoExpUtility_monotone {a b : Fin k → ℝ} {c : ℝ}
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (hc : 0 ≤ c) :
+    Monotone (twoExpUtility a b c) := by
+  intro x y hxy
+  have ha' : a ⬝ᵥ x ≤ a ⬝ᵥ y :=
+    Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hxy i) (ha i))
+  have hb' : b ⬝ᵥ x ≤ b ⬝ᵥ y :=
+    Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hxy i) (hb i))
+  have hea := Real.exp_le_exp.mpr (neg_le_neg ha')
+  have heb := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (neg_le_neg hb')) hc
+  dsimp [twoExpUtility]
+  linarith
+
+/-- Strict bundle improvement strictly raises utility when the nonnegative features
+assign a positive coefficient to every good. -/
+theorem twoExpUtility_strictMono {a b : Fin k → ℝ} {c : ℝ}
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (hc : 0 < c)
+    (hcover : ∀ i, 0 < a i ∨ 0 < b i) : StrictMono (twoExpUtility a b c) := by
+  intro x y hxy
+  have hle : x ≤ y := hxy.le
+  obtain ⟨j, hj⟩ : ∃ j, x j < y j := by
+    by_contra hn
+    push Not at hn
+    exact hxy.ne (le_antisymm hle hn)
+  have ha' : a ⬝ᵥ x ≤ a ⬝ᵥ y :=
+    Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hle i) (ha i))
+  have hb' : b ⬝ᵥ x ≤ b ⬝ᵥ y :=
+    Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hle i) (hb i))
+  rcases hcover j with haj | hbj
+  · have hs : a ⬝ᵥ x < a ⬝ᵥ y := Finset.sum_lt_sum
+      (fun i _ => mul_le_mul_of_nonneg_left (hle i) (ha i))
+      ⟨j, Finset.mem_univ _, mul_lt_mul_of_pos_left hj haj⟩
+    have hea := Real.exp_lt_exp.mpr (neg_lt_neg hs)
+    have heb := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (neg_le_neg hb')) hc.le
+    dsimp [twoExpUtility]
+    linarith
+  · have hs : b ⬝ᵥ x < b ⬝ᵥ y := Finset.sum_lt_sum
+      (fun i _ => mul_le_mul_of_nonneg_left (hle i) (hb i))
+      ⟨j, Finset.mem_univ _, mul_lt_mul_of_pos_left hj hbj⟩
+    have hea := Real.exp_le_exp.mpr (neg_le_neg ha')
+    have heb := mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (neg_lt_neg hs)) hc
+    dsimp [twoExpUtility]
+    linarith
+
+/-- Strict concavity yields the exact strict quasi-concavity inequality for preferences. -/
+theorem strictConcave_strictPreferenceMix {u : (Fin k → ℝ) → ℝ}
+    (hu : StrictConcaveOn ℝ Set.univ u) {x y : Fin k → ℝ} (hxy : x ≠ y)
+    {t : ℝ} (ht : 0 < t) (ht1 : t < 1) :
+    min (u x) (u y) < u (t • x + (1 - t) • y) := by
+  have hh : t • u x + (1 - t) • u y < u (t • x + (1 - t) • y) :=
+    hu.2 (Set.mem_univ x) (Set.mem_univ y) hxy ht (by linarith) (by ring)
+  have hm0 := mul_le_mul_of_nonneg_left (min_le_left (u x) (u y)) ht.le
+  have hm1 := mul_le_mul_of_nonneg_left (min_le_right (u x) (u y))
+    (show 0 ≤ 1 - t by linarith)
+  simp only [smul_eq_mul] at hh
+  nlinarith
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Unit Edgeworth boxes and global welfare certificates
+
+Kreps I, Problem 14.1(a), p. 355. The economy has one aggregate unit of each good
+and nonnegative consumption. Global supporting inequalities certify efficiency,
+including boundary allocations, without assuming an interior tangency condition.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- A two-person exchange economy with equal half-unit endowments and prescribed utilities. -/
+noncomputable def unitBoxEconomy (u : Fin 2 → (Fin 2 → ℝ) → ℝ) :
+    Economy (Fin 2) Empty 2 where
+  consumption := fun _ => Set.Ici 0
+  utility := u
+  endowment := fun _ _ => 1 / 2
+  endowment_mem := fun _ _ => by norm_num
+  production := Empty.elim
+  production_nonempty := fun f => nomatch f
+  share := fun _ => Empty.elim
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The first consumer's bundle locates a no-waste allocation in the unit box. -/
+def unitBoxAllocation (q : Fin 2 → ℝ) (h : Fin 2) : Fin 2 → ℝ :=
+  if h = 0 then q else fun i => 1 - q i
+
+/-- Feasibility in this economy is exactly coordinate nonnegativity and the unit resource bound. -/
+theorem unitBox_feasible_iff (u : Fin 2 → (Fin 2 → ℝ) → ℝ) (x : Fin 2 → Fin 2 → ℝ) :
+    SociallyFeasible (unitBoxEconomy u) x ↔
+      (∀ h i, 0 ≤ x h i) ∧ ∀ i, x 0 i + x 1 i ≤ 1 := by
+  constructor
+  · rintro ⟨hm, z, hz, hc⟩
+    refine ⟨hm, fun i => ?_⟩
+    have hh := hc i
+    norm_num [unitBoxEconomy, Fin.sum_univ_two] at hh
+    exact hh
+  · rintro ⟨hm, hc⟩
+    refine ⟨hm, Empty.elim, (fun f => nomatch f), fun i => ?_⟩
+    simpa [unitBoxEconomy, Fin.sum_univ_two] using hc i
+
+/-- Every closed-box coordinate defines a feasible allocation without waste. -/
+theorem unitBoxAllocation_feasible (u : Fin 2 → (Fin 2 → ℝ) → ℝ) {q : Fin 2 → ℝ}
+    (hq : q ∈ Set.Icc 0 1) : SociallyFeasible (unitBoxEconomy u) (unitBoxAllocation q) := by
+  apply (unitBox_feasible_iff u _).mpr
+  constructor
+  · intro h i
+    fin_cases h
+    · exact hq.1 i
+    · exact sub_nonneg.mpr (hq.2 i)
+  · intro i
+    simp [unitBoxAllocation]
+
+/-- A positive weighted global welfare maximum is Pareto efficient. -/
+theorem unitBox_efficiency_of_welfare {u : Fin 2 → (Fin 2 → ℝ) → ℝ}
+    {x : Fin 2 → Fin 2 → ℝ} {a : ℝ} (ha : 0 < a)
+    (hx : SociallyFeasible (unitBoxEconomy u) x)
+    (hw : ∀ y, SociallyFeasible (unitBoxEconomy u) y →
+      a * (u 0 (y 0) - u 0 (x 0)) + (u 1 (y 1) - u 1 (x 1)) ≤ 0) :
+    ExchangeEfficient (unitBoxEconomy u) x := by
+  refine ⟨hx, fun y hy hg h => ?_⟩
+  have hw' := hw y hy
+  have h0 : 0 ≤ u 0 (y 0) - u 0 (x 0) := sub_nonneg.mpr (hg 0)
+  have h1 : 0 ≤ u 1 (y 1) - u 1 (x 1) := sub_nonneg.mpr (hg 1)
+  have hm := mul_nonneg ha.le h0
+  have hu0 : u 0 (y 0) ≤ u 0 (x 0) := by
+    have hh : a * (u 0 (y 0) - u 0 (x 0)) ≤ 0 := by linarith
+    apply sub_nonpos.mp
+    by_contra hn
+    exact not_lt_of_ge hh (mul_pos ha (lt_of_not_ge hn))
+  have hu1 : u 1 (y 1) ≤ u 1 (x 1) := by linarith
+  fin_cases h
+  · exact hu0
+  · exact hu1
+
+/-- Two consumers with equal positive-weighted supporting gradients share a global
+supporting price and therefore form an efficient no-waste allocation. -/
+theorem unitBox_efficiency_of_common_support {u : Fin 2 → (Fin 2 → ℝ) → ℝ}
+    {q p : Fin 2 → ℝ} {a : ℝ} (ha : 0 < a) (hq : q ∈ Set.Icc 0 1)
+    (hp : ∀ i, 0 ≤ p i)
+    (h0 : ∀ y, 0 ≤ y → a * (u 0 y - u 0 q) ≤ p ⬝ᵥ (y - q))
+    (h1 : ∀ y, 0 ≤ y → u 1 y - u 1 (fun i => 1 - q i) ≤
+      p ⬝ᵥ (y - (fun i => 1 - q i))) :
+    ExchangeEfficient (unitBoxEconomy u) (unitBoxAllocation q) := by
+  apply unitBox_efficiency_of_welfare ha (unitBoxAllocation_feasible u hq)
+  intro y hy
+  obtain ⟨hy, hc⟩ := (unitBox_feasible_iff u y).mp hy
+  have hu0 := h0 (y 0) (hy 0)
+  have hu1 := h1 (y 1) (hy 1)
+  have hb : p ⬝ᵥ (y 0 - q) + p ⬝ᵥ (y 1 - (fun i => 1 - q i)) ≤ 0 := by
+    have he : p ⬝ᵥ (y 0 - q) + p ⬝ᵥ (y 1 - (fun i => 1 - q i)) =
+        ∑ i, p i * (y 0 i + y 1 i - 1) := by
+      simp only [dotProduct, ← Finset.sum_add_distrib, Pi.sub_apply]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    rw [he]
+    exact Finset.sum_nonpos (fun i _ => mul_nonpos_of_nonneg_of_nonpos (hp i)
+      (sub_nonpos.mpr (hc i)))
+  change a * (u 0 (y 0) - u 0 q) + (u 1 (y 1) - u 1 (fun i => 1 - q i)) ≤ 0
+  linarith
+
+/-- A pair of global supporting gradients certifies the southeast corner whenever
+the first consumer's willingness to exchange good two for good one is at least the second's. -/
+theorem unitBox_corner_of_support {u : Fin 2 → (Fin 2 → ℝ) → ℝ}
+    {g0 g1 : Fin 2 → ℝ} (hg00 : 0 < g0 0) (hg10 : 0 < g1 0) (hg11 : 0 ≤ g1 1)
+    (hr : g1 0 * g0 1 ≤ g1 1 * g0 0)
+    (h0 : ∀ y, 0 ≤ y → u 0 y - u 0 ![1, 0] ≤ g0 0 * (y 0 - 1) + g0 1 * y 1)
+    (h1 : ∀ y, 0 ≤ y → u 1 y - u 1 ![0, 1] ≤ g1 0 * y 0 + g1 1 * (y 1 - 1)) :
+    ExchangeEfficient (unitBoxEconomy u) (unitBoxAllocation ![1, 0]) := by
+  let a := g1 0 / g0 0
+  have ha : 0 < a := div_pos hg10 hg00
+  have ha0 : a * g0 0 = g1 0 := div_mul_cancel₀ _ hg00.ne'
+  have ha1 : a * g0 1 ≤ g1 1 := by
+    dsimp [a]
+    rw [div_mul_eq_mul_div, div_le_iff₀ hg00]
+    exact hr
+  apply unitBox_efficiency_of_common_support ha
+    (by constructor <;> intro i <;> fin_cases i <;> norm_num)
+    (p := g1) (by
+      intro i
+      fin_cases i
+      · exact hg10.le
+      · exact hg11)
+  · intro y hy
+    have hh := mul_le_mul_of_nonneg_left (h0 y hy) ha.le
+    have hm := mul_le_mul_of_nonneg_right ha1 (hy 1)
+    have he : a * (g0 0 * (y 0 - 1) + g0 1 * y 1) =
+        g1 0 * (y 0 - 1) + (a * g0 1) * y 1 := by rw [← ha0]; ring
+    rw [he] at hh
+    norm_num [dotProduct, Fin.sum_univ_two]
+    linarith
+  · intro y hy
+    have hh := h1 y hy
+    have hv : (fun i : Fin 2 => 1 - (![1, 0] : Fin 2 → ℝ) i) = ![0, 1] := by
+      funext i
+      fin_cases i <;> norm_num
+    rw [hv]
+    convert hh using 1
+    simp [dotProduct, Fin.sum_univ_two]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Strictly convex preferences with only boundary-efficient divisions
+
+Kreps I, Problem 14.1(a), first request, p. 355. Consumers have strictly increasing,
+strictly concave negative-exponential utility and opposite favored goods. Every
+efficient no-waste division lies on the south or east edge of the unit box. The
+southeast corner is proved efficient, so the example is not vacuous.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Two consumers with opposite favored goods and a strictly positive lesser-good weight. -/
+noncomputable def boundaryOnlyUtility (h : Fin 2) : (Fin 2 → ℝ) → ℝ :=
+  if h = 0 then twoExpUtility ![1, 0] ![0, 1] (Real.exp (-2))
+  else twoExpUtility ![0, 1] ![1, 0] (Real.exp (-2))
+
+/-- Both preferences in the boundary example are strictly concave on the full space. -/
+theorem boundaryOnly_strictConcave (h : Fin 2) :
+    StrictConcaveOn ℝ Set.univ (boundaryOnlyUtility h) := by
+  fin_cases h
+  · apply twoExpUtility_strictConcave _ _ (Real.exp_pos _)
+    intro x y h0 h1
+    norm_num [dotProduct, Fin.sum_univ_two] at h0 h1
+    funext i
+    fin_cases i
+    · exact h0
+    · exact h1
+  · apply twoExpUtility_strictConcave _ _ (Real.exp_pos _)
+    intro x y h1 h0
+    norm_num [dotProduct, Fin.sum_univ_two] at h0 h1
+    funext i
+    fin_cases i
+    · exact h0
+    · exact h1
+
+/-- Both preferences are strictly increasing for the coordinatewise bundle order. -/
+theorem boundaryOnly_strictMono (h : Fin 2) : StrictMono (boundaryOnlyUtility h) := by
+  fin_cases h <;> apply twoExpUtility_strictMono
+  all_goals first
+    | exact Real.exp_pos _
+    | intro i; fin_cases i <;> norm_num
+
+/-- Both utilities are continuous on the full nonnegative consumption domain. -/
+theorem boundaryOnly_continuous (h : Fin 2) : Continuous (boundaryOnlyUtility h) := by
+  fin_cases h <;> exact twoExpUtility_continuous _ _ _
+
+/-- The southeast corner is a globally efficient allocation in the boundary example. -/
+theorem boundaryOnly_corner_efficient :
+    ExchangeEfficient (unitBoxEconomy boundaryOnlyUtility) (unitBoxAllocation ![1, 0]) := by
+  have hc : Real.exp (-2) ≤ Real.exp (-1) := Real.exp_le_exp.mpr (by norm_num)
+  apply unitBox_efficiency_of_common_support (a := 1) (p := fun _ => Real.exp (-1))
+    (by norm_num) (by constructor <;> intro i <;> fin_cases i <;> norm_num)
+    (fun _ => (Real.exp_pos _).le)
+  · intro y hy
+    have hh := twoExpUtility_support (![1, 0] : Fin 2 → ℝ) ![0, 1]
+      (Real.exp_pos (-2)).le ![1, 0] y
+    have hm := mul_le_mul_of_nonneg_right hc (hy 1)
+    norm_num [boundaryOnlyUtility, twoExpUtility, dotProduct, Fin.sum_univ_two] at hh ⊢
+    nlinarith
+  · intro y hy
+    have hh := twoExpUtility_support (![0, 1] : Fin 2 → ℝ) ![1, 0]
+      (Real.exp_pos (-2)).le ![0, 1] y
+    have hm := mul_le_mul_of_nonneg_right hc (hy 0)
+    norm_num [boundaryOnlyUtility, twoExpUtility, dotProduct, Fin.sum_univ_two] at hh ⊢
+    nlinarith
+
+/-- A small swap toward the favored good strictly improves the separable exponential utility. -/
+theorem boundaryExp_swap_gain {d v t : ℝ} (ht : 0 < t) (hv : 0 ≤ v) (hd : d + t ≤ 1) :
+    -Real.exp (-d) - Real.exp (-2) * Real.exp (-v) <
+      -Real.exp (-(d + t)) - Real.exp (-2) * Real.exp (-(v - t)) := by
+  have he1 : Real.exp t * Real.exp (-(d + t)) = Real.exp (-d) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have he2 : Real.exp t * Real.exp (-v) = Real.exp (-(v - t)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hsmall : Real.exp (-2) * Real.exp (-v) < Real.exp (-1) := by
+    rw [← Real.exp_add]
+    apply Real.exp_lt_exp.mpr
+    linarith
+  have hlarge : Real.exp (-1) ≤ Real.exp (-(d + t)) :=
+    Real.exp_le_exp.mpr (by linarith)
+  have hf := mul_pos (sub_pos.mpr (Real.one_lt_exp_iff.mpr ht))
+    (sub_pos.mpr (hsmall.trans_le hlarge))
+  have he : (-Real.exp (-(d + t)) - Real.exp (-2) * Real.exp (-(v - t))) -
+      (-Real.exp (-d) - Real.exp (-2) * Real.exp (-v)) =
+      (Real.exp t - 1) * (Real.exp (-(d + t)) - Real.exp (-2) * Real.exp (-v)) := by
+    linear_combination -he1 + Real.exp (-2) * he2
+  exact sub_pos.mp (he.symm ▸ hf)
+
+/-- If both consumers hold a positive amount of their lesser good, an explicit feasible
+bilateral swap strictly benefits both; no first-order condition is used. -/
+theorem boundaryOnly_improvement {x : Fin 2 → Fin 2 → ℝ}
+    (hx : SociallyFeasible (unitBoxEconomy boundaryOnlyUtility) x)
+    (h01 : 0 < x 0 1) (h10 : 0 < x 1 0) :
+    ∃ y, SociallyFeasible (unitBoxEconomy boundaryOnlyUtility) y ∧
+      ∀ h, boundaryOnlyUtility h (x h) < boundaryOnlyUtility h (y h) := by
+  obtain ⟨hn, hc⟩ := (unitBox_feasible_iff _ _).mp hx
+  let t := min (x 0 1) (x 1 0) / 2
+  have ht : 0 < t := div_pos (lt_min h01 h10) (by norm_num)
+  have ht01 : t ≤ x 0 1 := by
+    have hh := min_le_left (x 0 1) (x 1 0)
+    dsimp [t]
+    linarith
+  have ht10 : t ≤ x 1 0 := by
+    have hh := min_le_right (x 0 1) (x 1 0)
+    dsimp [t]
+    linarith
+  let y : Fin 2 → Fin 2 → ℝ := ![![x 0 0 + t, x 0 1 - t], ![x 1 0 - t, x 1 1 + t]]
+  have hy : SociallyFeasible (unitBoxEconomy boundaryOnlyUtility) y := by
+    apply (unitBox_feasible_iff _ _).mpr
+    constructor
+    · intro h i
+      fin_cases h <;> fin_cases i
+      · exact add_nonneg (hn 0 0) ht.le
+      · exact sub_nonneg.mpr ht01
+      · exact sub_nonneg.mpr ht10
+      · exact add_nonneg (hn 1 1) ht.le
+    · intro i
+      fin_cases i
+      · change (x 0 0 + t) + (x 1 0 - t) ≤ 1
+        linarith [hc 0]
+      · change (x 0 1 - t) + (x 1 1 + t) ≤ 1
+        linarith [hc 1]
+  refine ⟨y, hy, fun h => ?_⟩
+  fin_cases h
+  · have hh := boundaryExp_swap_gain ht (hn 0 1)
+      (show x 0 0 + t ≤ 1 by linarith [hc 0])
+    simpa [boundaryOnlyUtility, twoExpUtility, dotProduct, Fin.sum_univ_two, y] using hh
+  · have hh := boundaryExp_swap_gain ht (hn 1 0)
+      (show x 1 1 + t ≤ 1 by linarith [hc 1])
+    simpa [boundaryOnlyUtility, twoExpUtility, dotProduct, Fin.sum_univ_two, y] using hh
+
+/-- Every efficient division lies on the south or east boundary of the Edgeworth box. -/
+theorem boundaryOnly_efficient_boundary {q : Fin 2 → ℝ} (hq : q ∈ Set.Icc 0 1)
+    (he : ExchangeEfficient (unitBoxEconomy boundaryOnlyUtility) (unitBoxAllocation q)) :
+    q 1 = 0 ∨ q 0 = 1 := by
+  by_contra hn
+  push Not at hn
+  have h01 : 0 < unitBoxAllocation q 0 1 := lt_of_le_of_ne (hq.1 1) hn.1.symm
+  have h10 : 0 < unitBoxAllocation q 1 0 := sub_pos.mpr (lt_of_le_of_ne (hq.2 0) hn.2)
+  obtain ⟨y, hy, hh⟩ := boundaryOnly_improvement he.1 h01 h10
+  have hbad := he.2 y hy (fun h => (hh h).le) 0
+  exact not_lt_of_ge hbad (hh 0)
+
+/-- **Problem 14.1(a), first request:** an explicit continuous, strictly increasing,
+strictly concave example with nonempty efficiency set entirely on the box boundary. -/
+theorem problem_14_1a_boundary :
+    (∀ h, Continuous (boundaryOnlyUtility h) ∧ StrictMono (boundaryOnlyUtility h) ∧
+      StrictConcaveOn ℝ Set.univ (boundaryOnlyUtility h)) ∧
+    ExchangeEfficient (unitBoxEconomy boundaryOnlyUtility) (unitBoxAllocation ![1, 0]) ∧
+    ∀ q ∈ Set.Icc (0 : Fin 2 → ℝ) 1,
+      ExchangeEfficient (unitBoxEconomy boundaryOnlyUtility) (unitBoxAllocation q) →
+        q 1 = 0 ∨ q 0 = 1 :=
+  ⟨fun h => ⟨boundaryOnly_continuous h, boundaryOnly_strictMono h, boundaryOnly_strictConcave h⟩,
+    boundaryOnly_corner_efficient, fun _ hq he => boundaryOnly_efficient_boundary hq he⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A corner and an interior efficient division in the same economy
+
+Kreps I, Problem 14.1(a), second question, p. 355. The answer is yes. The explicit
+negative-exponential preferences below are globally continuous, strictly increasing,
+and strictly concave. Both the southeast corner and the interior division located
+at `(log 2 / 3, log 2 / 3)` in the unit box are globally Pareto efficient.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- A small positive curvature parameter with an exact exponential value. -/
+noncomputable def mixedCurvature : ℝ := Real.log (21 / 20)
+
+/-- The curvature is positive and its exponential is exactly `21/20`. -/
+theorem mixedCurvature_properties : 0 < mixedCurvature ∧ Real.exp mixedCurvature = 21 / 20 :=
+  ⟨Real.log_pos (by norm_num), Real.exp_log (by norm_num)⟩
+
+/-- Nonhomothetic exponential utilities for the mixed boundary/interior example. -/
+noncomputable def mixedBoxUtility (h : Fin 2) : (Fin 2 → ℝ) → ℝ :=
+  if h = 0 then twoExpUtility ![1, 0] ![2, 2] 1
+  else twoExpUtility ![mixedCurvature, 0] ![0, mixedCurvature] (1 / 2)
+
+/-- The feature rows distinguish bundles, giving both consumers strictly concave utility. -/
+theorem mixedBox_strictConcave (h : Fin 2) :
+    StrictConcaveOn ℝ Set.univ (mixedBoxUtility h) := by
+  have he := mixedCurvature_properties.1
+  fin_cases h
+  · apply twoExpUtility_strictConcave _ _ (by norm_num : (0 : ℝ) < 1)
+    intro x y h0 h1
+    norm_num [dotProduct, Fin.sum_univ_two] at h0 h1
+    funext i
+    fin_cases i
+    · exact h0
+    · change x 1 = y 1
+      linarith
+  · apply twoExpUtility_strictConcave _ _ (by norm_num : (0 : ℝ) < 1 / 2)
+    intro x y h0 h1
+    norm_num [dotProduct, Fin.sum_univ_two] at h0 h1
+    funext i
+    fin_cases i
+    · exact h0.resolve_right he.ne'
+    · exact h1.resolve_right he.ne'
+
+/-- The mixed example's utilities are strictly increasing in the bundle order. -/
+theorem mixedBox_strictMono (h : Fin 2) : StrictMono (mixedBoxUtility h) := by
+  have he := mixedCurvature_properties.1
+  fin_cases h <;> apply twoExpUtility_strictMono
+  all_goals norm_num
+  all_goals first | exact he.le | exact he
+
+/-- The mixed example's utilities are continuous, including the boundary of the orthant. -/
+theorem mixedBox_continuous (h : Fin 2) : Continuous (mixedBoxUtility h) := by
+  fin_cases h <;> exact twoExpUtility_continuous _ _ _
+
+/-- Alice's two-coordinate supporting gradient. -/
+noncomputable def mixedGradientA (x : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  ![Real.exp (-x 0) + 2 * Real.exp (-(2 * x 0 + 2 * x 1)),
+    2 * Real.exp (-(2 * x 0 + 2 * x 1))]
+
+/-- Bob's two-coordinate supporting gradient. -/
+noncomputable def mixedGradientB (x : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  ![mixedCurvature * Real.exp (-(mixedCurvature * x 0)),
+    (mixedCurvature / 2) * Real.exp (-(mixedCurvature * x 1))]
+
+/-- Alice's displayed gradient gives a global supporting inequality. -/
+theorem mixed_support_A (x y : Fin 2 → ℝ) :
+    mixedBoxUtility 0 y - mixedBoxUtility 0 x ≤ mixedGradientA x ⬝ᵥ (y - x) := by
+  have hh := twoExpUtility_support (![1, 0] : Fin 2 → ℝ) ![2, 2] zero_le_one x y
+  norm_num [mixedBoxUtility, twoExpUtility, mixedGradientA, dotProduct,
+    Fin.sum_univ_two] at hh ⊢
+  nlinarith
+
+/-- Bob's displayed gradient gives a global supporting inequality. -/
+theorem mixed_support_B (x y : Fin 2 → ℝ) :
+    mixedBoxUtility 1 y - mixedBoxUtility 1 x ≤ mixedGradientB x ⬝ᵥ (y - x) := by
+  have hh := twoExpUtility_support (![mixedCurvature, 0] : Fin 2 → ℝ)
+    ![0, mixedCurvature] (show (0 : ℝ) ≤ 1 / 2 by norm_num) x y
+  norm_num [mixedBoxUtility, twoExpUtility, mixedGradientB, dotProduct,
+    Fin.sum_univ_two] at hh ⊢
+  nlinarith
+
+/-- A simple exact exponential bound used in the corner's supporting-price comparison. -/
+theorem exp_one_gt_nine_quarters : (9 / 4 : ℝ) < Real.exp 1 := by
+  have hh := Real.add_one_lt_exp (show (1 / 2 : ℝ) ≠ 0 by norm_num)
+  have he : Real.exp 1 = Real.exp (1 / 2) * Real.exp (1 / 2) := by
+    rw [← Real.exp_add]
+    norm_num
+  rw [he]
+  nlinarith [Real.exp_pos (1 / 2)]
+
+/-- At the southeast corner Alice's gradient ratio is greater than `21/10`. -/
+theorem mixed_corner_gradient_A :
+    (21 / 10 : ℝ) * mixedGradientA ![1, 0] 1 ≤ mixedGradientA ![1, 0] 0 := by
+  have he : Real.exp 1 * Real.exp (-2) = Real.exp (-1) := by
+    rw [← Real.exp_add]
+    norm_num
+  have hh := mul_le_mul_of_nonneg_right exp_one_gt_nine_quarters.le (Real.exp_pos (-2)).le
+  norm_num [mixedGradientA]
+  nlinarith [Real.exp_pos (-2)]
+
+/-- Bob's gradient ratio at the southeast corner is exactly `21/10`. -/
+theorem mixed_corner_gradient_B :
+    mixedGradientB ![0, 1] 0 = (21 / 10 : ℝ) * mixedGradientB ![0, 1] 1 := by
+  have he := Real.exp_add mixedCurvature (-mixedCurvature)
+  rw [add_neg_cancel, Real.exp_zero, mixedCurvature_properties.2] at he
+  norm_num [mixedGradientB]
+  nlinarith [congrArg (fun r : ℝ => mixedCurvature * r) he]
+
+/-- The southeast corner is efficient even though the same economy also has an interior
+efficient division. -/
+theorem mixedBox_corner_efficient :
+    ExchangeEfficient (unitBoxEconomy mixedBoxUtility) (unitBoxAllocation ![1, 0]) := by
+  have he := mixedCurvature_properties.1
+  have hb : 0 ≤ mixedGradientB ![0, 1] 1 := by
+    dsimp [mixedGradientB]
+    positivity
+  apply unitBox_corner_of_support (g0 := mixedGradientA ![1, 0])
+    (g1 := mixedGradientB ![0, 1]) (by dsimp [mixedGradientA]; positivity)
+    (by simpa [mixedGradientB] using he) hb
+  · rw [mixed_corner_gradient_B]
+    have hh := mul_le_mul_of_nonneg_left mixed_corner_gradient_A hb
+    nlinarith
+  · intro y _
+    simpa [dotProduct, Fin.sum_univ_two] using mixed_support_A ![1, 0] y
+  · intro y _
+    simpa [dotProduct, Fin.sum_univ_two] using mixed_support_B ![0, 1] y
+
+/-- The first consumer's diagonal coordinate at the explicit interior efficient division. -/
+noncomputable def mixedInteriorCoordinate : ℝ := Real.log 2 / 3
+
+/-- The coordinate is strictly inside the box and has the required exponential identity. -/
+theorem mixedInterior_properties : 0 < mixedInteriorCoordinate ∧ mixedInteriorCoordinate < 1 ∧
+    Real.exp (3 * mixedInteriorCoordinate) = 2 := by
+  have hpos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlt : Real.log 2 < 3 := by
+    have hh := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
+    linarith
+  refine ⟨by dsimp [mixedInteriorCoordinate]; positivity,
+    by dsimp [mixedInteriorCoordinate]; linarith, ?_⟩
+  have he : 3 * mixedInteriorCoordinate = Real.log 2 := by dsimp [mixedInteriorCoordinate]; ring
+  rw [he, Real.exp_log (by norm_num)]
+
+/-- Alice's gradient ratio at the interior division is exactly two. -/
+theorem mixedInterior_gradient_A :
+    mixedGradientA (fun _ => mixedInteriorCoordinate) 0 =
+      2 * mixedGradientA (fun _ => mixedInteriorCoordinate) 1 := by
+  have he : Real.exp (-mixedInteriorCoordinate) =
+      2 * Real.exp (-(2 * mixedInteriorCoordinate + 2 * mixedInteriorCoordinate)) := by
+    calc
+      _ = Real.exp (3 * mixedInteriorCoordinate +
+          -(2 * mixedInteriorCoordinate + 2 * mixedInteriorCoordinate)) := by
+        congr 1
+        ring
+      _ = Real.exp (3 * mixedInteriorCoordinate) *
+          Real.exp (-(2 * mixedInteriorCoordinate + 2 * mixedInteriorCoordinate)) :=
+        Real.exp_add _ _
+      _ = _ := by rw [mixedInterior_properties.2.2]
+  dsimp [mixedGradientA]
+  linarith
+
+/-- Bob's gradient ratio at any equal-coordinate bundle is exactly two. -/
+theorem mixedInterior_gradient_B :
+    mixedGradientB (fun _ => 1 - mixedInteriorCoordinate) 0 =
+      2 * mixedGradientB (fun _ => 1 - mixedInteriorCoordinate) 1 := by
+  dsimp [mixedGradientB]
+  ring
+
+/-- The explicit diagonal division is globally efficient and gives both consumers both goods. -/
+theorem mixedBox_interior_efficient :
+    ExchangeEfficient (unitBoxEconomy mixedBoxUtility)
+      (unitBoxAllocation (fun _ => mixedInteriorCoordinate)) := by
+  let q : Fin 2 → ℝ := fun _ => mixedInteriorCoordinate
+  let g0 := mixedGradientA q
+  let g1 := mixedGradientB (fun i => 1 - q i)
+  have hg0 : 0 < g0 1 := by dsimp [g0, mixedGradientA]; positivity
+  have hg1 : ∀ i, 0 < g1 i := by
+    have he := mixedCurvature_properties.1
+    intro i
+    fin_cases i <;> dsimp [g1, mixedGradientB] <;> positivity
+  let a := g1 1 / g0 1
+  have ha : 0 < a := div_pos (hg1 1) hg0
+  have he1 : a * g0 1 = g1 1 := div_mul_cancel₀ _ hg0.ne'
+  have he0 : a * g0 0 = g1 0 := by
+    have h0 := mixedInterior_gradient_A
+    have h1 := mixedInterior_gradient_B
+    change g0 0 = 2 * g0 1 at h0
+    change g1 0 = 2 * g1 1 at h1
+    rw [h0, h1]
+    nlinarith
+  apply unitBox_efficiency_of_common_support ha
+    (q := q) (p := g1)
+    ⟨fun _ => mixedInterior_properties.1.le, fun _ => mixedInterior_properties.2.1.le⟩
+    (fun i => (hg1 i).le)
+  · intro y _
+    have hh := mul_le_mul_of_nonneg_left (mixed_support_A q y) ha.le
+    have heq : a * (mixedGradientA q ⬝ᵥ (y - q)) = g1 ⬝ᵥ (y - q) := by
+      change a * (g0 ⬝ᵥ (y - q)) = _
+      simp only [dotProduct, Fin.sum_univ_two, Pi.sub_apply]
+      linear_combination (y 0 - q 0) * he0 + (y 1 - q 1) * he1
+    rwa [heq] at hh
+  · intro y _
+    exact mixed_support_B (fun i => 1 - q i) y
+
+/-- **Problem 14.1(a), second question:** strictly increasing, strictly convex preferences
+can have both the southeast corner and a fully interior Pareto-efficient division. -/
+theorem problem_14_1a_mixed :
+    (∀ h, Continuous (mixedBoxUtility h) ∧ StrictMono (mixedBoxUtility h) ∧
+      StrictConcaveOn ℝ Set.univ (mixedBoxUtility h)) ∧
+    ExchangeEfficient (unitBoxEconomy mixedBoxUtility) (unitBoxAllocation ![1, 0]) ∧
+    ∃ q : Fin 2 → ℝ, (∀ i, 0 < q i ∧ q i < 1) ∧
+      ExchangeEfficient (unitBoxEconomy mixedBoxUtility) (unitBoxAllocation q) :=
+  ⟨fun h => ⟨mixedBox_continuous h, mixedBox_strictMono h, mixedBox_strictConcave h⟩,
+    mixedBox_corner_efficient, fun _ => mixedInteriorCoordinate,
+    (fun _ => ⟨mixedInterior_properties.1, mixedInterior_properties.2.1⟩),
+    mixedBox_interior_efficient⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The logarithmic production examples on their full consumption domain
+
+Kreps I, Problems 14.3--14.5, pp. 355--356. Good three gives no utility and initial
+endowments can contain zero of both consumption goods. As in Chapter 3's
+`CobbDouglasDemand` and `PositiveLogDemand`, the ordinary logarithmic preferences
+are represented by the equivalent Cobb-Douglas product on the positive region,
+with continuous zero utility at the boundary. The log transformation is used only
+after positivity has been proved; Lean's arbitrary value of `log 0` is never used.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Cobb-Douglas utility from two outputs, with an irrelevant third input commodity. -/
+noncomputable def twoOutputUtility (a : ℝ) (x : Fin 3 → ℝ) : ℝ :=
+  (x 0) ^ a * (x 1) ^ (1 - a)
+
+/-- Positive exponent weights give a continuous full-domain utility representation. -/
+theorem twoOutputUtility_continuous {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+    Continuous (twoOutputUtility a) := by
+  exact ((Real.continuous_rpow_const ha.le).comp (continuous_apply 0)).mul
+    ((Real.continuous_rpow_const (by linarith : 0 ≤ 1 - a)).comp (continuous_apply 1))
+
+/-- Utility is nonnegative on the nonnegative consumption orthant. -/
+theorem twoOutputUtility_nonneg (a : ℝ) {x : Fin 3 → ℝ} (hx : 0 ≤ x) :
+    0 ≤ twoOutputUtility a x :=
+  mul_nonneg (Real.rpow_nonneg (hx 0) a) (Real.rpow_nonneg (hx 1) (1 - a))
+
+/-- Strictly positive quantities of both outputs give strictly positive utility. -/
+theorem twoOutputUtility_pos (a : ℝ) {x : Fin 3 → ℝ} (h0 : 0 < x 0) (h1 : 0 < x 1) :
+    0 < twoOutputUtility a x :=
+  mul_pos (Real.rpow_pos_of_pos h0 a) (Real.rpow_pos_of_pos h1 (1 - a))
+
+/-- A zero quantity of the first output gives zero utility. -/
+theorem twoOutputUtility_zero_first {a : ℝ} (ha : 0 < a) {x : Fin 3 → ℝ} (hx : x 0 = 0) :
+    twoOutputUtility a x = 0 := by
+  simp [twoOutputUtility, hx, Real.zero_rpow ha.ne']
+
+/-- A zero quantity of the second output gives zero utility. -/
+theorem twoOutputUtility_zero_second {a : ℝ} (ha1 : a < 1) {x : Fin 3 → ℝ} (hx : x 1 = 0) :
+    twoOutputUtility a x = 0 := by
+  simp [twoOutputUtility, hx, Real.zero_rpow (show 1 - a ≠ 0 by linarith)]
+
+/-- Positive utility excludes both output-coordinate boundaries. -/
+theorem twoOutputUtility_positive_iff {a : ℝ} (ha : 0 < a) (ha1 : a < 1)
+    {x : Fin 3 → ℝ} (hx : 0 ≤ x) :
+    0 < twoOutputUtility a x ↔ 0 < x 0 ∧ 0 < x 1 := by
+  constructor
+  · intro hu
+    constructor
+    · by_contra hn
+      have he : x 0 = 0 := le_antisymm (le_of_not_gt hn) (hx 0)
+      rw [twoOutputUtility_zero_first ha he] at hu
+      exact lt_irrefl 0 hu
+    · by_contra hn
+      have he : x 1 = 0 := le_antisymm (le_of_not_gt hn) (hx 1)
+      rw [twoOutputUtility_zero_second ha1 he] at hu
+      exact lt_irrefl 0 hu
+  · exact fun h => twoOutputUtility_pos a h.1 h.2
+
+/-- On the positive output region, this is exactly the source's logarithmic preference. -/
+theorem twoOutputUtility_log (a : ℝ) {x : Fin 3 → ℝ} (h0 : 0 < x 0) (h1 : 0 < x 1) :
+    Real.log (twoOutputUtility a x) = a * Real.log (x 0) + (1 - a) * Real.log (x 1) := by
+  rw [twoOutputUtility, Real.log_mul (Real.rpow_pos_of_pos h0 a).ne'
+    (Real.rpow_pos_of_pos h1 (1 - a)).ne', Real.log_rpow h0, Real.log_rpow h1]
+
+/-- The positive-domain logarithm preserves every utility comparison in both directions. -/
+theorem twoOutputUtility_log_order (a : ℝ) {x y : Fin 3 → ℝ}
+    (hx0 : 0 < x 0) (hx1 : 0 < x 1) (hy0 : 0 < y 0) (hy1 : 0 < y 1) :
+    twoOutputUtility a x ≤ twoOutputUtility a y ↔
+      a * Real.log (x 0) + (1 - a) * Real.log (x 1) ≤
+        a * Real.log (y 0) + (1 - a) * Real.log (y 1) := by
+  rw [← Real.log_le_log_iff (twoOutputUtility_pos a hx0 hx1) (twoOutputUtility_pos a hy0 hy1),
+    twoOutputUtility_log a hx0 hx1, twoOutputUtility_log a hy0 hy1]
+
+/-- Both output preferences are nondecreasing; the third good is irrelevant. -/
+theorem twoOutputUtility_monotone {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+    MonotoneOn (twoOutputUtility a) (Set.Ici 0) := by
+  intro x hx y hy hxy
+  exact mul_le_mul (Real.rpow_le_rpow (hx 0) (hxy 0) ha.le)
+    (Real.rpow_le_rpow (hx 1) (hxy 1) (by linarith))
+    (Real.rpow_nonneg (hx 1) (1 - a)) (Real.rpow_nonneg (hy 0) a)
+
+/-- At a positive output bundle, increasing the first output strictly raises utility. -/
+theorem twoOutputUtility_raise_first {a : ℝ} (ha : 0 < a) {x : Fin 3 → ℝ}
+    (hx0 : 0 ≤ x 0) (hx1 : 0 < x 1) {t : ℝ} (ht : 0 < t) :
+    twoOutputUtility a x < twoOutputUtility a (x + Pi.single 0 t) := by
+  have hh := mul_lt_mul_of_pos_right
+    (Real.rpow_lt_rpow hx0 (lt_add_of_pos_right _ ht) ha)
+    (Real.rpow_pos_of_pos hx1 (1 - a))
+  simpa [twoOutputUtility] using hh
+
+/-- At a positive output bundle, increasing the second output strictly raises utility. -/
+theorem twoOutputUtility_raise_second {a : ℝ} (ha1 : a < 1) {x : Fin 3 → ℝ}
+    (hx0 : 0 < x 0) (hx1 : 0 ≤ x 1) {t : ℝ} (ht : 0 < t) :
+    twoOutputUtility a x < twoOutputUtility a (x + Pi.single 1 t) := by
+  have hh := mul_lt_mul_of_pos_left
+    (Real.rpow_lt_rpow hx1 (lt_add_of_pos_right _ ht) (show 0 < 1 - a by linarith))
+    (Real.rpow_pos_of_pos hx0 a)
+  simpa [twoOutputUtility] using hh
+
+/-- Every bundle admits a strictly better bundle on the full orthant, including zero boundaries. -/
+theorem twoOutputUtility_insatiable {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+    GloballyInsatiableOn (Set.Ici 0) (twoOutputUtility a) := by
+  intro x hx
+  have hx0 : 0 ≤ x 0 := hx 0
+  have hx1 : 0 ≤ x 1 := hx 1
+  let y : Fin 3 → ℝ := ![x 0 + 1, x 1 + 1, x 2]
+  have hy : 0 ≤ y := by
+    intro i
+    fin_cases i
+    · exact add_nonneg (hx 0) zero_le_one
+    · exact add_nonneg (hx 1) zero_le_one
+    · exact hx 2
+  refine ⟨y, hy, ?_⟩
+  have hypos : 0 < twoOutputUtility a y :=
+    twoOutputUtility_pos a (by dsimp [y]; linarith) (by dsimp [y]; linarith)
+  by_cases h0 : x 0 = 0
+  · rwa [twoOutputUtility_zero_first ha h0]
+  by_cases h1 : x 1 = 0
+  · rwa [twoOutputUtility_zero_second ha1 h1]
+  have hfirst := twoOutputUtility_raise_first ha (hx 0)
+    (lt_of_le_of_ne hx1 (Ne.symm h1)) zero_lt_one
+  apply hfirst.trans_le
+  apply twoOutputUtility_monotone ha ha1
+  · intro i
+    change 0 ≤ x i + (Pi.single 0 (1 : ℝ) : Fin 3 → ℝ) i
+    exact add_nonneg (hx i) (by by_cases hi : i = 0 <;> simp [hi])
+  · exact hy
+  · intro i
+    fin_cases i <;> dsimp [y] <;> simp
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Consumer demands in the three-good production examples
+
+Kreps I, Problems 14.3--14.5, pp. 355--356. At positive wealth and positive prices,
+the consumer spends the two utility weights on the output goods and consumes
+none of the input good. Positivity, global optimality and uniqueness are derived
+on the full nonnegative orthant, with the logarithmic bridge used only inside it.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Positive wealth admits a strictly positive output bundle even when output prices vanish. -/
+theorem twoOutput_affordable_positive {p : Fin 3 → ℝ} {w : ℝ}
+    (hp0 : 0 ≤ p 0) (hp1 : 0 ≤ p 1) (hw : 0 < w) :
+    ∃ y : Fin 3 → ℝ, 0 ≤ y ∧ p ⬝ᵥ y ≤ w ∧ 0 < y 0 ∧ 0 < y 1 := by
+  let t := w / (p 0 + p 1 + 1)
+  have hd : 0 < p 0 + p 1 + 1 := by linarith
+  have ht : 0 < t := div_pos hw hd
+  have he : t * (p 0 + p 1 + 1) = w := div_mul_cancel₀ _ hd.ne'
+  refine ⟨![t, t, 0], ?_, ?_, ht, ht⟩
+  · intro i
+    fin_cases i
+    · exact ht.le
+    · exact ht.le
+    · exact le_rfl
+  · simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+      Fin.succ_one_eq_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, add_zero]
+    change p 0 * t + (p 1 * t + p 2 * 0) ≤ w
+    rw [mul_zero, add_zero]
+    nlinarith
+
+/-- Every optimum at positive wealth consumes strictly positive quantities of both outputs. -/
+theorem twoOutput_optimizer_positive {a w : ℝ} {p x : Fin 3 → ℝ}
+    (ha : 0 < a) (ha1 : a < 1) (hp0 : 0 ≤ p 0) (hp1 : 0 ≤ p 1) (hw : 0 < w)
+    (hx : 0 ≤ x)
+    (ho : ∀ y, 0 ≤ y → p ⬝ᵥ y ≤ w → twoOutputUtility a y ≤ twoOutputUtility a x) :
+    0 < x 0 ∧ 0 < x 1 := by
+  obtain ⟨y, hy, hb, hy0, hy1⟩ := twoOutput_affordable_positive hp0 hp1 hw
+  exact (twoOutputUtility_positive_iff ha ha1 hx).mp
+    ((twoOutputUtility_pos a hy0 hy1).trans_le (ho y hy hb))
+
+/-- The expenditure-share demand consumes no utility-irrelevant input commodity. -/
+noncomputable def twoOutputDemand (a : ℝ) (p : Fin 3 → ℝ) (w : ℝ) : Fin 3 → ℝ :=
+  ![a * w / p 0, (1 - a) * w / p 1, 0]
+
+/-- The demand formula is nonnegative, with both outputs strictly positive. -/
+theorem twoOutputDemand_feasible {a w : ℝ} {p : Fin 3 → ℝ}
+    (ha : 0 < a) (ha1 : a < 1) (hp : ∀ i, 0 < p i) (hw : 0 < w) :
+    0 ≤ twoOutputDemand a p w ∧ 0 < twoOutputDemand a p w 0 ∧
+      0 < twoOutputDemand a p w 1 := by
+  have h0 : 0 < a * w / p 0 := div_pos (mul_pos ha hw) (hp 0)
+  have h1 : 0 < (1 - a) * w / p 1 := div_pos (mul_pos (by linarith) hw) (hp 1)
+  refine ⟨?_, h0, h1⟩
+  intro i
+  fin_cases i
+  · exact h0.le
+  · exact h1.le
+  · exact le_rfl
+
+/-- The demand formula exhausts the consumer's wealth. -/
+theorem twoOutputDemand_budget {a w : ℝ} {p : Fin 3 → ℝ} (hp : ∀ i, 0 < p i) :
+    p ⬝ᵥ twoOutputDemand a p w = w := by
+  simp only [twoOutputDemand, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.succ_zero_eq_one, Fin.succ_one_eq_two, Fin.isValue, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, add_zero]
+  change p 0 * (a * w / p 0) + (p 1 * ((1 - a) * w / p 1) + p 2 * 0) = w
+  rw [mul_zero, add_zero]
+  rw [mul_div_cancel₀ _ (hp 0).ne', mul_div_cancel₀ _ (hp 1).ne']
+  ring
+
+/-- Discarding nonnegative spending on good three leaves an affordable two-output bundle. -/
+theorem twoOutput_budget_project {p x : Fin 3 → ℝ} {w : ℝ}
+    (hp2 : 0 ≤ p 2) (hx2 : 0 ≤ x 2) (hb : p ⬝ᵥ x ≤ w) :
+    (![p 0, p 1] : Fin 2 → ℝ) ⬝ᵥ ![x 0, x 1] ≤ w := by
+  have hh := mul_nonneg hp2 hx2
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, add_zero] at hb ⊢
+  linarith
+
+/-- Positive-price share demands globally maximize the continuous product utility,
+including comparisons against zero-boundary bundles. -/
+theorem twoOutputDemand_optimal {a w : ℝ} {p y : Fin 3 → ℝ}
+    (ha : 0 < a) (ha1 : a < 1) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hy : 0 ≤ y) (hb : p ⬝ᵥ y ≤ w) :
+    twoOutputUtility a y ≤ twoOutputUtility a (twoOutputDemand a p w) := by
+  have hc := twoOutputDemand_feasible ha ha1 hp hw
+  by_cases h0 : y 0 = 0
+  · rw [twoOutputUtility_zero_first ha h0]
+    exact (twoOutputUtility_pos a hc.2.1 hc.2.2).le
+  by_cases h1 : y 1 = 0
+  · rw [twoOutputUtility_zero_second ha1 h1]
+    exact (twoOutputUtility_pos a hc.2.1 hc.2.2).le
+  have hy0 : 0 < y 0 := lt_of_le_of_ne (hy 0) (Ne.symm h0)
+  have hy1 : 0 < y 1 := lt_of_le_of_ne (hy 1) (Ne.symm h1)
+  apply (twoOutputUtility_log_order a hy0 hy1 hc.2.1 hc.2.2).mpr
+  have hh := logShareBundle_optimal (a := ![a, 1 - a]) (p := ![p 0, p 1]) (w := w)
+    (y := ![y 0, y 1]) (by
+      intro i
+      fin_cases i
+      · exact ha
+      · exact sub_pos.mpr ha1)
+    (by
+      intro i
+      fin_cases i
+      · exact hp 0
+      · exact hp 1) hw
+    (by simp [Fin.sum_univ_two])
+    (by
+      intro i
+      fin_cases i
+      · exact hy0
+      · exact hy1)
+    (twoOutput_budget_project (hp 2).le (hy 2) hb)
+  simpa [logExchangeUtility, Fin.sum_univ_two, logShareBundle, twoOutputDemand] using hh
+
+/-- Global utility maximization uniquely determines the two-output expenditure shares
+and zero input consumption. -/
+theorem twoOutputDemand_unique {a w : ℝ} {p x : Fin 3 → ℝ}
+    (ha : 0 < a) (ha1 : a < 1) (hp : ∀ i, 0 < p i) (hw : 0 < w)
+    (hx : 0 ≤ x) (hb : p ⬝ᵥ x ≤ w)
+    (ho : ∀ y, 0 ≤ y → p ⬝ᵥ y ≤ w → twoOutputUtility a y ≤ twoOutputUtility a x) :
+    x = twoOutputDemand a p w := by
+  have hxpos := twoOutput_optimizer_positive ha ha1 (hp 0).le (hp 1).le hw hx ho
+  have heq : (![x 0, x 1] : Fin 2 → ℝ) = logShareBundle ![a, 1 - a] ![p 0, p 1] w := by
+    apply logShareBundle_unique
+      (by
+        intro i
+        fin_cases i
+        · exact ha
+        · exact sub_pos.mpr ha1)
+      (by
+        intro i
+        fin_cases i
+        · exact hp 0
+        · exact hp 1) hw
+      (by simp [Fin.sum_univ_two])
+      (by
+        intro i
+        fin_cases i
+        · exact hxpos.1
+        · exact hxpos.2)
+      (twoOutput_budget_project (hp 2).le (hx 2) hb)
+    intro y hy hb'
+    have hy' : 0 ≤ (![y 0, y 1, 0] : Fin 3 → ℝ) := by
+      intro i
+      fin_cases i
+      · exact (hy 0).le
+      · exact (hy 1).le
+      · exact le_rfl
+    have hb'' : p ⬝ᵥ ![y 0, y 1, 0] ≤ w := by
+      simpa [dotProduct, Fin.sum_univ_succ] using hb'
+    have hh := (twoOutputUtility_log_order a (x := ![y 0, y 1, 0]) (hy 0) (hy 1)
+      hxpos.1 hxpos.2).mp (ho _ hy' hb'')
+    simpa [logExchangeUtility, Fin.sum_univ_two] using hh
+  have h0 : x 0 = a * w / p 0 := by
+    simpa [logShareBundle] using congrFun heq 0
+  have h1 : x 1 = (1 - a) * w / p 1 := by
+    simpa [logShareBundle] using congrFun heq 1
+  have h2 : x 2 = 0 := by
+    have hproj : p 0 * x 0 + p 1 * x 1 = w := by
+      rw [h0, h1, mul_div_cancel₀ _ (hp 0).ne', mul_div_cancel₀ _ (hp 1).ne']
+      ring
+    have hn : 0 ≤ x 2 := hx 2
+    have hm : p 2 * x 2 ≤ 0 := by
+      simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+        Fin.succ_one_eq_two, Fin.isValue, add_zero] at hb
+      linarith
+    apply le_antisymm _ hn
+    by_contra hh
+    exact not_lt_of_ge hm (mul_pos (hp 2) (lt_of_not_ge hh))
+  funext i
+  fin_cases i
+  · exact h0
+  · exact h1
+  · exact h2
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Common primitives of the literal production exercises
+
+Kreps I, Problems 14.3--14.5, pp. 355--356. Two consumers own two firms, with
+continuous Cobb-Douglas representations of the source's logarithmic preferences.
+Price positivity and output interiority are derived from primitive technology,
+endowments and optimality, rather than imposed on an equilibrium definition.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Alice's first-good weight is `0.4`; Bob's is `0.5`. -/
+noncomputable def productionUtilityWeight (h : Fin 2) : ℝ := if h = 0 then 2 / 5 else 1 / 2
+
+/-- Both output weights are strictly between zero and one. -/
+theorem productionUtilityWeight_bounds (h : Fin 2) :
+    0 < productionUtilityWeight h ∧ productionUtilityWeight h < 1 := by
+  fin_cases h <;> norm_num [productionUtilityWeight]
+
+/-- The native economy for two technologies, endowments and a whole-firm owner assignment. -/
+noncomputable def twoFirmEconomy (Z : Fin 2 → Set (Fin 3 → ℝ))
+    (hZ : ∀ f, 0 ∈ Z f) (e : Fin 2 → Fin 3 → ℝ) (he : ∀ h, 0 ≤ e h)
+    (owner : Fin 2 → Fin 2) : Economy (Fin 2) (Fin 2) 3 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun h => twoOutputUtility (productionUtilityWeight h)
+  endowment := e
+  endowment_mem := he
+  production := Z
+  production_nonempty := fun f => ⟨0, hZ f⟩
+  share := fun h f => if h = owner f then 1 else 0
+  share_nonneg := fun h f => by split_ifs <;> norm_num
+  share_sum := fun f => by simp
+
+/-- A production input can be increased to raise one specified output while fixing the rest. -/
+def ProductiveInputFor (Z : Set (Fin 3 → ℝ)) (j : Fin 3) : Prop :=
+  ∀ y ∈ Z, ∃ y' ∈ Z, 0 < y' j - y j ∧ y' 2 - y 2 < 0 ∧
+    ∀ l, l ≠ j → l ≠ 2 → y' l = y l
+
+variable {Z : Fin 2 → Set (Fin 3 → ℝ)} {hZ : ∀ f, 0 ∈ Z f}
+  {e : Fin 2 → Fin 3 → ℝ} {he : ∀ h, 0 ≤ e h} {owner : Fin 2 → Fin 2}
+
+/-- Every equilibrium price in the production examples is nonnegative. -/
+theorem twoFirm_prices_nonnegative {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z) : ∀ i, 0 ≤ p i := by
+  have ha := productionUtilityWeight_bounds 0
+  exact proposition_14_4d_consumer hw (h := 0) rfl
+    (twoOutputUtility_insatiable ha.1 ha.2) (twoOutputUtility_monotone ha.1 ha.2)
+
+/-- Global insatiability excludes the identically zero equilibrium price. -/
+theorem twoFirm_prices_nonzero {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z) : p ≠ 0 := by
+  have ha := productionUtilityWeight_bounds 0
+  exact proposition_14_4c hw (h := 0) (twoOutputUtility_insatiable ha.1 ha.2)
+
+/-- The productive input has a positive equilibrium price, even before output-price positivity. -/
+theorem twoFirm_input_price_positive {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (h0 : ProductiveInputFor (Z 0) 0) (h1 : ProductiveInputFor (Z 1) 1) : 0 < p 2 := by
+  have hp := twoFirm_prices_nonnegative hw
+  by_cases hp0 : 0 < p 0
+  · exact proposition_14_5_part2 hw (f := 0) (by decide) hp0 h0
+  by_cases hp1 : 0 < p 1
+  · exact proposition_14_5_part2 hw (f := 1) (by decide) hp1 h1
+  by_contra hp2
+  apply twoFirm_prices_nonzero hw
+  funext i
+  fin_cases i
+  · exact le_antisymm (le_of_not_gt hp0) (hp 0)
+  · exact le_antisymm (le_of_not_gt hp1) (hp 1)
+  · exact le_antisymm (le_of_not_gt hp2) (hp 2)
+
+/-- Positive input endowment gives positive equilibrium wealth when the input price is positive. -/
+theorem twoFirm_wealth_positive {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (hp2 : 0 < p 2) {h : Fin 2} (he2 : 0 < e h 2) :
+    0 < wealth (twoFirmEconomy Z hZ e he owner) p z h := by
+  have hp := twoFirm_prices_nonnegative hw
+  have hpart : p 2 * e h 2 ≤ p ⬝ᵥ e h := Finset.single_le_sum
+    (fun i _ => mul_nonneg (hp i) (he h i)) (Finset.mem_univ _)
+  have hb := endowment_affordable hw hZ h
+  exact (mul_pos hp2 he2).trans_le (hpart.trans hb)
+
+/-- Positive wealth excludes zero consumption of either output at every equilibrium. -/
+theorem twoFirm_outputs_positive {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (hp2 : 0 < p 2) {h : Fin 2} (he2 : 0 < e h 2) : 0 < x h 0 ∧ 0 < x h 1 := by
+  have ha := productionUtilityWeight_bounds h
+  have hp := twoFirm_prices_nonnegative hw
+  exact twoOutput_optimizer_positive ha.1 ha.2 (hp 0) (hp 1)
+    (twoFirm_wealth_positive hw hp2 he2) (hw.consumption_mem h) (hw.consumer_optimal h)
+
+/-- A positive output bundle makes a nonpositively priced output incompatible with optimality. -/
+theorem twoFirm_output_prices_positive {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (hp2 : 0 < p 2) (he2 : 0 < e 0 2) : 0 < p 0 ∧ 0 < p 1 := by
+  have ha := productionUtilityWeight_bounds 0
+  have hx := hw.consumption_mem 0
+  have hxpos := twoFirm_outputs_positive hw hp2 he2
+  have hmem (j : Fin 3) : x 0 + Pi.single j 1 ∈
+      (twoFirmEconomy Z hZ e he owner).consumption 0 := by
+    intro i
+    change 0 ≤ x 0 i + (Pi.single j (1 : ℝ) : Fin 3 → ℝ) i
+    exact add_nonneg (hx i) (by by_cases hi : i = j <;> simp [hi])
+  have hbudget (j : Fin 3) (hj : p j ≤ 0) :
+      p ⬝ᵥ (x 0 + Pi.single j 1) ≤ wealth (twoFirmEconomy Z hZ e he owner) p z 0 := by
+    rw [dotProduct_add, dotProduct_single, mul_one]
+    exact (add_le_of_nonpos_right hj).trans (hw.budget 0)
+  constructor
+  · by_contra hn
+    have hh := hw.consumer_optimal 0 _ (hmem 0) (hbudget 0 (le_of_not_gt hn))
+    exact not_lt_of_ge hh (twoOutputUtility_raise_first ha.1 hxpos.1.le hxpos.2 zero_lt_one)
+  · by_contra hn
+    have hh := hw.consumer_optimal 0 _ (hmem 1) (hbudget 1 (le_of_not_gt hn))
+    exact not_lt_of_ge hh (twoOutputUtility_raise_second ha.2 hxpos.1 hxpos.2.le zero_lt_one)
+
+/-- Primitive input productivity and a positive input endowment force all three prices positive. -/
+theorem twoFirm_prices_positive {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (h0 : ProductiveInputFor (Z 0) 0) (h1 : ProductiveInputFor (Z 1) 1)
+    (he2 : 0 < e 0 2) : ∀ i, 0 < p i := by
+  have hp2 := twoFirm_input_price_positive hw h0 h1
+  have hpp := twoFirm_output_prices_positive hw hp2 he2
+  intro i
+  fin_cases i
+  · exact hpp.1
+  · exact hpp.2
+  · exact hp2
+
+/-- Once prices are derived positive, primitive consumer optimization gives the unique demands. -/
+theorem twoFirm_equilibrium_demand {p x z}
+    (hw : WalrasianEquilibrium (twoFirmEconomy Z hZ e he owner) p x z)
+    (hp : ∀ i, 0 < p i) {h : Fin 2} (he2 : 0 < e h 2) :
+    x h = twoOutputDemand (productionUtilityWeight h) p
+      (wealth (twoFirmEconomy Z hZ e he owner) p z h) := by
+  have ha := productionUtilityWeight_bounds h
+  exact twoOutputDemand_unique ha.1 ha.2 hp (twoFirm_wealth_positive hw (hp 2) he2)
+    (hw.consumption_mem h) (hw.budget h) (hw.consumer_optimal h)
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Literal linear technologies and equilibrium identities
+
+Kreps I, Problems 14.3--14.4, pp. 355--356. One firm turns the third good into
+three units of good one; the other turns it into four units of good two. The
+native technologies permit discarding their own output and keep the other output
+unchanged. Optimality yields zero profits and the unit-cost inequalities.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The two literal linear technologies, with the input represented as a negative netput. -/
+def linearExampleTechnology (f : Fin 2) : Set (Fin 3 → ℝ) :=
+  if f = 0 then {z | z 1 = 0 ∧ z 2 ≤ 0 ∧ z 0 ≤ -3 * z 2}
+  else {z | z 0 = 0 ∧ z 2 ≤ 0 ∧ z 1 ≤ -4 * z 2}
+
+/-- Inactivity is feasible for both literal firms. -/
+theorem linearExample_zero (f : Fin 2) : 0 ∈ linearExampleTechnology f := by
+  fin_cases f <;> norm_num [linearExampleTechnology]
+
+/-- Both literal technologies are closed sets. -/
+theorem linearExample_closed (f : Fin 2) : IsClosed (linearExampleTechnology f) := by
+  fin_cases f
+  · exact (isClosed_eq (continuous_apply 1) continuous_const).inter
+      ((isClosed_le (continuous_apply 2) continuous_const).inter
+        (isClosed_le (continuous_apply 0) (by fun_prop)))
+  · exact (isClosed_eq (continuous_apply 0) continuous_const).inter
+      ((isClosed_le (continuous_apply 2) continuous_const).inter
+        (isClosed_le (continuous_apply 1) (by fun_prop)))
+
+/-- Every nonnegative rescaling of a feasible production plan remains feasible. -/
+theorem linearExample_constantReturns (f : Fin 2) {y : Fin 3 → ℝ}
+    (hy : y ∈ linearExampleTechnology f) {t : ℝ} (ht : 0 ≤ t) :
+    t • y ∈ linearExampleTechnology f := by
+  fin_cases f
+  · change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ -3 * y 2 at hy
+    change t * y 1 = 0 ∧ t * y 2 ≤ 0 ∧ t * y 0 ≤ -3 * (t * y 2)
+    refine ⟨by rw [hy.1, mul_zero], mul_nonpos_of_nonneg_of_nonpos ht hy.2.1, ?_⟩
+    nlinarith [mul_le_mul_of_nonneg_left hy.2.2 ht]
+  · change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ -4 * y 2 at hy
+    change t * y 0 = 0 ∧ t * y 2 ≤ 0 ∧ t * y 1 ≤ -4 * (t * y 2)
+    refine ⟨by rw [hy.1, mul_zero], mul_nonpos_of_nonneg_of_nonpos ht hy.2.1, ?_⟩
+    nlinarith [mul_le_mul_of_nonneg_left hy.2.2 ht]
+
+/-- An extra input unit always raises the first firm's feasible output by three units. -/
+theorem linearExample_productive_first : ProductiveInputFor (linearExampleTechnology 0) 0 := by
+  intro y hy
+  change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ -3 * y 2 at hy
+  refine ⟨![y 0 + 3, y 1, y 2 - 1], ?_, by norm_num, by norm_num, ?_⟩
+  · change y 1 = 0 ∧ y 2 - 1 ≤ 0 ∧ y 0 + 3 ≤ -3 * (y 2 - 1)
+    exact ⟨hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
+  · intro l hl0 hl2
+    fin_cases l <;> simp_all
+
+/-- An extra input unit always raises the second firm's feasible output by four units. -/
+theorem linearExample_productive_second : ProductiveInputFor (linearExampleTechnology 1) 1 := by
+  intro y hy
+  change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ -4 * y 2 at hy
+  refine ⟨![y 0, y 1 + 4, y 2 - 1], ?_, by norm_num, by norm_num, ?_⟩
+  · change y 0 = 0 ∧ y 2 - 1 ≤ 0 ∧ y 1 + 4 ≤ -4 * (y 2 - 1)
+    exact ⟨hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
+  · intro l hl1 hl2
+    fin_cases l <;> simp_all
+
+/-- Identical endowments interpolate the two literal linear-production exercises. -/
+def linearExampleEndowment (b : ℝ) (_h : Fin 2) : Fin 3 → ℝ := ![b, b, 5]
+
+/-- Nonnegative initial output holdings give admissible endowments. -/
+theorem linearExampleEndowment_nonnegative {b : ℝ} (hb : 0 ≤ b) (h : Fin 2) :
+    0 ≤ linearExampleEndowment b h := by
+  intro i
+  fin_cases i
+  · exact hb
+  · exact hb
+  · norm_num [linearExampleEndowment]
+
+/-- The common primitive economy for Problems 14.3 and 14.4; ownership may be arbitrary. -/
+noncomputable def linearExampleEconomy (b : ℝ) (hb : 0 ≤ b) (owner : Fin 2 → Fin 2) :
+    Economy (Fin 2) (Fin 2) 3 :=
+  twoFirmEconomy linearExampleTechnology linearExample_zero (linearExampleEndowment b)
+    (linearExampleEndowment_nonnegative hb) owner
+
+/-- All three prices are derived strictly positive in every equilibrium of this family. -/
+theorem linearExample_prices {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) : ∀ i, 0 < p i :=
+  twoFirm_prices_positive hw linearExample_productive_first linearExample_productive_second
+    (by norm_num [linearExampleEndowment])
+
+/-- Constant returns make every equilibrium firm profit zero, regardless of ownership. -/
+theorem linearExample_profits {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) (f : Fin 2) :
+    p ⬝ᵥ z f = 0 :=
+  constantReturns_equilibrium_profit_zero hw f
+    (fun _ hy _ ht => linearExample_constantReturns f hy ht)
+
+/-- Zero profits reduce both consumers' wealth to their common endowment value. -/
+theorem linearExample_wealth {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) (h : Fin 2) :
+    wealth (linearExampleEconomy b hb owner) p z h = b * p 0 + b * p 1 + 5 * p 2 := by
+  simp only [wealth, linearExample_profits hw, mul_zero, Finset.sum_const_zero, add_zero]
+  change p ⬝ᵥ ![b, b, 5] = _
+  simp [dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- Profit optimality supplies both unit-cost inequalities. -/
+theorem linearExample_unit_costs {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    3 * p 0 ≤ p 2 ∧ 4 * p 1 ≤ p 2 := by
+  have h0 := hw.firm_optimal 0 ![3, 0, -1] (by norm_num [linearExampleEconomy,
+    twoFirmEconomy, linearExampleTechnology])
+  have h1 := hw.firm_optimal 1 ![0, 4, -1] (by norm_num [linearExampleEconomy,
+    twoFirmEconomy, linearExampleTechnology])
+  rw [linearExample_profits hw] at h0 h1
+  norm_num [dotProduct, Fin.sum_univ_succ] at h0 h1
+  constructor <;> linarith
+
+/-- Consumers' primitive optimality gives the share demands at their common wealth. -/
+theorem linearExample_consumer_demand {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) (h : Fin 2) :
+    x h = twoOutputDemand (productionUtilityWeight h) p (b * p 0 + b * p 1 + 5 * p 2) := by
+  have hh := twoFirm_equilibrium_demand hw (linearExample_prices hw)
+    (h := h) (by norm_num [linearExampleEndowment])
+  change x h = twoOutputDemand (productionUtilityWeight h) p
+    (wealth (linearExampleEconomy b hb owner) p z h) at hh
+  rwa [linearExample_wealth hw] at hh
+
+/-- Exact expenditure exhaustion implies exact clearing at positive prices.
+This elementary version requires no separate local-insatiability hypothesis. -/
+theorem exact_clearing_of_exhaustion {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+    {E : Economy H F k} {p x z} (hw : WalrasianEquilibrium E p x z)
+    (hp : ∀ i, 0 < p i) (hs : ∀ h, p ⬝ᵥ x h = wealth E p z h) (i : Fin k) :
+    (∑ h, x h i) = (∑ h, E.endowment h i) + ∑ f, z f i := by
+  have hval : p ⬝ᵥ excessSupply E x z = 0 := by
+    rw [value_excessSupply]
+    simp only [hs]
+    rw [aggregate_wealth]
+    ring
+  have hz : p i * excessSupply E x z i = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun j _ =>
+      mul_nonneg (hp j).le (excessSupply_nonneg hw j))).mp hval i (Finset.mem_univ _)
+  have hh := (mul_eq_zero.mp hz).resolve_left (hp i).ne'
+  exact (sub_eq_zero.mp hh).symm
+
+/-- The linear examples' share demands exhaust wealth and therefore clear every good exactly. -/
+theorem linearExample_exact_clearing {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) (i : Fin 3) :
+    x 0 i + x 1 i = 2 * linearExampleEndowment b 0 i + z 0 i + z 1 i := by
+  have hh := exact_clearing_of_exhaustion hw (linearExample_prices hw) (fun h => by
+    rw [linearExample_consumer_demand hw, twoOutputDemand_budget (linearExample_prices hw),
+      linearExample_wealth hw]) i
+  simpa [linearExampleEconomy, twoFirmEconomy, Fin.sum_univ_two, linearExampleEndowment,
+    two_mul, add_assoc] using hh
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Necessity in the linear-production equilibrium calculations
+
+Kreps I, Problems 14.3--14.4, pp. 355--356. A common endowment `(b,b,5)` with
+`0 ≤ b ≤ 5` covers both exercises. Primitive optimality forces both firms active,
+the relative prices `(4,3,12)`, and the displayed unique consumption and production
+allocations. No activity or unit-cost equality is assumed.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The unique consumption allocation in the common linear-production family. -/
+noncomputable def linearExampleAllocation (b : ℝ) (h : Fin 2) : Fin 3 → ℝ :=
+  if h = 0 then ![(7 * b + 60) / 10, (7 * b + 60) / 5, 0]
+  else ![(7 * b + 60) / 8, (7 * b + 60) / 6, 0]
+
+/-- The unique firm netput plans in the common linear-production family. -/
+noncomputable def linearExampleProduction (b : ℝ) (f : Fin 2) : Fin 3 → ℝ :=
+  if f = 0 then ![(540 - 17 * b) / 40, 0, -(540 - 17 * b) / 120]
+  else ![0, (660 + 17 * b) / 30, -(660 + 17 * b) / 120]
+
+/-- The four expenditure identities following from the two literal utility coefficients. -/
+theorem linearExample_expenditures {b : ℝ} {hb : 0 ≤ b} {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    p 0 * x 0 0 = (2 / 5) * (b * p 0 + b * p 1 + 5 * p 2) ∧
+    p 1 * x 0 1 = (3 / 5) * (b * p 0 + b * p 1 + 5 * p 2) ∧
+    p 0 * x 1 0 = (1 / 2) * (b * p 0 + b * p 1 + 5 * p 2) ∧
+    p 1 * x 1 1 = (1 / 2) * (b * p 0 + b * p 1 + 5 * p 2) := by
+  have hp := linearExample_prices hw
+  rw [linearExample_consumer_demand hw 0, linearExample_consumer_demand hw 1]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals norm_num [twoOutputDemand, productionUtilityWeight]
+  all_goals field_simp [(hp 0).ne', (hp 1).ne']
+
+/-- The initial endowments are too small to support consumer demands with either firm inactive. -/
+theorem linearExample_firms_active {b : ℝ} {hb : 0 ≤ b} (hb5 : b ≤ 5)
+    {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    z 0 2 < 0 ∧ z 1 2 < 0 := by
+  have hp := linearExample_prices hw
+  have hv := linearExample_expenditures hw
+  have hcost := linearExample_unit_costs hw
+  have hz0 := hw.production_mem 0
+  have hz1 := hw.production_mem 1
+  change z 0 1 = 0 ∧ z 0 2 ≤ 0 ∧ z 0 0 ≤ -3 * z 0 2 at hz0
+  change z 1 0 = 0 ∧ z 1 2 ≤ 0 ∧ z 1 1 ≤ -4 * z 1 2 at hz1
+  have hc0 := linearExample_exact_clearing hw 0
+  have hc1 := linearExample_exact_clearing hw 1
+  change x 0 0 + x 1 0 = 2 * b + z 0 0 + z 1 0 at hc0
+  change x 0 1 + x 1 1 = 2 * b + z 0 1 + z 1 1 at hc1
+  constructor
+  · by_contra hn
+    have hzero : z 0 2 = 0 := le_antisymm hz0.2.1 (le_of_not_gt hn)
+    rw [hzero] at hz0
+    have hs : x 0 0 + x 1 0 ≤ 2 * b := by linarith [hz0.2.2, hz1.1]
+    have hm := mul_le_mul_of_nonneg_left hs (hp 0).le
+    have hbp := mul_le_mul_of_nonneg_right hb5 (hp 0).le
+    have hbn := mul_nonneg hb (hp 1).le
+    nlinarith [hp 0, hv.1, hv.2.2.1, hcost.1]
+  · by_contra hn
+    have hzero : z 1 2 = 0 := le_antisymm hz1.2.1 (le_of_not_gt hn)
+    rw [hzero] at hz1
+    have hs : x 0 1 + x 1 1 ≤ 2 * b := by linarith [hz0.1, hz1.2.2]
+    have hm := mul_le_mul_of_nonneg_left hs (hp 1).le
+    have hbp := mul_le_mul_of_nonneg_right hb5 (hp 1).le
+    have hbn := mul_nonneg hb (hp 0).le
+    nlinarith [hp 1, hv.2.1, hv.2.2.2, hcost.2]
+
+/-- Active linear firms force equality of input cost and output revenue per input unit. -/
+theorem linearExample_price_equalities {b : ℝ} {hb : 0 ≤ b} (hb5 : b ≤ 5)
+    {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    p 2 = 3 * p 0 ∧ p 2 = 4 * p 1 := by
+  have hp := linearExample_prices hw
+  have hactive := linearExample_firms_active hb5 hw
+  have hcost := linearExample_unit_costs hw
+  have hz0 := hw.production_mem 0
+  have hz1 := hw.production_mem 1
+  change z 0 1 = 0 ∧ z 0 2 ≤ 0 ∧ z 0 0 ≤ -3 * z 0 2 at hz0
+  change z 1 0 = 0 ∧ z 1 2 ≤ 0 ∧ z 1 1 ≤ -4 * z 1 2 at hz1
+  have hpr0 := linearExample_profits hw 0
+  have hpr1 := linearExample_profits hw 1
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hz0.1, hz1.1, mul_zero, zero_add] at hpr0 hpr1
+  constructor
+  · apply le_antisymm _ hcost.1
+    by_contra hn
+    have hm := mul_neg_of_pos_of_neg (sub_pos.mpr (lt_of_not_ge hn)) hactive.1
+    have hs := mul_le_mul_of_nonneg_left hz0.2.2 (hp 0).le
+    nlinarith
+  · apply le_antisymm _ hcost.2
+    by_contra hn
+    have hm := mul_neg_of_pos_of_neg (sub_pos.mpr (lt_of_not_ge hn)) hactive.2
+    have hs := mul_le_mul_of_nonneg_left hz1.2.2 (hp 1).le
+    nlinarith
+
+/-- Every equilibrium price is a positive rescaling of `(4,3,12)`. -/
+theorem linearExample_price_ray {b : ℝ} {hb : 0 ≤ b} (hb5 : b ≤ 5)
+    {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    ∃ t : ℝ, 0 < t ∧ p = ![4 * t, 3 * t, 12 * t] := by
+  have hp := linearExample_prices hw
+  have he := linearExample_price_equalities hb5 hw
+  refine ⟨p 2 / 12, div_pos (hp 2) (by norm_num), ?_⟩
+  funext i
+  fin_cases i
+  · change p 0 = 4 * (p 2 / 12)
+    linarith [he.1]
+  · change p 1 = 3 * (p 2 / 12)
+    linarith [he.2]
+  · change p 2 = 12 * (p 2 / 12)
+    ring
+
+/-- Substituting the derived relative prices uniquely fixes both consumers' bundles. -/
+theorem linearExample_allocation_unique {b : ℝ} {hb : 0 ≤ b} (hb5 : b ≤ 5)
+    {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    x = linearExampleAllocation b := by
+  obtain ⟨t, ht, he⟩ := linearExample_price_ray hb5 hw
+  funext h i
+  rw [linearExample_consumer_demand hw, he]
+  fin_cases h <;> fin_cases i <;>
+    norm_num [twoOutputDemand, productionUtilityWeight, linearExampleAllocation]
+  all_goals field_simp [ht.ne']
+  all_goals ring
+
+/-- Exact clearing and zero profits uniquely fix the two production plans. -/
+theorem linearExample_production_unique {b : ℝ} {hb : 0 ≤ b} (hb5 : b ≤ 5)
+    {owner : Fin 2 → Fin 2} {p x z}
+    (hw : WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z) :
+    z = linearExampleProduction b := by
+  have hp := linearExample_prices hw
+  have hprice := linearExample_price_equalities hb5 hw
+  have hx := linearExample_allocation_unique hb5 hw
+  have hz0 := hw.production_mem 0
+  have hz1 := hw.production_mem 1
+  change z 0 1 = 0 ∧ z 0 2 ≤ 0 ∧ z 0 0 ≤ -3 * z 0 2 at hz0
+  change z 1 0 = 0 ∧ z 1 2 ≤ 0 ∧ z 1 1 ≤ -4 * z 1 2 at hz1
+  have hc0 := linearExample_exact_clearing hw 0
+  have hc1 := linearExample_exact_clearing hw 1
+  rw [hx] at hc0 hc1
+  norm_num [linearExampleAllocation, linearExampleEndowment, hz0.1, hz1.1] at hc0 hc1
+  have hout0 : z 0 0 = (540 - 17 * b) / 40 := by linarith
+  have hout1 : z 1 1 = (660 + 17 * b) / 30 := by linarith
+  have hpr0 := linearExample_profits hw 0
+  have hpr1 := linearExample_profits hw 1
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hz0.1, hz1.1, mul_zero, zero_add] at hpr0 hpr1
+  have hin0 : z 0 2 = -(540 - 17 * b) / 120 := by
+    apply mul_left_cancel₀ (hp 0).ne'
+    rw [hprice.1, hout0] at hpr0
+    nlinarith
+  have hin1 : z 1 2 = -(660 + 17 * b) / 120 := by
+    apply mul_left_cancel₀ (hp 1).ne'
+    rw [hprice.2, hout1] at hpr1
+    nlinarith
+  funext f i
+  fin_cases f <;> fin_cases i
+  · exact hout0
+  · exact hz0.1
+  · exact hin0
+  · exact hz1.1
+  · exact hout1
+  · exact hin1
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Complete answers to the literal linear-production exercises
+
+Kreps I, Problems 14.3--14.4, pp. 355--356. Every equilibrium and its positive
+price rescalings are characterized. The result holds for every whole-firm owner
+assignment, and therefore includes the requested reversal of shareholdings.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The displayed production plans satisfy the two literal technologies. -/
+theorem linearExampleProduction_feasible {b : ℝ} (hb : 0 ≤ b) (hb5 : b ≤ 5) (f : Fin 2) :
+    linearExampleProduction b f ∈ linearExampleTechnology f := by
+  fin_cases f <;> norm_num [linearExampleProduction, linearExampleTechnology]
+  all_goals constructor <;> linarith
+
+/-- At the representative prices both displayed firms earn exactly zero profit. -/
+theorem linearExampleProduction_profit (b : ℝ) (f : Fin 2) :
+    (![4, 3, 12] : Fin 3 → ℝ) ⬝ᵥ linearExampleProduction b f = 0 := by
+  fin_cases f <;> norm_num [linearExampleProduction, dotProduct, Fin.sum_univ_succ] <;> ring
+
+/-- Every feasible production plan has nonpositive profit at the representative prices. -/
+theorem linearExampleProduction_optimal (f : Fin 2) {y : Fin 3 → ℝ}
+    (hy : y ∈ linearExampleTechnology f) : (![4, 3, 12] : Fin 3 → ℝ) ⬝ᵥ y ≤ 0 := by
+  fin_cases f
+  · change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ -3 * y 2 at hy
+    norm_num [dotProduct, Fin.sum_univ_succ, hy.1]
+    linarith [hy.2.2]
+  · change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ -4 * y 2 at hy
+    norm_num [dotProduct, Fin.sum_univ_succ, hy.1]
+    linarith [hy.2.2]
+
+/-- Wealth at the displayed production plans equals the common endowment value. -/
+theorem linearExample_representative_wealth {b : ℝ} (hb : 0 ≤ b)
+    (owner : Fin 2 → Fin 2) (h : Fin 2) :
+    wealth (linearExampleEconomy b hb owner) ![4, 3, 12] (linearExampleProduction b) h =
+      7 * b + 60 := by
+  simp only [wealth, linearExampleProduction_profit, mul_zero, Finset.sum_const_zero, add_zero]
+  change (![4, 3, 12] : Fin 3 → ℝ) ⬝ᵥ ![b, b, 5] = _
+  norm_num [dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- At representative prices the displayed allocation is exactly the global consumer demand. -/
+theorem linearExample_representative_demand (b : ℝ) (h : Fin 2) :
+    linearExampleAllocation b h =
+      twoOutputDemand (productionUtilityWeight h) ![4, 3, 12] (7 * b + 60) := by
+  funext i
+  fin_cases h <;> fin_cases i <;>
+    norm_num [linearExampleAllocation, twoOutputDemand, productionUtilityWeight] <;> ring
+
+/-- The displayed consumption and production quantities exactly exhaust aggregate resources. -/
+theorem linearExample_representative_clearing (b : ℝ) (i : Fin 3) :
+    linearExampleAllocation b 0 i + linearExampleAllocation b 1 i =
+      2 * linearExampleEndowment b 0 i +
+        linearExampleProduction b 0 i + linearExampleProduction b 1 i := by
+  fin_cases i <;> norm_num [linearExampleAllocation, linearExampleEndowment,
+    linearExampleProduction] <;> ring
+
+/-- The representative equilibrium satisfies all consumer and firm optimization clauses. -/
+theorem linearExample_representative_equilibrium {b : ℝ} (hb : 0 ≤ b) (hb5 : b ≤ 5)
+    (owner : Fin 2 → Fin 2) :
+    WalrasianEquilibrium (linearExampleEconomy b hb owner) ![4, 3, 12]
+      (linearExampleAllocation b) (linearExampleProduction b) := by
+  have hp : ∀ i : Fin 3, 0 < (![4, 3, 12] : Fin 3 → ℝ) i := by
+    intro i
+    fin_cases i <;> norm_num
+  have hw : 0 < 7 * b + 60 := by linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    rw [linearExample_representative_demand]
+    have ha := productionUtilityWeight_bounds h
+    exact (twoOutputDemand_feasible ha.1 ha.2 hp hw).1
+  · intro h
+    rw [linearExample_representative_demand, twoOutputDemand_budget hp,
+      linearExample_representative_wealth]
+  · intro h y hy hb'
+    have ha := productionUtilityWeight_bounds h
+    rw [linearExample_representative_wealth] at hb'
+    change twoOutputUtility (productionUtilityWeight h) y ≤
+      twoOutputUtility (productionUtilityWeight h) (linearExampleAllocation b h)
+    rw [linearExample_representative_demand]
+    exact twoOutputDemand_optimal ha.1 ha.2 hp hw hy hb'
+  · exact linearExampleProduction_feasible hb hb5
+  · intro f y hy
+    rw [linearExampleProduction_profit]
+    exact linearExampleProduction_optimal f hy
+  · intro i
+    have hh := linearExample_representative_clearing b i
+    change (∑ h, linearExampleAllocation b h i) ≤
+      (∑ h, linearExampleEndowment b h i) + ∑ f, linearExampleProduction b f i
+    simpa [Fin.sum_univ_two, linearExampleEndowment, two_mul, add_assoc] using hh.le
+
+/-- Every equilibrium in the family, with existence and all positive price scales included. -/
+theorem linearExample_equilibrium_iff {b : ℝ} (hb : 0 ≤ b) (hb5 : b ≤ 5)
+    (owner : Fin 2 → Fin 2) (p : Fin 3 → ℝ) (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = ![4 * t, 3 * t, 12 * t] ∧
+        x = linearExampleAllocation b ∧ z = linearExampleProduction b := by
+  constructor
+  · intro hw
+    obtain ⟨t, ht, hp⟩ := linearExample_price_ray hb5 hw
+    exact ⟨t, ht, hp, linearExample_allocation_unique hb5 hw,
+      linearExample_production_unique hb5 hw⟩
+  · rintro ⟨t, ht, rfl, rfl, rfl⟩
+    have hh := proposition_14_4a (linearExample_representative_equilibrium hb hb5 owner) ht
+    convert hh using 1
+    funext i
+    fin_cases i <;> simp <;> ring
+
+/-- Zero profits make every whole-firm ownership assignment give exactly the same equilibria. -/
+theorem linearExample_ownership_invariant {b : ℝ} (hb : 0 ≤ b) (hb5 : b ≤ 5)
+    (owner owner' : Fin 2 → Fin 2) (p : Fin 3 → ℝ) (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (linearExampleEconomy b hb owner) p x z ↔
+      WalrasianEquilibrium (linearExampleEconomy b hb owner') p x z := by
+  rw [linearExample_equilibrium_iff hb hb5, linearExample_equilibrium_iff hb hb5]
+
+/-- **Problem 14.3:** all equilibria for `(0,0,5)` endowments and either ownership assignment. -/
+theorem problem_14_3 (owner : Fin 2 → Fin 2) (p : Fin 3 → ℝ)
+    (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (linearExampleEconomy 0 (by norm_num) owner) p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = ![4 * t, 3 * t, 12 * t] ∧
+        x = ![![6, 12, 0], ![15 / 2, 10, 0]] ∧
+        z = ![![27 / 2, 0, -9 / 2], ![0, 22, -11 / 2]] := by
+  have hx : linearExampleAllocation 0 = ![![6, 12, 0], ![15 / 2, 10, 0]] := by
+    funext h i
+    fin_cases h <;> fin_cases i <;> norm_num [linearExampleAllocation]
+  have hz : linearExampleProduction 0 = ![![27 / 2, 0, -9 / 2], ![0, 22, -11 / 2]] := by
+    funext f i
+    fin_cases f <;> fin_cases i <;> norm_num [linearExampleProduction]
+  simpa only [hx, hz] using linearExample_equilibrium_iff
+    (b := 0) (by norm_num) (by norm_num) owner p x z
+
+/-- **Problem 14.4:** all equilibria after both endowments change to `(5,5,5)`. -/
+theorem problem_14_4 (owner : Fin 2 → Fin 2) (p : Fin 3 → ℝ)
+    (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (linearExampleEconomy 5 (by norm_num) owner) p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = ![4 * t, 3 * t, 12 * t] ∧
+        x = ![![19 / 2, 19, 0], ![95 / 8, 95 / 6, 0]] ∧
+        z = ![![91 / 8, 0, -91 / 24], ![0, 149 / 6, -149 / 24]] := by
+  have hx : linearExampleAllocation 5 = ![![19 / 2, 19, 0], ![95 / 8, 95 / 6, 0]] := by
+    funext h i
+    fin_cases h <;> fin_cases i <;> norm_num [linearExampleAllocation]
+  have hz : linearExampleProduction 5 = ![![91 / 8, 0, -91 / 24], ![0, 149 / 6, -149 / 24]] := by
+    funext f i
+    fin_cases f <;> fin_cases i <;> norm_num [linearExampleProduction]
+  simpa only [hx, hz] using linearExample_equilibrium_iff
+    (b := 5) (by norm_num) (by norm_num) owner p x z
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -6093,3 +7736,115 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.aliceBob_equilibrium_allocation
 #print axioms Kreps.GeneralEquilibrium.aliceBob_representative_equilibrium
 #print axioms Kreps.GeneralEquilibrium.problem_14_2
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility_continuous
+#print axioms Kreps.GeneralEquilibrium.negativeExp_support
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility_support
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility_strictConcave
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility_monotone
+#print axioms Kreps.GeneralEquilibrium.twoExpUtility_strictMono
+#print axioms Kreps.GeneralEquilibrium.strictConcave_strictPreferenceMix
+#print axioms Kreps.GeneralEquilibrium.unitBoxEconomy
+#print axioms Kreps.GeneralEquilibrium.unitBoxAllocation
+#print axioms Kreps.GeneralEquilibrium.unitBox_feasible_iff
+#print axioms Kreps.GeneralEquilibrium.unitBoxAllocation_feasible
+#print axioms Kreps.GeneralEquilibrium.unitBox_efficiency_of_welfare
+#print axioms Kreps.GeneralEquilibrium.unitBox_efficiency_of_common_support
+#print axioms Kreps.GeneralEquilibrium.unitBox_corner_of_support
+#print axioms Kreps.GeneralEquilibrium.boundaryOnlyUtility
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_strictConcave
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_strictMono
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_continuous
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_corner_efficient
+#print axioms Kreps.GeneralEquilibrium.boundaryExp_swap_gain
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_improvement
+#print axioms Kreps.GeneralEquilibrium.boundaryOnly_efficient_boundary
+#print axioms Kreps.GeneralEquilibrium.problem_14_1a_boundary
+#print axioms Kreps.GeneralEquilibrium.mixedCurvature
+#print axioms Kreps.GeneralEquilibrium.mixedCurvature_properties
+#print axioms Kreps.GeneralEquilibrium.mixedBoxUtility
+#print axioms Kreps.GeneralEquilibrium.mixedBox_strictConcave
+#print axioms Kreps.GeneralEquilibrium.mixedBox_strictMono
+#print axioms Kreps.GeneralEquilibrium.mixedBox_continuous
+#print axioms Kreps.GeneralEquilibrium.mixedGradientA
+#print axioms Kreps.GeneralEquilibrium.mixedGradientB
+#print axioms Kreps.GeneralEquilibrium.mixed_support_A
+#print axioms Kreps.GeneralEquilibrium.mixed_support_B
+#print axioms Kreps.GeneralEquilibrium.exp_one_gt_nine_quarters
+#print axioms Kreps.GeneralEquilibrium.mixed_corner_gradient_A
+#print axioms Kreps.GeneralEquilibrium.mixed_corner_gradient_B
+#print axioms Kreps.GeneralEquilibrium.mixedBox_corner_efficient
+#print axioms Kreps.GeneralEquilibrium.mixedInteriorCoordinate
+#print axioms Kreps.GeneralEquilibrium.mixedInterior_properties
+#print axioms Kreps.GeneralEquilibrium.mixedInterior_gradient_A
+#print axioms Kreps.GeneralEquilibrium.mixedInterior_gradient_B
+#print axioms Kreps.GeneralEquilibrium.mixedBox_interior_efficient
+#print axioms Kreps.GeneralEquilibrium.problem_14_1a_mixed
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_continuous
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_nonneg
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_pos
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_zero_first
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_zero_second
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_positive_iff
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_log
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_log_order
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_monotone
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_raise_first
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_raise_second
+#print axioms Kreps.GeneralEquilibrium.twoOutputUtility_insatiable
+#print axioms Kreps.GeneralEquilibrium.twoOutput_affordable_positive
+#print axioms Kreps.GeneralEquilibrium.twoOutput_optimizer_positive
+#print axioms Kreps.GeneralEquilibrium.twoOutputDemand
+#print axioms Kreps.GeneralEquilibrium.twoOutputDemand_feasible
+#print axioms Kreps.GeneralEquilibrium.twoOutputDemand_budget
+#print axioms Kreps.GeneralEquilibrium.twoOutput_budget_project
+#print axioms Kreps.GeneralEquilibrium.twoOutputDemand_optimal
+#print axioms Kreps.GeneralEquilibrium.twoOutputDemand_unique
+#print axioms Kreps.GeneralEquilibrium.productionUtilityWeight
+#print axioms Kreps.GeneralEquilibrium.productionUtilityWeight_bounds
+#print axioms Kreps.GeneralEquilibrium.twoFirmEconomy
+#print axioms Kreps.GeneralEquilibrium.ProductiveInputFor
+#print axioms Kreps.GeneralEquilibrium.twoFirm_prices_nonnegative
+#print axioms Kreps.GeneralEquilibrium.twoFirm_prices_nonzero
+#print axioms Kreps.GeneralEquilibrium.twoFirm_input_price_positive
+#print axioms Kreps.GeneralEquilibrium.twoFirm_wealth_positive
+#print axioms Kreps.GeneralEquilibrium.twoFirm_outputs_positive
+#print axioms Kreps.GeneralEquilibrium.twoFirm_output_prices_positive
+#print axioms Kreps.GeneralEquilibrium.twoFirm_prices_positive
+#print axioms Kreps.GeneralEquilibrium.twoFirm_equilibrium_demand
+#print axioms Kreps.GeneralEquilibrium.linearExampleTechnology
+#print axioms Kreps.GeneralEquilibrium.linearExample_zero
+#print axioms Kreps.GeneralEquilibrium.linearExample_closed
+#print axioms Kreps.GeneralEquilibrium.linearExample_constantReturns
+#print axioms Kreps.GeneralEquilibrium.linearExample_productive_first
+#print axioms Kreps.GeneralEquilibrium.linearExample_productive_second
+#print axioms Kreps.GeneralEquilibrium.linearExampleEndowment
+#print axioms Kreps.GeneralEquilibrium.linearExampleEndowment_nonnegative
+#print axioms Kreps.GeneralEquilibrium.linearExampleEconomy
+#print axioms Kreps.GeneralEquilibrium.linearExample_prices
+#print axioms Kreps.GeneralEquilibrium.linearExample_profits
+#print axioms Kreps.GeneralEquilibrium.linearExample_wealth
+#print axioms Kreps.GeneralEquilibrium.linearExample_unit_costs
+#print axioms Kreps.GeneralEquilibrium.linearExample_consumer_demand
+#print axioms Kreps.GeneralEquilibrium.exact_clearing_of_exhaustion
+#print axioms Kreps.GeneralEquilibrium.linearExample_exact_clearing
+#print axioms Kreps.GeneralEquilibrium.linearExampleAllocation
+#print axioms Kreps.GeneralEquilibrium.linearExampleProduction
+#print axioms Kreps.GeneralEquilibrium.linearExample_expenditures
+#print axioms Kreps.GeneralEquilibrium.linearExample_firms_active
+#print axioms Kreps.GeneralEquilibrium.linearExample_price_equalities
+#print axioms Kreps.GeneralEquilibrium.linearExample_price_ray
+#print axioms Kreps.GeneralEquilibrium.linearExample_allocation_unique
+#print axioms Kreps.GeneralEquilibrium.linearExample_production_unique
+#print axioms Kreps.GeneralEquilibrium.linearExampleProduction_feasible
+#print axioms Kreps.GeneralEquilibrium.linearExampleProduction_profit
+#print axioms Kreps.GeneralEquilibrium.linearExampleProduction_optimal
+#print axioms Kreps.GeneralEquilibrium.linearExample_representative_wealth
+#print axioms Kreps.GeneralEquilibrium.linearExample_representative_demand
+#print axioms Kreps.GeneralEquilibrium.linearExample_representative_clearing
+#print axioms Kreps.GeneralEquilibrium.linearExample_representative_equilibrium
+#print axioms Kreps.GeneralEquilibrium.linearExample_equilibrium_iff
+#print axioms Kreps.GeneralEquilibrium.linearExample_ownership_invariant
+#print axioms Kreps.GeneralEquilibrium.problem_14_3
+#print axioms Kreps.GeneralEquilibrium.problem_14_4

@@ -73,3 +73,6 @@ import ClassicDemandTheory.RevealedPreference.Basic
 import ClassicDemandTheory.RevealedPreference.RevealedChains
 import ClassicDemandTheory.RevealedDemand
 import ClassicDemandTheory.SatiationExample
+import ClassicDemandTheory.SmoothDemand
+import ClassicDemandTheory.SmoothExpenditure
+import ClassicDemandTheory.SmoothHicksian

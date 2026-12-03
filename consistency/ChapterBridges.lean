@@ -636,4 +636,45 @@ theorem exchange_efficiency_agrees {H : Type*} [Fintype H] {k : ℕ}
     by_contra hn
     exact hx.2 y hy ⟨hw, h, lt_of_not_ge hn⟩
 
+/-- Transport a production economy without changing primitives or ownership. -/
+def contingentProductionEconomy {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+    (E : GeneralEquilibrium.Economy H F k) :
+    TimeAndUncertainty.GeneralEquilibrium.Economy H F k :=
+  ⟨E.consumption, E.utility, E.endowment, E.endowment_mem, E.production,
+    E.production_nonempty, E.share, E.share_nonneg, E.share_sum⟩
+
+/-- Chapter 16 keeps Chapter 14's endogenous wealth, including distributed firm profits. -/
+theorem contingent_production_wealth_agrees {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+    (E : GeneralEquilibrium.Economy H F k) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) :
+    TimeAndUncertainty.GeneralEquilibrium.wealth (contingentProductionEconomy E) p z h =
+      GeneralEquilibrium.wealth E p z h := rfl
+
+/-- Chapter 16's production equilibrium has precisely the six Chapter 14 conditions. -/
+theorem contingent_production_equilibrium_agrees {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} (E : GeneralEquilibrium.Economy H F k) (p x z) :
+    TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium
+        (contingentProductionEconomy E) p x z ↔
+      GeneralEquilibrium.WalrasianEquilibrium E p x z := by
+  constructor
+  · intro h
+    exact ⟨h.consumption_mem, h.budget, h.consumer_optimal, h.production_mem,
+      h.firm_optimal, h.clearing⟩
+  · intro h
+    exact ⟨h.consumption_mem, h.budget, h.consumer_optimal, h.production_mem,
+      h.firm_optimal, h.clearing⟩
+
+/-- Production feasibility and disposal are identical across Chapters 14 and 16. -/
+theorem contingent_production_feasibility_agrees {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} (E : GeneralEquilibrium.Economy H F k) (x) :
+    TimeAndUncertainty.GeneralEquilibrium.SociallyFeasible (contingentProductionEconomy E) x ↔
+      GeneralEquilibrium.SociallyFeasible E x := Iff.rfl
+
+/-- Chapter 16 uses the original Chapter 15 Pareto criterion for production economies. -/
+theorem contingent_production_welfare_agrees {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} (E : GeneralEquilibrium.Economy H F k) (x) :
+    TimeAndUncertainty.ProductionWelfare.ParetoEfficient (contingentProductionEconomy E) x ↔
+      EfficiencyAndCore.ParetoEfficient (welfareEconomy E) x := Iff.rfl
+
+
 end Kreps.Compatibility

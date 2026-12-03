@@ -41,8 +41,10 @@ The remaining construction and example obligations are listed in `source-map.md`
 - The real-dividend version of Proposition 16.12 uses π(n) = p(n,w), not the unit
   state-price vector of the financial proof. `RealEPPPE` includes the explicit
   unit-wheat spot-price normalization and values dividends at the spot wheat price.
-- Proposition 16.2's exchange wrapper starts from unrestricted prices and proves
-  their signs. It is not reported as completing the production-economy proposition.
+- Proposition 16.2 now has both exchange and full production wrappers. The latter
+  uses the exact Chapter 14 economy and Chapter 15 welfare notions through attributed
+  local copies and an explicit contingency-coordinate bijection. Both start with
+  unrestricted prices; neither assumes the desired price signs or welfare conclusion.
 - Figure 16.1's counts are the cardinalities of its quotient information cells.
   Table 16.1 is computed from these partitions; the numerical counting theorem
   does not stand in for the open completeness proofs of the securities constructions.
@@ -56,3 +58,18 @@ The remaining construction and example obligations are listed in `source-map.md`
 - Proposition 16.13 counts securities with a strictly positive future dividend, as
   printed. An intermediate nonzero-dividend bound is separate; nonnegativity bridges
   the two. The proof derives liquidation and successor spanning from completeness.
+
+- Problem 16.3 uses the same path utility at every state and nonnegative state
+  probabilities. Full support is derived as necessary for insatiability at every
+  contingency; it is not silently imposed on the general characterization.
+- Problem 16.7 derives the local basis from linear independence and cardinality.
+  Only immediate-successor dividends are allowed for the securities trading at a
+  given node; the actual buy-and-hold transfers then yield completeness.
+- Monetary rescaling transforms each future claim price by the ratio of initial
+  to future currency units, and its quantity by the future currency unit.
+
+- State-based claims trade only in strict ancestors of their paying terminal state,
+  as printed, rather than at all preterminal nodes indiscriminately. The explicit
+  state/terminal-contingency equivalence proves fidelity of the indexing.
+- Fixed-date debt permits issue at date zero and maturity at the final date.
+  The definitions distinguish the three trading conventions stated on p. 404.

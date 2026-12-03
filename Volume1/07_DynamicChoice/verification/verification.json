@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T15:40:09.991432+00:00",
-  "theorems": 313,
+  "checked_at_utc": "2026-12-03T16:42:48.886210+00:00",
+  "theorems": 445,
   "module_theorems": {
     "DynamicChoice/Basic.lean": 5,
     "DynamicChoice/Rationalization.lean": 12,
@@ -34,9 +34,24 @@
     "DynamicChoice/ConditionalPaths.lean": 11,
     "DynamicChoice/SignedOptimality.lean": 14,
     "DynamicChoice/SignedRewardOptimality.lean": 4,
-    "DynamicChoice/TrajectoryOptimality.lean": 5
+    "DynamicChoice/TrajectoryOptimality.lean": 5,
+    "DynamicChoice/ExpectationTranslation.lean": 3,
+    "DynamicChoice/SignedSelection.lean": 4,
+    "DynamicChoice/SignedBellman.lean": 4,
+    "DynamicChoice/TrajectoryPasting.lean": 4,
+    "DynamicChoice/ControlledStrategies.lean": 7,
+    "DynamicChoice/FullProbabilityRestriction.lean": 10,
+    "DynamicChoice/FiniteActionExistence.lean": 7,
+    "DynamicChoice/SignedFiniteHorizon.lean": 4,
+    "DynamicChoice/ActionStrategies.lean": 12,
+    "DynamicChoice/ZeroDiscount.lean": 6,
+    "DynamicChoice/FiniteLogSavings.lean": 21,
+    "DynamicChoice/SquareRootSavings.lean": 18,
+    "DynamicChoice/BinaryExpectations.lean": 11,
+    "DynamicChoice/ContingentSavings.lean": 12,
+    "DynamicChoice/BinaryPathLaw.lean": 9
   },
-  "audited_declarations": 461,
+  "audited_declarations": 640,
   "declarations": [
     {
       "name": "Kreps.DynamicChoice.FullMenus",
@@ -2342,6 +2357,901 @@
       "name": "Kreps.DynamicChoice.constructed_discounted_optimal",
       "kind": "theorem",
       "module": "DynamicChoice/TrajectoryOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ereal_add_preserves_lower_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/ExpectationTranslation.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_add_lower",
+      "kind": "theorem",
+      "module": "DynamicChoice/ExpectationTranslation.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_sub_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/ExpectationTranslation.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.exists_signed_epsilon_choice",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedSelection.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.exists_signed_cofinal_sequence",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedSelection.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_contingent_sup_lower",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedSelection.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_contingent_sup_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedSelection.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.continuationKernel",
+      "kind": "def",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.continuationKernel_isMarkov",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.KernelPasting",
+      "kind": "def",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.kernelPasting_values",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.bellman_signed",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_optimal_unimprovable",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedBellman.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.partialTrajectory_one_step_congr",
+      "kind": "theorem",
+      "module": "DynamicChoice/TrajectoryPasting.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.partialTrajectory_support",
+      "kind": "theorem",
+      "module": "DynamicChoice/TrajectoryPasting.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.partialTrajectory_congr_on_extensions",
+      "kind": "theorem",
+      "module": "DynamicChoice/TrajectoryPasting.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_congr_on_extensions",
+      "kind": "theorem",
+      "module": "DynamicChoice/TrajectoryPasting.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.HistoryStrategy",
+      "kind": "def",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.historyStrategy_nonempty",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.strategyKernel",
+      "kind": "def",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.strategyKernel_isMarkov",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlledProblem",
+      "kind": "def",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.pasteHistoryStrategy",
+      "kind": "def",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.pasteHistoryStrategy_current",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.pasteHistoryStrategy_extension",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.pasteHistoryStrategy_continuation",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlledProblem_pasting",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_bellman",
+      "kind": "theorem",
+      "module": "DynamicChoice/ControlledStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.kernel_comapRight_comp",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restrictPathProblem",
+      "kind": "def",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_path_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_optimal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_conserving_iff",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_unimprovable_iff",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_kernelPasting",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.bellman_signed_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.restricted_history_refines",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conserving_optimal_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.unimprovable_optimal_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/FullProbabilityRestriction.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendHistoryLaw",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_next_eq_extend",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finite_admissible_law_maximum",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_exists_conserving_of_bellman",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_exists_conserving",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_exists_conserving_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_exists_optimal_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.controlled_exists_optimal_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteActionExistence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signedPathValues_one_sided_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedFiniteHorizon.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_terminal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedFiniteHorizon.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_conserving_optimal_finite",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedFiniteHorizon.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_unimprovable_optimal_finite",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedFiniteHorizon.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.reindexStrategies",
+      "kind": "def",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.reindexed_path_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.reindexed_optimal_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.reindexed_conserving_iff",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.reindexed_kernelPasting",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.PureActionStrategy",
+      "kind": "def",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.feasibleActionLaws",
+      "kind": "def",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.actionLawStrategy",
+      "kind": "def",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.actionLawStrategy_surjective",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.feasibleActionLaws_nonempty",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.feasibleActionLaws_finite",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.actionProblem",
+      "kind": "def",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.actionProblem_pasting",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.action_bellman",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.action_exists_conserving",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.action_exists_optimal_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.action_exists_optimal_on_full_set",
+      "kind": "theorem",
+      "module": "DynamicChoice/ActionStrategies.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.discountedTotal_zero",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.delayedBinaryReward",
+      "kind": "def",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.delayedBinaryReward_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.delayedBinaryReward_original",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.delayedBinaryReward_continuation",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.zero_discount_optimality_counterexample",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.positive_discount_continuation_order",
+      "kind": "theorem",
+      "module": "DynamicChoice/ZeroDiscount.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.priced_logAllocation_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.priced_extendedLogUtility_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.FourDateSolvent",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateExpenditure",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDate_budget_iff",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateConsumption",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateConsumption_pos",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateConsumption_budget",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateConsumption_solvent",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_1_consumption_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logSavingsObjective",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logSavingsObjective_maximum",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_1_date_two",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logSavingsConstant",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logSavingsObjective_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logAffineValue",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.logAffine_bellman_identity",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavingsWeight",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavingsConstant",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavingsValue",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavingsWeight_pos",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavingsValue_terminal",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavings_step_attained",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavings_step_maximum",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavings_choice_feasible",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavings_bellman",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_1_backward_weights",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.finiteSavings_terminal_maximum",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateWealth",
+      "kind": "def",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fourDateConsumption_backward",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_1_date_two_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/FiniteLogSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_upper_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_saving_identity",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_attained",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtReturnCoefficient",
+      "kind": "def",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtReturnCoefficient_bounds",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_fair_return",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsCoefficient",
+      "kind": "def",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsCoefficient_nonneg",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsCoefficient_sq",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsLimit",
+      "kind": "def",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsCoefficient_converges",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsFraction",
+      "kind": "def",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsFraction_bounds",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsLimit_characterization",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsLimit_fixed",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_fraction_identity",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_bellman_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_bellman_attained",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtReturnCoefficient_decimal_bounds",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsFraction_decimal_bounds",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsLimit_decimal_bounds",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavings_finite_bellman",
+      "kind": "theorem",
+      "module": "DynamicChoice/SquareRootSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_const",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_add",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_mul",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_mono",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_nonneg",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_succ_end",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryDiscountedTruncation",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_bellman_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryDiscountedTruncation_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryDiscountedTruncation_le",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binary_rewards_summable",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binary_total_reward_le",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryExpectations.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.savingsReturn",
+      "kind": "def",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan",
+      "kind": "structure",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.mk",
+      "kind": "constructor",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.wealth",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.consumption",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.wealth_nonneg",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.consumption_nonneg",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.consumption_le",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.ContingentSavingsPlan.next_wealth",
+      "kind": "projection",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.contingentSavingsValue",
+      "kind": "def",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.contingentSavings_bellman_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.contingentSavings_summable",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.contingentSavings_value_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionWealth",
+      "kind": "def",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionWealth_nonneg",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionPlan",
+      "kind": "def",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsGrowth",
+      "kind": "def",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionWealth_mean",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionWealth_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFraction_reward_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.sqrtSavingsLimit_reciprocal",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fixedFractionPlan_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_contingent_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_conditional_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_initial_consumption",
+      "kind": "theorem",
+      "module": "DynamicChoice/ContingentSavings.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fairHistoryTransition",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fairHistoryTransition_isMarkov",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fairHistoryPathLaw",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fairHistoryPathLaw_probability",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryNonnegativeExpectation",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.binaryExpectation_ofReal",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fairHistoryPathLaw_coordinate",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.savingsPathUtility",
+      "kind": "def",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.savingsPathUtility_measurable",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.savingsPathUtility_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_path_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_path_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.example_2_conditional_path_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/BinaryPathLaw.lean"
     }
   ],
   "full_build": "passed",
@@ -4534,6 +5444,901 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ereal_add_preserves_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_add_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_sub_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.exists_signed_epsilon_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.exists_signed_cofinal_sequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_contingent_sup_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_contingent_sup_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.continuationKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.continuationKernel_isMarkov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.KernelPasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.kernelPasting_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.bellman_signed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_optimal_unimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.partialTrajectory_one_step_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.partialTrajectory_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.partialTrajectory_congr_on_extensions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_congr_on_extensions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.HistoryStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.historyStrategy_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.strategyKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.strategyKernel_isMarkov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlledProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.pasteHistoryStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.pasteHistoryStrategy_current": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.pasteHistoryStrategy_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.pasteHistoryStrategy_continuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlledProblem_pasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.kernel_comapRight_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restrictPathProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_path_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_optimal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_conserving_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_unimprovable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_kernelPasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.bellman_signed_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.restricted_history_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conserving_optimal_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.unimprovable_optimal_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendHistoryLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_next_eq_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finite_admissible_law_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_exists_conserving_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_exists_conserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_exists_conserving_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_exists_optimal_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.controlled_exists_optimal_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signedPathValues_one_sided_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_terminal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_conserving_optimal_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_unimprovable_optimal_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.reindexStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.reindexed_path_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.reindexed_optimal_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.reindexed_conserving_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.reindexed_kernelPasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.PureActionStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.feasibleActionLaws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.actionLawStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.actionLawStrategy_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.feasibleActionLaws_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.feasibleActionLaws_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.actionProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.actionProblem_pasting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.action_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.action_exists_conserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.action_exists_optimal_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.action_exists_optimal_on_full_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.discountedTotal_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.delayedBinaryReward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.delayedBinaryReward_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.delayedBinaryReward_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.delayedBinaryReward_continuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.zero_discount_optimality_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.positive_discount_continuation_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.priced_logAllocation_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.priced_extendedLogUtility_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.FourDateSolvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateExpenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDate_budget_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateConsumption_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateConsumption_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateConsumption_solvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_1_consumption_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logSavingsObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logSavingsObjective_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_1_date_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logSavingsConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logSavingsObjective_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logAffineValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.logAffine_bellman_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavingsWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavingsConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavingsValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavingsWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavingsValue_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavings_step_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavings_step_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavings_choice_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavings_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_1_backward_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.finiteSavings_terminal_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fourDateConsumption_backward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_1_date_two_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_saving_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtReturnCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtReturnCoefficient_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_fair_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsCoefficient_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsCoefficient_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsCoefficient_converges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsFraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsFraction_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsLimit_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsLimit_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_fraction_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_bellman_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_bellman_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtReturnCoefficient_decimal_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsFraction_decimal_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsLimit_decimal_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavings_finite_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_succ_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryDiscountedTruncation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_bellman_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryDiscountedTruncation_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryDiscountedTruncation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binary_rewards_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binary_total_reward_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.savingsReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.wealth_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.consumption_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.consumption_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.ContingentSavingsPlan.next_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.contingentSavingsValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.contingentSavings_bellman_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.contingentSavings_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.contingentSavings_value_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionWealth_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsGrowth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionWealth_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionWealth_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFraction_reward_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.sqrtSavingsLimit_reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fixedFractionPlan_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_contingent_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_conditional_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_initial_consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fairHistoryTransition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fairHistoryTransition_isMarkov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fairHistoryPathLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fairHistoryPathLaw_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryNonnegativeExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.binaryExpectation_ofReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fairHistoryPathLaw_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.savingsPathUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.savingsPathUtility_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.savingsPathUtility_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_path_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_path_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.example_2_conditional_path_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -4567,19 +6372,34 @@
     "DynamicChoice/OneSidedConvergence.lean": "2b9eaa7ead3883fdc0a4ca02feba176ba694f5f74b2ef51851d5b686b9aa8442",
     "DynamicChoice/NegativeEnvelopes.lean": "ce5b435d0062506d464ec5e5aae775dc1e02ad00351a34b1cce4cbfb1d7ba100",
     "DynamicChoice/ConditionalPaths.lean": "8b3f4dd3636c2d13818a3f47cb095df028872f177991df600e4e60def2e89184",
-    "DynamicChoice/SignedOptimality.lean": "d481343fb7333524c4e4441cf0469a010127142cb789bb964b6dc133ce8dd996",
+    "DynamicChoice/SignedOptimality.lean": "11e4bb9765e288ae5db11eade61d7c951fb718446d54cd5710094d40c140f9b4",
     "DynamicChoice/SignedRewardOptimality.lean": "d0569d29c915764811d990d6eb549c33d1061b935ac077dd4b880d6d48e17428",
     "DynamicChoice/TrajectoryOptimality.lean": "1d2f5cc2b30c54de6947260556f27aeeebabfb79afd5ed097e3955fdb6661768",
-    "DynamicChoice.lean": "ea51a0c017522fc6ff8afbbc8cfb22023b5c6fffe116b81416f15664717f5cb9",
+    "DynamicChoice/ExpectationTranslation.lean": "feca1761dbc54d085666d502cabab522be3e586f53f424cb8cb29190b7ab63a7",
+    "DynamicChoice/SignedSelection.lean": "c4392de869d0aec55af8418cac67b404bc6127d398162c245f408356886bfce0",
+    "DynamicChoice/SignedBellman.lean": "01336b8f7a010cb41471ed7474679905c5cc27d6ae6254bc51bf13a94a0af936",
+    "DynamicChoice/TrajectoryPasting.lean": "d495d5ca363b98a71f98d9dde4c35608b1c427812d90716f79972d9fb3bba3cb",
+    "DynamicChoice/ControlledStrategies.lean": "2688941e2877190d3609bc4a4590743b7e392e9a485d82932ac5d4d1eb1b7ea8",
+    "DynamicChoice/FullProbabilityRestriction.lean": "00d0ad88d3ac283dd8fdf20786a100db115bdffb38e5bb3ca2d43f6b78f9b4b4",
+    "DynamicChoice/FiniteActionExistence.lean": "007b1cf42396ca5f98b4c56a0abef776947987578128e6af111278adbd479f45",
+    "DynamicChoice/SignedFiniteHorizon.lean": "6d1a9ea0cb4f66bbe99659fcac1c68939adef29b7143a41e87147dd7ee89f9e0",
+    "DynamicChoice/ActionStrategies.lean": "3fcb436a072d33938ad3dae17fed301b8de1d009de98c7110dd4b1d33aaef5b3",
+    "DynamicChoice/ZeroDiscount.lean": "22c203366d0939df77663801c86dfb3ea58596fb043cb3ada5130f45c3cca7dc",
+    "DynamicChoice/FiniteLogSavings.lean": "fde5541ac144e2ed8206ad2d596b56562744c96cf163a5bf6b4eaa64f8bc45fa",
+    "DynamicChoice/SquareRootSavings.lean": "51f1b83c85066fe79646fd8e93bd60582f695165a4723cdd754ec31d634d2e17",
+    "DynamicChoice/BinaryExpectations.lean": "199786b302e07de71e70c012295d68c92b8645d80f807ed04bc7e07671fb46fe",
+    "DynamicChoice/ContingentSavings.lean": "81569d485ef04276f52798b277db8b69b7a46e6ee571f9e822f3c05d7c7c3594",
+    "DynamicChoice/BinaryPathLaw.lean": "4911fa76a01e178c7e79ebe95624dcb72ef75eda2fe5ed6f17469f5adf3442b7",
+    "DynamicChoice.lean": "2a15c1590c4b5717820ae7f14aa4afedad1207c97f94bac28eef5f78450c52c5",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "2d2b738babd1b12d29d97d3b77f7d93fb8a13eecdec2e3fb3075bdf8af83d761",
     "lake-manifest.json": "ba20e4e91d280fc955eced0655059da0adc0bbbc6b5517a0d23e9b996815c8a5",
-    "proof-manifest.json": "4fe829dd5c7cb37d9918b98f63d6093d270419110da1bb19e7600e06d711f0be",
+    "proof-manifest.json": "4ec41d551f3832272975e72886222d49416270184eb7d597df828476677ed0ba",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "6adf96792cef76280153a02daee4d4d42175bfa0ff479351302ac605b943bd6b",
+  "fresh_audit_sha256": "97b08f7f1aad7bfa2c5c5c56234afbdf6fde66ea9a3de8e9fe1e45e04f09d630",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 7 and Appendix 6 checkpoint. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and the main representation in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample; general Ionescu-Tulcea conditional path laws and signed tower laws; one-sided signed monotone convergence and A6.7/A6.8 strategy verification with date-indexed countable partial histories, directly instantiated by constructed path laws. Signed optimality implies conservation under either one-sided bound. Remaining signed Bellman pasting, finite-action existence, further Appendix 6 foundations and literal applications and the additional additive representation remain pending as recorded in the source maps.",
+  "scope": "Partial Chapter 7 and Appendix 6 checkpoint. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and the main representation in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample; general Ionescu-Tulcea conditional path laws and signed tower laws; one-sided signed monotone convergence and A6.7/A6.8 strategy verification with date-indexed countable partial histories, directly instantiated by constructed path laws. Signed Bellman from constructed feasible strategy pasting, both one-sided selection arguments, optimality implies conservation and unimprovability, signed finite-horizon converses, and finite-action existence under upper convergence. A common full-probability subset adapter preserves these bounds and conclusions. Primitive action-labelled transitions feed the constructed laws through a surjective pure-strategy adapter. A zero-discount counterexample qualifies the source continuation-optimality equivalence. Literal Example 1 has exact global optimality, sequential-budget equivalence and full backward Bellman induction including zero-wealth boundaries. Literal Example 2 has exact square-root Bellman iteration, certified printed decimals, constructed fair-return infinite path laws and an optimal fixed-fraction plan compared against every feasible contingent return-history plan. Further Appendix 6 foundations and literal applications and the additional additive representation remain pending as recorded in the source maps.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 7, pp. 148\u2013165; Appendix 6 inventory, pp. 485\u2013533."
 }

@@ -80,3 +80,10 @@ The native definitions in `ExchangeWelfare.lean` were compared with Chapter 15's
 definitions. `ExchangeCore` is the pure-exchange no-blocking characterization in
 `definition_15_7`, and `ExchangeEfficient` is the equivalent no-Pareto-improvement
 form. The economy type and disposal feasibility remain the original Chapter 14 ones.
+
+`TwoOutputUtility` and `TwoOutputDemand` follow the same full-orthant versus
+positive-log-domain convention as Chapter 3's `CobbDouglasDemand` and
+`PositiveLogDemand`, reviewed above. Their native three-good statements derive
+output positivity and zero consumption of the irrelevant input from global
+optimality, and use this chapter's already proved `LogExchangeDemand` formula.
+No additional source module is copied or imported as an external package.

@@ -24,7 +24,7 @@ representation remark is still pending and is not included in the completed clai
 
 Appendix 6's unrestricted signed Bellman/strategy theory is not identified with the
 nonnegative discrete interface. The source inventory records each restriction and the
-remaining strategy-pasting and history-interface integration. Signed convergence is developed separately
+remaining state-reduction, stationary and application development. Signed convergence is developed separately
 using `EReal`, so nonintegrable values are retained as positive or negative infinity.
 `extendedExpectation` is used under `QuasiIntegrable`; the decomposition and convergence
 theorems require one expected positive/negative component to be finite and do not assign
@@ -53,12 +53,39 @@ complete-history spaces and sets aside general measurable selection. `Conditiona
 uses the pinned Mathlib Ionescu–Tulcea construction on arbitrary measurable coordinate
 spaces, but starts with measurable probability kernels. It does not infer a measurable
 selector merely from pointwise existence. The signed composition and verification
-theorems assume a uniform bound on the represented history domain; restriction to a
-common full-probability subset, when used in the source, must be supplied by an adapter.
+theorems permit either one-sided uniform bound. `FullProbabilityRestriction` now supplies
+the adapter when this bound holds only on a common measurable probability-one subset.
 
 `SignedPathProblem` uses a date-indexed family of partial-history types. The disjoint
 union of dated observations supplies the history-envelope interface, and `trajectoryProblem`
 constructs the probability support and composition laws from Ionescu–Tulcea transitions.
 Countable coordinate spaces ensure countable finite prefixes; their infinite product
 can be uncountable. This closes the varying-history adapter obligation. The source's
-finite-action existence assertion and general strategy-pasting argument remain pending.
+finite-action existence assertion is proved for finite nonempty feasible-law sets;
+`ControlledStrategies` constructs the pasting operation used by signed Bellman.
+The model's primitive actions are feasible next-observation probability laws. Observed
+coordinates may encode chosen actions as well as signals. `ActionStrategies` supplies
+the separate action-labelled adapter and proves pure-action implementation of every
+feasible-law plan. Uncountable measurable selection is not claimed.
+
+## Zero discount and continuation optimality
+
+Printed p. 501 explicitly permits a nonnegative discount factor, including zero. On p. 503
+the source writes original utility as past rewards plus `δ^t` times current-unit
+continuation utility, then identifies the original and continuation optimality conditions.
+For `δ = 0` and `t > 0`, that identification fails: the multiplier is zero.
+
+`ZeroDiscount` gives a bounded two-reward counterexample. Both complete histories have
+first reward zero; their second rewards are zero and one. Their original zero-discount
+utilities tie at zero, while their date-one continuation utilities are strictly ordered.
+Thus maximizing the original criterion does not imply maximizing the continuation
+criterion. `positive_discount_continuation_order` proves the correct comparison for
+strictly positive discount. The geometric bounds and convergence theorems still include
+`δ = 0`; only the purported equivalence after cancellation needs this qualification.
+The printed pages were visually checked, not inferred from OCR.
+
+The literal Appendix 6 Example 1 uses the same negative-infinite logarithmic boundary
+as Problem 7.1. Its backward value functions include zero wealth, where every feasible
+remaining plan has negative-infinite utility. No first-order calculation is substituted
+for global optimality: the proof uses the global logarithmic supporting inequality,
+then establishes both the Bellman maximum and its attainment at every finite stage.

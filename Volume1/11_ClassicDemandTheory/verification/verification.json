@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T14:34:32.457400+00:00",
-  "theorems": 750,
+  "checked_at_utc": "2026-12-03T16:36:16.331550+00:00",
+  "theorems": 787,
   "module_theorems": {
     "ClassicDemandTheory/ConsumerDemand/Prerequisites.lean": 1,
     "ClassicDemandTheory/ConsumerDemand/BudgetSets.lean": 13,
@@ -71,9 +71,12 @@
     "ClassicDemandTheory/RevealedPreference/Basic.lean": 6,
     "ClassicDemandTheory/RevealedPreference/RevealedChains.lean": 11,
     "ClassicDemandTheory/RevealedDemand.lean": 11,
-    "ClassicDemandTheory/SatiationExample.lean": 5
+    "ClassicDemandTheory/SatiationExample.lean": 5,
+    "ClassicDemandTheory/SmoothDemand.lean": 25,
+    "ClassicDemandTheory/SmoothExpenditure.lean": 4,
+    "ClassicDemandTheory/SmoothHicksian.lean": 8
   },
-  "audited_declarations": 1016,
+  "audited_declarations": 1059,
   "declarations": [
     {
       "name": "Kreps.ClassicDemandTheory.ConsumerDemand.Complete",
@@ -5154,6 +5157,221 @@
       "name": "Kreps.ClassicDemandTheory.sarp_does_not_imply_walrasLaw",
       "kind": "theorem",
       "module": "ClassicDemandTheory/SatiationExample.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.implicit_contDiffAt_of_continuous_solution",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.borderedOperator",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandJacobian",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.scaleFirst",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.scaleFirst_invertible",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.borderedOperator_multiplier_ne_zero",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandJacobian_invertible",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandSystem",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandSystem_contDiffAt",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandSystem_unknown_derivative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.demandSystem_solution_contDiffAt",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.marginalGradient",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.marginalGradient_contDiffAt",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.positive_near",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.positive_orthant_mem_nhds",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.borderedOperator_gradient_ne_zero",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.interior_optimum_contDiffAt",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding",
+      "kind": "def",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_apply",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_coordinate",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_off",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_reconstruct",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_nonnegative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_expenditure",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.active_utility_contDiffOn",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.active_demand_optimal",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.proposition_11_10",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.borderedOperator_coordinates",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.borderedOperator_basis",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.activeEmbedding_basis",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.active_marginalGradient",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.scalarMap_invertible",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothExpenditure.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.smooth_income_inverse",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothExpenditure.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem_11_3_joint",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothExpenditure.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem_11_3",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothExpenditure.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.emp_kuhn_tucker_necessary",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.emp_kuhn_tucker_sufficient",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.emp_kuhn_tucker_sufficient_concave",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.interior_demand_contDiffAt",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.smooth_indirect_of_interior_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.bordered_income_derivative_pos",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hicksian_smooth_of_smooth_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem_11_6",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/SmoothHicksian.lean"
     }
   ],
   "full_build": "passed",
@@ -10011,6 +10229,221 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.implicit_contDiffAt_of_continuous_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.borderedOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.scaleFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.scaleFirst_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.borderedOperator_multiplier_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandJacobian_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandSystem_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandSystem_unknown_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.demandSystem_solution_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.marginalGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.marginalGradient_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.positive_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.positive_orthant_mem_nhds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.borderedOperator_gradient_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.interior_optimum_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_reconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.active_utility_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.active_demand_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.proposition_11_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.borderedOperator_coordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.borderedOperator_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.activeEmbedding_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.active_marginalGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.scalarMap_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.smooth_income_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem_11_3_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.emp_kuhn_tucker_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.emp_kuhn_tucker_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.emp_kuhn_tucker_sufficient_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.interior_demand_contDiffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.smooth_indirect_of_interior_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.bordered_income_derivative_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hicksian_smooth_of_smooth_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem_11_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10084,16 +10517,19 @@
     "ClassicDemandTheory/RevealedPreference/RevealedChains.lean": "c37214de1f0f4464f599271d4b495481f0bd6d3fdd5208d8e53420a3cb0578b2",
     "ClassicDemandTheory/RevealedDemand.lean": "434e4ed301b302c36c21da369814601cf6221b45da3aa2c31a33dc7af86ace71",
     "ClassicDemandTheory/SatiationExample.lean": "127fbc2331574c282fb2d24bf6dd51690bd920e896cfc30464d615caf4404771",
-    "ClassicDemandTheory.lean": "d0e26d4493c1d295e714853edfad65d2d1f033387d4fda0f0600a1a6bb8247b1",
+    "ClassicDemandTheory/SmoothDemand.lean": "7e9ad2d0424cde65f672409e181678bfb4625d4b1eb1c8662930c5d1297413c6",
+    "ClassicDemandTheory/SmoothExpenditure.lean": "06a0cf31e03af4adbc73f825c86d22aff0e8170315e5c19c3c63e924688c5f8e",
+    "ClassicDemandTheory/SmoothHicksian.lean": "b44e894eec3675e94023d1e8ee002bb691ad4105e6c55168e0548eabc2ec1149",
+    "ClassicDemandTheory.lean": "6eacc181873c0b614f0c46d517d9640b1347175b66c155c0f8c8e84bd1983ae9",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "c6336a6b4c43863c73ad929b58d7f67b38f1b129d88b9b9785fb4e49c363ba12",
     "lake-manifest.json": "d3d3a5bf15d00af7bbb635dc7d75d92c771dc0492d5ba7a477f20af4e0455e4f",
-    "proof-manifest.json": "645b9b4d4d47ba4aa474f1051c65da0b63291697e635db928966fbcceff6851a",
+    "proof-manifest.json": "413561262054f7f69a2aca4ae0d0346ca611ebf6298a65c3840ea84efefc85ff",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "3c28311a35b03f4a8f7231cefa26ce6846176a5914b64765b440d25db02fdf2c",
+  "fresh_audit_sha256": "6fcd991bc3945292000d29a0ddb4b7dcdbee400b0bb7224e2fffa6aa372be3ce",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.9, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability, bordered Hessian and exercises. Copied prerequisites are included in audit totals, not new chapter coverage.",
+  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.10, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability and exercises. Copied prerequisites are included in audit totals, not new chapter coverage. Proposition 11.10 is proved from primitive C\u00b2 utility on the orthant, local unique actual demand, fixed active goods and the exact bordered Hessian; continuity, multipliers and the implicit-branch identification are derived. Problem 11.3 applies the implicit-function theorem to indirect utility and identifies the local branch with actual joint expenditure by duality. Problem 11.6 supplies necessary EMP conditions with constraint qualification, global concave sufficiency and a primitive interior C1 Hicksian demand theorem.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 11, pp. 258\u2013288; Appendix 7, p. 534."
 }

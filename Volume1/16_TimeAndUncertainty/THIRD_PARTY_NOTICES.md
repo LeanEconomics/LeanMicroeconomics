@@ -17,5 +17,18 @@ No book text or figures are distributed in this package.
 Original formalization is developed with OpenAI Codex under the user's direction.
 Neither the textbook author nor reference repository maintainers are represented as reviewers.
 This checkpoint contains original Lean proofs using Mathlib's separation, finite-dimensional
-linear algebra, duality and topology. No full modules or selected proofs are copied from other
-chapter libraries. Prior chapter interfaces are checked separately by the coordinator.
+linear algebra, duality and topology. The financial results are original. The production-economy prerequisites below are
+attributed local copies; their interfaces are checked by the coordinator.
+
+`TimeAndUncertainty/GeneralEquilibrium/Basic.lean` and `PriceProperties.lean` are
+whole-file copies of the corresponding Chapter 14 modules at repository commit
+`e95204fd561029e4aaabf3cdb3360ef1af226b77`, with only namespace/import adaptation
+and attribution comments. They retain the unrestricted-price production economy,
+endogenous wealth, ownership and price-property statements.
+
+`TimeAndUncertainty/ProductionWelfare.lean` contains selected definitions and proofs
+from `Volume1/15_EfficiencyAndCore/EfficiencyAndCore/Welfare.lean` at that revision,
+from `ParetoDominates` through `proposition_15_2`, without the unrelated standing
+predicate or demand-metric bridges. The proofs are unchanged under the receiving
+namespace and use the exact Chapter 14 economy copy. `StampedProduction` supplies
+the separate contingency-coordinate and primitive-assumption wrappers.

@@ -25,6 +25,9 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Topology.Order.IsLUB
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 set_option autoImplicit false
 
 /-
@@ -4587,7 +4590,8 @@ theorem observed_expectation (D : SignedPathProblem Ω H P) (σ : P) (t : ℕ)
 
 /-- One-step conservation iterates through every finite number of periods. -/
 theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
-    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0) (hb : ∀ t h, v t h ≤ ((K : ℝ) : EReal))
+    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0)
+    (hb : (∀ t h, -((K : ℝ) : EReal) ≤ v t h) ∨ (∀ t h, v t h ≤ ((K : ℝ) : EReal)))
     (hc : ∀ t h, v t h = extendedExpectation (D.next σ t h) (v (t + 1)))
     (n t : ℕ) (h : H t) :
     v t h = extendedExpectation (D.path σ t h) (fun ω => v (t + n) (D.history (t + n) ω)) := by
@@ -4596,8 +4600,12 @@ theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
   | succ n ih =>
       let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
       have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
-      have ht := extendedExpectation_comp_upper (D.next σ t) (D.path σ (t + 1)) h
-        hm K (fun ω => hb _ _)
+      have ht : extendedExpectation ((D.path σ (t + 1) ∘ₖ D.next σ t) h) f =
+          extendedExpectation (D.next σ t h) (fun k =>
+            extendedExpectation (D.path σ (t + 1) k) f) := by
+        rcases hb with hl | hu
+        · exact extendedExpectation_comp_lower _ _ _ hm K (fun ω => hl _ _)
+        · exact extendedExpectation_comp_upper _ _ _ hm K (fun ω => hu _ _)
       rw [D.tower] at ht
       rw [ht, hc t h]
       apply congrArg (extendedExpectation (D.next σ t h))
@@ -4609,7 +4617,8 @@ theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
 
 /-- One-step no-improvement iterates through every finite block of deviations. -/
 theorem signed_no_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
-    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0) (hb : ∀ t h, -((K : ℝ) : EReal) ≤ v t h)
+    (v : (t : ℕ) → H t → EReal) (K : ℝ≥0)
+    (hb : (∀ t h, -((K : ℝ) : EReal) ≤ v t h) ∨ (∀ t h, v t h ≤ ((K : ℝ) : EReal)))
     (hc : ∀ t h, extendedExpectation (D.next π t h) (v (t + 1)) ≤ v t h)
     (n t : ℕ) (h : H t) :
     extendedExpectation (D.path π t h) (fun ω => v (t + n) (D.history (t + n) ω)) ≤ v t h := by
@@ -4618,8 +4627,12 @@ theorem signed_no_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
   | succ n ih =>
       let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
       have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
-      have ht := extendedExpectation_comp_lower (D.next π t) (D.path π (t + 1)) h
-        hm K (fun ω => hb _ _)
+      have ht : extendedExpectation ((D.path π (t + 1) ∘ₖ D.next π t) h) f =
+          extendedExpectation (D.next π t h) (fun k =>
+            extendedExpectation (D.path π (t + 1) k) f) := by
+        rcases hb with hl | hu
+        · exact extendedExpectation_comp_lower _ _ _ hm K (fun ω => hl _ _)
+        · exact extendedExpectation_comp_upper _ _ _ hm K (fun ω => hu _ _)
       rw [D.tower] at ht
       rw [ht]
       apply le_trans (extendedExpectation_mono _ ?_) (hc t h)
@@ -4690,7 +4703,7 @@ theorem conserving_optimal_upper_convergent (D : SignedPathProblem Ω H P)
   apply ge_of_tendsto hlim
   apply Eventually.of_forall
   intro n
-  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K hv hσ n t h]
+  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K (Or.inr hv) hσ n t h]
   apply extendedExpectation_mono
   intro ω
   exact iSup_le fun π => signedPathValue_le_upperEnvelope D u π (t + n) ω
@@ -4722,7 +4735,8 @@ theorem unimprovable_optimal_lower_convergent (D : SignedPathProblem Ω H P)
   apply le_of_tendsto hlim
   apply Eventually.of_forall
   intro n
-  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K hv (hσ π) n t h
+  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K (Or.inl hv)
+    (hσ π) n t h
   exact (extendedExpectation_mono _ fun ω =>
     lowerEnvelope_le_signedPathValue D u σ (t + n) ω).trans hi
 
@@ -4952,6 +4966,2271 @@ theorem constructed_discounted_optimal (κ : P → HistoryTransition X)
         (fun ω => (discountedTotal δ r ω : EReal)) :=
   proposition_A6_8c (trajectoryProblem κ) (trajectoryProblem_perfect_recall κ)
     r hm hr hδ hδ' M hb hσ t h
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite translations of one-sided extended expectations
+
+Kreps I, Appendix 6, pp. 494–495. Uniform epsilon-optimal continuation choices
+are compared by translating conditional utility by a finite constant. The identities
+below retain an infinite expected utility on the unbounded side.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+omit [MeasurableSpace Ω] in
+/-- Adding a nonnegative finite constant preserves a uniform lower bound. -/
+theorem ereal_add_preserves_lower_bound {f : Ω → EReal} (K ε : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ f ω) :
+    ∀ ω, -((K : ℝ) : EReal) ≤ f ω + ((ε : ℝ) : EReal) := by
+  intro ω
+  apply (hb ω).trans
+  have h := add_le_add (le_refl (f ω)) (EReal.coe_nonneg.mpr ε.coe_nonneg)
+  simpa only [EReal.coe_zero, add_zero] using h
+
+/-- Finite nonnegative increments commute with expectation for lower-bounded utility. -/
+theorem extendedExpectation_add_lower (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : Ω → EReal} (hf : Measurable f) (K ε : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ f ω) :
+    extendedExpectation μ (fun ω => f ω + ((ε : ℝ) : EReal)) =
+      extendedExpectation μ f + ((ε : ℝ) : EReal) := by
+  have hn ω : 0 ≤ f ω + ((K : ℝ) : EReal) := by
+    have h := add_le_add (hb ω) (le_refl ((K : ℝ) : EReal))
+    simpa only [← EReal.coe_neg, ← EReal.coe_add, neg_add_cancel, EReal.coe_zero] using h
+  have he ω : (f ω + ((ε : ℝ) : EReal) + ((K : ℝ) : EReal)).toENNReal =
+      (f ω + ((K : ℝ) : EReal)).toENNReal + (ε : ℝ≥0∞) := by
+    rw [add_right_comm, EReal.toENNReal_add (hn ω) (EReal.coe_nonneg.mpr ε.coe_nonneg)]
+    simp only [EReal.real_coe_toENNReal, ENNReal.ofReal_coe_nnreal]
+  rw [extendedExpectation_lower_shift μ (f := fun ω => f ω + ((ε : ℝ) : EReal))
+    (hf.add measurable_const) K
+    (ereal_add_preserves_lower_bound K ε hb), extendedExpectation_lower_shift μ hf K hb]
+  simp_rw [he]
+  rw [lintegral_add_left (f := fun ω => (f ω + ((K : ℝ) : EReal)).toENNReal)
+    (EReal.continuous_toENNReal.measurable.comp (hf.add measurable_const)), lintegral_const,
+    measure_univ, mul_one, EReal.coe_ennreal_add, EReal.coe_nnreal_eq_coe_real]
+  simp only [sub_eq_add_neg, add_comm, add_left_comm]
+
+/-- Finite nonnegative deductions commute with expectation for upper-bounded utility. -/
+theorem extendedExpectation_sub_upper (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : Ω → EReal} (hf : Measurable f) (K ε : ℝ≥0)
+    (hb : ∀ ω, f ω ≤ ((K : ℝ) : EReal)) :
+    extendedExpectation μ (fun ω => f ω - ((ε : ℝ) : EReal)) =
+      extendedExpectation μ f - ((ε : ℝ) : EReal) := by
+  have hl ω := EReal.neg_le_neg_iff.mpr (hb ω)
+  have he : (fun ω => f ω - ((ε : ℝ) : EReal)) =
+      fun ω => -(-f ω + ((ε : ℝ) : EReal)) := by
+    funext ω
+    rw [EReal.neg_add (Or.inr (by simp)) (Or.inr (by simp)), neg_neg, sub_eq_add_neg]
+  rw [he, extendedExpectation_neg μ (quasiIntegrable_of_lower_bound μ K
+    (ereal_add_preserves_lower_bound K ε hl)),
+    extendedExpectation_add_lower μ (f := fun ω => -f ω) hf.neg K ε hl,
+    extendedExpectation_neg μ (quasiIntegrable_of_upper_bound μ K hb)]
+  rw [EReal.neg_add (Or.inr (by simp)) (Or.inr (by simp)), neg_neg, sub_eq_add_neg]
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Contingent selection for signed extended utility
+
+Kreps I, Proposition A6.1, pp. 494–495. At every countable next-history state,
+the continuation can be chosen independently. The upper-bounded case uses uniform
+epsilon-optimal choices, because increasing convergence alone is insufficient when
+negative expectations are infinite. Neither suprema nor optimal strategies need be attained.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped NNReal Topology
+
+variable {H I : Type*} [Nonempty I]
+
+/-- A bounded supremum admits an epsilon-optimal choice, including the all-minus-infinity case. -/
+theorem exists_signed_epsilon_choice (f : I → EReal) (K ε : ℝ≥0)
+    (hb : ∀ i, f i ≤ ((K : ℝ) : EReal)) (hε : 0 < (ε : ℝ)) :
+    ∃ i, (⨆ j, f j) - ((ε : ℝ) : EReal) ≤ f i := by
+  by_cases hbot : (⨆ j, f j) = ⊥
+  · exact ⟨Classical.arbitrary I, by simp [hbot]⟩
+  · have htop : (⨆ j, f j) ≠ ⊤ :=
+      ne_top_of_le_ne_top (EReal.coe_ne_top (K : ℝ)) (iSup_le hb)
+    have hlt : (⨆ j, f j) - ((ε : ℝ) : EReal) < ⨆ j, f j := by
+      rw [← EReal.coe_toReal htop hbot, ← EReal.coe_sub]
+      exact EReal.coe_lt_coe_iff.mpr (sub_lt_self _ hε)
+    obtain ⟨i, hi⟩ := lt_iSup_iff.mp hlt
+    exact ⟨i, hi.le⟩
+
+/-- Every family of extended-real values has a monotone sequence cofinal in its supremum. -/
+theorem exists_signed_cofinal_sequence (f : I → EReal) :
+    ∃ c : ℕ → I, Monotone (fun n => f (c n)) ∧
+      Tendsto (fun n => f (c n)) atTop (𝓝 (⨆ i, f i)) := by
+  obtain ⟨v, hv, ht, hm⟩ := exists_seq_tendsto_sSup (Set.range_nonempty f)
+    (OrderTop.bddAbove (Set.range f))
+  choose c hc using hm
+  refine ⟨c, ?_, ?_⟩
+  · simpa only [hc] using hv
+  · simpa only [hc, sSup_range] using ht
+
+variable [MeasurableSpace H] [Countable H] [MeasurableSingletonClass H]
+
+/-- With a common finite lower bound, contingent signed expectation commutes with the supremum. -/
+theorem signed_contingent_sup_lower (μ : Measure H) [IsProbabilityMeasure μ]
+    (f : I → H → EReal) (K : ℝ≥0) (hb : ∀ i h, -((K : ℝ) : EReal) ≤ f i h) :
+    extendedExpectation μ (fun h => ⨆ i, f i h) =
+      ⨆ c : H → I, extendedExpectation μ (fun h => f (c h) h) := by
+  classical
+  choose c hm ht using (fun h => exists_signed_cofinal_sequence (fun i => f i h))
+  have hl h : -((K : ℝ) : EReal) ≤ ⨆ i, f i h :=
+    (hb (Classical.arbitrary I) h).trans (le_iSup (fun i => f i h) _)
+  have hlim := extendedExpectation_tendsto_monotone μ
+    (fun n => measurable_of_countable (fun h => f (c h n) h))
+    (measurable_of_countable _) K (fun n h => hb (c h n) h) hl hm ht
+  apply le_antisymm
+  · apply le_of_tendsto hlim
+    exact Eventually.of_forall fun n => le_iSup_of_le (fun h => c h n) le_rfl
+  · exact iSup_le fun c => extendedExpectation_mono μ fun h => le_iSup (fun i => f i h) (c h)
+
+/-- Uniform epsilon choices yield the supremum identity for upper-bounded signed utility. -/
+theorem signed_contingent_sup_upper (μ : Measure H) [IsProbabilityMeasure μ]
+    (f : I → H → EReal) (K : ℝ≥0) (hb : ∀ i h, f i h ≤ ((K : ℝ) : EReal)) :
+    extendedExpectation μ (fun h => ⨆ i, f i h) =
+      ⨆ c : H → I, extendedExpectation μ (fun h => f (c h) h) := by
+  classical
+  let ε (n : ℕ) : ℝ≥0 := ⟨1 / ((n : ℝ) + 1), by positivity⟩
+  have hε (n : ℕ) : 0 < (ε n : ℝ) := by
+    change 0 < 1 / ((n : ℝ) + 1)
+    positivity
+  choose c hc using (fun n h => exists_signed_epsilon_choice (fun i => f i h) K (ε n)
+    (fun i => hb i h) (hε n))
+  have hu h : (⨆ i, f i h) ≤ ((K : ℝ) : EReal) := iSup_le fun i => hb i h
+  have hl n : extendedExpectation μ (fun h => ⨆ i, f i h) - ((ε n : ℝ) : EReal) ≤
+      ⨆ d : H → I, extendedExpectation μ (fun h => f (d h) h) := by
+    rw [← extendedExpectation_sub_upper μ (measurable_of_countable _) K (ε n) hu]
+    exact (extendedExpectation_mono μ (hc n)).trans
+      (le_iSup (fun d : H → I => extendedExpectation μ (fun h => f (d h) h)) (c n))
+  have he : Tendsto (fun n => ((ε n : ℝ) : EReal)) atTop (𝓝 0) := by
+    exact continuous_coe_real_ereal.tendsto 0 |>.comp tendsto_one_div_add_atTop_nhds_zero_nat
+  have ht : Tendsto (fun n => extendedExpectation μ (fun h => ⨆ i, f i h) -
+      ((ε n : ℝ) : EReal)) atTop (𝓝 (extendedExpectation μ (fun h => ⨆ i, f i h))) := by
+    have h := (EReal.continuousAt_add (p :=
+      (extendedExpectation μ (fun h => ⨆ i, f i h), 0))
+      (Or.inr (by simp)) (Or.inr (by simp))).tendsto.comp
+        (by rw [nhds_prod_eq]
+            exact tendsto_const_nhds.prodMk (by simpa only [neg_zero] using he.neg))
+    simpa only [Function.comp_def, sub_eq_add_neg, neg_zero, add_zero] using h
+  apply le_antisymm (le_of_tendsto ht (Eventually.of_forall hl))
+  exact iSup_le fun c => extendedExpectation_mono μ fun h => le_iSup (fun i => f i h) (c h)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Signed Bellman principle under contingent kernel pasting
+
+Kreps I, Proposition A6.1 and Proposition A6.4, pp. 494–497. The Bellman equation
+follows from the conditional tower law and closure of strategy path kernels under
+contingent pasting. Epsilon selection handles upper-bounded negative-infinite values;
+monotone selection handles lower-bounded positive-infinite values.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory
+open scoped NNReal
+
+variable {Ω : Type*} {H : ℕ → Type*} {P : Type*}
+  [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+  [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
+
+/-- Choose an entire continuation strategy separately at every next partial history. -/
+noncomputable def continuationKernel (D : SignedPathProblem Ω H P) (t : ℕ)
+    (c : H (t + 1) → P) : Kernel (H (t + 1)) Ω where
+  toFun := fun h => D.path (c h) (t + 1) h
+  measurable' := measurable_of_countable _
+
+/-- Contingent continuation kernels preserve probability. -/
+theorem continuationKernel_isMarkov (D : SignedPathProblem Ω H P) (t : ℕ)
+    (c : H (t + 1) → P) : IsMarkovKernel (continuationKernel D t c) :=
+  ⟨fun h => inferInstanceAs (IsProbabilityMeasure (D.path (c h) (t + 1) h))⟩
+
+attribute [instance] continuationKernel_isMarkov
+
+/-- Feasible strategy laws are closed under choosing a continuation after the next observation. -/
+def KernelPasting (D : SignedPathProblem Ω H P) : Prop :=
+  ∀ π t (c : H (t + 1) → P), ∃ σ,
+    D.path σ t = (continuationKernel D t c) ∘ₖ (D.next π t)
+
+/-- Kernel pasting yields the required conditional payoff equality, including infinite values. -/
+theorem kernelPasting_values (D : SignedPathProblem Ω H P) (hp : KernelPasting D)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (π : P) (t : ℕ) (h : H t) (c : H (t + 1) → P) :
+    ∃ σ, signedPathValue D u σ t h = extendedExpectation (D.next π t h)
+      (fun k => signedPathValue D u (c k) (t + 1) k) := by
+  obtain ⟨σ, hσ⟩ := hp π t c
+  refine ⟨σ, ?_⟩
+  unfold signedPathValue
+  rw [hσ]
+  rcases hb with hl | hu'
+  · exact extendedExpectation_comp_lower _ _ _ hu K hl
+  · exact extendedExpectation_comp_upper _ _ _ hu K hu'
+
+/-- **Proposition A6.1** on signed, one-sided bounded utilities and countable partial histories. -/
+theorem bellman_signed [Nonempty P] (D : SignedPathProblem Ω H P) (hp : KernelPasting D)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (t : ℕ) (h : H t) :
+    signedOptimalValue D u t h =
+      ⨆ π, extendedExpectation (D.next π t h) (signedOptimalValue D u (t + 1)) := by
+  have hs π : extendedExpectation (D.next π t h) (signedOptimalValue D u (t + 1)) =
+      ⨆ c : H (t + 1) → P, extendedExpectation (D.next π t h)
+        (fun k => signedPathValue D u (c k) (t + 1) k) := by
+    rcases hb with hl | hu'
+    · apply signed_contingent_sup_lower _ (fun σ k => signedPathValue D u σ (t + 1) k) K
+      intro σ k
+      have hh := extendedExpectation_mono (D.path σ (t + 1) k) hl
+      simpa only [signedPathValue, ← EReal.coe_neg, extendedExpectation_const] using hh
+    · apply signed_contingent_sup_upper _ (fun σ k => signedPathValue D u σ (t + 1) k) K
+      intro σ k
+      have hh := extendedExpectation_mono (D.path σ (t + 1) k) hu'
+      simpa only [signedPathValue, extendedExpectation_const] using hh
+  apply le_antisymm
+  · apply iSup_le
+    intro σ
+    rw [signedPathValue_tower D hu K hb]
+    exact le_iSup_of_le σ (extendedExpectation_mono _ fun k =>
+      le_iSup (fun π => signedPathValue D u π (t + 1) k) σ)
+  · apply iSup_le
+    intro π
+    rw [hs π]
+    apply iSup_le
+    intro c
+    obtain ⟨σ, hσ⟩ := kernelPasting_values D hp hu K hb π t h c
+    rw [← hσ]
+    exact le_iSup (fun π => signedPathValue D u π t h) σ
+
+/-- **Proposition A6.4**: an optimal signed strategy is unimprovable when pasting is feasible. -/
+theorem signed_optimal_unimprovable (D : SignedPathProblem Ω H P) (hp : KernelPasting D)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    {σ : P} (hσ : ∀ t h, signedPathValue D u σ t h = signedOptimalValue D u t h) :
+    SignedUnimprovable D u σ := by
+  let : Nonempty P := ⟨σ⟩
+  have he t : signedPathValue D u σ t = signedOptimalValue D u t := funext (hσ t)
+  apply (signedUnimprovable_iff_maximum D hu K hb σ).mpr
+  intro t h
+  rw [he, he, bellman_signed D hp hu K hb]
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Pasting history-dependent strategies
+
+Kreps I, Appendix 6, pp. 493–495. Conditional trajectory laws depend only on
+transitions at histories extending the conditioning prefix. This locality property
+is the measure-theoretic foundation for pasting continuation strategies after an observation.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Preorder MeasurableEquiv
+
+variable {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+  [∀ n, MeasurableSingletonClass (X n)]
+
+omit [∀ n, MeasurableSingletonClass (X n)] in
+/-- The one-period extended-history law depends only on the current transition measure. -/
+theorem partialTrajectory_one_step_congr (κ η : HistoryTransition X)
+    [∀ n, IsMarkovKernel (κ n)] [∀ n, IsMarkovKernel (η n)] (t : ℕ)
+    (h : PartialHistory X t) (he : κ t h = η t h) :
+    Kernel.partialTraj κ t (t + 1) h = Kernel.partialTraj η t (t + 1) h := by
+  rw [Kernel.partialTraj_succ_self, Kernel.partialTraj_succ_self,
+    Kernel.map_apply _ (by fun_prop), Kernel.map_apply _ (by fun_prop)]
+  congr 1
+  rw [Kernel.prod_apply, Kernel.prod_apply,
+    Kernel.map_apply _ (piSingleton t).measurable,
+    Kernel.map_apply _ (piSingleton t).measurable, he]
+
+/-- Every finite continuation remains in the cone of histories extending its initial prefix. -/
+theorem partialTrajectory_support (κ : HistoryTransition X) [∀ n, IsMarkovKernel (κ n)]
+    {a b : ℕ} (hab : a ≤ b) (h : PartialHistory X a) :
+    ∀ᵐ k ∂Kernel.partialTraj κ a b h, frestrictLe₂ hab k = h := by
+  have hm : (Kernel.partialTraj κ a b h).map (frestrictLe₂ hab) = Measure.dirac h := by
+    rw [Kernel.partialTraj_map_frestrictLe₂_apply, Kernel.partialTraj_self, Kernel.id_apply]
+  apply ae_of_ae_map (μ := Kernel.partialTraj κ a b h) (p := fun k => k = h)
+    (measurable_frestrictLe₂ hab).aemeasurable
+  rw [hm]
+  simpa only [Filter.EventuallyEq, Function.const_apply, id_eq] using (ae_eq_dirac (a := h) id)
+
+/-- Agreement on every extension of a prefix determines all of its finite continuation laws. -/
+theorem partialTrajectory_congr_on_extensions (κ η : HistoryTransition X)
+    [∀ n, IsMarkovKernel (κ n)] [∀ n, IsMarkovKernel (η n)] (a : ℕ)
+    (h : PartialHistory X a)
+    (he : ∀ n (han : a ≤ n) (k : PartialHistory X n), frestrictLe₂ han k = h → κ n k = η n k)
+    (b : ℕ) : Kernel.partialTraj κ a b h = Kernel.partialTraj η a b h := by
+  by_cases hba : b ≤ a
+  · rw [Kernel.partialTraj_le hba, Kernel.partialTraj_le hba]
+  · have hab : a ≤ b := le_of_not_ge hba
+    clear hba
+    induction b, hab using Nat.le_induction with
+    | base => simp
+    | succ n han ih =>
+        rw [Kernel.partialTraj_succ_eq_comp han, Kernel.partialTraj_succ_eq_comp han,
+          Kernel.comp_apply, Kernel.comp_apply, ih]
+        apply Measure.bind_congr_right
+        filter_upwards [partialTrajectory_support η han h] with k hk
+        exact partialTrajectory_one_step_congr κ η n k (he n han k hk)
+
+/-- Agreement on extensions determines the entire conditional infinite-history law. -/
+theorem conditionalPathLaw_congr_on_extensions (κ η : HistoryTransition X)
+    [∀ n, IsMarkovKernel (κ n)] [∀ n, IsMarkovKernel (η n)] (a : ℕ)
+    (h : PartialHistory X a)
+    (he : ∀ n (han : a ≤ n) (k : PartialHistory X n), frestrictLe₂ han k = h → κ n k = η n k) :
+    conditionalPathLaw κ a h = conditionalPathLaw η a h := by
+  have hf : (fun b => Kernel.partialTraj κ a b h) = fun b => Kernel.partialTraj η a b h :=
+    funext (partialTrajectory_congr_on_extensions κ η a h he)
+  have hp := Kernel.isProjectiveLimit_trajFun κ a h
+  rw [hf] at hp
+  exact hp.unique (Kernel.isProjectiveLimit_trajFun η a h)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Feasible contingent strategies and constructed Bellman equations
+
+Kreps I, Appendix 6, pp. 489–495. At each partial history the decision maker chooses
+an admissible probability law for the next observed coordinate. Coordinates may include
+both the chosen action and the resulting signal, so action-dependent history is retained.
+Feasibility is imposed separately at every history. Pasting is proved from this definition.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Preorder
+open scoped NNReal
+
+variable {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+  [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)]
+
+/-- A feasible pure contingent plan chooses an admissible probability law at every history. -/
+def HistoryStrategy (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1)))) :=
+  (t : ℕ) → (h : PartialHistory X t) →
+    {μ : Measure (X (t + 1)) // IsProbabilityMeasure μ ∧ μ ∈ F t h}
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Nonempty action sets at every history produce a feasible contingent strategy. -/
+theorem historyStrategy_nonempty
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ) : Nonempty (HistoryStrategy F) := by
+  classical
+  refine ⟨fun t h => ⟨Classical.choose (hF t h), ?_⟩⟩
+  exact (Classical.choose_spec (hF t h)).symm
+
+/-- Countable partial histories make every feasible strategy's transition law measurable. -/
+noncomputable def strategyKernel
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (σ : HistoryStrategy F) (t : ℕ) : Kernel (PartialHistory X t) (X (t + 1)) where
+  toFun := fun h => (σ t h).val
+  measurable' := measurable_of_countable _
+
+/-- Feasible strategy kernels are probability kernels by construction. -/
+theorem strategyKernel_isMarkov
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (σ : HistoryStrategy F) (t : ℕ) : IsMarkovKernel (strategyKernel F σ t) :=
+  ⟨fun h => (σ t h).property.1⟩
+
+attribute [instance] strategyKernel_isMarkov
+
+/-- The feasible controlled environment with all conditional path laws constructed. -/
+noncomputable def controlledProblem
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1)))) :
+    SignedPathProblem (∀ n, X n) (PartialHistory X) (HistoryStrategy F) :=
+  trajectoryProblem (strategyKernel F)
+
+/-- Follow the initial plan through the current action and then the observed continuation. -/
+noncomputable def pasteHistoryStrategy
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (π : HistoryStrategy F) (t : ℕ) (c : PartialHistory X (t + 1) → HistoryStrategy F) :
+    HistoryStrategy F := fun n h =>
+  if hn : t + 1 ≤ n then c (frestrictLe₂ hn h) n h else π n h
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Pasting leaves the current transition law unchanged. -/
+theorem pasteHistoryStrategy_current
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (π : HistoryStrategy F) (t : ℕ) (c : PartialHistory X (t + 1) → HistoryStrategy F)
+    (h : PartialHistory X t) : pasteHistoryStrategy F π t c t h = π t h := by
+  simp [pasteHistoryStrategy]
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Every extension follows precisely the continuation selected at the observed next history. -/
+theorem pasteHistoryStrategy_extension
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (π : HistoryStrategy F) (t : ℕ) (c : PartialHistory X (t + 1) → HistoryStrategy F)
+    {n : ℕ} (hn : t + 1 ≤ n) (h : PartialHistory X n) (k : PartialHistory X (t + 1))
+    (he : frestrictLe₂ hn h = k) : pasteHistoryStrategy F π t c n h = c k n h := by
+  simp only [pasteHistoryStrategy, dite_eq_left hn, he]
+
+/-- The pasted strategy induces exactly the selected continuation's infinite-history law. -/
+theorem pasteHistoryStrategy_continuation
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (π : HistoryStrategy F) (t : ℕ) (c : PartialHistory X (t + 1) → HistoryStrategy F)
+    (k : PartialHistory X (t + 1)) :
+    conditionalPathLaw (strategyKernel F (pasteHistoryStrategy F π t c)) (t + 1) k =
+      conditionalPathLaw (strategyKernel F (c k)) (t + 1) k := by
+  apply conditionalPathLaw_congr_on_extensions
+  intro n hn h he
+  change (pasteHistoryStrategy F π t c n h).val = (c k n h).val
+  rw [pasteHistoryStrategy_extension F π t c hn h k he]
+
+/-- The controlled strategy space is closed under the exact kernel pasting used by Bellman. -/
+theorem controlledProblem_pasting
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1)))) :
+    KernelPasting (controlledProblem F) := by
+  intro π t c
+  refine ⟨pasteHistoryStrategy F π t c, ?_⟩
+  have hp : (controlledProblem F).path (pasteHistoryStrategy F π t c) (t + 1) =
+      continuationKernel (controlledProblem F) t c := by
+    ext k : 1
+    exact pasteHistoryStrategy_continuation F π t c k
+  have hn : (controlledProblem F).next (pasteHistoryStrategy F π t c) t =
+      (controlledProblem F).next π t := by
+    ext h : 1
+    apply partialTrajectory_one_step_congr
+    change (pasteHistoryStrategy F π t c t h).val = (π t h).val
+    rw [pasteHistoryStrategy_current]
+  rw [← (controlledProblem F).tower, hp, hn]
+
+/-- **Proposition A6.1** from primitive feasible transition laws, with no assumed pasting axiom. -/
+theorem controlled_bellman
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (t : ℕ) (h : PartialHistory X t) :
+    signedOptimalValue (controlledProblem F) u t h =
+      ⨆ π, extendedExpectation ((controlledProblem F).next π t h)
+        (signedOptimalValue (controlledProblem F) u (t + 1)) := by
+  let : Nonempty (HistoryStrategy F) := historyStrategy_nonempty F hF
+  exact bellman_signed (controlledProblem F) (controlledProblem_pasting F) hu K hb t h
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Restriction to a common full-probability history set
+
+Kreps I, Appendix 6, pp. 492–494. The uniform utility bound may hold on a common
+measurable set having probability one under every conditional strategy law. Restricting
+the path space to this set preserves the laws, values, pasting and verification conditions.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped NNReal Topology
+
+/-- Restriction of a kernel's output commutes with preceding stochastic transitions. -/
+theorem kernel_comapRight_comp {A B C S : Type*} [MeasurableSpace A] [MeasurableSpace B]
+    [MeasurableSpace C] [MeasurableSpace S] (κ : Kernel A B) (η : Kernel B C)
+    {f : S → C} (hf : MeasurableEmbedding f) :
+    (η.comapRight hf) ∘ₖ κ = (η ∘ₖ κ).comapRight hf := by
+  ext a s hs
+  rw [Kernel.comp_apply' _ _ _ hs, Kernel.comapRight_apply' _ _ _ hs,
+    Kernel.comp_apply' _ _ _ (hf.measurableSet_image.mpr hs)]
+  exact lintegral_congr fun b => Kernel.comapRight_apply' η hf b hs
+
+variable {Ω : Type*} {H : ℕ → Type*} {P : Type*}
+  [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+
+/-- Restrict every conditional strategy law to the same almost-sure set of histories. -/
+noncomputable def restrictPathProblem (D : SignedPathProblem Ω H P) (S : Set Ω)
+    (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S) :
+    SignedPathProblem S H P where
+  path := fun σ t => (D.path σ t).comapRight (MeasurableEmbedding.subtype_coe hS)
+  next := D.next
+  path_probability := fun σ t => Kernel.IsMarkovKernel.comapRight _ _ fun h => by
+    simpa only [Subtype.range_coe] using (mem_ae_iff_prob_eq_one hS).mp (hfull σ t h)
+  next_probability := D.next_probability
+  history := fun t ω => D.history t ω.val
+  history_measurable := fun t => (D.history_measurable t).comp measurable_subtype_coe
+  support := fun σ t h => (ae_restrict_iff_subtype hS).mp (ae_restrict_of_ae (D.support σ t h))
+  tower := fun σ t => by rw [kernel_comapRight_comp, D.tower]
+
+/-- Restriction preserves conditional strategy values without an extra integrability demand. -/
+theorem restricted_path_value (D : SignedPathProblem Ω H P) (S : Set Ω)
+    (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    (u : Ω → EReal) (σ : P) (t : ℕ) (h : H t) :
+    signedPathValue (restrictPathProblem D S hS hfull) (fun ω => u ω.val) σ t h =
+      signedPathValue D u σ t h := by
+  change ((∫⁻ ω : S, (u ω.val).toENNReal ∂(D.path σ t h).comap Subtype.val) : EReal) -
+      ((∫⁻ ω : S, (-u ω.val).toENNReal ∂(D.path σ t h).comap Subtype.val) : EReal) = _
+  rw [lintegral_subtype_comap hS (fun ω => (u ω).toENNReal),
+    lintegral_subtype_comap hS (fun ω => (-u ω).toENNReal),
+    Measure.restrict_eq_self_of_ae_mem (hfull σ t h)]
+  rfl
+
+/-- Optimal conditional values are unchanged when impossible histories are discarded. -/
+theorem restricted_optimal_value (D : SignedPathProblem Ω H P) (S : Set Ω)
+    (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    (u : Ω → EReal) (t : ℕ) (h : H t) :
+    signedOptimalValue (restrictPathProblem D S hS hfull) (fun ω => u ω.val) t h =
+      signedOptimalValue D u t h := by
+  simp only [signedOptimalValue, restricted_path_value]
+
+/-- Conservation is invariant under restriction to the common full-probability set. -/
+theorem restricted_conserving_iff (D : SignedPathProblem Ω H P) (S : Set Ω)
+    (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    (u : Ω → EReal) (σ : P) :
+    SignedConserving (restrictPathProblem D S hS hfull) (fun ω => u ω.val) σ ↔
+      SignedConserving D u σ := by
+  have he t : signedOptimalValue (restrictPathProblem D S hS hfull) (fun ω => u ω.val) t =
+      signedOptimalValue D u t := funext (restricted_optimal_value D S hS hfull u t)
+  simp only [SignedConserving, he]
+  rfl
+
+/-- One-period unimprovability is invariant under the same restriction. -/
+theorem restricted_unimprovable_iff (D : SignedPathProblem Ω H P) (S : Set Ω)
+    (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    (u : Ω → EReal) (σ : P) :
+    SignedUnimprovable (restrictPathProblem D S hS hfull) (fun ω => u ω.val) σ ↔
+      SignedUnimprovable D u σ := by
+  have he t : signedPathValue (restrictPathProblem D S hS hfull) (fun ω => u ω.val) σ t =
+      signedPathValue D u σ t := funext (restricted_path_value D S hS hfull u σ t)
+  simp only [SignedUnimprovable, he]
+  rfl
+
+variable [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
+
+/-- Feasible contingent pasting survives restriction to the almost-sure history domain. -/
+theorem restricted_kernelPasting (D : SignedPathProblem Ω H P) (hp : KernelPasting D)
+    (S : Set Ω) (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S) :
+    KernelPasting (restrictPathProblem D S hS hfull) := by
+  intro π t c
+  obtain ⟨σ, hσ⟩ := hp π t c
+  refine ⟨σ, ?_⟩
+  change (D.path σ t).comapRight (MeasurableEmbedding.subtype_coe hS) = _
+  rw [hσ, ← kernel_comapRight_comp]
+  congr 1
+
+/-- Bellman remains valid when the one-sided bound holds only on a common almost-sure set. -/
+theorem bellman_signed_on_full_set [Nonempty P] (D : SignedPathProblem Ω H P)
+    (hp : KernelPasting D) (S : Set Ω) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω ∈ S, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω ∈ S, u ω ≤ ((K : ℝ) : EReal)))
+    (t : ℕ) (h : H t) :
+    signedOptimalValue D u t h =
+      ⨆ π, extendedExpectation (D.next π t h) (signedOptimalValue D u (t + 1)) := by
+  have he s : signedOptimalValue (restrictPathProblem D S hS hfull) (fun ω => u ω.val) s =
+      signedOptimalValue D u s := funext (restricted_optimal_value D S hS hfull u s)
+  have hbound : (∀ ω : S, -((K : ℝ) : EReal) ≤ u ω.val) ∨
+      (∀ ω : S, u ω.val ≤ ((K : ℝ) : EReal)) := by
+    rcases hb with hl | hu'
+    · exact Or.inl fun ω => hl ω.val ω.property
+    · exact Or.inr fun ω => hu' ω.val ω.property
+  have hBell := bellman_signed (restrictPathProblem D S hS hfull)
+    (restricted_kernelPasting D hp S hS hfull) (u := fun ω => u ω.val)
+    (hu.comp measurable_subtype_coe) K hbound t h
+  rw [he, he] at hBell
+  exact hBell
+
+omit [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)] in
+/-- Removing universally null histories preserves perfect recall. -/
+theorem restricted_history_refines (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.record)
+    (S : Set Ω) (hS : MeasurableSet S) (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S) :
+    HistoryRefines (restrictPathProblem D S hS hfull).record := by
+  intro s t hst ω η he
+  exact hh s t hst ω.val η.val he
+
+/-- A6.7 upper verification with bounds and convergence on the common almost-sure domain. -/
+theorem conserving_optimal_on_full_set (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) (S : Set Ω) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω ∈ S, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω : S, Tendsto (fun n => upperHistoryEnvelope
+      (restrictPathProblem D S hS hfull).record (fun η => u η.val) n ω) atTop (𝓝 (u ω.val)))
+    {σ : P} (hσ : SignedConserving D u σ) (t : ℕ) (h : H t) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have ho := conserving_optimal_upper_convergent (restrictPathProblem D S hS hfull)
+    (restricted_history_refines D hh S hS hfull) (u := fun ω => u ω.val)
+    (hu.comp measurable_subtype_coe) K (fun ω => hb ω.val ω.property) ht
+    ((restricted_conserving_iff D S hS hfull u σ).mpr hσ) t h
+  simpa only [restricted_path_value, restricted_optimal_value] using ho
+
+/-- A6.7 lower verification with the same full-probability qualification. -/
+theorem unimprovable_optimal_on_full_set (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.record) (S : Set Ω) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂D.path σ t h, ω ∈ S)
+    {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω ∈ S, -((K : ℝ) : EReal) ≤ u ω)
+    (ht : ∀ ω : S, Tendsto (fun n => lowerHistoryEnvelope
+      (restrictPathProblem D S hS hfull).record (fun η => u η.val) n ω) atTop (𝓝 (u ω.val)))
+    {σ : P} (hσ : SignedUnimprovable D u σ) (t : ℕ) (h : H t) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have ho := unimprovable_optimal_lower_convergent (restrictPathProblem D S hS hfull)
+    (restricted_history_refines D hh S hS hfull) (u := fun ω => u ω.val)
+    (hu.comp measurable_subtype_coe) K (fun ω => hb ω.val ω.property) ht
+    ((restricted_unimprovable_iff D S hS hfull u σ).mpr hσ) t h
+  simpa only [restricted_path_value, restricted_optimal_value] using ho
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite actions and existence of an optimal strategy
+
+Kreps I, Proposition A6.7, pp. 500–501. Every history's finite feasible action set
+has a maximizer of the optimal continuation value. These choices form one feasible
+contingent strategy. Bellman's equation makes it conserving, and upper convergence
+makes it optimal. Neither the history space nor the strategy space is assumed finite.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Preorder MeasurableEquiv Filter
+open scoped NNReal Topology
+
+variable {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+  [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)]
+
+/-- Append the next observation drawn from a proposed law to the current partial history. -/
+noncomputable def extendHistoryLaw (t : ℕ) (h : PartialHistory X t)
+    (μ : Measure (X (t + 1))) : Measure (PartialHistory X (t + 1)) :=
+  ((Measure.dirac h).prod (μ.map (piSingleton t))).map (_root_.IicProdIoc t (t + 1))
+
+/-- The controlled next-history law is exactly extension by the chosen current law. -/
+theorem controlled_next_eq_extend
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (σ : HistoryStrategy F) (t : ℕ) (h : PartialHistory X t) :
+    (controlledProblem F).next σ t h = extendHistoryLaw t h (σ t h).val := by
+  change Kernel.partialTraj (strategyKernel F σ) t (t + 1) h = _
+  rw [Kernel.partialTraj_succ_self, Kernel.map_apply _ (by fun_prop), Kernel.prod_apply,
+    Kernel.id_apply, Kernel.map_apply _ (piSingleton t).measurable]
+  rfl
+
+/-- A finite nonempty set of admissible probability laws attains any extended-real criterion. -/
+theorem finite_admissible_law_maximum {Y : Type*} [MeasurableSpace Y]
+    (F : Set (Measure Y)) (hfin : F.Finite) (hne : ∃ μ ∈ F, IsProbabilityMeasure μ)
+    (v : Measure Y → EReal) :
+    ∃ μ, IsProbabilityMeasure μ ∧ μ ∈ F ∧
+      ∀ ν, IsProbabilityMeasure ν → ν ∈ F → v ν ≤ v μ := by
+  classical
+  have hs : Set.Finite {μ : Measure Y | IsProbabilityMeasure μ ∧ μ ∈ F} :=
+    hfin.subset fun _ h => h.2
+  have hn : hs.toFinset.Nonempty := by
+    obtain ⟨μ, hm, hp⟩ := hne
+    exact ⟨μ, hs.mem_toFinset.mpr ⟨hp, hm⟩⟩
+  obtain ⟨μ, hm, hv⟩ := Finset.exists_max_image hs.toFinset v hn
+  have hp := hs.mem_toFinset.mp hm
+  exact ⟨μ, hp.1, hp.2, fun ν hν hν' => hv ν (hs.mem_toFinset.mpr ⟨hν, hν'⟩)⟩
+
+/-- Pointwise finite action maximizers assemble into a conserving feasible strategy. -/
+theorem controlled_exists_conserving_of_bellman
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    (hfin : ∀ t h, (F t h).Finite)
+    (u : (∀ n, X n) → EReal)
+    (hBell : ∀ t h, signedOptimalValue (controlledProblem F) u t h =
+      ⨆ π, extendedExpectation ((controlledProblem F).next π t h)
+        (signedOptimalValue (controlledProblem F) u (t + 1))) :
+    ∃ σ : HistoryStrategy F, SignedConserving (controlledProblem F) u σ := by
+  classical
+  choose a hp ha hm using fun t h => finite_admissible_law_maximum (F t h)
+    (hfin t h) (hF t h) (fun μ => extendedExpectation (extendHistoryLaw t h μ)
+      (signedOptimalValue (controlledProblem F) u (t + 1)))
+  let σ : HistoryStrategy F := fun t h => ⟨a t h, hp t h, ha t h⟩
+  refine ⟨σ, ?_⟩
+  intro t h
+  rw [hBell]
+  apply le_antisymm
+  · apply iSup_le
+    intro π
+    rw [controlled_next_eq_extend, controlled_next_eq_extend]
+    exact hm t h (π t h).val (π t h).property.1 (π t h).property.2
+  · exact le_iSup (fun π => extendedExpectation ((controlledProblem F).next π t h)
+      (signedOptimalValue (controlledProblem F) u (t + 1))) σ
+
+/-- Primitive feasible laws and a one-sided utility bound yield a conserving strategy. -/
+theorem controlled_exists_conserving
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    (hfin : ∀ t h, (F t h).Finite)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal))) :
+    ∃ σ : HistoryStrategy F, SignedConserving (controlledProblem F) u σ :=
+  controlled_exists_conserving_of_bellman F hF hfin u (controlled_bellman F hF hu K hb)
+
+/-- A common probability-one bound suffices for finite-action conservation existence. -/
+theorem controlled_exists_conserving_on_full_set
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    (hfin : ∀ t h, (F t h).Finite)
+    (S : Set (∀ n, X n)) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂(controlledProblem F).path σ t h, ω ∈ S)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω ∈ S, -((K : ℝ) : EReal) ≤ u ω) ∨
+      (∀ ω ∈ S, u ω ≤ ((K : ℝ) : EReal))) :
+    ∃ σ : HistoryStrategy F, SignedConserving (controlledProblem F) u σ := by
+  let : Nonempty (HistoryStrategy F) := historyStrategy_nonempty F hF
+  exact controlled_exists_conserving_of_bellman F hF hfin u
+    (bellman_signed_on_full_set (controlledProblem F) (controlledProblem_pasting F)
+      S hS hfull hu K hb)
+
+/-- **Proposition A6.7**: finite actions and upper convergence ensure an everywhere-optimal plan. -/
+theorem controlled_exists_optimal_upper
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    (hfin : ∀ t h, (F t h).Finite)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω, Tendsto (fun n => upperHistoryEnvelope (controlledProblem F).record u n ω)
+      atTop (𝓝 (u ω))) :
+    ∃ σ : HistoryStrategy F, ∀ t h,
+      signedPathValue (controlledProblem F) u σ t h =
+        signedOptimalValue (controlledProblem F) u t h := by
+  obtain ⟨σ, hσ⟩ := controlled_exists_conserving F hF hfin hu K (Or.inr hb)
+  exact ⟨σ, conserving_optimal_upper_convergent (controlledProblem F)
+    (trajectoryProblem_perfect_recall (strategyKernel F)) hu K hb ht hσ⟩
+
+/-- A6.7 finite-action optimal existence on the book's common full-probability domain. -/
+theorem controlled_exists_optimal_on_full_set
+    (F : (t : ℕ) → PartialHistory X t → Set (Measure (X (t + 1))))
+    (hF : ∀ t h, ∃ μ ∈ F t h, IsProbabilityMeasure μ)
+    (hfin : ∀ t h, (F t h).Finite)
+    (S : Set (∀ n, X n)) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂(controlledProblem F).path σ t h, ω ∈ S)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω ∈ S, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω : S, Tendsto (fun n => upperHistoryEnvelope
+      (restrictPathProblem (controlledProblem F) S hS hfull).record
+        (fun η => u η.val) n ω) atTop (𝓝 (u ω.val))) :
+    ∃ σ : HistoryStrategy F, ∀ t h,
+      signedPathValue (controlledProblem F) u σ t h =
+        signedOptimalValue (controlledProblem F) u t h := by
+  obtain ⟨σ, hσ⟩ := controlled_exists_conserving_on_full_set F hF hfin S hS hfull
+    hu K (Or.inr hb)
+  exact ⟨σ, conserving_optimal_on_full_set (controlledProblem F)
+    (trajectoryProblem_perfect_recall (strategyKernel F)) S hS hfull hu K hb ht hσ⟩
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Signed finite-horizon verification
+
+Kreps I, Proposition A6.5, p. 497. Once the terminal history determines utility,
+conservation and unimprovability both imply optimality. Only one finite uniform
+utility bound is required, and terminal utility can have an infinite value on the
+other side. The proof uses finite iteration, without an infinite-horizon limit assumption.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory
+open scoped NNReal
+
+variable {Ω : Type*} {H : ℕ → Type*} {P : Type*}
+  [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+  [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
+
+omit [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)] in
+/-- A uniform one-sided path-utility bound passes to every conditional strategy value. -/
+theorem signedPathValues_one_sided_bound (D : SignedPathProblem Ω H P)
+    (u : Ω → EReal) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal))) :
+    (∀ σ t h, -((K : ℝ) : EReal) ≤ signedPathValue D u σ t h) ∨
+      (∀ σ t h, signedPathValue D u σ t h ≤ ((K : ℝ) : EReal)) := by
+  rcases hb with hl | hu
+  · left
+    intro σ t h
+    have hv := extendedExpectation_mono (D.path σ t h) hl
+    simpa only [signedPathValue, ← EReal.coe_neg, extendedExpectation_const] using hv
+  · right
+    intro σ t h
+    have hv := extendedExpectation_mono (D.path σ t h) hu
+    simpa only [signedPathValue, extendedExpectation_const] using hv
+
+omit [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)] in
+/-- Once utility is determined, all strategies have the same terminal-history value. -/
+theorem signed_terminal_value (D : SignedPathProblem Ω H P) (u : Ω → EReal)
+    (T : ℕ) (terminal : H T → EReal) (hu : ∀ ω, u ω = terminal (D.history T ω))
+    (σ : P) (h : H T) : signedPathValue D u σ T h = terminal h := by
+  have he : u = fun ω => terminal (D.history T ω) := funext hu
+  rw [he]
+  exact observed_expectation D σ T h terminal
+
+/-- **Proposition A6.5**: a conserving signed strategy is optimal before the terminal date. -/
+theorem signed_conserving_optimal_finite (D : SignedPathProblem Ω H P)
+    (u : Ω → EReal) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (T : ℕ) (terminal : H T → EReal) (hu : ∀ ω, u ω = terminal (D.history T ω))
+    {σ : P} (hσ : SignedConserving D u σ) {t : ℕ} (ht : t ≤ T) (h : H t) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  let : Nonempty P := ⟨σ⟩
+  have hv : (∀ s k, -((K : ℝ) : EReal) ≤ signedOptimalValue D u s k) ∨
+      (∀ s k, signedOptimalValue D u s k ≤ ((K : ℝ) : EReal)) := by
+    rcases signedPathValues_one_sided_bound D u K hb with hl | hu'
+    · exact Or.inl fun s k => (hl σ s k).trans (le_iSup (fun π => signedPathValue D u π s k) σ)
+    · exact Or.inr fun s k => iSup_le fun π => hu' π s k
+  have hT : signedOptimalValue D u T = terminal := by
+    funext k
+    simp only [signedOptimalValue, signed_terminal_value D u T terminal hu, iSup_const]
+  have hi := signed_conservation_iterates D σ (signedOptimalValue D u) K hv hσ (T - t) t h
+  rw [Nat.add_sub_of_le ht, hT] at hi
+  have he : u = fun ω => terminal (D.history T ω) := funext hu
+  unfold signedPathValue
+  nth_rw 1 [he]
+  exact hi.symm
+
+/-- **Proposition A6.5**: an unimprovable signed strategy is optimal before the terminal date. -/
+theorem signed_unimprovable_optimal_finite (D : SignedPathProblem Ω H P)
+    (u : Ω → EReal) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (T : ℕ) (terminal : H T → EReal) (hu : ∀ ω, u ω = terminal (D.history T ω))
+    {σ : P} (hσ : SignedUnimprovable D u σ) {t : ℕ} (ht : t ≤ T) (h : H t) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have hv : (∀ s k, -((K : ℝ) : EReal) ≤ signedPathValue D u σ s k) ∨
+      (∀ s k, signedPathValue D u σ s k ≤ ((K : ℝ) : EReal)) := by
+    rcases signedPathValues_one_sided_bound D u K hb with hl | hu'
+    · exact Or.inl (hl σ)
+    · exact Or.inr (hu' σ)
+  have hT : signedPathValue D u σ T = terminal :=
+    funext (signed_terminal_value D u T terminal hu σ)
+  apply le_antisymm (le_iSup (fun π => signedPathValue D u π t h) σ)
+  apply iSup_le
+  intro π
+  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K hv (hσ π) (T - t) t h
+  rw [Nat.add_sub_of_le ht, hT] at hi
+  have he : u = fun ω => terminal (D.history T ω) := funext hu
+  change extendedExpectation (D.path π t h) u ≤ _
+  nth_rw 1 [he]
+  exact hi
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Action-labelled strategies and transition laws
+
+Kreps I, Appendix 6, pp. 490–495 and 497–501. An action set may depend on the date
+and entire partial history. Each action specifies a probability law for the next observed
+coordinate. All pure contingent action plans induce feasible-law plans, and conversely
+every feasible-law plan has a pure-action implementation. Consequently signed Bellman
+and finite-action optimal existence apply directly to these primitives. Coordinates may
+record the chosen action together with the subsequent signal, as in the book.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped NNReal Topology
+
+variable {Ω : Type*} {H : ℕ → Type*} {P Q : Type*}
+  [MeasurableSpace Ω] [∀ t, MeasurableSpace (H t)]
+
+/-- Re-express a conditional decision problem using another type of strategy descriptions. -/
+noncomputable def reindexStrategies (D : SignedPathProblem Ω H P) (g : Q → P) :
+    SignedPathProblem Ω H Q where
+  path := fun σ => D.path (g σ)
+  next := fun σ => D.next (g σ)
+  path_probability := fun σ => D.path_probability (g σ)
+  next_probability := fun σ => D.next_probability (g σ)
+  history := D.history
+  history_measurable := D.history_measurable
+  support := fun σ => D.support (g σ)
+  tower := fun σ => D.tower (g σ)
+
+/-- A change of strategy descriptions preserves each induced conditional value. -/
+theorem reindexed_path_value (D : SignedPathProblem Ω H P) (g : Q → P)
+    (u : Ω → EReal) (σ : Q) (t : ℕ) (h : H t) :
+    signedPathValue (reindexStrategies D g) u σ t h = signedPathValue D u (g σ) t h := rfl
+
+/-- Surjective strategy descriptions preserve optimal values, even when unattained. -/
+theorem reindexed_optimal_value (D : SignedPathProblem Ω H P) (g : Q → P)
+    (hg : Function.Surjective g) (u : Ω → EReal) (t : ℕ) (h : H t) :
+    signedOptimalValue (reindexStrategies D g) u t h = signedOptimalValue D u t h := by
+  apply le_antisymm
+  · exact iSup_le fun σ => le_iSup (fun π => signedPathValue D u π t h) (g σ)
+  · apply iSup_le
+    intro π
+    obtain ⟨σ, rfl⟩ := hg π
+    exact le_iSup (fun σ => signedPathValue (reindexStrategies D g) u σ t h) σ
+
+variable [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)]
+
+omit [∀ t, Countable (H t)] [∀ t, MeasurableSingletonClass (H t)] in
+/-- Conservation depends only on the induced laws, not the strategy description. -/
+theorem reindexed_conserving_iff (D : SignedPathProblem Ω H P) (g : Q → P)
+    (hg : Function.Surjective g) (u : Ω → EReal) (σ : Q) :
+    SignedConserving (reindexStrategies D g) u σ ↔ SignedConserving D u (g σ) := by
+  have he t : signedOptimalValue (reindexStrategies D g) u t = signedOptimalValue D u t :=
+    funext (reindexed_optimal_value D g hg u t)
+  simp only [SignedConserving, he]
+  rfl
+
+/-- Surjective strategy descriptions inherit feasible contingent pasting. -/
+theorem reindexed_kernelPasting (D : SignedPathProblem Ω H P) (hp : KernelPasting D)
+    (g : Q → P) (hg : Function.Surjective g) : KernelPasting (reindexStrategies D g) := by
+  intro π t c
+  obtain ⟨σ, hσ⟩ := hp (g π) t (g ∘ c)
+  obtain ⟨τ, hτ⟩ := hg σ
+  refine ⟨τ, ?_⟩
+  change D.path (g τ) t = _
+  rw [hτ, hσ]
+  rfl
+
+variable {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+  [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)]
+
+/-- A pure strategy specifies a feasible action at each date and partial history. -/
+def PureActionStrategy (A : (t : ℕ) → PartialHistory X t → Type*) :=
+  (t : ℕ) → (h : PartialHistory X t) → A t h
+
+/-- Feasible next-observation laws are exactly those generated by a feasible action. -/
+def feasibleActionLaws {A : (t : ℕ) → PartialHistory X t → Type*}
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (t : ℕ) (h : PartialHistory X t) : Set (Measure (X (t + 1))) := Set.range (L t h)
+
+/-- Every pure contingent action plan determines a feasible-law plan. -/
+def actionLawStrategy {A : (t : ℕ) → PartialHistory X t → Type*}
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a)) (σ : PureActionStrategy A) :
+    HistoryStrategy (feasibleActionLaws L) :=
+  fun t h => ⟨L t h (σ t h), hL t h (σ t h), ⟨σ t h, rfl⟩⟩
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Every feasible-law plan has a simultaneous implementation by pure actions. -/
+theorem actionLawStrategy_surjective {A : (t : ℕ) → PartialHistory X t → Type*}
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a)) :
+    Function.Surjective (actionLawStrategy L hL) := by
+  intro σ
+  choose a ha using fun t h => (σ t h).property.2
+  refine ⟨a, ?_⟩
+  funext t h
+  exact Subtype.ext (ha t h)
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Nonempty primitive action sets produce nonempty feasible probability-law sets. -/
+theorem feasibleActionLaws_nonempty {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Nonempty (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a)) (t : ℕ) (h : PartialHistory X t) :
+    ∃ μ ∈ feasibleActionLaws L t h, IsProbabilityMeasure μ := by
+  obtain ⟨a⟩ := (inferInstance : Nonempty (A t h))
+  exact ⟨L t h a, ⟨a, rfl⟩, hL t h a⟩
+
+omit [∀ n, Countable (X n)] [∀ n, MeasurableSingletonClass (X n)] in
+/-- Finitely many actions generate finitely many feasible transition laws. -/
+theorem feasibleActionLaws_finite {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Finite (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (t : ℕ) (h : PartialHistory X t) : (feasibleActionLaws L t h).Finite :=
+  Set.finite_range (L t h)
+
+/-- The source's action-labelled formulation, with conditional path laws constructed. -/
+noncomputable def actionProblem {A : (t : ℕ) → PartialHistory X t → Type*}
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a)) :
+    SignedPathProblem (∀ n, X n) (PartialHistory X) (PureActionStrategy A) :=
+  reindexStrategies (controlledProblem (feasibleActionLaws L)) (actionLawStrategy L hL)
+
+/-- Primitive pure-action strategies satisfy contingent path-law pasting. -/
+theorem actionProblem_pasting {A : (t : ℕ) → PartialHistory X t → Type*}
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a)) : KernelPasting (actionProblem L hL) :=
+  reindexed_kernelPasting _ (controlledProblem_pasting _) _ (actionLawStrategy_surjective L hL)
+
+/-- **Proposition A6.1** for primitive history-dependent actions and probability transitions. -/
+theorem action_bellman {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Nonempty (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a))
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal)))
+    (t : ℕ) (h : PartialHistory X t) :
+    signedOptimalValue (actionProblem L hL) u t h =
+      ⨆ π, extendedExpectation ((actionProblem L hL).next π t h)
+        (signedOptimalValue (actionProblem L hL) u (t + 1)) := by
+  let : Nonempty (PureActionStrategy A) := Pi.instNonempty
+  exact bellman_signed (actionProblem L hL) (actionProblem_pasting L hL) hu K hb t h
+
+/-- **Proposition A6.7** optimal existence from finite primitive action sets. -/
+theorem action_exists_conserving {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Nonempty (A t h)] [∀ t h, Finite (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a))
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal))) :
+    ∃ σ : PureActionStrategy A, SignedConserving (actionProblem L hL) u σ := by
+  obtain ⟨σ, hσ⟩ := controlled_exists_conserving (feasibleActionLaws L)
+    (feasibleActionLaws_nonempty L hL) (feasibleActionLaws_finite L) hu K hb
+  obtain ⟨τ, hτ⟩ := actionLawStrategy_surjective L hL σ
+  refine ⟨τ, (reindexed_conserving_iff _ _ (actionLawStrategy_surjective L hL) u τ).mpr ?_⟩
+  rwa [hτ]
+
+/-- **Proposition A6.7** optimal existence from finite primitive action sets. -/
+theorem action_exists_optimal_upper {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Nonempty (A t h)] [∀ t h, Finite (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a))
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω, Tendsto (fun n => upperHistoryEnvelope (actionProblem L hL).record u n ω)
+      atTop (𝓝 (u ω))) :
+    ∃ σ : PureActionStrategy A, ∀ t h,
+      signedPathValue (actionProblem L hL) u σ t h =
+        signedOptimalValue (actionProblem L hL) u t h := by
+  obtain ⟨σ, hσ⟩ := controlled_exists_optimal_upper (feasibleActionLaws L)
+    (feasibleActionLaws_nonempty L hL) (feasibleActionLaws_finite L) hu K hb ht
+  obtain ⟨τ, hτ⟩ := actionLawStrategy_surjective L hL σ
+  refine ⟨τ, fun t h => ?_⟩
+  change signedPathValue (reindexStrategies _ _) u τ t h = _
+  rw [reindexed_path_value, hτ]
+  exact (hσ t h).trans (reindexed_optimal_value _ _
+    (actionLawStrategy_surjective L hL) u t h).symm
+
+/-- A6.7 preserves the common full-probability qualification for primitive pure actions. -/
+theorem action_exists_optimal_on_full_set {A : (t : ℕ) → PartialHistory X t → Type*}
+    [∀ t h, Nonempty (A t h)] [∀ t h, Finite (A t h)]
+    (L : (t : ℕ) → (h : PartialHistory X t) → A t h → Measure (X (t + 1)))
+    (hL : ∀ t h a, IsProbabilityMeasure (L t h a))
+    (S : Set (∀ n, X n)) (hS : MeasurableSet S)
+    (hfull : ∀ σ t h, ∀ᵐ ω ∂(actionProblem L hL).path σ t h, ω ∈ S)
+    {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω ∈ S, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω : S, Tendsto (fun n => upperHistoryEnvelope
+      (restrictPathProblem (actionProblem L hL) S hS hfull).record
+        (fun η => u η.val) n ω) atTop (𝓝 (u ω.val))) :
+    ∃ σ : PureActionStrategy A, ∀ t h,
+      signedPathValue (actionProblem L hL) u σ t h =
+        signedOptimalValue (actionProblem L hL) u t h := by
+  have hf : ∀ σ t h, ∀ᵐ ω ∂(controlledProblem (feasibleActionLaws L)).path σ t h, ω ∈ S := by
+    intro σ t h
+    obtain ⟨τ, rfl⟩ := actionLawStrategy_surjective L hL σ
+    exact hfull τ t h
+  obtain ⟨σ, hσ⟩ := controlled_exists_optimal_on_full_set (feasibleActionLaws L)
+    (feasibleActionLaws_nonempty L hL) (feasibleActionLaws_finite L) S hS hf hu K hb ht
+  obtain ⟨τ, hτ⟩ := actionLawStrategy_surjective L hL σ
+  refine ⟨τ, fun t h => ?_⟩
+  change signedPathValue (reindexStrategies _ _) u τ t h = _
+  rw [reindexed_path_value, hτ]
+  exact (hσ t h).trans (reindexed_optimal_value _ _
+    (actionLawStrategy_surjective L hL) u t h).symm
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Zero discount and continuation comparisons
+
+Kreps I, Appendix 6, pp. 501 and 503. The initial formulation allows zero discount.
+The subsequent claim that original optimality is equivalent to continuation optimality
+needs strictly positive discount: after date zero, multiplication by zero erases every
+continuation comparison. A bounded two-reward example exposes this endpoint explicitly.
+The geometric convergence results remain valid at zero discount.
+-/
+
+namespace Kreps.DynamicChoice
+
+/-- Zero discount keeps only the first reward, for every real reward sequence. -/
+theorem discountedTotal_zero {Ω : Type*} (r : ℕ → Ω → ℝ) (ω : Ω) :
+    discountedTotal 0 r ω = r 0 ω := by
+  simp [discountedTotal, zero_pow_eq]
+
+/-- Two complete histories share a zero first reward and differ only in the second reward. -/
+def delayedBinaryReward (n : ℕ) (b : Bool) : ℝ := if n = 1 ∧ b = true then 1 else 0
+
+/-- The endpoint example satisfies the source's bounded reward assumption. -/
+theorem delayedBinaryReward_bound (n : ℕ) (b : Bool) : ‖delayedBinaryReward n b‖ ≤ 1 := by
+  unfold delayedBinaryReward
+  split <;> norm_num
+
+/-- Both histories have the same original date-zero discounted utility. -/
+theorem delayedBinaryReward_original (b : Bool) :
+    discountedTotal 0 delayedBinaryReward b = 0 := by
+  rw [discountedTotal_zero]
+  simp [delayedBinaryReward]
+
+/-- Their date-one current-unit continuation utilities are strictly ordered. -/
+theorem delayedBinaryReward_continuation :
+    discountedTotal 0 (fun n => delayedBinaryReward (n + 1)) false <
+      discountedTotal 0 (fun n => delayedBinaryReward (n + 1)) true := by
+  simp [discountedTotal_zero, delayedBinaryReward]
+
+/-- Original utility maximization does not preserve continuation maximization at zero discount. -/
+theorem zero_discount_optimality_counterexample :
+    (∀ b, discountedTotal 0 delayedBinaryReward b ≤
+      discountedTotal 0 delayedBinaryReward false) ∧
+    ¬ (∀ b, discountedTotal 0 (fun n => delayedBinaryReward (n + 1)) b ≤
+      discountedTotal 0 (fun n => delayedBinaryReward (n + 1)) false) := by
+  constructor
+  · intro b
+    simp [delayedBinaryReward_original]
+  · intro h
+    exact (not_le_of_gt delayedBinaryReward_continuation) (h true)
+
+/-- Positive discount preserves continuation comparisons at every date. -/
+theorem positive_discount_continuation_order {δ : ℝ} (hδ : 0 < δ) (t : ℕ)
+    (past v w : ℝ) :
+    past + δ ^ t * v ≤ past + δ ^ t * w ↔ v ≤ w := by
+  rw [add_le_add_iff_left, mul_le_mul_iff_right₀ (pow_pos hδ t)]
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Literal four-period consumption and savings
+
+Kreps I, Appendix 6, Example 1, p. 486, and its solution on pp. 507–508.
+Initial wealth is 1000, the gross interest factor is 1.05 and the utility discount
+factor is 0.9. Sequential solvency is equivalent to the present-value budget.
+The exact globally optimal consumption plan includes all nonnegative boundary plans
+through the negative-infinite extension of logarithmic utility.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped BigOperators
+
+/-- Positive prices enter the global logarithmic allocation condition through expenditure. -/
+theorem priced_logAllocation_optimal {I : Type*} [Fintype I] (w p y : I → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hy : ∀ i, 0 < y i) {k : ℝ} (hk : 0 ≤ k)
+    (hscale : ∀ i, w i = k * p i * y i) (x : I → ℝ) (hx : ∀ i, 0 < x i)
+    (hbudget : (∑ i, p i * x i) ≤ ∑ i, p i * y i) :
+    logAllocationUtility w x ≤ logAllocationUtility w y := by
+  have hsum : (∑ i, w i * (Real.log (x i) - Real.log (y i))) ≤
+      ∑ i, k * (p i * x i - p i * y i) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    have h := mul_le_mul_of_nonneg_left (log_tangent_bound (hx i) (hy i)) (hw i)
+    convert h using 1
+    rw [hscale i]
+    field_simp [(hy i).ne']
+  have hb : k * ((∑ i, p i * x i) - ∑ i, p i * y i) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hk (sub_nonpos.mpr hbudget)
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
+  unfold logAllocationUtility
+  linarith
+
+/-- The expenditure optimum dominates boundary allocations with negative-infinite utility. -/
+theorem priced_extendedLogUtility_optimal {I : Type*} [Fintype I] (w p y : I → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hy : ∀ i, 0 < y i) {k : ℝ} (hk : 0 ≤ k)
+    (hscale : ∀ i, w i = k * p i * y i) (x : I → ℝ)
+    (hbudget : (∑ i, p i * x i) ≤ ∑ i, p i * y i) :
+    extendedLogUtility w x ≤ extendedLogUtility w y := by
+  classical
+  by_cases hx : ∀ i, 0 < x i
+  · simpa [extendedLogUtility, hx, hy] using EReal.coe_le_coe
+      (priced_logAllocation_optimal w p y hw hy hk hscale x hx hbudget)
+  · simp [extendedLogUtility, hx]
+
+/-- Literal four-date sequential solvency, with interest earned only on savings. -/
+def FourDateSolvent (c : Fin 4 → ℝ) : Prop :=
+  (∀ i, 0 ≤ c i) ∧ c 0 ≤ 1000 ∧ c 1 ≤ (21 / 20) * (1000 - c 0) ∧
+    c 2 ≤ (21 / 20) * ((21 / 20) * (1000 - c 0) - c 1) ∧
+    c 3 ≤ (21 / 20) * ((21 / 20) * ((21 / 20) * (1000 - c 0) - c 1) - c 2)
+
+/-- The literal intertemporal budget in present-value units. -/
+noncomputable def fourDateExpenditure (c : Fin 4 → ℝ) : ℝ :=
+  ∑ i, (20 / 21 : ℝ) ^ i.val * c i
+
+/-- Sequential solvency is exactly the printed present-value budget, including boundaries. -/
+theorem fourDate_budget_iff (c : Fin 4 → ℝ) :
+    FourDateSolvent c ↔ (∀ i, 0 ≤ c i) ∧ fourDateExpenditure c ≤ 1000 := by
+  have he : fourDateExpenditure c = c 0 + (20 / 21) * c 1 + (400 / 441) * c 2 +
+      (8000 / 9261) * c 3 := by
+    norm_num [fourDateExpenditure, Fin.sum_univ_succ]
+    ring
+  rw [he]
+  constructor
+  · rintro ⟨hn, h0, h1, h2, h3⟩
+    exact ⟨hn, by linarith⟩
+  · rintro ⟨hn, hb⟩
+    have h0 := hn 0
+    have h1 := hn 1
+    have h2 := hn 2
+    have h3 := hn 3
+    exact ⟨hn, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- Exact optimal consumption: present-value spending is proportional to utility discount. -/
+noncomputable def fourDateConsumption (i : Fin 4) : ℝ :=
+  (1000000 / 3439) * (189 / 200 : ℝ) ^ i.val
+
+/-- Every date's consumption in the proposed plan is strictly positive. -/
+theorem fourDateConsumption_pos (i : Fin 4) : 0 < fourDateConsumption i := by
+  unfold fourDateConsumption
+  positivity
+
+/-- The candidate spends all initial wealth in present-value units. -/
+theorem fourDateConsumption_budget : fourDateExpenditure fourDateConsumption = 1000 := by
+  norm_num [fourDateExpenditure, fourDateConsumption, Fin.sum_univ_succ]
+
+/-- The exact plan can be implemented by the literal sequence of savings accounts. -/
+theorem fourDateConsumption_solvent : FourDateSolvent fourDateConsumption :=
+  (fourDate_budget_iff _).mpr ⟨fun i => (fourDateConsumption_pos i).le,
+    fourDateConsumption_budget.le⟩
+
+/-- **Example 1**, pp. 486 and 507: global optimum of the full four-date problem. -/
+theorem example_1_consumption_optimal (c : Fin 4 → ℝ) (hc : FourDateSolvent c) :
+    extendedLogUtility (fun i : Fin 4 => (9 / 10 : ℝ) ^ i.val) c ≤
+      extendedLogUtility (fun i : Fin 4 => (9 / 10 : ℝ) ^ i.val) fourDateConsumption := by
+  apply priced_extendedLogUtility_optimal _ (fun i => (20 / 21 : ℝ) ^ i.val)
+    fourDateConsumption (fun i => by positivity) fourDateConsumption_pos
+    (k := 3439 / 1000000) (by norm_num)
+  · intro i
+    fin_cases i <;> norm_num [fourDateConsumption]
+  · change fourDateExpenditure c ≤ fourDateExpenditure fourDateConsumption
+    rw [fourDateConsumption_budget]
+    exact ((fourDate_budget_iff c).mp hc).2
+
+/-- The two-period logarithmic Bellman objective, with the feasible boundary retained. -/
+noncomputable def logSavingsObjective (β R wealth consume : ℝ) : EReal :=
+  extendedLogUtility ![1, β] ![consume, R * (wealth - consume)]
+
+/-- A global Bellman maximizer, valid for every positive continuation coefficient and return. -/
+theorem logSavingsObjective_maximum {β R wealth : ℝ} (hβ : 0 < β) (hR : 0 < R)
+    (hw : 0 < wealth) (consume : ℝ) :
+    logSavingsObjective β R wealth consume ≤
+      logSavingsObjective β R wealth (wealth / (1 + β)) := by
+  have hd : 0 < 1 + β := by linarith
+  have hs : wealth - wealth / (1 + β) = β * wealth / (1 + β) := by
+    field_simp
+    ring
+  apply priced_extendedLogUtility_optimal ![1, β] ![1, 1 / R]
+    ![wealth / (1 + β), R * (wealth - wealth / (1 + β))]
+    (by intro i; fin_cases i <;> simp [hβ.le])
+    (by
+      intro i
+      fin_cases i <;> dsimp
+      · exact div_pos hw hd
+      · rw [hs]; positivity)
+    (k := (1 + β) / wealth) (by positivity)
+  · intro i
+    fin_cases i <;> dsimp
+    · field_simp
+    · rw [hs]; field_simp
+  · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp
+    linarith
+
+/-- The penultimate-date choice printed on p. 508 is globally optimal, not merely stationary. -/
+theorem example_1_date_two {wealth : ℝ} (hw : 0 < wealth) (consume : ℝ) :
+    logSavingsObjective (9 / 10) (21 / 20) wealth consume ≤
+      logSavingsObjective (9 / 10) (21 / 20) wealth (wealth / (19 / 10)) := by
+  convert logSavingsObjective_maximum (β := 9 / 10) (R := 21 / 20)
+    (by norm_num) (by norm_num) hw consume using 1
+  norm_num
+
+/-- The wealth-independent constant produced by one logarithmic Bellman step. -/
+noncomputable def logSavingsConstant (β R : ℝ) : ℝ :=
+  Real.log (1 / (1 + β)) + β * Real.log (R * β / (1 + β))
+
+/-- The maximized Bellman objective is affine in log wealth, with its exact constant. -/
+theorem logSavingsObjective_value {β R wealth : ℝ} (hβ : 0 < β) (hR : 0 < R)
+    (hw : 0 < wealth) :
+    logSavingsObjective β R wealth (wealth / (1 + β)) =
+      (((1 + β) * Real.log wealth + logSavingsConstant β R : ℝ) : EReal) := by
+  have hd : 0 < 1 + β := by linarith
+  have hs : R * (wealth - wealth / (1 + β)) = wealth * (R * β / (1 + β)) := by
+    field_simp
+    ring
+  have hp : ∀ i : Fin 2, 0 < (![wealth / (1 + β),
+      R * (wealth - wealth / (1 + β))] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> dsimp
+    · positivity
+    · rw [hs]; positivity
+  simp only [logSavingsObjective, extendedLogUtility, ite_eq_left hp, logAllocationUtility,
+    Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, one_mul]
+  congr 1
+  rw [hs, show wealth / (1 + β) = wealth * (1 / (1 + β)) by ring,
+    Real.log_mul hw.ne' (ne_of_gt (by positivity : 0 < 1 / (1 + β))),
+    Real.log_mul hw.ne' (ne_of_gt (by positivity : 0 < R * β / (1 + β)))]
+  unfold logSavingsConstant
+  ring
+
+/-- An affine logarithmic continuation value, extended to negative infinity at zero wealth. -/
+noncomputable def logAffineValue (A K wealth : ℝ) : EReal :=
+  if 0 < wealth then ((A * Real.log wealth + K : ℝ) : EReal) else ⊥
+
+/-- Discounting an affine logarithmic continuation gives the two-consumption objective. -/
+theorem logAffine_bellman_identity {δ : ℝ} (hδ : 0 < δ) (A K R wealth consume : ℝ) :
+    logAffineValue 1 0 consume + (δ : EReal) * logAffineValue A K (R * (wealth - consume)) =
+      logSavingsObjective (δ * A) R wealth consume + ((δ * K : ℝ) : EReal) := by
+  have hδ' : (0 : EReal) < δ := EReal.coe_pos.mpr hδ
+  by_cases hc : 0 < consume <;> by_cases hs : 0 < R * (wealth - consume)
+  · simp [logAffineValue, logSavingsObjective, extendedLogUtility, Fin.forall_fin_two,
+      hc, hs, logAllocationUtility, Fin.sum_univ_two, ← EReal.coe_mul, ← EReal.coe_add]
+    ring
+  · simp [logAffineValue, logSavingsObjective, extendedLogUtility, Fin.forall_fin_two,
+      hc, hs, EReal.mul_bot_of_pos hδ']
+  · simp [logAffineValue, logSavingsObjective, extendedLogUtility, Fin.forall_fin_two,
+      hc, hs]
+  · simp [logAffineValue, logSavingsObjective, extendedLogUtility, Fin.forall_fin_two,
+      hc, hs, EReal.mul_bot_of_pos hδ']
+
+/-- Coefficient on log wealth with `n + 1` dates of consumption remaining. -/
+noncomputable def finiteSavingsWeight : ℕ → ℝ
+  | 0 => 1
+  | n + 1 => 1 + (9 / 10) * finiteSavingsWeight n
+
+/-- Exact wealth-independent constants obtained by backward induction. -/
+noncomputable def finiteSavingsConstant : ℕ → ℝ
+  | 0 => 0
+  | n + 1 => logSavingsConstant ((9 / 10) * finiteSavingsWeight n) (21 / 20) +
+      (9 / 10) * finiteSavingsConstant n
+
+/-- The value function for any remaining finite number of dates in Example 1. -/
+noncomputable def finiteSavingsValue (n : ℕ) (wealth : ℝ) : EReal :=
+  logAffineValue (finiteSavingsWeight n) (finiteSavingsConstant n) wealth
+
+/-- Each backward value coefficient is positive. -/
+theorem finiteSavingsWeight_pos (n : ℕ) : 0 < finiteSavingsWeight n := by
+  induction n with
+  | zero => norm_num [finiteSavingsWeight]
+  | succ n ih => simp only [finiteSavingsWeight]; positivity
+
+/-- The value at the last date is the logarithm of all remaining wealth. -/
+theorem finiteSavingsValue_terminal (wealth : ℝ) :
+    finiteSavingsValue 0 wealth = logAffineValue 1 0 wealth := rfl
+
+/-- Every backward step attains the claimed value at its explicit consumption fraction. -/
+theorem finiteSavings_step_attained (n : ℕ) {wealth : ℝ} (hw : 0 < wealth) :
+    logAffineValue 1 0 (wealth / finiteSavingsWeight (n + 1)) +
+      ((9 / 10 : ℝ) : EReal) * finiteSavingsValue n
+        ((21 / 20) * (wealth - wealth / finiteSavingsWeight (n + 1))) =
+      finiteSavingsValue (n + 1) wealth := by
+  change logAffineValue 1 0 _ + ((9 / 10 : ℝ) : EReal) *
+    logAffineValue _ _ _ = _
+  rw [logAffine_bellman_identity (by norm_num)]
+  have hβ : 0 < (9 / 10 : ℝ) * finiteSavingsWeight n := by
+    exact mul_pos (by norm_num) (finiteSavingsWeight_pos n)
+  rw [finiteSavingsWeight, logSavingsObjective_value hβ (by norm_num) hw]
+  simp only [finiteSavingsValue, logAffineValue, ite_eq_left hw, finiteSavingsWeight,
+    finiteSavingsConstant, ← EReal.coe_add]
+  congr 1
+  ring
+
+/-- No feasible or boundary action improves on the explicit backward-induction choice. -/
+theorem finiteSavings_step_maximum (n : ℕ) {wealth : ℝ} (hw : 0 < wealth)
+    (consume : ℝ) :
+    logAffineValue 1 0 consume + ((9 / 10 : ℝ) : EReal) *
+      finiteSavingsValue n ((21 / 20) * (wealth - consume)) ≤
+        finiteSavingsValue (n + 1) wealth := by
+  rw [← finiteSavings_step_attained n hw]
+  change logAffineValue 1 0 _ + ((9 / 10 : ℝ) : EReal) * logAffineValue _ _ _ ≤
+    logAffineValue 1 0 _ + ((9 / 10 : ℝ) : EReal) * logAffineValue _ _ _
+  rw [logAffine_bellman_identity (by norm_num), logAffine_bellman_identity (by norm_num)]
+  exact add_le_add (logSavingsObjective_maximum
+    (mul_pos (by norm_num) (finiteSavingsWeight_pos n)) (by norm_num) hw consume) le_rfl
+
+/-- The backward-induction consumption fraction is feasible at every positive wealth. -/
+theorem finiteSavings_choice_feasible (n : ℕ) {wealth : ℝ} (hw : 0 < wealth) :
+    0 < wealth / finiteSavingsWeight (n + 1) ∧
+      wealth / finiteSavingsWeight (n + 1) < wealth := by
+  have hβ : 0 < (9 / 10 : ℝ) * finiteSavingsWeight n :=
+    mul_pos (by norm_num) (finiteSavingsWeight_pos n)
+  have hd : 0 < finiteSavingsWeight (n + 1) := finiteSavingsWeight_pos _
+  refine ⟨div_pos hw hd, (div_lt_iff₀ hd).mpr ?_⟩
+  rw [finiteSavingsWeight]
+  nlinarith
+
+/-- Exact Bellman equation over all feasible consumptions, including zero wealth. -/
+theorem finiteSavings_bellman (n : ℕ) {wealth : ℝ} (hw : 0 ≤ wealth) :
+    finiteSavingsValue (n + 1) wealth =
+      ⨆ consume : ℝ, ⨆ (_ : 0 ≤ consume ∧ consume ≤ wealth),
+        logAffineValue 1 0 consume + ((9 / 10 : ℝ) : EReal) *
+          finiteSavingsValue n ((21 / 20) * (wealth - consume)) := by
+  rcases hw.eq_or_lt with he | hp
+  · subst wealth
+    apply le_antisymm
+    · simp [finiteSavingsValue, logAffineValue]
+    · apply iSup_le
+      intro consume
+      apply iSup_le
+      rintro ⟨hc, hc'⟩
+      have he : consume = 0 := le_antisymm hc' hc
+      subst consume
+      norm_num [finiteSavingsValue, logAffineValue]
+  · apply le_antisymm
+    · obtain ⟨hc, hc'⟩ := finiteSavings_choice_feasible n hp
+      rw [← finiteSavings_step_attained n hp]
+      exact le_iSup_of_le (wealth / finiteSavingsWeight (n + 1))
+        (le_iSup_of_le ⟨hc.le, hc'.le⟩ le_rfl)
+    · exact iSup_le fun consume => iSup_le fun _ => finiteSavings_step_maximum n hp consume
+
+/-- The four backward consumption fractions are exactly those of the source example. -/
+theorem example_1_backward_weights :
+    finiteSavingsWeight 0 = 1 ∧ finiteSavingsWeight 1 = 19 / 10 ∧
+      finiteSavingsWeight 2 = 271 / 100 ∧ finiteSavingsWeight 3 = 3439 / 1000 := by
+  norm_num [finiteSavingsWeight]
+
+/-- Consuming all wealth is optimal at the last date, including zero wealth. -/
+theorem finiteSavings_terminal_maximum {wealth consume : ℝ} (hcw : consume ≤ wealth) :
+    logAffineValue 1 0 consume ≤ finiteSavingsValue 0 wealth := by
+  rw [finiteSavingsValue_terminal]
+  by_cases hp : 0 < consume
+  · have hw : 0 < wealth := hp.trans_le hcw
+    simpa only [logAffineValue, ite_eq_left hp, ite_eq_left hw, one_mul, add_zero] using
+      EReal.coe_le_coe (Real.log_le_log hp hcw)
+  · simp [logAffineValue, hp]
+
+/-- The four actual account balances immediately before consumption in the optimal plan. -/
+noncomputable def fourDateWealth : Fin 4 → ℝ :=
+  ![1000,
+    (21 / 20) * (1000 - fourDateConsumption 0),
+    (21 / 20) * ((21 / 20) * (1000 - fourDateConsumption 0) - fourDateConsumption 1),
+    (21 / 20) * ((21 / 20) * ((21 / 20) * (1000 - fourDateConsumption 0) -
+      fourDateConsumption 1) - fourDateConsumption 2)]
+
+/-- The globally optimal four-date plan coincides with every backward-induction prescription. -/
+theorem fourDateConsumption_backward (i : Fin 4) :
+    fourDateConsumption i = fourDateWealth i / finiteSavingsWeight (3 - i.val) := by
+  fin_cases i <;> norm_num [fourDateConsumption, fourDateWealth, finiteSavingsWeight]
+
+/-- The displayed penultimate value formula on p. 508, with the exact printed constant. -/
+theorem example_1_date_two_value {wealth : ℝ} (hw : 0 < wealth) :
+    finiteSavingsValue 1 wealth =
+      (((19 / 10) * Real.log wealth + Real.log (10 / 19) +
+        (9 / 10) * Real.log (189 / 380) : ℝ) : EReal) := by
+  simp only [finiteSavingsValue, finiteSavingsWeight, finiteSavingsConstant,
+    logSavingsConstant, logAffineValue, ite_eq_left hw]
+  norm_num
+  ac_rfl
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Square-root savings: exact Bellman coefficients
+
+Kreps I, Chapter 7, pp. 150–151, and Appendix 6, pp. 521–523. This module proves
+the global one-period maximum and the exact convergence of the scalar value iteration
+for discount 0.9 and equiprobable returns 1.05 and 1.12. `ContingentSavings` supplies
+the full contingent-strategy comparison and `BinaryPathLaw` its infinite path-law bridge.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped Topology BigOperators
+
+/-- Cauchy's inequality bounds the square-root Bellman objective on the entire feasible interval. -/
+theorem sqrtSavings_upper_bound {b wealth consume : ℝ} (hb : 0 ≤ b)
+    (hc : 0 ≤ consume) (hcw : consume ≤ wealth) :
+    Real.sqrt consume + b * Real.sqrt (wealth - consume) ≤
+      Real.sqrt (1 + b ^ 2) * Real.sqrt wealth := by
+  have hw : 0 ≤ wealth := hc.trans hcw
+  have hs : 0 ≤ wealth - consume := sub_nonneg.mpr hcw
+  have hx := Real.sq_sqrt hc
+  have hy := Real.sq_sqrt hs
+  have hz := Real.sq_sqrt hw
+  have hq := Real.sq_sqrt (by positivity : 0 ≤ 1 + b ^ 2)
+  have hvar := sq_nonneg (b * Real.sqrt consume - Real.sqrt (wealth - consume))
+  have ht : 0 ≤ Real.sqrt (1 + b ^ 2) * Real.sqrt wealth := by positivity
+  have ho : 0 ≤ Real.sqrt consume + b * Real.sqrt (wealth - consume) := by positivity
+  have he : (Real.sqrt (1 + b ^ 2) * Real.sqrt wealth) ^ 2 = (1 + b ^ 2) * wealth := by
+    rw [mul_pow, hq, hz]
+  nlinarith
+
+/-- The candidate saving fraction is the squared continuation weight times consumption. -/
+theorem sqrtSavings_saving_identity (b wealth : ℝ) :
+    wealth - wealth / (1 + b ^ 2) = b ^ 2 * (wealth / (1 + b ^ 2)) := by
+  have hd : 1 + b ^ 2 ≠ 0 := ne_of_gt (by positivity)
+  field_simp
+  ring
+
+/-- The global square-root bound is attained at the exact printed consumption fraction. -/
+theorem sqrtSavings_attained {b wealth : ℝ} (hb : 0 ≤ b) (hw : 0 ≤ wealth) :
+    Real.sqrt (wealth / (1 + b ^ 2)) + b * Real.sqrt (wealth - wealth / (1 + b ^ 2)) =
+      Real.sqrt (1 + b ^ 2) * Real.sqrt wealth := by
+  have hd : 0 < 1 + b ^ 2 := by positivity
+  have hc : 0 ≤ wealth / (1 + b ^ 2) := div_nonneg hw hd.le
+  have hs : 0 ≤ wealth - wealth / (1 + b ^ 2) := by
+    rw [sqrtSavings_saving_identity]; positivity
+  have he : Real.sqrt (wealth - wealth / (1 + b ^ 2)) =
+      b * Real.sqrt (wealth / (1 + b ^ 2)) := by
+    rw [sqrtSavings_saving_identity, Real.sqrt_mul (sq_nonneg b), Real.sqrt_sq hb]
+  have hx := Real.sq_sqrt hc
+  have hy := Real.sq_sqrt hs
+  have hz := Real.sq_sqrt hw
+  have hq := Real.sq_sqrt hd.le
+  have ht : 0 ≤ Real.sqrt (1 + b ^ 2) * Real.sqrt wealth := by positivity
+  have ho : 0 ≤ Real.sqrt (wealth / (1 + b ^ 2)) +
+      b * Real.sqrt (wealth - wealth / (1 + b ^ 2)) := by positivity
+  have hsquare : (Real.sqrt (1 + b ^ 2) * Real.sqrt wealth) ^ 2 =
+      (1 + b ^ 2) * wealth := by rw [mul_pow, hq, hz]
+  nlinarith
+
+/-- The exact fair-coin discounted mean square-root return. -/
+noncomputable def sqrtReturnCoefficient : ℝ :=
+  (9 / 20) * (Real.sqrt (21 / 20) + Real.sqrt (28 / 25))
+
+/-- Both literal interest realizations give a strictly positive coefficient below one. -/
+theorem sqrtReturnCoefficient_bounds : 0 < sqrtReturnCoefficient ∧ sqrtReturnCoefficient < 1 := by
+  have h₁ : 0 < Real.sqrt (21 / 20 : ℝ) := Real.sqrt_pos.mpr (by norm_num)
+  have h₂ : 0 < Real.sqrt (28 / 25 : ℝ) := Real.sqrt_pos.mpr (by norm_num)
+  have u₁ : Real.sqrt (21 / 20 : ℝ) ≤ 21 / 20 := by
+    apply (Real.sqrt_le_iff).mpr
+    norm_num
+  have u₂ : Real.sqrt (28 / 25 : ℝ) ≤ 28 / 25 := by
+    apply (Real.sqrt_le_iff).mpr
+    norm_num
+  unfold sqrtReturnCoefficient
+  constructor <;> nlinarith
+
+/-- Literal next-period values reduce to the scalar square-root Bellman objective. -/
+theorem sqrtSavings_fair_return (C wealth consume : ℝ) :
+    Real.sqrt consume + (9 / 10) *
+      ((1 / 2) * (C * Real.sqrt ((21 / 20) * (wealth - consume))) +
+        (1 / 2) * (C * Real.sqrt ((28 / 25) * (wealth - consume)))) =
+      Real.sqrt consume + (sqrtReturnCoefficient * C) * Real.sqrt (wealth - consume) := by
+  rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 21 / 20),
+    Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 28 / 25)]
+  unfold sqrtReturnCoefficient
+  ring
+
+/-- Scalar coefficients obtained by the book's finite-horizon value iteration from zero. -/
+noncomputable def sqrtSavingsCoefficient : ℕ → ℝ
+  | 0 => 0
+  | n + 1 => Real.sqrt (1 + sqrtReturnCoefficient ^ 2 * sqrtSavingsCoefficient n ^ 2)
+
+/-- Every finite-horizon scalar coefficient is nonnegative. -/
+theorem sqrtSavingsCoefficient_nonneg (n : ℕ) : 0 ≤ sqrtSavingsCoefficient n := by
+  cases n with
+  | zero => simp [sqrtSavingsCoefficient]
+  | succ n => exact Real.sqrt_nonneg _
+
+/-- Squared Bellman coefficients equal a finite geometric sum exactly. -/
+theorem sqrtSavingsCoefficient_sq (n : ℕ) :
+    sqrtSavingsCoefficient n ^ 2 = ∑ i ∈ Finset.range n, (sqrtReturnCoefficient ^ 2) ^ i := by
+  induction n with
+  | zero => simp [sqrtSavingsCoefficient]
+  | succ n ih =>
+      rw [sqrtSavingsCoefficient, Real.sq_sqrt (by positivity), ih]
+      rw [Finset.sum_range_succ']
+      simp only [pow_zero, pow_succ', ← Finset.mul_sum]
+      ring
+
+/-- The exact finite limit of the value coefficients. -/
+noncomputable def sqrtSavingsLimit : ℝ := Real.sqrt (1 / (1 - sqrtReturnCoefficient ^ 2))
+
+/-- The scalar value iteration converges to the exact finite square-root constant. -/
+theorem sqrtSavingsCoefficient_converges :
+    Tendsto sqrtSavingsCoefficient atTop (𝓝 sqrtSavingsLimit) := by
+  have hk := sqrtReturnCoefficient_bounds
+  have hq : sqrtReturnCoefficient ^ 2 < 1 := by nlinarith
+  have hs := (hasSum_geometric_of_lt_one (sq_nonneg sqrtReturnCoefficient) hq).tendsto_sum_nat
+  have he : sqrtSavingsCoefficient = fun n =>
+      Real.sqrt (∑ i ∈ Finset.range n, (sqrtReturnCoefficient ^ 2) ^ i) := by
+    funext n
+    rw [← sqrtSavingsCoefficient_sq, Real.sqrt_sq (sqrtSavingsCoefficient_nonneg n)]
+  rw [he]
+  simpa only [sqrtSavingsLimit, one_div, Function.comp_def] using
+    Real.continuous_sqrt.continuousAt.tendsto.comp hs
+
+/-- The exact constant fraction of wealth prescribed for current consumption. -/
+noncomputable def sqrtSavingsFraction : ℝ := 1 - sqrtReturnCoefficient ^ 2
+
+/-- The exact consumption fraction lies strictly between zero and one. -/
+theorem sqrtSavingsFraction_bounds : 0 < sqrtSavingsFraction ∧ sqrtSavingsFraction < 1 := by
+  have hk := sqrtReturnCoefficient_bounds
+  unfold sqrtSavingsFraction
+  constructor <;> nlinarith
+
+/-- The limiting value coefficient is positive and its squared reciprocal is the fraction. -/
+theorem sqrtSavingsLimit_characterization : 0 < sqrtSavingsLimit ∧
+    sqrtSavingsLimit ^ 2 * sqrtSavingsFraction = 1 := by
+  have hf := sqrtSavingsFraction_bounds.1
+  constructor
+  · exact Real.sqrt_pos.mpr (div_pos (by norm_num) hf)
+  · change Real.sqrt (1 / sqrtSavingsFraction) ^ 2 * sqrtSavingsFraction = 1
+    rw [Real.sq_sqrt (le_of_lt (div_pos (by norm_num : (0 : ℝ) < 1) hf))]
+    field_simp
+
+/-- The exact limiting coefficient solves the scalar Bellman fixed-point equation. -/
+theorem sqrtSavingsLimit_fixed :
+    Real.sqrt (1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2) = sqrtSavingsLimit := by
+  have hc := sqrtSavingsLimit_characterization
+  have he : 1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2 = sqrtSavingsLimit ^ 2 := by
+    have h := hc.2
+    unfold sqrtSavingsFraction at h
+    nlinarith
+  rw [he, Real.sqrt_sq hc.1.le]
+
+/-- The limiting Bellman maximizer consumes the exact fixed fraction of current wealth. -/
+theorem sqrtSavings_fraction_identity (wealth : ℝ) :
+    wealth / (1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2) =
+      sqrtSavingsFraction * wealth := by
+  have hc := sqrtSavingsLimit_characterization
+  have hd : 1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2 ≠ 0 := by positivity
+  apply (div_eq_iff hd).mpr
+  have he : sqrtSavingsFraction * (1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2) = 1 := by
+    have hs : 1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2 = sqrtSavingsLimit ^ 2 := by
+      have h := hc.2
+      unfold sqrtSavingsFraction at h
+      nlinarith
+    rw [hs, mul_comm, hc.2]
+  calc
+    wealth = wealth * 1 := by ring
+    _ = wealth * (sqrtSavingsFraction *
+        (1 + (sqrtReturnCoefficient * sqrtSavingsLimit) ^ 2)) := by rw [he]
+    _ = _ := by ring
+
+/-- The candidate value globally dominates every feasible one-period consumption choice. -/
+theorem sqrtSavings_bellman_bound {wealth consume : ℝ} (hc : 0 ≤ consume)
+    (hcw : consume ≤ wealth) :
+    Real.sqrt consume + (9 / 10) *
+      ((1 / 2) * (sqrtSavingsLimit * Real.sqrt ((21 / 20) * (wealth - consume))) +
+        (1 / 2) * (sqrtSavingsLimit * Real.sqrt ((28 / 25) * (wealth - consume)))) ≤
+      sqrtSavingsLimit * Real.sqrt wealth := by
+  rw [sqrtSavings_fair_return]
+  simpa only [sqrtSavingsLimit_fixed] using sqrtSavings_upper_bound
+    (mul_nonneg sqrtReturnCoefficient_bounds.1.le sqrtSavingsLimit_characterization.1.le) hc hcw
+
+/-- The fixed-fraction action attains the limiting Bellman bound, including zero wealth. -/
+theorem sqrtSavings_bellman_attained {wealth : ℝ} (hw : 0 ≤ wealth) :
+    Real.sqrt (sqrtSavingsFraction * wealth) + (9 / 10) *
+      ((1 / 2) * (sqrtSavingsLimit *
+        Real.sqrt ((21 / 20) * (wealth - sqrtSavingsFraction * wealth))) +
+      (1 / 2) * (sqrtSavingsLimit *
+        Real.sqrt ((28 / 25) * (wealth - sqrtSavingsFraction * wealth)))) =
+      sqrtSavingsLimit * Real.sqrt wealth := by
+  rw [sqrtSavings_fair_return, ← sqrtSavings_fraction_identity]
+  simpa only [sqrtSavingsLimit_fixed] using sqrtSavings_attained
+    (mul_nonneg sqrtReturnCoefficient_bounds.1.le sqrtSavingsLimit_characterization.1.le) hw
+
+/-- Rational bounds certify the square-root return coefficient used in the printed decimals. -/
+theorem sqrtReturnCoefficient_decimal_bounds :
+    (9373480204597 / 10000000000000 : ℝ) < sqrtReturnCoefficient ∧
+      sqrtReturnCoefficient < 9373480204599 / 10000000000000 := by
+  have hs₁ := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 21 / 20)
+  have hs₂ := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 28 / 25)
+  have hn₁ := Real.sqrt_nonneg (21 / 20 : ℝ)
+  have hn₂ := Real.sqrt_nonneg (28 / 25 : ℝ)
+  have hl₁ : (10246950765959 / 10000000000000 : ℝ) < Real.sqrt (21 / 20) := by nlinarith
+  have hu₁ : Real.sqrt (21 / 20 : ℝ) < 10246950765960 / 10000000000000 := by nlinarith
+  have hl₂ : (10583005244258 / 10000000000000 : ℝ) < Real.sqrt (28 / 25) := by nlinarith
+  have hu₂ : Real.sqrt (28 / 25 : ℝ) < 10583005244259 / 10000000000000 := by nlinarith
+  unfold sqrtReturnCoefficient
+  constructor <;> linarith
+
+/-- The printed 12.137869 percent consumption share is certified by rational bounds. -/
+theorem sqrtSavingsFraction_decimal_bounds :
+    (121378685 / 1000000000 : ℝ) < sqrtSavingsFraction ∧
+      sqrtSavingsFraction < 121378695 / 1000000000 := by
+  have hk := sqrtReturnCoefficient_decimal_bounds
+  unfold sqrtSavingsFraction
+  constructor <;> nlinarith
+
+/-- The printed value coefficient 2.87030984 is certified to its displayed precision. -/
+theorem sqrtSavingsLimit_decimal_bounds :
+    (2870309835 / 1000000000 : ℝ) < sqrtSavingsLimit ∧
+      sqrtSavingsLimit < 2870309845 / 1000000000 := by
+  have hk := sqrtReturnCoefficient_decimal_bounds
+  have hc := sqrtSavingsLimit_characterization
+  have hf : (121378688539 / 1000000000000 : ℝ) < sqrtSavingsFraction ∧
+      sqrtSavingsFraction < 121378688541 / 1000000000000 := by
+    unfold sqrtSavingsFraction
+    constructor <;> nlinarith
+  have h₁ := mul_nonneg (sq_nonneg sqrtSavingsLimit) (sub_nonneg.mpr hf.1.le)
+  have h₂ := mul_nonneg (sq_nonneg sqrtSavingsLimit) (sub_nonneg.mpr hf.2.le)
+  constructor <;> nlinarith
+
+/-- The literal finite-horizon Bellman iteration has the claimed square-root value function. -/
+theorem sqrtSavings_finite_bellman (n : ℕ) {wealth : ℝ} (hw : 0 ≤ wealth) :
+    ((sqrtSavingsCoefficient (n + 1) * Real.sqrt wealth : ℝ) : EReal) =
+      ⨆ consume : ℝ, ⨆ (_ : 0 ≤ consume ∧ consume ≤ wealth),
+        ((Real.sqrt consume + (9 / 10) *
+          ((1 / 2) * (sqrtSavingsCoefficient n * Real.sqrt ((21 / 20) * (wealth - consume))) +
+            (1 / 2) * (sqrtSavingsCoefficient n *
+              Real.sqrt ((28 / 25) * (wealth - consume)))) : ℝ) : EReal) := by
+  let b := sqrtReturnCoefficient * sqrtSavingsCoefficient n
+  have hb : 0 ≤ b := mul_nonneg sqrtReturnCoefficient_bounds.1.le
+    (sqrtSavingsCoefficient_nonneg n)
+  have he : Real.sqrt (1 + b ^ 2) = sqrtSavingsCoefficient (n + 1) := by
+    simp only [b, mul_pow, sqrtSavingsCoefficient]
+  apply le_antisymm
+  · have hd : 0 < 1 + b ^ 2 := by positivity
+    have hc : 0 ≤ wealth / (1 + b ^ 2) := div_nonneg hw hd.le
+    have hcw : wealth / (1 + b ^ 2) ≤ wealth := by
+      apply (div_le_iff₀ hd).mpr
+      nlinarith [mul_nonneg hw (sq_nonneg b)]
+    apply le_iSup_of_le (wealth / (1 + b ^ 2))
+    apply le_iSup_of_le ⟨hc, hcw⟩
+    rw [sqrtSavings_fair_return]
+    change ((sqrtSavingsCoefficient (n + 1) * Real.sqrt wealth : ℝ) : EReal) ≤
+      ((Real.sqrt (wealth / (1 + b ^ 2)) + b *
+        Real.sqrt (wealth - wealth / (1 + b ^ 2)) : ℝ) : EReal)
+    rw [sqrtSavings_attained hb hw, he]
+  · apply iSup_le
+    intro consume
+    apply iSup_le
+    rintro ⟨hc, hcw⟩
+    rw [sqrtSavings_fair_return]
+    exact EReal.coe_le_coe (by simpa only [he] using sqrtSavings_upper_bound hb hc hcw)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Fair binary histories and finite expectation identities
+
+Kreps I, Appendix 6, Example 2, pp. 486 and 521–523. Histories record every observed
+return, with the most recent signal first. Repeated fair branching defines the exact
+expectation at every finite future date. The telescoping value bound applies to arbitrary
+history-dependent rewards and candidate values, without stationarity of the policy.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped Topology BigOperators
+
+/-- Expected value after `n` independent fair binary observations, starting at history `h`. -/
+noncomputable def binaryExpectation : ℕ → (List Bool → ℝ) → List Bool → ℝ
+  | 0, f, h => f h
+  | n + 1, f, h => (binaryExpectation n f (false :: h) +
+      binaryExpectation n f (true :: h)) / 2
+
+/-- Fair binary expectation preserves constants at every horizon. -/
+theorem binaryExpectation_const (n : ℕ) (c : ℝ) (h : List Bool) :
+    binaryExpectation n (fun _ => c) h = c := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [binaryExpectation, ih]; ring
+
+/-- Finite binary expectation is additive. -/
+theorem binaryExpectation_add (n : ℕ) (f g : List Bool → ℝ) (h : List Bool) :
+    binaryExpectation n (fun k => f k + g k) h =
+      binaryExpectation n f h + binaryExpectation n g h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [binaryExpectation, ih]; ring
+
+/-- Multiplication by a real constant commutes with binary expectation. -/
+theorem binaryExpectation_mul (n : ℕ) (c : ℝ) (f : List Bool → ℝ) (h : List Bool) :
+    binaryExpectation n (fun k => c * f k) h = c * binaryExpectation n f h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [binaryExpectation, ih]; ring
+
+/-- Pointwise order is preserved by every finite sequence of fair observations. -/
+theorem binaryExpectation_mono (n : ℕ) {f g : List Bool → ℝ} (hfg : ∀ h, f h ≤ g h)
+    (h : List Bool) : binaryExpectation n f h ≤ binaryExpectation n g h := by
+  induction n generalizing h with
+  | zero => exact hfg h
+  | succ n ih =>
+      simp only [binaryExpectation]
+      linarith [ih (false :: h), ih (true :: h)]
+
+/-- Nonnegative rewards have nonnegative finite expected values. -/
+theorem binaryExpectation_nonneg (n : ℕ) {f : List Bool → ℝ} (hf : ∀ h, 0 ≤ f h)
+    (h : List Bool) : 0 ≤ binaryExpectation n f h := by
+  simpa only [binaryExpectation_const] using binaryExpectation_mono n hf h
+
+/-- The final fair observation may be integrated after all preceding observations. -/
+theorem binaryExpectation_succ_end (n : ℕ) (f : List Bool → ℝ) (h : List Bool) :
+    binaryExpectation n (fun k => (f (false :: k) + f (true :: k)) / 2) h =
+      binaryExpectation (n + 1) f h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [binaryExpectation, ih]
+
+/-- Expected utility received before a finite horizon. -/
+noncomputable def binaryDiscountedTruncation (δ : ℝ) (r : List Bool → ℝ)
+    (N : ℕ) (h : List Bool) : ℝ :=
+  ∑ n ∈ Finset.range N, δ ^ n * binaryExpectation n r h
+
+/-- A one-period Bellman bound survives taking any finite preceding expectation. -/
+theorem binaryExpectation_bellman_bound (δ : ℝ) (r V : List Bool → ℝ)
+    (hb : ∀ h, r h + δ * ((V (false :: h) + V (true :: h)) / 2) ≤ V h)
+    (n : ℕ) (h : List Bool) :
+    binaryExpectation n r h + δ * binaryExpectation (n + 1) V h ≤ binaryExpectation n V h := by
+  have he := binaryExpectation_mono n hb h
+  simpa only [binaryExpectation_add, binaryExpectation_mul, binaryExpectation_succ_end] using he
+
+/-- Finite expected rewards plus the remaining discounted value never exceed the initial value. -/
+theorem binaryDiscountedTruncation_bound {δ : ℝ} (hδ : 0 ≤ δ) (r V : List Bool → ℝ)
+    (hb : ∀ h, r h + δ * ((V (false :: h) + V (true :: h)) / 2) ≤ V h)
+    (N : ℕ) (h : List Bool) :
+    binaryDiscountedTruncation δ r N h + δ ^ N * binaryExpectation N V h ≤ V h := by
+  induction N with
+  | zero => simp [binaryDiscountedTruncation, binaryExpectation]
+  | succ N ih =>
+      have he := mul_le_mul_of_nonneg_left (binaryExpectation_bellman_bound δ r V hb N h)
+        (pow_nonneg hδ N)
+      simp only [binaryDiscountedTruncation, Finset.sum_range_succ, pow_succ] at *
+      nlinarith
+
+/-- A nonnegative candidate value bounds total finite expected rewards. -/
+theorem binaryDiscountedTruncation_le {δ : ℝ} (hδ : 0 ≤ δ) (r V : List Bool → ℝ)
+    (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * ((V (false :: h) + V (true :: h)) / 2) ≤ V h)
+    (N : ℕ) (h : List Bool) : binaryDiscountedTruncation δ r N h ≤ V h := by
+  have ht := binaryDiscountedTruncation_bound hδ r V hb N h
+  have hn := mul_nonneg (pow_nonneg hδ N) (binaryExpectation_nonneg N hV h)
+  linarith
+
+/-- The Bellman bound proves summability of nonnegative expected rewards for every history. -/
+theorem binary_rewards_summable {δ : ℝ} (hδ : 0 ≤ δ) (r V : List Bool → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * ((V (false :: h) + V (true :: h)) / 2) ≤ V h)
+    (h : List Bool) : Summable (fun n => δ ^ n * binaryExpectation n r h) :=
+  summable_of_sum_range_le
+    (fun n => mul_nonneg (pow_nonneg hδ n) (binaryExpectation_nonneg n hr h))
+    (fun N => binaryDiscountedTruncation_le hδ r V hV hb N h)
+
+/-- Every feasible contingent reward process satisfies the infinite expected-utility bound. -/
+theorem binary_total_reward_le {δ : ℝ} (hδ : 0 ≤ δ) (r V : List Bool → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * ((V (false :: h) + V (true :: h)) / 2) ≤ V h)
+    (h : List Bool) : (∑' n, δ ^ n * binaryExpectation n r h) ≤ V h :=
+  (binary_rewards_summable hδ r V hr hV hb h).tsum_le_of_sum_range_le
+    (fun N => binaryDiscountedTruncation_le hδ r V hV hb N h)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Arbitrary contingent savings plans on the return tree
+
+Kreps I, Chapter 7, pp. 150–151, and Appendix 6, pp. 521–523. A plan assigns wealth
+and consumption after every finite return history, subject only to nonnegative saving
+and the literal law of motion. Binary expectation represents the independent fair return
+draws. The value bound covers every such contingent plan, not only stationary plans.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped BigOperators
+
+/-- The two literal gross returns: 1.05 and 1.12. -/
+noncomputable def savingsReturn (b : Bool) : ℝ := if b then 28 / 25 else 21 / 20
+
+/-- A feasible pure contingent consumption plan and its history-dependent account balances. -/
+structure ContingentSavingsPlan where
+  wealth : List Bool → ℝ
+  consumption : List Bool → ℝ
+  wealth_nonneg : ∀ h, 0 ≤ wealth h
+  consumption_nonneg : ∀ h, 0 ≤ consumption h
+  consumption_le : ∀ h, consumption h ≤ wealth h
+  next_wealth : ∀ b h, wealth (b :: h) = savingsReturn b * (wealth h - consumption h)
+
+/-- Expected lifetime utility, summing the exact finite-date fair-return expectations. -/
+noncomputable def contingentSavingsValue (P : ContingentSavingsPlan) (h : List Bool) : ℝ :=
+  ∑' n, (9 / 10 : ℝ) ^ n * binaryExpectation n (fun k => Real.sqrt (P.consumption k)) h
+
+/-- The candidate value bounds every one-period deviation under the literal laws of motion. -/
+theorem contingentSavings_bellman_bound (P : ContingentSavingsPlan) (h : List Bool) :
+    Real.sqrt (P.consumption h) + (9 / 10) *
+      ((sqrtSavingsLimit * Real.sqrt (P.wealth (false :: h)) +
+        sqrtSavingsLimit * Real.sqrt (P.wealth (true :: h))) / 2) ≤
+      sqrtSavingsLimit * Real.sqrt (P.wealth h) := by
+  rw [P.next_wealth, P.next_wealth]
+  simp only [savingsReturn, Bool.false_eq_true, ite_false, ite_true]
+  convert sqrtSavings_bellman_bound (P.consumption_nonneg h) (P.consumption_le h) using 1
+  ring
+
+/-- Every feasible contingent plan has summable expected discounted utility. -/
+theorem contingentSavings_summable (P : ContingentSavingsPlan) (h : List Bool) :
+    Summable (fun n => (9 / 10 : ℝ) ^ n *
+      binaryExpectation n (fun k => Real.sqrt (P.consumption k)) h) :=
+  binary_rewards_summable (by norm_num) _
+    (fun k => sqrtSavingsLimit * Real.sqrt (P.wealth k))
+    (fun _ => Real.sqrt_nonneg _)
+    (fun _ => mul_nonneg sqrtSavingsLimit_characterization.1.le (Real.sqrt_nonneg _))
+    (contingentSavings_bellman_bound P) h
+
+/-- The exact limiting Bellman value bounds every feasible history-dependent plan. -/
+theorem contingentSavings_value_bound (P : ContingentSavingsPlan) (h : List Bool) :
+    contingentSavingsValue P h ≤ sqrtSavingsLimit * Real.sqrt (P.wealth h) :=
+  binary_total_reward_le (by norm_num) _ (fun k => sqrtSavingsLimit * Real.sqrt (P.wealth k))
+    (fun _ => Real.sqrt_nonneg _)
+    (fun _ => mul_nonneg sqrtSavingsLimit_characterization.1.le (Real.sqrt_nonneg _))
+    (contingentSavings_bellman_bound P) h
+
+/-- Account balances generated recursively by the fixed-fraction savings policy. -/
+noncomputable def fixedFractionWealth (initial : ℝ) : List Bool → ℝ
+  | [] => initial
+  | b :: h => savingsReturn b * ((1 - sqrtSavingsFraction) * fixedFractionWealth initial h)
+
+/-- The fixed-fraction balances remain nonnegative after every possible return history. -/
+theorem fixedFractionWealth_nonneg {initial : ℝ} (hi : 0 ≤ initial) (h : List Bool) :
+    0 ≤ fixedFractionWealth initial h := by
+  induction h with
+  | nil => exact hi
+  | cons b h ih =>
+      have hr : 0 ≤ savingsReturn b := by cases b <;> norm_num [savingsReturn]
+      exact mul_nonneg hr (mul_nonneg (sub_nonneg.mpr sqrtSavingsFraction_bounds.2.le) ih)
+
+/-- The fixed-fraction policy is feasible from every nonnegative initial wealth. -/
+noncomputable def fixedFractionPlan (initial : ℝ) (hi : 0 ≤ initial) : ContingentSavingsPlan where
+  wealth := fixedFractionWealth initial
+  consumption := fun h => sqrtSavingsFraction * fixedFractionWealth initial h
+  wealth_nonneg := fixedFractionWealth_nonneg hi
+  consumption_nonneg := fun h =>
+    mul_nonneg sqrtSavingsFraction_bounds.1.le (fixedFractionWealth_nonneg hi h)
+  consumption_le := fun h => by
+    have hm := mul_le_mul_of_nonneg_right sqrtSavingsFraction_bounds.2.le
+      (fixedFractionWealth_nonneg hi h)
+    simpa only [one_mul] using hm
+  next_wealth := fun b h => by simp only [fixedFractionWealth]; ring
+
+/-- Expected growth of square-root wealth under the fixed-fraction policy. -/
+noncomputable def sqrtSavingsGrowth : ℝ := (10 / 9) * sqrtReturnCoefficient ^ 2
+
+/-- The average next square-root balance is a fixed multiple of its current value. -/
+theorem fixedFractionWealth_mean (initial : ℝ) (h : List Bool) :
+    (Real.sqrt (fixedFractionWealth initial (false :: h)) +
+      Real.sqrt (fixedFractionWealth initial (true :: h))) / 2 =
+        sqrtSavingsGrowth * Real.sqrt (fixedFractionWealth initial h) := by
+  have hs : Real.sqrt (1 - sqrtSavingsFraction) = sqrtReturnCoefficient := by
+    rw [sqrtSavingsFraction, sub_sub_cancel, Real.sqrt_sq sqrtReturnCoefficient_bounds.1.le]
+  simp only [fixedFractionWealth, savingsReturn, Bool.false_eq_true, ite_false, ite_true]
+  rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 21 / 20),
+    Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 28 / 25),
+    Real.sqrt_mul (sub_nonneg.mpr sqrtSavingsFraction_bounds.2.le), hs]
+  unfold sqrtSavingsGrowth sqrtReturnCoefficient
+  ring
+
+/-- Finite expected square-root balances have the exact geometric form under the policy. -/
+theorem fixedFractionWealth_expectation (initial : ℝ) (n : ℕ) (h : List Bool) :
+    binaryExpectation n (fun k => Real.sqrt (fixedFractionWealth initial k)) h =
+      sqrtSavingsGrowth ^ n * Real.sqrt (fixedFractionWealth initial h) := by
+  induction n generalizing h with
+  | zero => simp [binaryExpectation]
+  | succ n ih =>
+      simp only [binaryExpectation, ih]
+      calc
+        _ = sqrtSavingsGrowth ^ n *
+            ((Real.sqrt (fixedFractionWealth initial (false :: h)) +
+              Real.sqrt (fixedFractionWealth initial (true :: h))) / 2) := by ring
+        _ = _ := by rw [fixedFractionWealth_mean, pow_succ]; ring
+
+/-- The finite expected consumption rewards reduce to a summable geometric series. -/
+theorem fixedFraction_reward_expectation (initial : ℝ) (hi : 0 ≤ initial)
+    (n : ℕ) (h : List Bool) :
+    (9 / 10 : ℝ) ^ n * binaryExpectation n
+      (fun k => Real.sqrt ((fixedFractionPlan initial hi).consumption k)) h =
+        (sqrtReturnCoefficient ^ 2) ^ n *
+          (Real.sqrt sqrtSavingsFraction * Real.sqrt (fixedFractionWealth initial h)) := by
+  have he : (fun k => Real.sqrt ((fixedFractionPlan initial hi).consumption k)) =
+      fun k => Real.sqrt sqrtSavingsFraction * Real.sqrt (fixedFractionWealth initial k) := by
+    funext k
+    exact Real.sqrt_mul sqrtSavingsFraction_bounds.1.le _
+  rw [he, binaryExpectation_mul, fixedFractionWealth_expectation]
+  have hg : (9 / 10 : ℝ) * sqrtSavingsGrowth = sqrtReturnCoefficient ^ 2 := by
+    unfold sqrtSavingsGrowth
+    ring
+  rw [← hg, mul_pow]
+  ring
+
+/-- The limiting value coefficient equals the reciprocal square root of the consumption share. -/
+theorem sqrtSavingsLimit_reciprocal :
+    Real.sqrt sqrtSavingsFraction / sqrtSavingsFraction = sqrtSavingsLimit := by
+  have hc := sqrtSavingsLimit_characterization
+  have hf := sqrtSavingsFraction_bounds.1
+  have hs := Real.sq_sqrt hf.le
+  have hn := Real.sqrt_nonneg sqrtSavingsFraction
+  apply (div_eq_iff hf.ne').mpr
+  nlinarith [sq_nonneg (Real.sqrt sqrtSavingsFraction - sqrtSavingsLimit * sqrtSavingsFraction)]
+
+/-- The constructed fixed-fraction strategy attains the exact infinite-horizon value. -/
+theorem fixedFractionPlan_value (initial : ℝ) (hi : 0 ≤ initial) (h : List Bool) :
+    contingentSavingsValue (fixedFractionPlan initial hi) h =
+      sqrtSavingsLimit * Real.sqrt (fixedFractionWealth initial h) := by
+  have hk := sqrtReturnCoefficient_bounds
+  have hq : sqrtReturnCoefficient ^ 2 < 1 := by nlinarith
+  unfold contingentSavingsValue
+  simp_rw [fixedFraction_reward_expectation]
+  rw [tsum_mul_right, tsum_geometric_of_lt_one (sq_nonneg sqrtReturnCoefficient) hq]
+  change (1 - sqrtReturnCoefficient ^ 2)⁻¹ *
+    (Real.sqrt sqrtSavingsFraction * Real.sqrt (fixedFractionWealth initial h)) = _
+  rw [show (1 - sqrtReturnCoefficient ^ 2) = sqrtSavingsFraction from rfl]
+  rw [show sqrtSavingsFraction⁻¹ *
+      (Real.sqrt sqrtSavingsFraction * Real.sqrt (fixedFractionWealth initial h)) =
+      (Real.sqrt sqrtSavingsFraction / sqrtSavingsFraction) *
+        Real.sqrt (fixedFractionWealth initial h) by ring, sqrtSavingsLimit_reciprocal]
+
+/-- **Example 2**: the literal fixed fraction is optimal against all feasible contingent plans. -/
+theorem example_2_contingent_optimal (P : ContingentSavingsPlan) :
+    contingentSavingsValue P [] ≤
+      contingentSavingsValue (fixedFractionPlan (P.wealth []) (P.wealth_nonneg [])) [] := by
+  rw [fixedFractionPlan_value]
+  exact contingentSavings_value_bound P []
+
+/-- The same optimal continuation comparison holds after every return history. -/
+theorem example_2_conditional_optimal (P : ContingentSavingsPlan) (h : List Bool) :
+    contingentSavingsValue P h ≤
+      contingentSavingsValue (fixedFractionPlan (P.wealth h) (P.wealth_nonneg h)) [] := by
+  rw [fixedFractionPlan_value]
+  exact contingentSavings_value_bound P h
+
+/-- Initial consumption from the book's wealth 1000 has the certified printed approximation. -/
+theorem example_2_initial_consumption :
+    (121378685 / 1000000 : ℝ) < (fixedFractionPlan 1000 (by norm_num)).consumption [] ∧
+      (fixedFractionPlan 1000 (by norm_num)).consumption [] < 121378695 / 1000000 := by
+  have hf := sqrtSavingsFraction_decimal_bounds
+  change (121378685 / 1000000 : ℝ) < sqrtSavingsFraction * 1000 ∧
+    sqrtSavingsFraction * 1000 < 121378695 / 1000000
+  constructor <;> linarith
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Infinite fair-return path laws
+
+Kreps I, Appendix 6, Example 2, pp. 521–523. The finite binary expectations are
+identified with actual expectations under a constructed infinite-history probability
+law. Every transition appends one independent fair return signal. Nonnegative infinite
+utility is then integrated by monotone convergence, retaining the source's full horizon.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Preorder
+open scoped ENNReal
+
+variable [MeasurableSpace (List Bool)] [MeasurableSingletonClass (List Bool)]
+
+/-- A fair next return, preserving the entire observed return history. -/
+noncomputable def fairHistoryTransition (t : ℕ) :
+    Kernel (PartialHistory (fun _ => List Bool) t) (List Bool) where
+  toFun := fun h => (2 : ℝ≥0∞)⁻¹ • Measure.dirac (false :: h ⟨t, Finset.mem_Iic.mpr le_rfl⟩) +
+    (2 : ℝ≥0∞)⁻¹ • Measure.dirac (true :: h ⟨t, Finset.mem_Iic.mpr le_rfl⟩)
+  measurable' := measurable_of_countable _
+
+/-- The literal half-half return transition is a probability kernel. -/
+theorem fairHistoryTransition_isMarkov (t : ℕ) : IsMarkovKernel (fairHistoryTransition t) := by
+  constructor
+  intro h
+  constructor
+  norm_num [fairHistoryTransition, Measure.add_apply, Measure.smul_apply]
+  rw [← two_mul, ENNReal.mul_inv_cancel (by norm_num) (by norm_num)]
+
+attribute [instance] fairHistoryTransition_isMarkov
+
+/-- Infinite fair-return histories constructed from their primitive transitions. -/
+noncomputable def fairHistoryPathLaw (h : List Bool) : Measure (ℕ → List Bool) :=
+  conditionalPathLaw fairHistoryTransition 0 (fun _ => h)
+
+/-- The constructed infinite fair-return law has total mass one. -/
+theorem fairHistoryPathLaw_probability (h : List Bool) :
+    IsProbabilityMeasure (fairHistoryPathLaw h) :=
+  inferInstanceAs (IsProbabilityMeasure (conditionalPathLaw fairHistoryTransition 0 (fun _ => h)))
+
+attribute [instance] fairHistoryPathLaw_probability
+
+/-- Extended nonnegative finite expectation under fair binary transitions. -/
+noncomputable def binaryNonnegativeExpectation : ℕ → (List Bool → ℝ≥0∞) → List Bool → ℝ≥0∞
+  | 0, f, h => f h
+  | n + 1, f, h => (2 : ℝ≥0∞)⁻¹ * binaryNonnegativeExpectation n f (false :: h) +
+      (2 : ℝ≥0∞)⁻¹ * binaryNonnegativeExpectation n f (true :: h)
+
+omit [MeasurableSpace (List Bool)] [MeasurableSingletonClass (List Bool)] in
+/-- A finite real nonnegative binary expectation agrees with its extended counterpart. -/
+theorem binaryExpectation_ofReal (n : ℕ) (f : List Bool → ℝ) (hf : ∀ h, 0 ≤ f h)
+    (h : List Bool) :
+    ENNReal.ofReal (binaryExpectation n f h) =
+      binaryNonnegativeExpectation n (fun k => ENNReal.ofReal (f k)) h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih =>
+      rw [binaryExpectation, ENNReal.ofReal_div_of_pos (by norm_num),
+        ENNReal.ofReal_add (binaryExpectation_nonneg n hf _) (binaryExpectation_nonneg n hf _)]
+      simp only [binaryNonnegativeExpectation, ih, ENNReal.ofReal_ofNat, div_eq_mul_inv]
+      ring
+
+/-- A constructed path's finite-date expectation is exactly repeated fair branching. -/
+theorem fairHistoryPathLaw_coordinate (f : List Bool → ℝ≥0∞) (n a : ℕ)
+    (h : PartialHistory (fun _ => List Bool) a) :
+    (∫⁻ ω, f (ω (a + n)) ∂conditionalPathLaw fairHistoryTransition a h) =
+      binaryNonnegativeExpectation n f (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) := by
+  induction n generalizing a h with
+  | zero =>
+      have he : ∀ᵐ ω ∂conditionalPathLaw fairHistoryTransition a h,
+          f (ω (a + 0)) = f (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) := by
+        filter_upwards [conditionalPathLaw_support fairHistoryTransition a h] with ω hω
+        exact congrArg f (congrFun hω ⟨a, Finset.mem_Iic.mpr le_rfl⟩)
+      rw [lintegral_congr_ae he]
+      simp [binaryNonnegativeExpectation]
+  | succ n ih =>
+      have hm : Measurable (fun ω : ℕ → List Bool => f (ω (a + (n + 1)))) :=
+        (measurable_of_countable f).comp (measurable_pi_apply _)
+      rw [conditionalPathLaw_lintegral fairHistoryTransition (Nat.le_succ a) h hm]
+      have he : (fun k => ∫⁻ ω, f (ω (a + (n + 1)))
+          ∂conditionalPathLaw fairHistoryTransition (a + 1) k) =
+          fun k => binaryNonnegativeExpectation n f
+            (k ⟨a + 1, Finset.mem_Iic.mpr le_rfl⟩) := by
+        funext k
+        rw [show a + (n + 1) = (a + 1) + n by omega]
+        exact ih (a + 1) k
+      rw [he]
+      have hmap := congrArg
+        (fun κ : Kernel (PartialHistory (fun _ => List Bool) a) (List Bool) => κ h)
+        (Kernel.map_partialTraj_succ_self (X := fun _ => List Bool)
+          (κ := fairHistoryTransition) a)
+      rw [Kernel.map_apply _ (measurable_pi_apply _)] at hmap
+      rw [← lintegral_map (measurable_of_countable _)
+        (measurable_pi_apply _), hmap]
+      change (∫⁻ k, binaryNonnegativeExpectation n f k
+        ∂((2 : ℝ≥0∞)⁻¹ • Measure.dirac (false :: h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) +
+          (2 : ℝ≥0∞)⁻¹ • Measure.dirac (true :: h ⟨a, Finset.mem_Iic.mpr le_rfl⟩))) = _
+      rw [lintegral_add_measure, lintegral_smul_measure, lintegral_smul_measure]
+      simp [binaryNonnegativeExpectation]
+
+/-- The literal nonnegative infinite discounted square-root utility on complete return paths. -/
+noncomputable def savingsPathUtility (P : ContingentSavingsPlan) (ω : ℕ → List Bool) : ℝ≥0∞ :=
+  ∑' n, ENNReal.ofReal ((9 / 10 : ℝ) ^ n * Real.sqrt (P.consumption (ω n)))
+
+/-- Each path's infinite utility is measurable, without assuming a finite horizon. -/
+theorem savingsPathUtility_measurable (P : ContingentSavingsPlan) :
+    Measurable (savingsPathUtility P) := by
+  apply Measurable.tsum
+  intro n
+  exact ENNReal.measurable_ofReal.comp (measurable_const.mul
+    (Real.continuous_sqrt.measurable.comp
+      ((measurable_of_countable P.consumption).comp (measurable_pi_apply n))))
+
+/-- Expected infinite path utility equals the convergent sum of finite fair-return expectations. -/
+theorem savingsPathUtility_expectation (P : ContingentSavingsPlan) (h : List Bool) :
+    (∫⁻ ω, savingsPathUtility P ω ∂fairHistoryPathLaw h) =
+      ENNReal.ofReal (contingentSavingsValue P h) := by
+  have hm n : Measurable (fun ω : ℕ → List Bool =>
+      ENNReal.ofReal ((9 / 10 : ℝ) ^ n * Real.sqrt (P.consumption (ω n)))) :=
+    ENNReal.measurable_ofReal.comp (measurable_const.mul
+      (Real.continuous_sqrt.measurable.comp
+        ((measurable_of_countable P.consumption).comp (measurable_pi_apply n))))
+  simp only [savingsPathUtility]
+  rw [lintegral_tsum (fun n => (hm n).aemeasurable)]
+  rw [contingentSavingsValue, ENNReal.ofReal_tsum_of_nonneg
+    (fun n => mul_nonneg (pow_nonneg (by norm_num) n)
+      (binaryExpectation_nonneg n (fun _ => Real.sqrt_nonneg _) h))
+    (contingentSavings_summable P h)]
+  apply tsum_congr
+  intro n
+  simp_rw [ENNReal.ofReal_mul (pow_nonneg (by norm_num : (0 : ℝ) ≤ 9 / 10) n)]
+  rw [lintegral_const_mul _ (by fun_prop)]
+  have he := fairHistoryPathLaw_coordinate (fun k => ENNReal.ofReal (Real.sqrt (P.consumption k)))
+    n 0 (fun _ => h)
+  simp only [zero_add] at he
+  change ENNReal.ofReal ((9 / 10 : ℝ) ^ n) *
+      (∫⁻ ω, ENNReal.ofReal (Real.sqrt (P.consumption (ω n)))
+        ∂conditionalPathLaw fairHistoryTransition 0 (fun _ => h)) = _
+  rw [he, ← binaryExpectation_ofReal n (fun k => Real.sqrt (P.consumption k))
+    (fun _ => Real.sqrt_nonneg _) h]
+
+/-- The constructed fixed-fraction plan maximizes actual expected infinite path utility. -/
+theorem example_2_path_optimal (P : ContingentSavingsPlan) :
+    (∫⁻ ω, savingsPathUtility P ω ∂fairHistoryPathLaw []) ≤
+      ∫⁻ ω, savingsPathUtility (fixedFractionPlan (P.wealth []) (P.wealth_nonneg [])) ω
+        ∂fairHistoryPathLaw [] := by
+  rw [savingsPathUtility_expectation, savingsPathUtility_expectation]
+  exact ENNReal.ofReal_le_ofReal (example_2_contingent_optimal P)
+
+/-- The exact value of the optimal strategy from any nonnegative initial wealth. -/
+theorem example_2_path_value (initial : ℝ) (hi : 0 ≤ initial) :
+    (∫⁻ ω, savingsPathUtility (fixedFractionPlan initial hi) ω ∂fairHistoryPathLaw []) =
+      ENNReal.ofReal (sqrtSavingsLimit * Real.sqrt initial) := by
+  rw [savingsPathUtility_expectation, fixedFractionPlan_value]
+  rfl
+
+/-- The same path-expectation optimum holds after every observed return history. -/
+theorem example_2_conditional_path_optimal (P : ContingentSavingsPlan) (h : List Bool) :
+    (∫⁻ ω, savingsPathUtility P ω ∂fairHistoryPathLaw h) ≤
+      ∫⁻ ω, savingsPathUtility (fixedFractionPlan (P.wealth h) (P.wealth_nonneg h)) ω
+        ∂fairHistoryPathLaw [] := by
+  rw [savingsPathUtility_expectation, savingsPathUtility_expectation]
+  exact ENNReal.ofReal_le_ofReal (example_2_conditional_optimal P h)
 
 end Kreps.DynamicChoice
 
@@ -5417,3 +7696,182 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.constructed_conserving_optimal
 #print axioms Kreps.DynamicChoice.constructed_unimprovable_optimal
 #print axioms Kreps.DynamicChoice.constructed_discounted_optimal
+#print axioms Kreps.DynamicChoice.ereal_add_preserves_lower_bound
+#print axioms Kreps.DynamicChoice.extendedExpectation_add_lower
+#print axioms Kreps.DynamicChoice.extendedExpectation_sub_upper
+#print axioms Kreps.DynamicChoice.exists_signed_epsilon_choice
+#print axioms Kreps.DynamicChoice.exists_signed_cofinal_sequence
+#print axioms Kreps.DynamicChoice.signed_contingent_sup_lower
+#print axioms Kreps.DynamicChoice.signed_contingent_sup_upper
+#print axioms Kreps.DynamicChoice.continuationKernel
+#print axioms Kreps.DynamicChoice.continuationKernel_isMarkov
+#print axioms Kreps.DynamicChoice.KernelPasting
+#print axioms Kreps.DynamicChoice.kernelPasting_values
+#print axioms Kreps.DynamicChoice.bellman_signed
+#print axioms Kreps.DynamicChoice.signed_optimal_unimprovable
+#print axioms Kreps.DynamicChoice.partialTrajectory_one_step_congr
+#print axioms Kreps.DynamicChoice.partialTrajectory_support
+#print axioms Kreps.DynamicChoice.partialTrajectory_congr_on_extensions
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_congr_on_extensions
+#print axioms Kreps.DynamicChoice.HistoryStrategy
+#print axioms Kreps.DynamicChoice.historyStrategy_nonempty
+#print axioms Kreps.DynamicChoice.strategyKernel
+#print axioms Kreps.DynamicChoice.strategyKernel_isMarkov
+#print axioms Kreps.DynamicChoice.controlledProblem
+#print axioms Kreps.DynamicChoice.pasteHistoryStrategy
+#print axioms Kreps.DynamicChoice.pasteHistoryStrategy_current
+#print axioms Kreps.DynamicChoice.pasteHistoryStrategy_extension
+#print axioms Kreps.DynamicChoice.pasteHistoryStrategy_continuation
+#print axioms Kreps.DynamicChoice.controlledProblem_pasting
+#print axioms Kreps.DynamicChoice.controlled_bellman
+#print axioms Kreps.DynamicChoice.kernel_comapRight_comp
+#print axioms Kreps.DynamicChoice.restrictPathProblem
+#print axioms Kreps.DynamicChoice.restricted_path_value
+#print axioms Kreps.DynamicChoice.restricted_optimal_value
+#print axioms Kreps.DynamicChoice.restricted_conserving_iff
+#print axioms Kreps.DynamicChoice.restricted_unimprovable_iff
+#print axioms Kreps.DynamicChoice.restricted_kernelPasting
+#print axioms Kreps.DynamicChoice.bellman_signed_on_full_set
+#print axioms Kreps.DynamicChoice.restricted_history_refines
+#print axioms Kreps.DynamicChoice.conserving_optimal_on_full_set
+#print axioms Kreps.DynamicChoice.unimprovable_optimal_on_full_set
+#print axioms Kreps.DynamicChoice.extendHistoryLaw
+#print axioms Kreps.DynamicChoice.controlled_next_eq_extend
+#print axioms Kreps.DynamicChoice.finite_admissible_law_maximum
+#print axioms Kreps.DynamicChoice.controlled_exists_conserving_of_bellman
+#print axioms Kreps.DynamicChoice.controlled_exists_conserving
+#print axioms Kreps.DynamicChoice.controlled_exists_conserving_on_full_set
+#print axioms Kreps.DynamicChoice.controlled_exists_optimal_upper
+#print axioms Kreps.DynamicChoice.controlled_exists_optimal_on_full_set
+#print axioms Kreps.DynamicChoice.signedPathValues_one_sided_bound
+#print axioms Kreps.DynamicChoice.signed_terminal_value
+#print axioms Kreps.DynamicChoice.signed_conserving_optimal_finite
+#print axioms Kreps.DynamicChoice.signed_unimprovable_optimal_finite
+#print axioms Kreps.DynamicChoice.reindexStrategies
+#print axioms Kreps.DynamicChoice.reindexed_path_value
+#print axioms Kreps.DynamicChoice.reindexed_optimal_value
+#print axioms Kreps.DynamicChoice.reindexed_conserving_iff
+#print axioms Kreps.DynamicChoice.reindexed_kernelPasting
+#print axioms Kreps.DynamicChoice.PureActionStrategy
+#print axioms Kreps.DynamicChoice.feasibleActionLaws
+#print axioms Kreps.DynamicChoice.actionLawStrategy
+#print axioms Kreps.DynamicChoice.actionLawStrategy_surjective
+#print axioms Kreps.DynamicChoice.feasibleActionLaws_nonempty
+#print axioms Kreps.DynamicChoice.feasibleActionLaws_finite
+#print axioms Kreps.DynamicChoice.actionProblem
+#print axioms Kreps.DynamicChoice.actionProblem_pasting
+#print axioms Kreps.DynamicChoice.action_bellman
+#print axioms Kreps.DynamicChoice.action_exists_conserving
+#print axioms Kreps.DynamicChoice.action_exists_optimal_upper
+#print axioms Kreps.DynamicChoice.action_exists_optimal_on_full_set
+#print axioms Kreps.DynamicChoice.discountedTotal_zero
+#print axioms Kreps.DynamicChoice.delayedBinaryReward
+#print axioms Kreps.DynamicChoice.delayedBinaryReward_bound
+#print axioms Kreps.DynamicChoice.delayedBinaryReward_original
+#print axioms Kreps.DynamicChoice.delayedBinaryReward_continuation
+#print axioms Kreps.DynamicChoice.zero_discount_optimality_counterexample
+#print axioms Kreps.DynamicChoice.positive_discount_continuation_order
+#print axioms Kreps.DynamicChoice.priced_logAllocation_optimal
+#print axioms Kreps.DynamicChoice.priced_extendedLogUtility_optimal
+#print axioms Kreps.DynamicChoice.FourDateSolvent
+#print axioms Kreps.DynamicChoice.fourDateExpenditure
+#print axioms Kreps.DynamicChoice.fourDate_budget_iff
+#print axioms Kreps.DynamicChoice.fourDateConsumption
+#print axioms Kreps.DynamicChoice.fourDateConsumption_pos
+#print axioms Kreps.DynamicChoice.fourDateConsumption_budget
+#print axioms Kreps.DynamicChoice.fourDateConsumption_solvent
+#print axioms Kreps.DynamicChoice.example_1_consumption_optimal
+#print axioms Kreps.DynamicChoice.logSavingsObjective
+#print axioms Kreps.DynamicChoice.logSavingsObjective_maximum
+#print axioms Kreps.DynamicChoice.example_1_date_two
+#print axioms Kreps.DynamicChoice.logSavingsConstant
+#print axioms Kreps.DynamicChoice.logSavingsObjective_value
+#print axioms Kreps.DynamicChoice.logAffineValue
+#print axioms Kreps.DynamicChoice.logAffine_bellman_identity
+#print axioms Kreps.DynamicChoice.finiteSavingsWeight
+#print axioms Kreps.DynamicChoice.finiteSavingsConstant
+#print axioms Kreps.DynamicChoice.finiteSavingsValue
+#print axioms Kreps.DynamicChoice.finiteSavingsWeight_pos
+#print axioms Kreps.DynamicChoice.finiteSavingsValue_terminal
+#print axioms Kreps.DynamicChoice.finiteSavings_step_attained
+#print axioms Kreps.DynamicChoice.finiteSavings_step_maximum
+#print axioms Kreps.DynamicChoice.finiteSavings_choice_feasible
+#print axioms Kreps.DynamicChoice.finiteSavings_bellman
+#print axioms Kreps.DynamicChoice.example_1_backward_weights
+#print axioms Kreps.DynamicChoice.finiteSavings_terminal_maximum
+#print axioms Kreps.DynamicChoice.fourDateWealth
+#print axioms Kreps.DynamicChoice.fourDateConsumption_backward
+#print axioms Kreps.DynamicChoice.example_1_date_two_value
+#print axioms Kreps.DynamicChoice.sqrtSavings_upper_bound
+#print axioms Kreps.DynamicChoice.sqrtSavings_saving_identity
+#print axioms Kreps.DynamicChoice.sqrtSavings_attained
+#print axioms Kreps.DynamicChoice.sqrtReturnCoefficient
+#print axioms Kreps.DynamicChoice.sqrtReturnCoefficient_bounds
+#print axioms Kreps.DynamicChoice.sqrtSavings_fair_return
+#print axioms Kreps.DynamicChoice.sqrtSavingsCoefficient
+#print axioms Kreps.DynamicChoice.sqrtSavingsCoefficient_nonneg
+#print axioms Kreps.DynamicChoice.sqrtSavingsCoefficient_sq
+#print axioms Kreps.DynamicChoice.sqrtSavingsLimit
+#print axioms Kreps.DynamicChoice.sqrtSavingsCoefficient_converges
+#print axioms Kreps.DynamicChoice.sqrtSavingsFraction
+#print axioms Kreps.DynamicChoice.sqrtSavingsFraction_bounds
+#print axioms Kreps.DynamicChoice.sqrtSavingsLimit_characterization
+#print axioms Kreps.DynamicChoice.sqrtSavingsLimit_fixed
+#print axioms Kreps.DynamicChoice.sqrtSavings_fraction_identity
+#print axioms Kreps.DynamicChoice.sqrtSavings_bellman_bound
+#print axioms Kreps.DynamicChoice.sqrtSavings_bellman_attained
+#print axioms Kreps.DynamicChoice.sqrtReturnCoefficient_decimal_bounds
+#print axioms Kreps.DynamicChoice.sqrtSavingsFraction_decimal_bounds
+#print axioms Kreps.DynamicChoice.sqrtSavingsLimit_decimal_bounds
+#print axioms Kreps.DynamicChoice.sqrtSavings_finite_bellman
+#print axioms Kreps.DynamicChoice.binaryExpectation
+#print axioms Kreps.DynamicChoice.binaryExpectation_const
+#print axioms Kreps.DynamicChoice.binaryExpectation_add
+#print axioms Kreps.DynamicChoice.binaryExpectation_mul
+#print axioms Kreps.DynamicChoice.binaryExpectation_mono
+#print axioms Kreps.DynamicChoice.binaryExpectation_nonneg
+#print axioms Kreps.DynamicChoice.binaryExpectation_succ_end
+#print axioms Kreps.DynamicChoice.binaryDiscountedTruncation
+#print axioms Kreps.DynamicChoice.binaryExpectation_bellman_bound
+#print axioms Kreps.DynamicChoice.binaryDiscountedTruncation_bound
+#print axioms Kreps.DynamicChoice.binaryDiscountedTruncation_le
+#print axioms Kreps.DynamicChoice.binary_rewards_summable
+#print axioms Kreps.DynamicChoice.binary_total_reward_le
+#print axioms Kreps.DynamicChoice.savingsReturn
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.mk
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.wealth
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.consumption
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.wealth_nonneg
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.consumption_nonneg
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.consumption_le
+#print axioms Kreps.DynamicChoice.ContingentSavingsPlan.next_wealth
+#print axioms Kreps.DynamicChoice.contingentSavingsValue
+#print axioms Kreps.DynamicChoice.contingentSavings_bellman_bound
+#print axioms Kreps.DynamicChoice.contingentSavings_summable
+#print axioms Kreps.DynamicChoice.contingentSavings_value_bound
+#print axioms Kreps.DynamicChoice.fixedFractionWealth
+#print axioms Kreps.DynamicChoice.fixedFractionWealth_nonneg
+#print axioms Kreps.DynamicChoice.fixedFractionPlan
+#print axioms Kreps.DynamicChoice.sqrtSavingsGrowth
+#print axioms Kreps.DynamicChoice.fixedFractionWealth_mean
+#print axioms Kreps.DynamicChoice.fixedFractionWealth_expectation
+#print axioms Kreps.DynamicChoice.fixedFraction_reward_expectation
+#print axioms Kreps.DynamicChoice.sqrtSavingsLimit_reciprocal
+#print axioms Kreps.DynamicChoice.fixedFractionPlan_value
+#print axioms Kreps.DynamicChoice.example_2_contingent_optimal
+#print axioms Kreps.DynamicChoice.example_2_conditional_optimal
+#print axioms Kreps.DynamicChoice.example_2_initial_consumption
+#print axioms Kreps.DynamicChoice.fairHistoryTransition
+#print axioms Kreps.DynamicChoice.fairHistoryTransition_isMarkov
+#print axioms Kreps.DynamicChoice.fairHistoryPathLaw
+#print axioms Kreps.DynamicChoice.fairHistoryPathLaw_probability
+#print axioms Kreps.DynamicChoice.binaryNonnegativeExpectation
+#print axioms Kreps.DynamicChoice.binaryExpectation_ofReal
+#print axioms Kreps.DynamicChoice.fairHistoryPathLaw_coordinate
+#print axioms Kreps.DynamicChoice.savingsPathUtility
+#print axioms Kreps.DynamicChoice.savingsPathUtility_measurable
+#print axioms Kreps.DynamicChoice.savingsPathUtility_expectation
+#print axioms Kreps.DynamicChoice.example_2_path_optimal
+#print axioms Kreps.DynamicChoice.example_2_path_value
+#print axioms Kreps.DynamicChoice.example_2_conditional_path_optimal

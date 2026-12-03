@@ -12,15 +12,18 @@ optimal values and upper/lower history envelopes have uniform convergence proofs
 The new path-law construction works on arbitrary measurable coordinate spaces and proves
 the signed tower law. A6.7 and A6.8 strategy verification use date-indexed countable partial-history spaces.
 `TrajectoryOptimality` connects these results directly to the constructed path laws.
+Signed Bellman now follows from constructed contingent strategies. Finite feasible action
+sets yield a conserving strategy, optimal under upper convergence. A common measurable
+probability-one subset suffices for the one-sided bound and convergence conditions.
 The [source map](docs/source-map.md) records the additional additive representation in
 Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 313 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 286 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 445 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 418 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 461 named declarations across 33 modules.
+compilation and the transitive-axiom audit of all 640 named declarations across 48 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -59,12 +62,39 @@ The generated verification record identifies the checked source snapshot.
 | [SignedRewardOptimality](DynamicChoice/SignedRewardOptimality.lean) | 4 | Positive, negative and bounded-discounted strategy-optimality implications through the signed interface. |
 | [TrajectoryOptimality](DynamicChoice/TrajectoryOptimality.lean) | 5 | Constructed dependent-history model, perfect recall and direct verification theorems for strategy-dependent infinite trajectory laws. |
 
-The original nonnegative Bellman interface permits infinite history and strategy spaces.
-Its tower and pasting laws are explicit assumptions, with concrete witnesses in
-`OnePeriodDecision`. Signed Bellman pasting and epsilon-optimal strategy selection remain
-open. They are separate from constructing a law for a given measurable strategy.
+| [ExpectationTranslation](DynamicChoice/ExpectationTranslation.lean) | 3 | Finite translations of extended expectations under either one-sided bound. |
+| [SignedSelection](DynamicChoice/SignedSelection.lean) | 4 | Cofinal and uniform epsilon contingent selections; both signed expectation/supremum interchanges. |
+| [SignedBellman](DynamicChoice/SignedBellman.lean) | 4 | Signed Bellman from kernel pasting and optimality implies unimprovability. |
+| [TrajectoryPasting](DynamicChoice/TrajectoryPasting.lean) | 4 | Finite and infinite trajectory locality on histories extending a given prefix. |
+| [ControlledStrategies](DynamicChoice/ControlledStrategies.lean) | 7 | Primitive feasible-law strategies, constructed contingent pasting and signed Bellman. |
+| [FullProbabilityRestriction](DynamicChoice/FullProbabilityRestriction.lean) | 10 | Restriction to a common measurable probability-one domain, preserving values, pasting and verification. |
+| [FiniteActionExistence](DynamicChoice/FiniteActionExistence.lean) | 7 | Finite feasible-law maximizers assemble into conserving and upper-convergent optimal strategies. |
+| [SignedFiniteHorizon](DynamicChoice/SignedFiniteHorizon.lean) | 4 | Terminal-history utility and both signed finite-horizon converse implications. |
 
-`ConditionalPaths` constructs the latter using Mathlib's Ionescu–Tulcea theorem, with
+| [ActionStrategies](DynamicChoice/ActionStrategies.lean) | 12 | Pure actions, probability transitions, strategy reindexing and direct signed Bellman/finite-action existence. |
+| [ZeroDiscount](DynamicChoice/ZeroDiscount.lean) | 6 | Bounded counterexample to the zero-discount continuation-optimality equivalence and its positive-discount repair. |
+
+| [FiniteLogSavings](DynamicChoice/FiniteLogSavings.lean) | 21 | Literal Example 1: budget equivalence, exact global consumption optimum and backward Bellman equations with all boundary consumptions. |
+
+| [SquareRootSavings](DynamicChoice/SquareRootSavings.lean) | 18 | Exact square-root Bellman maxima, scalar value-iteration convergence and certified printed constants. |
+| [BinaryExpectations](DynamicChoice/BinaryExpectations.lean) | 11 | Finite fair-return expectation, telescoping Bellman bounds and infinite reward summability. |
+| [ContingentSavings](DynamicChoice/ContingentSavings.lean) | 12 | All feasible contingent savings plans, constructed fixed-fraction policy and exact optimal value. |
+| [BinaryPathLaw](DynamicChoice/BinaryPathLaw.lean) | 9 | Ionescu–Tulcea fair-return law, finite expectation bridge and actual infinite path-utility optimality. |
+
+The signed Bellman implementation allows unbounded utility on one side and retains infinite
+expectations. `SignedSelection` proves contingent selection separately for each direction
+of the uniform bound: increasing cofinal sequences for the lower bound and uniform
+epsilon approximation for the upper bound. `ControlledStrategies` starts with feasible
+next-observation probability laws, constructs every history-dependent plan, and proves
+the required kernel pasting from trajectory locality. No pasting hypothesis is left in
+`controlled_bellman`. Actions can be encoded in observed coordinates; the formal primitive
+action set in `ControlledStrategies` is a set of feasible next-observation laws.
+`ActionStrategies` supplies the exact primitive-action adapter: history-dependent action
+types and their probability transitions generate those law sets, and every feasible-law
+plan has a pure-action implementation. Signed Bellman and finite-action existence are
+therefore available directly for action-labelled strategies.
+
+`ConditionalPaths` constructs path laws using Mathlib's Ionescu–Tulcea theorem, with
 arbitrary measurable coordinate spaces, no finite-state assumption and no attainment
 assumption. It proves the signed tower law under either finite uniform utility bound.
 `SignedRewards` separately proves A6.11 and identifies infinite additive utility with the
@@ -77,13 +107,36 @@ Each date has its own countable partial-history type. `trajectoryProblem` suppli
 support and composition laws from Ionescu–Tulcea, and proves perfect recall. Consequently
 `constructed_conserving_optimal` and `constructed_unimprovable_optimal` apply directly to
 given measurable strategy transitions. Countable coordinate spaces suffice; complete
-infinite trajectories may be uncountable. Finite-action existence and optimality implying
-unimprovability still require the pending signed Bellman/pasting development.
+infinite trajectories may be uncountable. `signed_optimal_unimprovable` supplies the other
+necessary condition. `SignedFiniteHorizon` proves both signed finite-horizon converses.
+`controlled_exists_optimal_upper` proves optimal existence from finite nonempty feasible
+law sets and upper convergence. `FullProbabilityRestriction` transports the signed
+Bellman and verification theorems to a common measurable probability-one subset, and
+`controlled_exists_optimal_on_full_set` supplies the corresponding existence result.
 
 The bounded-discounted optimal-value estimate is `δ^N M / (1 - δ)` and the envelope
 estimate is `2 M δ^N / (1 - δ)`. The real/extended bridge identifies their utilities and
 expectations with the signed definitions. `proposition_A6_8a`, `proposition_A6_8b` and
 `proposition_A6_8c` connect all three reward conditions to the new verification interface.
+
+`FiniteLogSavings` completes the four-period consumption example with wealth 1000,
+interest 5% and utility discount 0.9. Sequential solvency is equivalent to the printed
+present-value budget. The exact plan is `1000000 / 3439 × (189 / 200)^t`.
+The backward value functions and Bellman maxima are proved for every finite remaining
+horizon; the plan matches the four prescribed fractions at its actual account balances.
+Zero consumption and zero wealth retain negative-infinite logarithmic utility.
+
+The infinite square-root example is also complete. Its exact consumption share is
+`1 - k²`, where `k = (9 / 20) × (√(21 / 20) + √(28 / 25))`, and its value is
+`√wealth / √(1 - k²)`. Rational inequalities certify the printed 12.137869% share and
+2.87030984 value coefficient. The optimal plan is compared against every feasible
+contingent return-history plan. The fair-return infinite path law is constructed, and
+the sum of finite expected rewards is proved equal to its actual expected path utility.
+
+The source allows zero discount but later identifies original optimality with continuation
+optimality. `zero_discount_optimality_counterexample` shows why this identification needs
+positive discount after date zero. This does not affect the zero-discount geometric
+convergence results. See the [endpoint correction](docs/corrections.md).
 
 ## Build and verification
 

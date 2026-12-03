@@ -45,11 +45,11 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 | Source | Status | Formalization or remaining obligation |
 | --- | --- | --- |
-| 14.1(a), p. 355 | Open | Strictly convex boundary-efficient examples and mixed interior/boundary case. |
+| 14.1(a), p. 355 | Proved | `problem_14_1a_boundary` constructs continuous, strictly increasing, strictly concave utilities on the full orthant, proves the southeast corner efficient, and excludes every no-waste division off the south/east edges by an explicit feasible Pareto-improving swap. `problem_14_1a_mixed` answers the second question affirmatively with a different explicit exponential economy: its southeast corner and the fully interior division `(log 2 / 3, log 2 / 3)` are both efficient. Global supporting inequalities prove efficiency; tangency is not assumed sufficient. `strictConcave_strictPreferenceMix` verifies the exact strict quasi-concavity inequality. |
 | 14.1(b), p. 355 | Proved | `specialGoodsEconomy` uses the full orthant, indexed-good utilities and the literal `(10,10)` endowments. `specialGoods_box` and `specialGoods_box_utilities` characterize the twenty-by-twenty box and vertical/horizontal indifference lines. `specialGoods_efficient_iff` and `problem_14_1b_core` prove the southeast corner is the entire efficient set and core, including disposal. `problem_14_1b_equilibrium` proves all equilibria have that allocation and exactly equal strictly positive prices. Coalition blocking uses the same weak-gain/one-strict-gain convention as Chapter 15. |
 | 14.2, p. 355 | Proved on the explicit logarithm domain | `aliceBobEconomy` uses the exact weights `(0.4,0.6)` and `(0.5,0.5)`, endowments `(10,10)` and `(5,10)`, and strictly positive consumption where ordinary logarithms are defined. `logShareBundle_unique` derives demands from global optimality. `problem_14_2` proves the complete equilibrium set: prices `t(18,17)` for `t>0`, Alice's allocation `(70/9,210/17)` and Bob's `(65/9,130/17)`. This is the same positive-domain convention used in Chapter 3; no artificial value of `log 0` enters a consumer menu. |
-| 14.3 | Open | Three-good linear production economy, including reversed ownership. |
-| 14.4 | Open | The changed endowments in the preceding production economy. |
+| 14.3, pp. 355–356 | Proved | `problem_14_3` characterizes all equilibria of the literal three-good, two-firm economy: prices `t(4,3,12)`, `t>0`; allocations Alice `(6,12,0)`, Bob `(15/2,10,0)`; production plans `(27/2,0,-9/2)` and `(0,22,-11/2)`. Firm ownership is arbitrary, so original and reversed ownership are both included. `twoOutputUtility_log_order` gives the exact positive-domain logarithmic bridge for the continuous full-orthant representation; positivity of equilibrium output consumption is derived. |
+| 14.4, p. 356 | Proved | `problem_14_4` characterizes every equilibrium after both endowments become `(5,5,5)`: the same positive price ray, allocations `(19/2,19,0)` and `(95/8,95/6,0)`, and production plans `(91/8,0,-91/24)` and `(0,149/6,-149/24)`. The primitive family theorem derives activity, unit-cost equalities, unique consumer choices and exact clearing, and proves existence. `linearExample_ownership_invariant` covers all ownership assignments without assuming zero profits. |
 | 14.5 | Open | Literal nonlinear technologies and complete equilibrium calculation. |
 | 14.6 | Proved | `problem_14_6` proves nonemptiness, convexity and closed graph of the pasted correspondence; the result is used in 14.8. |
 | 14.7 | Proved obstruction | `lossActionEconomy_hyp`, `lossAction_original_budget_nonempty`, `problem_14_7_current_profit_budget_empty`; the explicit economy satisfies all 14.9 hypotheses, but the feasible current firm action of minus two makes current-profit wealth minus one and the consumer's constraint empty. Maximized-profit wealth is one. Thus the modified game's constraints need not satisfy 14.8 away from equilibrium; this does not assert absence of equilibrium. |
@@ -79,7 +79,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 ## Verification boundary
 
-The manifest lists all 34 Lean modules; the root imports every one. The verifier and
+The manifest lists all 44 Lean modules; the root imports every one. The verifier and
 its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
 `fixed-point-provenance.json`; all declarations and proof terms are identical after
 namespace normalization and removal of imports/comments, with focused imports replacing

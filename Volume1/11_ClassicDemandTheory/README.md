@@ -5,18 +5,19 @@ Appendix 7, p. 534. This is an independent Lean/Mathlib `v4.34.0` project.
 [Return to the library index](../../README.md).
 
 **This is a partial checkpoint.** The current proofs establish numbered results
-11.1–11.9 and 11.12–11.13, the local Slutsky equation, Problems 11.4–11.5 and 11.7,
+11.1–11.10 and 11.12–11.13, the local Slutsky equation, Problems 11.3–11.7,
 and Appendix A7.1. They include the primitive boundary-safe indirect-utility envelope,
 attained candidate recovery, the exact Jackson condition, and demand-system GARP,
 WARP and SARP arguments. The [source map](docs/source-map.md) retains the outstanding
-bordered-Hessian, integrability, literal-example and exercise obligations. Copied
+integrability, literal-example and exercise obligations. The smooth-demand theorem
+uses the exact bordered Hessian and derives actual demand continuity and multipliers. Copied
 results from other books are prerequisites, not additional completed Kreps results.
 
-The manifest contains **750 theorems in 70 modules**,
+The manifest contains **787 theorems in 73 modules**,
 including **644 theorems in 53 attributed whole-module copies**
 and five selected existing envelope proofs in `NonconvexEnvelope`.
 All 14 verifier tests, the complete build, fresh source elaboration and the
-**1016 declaration axiom audits passed**. The
+**1059 declaration axiom audits passed**. The
 [verification record](verification/verification.json) records the checked source hashes.
 See [conventions and qualifications](docs/corrections.md).
 
@@ -87,13 +88,14 @@ See [conventions and qualifications](docs/corrections.md).
 | [IndirectEnvelopeSupport](ClassicDemandTheory/IndirectEnvelopeSupport.lean) | 4 | Generic strict-derivative envelope from two feasible repairs and continuous optimizers |
 | [IndirectEnvelopeWithin](ClassicDemandTheory/IndirectEnvelopeWithin.lean) | 4 | Relative C¹ remainder and envelope on a convex closed consumption domain |
 | [IndirectBudgetRepairs](ClassicDemandTheory/IndirectBudgetRepairs.lean) | 6 | Proposition 11.1: primitive C¹ utility envelope through two coordinate budget repairs |
-| [IndirectEnvelope](ClassicDemandTheory/IndirectEnvelope.lean) | 6 | Consumed-good partial derivatives, primitive differentiability, multiplier11.2 and Roy11.3 |
+| [IndirectEnvelope](ClassicDemandTheory/IndirectEnvelope.lean) | 6 | Consumed-good partial derivatives, primitive differentiability, multiplier 11.2 and Roy 11.3 |
 | [LiteralDemand](ClassicDemandTheory/LiteralDemand.lean) | 10 | Problem 11.7: exact two-good demand, two rationalizations and nonidentification |
 | [Slutsky](ClassicDemandTheory/Slutsky.lean) | 5 | Proposition 11.12 and compensated substitute/complement symmetry |
 | [RevealedPreference/Basic](ClassicDemandTheory/RevealedPreference/Basic.lean) | 6 | Attributed prerequisite; original source recorded in third-party notices |
 | [RevealedPreference/RevealedChains](ClassicDemandTheory/RevealedPreference/RevealedChains.lean) | 11 | Attributed prerequisite; original source recorded in third-party notices |
 | [RevealedDemand](ClassicDemandTheory/RevealedDemand.lean) | 11 | Corollary 11.13, demand WARP/SARP, homogeneity and compensated Slutsky negativity |
 | [SatiationExample](ClassicDemandTheory/SatiationExample.lean) | 5 | Strictly convex satiated preference satisfies SARP while violating Walras’ law |
+| [SmoothDemand](ClassicDemandTheory/SmoothDemand.lean) | 25 | Proposition 11.10: fixed active goods, bordered Hessian and actual C¹ demand |
 
 ## Verification
 

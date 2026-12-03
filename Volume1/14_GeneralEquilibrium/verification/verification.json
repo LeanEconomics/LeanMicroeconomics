@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:29:40.128659+00:00",
-  "theorems": 266,
+  "checked_at_utc": "2026-12-03T16:33:10.776170+00:00",
+  "theorems": 359,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -35,9 +35,19 @@
     "GeneralEquilibrium/ExchangeWelfare.lean": 1,
     "GeneralEquilibrium/SpecialGoodsExchange.lean": 14,
     "GeneralEquilibrium/LogExchangeDemand.lean": 12,
-    "GeneralEquilibrium/AliceBobExchange.lean": 10
+    "GeneralEquilibrium/AliceBobExchange.lean": 10,
+    "GeneralEquilibrium/ExponentialUtility.lean": 7,
+    "GeneralEquilibrium/UnitEdgeworthBox.lean": 5,
+    "GeneralEquilibrium/BoundaryEfficientExchange.lean": 8,
+    "GeneralEquilibrium/MixedEfficientExchange.lean": 15,
+    "GeneralEquilibrium/TwoOutputUtility.lean": 12,
+    "GeneralEquilibrium/TwoOutputDemand.lean": 7,
+    "GeneralEquilibrium/TwoFirmEconomy.lean": 9,
+    "GeneralEquilibrium/LinearProductionPrimitives.lean": 13,
+    "GeneralEquilibrium/LinearProductionCharacterization.lean": 6,
+    "GeneralEquilibrium/LinearProductionEquilibrium.lean": 11
   },
-  "audited_declarations": 402,
+  "audited_declarations": 514,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -2048,6 +2058,566 @@
       "name": "Kreps.GeneralEquilibrium.problem_14_2",
       "kind": "theorem",
       "module": "GeneralEquilibrium/AliceBobExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.negativeExp_support",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility_support",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility_strictConcave",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility_monotone",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoExpUtility_strictMono",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictConcave_strictPreferenceMix",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ExponentialUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBoxEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBoxAllocation",
+      "kind": "def",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBox_feasible_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBoxAllocation_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBox_efficiency_of_welfare",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBox_efficiency_of_common_support",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.unitBox_corner_of_support",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/UnitEdgeworthBox.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnlyUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_strictConcave",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_strictMono",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_corner_efficient",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryExp_swap_gain",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_improvement",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryOnly_efficient_boundary",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.problem_14_1a_boundary",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedCurvature",
+      "kind": "def",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedCurvature_properties",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBoxUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBox_strictConcave",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBox_strictMono",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBox_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedGradientA",
+      "kind": "def",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedGradientB",
+      "kind": "def",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixed_support_A",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixed_support_B",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.exp_one_gt_nine_quarters",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixed_corner_gradient_A",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixed_corner_gradient_B",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBox_corner_efficient",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedInteriorCoordinate",
+      "kind": "def",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedInterior_properties",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedInterior_gradient_A",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedInterior_gradient_B",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.mixedBox_interior_efficient",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.problem_14_1a_mixed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/MixedEfficientExchange.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility",
+      "kind": "def",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_nonneg",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_pos",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_zero_first",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_zero_second",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_positive_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_log",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_log_order",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_monotone",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_raise_first",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_raise_second",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputUtility_insatiable",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputUtility.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutput_affordable_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutput_optimizer_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputDemand",
+      "kind": "def",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputDemand_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputDemand_budget",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutput_budget_project",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputDemand_optimal",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoOutputDemand_unique",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoOutputDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionUtilityWeight",
+      "kind": "def",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.productionUtilityWeight_bounds",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirmEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ProductiveInputFor",
+      "kind": "def",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_prices_nonnegative",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_prices_nonzero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_input_price_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_wealth_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_outputs_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_output_prices_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_prices_positive",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.twoFirm_equilibrium_demand",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/TwoFirmEconomy.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleTechnology",
+      "kind": "def",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_closed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_constantReturns",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_productive_first",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_productive_second",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleEndowment",
+      "kind": "def",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleEndowment_nonnegative",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_prices",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_profits",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_wealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_unit_costs",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_consumer_demand",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.exact_clearing_of_exhaustion",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_exact_clearing",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionPrimitives.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleAllocation",
+      "kind": "def",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleProduction",
+      "kind": "def",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_expenditures",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_firms_active",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_price_equalities",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_price_ray",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_allocation_unique",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_production_unique",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionCharacterization.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleProduction_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleProduction_profit",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExampleProduction_optimal",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_representative_wealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_representative_demand",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_representative_clearing",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_representative_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_equilibrium_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearExample_ownership_invariant",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.problem_14_3",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.problem_14_4",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/LinearProductionEquilibrium.lean"
     }
   ],
   "full_build": "passed",
@@ -4050,6 +4620,566 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.negativeExp_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoExpUtility_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictConcave_strictPreferenceMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBoxEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBoxAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBox_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBoxAllocation_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBox_efficiency_of_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBox_efficiency_of_common_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.unitBox_corner_of_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnlyUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_corner_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryExp_swap_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryOnly_efficient_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.problem_14_1a_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedCurvature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedCurvature_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBoxUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBox_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBox_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBox_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedGradientA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedGradientB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixed_support_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixed_support_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.exp_one_gt_nine_quarters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixed_corner_gradient_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixed_corner_gradient_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBox_corner_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedInteriorCoordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedInterior_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedInterior_gradient_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedInterior_gradient_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.mixedBox_interior_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.problem_14_1a_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_zero_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_zero_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_positive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_log_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_raise_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_raise_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputUtility_insatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutput_affordable_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutput_optimizer_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputDemand_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputDemand_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutput_budget_project": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputDemand_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoOutputDemand_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionUtilityWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.productionUtilityWeight_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirmEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ProductiveInputFor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_prices_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_prices_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_input_price_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_wealth_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_outputs_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_output_prices_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_prices_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.twoFirm_equilibrium_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_constantReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_productive_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_productive_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleEndowment_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_profits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_unit_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_consumer_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.exact_clearing_of_exhaustion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_exact_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_expenditures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_firms_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_price_equalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_price_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_allocation_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_production_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleProduction_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleProduction_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExampleProduction_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_representative_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_representative_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_representative_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_representative_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearExample_ownership_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.problem_14_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.problem_14_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -4087,16 +5217,26 @@
     "GeneralEquilibrium/SpecialGoodsExchange.lean": "dac2bee80f54a9bffe65fab2ab3473341d41ba6131aa1fc694a15df48a2489b9",
     "GeneralEquilibrium/LogExchangeDemand.lean": "a85e68d33236bb09918b1e1738380694d9abc855343a605f9241325ad2bbcc4c",
     "GeneralEquilibrium/AliceBobExchange.lean": "193311cc2cd5de18cced4a08429f87a447fc723f10af8ee679fe459d74176509",
-    "GeneralEquilibrium.lean": "9a353ac0bb92c2e54a29cf0cf9742a9360e3126706e928d900a6c35565c0b074",
+    "GeneralEquilibrium/ExponentialUtility.lean": "5b38e433b704922ebb49646ce32ac29d9c2ec88ccd12fbab814c3e2fe0c99b57",
+    "GeneralEquilibrium/UnitEdgeworthBox.lean": "04a853f37b849072da4bd58a2b8bd6ab87ed21d8a90182e352499e90b142e210",
+    "GeneralEquilibrium/BoundaryEfficientExchange.lean": "ef933cd5532dc90c0030111f54f38c27f48d4c7322e93a652d3db6f36c1085ae",
+    "GeneralEquilibrium/MixedEfficientExchange.lean": "83cdeddab49f90d0d83321922cd4b8e8e48c155ab7e826e727eed397c0c356bd",
+    "GeneralEquilibrium/TwoOutputUtility.lean": "d140f5e10cc08d168ce785d1875607536f72270f8fe13e0a420f45531795c57e",
+    "GeneralEquilibrium/TwoOutputDemand.lean": "e847aaad101ee65734dd71bfb06b84881cd6c41fd39c3914b1f792b7ce9592c1",
+    "GeneralEquilibrium/TwoFirmEconomy.lean": "7887d82e3fb2160aa62fc88f9826e59c4f0397b96a4b3b1637eac7ba757b66ad",
+    "GeneralEquilibrium/LinearProductionPrimitives.lean": "95b028108ca8cdf8cc2e1d8753a8ba88a843e536cd67443120cc64c7045945a5",
+    "GeneralEquilibrium/LinearProductionCharacterization.lean": "970705c0ad52c7047559812027c99b8e788912e52dd6d38d134d9f468890f4e9",
+    "GeneralEquilibrium/LinearProductionEquilibrium.lean": "ee208fe3ce4f9fd75e5054ff3c6504076f7353efdddd14b75ca582fc0e5f05cd",
+    "GeneralEquilibrium.lean": "48558f655ca05ec1d0b05a0761edde192d4a4c9d998d3549b3566f9b57f77c55",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "9576daadeacd98f7efb68b33550b6d076512391e7e6cbe36d5a0950ced6c9bf6",
+    "proof-manifest.json": "55e45f7b0a0f0e0aead2a5904bf831a1f36c82c5d94d3330af71ac1b5de562a6",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "c8f996c25741924bbb5ac3c0119fcacde36bb5508d4f55c645e4b17c35ee867f",
+  "fresh_audit_sha256": "61858c3402b0936719642ac88ef4e1b83676d90204786d7d0959a267a34cb1af",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.6\u201314.10, unnormalized and normalized counterexamples to 14.14, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. Chapter 14 realization result 14.13 and several economic examples/problems remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.1\u201314.4 and 14.6\u201314.10, unnormalized and normalized counterexamples to 14.14, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers. Appendix 8 inventory complete: interval, Brouwer, Kakutani in both implication directions, literal disk ray construction, homeomorphic transport with nonemptiness explicit, Banach, compact-valued Nadler, Tarski, literal rational pi/4 step map, missing supremum, strictly increasing modification and Zhou. Chapter 14 realization result 14.13 and several economic examples/problems remain open; see docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }

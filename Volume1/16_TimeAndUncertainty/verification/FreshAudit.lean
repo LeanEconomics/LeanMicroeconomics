@@ -7,6 +7,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Data.Setoid.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.MetricSpace.Basic
 set_option autoImplicit false
 
 /-
@@ -3947,6 +3950,1666 @@ theorem proposition_16_13 (T : EventTree N) (A : Securities N S)
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed whole-file copy of Volume1/14_GeneralEquilibrium/GeneralEquilibrium/Basic.lean
+at repository commit `e95204fd561029e4aaabf3cdb3360ef1af226b77`.
+
+# Economies and Walrasian equilibrium
+
+Kreps I, Definitions 14.2–14.3 and Proposition 14.4, pp. 329–334.
+Prices are unrestricted real vectors. Market clearing and social feasibility permit disposal.
+Consumption spaces are arbitrary sets; the orthant assumption is explicit where needed.
+-/
+
+namespace Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- The primitives of a finite private-ownership economy, pp. 329–330. -/
+structure Economy (H F : Type*) [Fintype H] [Fintype F] (k : ℕ) where
+  /-- Consumption spaces. -/
+  consumption : H → Set (Fin k → ℝ)
+  /-- Utility functions, restricted to the consumption spaces. -/
+  utility : H → (Fin k → ℝ) → ℝ
+  /-- Consumers' commodity endowments. -/
+  endowment : H → Fin k → ℝ
+  /-- Each consumer owns a bundle in her consumption space. -/
+  endowment_mem : ∀ h, endowment h ∈ consumption h
+  /-- Firms' production possibility sets. -/
+  production : F → Set (Fin k → ℝ)
+  /-- A firm has some available production plan. -/
+  production_nonempty : ∀ f, (production f).Nonempty
+  /-- Consumer ownership shares of firms. -/
+  share : H → F → ℝ
+  /-- Shares are nonnegative. -/
+  share_nonneg : ∀ h f, 0 ≤ share h f
+  /-- Consumers jointly own each entire firm. -/
+  share_sum : ∀ f, ∑ h, share h f = 1
+
+/-- Endogenous wealth from endowment and distributed profits, p. 331. -/
+noncomputable def wealth (E : Economy H F k) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : ℝ :=
+  p ⬝ᵥ E.endowment h + ∑ f, E.share h f * (p ⬝ᵥ z f)
+
+variable (E : Economy H F k) (p : Fin k → ℝ)
+  (x : H → Fin k → ℝ) (z : F → Fin k → ℝ)
+
+/-- Definition 14.2: consumer optimality, firm optimality, and market clearing with disposal. -/
+structure WalrasianEquilibrium : Prop where
+  /-- Consumption feasibility. -/
+  consumption_mem : ∀ h, x h ∈ E.consumption h
+  /-- Endogenous budget constraints. -/
+  budget : ∀ h, p ⬝ᵥ x h ≤ wealth E p z h
+  /-- Consumers maximize utility subject to their budgets. -/
+  consumer_optimal : ∀ h y, y ∈ E.consumption h →
+    p ⬝ᵥ y ≤ wealth E p z h → E.utility h y ≤ E.utility h (x h)
+  /-- Production feasibility. -/
+  production_mem : ∀ f, z f ∈ E.production f
+  /-- Firms maximize profit at the same prices. -/
+  firm_optimal : ∀ f y, y ∈ E.production f → p ⬝ᵥ y ≤ p ⬝ᵥ z f
+  /-- Free disposal of aggregate excess supply. -/
+  clearing : ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Definition 14.3: an allocation is socially feasible if some production plans support it. -/
+def SociallyFeasible (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  (∀ h, x h ∈ E.consumption h) ∧ ∃ z : F → Fin k → ℝ,
+    (∀ f, z f ∈ E.production f) ∧
+      ∀ i, ∑ h, x h i ≤ (∑ h, E.endowment h i) + ∑ f, z f i
+
+/-- Every equilibrium allocation is socially feasible. -/
+theorem WalrasianEquilibrium.sociallyFeasible {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) : SociallyFeasible E x :=
+  ⟨he.consumption_mem, z, he.production_mem, he.clearing⟩
+
+/-- Endogenous wealth scales linearly with prices. -/
+theorem wealth_scale (E : Economy H F k) (a : ℝ) (p : Fin k → ℝ)
+    (z : F → Fin k → ℝ) (h : H) : wealth E (a • p) z h = a * wealth E p z h := by
+  simp only [wealth, smul_dotProduct, smul_eq_mul, mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro f _
+  ring
+
+/-- Proposition 14.4(a): multiplying equilibrium prices by a positive scalar preserves it. -/
+theorem proposition_14_4a {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {a : ℝ} (ha : 0 < a) :
+    WalrasianEquilibrium E (a • p) x z := by
+  refine ⟨he.consumption_mem, ?_, ?_, he.production_mem, ?_, he.clearing⟩
+  · intro h
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale] using
+      mul_le_mul_of_nonneg_left (he.budget h) ha.le
+  · intro h y hy hb
+    apply he.consumer_optimal h y hy
+    simpa only [smul_dotProduct, smul_eq_mul, wealth_scale, mul_le_mul_iff_right₀ ha] using hb
+  · intro f y hy
+    simpa only [smul_dotProduct, smul_eq_mul] using
+      mul_le_mul_of_nonneg_left (he.firm_optimal f y hy) ha.le
+
+/-- Local insatiability on a consumption space, with the ambient metric. -/
+def LocallyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∀ ε > 0, ∃ y ∈ X, dist y x < ε ∧ u x < u y
+
+/-- Global insatiability on a consumption space. -/
+def GloballyInsatiableOn (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∃ y ∈ X, u x < u y
+
+/-- Local insatiability implies global insatiability. -/
+theorem LocallyInsatiableOn.globally {X : Set (Fin k → ℝ)} {u}
+    (hu : LocallyInsatiableOn X u) : GloballyInsatiableOn X u := by
+  intro x hx
+  obtain ⟨y, hy, _, hbetter⟩ := hu x hx 1 zero_lt_one
+  exact ⟨y, hy, hbetter⟩
+
+/-- Proposition 14.4(b): a locally insatiable consumer exhausts endogenous wealth.
+The neighborhood argument of Proposition 3.1(d) works for arbitrary real prices. -/
+theorem proposition_14_4b {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    p ⬝ᵥ x h = wealth E p z h := by
+  apply le_antisymm (he.budget h)
+  by_contra hn
+  have hslack : p ⬝ᵥ x h < wealth E p z h := lt_of_not_ge hn
+  have hc : Continuous (fun y : Fin k → ℝ => p ⬝ᵥ y) := by fun_prop
+  have hopen : IsOpen {y : Fin k → ℝ | p ⬝ᵥ y < wealth E p z h} :=
+    isOpen_lt hc continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hopen (x h) hslack
+  obtain ⟨y, hy, hd, hu'⟩ := hu (x h) (he.consumption_mem h) ε hε
+  exact (not_lt_of_ge (he.consumer_optimal h y hy (hb hd).le)) hu'
+
+/-- Proposition 14.4(c): global insatiability excludes the zero price vector. -/
+theorem proposition_14_4c {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : GloballyInsatiableOn (E.consumption h) (E.utility h)) : p ≠ 0 := by
+  intro hp
+  obtain ⟨y, hy, hbetter⟩ := hu (x h) (he.consumption_mem h)
+  have hb : p ⬝ᵥ y ≤ wealth E p z h := by simp [hp, wealth]
+  exact (not_lt_of_ge (he.consumer_optimal h y hy hb)) hbetter
+
+/-- Profit maximizers earn nonnegative profits when doing nothing is feasible. -/
+theorem equilibrium_profit_nonneg {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} (h0 : 0 ∈ E.production f) :
+    0 ≤ p ⬝ᵥ z f := by simpa using he.firm_optimal f 0 h0
+
+/-- Nonnegative profits make a consumer's initial endowment affordable, p. 331. -/
+theorem endowment_affordable {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (h0 : ∀ f, 0 ∈ E.production f) (h : H) :
+    p ⬝ᵥ E.endowment h ≤ wealth E p z h := by
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun f _ =>
+    mul_nonneg (E.share_nonneg h f) (equilibrium_profit_nonneg he (h0 f)))
+
+/-- Aggregate wealth is aggregate endowment value plus aggregate profit. -/
+theorem aggregate_wealth (E : Economy H F k) (p : Fin k → ℝ) (z : F → Fin k → ℝ) :
+    ∑ h, wealth E p z h = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  simp only [wealth, Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro f _
+  rw [← Finset.sum_mul, E.share_sum, one_mul]
+
+/-- Proposition 14.4(e), aggregate Walras' law. -/
+theorem proposition_14_4e_walras {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    (∑ h, p ⬝ᵥ x h) = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f := by
+  calc (∑ h, p ⬝ᵥ x h) = ∑ h, wealth E p z h :=
+      Finset.sum_congr rfl fun h _ => proposition_14_4b he (hu h)
+    _ = _ := aggregate_wealth E p z
+
+end Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Attributed whole-file copy of Volume1/14_GeneralEquilibrium/GeneralEquilibrium/PriceProperties.lean
+at repository commit `e95204fd561029e4aaabf3cdb3360ef1af226b77`.
+
+# Equilibrium prices
+
+Kreps I, Proposition 14.4(d–e) and Proposition 14.5, pp. 333–335.
+The statements isolate the one-commodity conditions used in the printed proofs.
+-/
+
+namespace Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Aggregate excess supply of a commodity. -/
+noncomputable def excessSupply (E : Economy H F k) (x : H → Fin k → ℝ)
+    (z : F → Fin k → ℝ) (i : Fin k) : ℝ :=
+  (∑ h, E.endowment h i) + (∑ f, z f i) - ∑ h, x h i
+
+/-- Market clearing means nonnegative aggregate excess supply. -/
+theorem excessSupply_nonneg {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (i : Fin k) : 0 ≤ excessSupply E x z i :=
+  sub_nonneg.mpr (he.clearing i)
+
+/-- The value of aggregate excess supply, expanding the finite sums. -/
+theorem value_excessSupply (E : Economy H F k) (p : Fin k → ℝ)
+    (x : H → Fin k → ℝ) (z : F → Fin k → ℝ) :
+    p ⬝ᵥ excessSupply E x z =
+      (∑ h, p ⬝ᵥ E.endowment h) + (∑ f, p ⬝ᵥ z f) - ∑ h, p ⬝ᵥ x h := by
+  simp only [dotProduct, excessSupply, mul_sub, mul_add, Finset.mul_sum,
+    Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [Finset.sum_comm, Finset.sum_comm (f := fun i f => p i * z f i),
+    Finset.sum_comm (f := fun i h => p i * x h i)]
+
+/-- Each component's price times excess supply is zero under aggregate Walras' law. -/
+theorem equilibrium_complementarity {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 ≤ p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (i : Fin k) :
+    p i * excessSupply E x z i = 0 := by
+  have hw : p ⬝ᵥ excessSupply E x z = 0 := by
+    rw [value_excessSupply, proposition_14_4e_walras he hu, sub_self]
+  have hnon : ∀ j ∈ Finset.univ, 0 ≤ p j * excessSupply E x z j :=
+    fun j _ => mul_nonneg (hp j) (excessSupply_nonneg he j)
+  exact (Finset.sum_eq_zero_iff_of_nonneg hnon).mp hw i (Finset.mem_univ i)
+
+/-- Proposition 14.4(e): a good in strict excess supply has zero price. -/
+theorem proposition_14_4e_free_good {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 ≤ p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) {i : Fin k}
+    (hs : 0 < excessSupply E x z i) : p i = 0 :=
+  (mul_eq_zero.mp (equilibrium_complementarity he hp hu i)).resolve_right hs.ne'
+
+/-- Strictly positive prices imply exact clearing under local insatiability. -/
+theorem positive_prices_exact_clearing {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 < p i)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) (i : Fin k) :
+    (∑ h, x h i) = (∑ h, E.endowment h i) + ∑ f, z f i := by
+  have hcomp := equilibrium_complementarity he (fun j => (hp j).le) hu i
+  have hz := (mul_eq_zero.mp hcomp).resolve_left (hp i).ne'
+  exact (sub_eq_zero.mp hz).symm
+
+/-- A firm can freely dispose of a particular commodity. -/
+def FreeDisposalGood (Z : Set (Fin k → ℝ)) (i : Fin k) : Prop :=
+  ∀ y ∈ Z, ∀ t : ℝ, 0 ≤ t → y - t • Pi.single i 1 ∈ Z
+
+/-- Proposition 14.4(d), firm case: free disposal of a good excludes a negative price. -/
+theorem proposition_14_4d_firm {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} {i : Fin k}
+    (hfd : FreeDisposalGood (E.production f) i) : 0 ≤ p i := by
+  have h := he.firm_optimal f (z f - Pi.single i 1)
+    (by simpa using hfd (z f) (he.production_mem f) 1 zero_le_one)
+  simp only [dotProduct_sub, dotProduct_single, mul_one] at h
+  linarith
+
+/-- Proposition 14.4(d), consumer case: nondecreasing globally insatiable utility on the
+nonnegative orthant excludes negative prices. -/
+theorem proposition_14_4d_consumer {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hX : E.consumption h = Set.Ici 0)
+    (hu : GloballyInsatiableOn (E.consumption h) (E.utility h))
+    (hmono : MonotoneOn (E.utility h) (E.consumption h)) (i : Fin k) : 0 ≤ p i := by
+  classical
+  by_contra hn
+  have hpi : p i < 0 := lt_of_not_ge hn
+  obtain ⟨y, hy, hbetter⟩ := hu (x h) (he.consumption_mem h)
+  let t : ℝ := (|p ⬝ᵥ y - wealth E p z h| + 1) / (-p i)
+  have ht : 0 ≤ t := div_nonneg (by positivity) (neg_nonneg.mpr hpi.le)
+  have hnew : y + t • Pi.single i 1 ∈ E.consumption h := by
+    rw [hX] at hy ⊢
+    intro j
+    change 0 ≤ y j + t * (Pi.single i (1 : ℝ) : Fin k → ℝ) j
+    exact add_nonneg (hy j) (mul_nonneg ht (by by_cases hji : j = i <;> simp [hji]))
+  have hle : y ≤ y + t • Pi.single i 1 := by
+    intro j
+    change y j ≤ y j + t * (Pi.single i (1 : ℝ) : Fin k → ℝ) j
+    exact le_add_of_nonneg_right (mul_nonneg ht (by by_cases hji : j = i <;> simp [hji]))
+  have htp : t * p i = -(|p ⬝ᵥ y - wealth E p z h| + 1) := by
+    dsimp [t]
+    field_simp [hpi.ne]
+  have hb : p ⬝ᵥ (y + t • Pi.single i 1) ≤ wealth E p z h := by
+    rw [dotProduct_add, dotProduct_smul, dotProduct_single]
+    simp only [smul_eq_mul, mul_one, htp]
+    linarith [le_abs_self (p ⬝ᵥ y - wealth E p z h)]
+  have hopt := he.consumer_optimal h _ hnew hb
+  exact not_lt_of_ge hopt (hbetter.trans_le (hmono hy hnew hle))
+
+/-- Strict desirability of a good: increasing it alone strictly increases utility. -/
+def StrictlyDesirableGood (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ)
+    (i : Fin k) : Prop :=
+  ∀ y ∈ X, ∀ t : ℝ, 0 < t → y + t • Pi.single i 1 ∈ X ∧ u y < u (y + t • Pi.single i 1)
+
+/-- Proposition 14.5, part 1: a strictly desirable commodity has strictly positive price. -/
+theorem proposition_14_5_part1 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H} {i : Fin k}
+    (hi : StrictlyDesirableGood (E.consumption h) (E.utility h) i) : 0 < p i := by
+  by_contra hn
+  have hn' : p i ≤ 0 := le_of_not_gt hn
+  obtain ⟨hy, hbetter⟩ := hi (x h) (he.consumption_mem h) 1 zero_lt_one
+  have hb : p ⬝ᵥ (x h + (1 : ℝ) • Pi.single i 1) ≤ wealth E p z h := by
+    simp only [one_smul, dotProduct_add, dotProduct_single, mul_one]
+    linarith [he.budget h]
+  exact (not_lt_of_ge (he.consumer_optimal h _ hy hb)) hbetter
+
+/-- Proposition 14.5, part 2: an incremental input to a positively priced output also has
+positive price. The hypothesis is required at every feasible production plan as in the book. -/
+theorem proposition_14_5_part2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {f : F} {i j : Fin k} (hij : i ≠ j)
+    (hi : 0 < p i)
+    (htech : ∀ y ∈ E.production f, ∃ y' ∈ E.production f,
+      0 < y' i - y i ∧ y' j - y j < 0 ∧ ∀ l, l ≠ i → l ≠ j → y' l = y l) :
+    0 < p j := by
+  classical
+  by_contra hn
+  have hj : p j ≤ 0 := le_of_not_gt hn
+  obtain ⟨y, hy, hdi, hdj, hrest⟩ := htech (z f) (he.production_mem f)
+  have hvec : y - z f = (y i - z f i) • Pi.single i 1 +
+      (y j - z f j) • Pi.single j 1 := by
+    ext l
+    by_cases hli : l = i
+    · subst l; simp [hij]
+    by_cases hlj : l = j
+    · subst l; simp [hij.symm]
+    simp [hli, hlj, hrest l hli hlj]
+  have hval : p ⬝ᵥ y - p ⬝ᵥ z f =
+      (y i - z f i) * p i + (y j - z f j) * p j := by
+    rw [← dotProduct_sub, hvec, dotProduct_add]
+    simp only [dotProduct_smul, smul_eq_mul, dotProduct_single, mul_one]
+  have hfirst : 0 < (y i - z f i) * p i := mul_pos hdi hi
+  have hsecond : 0 ≤ (y j - z f j) * p j := mul_nonneg_of_nonpos_of_nonpos hdj.le hj
+  linarith [he.firm_optimal f y hy]
+
+end Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The production-economy first welfare theorem
+
+Selected definitions and proofs from Chapter 15 `EfficiencyAndCore/Welfare.lean`,
+at repository commit `e95204fd561029e4aaabf3cdb3360ef1af226b77`.
+The selection runs from `ParetoDominates` through `proposition_15_2` unchanged.
+It uses the same attributed Chapter 14 economy, wealth and equilibrium definitions.
+Kreps I, Proposition 15.2 and equations (15.1)–(15.2), pp. 360–362.
+-/
+
+namespace Kreps.TimeAndUncertainty.ProductionWelfare
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+open scoped BigOperators
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- A strict Pareto improvement: everyone weakly gains and someone strictly gains. -/
+def ParetoDominates (E : Economy H F k) (y x : H → Fin k → ℝ) : Prop :=
+  (∀ h, E.utility h (x h) ≤ E.utility h (y h)) ∧
+    ∃ h, E.utility h (x h) < E.utility h (y h)
+
+/-- Pareto efficiency within the socially feasible allocations, p. 360. -/
+def ParetoEfficient (E : Economy H F k) (x : H → Fin k → ℝ) : Prop :=
+  SociallyFeasible E x ∧ ∀ y, SociallyFeasible E y → ¬ ParetoDominates E y x
+
+/-- The aggregate production-feasibility set permits negative coordinates, p. 359. -/
+def AggregateFeasible (E : Economy H F k) : Set (Fin k → ℝ) :=
+  {y | ∃ z : F → Fin k → ℝ, (∀ f, z f ∈ E.production f) ∧
+    ∀ i, y i ≤ (∑ h, E.endowment h i) + ∑ f, z f i}
+
+/-- The aggregate bundle of a feasible consumption allocation is technologically feasible. -/
+theorem sociallyFeasible_sum {E : Economy H F k} {x} (hx : SociallyFeasible E x) :
+    (∑ h, x h) ∈ AggregateFeasible E := by
+  obtain ⟨_, z, hz, hc⟩ := hx
+  exact ⟨z, hz, by simpa using hc⟩
+
+/-- Local insatiability supplies a better bundle without crossing a strict budget bound. -/
+theorem better_cheaper {X : Set (Fin k → ℝ)} {u : (Fin k → ℝ) → ℝ}
+    (hu : LocallyInsatiableOn X u) {p x : Fin k → ℝ} {w : ℝ}
+    (hx : x ∈ X) (hw : p ⬝ᵥ x < w) :
+    ∃ y ∈ X, p ⬝ᵥ y < w ∧ u x < u y := by
+  have ho : IsOpen {y : Fin k → ℝ | p ⬝ᵥ y < w} :=
+    isOpen_lt (by fun_prop) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho x hw
+  obtain ⟨y, hy, hd, hu'⟩ := hu x hx ε hε
+  exact ⟨y, hy, hb hd, hu'⟩
+
+/-- A weakly preferred bundle cannot cost less than equilibrium wealth, p. 361. -/
+theorem weakly_preferred_cost {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H}
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) {y : Fin k → ℝ}
+    (hy : y ∈ E.consumption h) (hbetter : E.utility h (x h) ≤ E.utility h y) :
+    wealth E p z h ≤ p ⬝ᵥ y := by
+  by_contra hn
+  obtain ⟨y', hy', hb, hs⟩ := better_cheaper hu hy (lt_of_not_ge hn)
+  exact (not_lt_of_ge (he.consumer_optimal h y' hy' hb.le)) (hbetter.trans_lt hs)
+
+/-- A strictly preferred bundle costs strictly more than equilibrium wealth, p. 361. -/
+theorem strictly_preferred_cost {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) {h : H} {y : Fin k → ℝ}
+    (hy : y ∈ E.consumption h) (hbetter : E.utility h (x h) < E.utility h y) :
+    wealth E p z h < p ⬝ᵥ y := by
+  by_contra hn
+  exact (not_lt_of_ge (he.consumer_optimal h y hy (le_of_not_gt hn))) hbetter
+
+/-- Nonnegative prices preserve the coordinatewise feasibility order. -/
+theorem dot_mono {p a b : Fin k → ℝ} (hp : 0 ≤ p) (hab : a ≤ b) :
+    p ⬝ᵥ a ≤ p ⬝ᵥ b :=
+  Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hab i) (hp i)
+
+/-- **Equation (15.1):** aggregate feasible goods cannot exceed aggregate equilibrium wealth. -/
+theorem equation_15_1 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p) {y : Fin k → ℝ}
+    (hy : y ∈ AggregateFeasible E) : p ⬝ᵥ y ≤ ∑ h, wealth E p z h := by
+  obtain ⟨z', hz', hc⟩ := hy
+  have hbound : y ≤ (∑ h, E.endowment h) + ∑ f, z' f := by
+    intro i
+    simpa using hc i
+  calc p ⬝ᵥ y ≤ p ⬝ᵥ ((∑ h, E.endowment h) + ∑ f, z' f) := dot_mono hp hbound
+    _ = (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z' f := by
+      rw [dotProduct_add, dotProduct_sum, dotProduct_sum]
+    _ ≤ (∑ h, p ⬝ᵥ E.endowment h) + ∑ f, p ⬝ᵥ z f :=
+      add_le_add le_rfl (Finset.sum_le_sum fun f _ => he.firm_optimal f _ (hz' f))
+    _ = _ := (aggregate_wealth E p z).symm
+
+/-- **Equation (15.2):** any Pareto-improving allocation costs more than total wealth. -/
+theorem equation_15_2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) {y}
+    (hy : ∀ h, y h ∈ E.consumption h) (hd : ParetoDominates E y x) :
+    (∑ h, wealth E p z h) < p ⬝ᵥ (∑ h, y h) := by
+  rw [dotProduct_sum]
+  obtain ⟨hw, h, hh⟩ := hd
+  exact Finset.sum_lt_sum (fun h _ => weakly_preferred_cost he (hu h) (hy h) (hw h))
+    ⟨h, Finset.mem_univ h, strictly_preferred_cost he (hy h) hh⟩
+
+/-- **Proposition 15.2:** every nonnegative-price equilibrium with locally insatiable
+consumers is Pareto efficient. No convexity or strict positivity of prices is needed. -/
+theorem proposition_15_2 {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : 0 ≤ p)
+    (hu : ∀ h, LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    ParetoEfficient E x := by
+  refine ⟨he.sociallyFeasible, fun y hy hd => ?_⟩
+  exact (not_lt_of_ge (equation_15_1 he hp (sociallyFeasible_sum hy)))
+    (equation_15_2 he hu hy.1 hd)
+
+end Kreps.TimeAndUncertainty.ProductionWelfare
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Contingency-stamped production economies
+
+Kreps I, §16.2, Proposition 16.2 and Problem 16.1(a), pp. 389–391 and 432.
+An explicit coordinate bijection relabels contingency × commodity as the finite
+commodity space of Chapters 14–15. The production economy, ownership, endogenous
+wealth, profit maximization and feasibility notions are the attributed copies of
+those chapters. The four conclusions of Proposition 16.2 follow from primitive
+Assumption 16.1, starting with unrestricted prices.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open _root_.Kreps.TimeAndUncertainty.GeneralEquilibrium
+open scoped BigOperators
+
+variable {N K : Type*} [Fintype N] [Fintype K]
+
+/-- Enumerate every contingency-stamped commodity exactly once. -/
+noncomputable def stampedCommodity (N K : Type*) [Fintype N] [Fintype K] :
+    (N × K) ≃ Fin (Fintype.card (N × K)) := Fintype.equivFin (N × K)
+
+/-- The designated wheat commodity in each contingency has its own coordinate. -/
+noncomputable def stampedWheat (w : K) (n : N) : Fin (Fintype.card (N × K)) :=
+  stampedCommodity N K (n, w)
+
+/-- Distinct contingencies have distinct wheat coordinates. -/
+theorem stampedWheat_injective (w : K) : Function.Injective (stampedWheat (N := N) w) := by
+  intro n m h
+  exact congrArg Prod.fst ((stampedCommodity N K).injective h)
+
+/-- The stamped commodity space has exactly the source's product dimension. -/
+theorem stamped_commodity_dimension : Fintype.card (N × K) = Fintype.card N * Fintype.card K :=
+  Fintype.card_prod N K
+
+/-- The curried contingency bundles and the Chapter 14 commodity vectors are equivalent. -/
+noncomputable def relabelConsumption : (N → K → ℝ) ≃ (Fin (Fintype.card (N × K)) → ℝ) where
+  toFun x i := x ((stampedCommodity N K).symm i).1 ((stampedCommodity N K).symm i).2
+  invFun x n k := x (stampedCommodity N K (n, k))
+  left_inv x := by funext n k; simp
+  right_inv x := by funext i; simp
+
+/-- Relabeling preserves the full nonnegative consumption space. -/
+theorem relabelConsumption_nonnegative (x : N → K → ℝ) :
+    0 ≤ relabelConsumption x ↔ NonnegativeBundle x := by
+  constructor
+  · intro hx n k
+    have h := hx (stampedCommodity N K (n, k))
+    simpa [relabelConsumption] using h
+  · intro hx i
+    exact hx _ _
+
+/-- Relabeling preserves every price-times-quantity sum, hence all individual budget values. -/
+theorem contingentValue_relabel (p x : N → K → ℝ) :
+    relabelConsumption p ⬝ᵥ relabelConsumption x = contingentValue p x := by
+  change (∑ i, p ((stampedCommodity N K).symm i).1 ((stampedCommodity N K).symm i).2 *
+      x ((stampedCommodity N K).symm i).1 ((stampedCommodity N K).symm i).2) = _
+  rw [(stampedCommodity N K).symm.sum_comp (fun a : N × K => p a.1 a.2 * x a.1 a.2)]
+  exact Fintype.sum_prod_type _
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Global insatiability in one coordinate, without changing any other commodity. -/
+def CommodityInsatiable (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) (i : Fin k) : Prop :=
+  ∀ x ∈ X, ∃ z ∈ X, (∀ j, j ≠ i → z j = x j) ∧ u x < u z
+
+/-- Assumption 16.1 for the Chapter 14 production economy with designated wheat coordinates. -/
+def ProductionRegularConsumers (E : Economy H F k) (wheat : N → Fin k) : Prop :=
+  (∀ h, E.consumption h = Set.Ici 0 ∧
+    ContinuousOn (E.utility h) (E.consumption h) ∧
+    MonotoneOn (E.utility h) (E.consumption h) ∧
+    LocallyInsatiableOn (E.consumption h) (E.utility h)) ∧
+    ∀ n, ∃ h, CommodityInsatiable (E.consumption h) (E.utility h) (wheat n)
+
+omit [Fintype N] [Fintype K] in
+/-- Global insatiability in wheat forces its price to be positive, with firms and profit income. -/
+theorem production_wheat_price_positive {E : Economy H F k} {p x z}
+    (he : WalrasianEquilibrium E p x z) (hp : ∀ i, 0 ≤ p i) {h : H} {i : Fin k}
+    (hi : CommodityInsatiable (E.consumption h) (E.utility h) i) : 0 < p i := by
+  by_contra hn
+  have hz : p i = 0 := le_antisymm (le_of_not_gt hn) (hp i)
+  obtain ⟨v, hv, hs, hu⟩ := hi (x h) (he.consumption_mem h)
+  have hc : p ⬝ᵥ v = p ⬝ᵥ x h := dot_eq_of_zero_price hz hs
+  exact (not_lt_of_ge (he.consumer_optimal h v hv (hc ▸ he.budget h))) hu
+
+omit [Fintype N] [Fintype K] in
+/-- The four conclusions of Proposition 16.2 for any enumeration of wheat coordinates. -/
+theorem production_equilibrium_consequences [Nonempty H] {E : Economy H F k} {p x z}
+    {wheat : N → Fin k} (he : WalrasianEquilibrium E p x z)
+    (hu : ProductionRegularConsumers E wheat) :
+    (∀ i, 0 ≤ p i) ∧ (∀ n, 0 < p (wheat n)) ∧
+      (∀ h, p ⬝ᵥ x h = wealth E p z h) ∧ ProductionWelfare.ParetoEfficient E x := by
+  obtain ⟨h⟩ := ‹Nonempty H›
+  have hl : ∀ i, LocallyInsatiableOn (E.consumption i) (E.utility i) :=
+    fun i => (hu.1 i).2.2.2
+  have hp : ∀ i, 0 ≤ p i := proposition_14_4d_consumer he (hu.1 h).1
+    (hl h).globally (hu.1 h).2.2.1
+  refine ⟨hp, ?_, fun i => proposition_14_4b he (hl i),
+    ProductionWelfare.proposition_15_2 he hp hl⟩
+  intro n
+  obtain ⟨i, hi⟩ := hu.2 n
+  exact production_wheat_price_positive he hp hi
+
+/-- **Proposition 16.2; Problem 16.1(a):** the full production-economy result,
+on the literal finite contingency × commodity space, with unrestricted initial prices. -/
+theorem proposition_16_2 [Nonempty H]
+    {E : Economy H F (Fintype.card (N × K))} {p x z} {w : K}
+    (he : WalrasianEquilibrium E p x z)
+    (hu : ProductionRegularConsumers E (stampedWheat (N := N) w)) :
+    (∀ i, 0 ≤ p i) ∧ (∀ n, 0 < p (stampedWheat w n)) ∧
+      (∀ h, p ⬝ᵥ x h = wealth E p z h) ∧ ProductionWelfare.ParetoEfficient E x :=
+  production_equilibrium_consequences he hu
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Spot-price signs from primitive consumer optimality
+
+Kreps I, Problem 16.1(b,c), p. 432. The local argument allows any fixed vector
+of available wealth: negative prices finance an improvement in the same contingency,
+and zero wheat prices make a wheat improvement free. It therefore applies with
+financial transfers and firm income held fixed. The general-security EPPPE wrappers
+derive nonnegative prices and strict wheat prices explicitly.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N K : Type*} [Fintype K]
+
+/-- A negative spot price can finance any same-contingency improvement by accepting
+enough of that good, contradicting nondecreasing preferences and optimality. -/
+theorem spot_price_nonnegative {u : (N → K → ℝ) → ℝ} {x r : N → K → ℝ}
+    {W : N → ℝ} (hx : NonnegativeBundle x) (hb : ∀ n, r n ⬝ᵥ x n ≤ W n)
+    (hm : MonotoneOn u {z | NonnegativeBundle z}) {n : N}
+    (hi : ContingencyInsatiable u n)
+    (ho : ∀ z, NonnegativeBundle z → (∀ m, r m ⬝ᵥ z m ≤ W m) → u z ≤ u x)
+    (k : K) : 0 ≤ r n k := by
+  classical
+  by_contra hn
+  have hp : r n k < 0 := lt_of_not_ge hn
+  obtain ⟨z, hz, hs, hu⟩ := hi x hx
+  let a := max 0 ((W n - r n ⬝ᵥ z n) / r n k)
+  have ha : 0 ≤ a := le_max_left _ _
+  let v : N → K → ℝ := fun m j => z m j + if m = n ∧ j = k then a else 0
+  have hzv : z ≤ v := by
+    intro m j
+    dsimp [v]
+    split_ifs <;> linarith
+  have hv : NonnegativeBundle v := fun m j => (hz m j).trans (hzv m j)
+  have hcost : r n k * a ≤ W n - r n ⬝ᵥ z n := by
+    have hmul := mul_le_mul_of_nonpos_left
+      (le_max_right 0 ((W n - r n ⬝ᵥ z n) / r n k)) hp.le
+    simpa [a, mul_div_cancel₀ _ hp.ne] using hmul
+  have hbudget : ∀ m, r m ⬝ᵥ v m ≤ W m := by
+    intro m
+    by_cases hmn : m = n
+    · subst m
+      have he : r n ⬝ᵥ v n = r n ⬝ᵥ z n + r n k * a := by
+        simp [dotProduct, v, mul_add, Finset.sum_add_distrib, mul_ite]
+      rw [he]
+      linarith
+    · have he : v m = x m := by
+        funext j
+        simp [v, hmn, hs m hmn]
+      rw [he]
+      exact hb m
+  exact (not_lt_of_ge (ho v hv hbudget)) (hu.trans_le (hm hz hv hzv))
+
+/-- At nonnegative prices, same-contingency wheat insatiability rules out a zero wheat price. -/
+theorem spot_wheat_positive {u : (Option N → K → ℝ) → ℝ}
+    {x r : Option N → K → ℝ} {W : Option N → ℝ} {w : K} {n : Option N}
+    (hx : NonnegativeBundle x) (hb : ∀ m, r m ⬝ᵥ x m ≤ W m)
+    (hp : 0 ≤ r n w) (hi : WheatInsatiable u w n)
+    (ho : ∀ z, NonnegativeBundle z → (∀ m, r m ⬝ᵥ z m ≤ W m) → u z ≤ u x) :
+    0 < r n w := by
+  by_contra hn
+  have hr : r n w = 0 := le_antisymm (le_of_not_gt hn) hp
+  obtain ⟨z, hz, hs, hw, hu⟩ := hi x hx
+  have hbudget : ∀ m, r m ⬝ᵥ z m ≤ W m := by
+    intro m
+    by_cases hm : m = n
+    · subst m
+      rw [dot_eq_of_zero_price hr hw]
+      exact hb n
+    · rw [hs m hm]
+      exact hb m
+  exact (not_lt_of_ge (ho z hz hbudget)) hu
+
+variable {S H : Type*} [Fintype S] [Fintype H]
+variable (A : Securities N S) (u : H → (N → K → ℝ) → ℝ)
+    (e : H → N → K → ℝ) (r : N → K → ℝ) (x : H → N → K → ℝ)
+    (y : H → N → S → ℝ)
+
+/-- Definition 16.6 before imposing the spot-price sign restriction in Problem 16.1(b). -/
+structure UnrestrictedEPPPE : Prop where
+  feasible : ∀ h, FeasiblePlan A r (e h) (x h) (y h)
+  optimal : ∀ h z v, FeasiblePlan A r (e h) z v → u h z ≤ u h (x h)
+  goods_clearing : ∀ n k, (∑ h, x h n k) ≤ ∑ h, e h n k
+  securities_clearing : ∀ n s, ∑ h, y h n s = 0
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S K H : Type*} [Fintype N] [Fintype S] [Fintype K] [Fintype H]
+
+/-- **Problem 16.1(b):** the omitted spot-price restriction follows from Assumption 16.1'. -/
+theorem problem_16_1b {A : Securities N S} {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {r : N → K → ℝ} {y : H → N → S → ℝ}
+    (he : UnrestrictedEPPPE A u e r x y) (hu : RegularConsumers u) : EPPPE A u e r x y := by
+  refine ⟨?_, he.feasible, he.optimal, he.goods_clearing, he.securities_clearing⟩
+  intro n k
+  obtain ⟨h, hi⟩ := hu.2 n
+  exact spot_price_nonnegative (he.feasible h).2.1 (he.feasible h).2.2 (hu.1 h).2.1 hi
+    (fun z hz hb => he.optimal h z (y h) ⟨(he.feasible h).1, hz, hb⟩) k
+
+/-- **Problem 16.1(c), arbitrary securities:** wheat is strictly positively priced at every
+contingency under Assumption 16.1; the futures-price conclusion is in `FuturesEquilibria`. -/
+theorem problem_16_1c {A : Securities (Option N) S} {w : K}
+    {u : H → (Option N → K → ℝ) → ℝ} {e x : H → Option N → K → ℝ}
+    {r : Option N → K → ℝ} {y : H → Option N → S → ℝ}
+    (he : EPPPE A u e r x y) (hu : WheatRegularConsumers w u) (n : Option N) : 0 < r n w := by
+  obtain ⟨h, hi⟩ := hu.2 n
+  exact spot_wheat_positive (he.feasible h).2.1 (he.feasible h).2.2
+    (he.spot_nonnegative n w) hi
+    (fun z hz hb => he.optimal h z (y h) ⟨(he.feasible h).1, hz, hb⟩)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Independent monetary units at every contingency
+
+Kreps I, pp. 398–400 and 417–418. Rescaling each contingency's monetary unit
+rescales spot prices and nominal claim holdings at that contingency. Root claim
+prices adjust by the ratio of the two units. All budgets and equilibrium allocations
+are preserved, and all-at-once prices change only by the root's common scalar.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N K : Type*}
+
+/-- Spot prices in the independently chosen contingency monetary units. -/
+def scaledMoneySpot (r : Option N → K → ℝ) (a : Option N → ℝ) : Option N → K → ℝ :=
+  fun n k => a n * r n k
+
+/-- A claim's root price converts between the root and payoff monetary units. -/
+noncomputable def scaledMoneyClaims (q : N → ℝ) (a : Option N → ℝ) : N → ℝ :=
+  fun n => a none * q n / a (some n)
+
+/-- The nominal payoff position scales with the monetary unit at the payoff contingency. -/
+def scaledMoneyPosition (y : N → ℝ) (a : Option N → ℝ) : N → ℝ :=
+  fun n => a (some n) * y n
+
+variable [Fintype N] [Fintype K]
+
+/-- Root expenditure on claims scales with the root's monetary unit. -/
+theorem scaledMoney_claim_cost (q y : N → ℝ) {a : Option N → ℝ}
+    (ha : ∀ n, 0 < a n) :
+    scaledMoneyClaims q a ⬝ᵥ scaledMoneyPosition y a = a none * (q ⬝ᵥ y) := by
+  simp only [dotProduct, scaledMoneyClaims, scaledMoneyPosition, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro n _
+  field_simp [(ha (some n)).ne']
+
+omit [Fintype N] in
+/-- Spot expenditure scales at exactly the corresponding contingency's factor. -/
+theorem scaledMoney_spot_value (r x : Option N → K → ℝ) (a : Option N → ℝ)
+    (n : Option N) : scaledMoneySpot r a n ⬝ᵥ x n = a n * (r n ⬝ᵥ x n) := by
+  simp [scaledMoneySpot, dotProduct, Finset.mul_sum, mul_assoc]
+
+/-- The literal monetary-claims budget is invariant under independent changes of units. -/
+theorem cashClaims_budget_rescale (r : Option N → K → ℝ) (q : N → ℝ)
+    (e x : Option N → K → ℝ) (y : N → ℝ) {a : Option N → ℝ}
+    (ha : ∀ n, 0 < a n) :
+    CashClaimsBudget (scaledMoneySpot r a) (scaledMoneyClaims q a) e x
+      (scaledMoneyPosition y a) ↔ CashClaimsBudget r q e x y := by
+  simp only [CashClaimsBudget, scaledMoney_spot_value, scaledMoney_claim_cost q y ha,
+    scaledMoneyPosition, ← mul_add, mul_le_mul_iff_right₀ (ha none),
+    mul_le_mul_iff_right₀ (ha (some _))]
+
+omit [Fintype N] [Fintype K] in
+/-- The associated all-at-once commodity prices change by the root scalar alone. -/
+theorem cashClaims_prices_rescale (r : Option N → K → ℝ) (q : N → ℝ)
+    {a : Option N → ℝ} (ha : ∀ n, 0 < a n) :
+    CashClaimsPrices (scaledMoneySpot r a) (scaledMoneyClaims q a) =
+      fun n k => a none * CashClaimsPrices r q n k := by
+  funext n k
+  cases n with
+  | none => rfl
+  | some n =>
+    simp only [CashClaimsPrices, scaledMoneyClaims, scaledMoneySpot,
+      Pi.smul_apply, smul_eq_mul]
+    field_simp [(ha (some n)).ne']
+
+variable {H : Type*} [Fintype H]
+
+/-- Equilibrium, including exact claim clearing, is preserved by the explicit monetary rescaling. -/
+theorem cashClaims_equilibrium_rescale {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {r : Option N → K → ℝ} {q : N → ℝ}
+    {y : H → N → ℝ} (he : CashClaimsEquilibrium u e r q x y)
+    {a : Option N → ℝ} (ha : ∀ n, 0 < a n) :
+    CashClaimsEquilibrium u e (scaledMoneySpot r a) (scaledMoneyClaims q a) x
+      (fun h => scaledMoneyPosition (y h) a) := by
+  refine ⟨fun n k => mul_nonneg (ha n).le (he.spot_nonnegative n k),
+    fun n => div_nonneg (mul_nonneg (ha none).le (he.claims_nonnegative n)) (ha (some n)).le,
+    fun h => (cashClaims_budget_rescale r q (e h) (x h) (y h) ha).mpr (he.feasible h),
+    ?_, he.goods_clearing, ?_⟩
+  · intro h z v hv
+    let v' : N → ℝ := fun n => v n / a (some n)
+    have heq : scaledMoneyPosition v' a = v := by
+      funext n
+      dsimp [scaledMoneyPosition, v']
+      field_simp [(ha (some n)).ne']
+    apply he.optimal h z v'
+    apply (cashClaims_budget_rescale r q (e h) z v' ha).mp
+    rw [heq]
+    exact hv
+  · intro n
+    simp [scaledMoneyPosition, ← Finset.mul_sum, he.claims_clearing n]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Subjective expected utility on the information tree
+
+Kreps I, Problem 16.3, p. 433. Utility evaluates each realized time path and sums
+against finite subjective probabilities. A contingency's probability is the total
+probability of its information cell. Updating one contingent bundle updates exactly
+one date in the paths of states in that cell, and changes no other state path.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {Ω K : Type*} {T : ℕ}
+
+/-- The date-tagged information contingency reached by a state at a given date. -/
+def stateContingency (I : InformationStructure Ω T) (ω : Ω) (t : Fin (T + 1)) :
+    Contingency I := ⟨t, Quotient.mk _ ω⟩
+
+/-- A state belongs to a contingency precisely when its date-tagged cell is that contingency. -/
+def InCell (I : InformationStructure Ω T) (n : Contingency I) (ω : Ω) : Prop :=
+  stateContingency I ω n.1 = n
+
+/-- Realized consumption through time in one state of nature. -/
+def statePath (I : InformationStructure Ω T) (x : Contingency I → K → ℝ) (ω : Ω) :
+    Fin (T + 1) → K → ℝ := fun t => x (stateContingency I ω t)
+
+/-- A noncontingent time path, consumed identically in all states of nature. -/
+def commonHistory (I : InformationStructure Ω T) (b : Fin (T + 1) → K → ℝ) :
+    Contingency I → K → ℝ := fun n => b n.1
+
+/-- Every state realizes the given common time path. -/
+theorem statePath_commonHistory (I : InformationStructure Ω T)
+    (b : Fin (T + 1) → K → ℝ) (ω : Ω) : statePath I (commonHistory I b) ω = b := rfl
+
+open Classical in
+/-- Replace consumption at one date-tagged information contingency. -/
+noncomputable def replaceContingency (I : InformationStructure Ω T)
+    (x : Contingency I → K → ℝ) (n : Contingency I) (v : K → ℝ) :
+    Contingency I → K → ℝ := Function.update x n v
+
+open Classical in
+/-- A replacement changes the corresponding date in precisely its information cell's states. -/
+theorem statePath_replaceContingency (I : InformationStructure Ω T)
+    (x : Contingency I → K → ℝ) (n : Contingency I) (v : K → ℝ) (ω : Ω) :
+    statePath I (replaceContingency I x n v) ω =
+      if InCell I n ω then Function.update (statePath I x ω) n.1 v else statePath I x ω := by
+  classical
+  funext t
+  by_cases ht : t = n.1
+  · subst t
+    by_cases hc : InCell I n ω
+    · simp only [hc, ite_true, Function.update_self]
+      change Function.update x n v (stateContingency I ω n.1) = v
+      rw [show stateContingency I ω n.1 = n from hc]
+      simp
+    · simp only [hc, ite_false]
+      exact Function.update_of_ne hc v x
+  · have hn : stateContingency I ω t ≠ n := by
+      intro he
+      exact ht (congrArg Sigma.fst he)
+    by_cases hc : InCell I n ω <;>
+      simp [statePath, replaceContingency, hc, hn, ht]
+
+/-- Agreement away from a contingency identifies a plan as that contingency's replacement. -/
+theorem eq_replaceContingency (I : InformationStructure Ω T)
+    {x z : Contingency I → K → ℝ} {n : Contingency I}
+    (hs : ∀ m, m ≠ n → z m = x m) : z = replaceContingency I x n (z n) := by
+  classical
+  funext m
+  by_cases hm : m = n
+  · subst m
+    simp [replaceContingency]
+  · simp [replaceContingency, hm, hs m hm]
+
+variable [Fintype Ω]
+
+/-- The source's subjective expected utility of a full contingent-consumption plan. -/
+def expectedUtility (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) (x : Contingency I → K → ℝ) : ℝ :=
+  ∑ ω, p ω * U (statePath I x ω)
+
+open Classical in
+/-- Total subjective probability of the information cell at this contingency. -/
+noncomputable def cellProbability (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (n : Contingency I) : ℝ := ∑ ω, if InCell I n ω then p ω else 0
+
+/-- Nonnegative state probabilities give nonnegative contingency probabilities. -/
+theorem cellProbability_nonnegative (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) (n : Contingency I) : 0 ≤ cellProbability I p n := by
+  classical
+  apply Finset.sum_nonneg
+  intro ω _
+  split_ifs
+  · exact hp ω
+  · exact le_rfl
+
+/-- A positive cell probability supplies a state in that cell with strictly positive probability. -/
+theorem positive_state_in_cell (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) {n : Contingency I} (hn : 0 < cellProbability I p n) :
+    ∃ ω, InCell I n ω ∧ 0 < p ω := by
+  classical
+  by_contra he
+  push Not at he
+  have hz : cellProbability I p n = 0 := by
+    apply Finset.sum_eq_zero
+    intro ω _
+    by_cases hc : InCell I n ω
+    · have hpz : p ω = 0 := le_antisymm (he ω hc) (hp ω)
+      simp [hc, hpz]
+    · simp [hc]
+  linarith
+
+open Classical in
+/-- For a common baseline path, the gain from one contingent replacement is its
+cell probability times the gain in the corresponding time path. -/
+theorem expectedUtility_common_replacement (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) (b : Fin (T + 1) → K → ℝ)
+    (n : Contingency I) (v : K → ℝ) :
+    expectedUtility I p U (replaceContingency I (commonHistory I b) n v) -
+      expectedUtility I p U (commonHistory I b) =
+      cellProbability I p n * (U (Function.update b n.1 v) - U b) := by
+  classical
+  simp only [expectedUtility, statePath_replaceContingency, statePath_commonHistory,
+    cellProbability, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro ω _
+  by_cases hc : InCell I n ω <;> simp [hc, mul_sub]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Exact expected-utility insatiability conditions
+
+Kreps I, Problem 16.3, p. 433. For nondecreasing path utility and nonnegative
+subjective probabilities, contingency-specific insatiability is equivalent to positive
+probability of that information cell and date-specific insatiability of path utility.
+With a nonempty finite state space, insatiability at every contingency is equivalent
+to full support of probabilities and insatiability at every date of the common path utility.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {Ω K : Type*} [Fintype Ω] {T : ℕ}
+
+open Classical in
+/-- Testing a common path extracts a strictly improving date replacement weighted by cell mass. -/
+theorem expected_common_improvement (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) {n : Contingency I}
+    (hi : ContingencyInsatiable (expectedUtility I p U) n)
+    (b : Fin (T + 1) → K → ℝ) (hb : NonnegativeBundle b) :
+    ∃ v : K → ℝ, (∀ k, 0 ≤ v k) ∧
+      0 < cellProbability I p n * (U (Function.update b n.1 v) - U b) := by
+  classical
+  obtain ⟨z, hz, hs, hu⟩ := hi (commonHistory I b) (fun m k => hb m.1 k)
+  have he := eq_replaceContingency I hs
+  refine ⟨z n, hz n, ?_⟩
+  rw [← expectedUtility_common_replacement I p U b n (z n), ← he]
+  exact sub_pos.mpr hu
+
+/-- Insatiability at a contingency requires positive cell probability and date insatiability. -/
+theorem expected_insatiability_necessary (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) (U : (Fin (T + 1) → K → ℝ) → ℝ) {n : Contingency I}
+    (hi : ContingencyInsatiable (expectedUtility I p U) n) :
+    0 < cellProbability I p n ∧ ContingencyInsatiable U n.1 := by
+  classical
+  obtain ⟨v, _, hv⟩ := expected_common_improvement I p U hi 0 (fun _ _ => le_rfl)
+  have hm : 0 < cellProbability I p n := by
+    by_contra hn
+    have hz : cellProbability I p n = 0 :=
+      le_antisymm (le_of_not_gt hn) (cellProbability_nonnegative I hp n)
+    rw [hz, zero_mul] at hv
+    exact lt_irrefl _ hv
+  refine ⟨hm, fun b hb => ?_⟩
+  obtain ⟨v, hv, hbetter⟩ := expected_common_improvement I p U hi b hb
+  refine ⟨Function.update b n.1 v, ?_, fun t ht => Function.update_of_ne ht v b, ?_⟩
+  · intro t k
+    by_cases ht : t = n.1
+    · subst t
+      simpa using hv k
+    · simpa [Function.update_of_ne ht] using hb t k
+  · exact sub_pos.mp ((mul_pos_iff_of_pos_left hm).mp hbetter)
+
+/-- Positive cell probability and date-specific path insatiability suffice. Monotonicity
+allows the improvement in a positive-probability state to weakly improve all other states. -/
+theorem expected_insatiability_sufficient (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) {U : (Fin (T + 1) → K → ℝ) → ℝ}
+    (hm : MonotoneOn U {b | NonnegativeBundle b}) {n : Contingency I}
+    (hn : 0 < cellProbability I p n) (hi : ContingencyInsatiable U n.1) :
+    ContingencyInsatiable (expectedUtility I p U) n := by
+  classical
+  intro x hx
+  obtain ⟨ω, hc, hpω⟩ := positive_state_in_cell I hp hn
+  obtain ⟨b, hb, hs, hu⟩ := hi (statePath I x ω) (fun t k => hx _ k)
+  let v : K → ℝ := fun k => max (x n k) (b n.1 k)
+  let z := replaceContingency I x n v
+  have hxz : x ≤ z := by
+    intro m k
+    by_cases hmn : m = n
+    · subst m
+      change x n k ≤ Function.update x n v n k
+      simpa only [Function.update_self] using le_max_left (x n k) (b n.1 k)
+    · simp [z, replaceContingency, hmn]
+  have hz : NonnegativeBundle z := fun m k => (hx m k).trans (hxz m k)
+  have hzpath : statePath I z ω = Function.update (statePath I x ω) n.1 v := by
+    simpa only [z, hc, ite_true] using statePath_replaceContingency I x n v ω
+  have hble : b ≤ statePath I z ω := by
+    rw [hzpath]
+    intro t k
+    by_cases ht : t = n.1
+    · subst t
+      simpa only [Function.update_self] using le_max_right (x n k) (b n.1 k)
+    · rw [Function.update_of_ne ht, hs t ht]
+  have hstrict : U (statePath I x ω) < U (statePath I z ω) :=
+    hu.trans_le (hm hb (fun t k => hz _ k) hble)
+  refine ⟨z, hz, fun m hmn => by simp [z, replaceContingency, hmn], ?_⟩
+  apply Finset.sum_lt_sum
+  · intro ν _
+    exact mul_le_mul_of_nonneg_left
+      (hm (fun t k => hx _ k) (fun t k => hz _ k) (fun t k => hxz _ k)) (hp ν)
+  · exact ⟨ω, Finset.mem_univ ω, mul_lt_mul_of_pos_left hstrict hpω⟩
+
+/-- The exact one-contingency expected-utility criterion. Probability normalization is
+unnecessary for this stronger statement, which in particular covers the source's beliefs. -/
+theorem expected_insatiability_iff (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) {U : (Fin (T + 1) → K → ℝ) → ℝ}
+    (hm : MonotoneOn U {b | NonnegativeBundle b}) (n : Contingency I) :
+    ContingencyInsatiable (expectedUtility I p U) n ↔
+      0 < cellProbability I p n ∧ ContingencyInsatiable U n.1 :=
+  ⟨expected_insatiability_necessary I hp U,
+    fun h => expected_insatiability_sufficient I hp hm h.1 h.2⟩
+
+omit [Fintype Ω] in
+/-- Every date-tagged information cell contains a state. -/
+theorem state_in_cell (I : InformationStructure Ω T) (n : Contingency I) :
+    ∃ ω, InCell I n ω := by
+  rcases n with ⟨t, c⟩
+  induction c using Quotient.inductionOn with
+  | h ω => exact ⟨ω, rfl⟩
+
+/-- Full support gives positive probability to every information cell. -/
+theorem cellProbability_positive_of_fullSupport (I : InformationStructure Ω T)
+    {p : Ω → ℝ} (hp : ∀ ω, 0 < p ω) (n : Contingency I) : 0 < cellProbability I p n := by
+  classical
+  obtain ⟨ω, hc⟩ := state_in_cell I n
+  have hle : (if InCell I n ω then p ω else 0) ≤ cellProbability I p n := by
+    unfold cellProbability
+    apply Finset.single_le_sum (s := Finset.univ)
+      (f := fun ν => if InCell I n ν then p ν else 0) (a := ω)
+    · intro ν _
+      split_ifs
+      · exact (hp ν).le
+      · exact le_rfl
+    · exact Finset.mem_univ ω
+  simp only [hc, ite_true] at hle
+  exact (hp ω).trans_le hle
+
+/-- Terminal information reveals the state, so its cell probability is its state probability. -/
+theorem terminal_cellProbability (I : InformationStructure Ω T) (p : Ω → ℝ) (ω : Ω) :
+    cellProbability I p (stateContingency I ω (Fin.last T)) = p ω := by
+  classical
+  have hc : ∀ ν, InCell I (stateContingency I ω (Fin.last T)) ν ↔ ν = ω := by
+    intro ν
+    constructor
+    · intro he
+      change (⟨Fin.last T, Quotient.mk _ ν⟩ : Contingency I) =
+        ⟨Fin.last T, Quotient.mk _ ω⟩ at he
+      have hq : Quotient.mk (I.information (Fin.last T)) ν = Quotient.mk _ ω :=
+        eq_of_heq (Sigma.mk.inj he).2
+      exact (I.terminal ν ω).mp (Quotient.exact hq)
+    · rintro rfl
+      rfl
+  simp [cellProbability, hc]
+
+/-- **Problem 16.3:** for nondecreasing path utility, insatiability at every contingency
+holds exactly when subjective probabilities have full support and path utility is
+globally insatiable separately at every date. -/
+theorem problem_16_3 [Nonempty Ω] (I : InformationStructure Ω T) {p : Ω → ℝ}
+    (hp : ∀ ω, 0 ≤ p ω) {U : (Fin (T + 1) → K → ℝ) → ℝ}
+    (hm : MonotoneOn U {b | NonnegativeBundle b}) :
+    (∀ n, ContingencyInsatiable (expectedUtility I p U) n) ↔
+      (∀ ω, 0 < p ω) ∧ ∀ t, ContingencyInsatiable U t := by
+  constructor
+  · intro hi
+    refine ⟨fun ω => ?_, fun t => ?_⟩
+    · have h := (expected_insatiability_iff I hp hm _).mp
+        (hi (stateContingency I ω (Fin.last T)))
+      simpa only [terminal_cellProbability] using h.1
+    · obtain ⟨ω⟩ := ‹Nonempty Ω›
+      exact ((expected_insatiability_iff I hp hm _).mp (hi (stateContingency I ω t))).2
+  · rintro ⟨hpos, hu⟩ n
+    exact (expected_insatiability_iff I hp hm n).mpr
+      ⟨cellProbability_positive_of_fullSupport I hpos n, hu n.1⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Independent one-period dividend patterns
+
+Kreps I, Problem 16.7, p. 433. There are as many securities trading at a node as
+immediate successors, their next-period dividend vectors are linearly independent,
+and they pay nowhere else. These primitive assumptions give a dividend basis.
+Actual buy-and-hold portfolios then generate each edge claim; positive state prices
+determine its negative initial cost, and chaining the claims proves completeness.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N S : Type*}
+
+/-- The securities traded at a specified contingency. -/
+abbrev TradedSecurity (A : Securities N S) (n : N) := {s : S // A.trades n s}
+
+variable [Fintype N] [Fintype S]
+
+open Classical in
+/-- Independent, correctly numerous local dividend vectors replicate any immediate-successor unit
+claim by a legitimate portfolio; its negative purchase cost follows from positive state prices. -/
+theorem local_dividend_unit_claim (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A)) (n : N)
+    (hs : ∀ s, A.trades n s → ∀ m, A.dividend m s ≠ 0 → T.predecessor m = some n)
+    (hc : Fintype.card (TradedSecurity A n) = Fintype.card (ImmediateSuccessor T n))
+    (hi : LinearIndependent ℝ (fun s : TradedSecurity A n =>
+      fun m : ImmediateSuccessor T n => A.dividend m.val s.val))
+    (j : ImmediateSuccessor T n) :
+    ∃ a : ℝ, a < 0 ∧ Pi.single n a + Pi.single j.val 1 ∈ transferSpace A := by
+  classical
+  let b := basisOfLinearIndependentOfCardEqFinrank'
+    (fun s : TradedSecurity A n => fun m : ImmediateSuccessor T n => A.dividend m.val s.val)
+    hi (by simpa using hc)
+  have hcoe : ∀ s : TradedSecurity A n,
+      b s = (fun m : ImmediateSuccessor T n => A.dividend m.val s.val) := by
+    intro s
+    exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' _ hi (by simpa using hc)) s
+  let c : TradedSecurity A n → ℝ := fun s => b.repr (Pi.single j 1) s
+  have hrep : ∀ i : ImmediateSuccessor T n,
+      (∑ s : TradedSecurity A n, c s * A.dividend i.val s.val) =
+        (Pi.single j 1 : ImmediateSuccessor T n → ℝ) i := by
+    intro i
+    have h := congrFun (b.sum_repr (Pi.single j 1)) i
+    simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hcoe] using h
+  let ξ : N → ℝ := ∑ s : TradedSecurity A n,
+    c s • transfer A (buyAndHold T n s.val)
+  let a := -(∑ s : TradedSecurity A n, c s * A.price n s.val)
+  have hξ : ξ ∈ transferSpace A := by
+    apply Submodule.sum_mem
+    intro s _
+    apply Submodule.smul_mem
+    exact (mem_transferSpace _ _).mpr ⟨buyAndHold T n s.val,
+      buyAndHold_legitimate T A ht s.property, rfl⟩
+  have hjn : j.val ≠ n := by
+    intro he
+    have h := T.earlier j.val n j.property
+    rw [he] at h
+    exact lt_irrefl _ h
+  have hξeq : ξ = Pi.single n a + Pi.single j.val 1 := by
+    funext m
+    by_cases hm : m = n
+    · subst m
+      simp [ξ, a, Finset.sum_apply, buyAndHold_transfer T A ht, StrictDescendant,
+        Ne.symm hjn, Finset.sum_neg_distrib]
+    · by_cases hp : T.predecessor m = some n
+      · let i : ImmediateSuccessor T n := ⟨m, hp⟩
+        have hd : StrictDescendant T n m :=
+          (strictDescendant_step T hp n).mpr (self_mem_ancestry T n)
+        simpa [ξ, Finset.sum_apply, buyAndHold_transfer T A ht, hm, hd,
+          Pi.single_apply, Subtype.ext_iff, i] using hrep i
+      · have hz : ∀ s : TradedSecurity A n, A.dividend m s.val = 0 := by
+          intro s
+          by_contra he
+          exact hp (hs s.val s.property m he)
+        have hmj : m ≠ j.val := by
+          intro he
+          exact hp (he ▸ j.property)
+        simp [ξ, Finset.sum_apply, buyAndHold_transfer T A ht, hm, hmj, hz]
+  have hvalue := hπ.2 ξ hξ
+  rw [hξeq, dotProduct_add, dotProduct_single, dotProduct_single] at hvalue
+  refine ⟨a, ?_, hξeq ▸ hξ⟩
+  nlinarith [hπ.1 n, hπ.1 j.val]
+
+open Classical in
+/-- **Problem 16.7:** local linear independence, the exact number of dividend patterns,
+and immediate-successor payout support give complete markets at every viable price system. -/
+theorem problem_16_7 (T : EventTree N) (A : Securities N S)
+    (ht : A.predecessor = T.predecessor) (hv : Viable A)
+    (hs : ∀ n s, A.trades n s → ∀ m, A.dividend m s ≠ 0 → T.predecessor m = some n)
+    (hc : ∀ n, (∃ m, T.predecessor m = some n) →
+      Fintype.card (TradedSecurity A n) = Fintype.card (ImmediateSuccessor T n))
+    (hi : ∀ n, (∃ m, T.predecessor m = some n) →
+      LinearIndependent ℝ (fun s : TradedSecurity A n =>
+        fun m : ImmediateSuccessor T n => A.dividend m.val s.val)) :
+    Module.finrank ℝ (transferSpace A) = Fintype.card N - 1 := by
+  classical
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  apply (lemma_16_10 hv T.root).mpr
+  apply root_claims_of_edge_claims T
+  intro m n hm
+  exact local_dividend_unit_claim T A ht hπ n (hs n) (hc n ⟨m, hm⟩)
+    (hi n ⟨m, hm⟩) ⟨m, hm⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# State-based financial contingent claims
+
+Kreps I, pp. 413–414 and Problem 16.6, p. 433. Each terminal state has a security
+paying one there and zero elsewhere, traded precisely at its strict ancestors.
+The present-value formula forces all positive pricing vectors to be proportional.
+The previously proved annihilator characterization then proves completeness.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N : Type*}
+
+/-- A terminal contingency has no strictly later descendant. -/
+def Terminal (T : EventTree N) (n : N) : Prop := ∀ m, ¬ StrictDescendant T n m
+
+/-- Securities in the state-based family are indexed by terminal contingencies. -/
+abbrev TerminalState (T : EventTree N) := {n : N // Terminal T n}
+
+/-- Every contingency in a finite event tree lies on a terminal state's history. -/
+theorem terminal_descendant [Finite N] (T : EventTree N) (n : N) :
+    ∃ s : TerminalState T, n ∈ ancestry T s.val := by
+  classical
+  let := Fintype.ofFinite N
+  let D := Finset.univ.filter (fun m => n ∈ ancestry T m)
+  have hn : n ∈ D := by simp [D, self_mem_ancestry]
+  obtain ⟨s, hs, hmax⟩ := D.exists_max_image T.date ⟨n, hn⟩
+  have hns : n ∈ ancestry T s := (Finset.mem_filter.mp hs).2
+  refine ⟨⟨s, ?_⟩, hns⟩
+  intro m hm
+  have hnm := ancestry_trans T hns hm.1
+  have hle := hmax m (by simp [D, hnm])
+  exact (not_lt_of_ge hle) (strictDescendant_date_lt T hm)
+
+open Classical in
+/-- The literal state-based claims: trade on the strict history and pay one at its terminal node. -/
+noncomputable def stateClaims (T : EventTree N) (q : N → TerminalState T → ℝ) :
+    Securities N (TerminalState T) where
+  predecessor := T.predecessor
+  trades := fun n s => StrictDescendant T n s.val
+  price := q
+  dividend := fun n s => if n = s.val then 1 else 0
+
+/-- On a nontrivial horizon, the state-based family satisfies Assumption 16.5. -/
+theorem stateClaims_bookSecurities (T : EventTree N) (q : N → TerminalState T → ℝ)
+    (hr : ¬ Terminal T T.root) : BookSecurities T (stateClaims T q) := by
+  classical
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    simp only [stateClaims]
+    split_ifs <;> norm_num
+  · intro n s hn
+    exact ⟨s.val, hn⟩
+  · intro n s hn
+    have he : n = s.val := by
+      by_contra he
+      simp [stateClaims, he] at hn
+    subst n
+    have hs : T.root ≠ s.val := fun h => hr (h ▸ s.property)
+    exact ⟨T.root, ⟨root_mem_ancestry T s.val, hs⟩,
+      ⟨root_mem_ancestry T s.val, hs⟩⟩
+
+variable [Fintype N]
+
+open Classical in
+/-- A terminal unit claim has state-price value equal to its one possible future payout. -/
+theorem stateClaims_future_value (T : EventTree N) (q : N → TerminalState T → ℝ)
+    (π : N → ℝ) (n : N) (s : TerminalState T) :
+    futureDividendValue T (stateClaims T q) π n s =
+      if StrictDescendant T n s.val then π s.val else 0 := by
+  classical
+  unfold futureDividendValue
+  rw [Finset.sum_eq_single s.val]
+  · simp [stateClaims]
+  · intro m _ hm
+    simp [stateClaims, hm]
+  · simp
+
+open Classical in
+/-- Every traded state-based claim costs the ratio of terminal and current state prices. -/
+theorem stateClaims_price_ratio (T : EventTree N) (q : N → TerminalState T → ℝ)
+    {π : N → ℝ} (hπ : π ∈ PricingVectors (transferSpace (stateClaims T q)))
+    {n : N} {s : TerminalState T} (h : StrictDescendant T n s.val) :
+    q n s = π s.val / π n := by
+  have he := lemma_16_11a_formula T (stateClaims T q) rfl hπ h
+  change q n s = presentValuePrice T (stateClaims T q) π n s at he
+  simpa only [presentValuePrice, stateClaims_future_value, h, ite_true] using he
+
+open Classical in
+/-- Present-value quotes explicitly witness viability of the state-based security structure. -/
+theorem stateClaims_viable (T : EventTree N) {π : N → ℝ} (hπ : ∀ n, 0 < π n) :
+    Viable (stateClaims T (fun n s =>
+      if StrictDescendant T n s.val then π s.val / π n else 0)) := by
+  classical
+  apply (lemma_16_11b T _ rfl hπ ?_).1
+  intro n s hs
+  change StrictDescendant T n s.val at hs
+  change (if StrictDescendant T n s.val then π s.val / π n else 0) = _
+  simp only [presentValuePrice, stateClaims_future_value, hs, ite_true]
+
+open Classical in
+/-- All positive pricing vectors of state-based claims have the same normalized node prices. -/
+theorem stateClaims_pricing_proportional (T : EventTree N)
+    (q : N → TerminalState T → ℝ) {π σ : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace (stateClaims T q)))
+    (hσ : σ ∈ PricingVectors (transferSpace (stateClaims T q))) :
+    σ = (σ T.root / π T.root) • π := by
+  classical
+  funext n
+  change σ n = (σ T.root / π T.root) * π n
+  by_cases hn : n = T.root
+  · subst n
+    exact (div_mul_cancel₀ _ (hπ.1 T.root).ne').symm
+  obtain ⟨s, hs⟩ := terminal_descendant T n
+  have hsr : T.root ≠ s.val := by
+    intro he
+    rw [← he, ancestry_root] at hs
+    exact hn (by simpa using hs)
+  have hroot : StrictDescendant T T.root s.val := ⟨root_mem_ancestry T _, hsr⟩
+  have hrπ := stateClaims_price_ratio T q hπ hroot
+  have hrσ := stateClaims_price_ratio T q hσ hroot
+  have hleaf : σ s.val = (σ T.root / π T.root) * π s.val := by
+    have he := (div_eq_div_iff (hπ.1 T.root).ne' (hσ.1 T.root).ne').mp
+      (hrπ.symm.trans hrσ)
+    rw [div_mul_eq_mul_div]
+    apply (eq_div_iff (hπ.1 T.root).ne').mpr
+    nlinarith
+  by_cases he : n = s.val
+  · simpa [he] using hleaf
+  have hd : StrictDescendant T n s.val := ⟨hs, he⟩
+  have hnπ := (eq_div_iff (hπ.1 n).ne').mp (stateClaims_price_ratio T q hπ hd)
+  have hnσ := (eq_div_iff (hσ.1 n).ne').mp (stateClaims_price_ratio T q hσ hd)
+  have hq : q n s ≠ 0 := by
+    rw [stateClaims_price_ratio T q hπ hd]
+    exact (div_pos (hπ.1 s.val) (hπ.1 n)).ne'
+  apply mul_left_cancel₀ hq
+  calc
+    q n s * σ n = σ s.val := hnσ
+    _ = (σ T.root / π T.root) * π s.val := hleaf
+    _ = q n s * ((σ T.root / π T.root) * π n) := by rw [← hnπ]; ring
+
+open Classical in
+/-- **Problem 16.6, state-based claims:** every viable quote vector gives complete markets. -/
+theorem problem_16_6_state (T : EventTree N) (q : N → TerminalState T → ℝ)
+    (hv : Viable (stateClaims T q)) :
+    Module.finrank ℝ (transferSpace (stateClaims T q)) = Fintype.card N - 1 := by
+  classical
+  obtain ⟨π, hπ⟩ := pricing_exists_of_noArbitrage _ (noArbitrage_of_viable hv)
+  apply lemma_16_10_sufficient hπ T.root
+  intro n _
+  apply (proposition_16_8c_membership ⟨π, hπ⟩ _).mpr
+  intro σ hσ
+  rw [stateClaims_pricing_proportional T q hπ hσ]
+  simp only [arrowTransfer, dotProduct_sub, dotProduct_smul, dotProduct_single,
+    Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ (hπ.1 T.root).ne']
+  ring
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# State-based claims on the primitive information partitions
+
+Kreps I, p. 413 and Problem 16.6. Terminal nodes are exactly the final-date
+singleton information cells. The terminal-state indexing of `stateClaims` is
+therefore equivalent to the original states of nature, and its trading predicate
+means exactly that the contingency contains the state and precedes the final date.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {Ω : Type*} {T : ℕ}
+
+/-- Every earlier realized information cell lies on the state's ancestral path. -/
+theorem stateContingency_ancestor (I : InformationStructure Ω T) (ω₀ ω : Ω)
+    {s t : Fin (T + 1)} (hst : s ≤ t) :
+    stateContingency I ω s ∈ ancestry (informationEventTree I ω₀)
+      (stateContingency I ω t) := by
+  induction t using (measure Fin.val).wf.induction with
+  | h t ih =>
+    by_cases he : s = t
+    · subst s
+      exact self_mem_ancestry _ _
+    have hp : 0 < t.val := by
+      have hs := s.isLt
+      have hne : s.val ≠ t.val := fun h => he (Fin.ext h)
+      change s.val ≤ t.val at hst
+      omega
+    have hpred : (informationEventTree I ω₀).predecessor (stateContingency I ω t) =
+        some (stateContingency I ω (precedingDate t)) := by
+      simp [informationEventTree, informationPredecessor, stateContingency, hp, ancestor_mk]
+    rw [ancestry_step _ hpred]
+    apply List.mem_cons_of_mem
+    apply ih (precedingDate t) (precedingDate_lt hp)
+    change s.val ≤ t.val - 1
+    have hne : s.val ≠ t.val := fun h => he (Fin.ext h)
+    change s.val ≤ t.val at hst
+    omega
+
+/-- Every contingency on a realized ancestral path contains its realized state. -/
+theorem inCell_of_state_ancestor (I : InformationStructure Ω T) (ω₀ ω : Ω)
+    {n : Contingency I} {t : Fin (T + 1)}
+    (hn : n ∈ ancestry (informationEventTree I ω₀) (stateContingency I ω t)) :
+    InCell I n ω := by
+  induction t using (measure Fin.val).wf.induction with
+  | h t ih =>
+    by_cases hp : 0 < t.val
+    · have hpred : (informationEventTree I ω₀).predecessor (stateContingency I ω t) =
+          some (stateContingency I ω (precedingDate t)) := by
+        simp [informationEventTree, informationPredecessor, stateContingency, hp, ancestor_mk]
+      rw [ancestry_step _ hpred, List.mem_cons] at hn
+      rcases hn with rfl | hn
+      · rfl
+      · exact ih (precedingDate t) (precedingDate_lt hp) hn
+    · have hpred : (informationEventTree I ω₀).predecessor (stateContingency I ω t) =
+          none := by simp [informationEventTree, informationPredecessor, stateContingency, hp]
+      have hr := (informationEventTree I ω₀).root_unique _ hpred
+      rw [hr, ancestry_root, List.mem_singleton] at hn
+      have he : n = stateContingency I ω t := hn.trans hr.symm
+      rw [he]
+      rfl
+
+/-- Final-date contingencies, and only those, are terminal nodes of the information tree. -/
+theorem information_terminal_iff (I : InformationStructure Ω T) (ω₀ : Ω)
+    (n : Contingency I) : Terminal (informationEventTree I ω₀) n ↔ n.1 = Fin.last T := by
+  constructor
+  · intro hn
+    obtain ⟨ω, hω⟩ := Quotient.exists_rep n.2
+    have he : stateContingency I ω n.1 = n := by
+      cases n
+      simpa [stateContingency] using congrArg (Sigma.mk _) hω
+    by_contra ht
+    have hmem := stateContingency_ancestor I ω₀ ω (Fin.le_last n.1)
+    rw [he] at hmem
+    apply hn (stateContingency I ω (Fin.last T))
+    exact ⟨hmem, fun h => ht (congrArg Sigma.fst h)⟩
+  · intro ht m hm
+    have hd := strictDescendant_date_lt (informationEventTree I ω₀) hm
+    change n.1.val < m.1.val at hd
+    rw [ht] at hd
+    have := m.1.isLt
+    simp only [Fin.val_last] at hd
+    omega
+
+/-- The state-based securities are indexed by exactly the original states of nature. -/
+noncomputable def terminalStateEquiv (I : InformationStructure Ω T) (ω₀ : Ω) :
+    TerminalState (informationEventTree I ω₀) ≃ Ω where
+  toFun := fun n => terminalEquiv I
+    ((information_terminal_iff I ω₀ n.val).mp n.property ▸ n.val.2)
+  invFun := fun ω => ⟨stateContingency I ω (Fin.last T),
+    (information_terminal_iff I ω₀ _).mpr rfl⟩
+  left_inv := by
+    intro n
+    apply Subtype.ext
+    rcases n with ⟨⟨t, q⟩, hn⟩
+    have ht := (information_terminal_iff I ω₀ ⟨t, q⟩).mp hn
+    dsimp at ht
+    subst t
+    change (⟨Fin.last T, (terminalEquiv I).symm (terminalEquiv I q)⟩ : Contingency I) = _
+    rw [Equiv.symm_apply_apply]
+  right_inv := by intro ω; rfl
+
+/-- Literal trading condition: the state belongs to the current cell, before the final date. -/
+theorem stateClaims_information_trades (I : InformationStructure Ω T) (ω₀ ω : Ω)
+    (q : Contingency I → TerminalState (informationEventTree I ω₀) → ℝ)
+    (n : Contingency I) :
+    (stateClaims (informationEventTree I ω₀) q).trades n
+      ((terminalStateEquiv I ω₀).symm ω) ↔ n.1 < Fin.last T ∧ InCell I n ω := by
+  change StrictDescendant (informationEventTree I ω₀) n
+    (stateContingency I ω (Fin.last T)) ↔ _
+  constructor
+  · intro hn
+    exact ⟨strictDescendant_date_lt _ hn, inCell_of_state_ancestor I ω₀ ω hn.1⟩
+  · rintro ⟨ht, hn⟩
+    have hmem := stateContingency_ancestor I ω₀ ω ht.le
+    rw [show stateContingency I ω n.1 = n from hn] at hmem
+    exact ⟨hmem, fun he => (ne_of_lt ht) (congrArg Sigma.fst he)⟩
+
+open Classical in
+/-- The state-based claim pays exactly one in its state's final contingency. -/
+theorem stateClaims_information_dividend (I : InformationStructure Ω T) (ω₀ ω : Ω)
+    (q : Contingency I → TerminalState (informationEventTree I ω₀) → ℝ)
+    (n : Contingency I) :
+    (stateClaims (informationEventTree I ω₀) q).dividend n
+      ((terminalStateEquiv I ω₀).symm ω) =
+      if n = stateContingency I ω (Fin.last T) then 1 else 0 := by
+  have he : ((terminalStateEquiv I ω₀).symm ω).val =
+      stateContingency I ω (Fin.last T) := rfl
+  simp only [stateClaims, he]
+
+open Classical in
+/-- The literal state-based claims on any finite information structure are complete when viable. -/
+theorem problem_16_6_information [Fintype Ω] (I : InformationStructure Ω T) (ω₀ : Ω)
+    (q : Contingency I → TerminalState (informationEventTree I ω₀) → ℝ)
+    (hv : Viable (stateClaims (informationEventTree I ω₀) q)) :
+    Module.finrank ℝ (transferSpace (stateClaims (informationEventTree I ω₀) q)) =
+      Fintype.card (Contingency I) - 1 :=
+  problem_16_6_state _ q hv
+
+/-- The book's positive-horizon state-based family obeys all primitive security restrictions. -/
+theorem information_stateClaims_bookSecurities (I : InformationStructure Ω T) (ω₀ : Ω)
+    (q : Contingency I → TerminalState (informationEventTree I ω₀) → ℝ) (hT : 0 < T) :
+    BookSecurities (informationEventTree I ω₀) (stateClaims (informationEventTree I ω₀) q) := by
+  apply stateClaims_bookSecurities
+  intro ht
+  have he := (information_terminal_iff I ω₀ _).mp ht
+  have hv := congrArg Fin.val he
+  change 0 = T at hv
+  omega
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Fixed-date debt examples
+
+Kreps I, p. 404. A date-to-date debt pays one in every maturity-date contingency.
+It can trade only at issue, or throughout the intervening dates. A third variant
+opens in one particular contingency and trades only in its subtree before maturity.
+Each literal construction is checked against every clause of Assumption 16.5.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {Ω : Type*} {T : ℕ}
+
+/-- Every information contingency contains a state, without a representative as extra data. -/
+theorem contingency_has_state (I : InformationStructure Ω T) (n : Contingency I) :
+    ∃ ω, stateContingency I ω n.1 = n := by
+  rcases n with ⟨t, q⟩
+  induction q using Quotient.inductionOn with
+  | _ ω => exact ⟨ω, rfl⟩
+
+open Classical in
+/-- A debt paying one at maturity, trading only on its issue date or throughout its life. -/
+noncomputable def datedDebt (I : InformationStructure Ω T) (ω₀ : Ω)
+    (issue maturity : Fin (T + 1)) (retrade : Bool) (q : Contingency I → Unit → ℝ) :
+    Securities (Contingency I) Unit where
+  predecessor := (informationEventTree I ω₀).predecessor
+  trades := fun n _ => if retrade then issue ≤ n.1 ∧ n.1 < maturity else n.1 = issue
+  price := q
+  dividend := fun n _ => if n.1 = maturity then 1 else 0
+
+/-- Fixed-date debt, with either printed trading convention, satisfies Assumption 16.5. -/
+theorem datedDebt_bookSecurities (I : InformationStructure Ω T) (ω₀ : Ω)
+    {issue maturity : Fin (T + 1)} (him : issue < maturity) (retrade : Bool)
+    (q : Contingency I → Unit → ℝ) :
+    BookSecurities (informationEventTree I ω₀) (datedDebt I ω₀ issue maturity retrade q) := by
+  classical
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    simp only [datedDebt]
+    split_ifs <;> norm_num
+  · intro n s hn
+    have ht : n.1 < maturity := by
+      cases retrade <;> simp only [datedDebt, Bool.false_eq_true, ite_false,
+        ite_true] at hn
+      · exact hn ▸ him
+      · exact hn.2
+    have hnt : ¬ Terminal (informationEventTree I ω₀) n := by
+      intro h
+      have he := (information_terminal_iff I ω₀ n).mp h
+      rw [he] at ht
+      exact (not_lt_of_ge (Fin.le_last maturity)) ht
+    unfold Terminal at hnt
+    push Not at hnt
+    exact hnt
+  · intro n s hn
+    have hm : n.1 = maturity := by
+      by_contra hm
+      simp [datedDebt, hm] at hn
+    obtain ⟨ω, hω⟩ := contingency_has_state I n
+    have ht : issue < n.1 := hm ▸ him
+    have hmem := stateContingency_ancestor I ω₀ ω ht.le
+    rw [hω] at hmem
+    refine ⟨stateContingency I ω issue, ⟨hmem, ?_⟩, ?_⟩
+    · intro he
+      exact (ne_of_lt ht) (congrArg Sigma.fst he)
+    · cases retrade <;> simp [datedDebt, stateContingency, him]
+
+open Classical in
+/-- A debt issued in one information cell, traded in its subtree and paid at the maturity date. -/
+noncomputable def subtreeDebt (I : InformationStructure Ω T) (ω₀ : Ω)
+    (issue : Contingency I) (maturity : Fin (T + 1)) (q : Contingency I → Unit → ℝ) :
+    Securities (Contingency I) Unit where
+  predecessor := (informationEventTree I ω₀).predecessor
+  trades := fun n _ => issue ∈ ancestry (informationEventTree I ω₀) n ∧ n.1 < maturity
+  price := q
+  dividend := fun n _ =>
+    if issue ∈ ancestry (informationEventTree I ω₀) n ∧ n.1 = maturity then 1 else 0
+
+/-- The debt confined to its issuing contingency's subtree satisfies Assumption 16.5. -/
+theorem subtreeDebt_bookSecurities (I : InformationStructure Ω T) (ω₀ : Ω)
+    (issue : Contingency I) {maturity : Fin (T + 1)} (him : issue.1 < maturity)
+    (q : Contingency I → Unit → ℝ) :
+    BookSecurities (informationEventTree I ω₀) (subtreeDebt I ω₀ issue maturity q) := by
+  classical
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · intro n s
+    simp only [subtreeDebt]
+    split_ifs <;> norm_num
+  · intro n s hn
+    have ht : n.1 < maturity := hn.2
+    have hnt : ¬ Terminal (informationEventTree I ω₀) n := by
+      intro h
+      rw [(information_terminal_iff I ω₀ n).mp h] at ht
+      exact (not_lt_of_ge (Fin.le_last maturity)) ht
+    unfold Terminal at hnt
+    push Not at hnt
+    exact hnt
+  · intro n s hn
+    have hm : issue ∈ ancestry (informationEventTree I ω₀) n ∧ n.1 = maturity := by
+      by_contra hm
+      simp [subtreeDebt, hm] at hn
+    refine ⟨issue, ⟨hm.1, ?_⟩, self_mem_ancestry _ _, him⟩
+    intro he
+    have hd := congrArg Sigma.fst he
+    rw [hd, hm.2] at him
+    exact lt_irrefl _ him
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -4281,3 +5944,136 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.nondefunct_security_bound
 #print axioms Kreps.TimeAndUncertainty.nondefunct_iff_positive
 #print axioms Kreps.TimeAndUncertainty.proposition_16_13
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.mk
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.consumption
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.utility
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.endowment
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.endowment_mem
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.production
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.production_nonempty
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.share
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.share_nonneg
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.Economy.share_sum
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.wealth
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.mk
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.consumption_mem
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.budget
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.consumer_optimal
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.production_mem
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.firm_optimal
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.clearing
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.SociallyFeasible
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.WalrasianEquilibrium.sociallyFeasible
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.wealth_scale
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4a
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.LocallyInsatiableOn
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.GloballyInsatiableOn
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.LocallyInsatiableOn.globally
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4b
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4c
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.equilibrium_profit_nonneg
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.endowment_affordable
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.aggregate_wealth
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4e_walras
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.excessSupply
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.excessSupply_nonneg
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.value_excessSupply
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.equilibrium_complementarity
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4e_free_good
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.positive_prices_exact_clearing
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.FreeDisposalGood
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4d_firm
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_4d_consumer
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.StrictlyDesirableGood
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_5_part1
+#print axioms Kreps.TimeAndUncertainty.GeneralEquilibrium.proposition_14_5_part2
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.ParetoDominates
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.ParetoEfficient
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.AggregateFeasible
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.sociallyFeasible_sum
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.better_cheaper
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.weakly_preferred_cost
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.strictly_preferred_cost
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.dot_mono
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.equation_15_1
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.equation_15_2
+#print axioms Kreps.TimeAndUncertainty.ProductionWelfare.proposition_15_2
+#print axioms Kreps.TimeAndUncertainty.stampedCommodity
+#print axioms Kreps.TimeAndUncertainty.stampedWheat
+#print axioms Kreps.TimeAndUncertainty.stampedWheat_injective
+#print axioms Kreps.TimeAndUncertainty.stamped_commodity_dimension
+#print axioms Kreps.TimeAndUncertainty.relabelConsumption
+#print axioms Kreps.TimeAndUncertainty.relabelConsumption_nonnegative
+#print axioms Kreps.TimeAndUncertainty.contingentValue_relabel
+#print axioms Kreps.TimeAndUncertainty.CommodityInsatiable
+#print axioms Kreps.TimeAndUncertainty.ProductionRegularConsumers
+#print axioms Kreps.TimeAndUncertainty.production_wheat_price_positive
+#print axioms Kreps.TimeAndUncertainty.production_equilibrium_consequences
+#print axioms Kreps.TimeAndUncertainty.proposition_16_2
+#print axioms Kreps.TimeAndUncertainty.spot_price_nonnegative
+#print axioms Kreps.TimeAndUncertainty.spot_wheat_positive
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE.mk
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE.feasible
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE.optimal
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE.goods_clearing
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedEPPPE.securities_clearing
+#print axioms Kreps.TimeAndUncertainty.problem_16_1b
+#print axioms Kreps.TimeAndUncertainty.problem_16_1c
+#print axioms Kreps.TimeAndUncertainty.scaledMoneySpot
+#print axioms Kreps.TimeAndUncertainty.scaledMoneyClaims
+#print axioms Kreps.TimeAndUncertainty.scaledMoneyPosition
+#print axioms Kreps.TimeAndUncertainty.scaledMoney_claim_cost
+#print axioms Kreps.TimeAndUncertainty.scaledMoney_spot_value
+#print axioms Kreps.TimeAndUncertainty.cashClaims_budget_rescale
+#print axioms Kreps.TimeAndUncertainty.cashClaims_prices_rescale
+#print axioms Kreps.TimeAndUncertainty.cashClaims_equilibrium_rescale
+#print axioms Kreps.TimeAndUncertainty.stateContingency
+#print axioms Kreps.TimeAndUncertainty.InCell
+#print axioms Kreps.TimeAndUncertainty.statePath
+#print axioms Kreps.TimeAndUncertainty.commonHistory
+#print axioms Kreps.TimeAndUncertainty.statePath_commonHistory
+#print axioms Kreps.TimeAndUncertainty.replaceContingency
+#print axioms Kreps.TimeAndUncertainty.statePath_replaceContingency
+#print axioms Kreps.TimeAndUncertainty.eq_replaceContingency
+#print axioms Kreps.TimeAndUncertainty.expectedUtility
+#print axioms Kreps.TimeAndUncertainty.cellProbability
+#print axioms Kreps.TimeAndUncertainty.cellProbability_nonnegative
+#print axioms Kreps.TimeAndUncertainty.positive_state_in_cell
+#print axioms Kreps.TimeAndUncertainty.expectedUtility_common_replacement
+#print axioms Kreps.TimeAndUncertainty.expected_common_improvement
+#print axioms Kreps.TimeAndUncertainty.expected_insatiability_necessary
+#print axioms Kreps.TimeAndUncertainty.expected_insatiability_sufficient
+#print axioms Kreps.TimeAndUncertainty.expected_insatiability_iff
+#print axioms Kreps.TimeAndUncertainty.state_in_cell
+#print axioms Kreps.TimeAndUncertainty.cellProbability_positive_of_fullSupport
+#print axioms Kreps.TimeAndUncertainty.terminal_cellProbability
+#print axioms Kreps.TimeAndUncertainty.problem_16_3
+#print axioms Kreps.TimeAndUncertainty.TradedSecurity
+#print axioms Kreps.TimeAndUncertainty.local_dividend_unit_claim
+#print axioms Kreps.TimeAndUncertainty.problem_16_7
+#print axioms Kreps.TimeAndUncertainty.Terminal
+#print axioms Kreps.TimeAndUncertainty.TerminalState
+#print axioms Kreps.TimeAndUncertainty.terminal_descendant
+#print axioms Kreps.TimeAndUncertainty.stateClaims
+#print axioms Kreps.TimeAndUncertainty.stateClaims_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.stateClaims_future_value
+#print axioms Kreps.TimeAndUncertainty.stateClaims_price_ratio
+#print axioms Kreps.TimeAndUncertainty.stateClaims_viable
+#print axioms Kreps.TimeAndUncertainty.stateClaims_pricing_proportional
+#print axioms Kreps.TimeAndUncertainty.problem_16_6_state
+#print axioms Kreps.TimeAndUncertainty.stateContingency_ancestor
+#print axioms Kreps.TimeAndUncertainty.inCell_of_state_ancestor
+#print axioms Kreps.TimeAndUncertainty.information_terminal_iff
+#print axioms Kreps.TimeAndUncertainty.terminalStateEquiv
+#print axioms Kreps.TimeAndUncertainty.stateClaims_information_trades
+#print axioms Kreps.TimeAndUncertainty.stateClaims_information_dividend
+#print axioms Kreps.TimeAndUncertainty.problem_16_6_information
+#print axioms Kreps.TimeAndUncertainty.information_stateClaims_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.contingency_has_state
+#print axioms Kreps.TimeAndUncertainty.datedDebt
+#print axioms Kreps.TimeAndUncertainty.datedDebt_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.subtreeDebt
+#print axioms Kreps.TimeAndUncertainty.subtreeDebt_bookSecurities
