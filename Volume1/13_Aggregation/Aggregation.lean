@@ -60,6 +60,8 @@ import Aggregation.ExcessDemand
 import Aggregation.ExcessDemandFunction
 import Aggregation.EndowmentPriceCounterexample
 
+import Aggregation.DebreuDecomposition
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

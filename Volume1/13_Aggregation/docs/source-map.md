@@ -2,7 +2,7 @@
 
 Source: Kreps, *Microeconomic Foundations I*, Chapter 13, pp. 306–328. Printed page numbers
 are used throughout. The source PDF is excluded from version control. The formulas on
-pp. 308, 313, 315 and 320 were checked against rendered page images as well as extracted text.
+pp. 308, 313, 315, 320 and 328 were checked against rendered page images as well as extracted text.
 
 **This is a checkpoint.** “Proved” applies only to the stated entry, not to the chapter.
 Copied supporting theorems are reusable infrastructure, not substitutes for source wrappers.
@@ -49,7 +49,7 @@ Copied supporting theorems are reusable infrastructure, not substitutes for sour
 | 13.3 | 327 | Proved | `firstUtility_rationalizes`, `secondUtility_rationalizes`, their continuity, concavity and local-nonsatiation proofs provide explicit utility witnesses for the literal p. 313 observations. |
 | 13.4(a–e) | 327–328 | Open | Complete all steps of the prescribed proof of Proposition 13.3: scaling of unit-income demand, weighted-product income allocation and feasible allocation comparisons, including zero-share endpoints. |
 | 13.5 | 328 | Proved | `ExcessDemand` and `ExcessDemandFunction` transfer nonemptiness, attained value, convexity/uniqueness, joint sequential closed graph/local compact bounds, homogeneity and Walras' law. The translated optimizer attains the same `EndowmentValue`, whose continuity and homogeneity are proved in 13.4. The aggregate conclusions are the four 13.6 wrappers. |
-| 13.6 | 328 | Open | The prescribed SMD preliminary construction: positive coordinate coefficients on normalized prices, the decomposition into `e_h - p_h p`, its aggregate and Walras identities, and the two-price revealed-preference property. |
+| 13.6 | 328 | Corrected and proved | `DebreuDecomposition`: explicit Euclidean normalization, compactness, constant positive coefficients, continuous prescribed components, summation and Walras identities, and strict revealed preference for distinct normalized prices. A diagonal counterexample proves that part (c) needs this qualification. The signs of own/other components are proved with the necessary nonzero-other-coordinate condition. This does not complete Theorem 13.8. |
 | 13.7 | 328 | Open | Compute the exact inner radius of `{1,2,3,4}` in one dimension and of its two-dimensional Cartesian square in the Euclidean metric; prove both upper and lower bounds. |
 
 ## Reuse and consistency

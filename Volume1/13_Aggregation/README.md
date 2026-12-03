@@ -9,7 +9,8 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
 | Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `Antonelli` |
 | Proposition 13.4(a–e), p. 315 | Proved: the endowment consumer problem has optimizing solutions, the stated convexity/uniqueness and continuity properties, price homogeneity and Walras' law, including zero endowments. | `EndowmentDemand` |
-| Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `ExcessDemand`, `CorrespondenceAggregation` |
+| Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `DebreuDecomposition` | Prescribed preliminary SMD construction and the necessary distinct-price correction. |
+| `ExcessDemand`, `CorrespondenceAggregation` |
 | Corollary 13.7, p. 316 | Proved: strictly convex preferences yield continuous individual and aggregate excess-demand functions, homogeneous in prices and satisfying Walras' law. | `ExcessDemandFunction` |
 | Revealed preference, p. 317 | Proved: individual net trades cannot be mutually strictly affordable at two observed prices. | `ExcessDemand` |
 | Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentPriceCounterexample` |
@@ -19,6 +20,7 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Proposition 13.10(c), p. 320 | Proved with the corrected infimum convention: aggregate scalar radius is bounded by the sum of the largest individual radii, with an explicit descending-order bridge. | `InnerRadius`, `LargestRadii` |
 | Corollary 13.11, p. 320 | Proved with the corrected infimum convention: every positive partial sum of a heterogeneous sequence has scalar radius at most `k × B`, and its average has radius at most `k × B / n`, in the Euclidean metric. | `InnerRadius`, `LargestRadii` |
 | 100-consumer example, pp. 318–319 | Proved: exactly 101 aggregate bundles, the exact per-capita grid, and its nonconvexity. | `TwoPointReplication` |
+| Problem 13.6, p. 328 | Corrected and proved: compactness supplies positive coefficients; the prescribed components sum to excess demand, obey Walras' law and satisfy strict revealed preference at distinct prices. | `DebreuDecomposition` |
 | Problem 13.1, p. 326 | Proved: identical continuous locally nonsatiated homothetic preferences can fail the demand-aggregation identity without convexity. | `HomotheticCounterexample` |
 
 The package uses the same pinned Lean 4.34.0 / Mathlib 4.34.0 environment as Chapters 1–12.

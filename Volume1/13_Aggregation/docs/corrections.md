@@ -49,3 +49,19 @@ Proposition 13.1 is stated using nonempty production sets and extended-real supr
 unbounded profits are included and each individual profit is greater than negative infinity.
 There is no covert finiteness, convexity or attainment restriction. The supply identity
 also holds for empty production sets; the attainment equivalence treats zero firms correctly.
+
+## Problem 13.6(c): distinct prices
+
+The rendered p. 328 states a weak cross-affordability premise and a strict reverse
+conclusion without requiring different prices. At identical prices, the Walras identity
+in part (b) makes the premise true and the conclusion false. The formal theorem
+`problem_13_6c_needs_distinct_prices` records this contradiction. The corrected
+`problem_13_6c` proves the strict conclusion for distinct Euclidean-normalized prices.
+
+The price region uses coordinates **at least** epsilon, as printed, and Euclidean
+unit norm. Compactness supplies a constant positive shift; no coefficient selection
+or rationalization is assumed. The own coordinate is strictly positive only when
+another price coordinate is nonzero (in particular, with positive prices and at least
+two goods). In one dimension the component is zero. The assembled `problem_13_6`
+includes the decomposition, continuity, Walras identities and corrected two-price
+property. Theorem 13.8's full preference realization remains open.
