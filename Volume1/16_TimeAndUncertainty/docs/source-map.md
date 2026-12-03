@@ -68,7 +68,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.13, p. 436 | COMPLETE for requested exchange theorem, via `proposition_16_15`. Optional production extension is OPEN. |
 | 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
 | 16.15, p. 436 | OPEN: fully specified firms/financial plans meta-proposition and subsequent-owner caveat. |
-| 16.16, p. 436 | OPEN: modified Alice–Bob example without negative equity prices or shareholder levies. |
+| 16.16, p. 436 | COMPLETE: `problem_16_16` proves exact no-disposal and destructive equilibria for endowments (10.5,18,0)/(10.5,0,18) and the footnote technology. The firm finances the unit input by savings debt, pays strictly positive dividends, and clears its books without shareholder levies. Both equity prices are positive. Both initial owners prefer disposal despite its lower equity value and strictly lower discounted profit. Terminal replication, the actual Chapter-14 production benchmark, coordinate/utility bounds, Alice’s later cancellation incentive and Bob’s resulting inability to deliver are proved. |
 
 No numerical illustration, finite special case, assumption of an equilibrium, or copied declaration
 count is reported as completing one of these open source obligations.
@@ -222,8 +222,8 @@ profit at nonnegative prices; destruction has strictly negative discounted profi
 Both initial shareholders nevertheless prefer the destructive equilibrium. Alice’s
 post-trade incentive to cancel is proved, together with Bob’s resulting inability
 to fulfill his promises. This last counterfactual is not presented as another
-feasible equilibrium. The no-levy, positive-equity variant in Problem 16.16 remains
-OPEN and is distinct from this completed example.
+feasible equilibrium. The distinct no-levy, positive-equity variant in Problem 16.16 is now completed
+in `FinancedEquity`, `ProductiveAliceBob` and `ProductiveWelfare`.
 
 ## Martingale characterization and conditioning
 
@@ -254,3 +254,38 @@ Concrete markets exhibit both a viable incomplete case and a complete case with
 unique probabilities. The zero-price boundary example proves that dropping full
 support admits an arbitrage even though the conditional-mean equations hold.
 See the corrections inventory for this necessary source qualification.
+
+## Productive positive-equity variant
+
+The footnote technology on printed p. 428 was checked visually, together with
+Problem 16.16 on p. 436. One unit of date-zero input yields two units in each
+terminal state. The original endowments are exactly the exercise's suggested
+(10.5,18,0) and (10.5,0,18), with half equity ownership each. The alternative plan
+discards 0.01 only in the first terminal state.
+
+Financing is explicit. The firm borrows 1/q savings units, spending the proceeds
+on its input; terminal output repays that debt and the balance is distributed as
+equity dividends. The consumer savings sum equals the firm's debt, so total
+savings supply remains zero. `equityConsumption_financing` proves the exact
+portfolio correspondence with an unlevered calculation and transports global
+optimality over every feasible alternative. Neither initial nor terminal levies
+are needed. Short equity positions retain ordinary delivery obligations.
+
+Without disposal, q=121/40 and equity costs 101/20; consumers obtain (10,19,1)
+and (10,1,19). With disposal, q=4399/4398 and equity costs 2189/2199; net dividends
+are (435601/439900,4400/4399), both strictly positive. All holdings and consumption
+coordinates are exact rationals. `productive_financed_values` records the actual
+financed savings holdings, distinct from the intermediate unlevered positions.
+
+The unit-input, full-output plan maximizes profit at either equilibrium's compatible
+nonnegative state prices. Disposal strictly lowers discounted profit. Both initial
+owners nevertheless prefer the destructive equilibrium, which also has lower equity
+value. The benchmark with consumption ten each is a full Walrasian equilibrium
+of `productiveEconomy`, using the Chapter 14 production and wealth definitions.
+Every destructive consumption coordinate differs from ten by less than 0.01;
+each utility loss is positive and less than 0.001. These bounds use kernel-checked
+rational arithmetic and log tangent inequalities, not floating-point estimates.
+
+Alice's post-trade incentive to cancel disposal and Bob's resulting inability to
+deliver are proved at fixed prices, debt and portfolios. The counterfactual is
+not another equilibrium. The general complete-market firms theorem remains OPEN.

@@ -78,6 +78,11 @@ import TimeAndUncertainty.MartingaleInformation
 
 import TimeAndUncertainty.MartingaleExamples
 
+import TimeAndUncertainty.FinancedEquity
+
+import TimeAndUncertainty.ProductiveAliceBob
+import TimeAndUncertainty.ProductiveWelfare
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

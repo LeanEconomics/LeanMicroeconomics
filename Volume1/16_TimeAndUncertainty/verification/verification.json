@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T21:57:19.929310+00:00",
-  "theorems": 425,
+  "checked_at_utc": "2026-12-03T22:09:04.689268+00:00",
+  "theorems": 455,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -62,9 +62,12 @@
     "TimeAndUncertainty/TreeConditioning.lean": 10,
     "TimeAndUncertainty/MartingalePricing.lean": 11,
     "TimeAndUncertainty/MartingaleInformation.lean": 6,
-    "TimeAndUncertainty/MartingaleExamples.lean": 21
+    "TimeAndUncertainty/MartingaleExamples.lean": 21,
+    "TimeAndUncertainty/FinancedEquity.lean": 3,
+    "TimeAndUncertainty/ProductiveAliceBob.lean": 7,
+    "TimeAndUncertainty/ProductiveWelfare.lean": 20
   },
-  "audited_declarations": 673,
+  "audited_declarations": 722,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -3430,6 +3433,251 @@
       "name": "Kreps.TimeAndUncertainty.twoStateBondArrow_bookSecurities",
       "kind": "theorem",
       "module": "TimeAndUncertainty/MartingaleExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.capitalAdjustedEndowment",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.financedDividend",
+      "kind": "def",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.equityConsumption_financing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.feasible",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.goods_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.savings_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.equity_clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.financedEquityEquilibrium_of_exchange",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.financed_firm_clears_books",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/FinancedEquity.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveEndowment",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveAdjusted",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveAdjusted_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveBaselineConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_baseline_exchange",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_baseline_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveDestructionDividend",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveDestructionSavings",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveDestructionEquity",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveDestructionConsumption",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveDestructionConsumption_formula",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_destruction_exchange",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveFinancedSavings",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_destruction_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_positive_equity_dividends",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveAliceBob.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_baseline_utility",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_nine_improves",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_destruction_above_nine",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_destruction_unanimous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_lower_equity_preferred",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_alice_cancellation",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_bob_cancellation_infeasible",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveTechnology",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_plans_feasible",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_profit_maximum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_disposal_profit_loss",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productiveEconomy",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_complete_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_consumption_close",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_alice_ahead",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_baseline_cannot_equalize",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_destructive_spanning",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_complete_utility_gap",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_financing_accounts",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_profit_price_systems",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.productive_financed_values",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_16",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ProductiveWelfare.lean"
     }
   ],
   "full_build": "passed",
@@ -6669,6 +6917,251 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.capitalAdjustedEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.financedDividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.equityConsumption_financing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.goods_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.savings_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.equity_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.financedEquityEquilibrium_of_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.financed_firm_clears_books": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveAdjusted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveAdjusted_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveBaselineConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_baseline_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_baseline_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveDestructionDividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveDestructionSavings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveDestructionEquity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveDestructionConsumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveDestructionConsumption_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_destruction_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveFinancedSavings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_destruction_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_positive_equity_dividends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_baseline_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_nine_improves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_destruction_above_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_destruction_unanimous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_lower_equity_preferred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_alice_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_bob_cancellation_infeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_plans_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_profit_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_disposal_profit_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productiveEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_complete_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_consumption_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_alice_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_baseline_cannot_equalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_destructive_spanning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_complete_utility_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_financing_accounts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_profit_price_systems": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.productive_financed_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -6733,16 +7226,19 @@
     "TimeAndUncertainty/MartingalePricing.lean": "23fa6f29d676b6ba957a008a45454d7346c99c32d71c5469d0f4febbd44a5ff1",
     "TimeAndUncertainty/MartingaleInformation.lean": "2dd185fb4297aafeccc5f605f6a10dc79c4a70388f3b57d364c4dbfbe0c3a976",
     "TimeAndUncertainty/MartingaleExamples.lean": "21b56196e8fe8b3718617a2776c4a18867179092df0b87709f42aa82e9ee4c48",
-    "TimeAndUncertainty.lean": "804bf4ed7d5852ed58c5c929a60e552be9c458358399c2f99c50a3998eeaded2",
+    "TimeAndUncertainty/FinancedEquity.lean": "dcfa3305c5387b39c986a80a9d9f89162a9d55ad59b434569ff6bf2c30a7c304",
+    "TimeAndUncertainty/ProductiveAliceBob.lean": "56cc3a2335b1916a67977570c60aa104bc4e18051ef67ea707b19a79c84d6d21",
+    "TimeAndUncertainty/ProductiveWelfare.lean": "0f020197a9714f17a003563c99968cde56dd5a856ff5293d6050cc16a3de550a",
+    "TimeAndUncertainty.lean": "2cec7034ba5cae74cf845ce1d0436aad12f61117d989a1779fcd74d9954ad162",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "e0f123c89bc105df7b58b6a6e47a708d35370e9ac2032bb5daf11eae389870f9",
+    "proof-manifest.json": "483c78ee0fa2d2523ae48fb2329ab14cd810c3166ada64a8e4d0cbd028796188",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "521770106f0ff82572fef6a98fc47767bcea7a2cdb64712e6843bfc2f08300f1",
+  "fresh_audit_sha256": "59665caef21be42f1fdca781d6d0a54ec2463c49d3c3383c9b9f88e87984f101",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

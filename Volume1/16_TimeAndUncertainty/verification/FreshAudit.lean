@@ -8361,6 +8361,549 @@ theorem twoStateBondArrow_bookSecurities (a : ℝ) :
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Investment financed through the savings market
+
+Kreps I, footnotes 11–12 on pp. 428, 430 and Problem 16.16, p. 436.
+The firm borrows k/q savings units to buy investment k at date zero. At each
+terminal node it repays k/q and pays its remaining output to shareholders.
+No initial or terminal shareholder levy is imposed. Consumer portfolios are
+transported from the equivalent unlevered formulation by adding b*k/q to savings
+for an equity holding b; equity loses the investment cost k in present value.
+The proof preserves arbitrary feasible alternatives, not only the optimum.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Deduct each initial half-owner's share of investment for the equivalent unlevered budget. -/
+noncomputable def capitalAdjustedEndowment (e : Fin 3 → ℝ) (k : ℝ) : Fin 3 → ℝ :=
+  ![e 0 - k / 2, e 1, e 2]
+
+/-- Output remaining after repayment of the firm's savings debt. -/
+noncomputable def financedDividend (d : Fin 2 → ℝ) (k q : ℝ) : Fin 2 → ℝ :=
+  fun j => d j - k / q
+
+/-- Borrowing the investment and adjusting each shareholder's savings replicates the unlevered
+consumption exactly. -/
+theorem equityConsumption_financing (e : Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (k q Q a b : ℝ) (hq : q ≠ 0) :
+    equityConsumption e (financedDividend d k q) q (Q - k) (a + b * (k / q)) b =
+      equityConsumption (capitalAdjustedEndowment e k) d q Q a b := by
+  funext n
+  fin_cases n <;> simp [equityConsumption, capitalAdjustedEndowment, financedDividend]
+  · field_simp
+    ring
+  · ring
+  · ring
+
+variable (e : Fin 2 → Fin 3 → ℝ) (d : Fin 2 → ℝ) (k q Q : ℝ)
+  (x : Fin 2 → Fin 3 → ℝ) (saving equity : Fin 2 → ℝ)
+
+/-- Conditional equilibrium with the firm financing investment by borrowing: savings clear
+including the firm, equity supply is one, and goods include actual input and output. -/
+structure FinancedEquityEquilibrium : Prop where
+  feasible : ∀ h, EquityFeasible (e h) (financedDividend d k q) q Q (x h) (saving h) (equity h)
+  optimal : ∀ h z a b, EquityFeasible (e h) (financedDividend d k q) q Q z a b →
+    aliceBobUtility z ≤ aliceBobUtility (x h)
+  goods_clearing : ∀ n, (∑ h, x h n) = (∑ h, e h n) + (![-k, d 0, d 1] : Fin 3 → ℝ) n
+  savings_clearing : (∑ h, saving h) - k / q = 0
+  equity_clearing : ∑ h, equity h = 1
+
+/-- Transport full consumer optimality and market clearing to debt financing using the explicit
+portfolio correspondence. -/
+theorem financedEquityEquilibrium_of_exchange (e : Fin 2 → Fin 3 → ℝ) (d : Fin 2 → ℝ)
+    (k q Q : ℝ) (x : Fin 2 → Fin 3 → ℝ) (saving equity : Fin 2 → ℝ) (hq : q ≠ 0)
+    (hE : EquityExchangeEquilibrium (fun h => capitalAdjustedEndowment (e h) k)
+      d q Q x saving equity) :
+    FinancedEquityEquilibrium e d k q (Q - k) x
+      (fun h => saving h + equity h * (k / q)) equity := by
+  refine ⟨?_, ?_, ?_, ?_, hE.equity_clearing⟩
+  · intro h
+    have hf := hE.feasible h
+    change (∀ n, 0 ≤ x h n) ∧ x h ≤ _
+    rw [equityConsumption_financing _ _ _ _ _ _ _ hq]
+    exact hf
+  · intro h z a b hz
+    apply hE.optimal h z (a - b * (k / q)) b
+    have he := equityConsumption_financing (e h) d k q Q (a - b * (k / q)) b hq
+    rw [sub_add_cancel] at he
+    change (∀ n, 0 ≤ z n) ∧ z ≤ _ at hz ⊢
+    rw [he] at hz
+    exact hz
+  · intro n
+    have hc := hE.goods_clearing n
+    fin_cases n <;> simp [Fin.sum_univ_two, capitalAdjustedEndowment] at hc ⊢ <;> linarith
+  · rw [Finset.sum_add_distrib, ← Finset.sum_mul, hE.savings_clearing, hE.equity_clearing]
+    ring
+
+/-- Debt proceeds pay the exact initial input; output repays debt and the remainder is paid as
+dividends. -/
+theorem financed_firm_clears_books (d : Fin 2 → ℝ) (k q : ℝ) (hq : q ≠ 0) :
+    q * (k / q) = k ∧ ∀ j, d j - k / q - financedDividend d k q j = 0 := by
+  constructor
+  · exact mul_div_cancel₀ k hq
+  · intro j
+    simp [financedDividend]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Productive Alice–Bob equilibria with no shareholder levies
+
+Kreps I, footnotes 11–12 on pp. 428, 430 and Problem 16.16, p. 436.
+The requested endowments are (10.5,18,0) and (10.5,0,18). Unit investment
+produces two in each terminal state; the alternative plan discards 0.01 only
+in state one. The firm borrows its unit input and pays debt before dividends.
+
+The unlevered calculations are intermediate certificates. FinancedEquity
+transports all budgets, feasible alternatives and global utility maximization
+to the actual financed equilibria. Savings clear including the firm's debt;
+equity has supply one with initial half ownership. Exact rational prices and
+portfolios are used throughout. Both equity prices and every net dividend are
+strictly positive. These are equilibria conditional on the firm's announced plan,
+as in the source; disposal is not claimed to maximize profit.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- The exact Problem 16.16 endowments: Alice (10.5,18,0), Bob (10.5,0,18). -/
+noncomputable def productiveEndowment : Fin 2 → Fin 3 → ℝ :=
+  ![![21 / 2, 18, 0], ![21 / 2, 0, 18]]
+
+/-- Equivalent unlevered endowments after each initial half-owner contributes half of the unit
+investment. -/
+noncomputable def productiveAdjusted : Fin 2 → Fin 3 → ℝ :=
+  fun h => capitalAdjustedEndowment (productiveEndowment h) 1
+
+/-- The adjusted date-zero endowment is exactly ten for both consumers. -/
+theorem productiveAdjusted_formula : productiveAdjusted = ![![10, 18, 0], ![10, 0, 18]] := by
+  funext h n
+  fin_cases h <;> fin_cases n <;>
+    norm_num [productiveAdjusted, productiveEndowment, capitalAdjustedEndowment]
+
+/-- Without disposal the two consumers consume (10,19,1) and (10,1,19). -/
+noncomputable def productiveBaselineConsumption : Fin 2 → Fin 3 → ℝ :=
+  ![![10, 19, 1], ![10, 1, 19]]
+
+/-- Full consumer optimality and clearing in the equivalent unlevered no-disposal market. -/
+theorem productive_baseline_exchange :
+    EquityExchangeEquilibrium productiveAdjusted (fun _ => 2) (121 / 40) (121 / 20)
+      productiveBaselineConsumption 0 (fun _ => 1 / 2) := by
+  have he : ∀ h, equityConsumption (productiveAdjusted h) (fun _ => 2)
+      (121 / 40) (121 / 20) 0 (1 / 2) = productiveBaselineConsumption h := by
+    rw [productiveAdjusted_formula]
+    intro h
+    funext n
+    fin_cases h <;> fin_cases n <;> norm_num [equityConsumption, productiveBaselineConsumption]
+  have hx : ∀ h n, 0 ≤ productiveBaselineConsumption h n := by
+    intro h n
+    fin_cases h <;> fin_cases n <;> norm_num [productiveBaselineConsumption]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact ⟨hx h, (he h).symm.le⟩
+  · intro h z a b hz
+    rw [← he h]
+    apply equityConsumption_optimal _ _ _ _ _ _ ?_ ?_ ?_ z a b hz
+    · rw [he]
+      exact hx h
+    · rw [he]
+      fin_cases h <;> norm_num [shiftedLogGradient, aliceBobWeights, productiveBaselineConsumption]
+    · rw [he]
+      fin_cases h <;> norm_num [shiftedLogGradient, aliceBobWeights, productiveBaselineConsumption]
+  · rw [productiveAdjusted_formula]
+    intro n
+    fin_cases n <;> norm_num [Fin.sum_univ_two, productiveBaselineConsumption]
+  · simp
+  · norm_num [Fin.sum_univ_two]
+
+/-- The literal no-disposal equilibrium with debt-financed investment, equity price 101/20 and
+positive firm dividends. -/
+theorem productive_baseline_equilibrium :
+    FinancedEquityEquilibrium productiveEndowment (fun _ => 2) 1 (121 / 40) (101 / 20)
+      productiveBaselineConsumption (fun _ => 20 / 121) (fun _ => 1 / 2) := by
+  convert financedEquityEquilibrium_of_exchange productiveEndowment (fun _ => 2)
+    1 (121 / 40) (121 / 20) productiveBaselineConsumption 0 (fun _ => 1 / 2)
+    (by norm_num) productive_baseline_exchange using 1 <;> norm_num
+
+/-- The firm discards 0.01 of its first-state output, leaving gross outputs (1.99,2). -/
+noncomputable def productiveDestructionDividend : Fin 2 → ℝ := ![199 / 100, 2]
+
+/-- Exact unlevered savings positions, before transporting the investment financing. -/
+noncomputable def productiveDestructionSavings : Fin 2 → ℝ :=
+  ![-57908451 / 16126, 57908451 / 16126]
+
+/-- Exact equity positions; they sum to one and include a large short position for Bob. -/
+noncomputable def productiveDestructionEquity : Fin 2 → ℝ :=
+  ![116139455 / 64504, -116074951 / 64504]
+
+/-- Exact consumption supported by the destructive plan, computed from portfolios and budgets. -/
+noncomputable def productiveDestructionConsumption (h : Fin 2) : Fin 3 → ℝ :=
+  equityConsumption (productiveAdjusted h) productiveDestructionDividend
+    (4399 / 4398) (4388 / 2199) (productiveDestructionSavings h) (productiveDestructionEquity h)
+
+/-- All six consumption coordinates are exact rational numbers. -/
+theorem productiveDestructionConsumption_formula : productiveDestructionConsumption =
+    ![![29323 / 2932, 17593 / 1760, 29323 / 2932],
+      ![29317 / 2932, 87947 / 8800, 29317 / 2932]] := by
+  funext h n
+  fin_cases h <;> fin_cases n <;>
+    norm_num [productiveDestructionConsumption, equityConsumption, productiveAdjusted_formula,
+      productiveDestructionDividend, productiveDestructionSavings, productiveDestructionEquity]
+
+/-- The unlevered destructive equilibrium, including global optimality over all feasible
+portfolios. -/
+theorem productive_destruction_exchange :
+    EquityExchangeEquilibrium productiveAdjusted productiveDestructionDividend
+      (4399 / 4398) (4388 / 2199) productiveDestructionConsumption
+        productiveDestructionSavings productiveDestructionEquity := by
+  have hx : ∀ h n, 0 ≤ productiveDestructionConsumption h n := by
+    rw [productiveDestructionConsumption_formula]
+    intro h n
+    fin_cases h <;> fin_cases n <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact ⟨hx h, le_rfl⟩
+  · intro h z a b hz
+    apply equityConsumption_optimal _ _ _ _ _ _ (hx h) ?_ ?_ z a b hz
+    · fin_cases h <;>
+        norm_num [shiftedLogGradient, aliceBobWeights, equityConsumption,
+          productiveAdjusted_formula, productiveDestructionDividend,
+          productiveDestructionSavings, productiveDestructionEquity]
+    · fin_cases h <;>
+        norm_num [shiftedLogGradient, aliceBobWeights, equityConsumption,
+          productiveAdjusted_formula, productiveDestructionDividend,
+          productiveDestructionSavings, productiveDestructionEquity]
+  · rw [productiveDestructionConsumption_formula, productiveAdjusted_formula]
+    intro n
+    fin_cases n <;> norm_num [Fin.sum_univ_two, productiveDestructionDividend]
+  · norm_num [Fin.sum_univ_two, productiveDestructionSavings]
+  · norm_num [Fin.sum_univ_two, productiveDestructionEquity]
+
+/-- Actual household savings after the firm borrows to fund its investment. -/
+noncomputable def productiveFinancedSavings : Fin 2 → ℝ :=
+  fun h => productiveDestructionSavings h + productiveDestructionEquity h * (4398 / 4399)
+
+/-- The literal destructive equilibrium with positive equity price 2189/2199 and no shareholder
+levy. -/
+theorem productive_destruction_equilibrium :
+    FinancedEquityEquilibrium productiveEndowment productiveDestructionDividend
+      1 (4399 / 4398) (2189 / 2199) productiveDestructionConsumption
+        productiveFinancedSavings productiveDestructionEquity := by
+  convert financedEquityEquilibrium_of_exchange productiveEndowment productiveDestructionDividend
+    1 (4399 / 4398) (4388 / 2199) productiveDestructionConsumption productiveDestructionSavings
+    productiveDestructionEquity (by norm_num) productive_destruction_exchange using 1 <;>
+    norm_num [productiveFinancedSavings]
+  rfl
+
+/-- Both equilibria have strictly positive equity prices and strictly positive net dividends in
+each state. -/
+theorem productive_positive_equity_dividends :
+    (0 : ℝ) < 101 / 20 ∧ (0 : ℝ) < 2189 / 2199 ∧
+      (∀ j, 0 < financedDividend (fun _ => 2) 1 (121 / 40) j) ∧
+      (∀ j, 0 < financedDividend productiveDestructionDividend 1 (4399 / 4398) j) := by
+  norm_num [financedDividend, productiveDestructionDividend, Fin.forall_fin_two]
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Welfare, production and later incentives without levies
+
+Kreps I, Problem 16.16, p. 436, rewriting the example on pp. 427–430.
+Both initial owners strictly prefer disposal despite lower equity value. The
+literal productive technology and full private-ownership economy use the existing
+Chapter 14 definitions; the complete-market benchmark is proved a Walrasian
+equilibrium. Exact log tangent inequalities bound both utility gaps by 0.001.
+
+The firm clears its books without initial or terminal shareholder levies. Bob's
+short equity still carries ordinary delivery obligations. At fixed portfolios,
+Alice prefers cancelling disposal and Bob then cannot fulfill his promises;
+this counterfactual is not asserted to be another feasible equilibrium.
+The general firms meta-proposition and Problem 16.15 remain separate obligations.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- The no-disposal equilibrium gives both consumers log(11)+log(40)/2. -/
+theorem productive_baseline_utility (h : Fin 2) :
+    aliceBobUtility (productiveBaselineConsumption h) = Real.log 11 + Real.log 40 / 2 := by
+  rw [aliceBobUtility_formula]
+  have hl : Real.log 40 = Real.log 20 + Real.log 2 := by
+    rw [← Real.log_mul (by norm_num : (20 : ℝ) ≠ 0) (by norm_num : (2 : ℝ) ≠ 0)]
+    norm_num
+  fin_cases h <;> norm_num [productiveBaselineConsumption] <;> linarith
+
+/-- Nine units at every contingency already improve strictly on the no-disposal outcome. -/
+theorem productive_nine_improves (h : Fin 2) :
+    aliceBobUtility (productiveBaselineConsumption h) < aliceBobUtility (fun _ => 9) := by
+  have hl := Real.log_lt_log (by norm_num : (0 : ℝ) < 11 ^ 2 * 40)
+    (by norm_num : (11 : ℝ) ^ 2 * 40 < 10 ^ 4)
+  rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow, Real.log_pow] at hl
+  rw [productive_baseline_utility, aliceBobUtility_formula]
+  norm_num at hl ⊢
+  linarith
+
+/-- Every destructive-equilibrium consumption coordinate exceeds nine. -/
+theorem productive_destruction_above_nine : ∀ h n, 9 < productiveDestructionConsumption h n := by
+  rw [productiveDestructionConsumption_formula]
+  intro h n
+  fin_cases h <;> fin_cases n <;> norm_num
+
+/-- Both initial shareholders strictly prefer the destructive-plan equilibrium. -/
+theorem productive_destruction_unanimous (h : Fin 2) :
+    aliceBobUtility (productiveBaselineConsumption h) <
+      aliceBobUtility (productiveDestructionConsumption h) := by
+  apply (productive_nine_improves h).trans
+  exact shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1)
+    (x := fun _ => 9) (y := productiveDestructionConsumption h)
+    (fun _ => by norm_num) (fun n => (productive_destruction_above_nine h n).le)
+    (productive_destruction_above_nine h 0)
+
+/-- Both initial owners prefer the outcome with a strictly lower, still positive, equity price. -/
+theorem productive_lower_equity_preferred :
+    (2189 : ℝ) / 2199 < 101 / 20 ∧ ∀ h,
+      aliceBobUtility (productiveBaselineConsumption h) <
+        aliceBobUtility (productiveDestructionConsumption h) :=
+  ⟨by norm_num, productive_destruction_unanimous⟩
+
+/-- After trade Alice strictly prefers cancellation of disposal at fixed prices, debt and
+portfolios. -/
+theorem productive_alice_cancellation :
+    aliceBobUtility (productiveDestructionConsumption 0) <
+      aliceBobUtility (equityConsumption (productiveEndowment 0)
+        (financedDividend (fun _ => 2) 1 (4399 / 4398)) (4399 / 4398) (2189 / 2199)
+        (productiveFinancedSavings 0) (productiveDestructionEquity 0)) := by
+  apply shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1) (j := 1)
+  · intro n
+    exact (by norm_num : (0 : ℝ) ≤ 9).trans (productive_destruction_above_nine 0 n).le
+  · intro n
+    rw [productiveDestructionConsumption_formula]
+    fin_cases n <;>
+      norm_num [equityConsumption, productiveEndowment, financedDividend,
+        productiveFinancedSavings, productiveDestructionSavings, productiveDestructionEquity]
+  · rw [productiveDestructionConsumption_formula]
+    norm_num [equityConsumption, productiveEndowment, financedDividend,
+      productiveFinancedSavings, productiveDestructionSavings, productiveDestructionEquity]
+
+/-- At unchanged portfolios cancelling disposal leaves Bob unable to deliver his first-state
+promises. -/
+theorem productive_bob_cancellation_infeasible :
+    equityConsumption (productiveEndowment 1) (financedDividend (fun _ => 2) 1 (4399 / 4398))
+      (4399 / 4398) (2189 / 2199) (productiveFinancedSavings 1)
+        (productiveDestructionEquity 1) 1 < 0 := by
+  norm_num [equityConsumption, productiveEndowment, financedDividend,
+    productiveFinancedSavings, productiveDestructionSavings, productiveDestructionEquity]
+
+/-- The footnote's technology: invest at most one at date zero, obtain twice the investment in
+each state, with free disposal. -/
+def productiveTechnology : Set (Fin 3 → ℝ) :=
+  {z | ∃ k : ℝ, 0 ≤ k ∧ k ≤ 1 ∧ z 0 ≤ -k ∧ z 1 ≤ 2 * k ∧ z 2 ≤ 2 * k}
+
+/-- Both full-output and proposed destructive production plans belong to the literal technology. -/
+theorem productive_plans_feasible :
+    (![-1, 2, 2] : Fin 3 → ℝ) ∈ productiveTechnology ∧
+      (![-1, 199 / 100, 2] : Fin 3 → ℝ) ∈ productiveTechnology := by
+  constructor
+  · exact ⟨1, by norm_num⟩
+  · exact ⟨1, by norm_num⟩
+
+/-- At nonnegative prices with a nonnegative investment return, unit investment without disposal
+maximizes profit globally. -/
+theorem productive_profit_maximum (p : Fin 3 → ℝ) (hp : ∀ n, 0 ≤ p n)
+    (hret : p 0 ≤ 2 * p 1 + 2 * p 2) {z : Fin 3 → ℝ} (hz : z ∈ productiveTechnology) :
+    p ⬝ᵥ z ≤ p ⬝ᵥ ![-1, 2, 2] := by
+  obtain ⟨k, _, hk, h0, h1, h2⟩ := hz
+  have h0' := mul_le_mul_of_nonneg_left h0 (hp 0)
+  have h1' := mul_le_mul_of_nonneg_left h1 (hp 1)
+  have h2' := mul_le_mul_of_nonneg_left h2 (hp 2)
+  have hb := mul_le_mul_of_nonneg_right hk (show 0 ≤ -p 0 + 2 * p 1 + 2 * p 2 by linarith)
+  simp [dotProduct, Fin.sum_univ_succ]
+  nlinarith
+
+/-- Positive first-state prices make the destructive plan strictly worse for discounted profit. -/
+theorem productive_disposal_profit_loss (p : Fin 3 → ℝ) (hp : 0 < p 1) :
+    p ⬝ᵥ (![-1, 199 / 100, 2] : Fin 3 → ℝ) < p ⬝ᵥ ![-1, 2, 2] := by
+  simp [dotProduct, Fin.sum_univ_succ]
+  linarith
+
+/-- The full Chapter 14 private-ownership economy with literal endowments, half shares, log
+utilities and productive technology. -/
+noncomputable def productiveEconomy : GeneralEquilibrium.Economy (Fin 2) Unit 3 where
+  consumption := fun _ => {x | ∀ n, 0 ≤ x n}
+  utility := fun _ => aliceBobUtility
+  endowment := productiveEndowment
+  endowment_mem := by
+    intro h n
+    fin_cases h <;> fin_cases n <;> norm_num [productiveEndowment]
+  production := fun _ => productiveTechnology
+  production_nonempty := fun _ => ⟨_, productive_plans_feasible.1⟩
+  share := fun _ _ => 1 / 2
+  share_nonneg := by intros; norm_num
+  share_sum := by intro f; norm_num [Fin.sum_univ_two]
+
+/-- The all-markets-at-once benchmark is an actual Walrasian equilibrium: consumption ten each
+and production (−1,2,2). -/
+theorem productive_complete_equilibrium :
+    GeneralEquilibrium.WalrasianEquilibrium productiveEconomy ![1, 1 / 2, 1 / 2]
+      (fun _ _ => 10) (fun _ => ![-1, 2, 2]) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h n
+    norm_num
+  · intro h
+    fin_cases h <;> norm_num [GeneralEquilibrium.wealth, productiveEconomy,
+      productiveEndowment, dotProduct, Fin.sum_univ_succ]
+  · intro h y hy hb
+    change (∀ n, 0 ≤ y n) at hy
+    change aliceBobUtility y ≤ aliceBobUtility (fun _ => 10)
+    apply shiftedLogUtility_optimal (fun n => (aliceBobWeights_positive n).le)
+      (fun n => by linarith [hy n]) (fun _ => by norm_num)
+    fin_cases h <;>
+      norm_num [GeneralEquilibrium.wealth, productiveEconomy, productiveEndowment,
+        dotProduct, Fin.sum_univ_succ] at hb <;>
+      norm_num [shiftedLogGradient, aliceBobWeights, dotProduct, Fin.sum_univ_succ] <;> linarith
+  · intro f
+    exact productive_plans_feasible.1
+  · intro f z hz
+    apply productive_profit_maximum _ ?_ (by norm_num) hz
+    intro n
+    fin_cases n <;> norm_num
+  · intro n
+    fin_cases n <;> norm_num [productiveEconomy, productiveEndowment, Fin.sum_univ_two]
+
+/-- Every destructive consumption coordinate is within one hundredth of the complete-market
+benchmark. -/
+theorem productive_consumption_close : ∀ h n,
+    |productiveDestructionConsumption h n - 10| < 1 / 100 := by
+  rw [productiveDestructionConsumption_formula]
+  intro h n
+  fin_cases h <;> fin_cases n <;> norm_num
+
+/-- Alice has slightly higher utility than Bob in the destructive equilibrium. -/
+theorem productive_alice_ahead :
+    aliceBobUtility (productiveDestructionConsumption 1) <
+      aliceBobUtility (productiveDestructionConsumption 0) := by
+  apply shiftedLogUtility_strict aliceBobWeights_positive (by norm_num : (0 : ℝ) < 1) (j := 0)
+  · intro n
+    exact (by norm_num : (0 : ℝ) ≤ 9).trans (productive_destruction_above_nine 1 n).le
+  · rw [productiveDestructionConsumption_formula]
+    intro n
+    fin_cases n <;> norm_num
+  · rw [productiveDestructionConsumption_formula]
+    norm_num
+
+/-- Identical no-disposal dividends cannot equalize either consumer's terminal consumption. -/
+theorem productive_baseline_cannot_equalize (h : Fin 2) (a b : ℝ) :
+    equityConsumption (productiveEndowment h) (financedDividend (fun _ => 2) 1 (121 / 40))
+      (121 / 40) (101 / 20) a b 1 ≠
+        equityConsumption (productiveEndowment h) (financedDividend (fun _ => 2) 1 (121 / 40))
+          (121 / 40) (101 / 20) a b 2 := by
+  fin_cases h <;> norm_num [equityConsumption, productiveEndowment, financedDividend]
+
+/-- Distinct positive net dividends replicate every terminal transfer with savings and equity. -/
+theorem productive_destructive_spanning : ∀ v : Fin 2 → ℝ, ∃ a b : ℝ, ∀ j,
+    a + b * financedDividend productiveDestructionDividend 1 (4399 / 4398) j = v j := by
+  intro v
+  apply terminal_equity_replication _ ?_ v
+  norm_num [financedDividend, productiveDestructionDividend]
+
+/-- Each consumer's utility loss from the complete-market benchmark is strictly between zero and
+one thousandth, by exact tangent bounds. -/
+theorem productive_complete_utility_gap (h : Fin 2) :
+    0 < aliceBobUtility (fun _ => 10) - aliceBobUtility (productiveDestructionConsumption h) ∧
+      aliceBobUtility (fun _ => 10) - aliceBobUtility (productiveDestructionConsumption h) <
+        1 / 1000 := by
+  have hx : ∀ n, 0 < productiveDestructionConsumption h n + 1 := by
+    intro n
+    linarith [productive_destruction_above_nine h n]
+  have hβ : ∀ n, 0 ≤ aliceBobWeights n := fun n => (aliceBobWeights_positive n).le
+  have h1 := shiftedLogUtility_tangent hβ hx
+    (fun _ => by norm_num : ∀ _ : Fin 3, 0 < (10 : ℝ) + 1)
+  have h2 := shiftedLogUtility_tangent hβ
+    (fun _ => by norm_num : ∀ _ : Fin 3, 0 < (10 : ℝ) + 1) hx
+  have hneg : shiftedLogGradient aliceBobWeights 1 (fun _ => 10) ⬝ᵥ
+      (productiveDestructionConsumption h - (fun _ => 10)) < 0 := by
+    rw [productiveDestructionConsumption_formula]
+    fin_cases h <;> norm_num [shiftedLogGradient, aliceBobWeights, dotProduct, Fin.sum_univ_succ]
+  have hsmall : shiftedLogGradient aliceBobWeights 1 (productiveDestructionConsumption h) ⬝ᵥ
+      ((fun _ => 10) - productiveDestructionConsumption h) < 1 / 1000 := by
+    rw [productiveDestructionConsumption_formula]
+    fin_cases h <;> norm_num [shiftedLogGradient, aliceBobWeights, dotProduct, Fin.sum_univ_succ]
+  change aliceBobUtility (productiveDestructionConsumption h) - aliceBobUtility (fun _ => 10) ≤
+    _ at h1
+  change aliceBobUtility (fun _ => 10) - aliceBobUtility (productiveDestructionConsumption h) ≤
+    _ at h2
+  exact ⟨by linarith, h2.trans_lt hsmall⟩
+
+/-- Firm borrowing pays the unit input exactly; gross output repays debt and pays the residual
+dividend in each state. -/
+theorem productive_financing_accounts :
+    (121 : ℝ) / 40 * (40 / 121) = 1 ∧
+      (4399 : ℝ) / 4398 * (4398 / 4399) = 1 ∧
+      (∀ j, (2 : ℝ) - 40 / 121 - financedDividend (fun _ => 2) 1 (121 / 40) j = 0) ∧
+      (∀ j, productiveDestructionDividend j - 4398 / 4399 -
+        financedDividend productiveDestructionDividend 1 (4399 / 4398) j = 0) := by
+  norm_num [financedDividend]
+
+/-- At either equilibrium's savings price, every compatible nonnegative state-price vector makes
+unit investment without disposal profit-maximizing. -/
+theorem productive_profit_price_systems (p : Fin 3 → ℝ) (hp : ∀ n, 0 ≤ p n)
+    (h0 : p 0 = 1) (hq : p 1 + p 2 = 121 / 40 ∨ p 1 + p 2 = 4399 / 4398) :
+    ∀ z ∈ productiveTechnology, p ⬝ᵥ z ≤ p ⬝ᵥ ![-1, 2, 2] := by
+  intro z hz
+  apply productive_profit_maximum p hp ?_ hz
+  rcases hq with hq | hq <;> linarith
+
+/-- Exact actual savings portfolios and strictly positive residual dividends for the destructive
+plan. -/
+theorem productive_financed_values :
+    productiveFinancedSavings = ![-23098899123 / 12897868, 23111794059 / 12897868] ∧
+      financedDividend productiveDestructionDividend 1 (4399 / 4398) =
+        ![435601 / 439900, 4400 / 4399] := by
+  constructor
+  · funext h
+    fin_cases h <;>
+      norm_num [productiveFinancedSavings, productiveDestructionSavings,
+        productiveDestructionEquity]
+  · funext j
+    fin_cases j <;> norm_num [financedDividend, productiveDestructionDividend]
+
+/-- Problem 16.16 (p. 436): both fully financed equilibria have positive equity prices and
+dividends, while both initial owners prefer disposal. -/
+theorem problem_16_16 :
+    FinancedEquityEquilibrium productiveEndowment (fun _ => 2) 1 (121 / 40) (101 / 20)
+      productiveBaselineConsumption (fun _ => 20 / 121) (fun _ => 1 / 2) ∧
+    FinancedEquityEquilibrium productiveEndowment productiveDestructionDividend
+      1 (4399 / 4398) (2189 / 2199) productiveDestructionConsumption
+        productiveFinancedSavings productiveDestructionEquity ∧
+    (0 : ℝ) < 101 / 20 ∧ (0 : ℝ) < 2189 / 2199 ∧
+    (∀ j, 0 < financedDividend (fun _ => 2) 1 (121 / 40) j) ∧
+    (∀ j, 0 < financedDividend productiveDestructionDividend 1 (4399 / 4398) j) ∧
+    ∀ h, aliceBobUtility (productiveBaselineConsumption h) <
+      aliceBobUtility (productiveDestructionConsumption h) :=
+  ⟨productive_baseline_equilibrium, productive_destruction_equilibrium,
+    productive_positive_equity_dividends.1, productive_positive_equity_dividends.2.1,
+    productive_positive_equity_dividends.2.2.1, productive_positive_equity_dividends.2.2.2,
+    productive_destruction_unanimous⟩
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -9035,3 +9578,52 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_distribution
 #print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_unique_exact
 #print axioms Kreps.TimeAndUncertainty.twoStateBondArrow_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.capitalAdjustedEndowment
+#print axioms Kreps.TimeAndUncertainty.financedDividend
+#print axioms Kreps.TimeAndUncertainty.equityConsumption_financing
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.mk
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.feasible
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.optimal
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.goods_clearing
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.savings_clearing
+#print axioms Kreps.TimeAndUncertainty.FinancedEquityEquilibrium.equity_clearing
+#print axioms Kreps.TimeAndUncertainty.financedEquityEquilibrium_of_exchange
+#print axioms Kreps.TimeAndUncertainty.financed_firm_clears_books
+#print axioms Kreps.TimeAndUncertainty.productiveEndowment
+#print axioms Kreps.TimeAndUncertainty.productiveAdjusted
+#print axioms Kreps.TimeAndUncertainty.productiveAdjusted_formula
+#print axioms Kreps.TimeAndUncertainty.productiveBaselineConsumption
+#print axioms Kreps.TimeAndUncertainty.productive_baseline_exchange
+#print axioms Kreps.TimeAndUncertainty.productive_baseline_equilibrium
+#print axioms Kreps.TimeAndUncertainty.productiveDestructionDividend
+#print axioms Kreps.TimeAndUncertainty.productiveDestructionSavings
+#print axioms Kreps.TimeAndUncertainty.productiveDestructionEquity
+#print axioms Kreps.TimeAndUncertainty.productiveDestructionConsumption
+#print axioms Kreps.TimeAndUncertainty.productiveDestructionConsumption_formula
+#print axioms Kreps.TimeAndUncertainty.productive_destruction_exchange
+#print axioms Kreps.TimeAndUncertainty.productiveFinancedSavings
+#print axioms Kreps.TimeAndUncertainty.productive_destruction_equilibrium
+#print axioms Kreps.TimeAndUncertainty.productive_positive_equity_dividends
+#print axioms Kreps.TimeAndUncertainty.productive_baseline_utility
+#print axioms Kreps.TimeAndUncertainty.productive_nine_improves
+#print axioms Kreps.TimeAndUncertainty.productive_destruction_above_nine
+#print axioms Kreps.TimeAndUncertainty.productive_destruction_unanimous
+#print axioms Kreps.TimeAndUncertainty.productive_lower_equity_preferred
+#print axioms Kreps.TimeAndUncertainty.productive_alice_cancellation
+#print axioms Kreps.TimeAndUncertainty.productive_bob_cancellation_infeasible
+#print axioms Kreps.TimeAndUncertainty.productiveTechnology
+#print axioms Kreps.TimeAndUncertainty.productive_plans_feasible
+#print axioms Kreps.TimeAndUncertainty.productive_profit_maximum
+#print axioms Kreps.TimeAndUncertainty.productive_disposal_profit_loss
+#print axioms Kreps.TimeAndUncertainty.productiveEconomy
+#print axioms Kreps.TimeAndUncertainty.productive_complete_equilibrium
+#print axioms Kreps.TimeAndUncertainty.productive_consumption_close
+#print axioms Kreps.TimeAndUncertainty.productive_alice_ahead
+#print axioms Kreps.TimeAndUncertainty.productive_baseline_cannot_equalize
+#print axioms Kreps.TimeAndUncertainty.productive_destructive_spanning
+#print axioms Kreps.TimeAndUncertainty.productive_complete_utility_gap
+#print axioms Kreps.TimeAndUncertainty.productive_financing_accounts
+#print axioms Kreps.TimeAndUncertainty.productive_profit_price_systems
+#print axioms Kreps.TimeAndUncertainty.productive_financed_values
+#print axioms Kreps.TimeAndUncertainty.problem_16_16
