@@ -52,6 +52,14 @@ import Aggregation.LargestRadii
 import Aggregation.RadiusNonattainment
 import Aggregation.TwoPointReplication
 
+import Aggregation.Consumer.HomotheticDemand
+import Aggregation.Antonelli
+import Aggregation.EndowmentDemand
+import Aggregation.CorrespondenceAggregation
+import Aggregation.ExcessDemand
+import Aggregation.ExcessDemandFunction
+import Aggregation.EndowmentPriceCounterexample
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

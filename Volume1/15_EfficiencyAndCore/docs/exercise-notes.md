@@ -25,12 +25,15 @@ budgets and each consumer's global optimization over the entire individually adm
 plan domain. `problem_15_11c_efficient` proves its efficiency via the planner frontier.
 No decimal approximation is used in these proofs.
 
-The exercise requests that one produce the equilibrium and assess its efficiency; both
-requests are fulfilled. Its additional parenthetical uniqueness assertion remains a separate
-open obligation. Any uniqueness statement must respect common positive price scaling and
-irrelevant self-transfers; the displayed witness normalizes the first ordinary price to one.
-This qualification is about the meaning of uniqueness, not a claim that the source's
-substantive uniqueness assertion is false.
+The witness, efficiency and the parenthetical uniqueness assertion are all proved.
+`problem_15_11c_unique` starts with unrestricted real ordinary prices and arbitrary bilateral
+transfers. Both consumers' full-plan optimization derives the relevant price signs and KKT
+conditions. These exclude all boundary allocations and reduce Alice's first consumption
+coordinate to `35a²−74a−73 = 0`, which has a unique positive root. The first ordinary price
+is derived to be positive before normalization. The resulting allocation and relevant
+transfers equal the displayed witness up to a common positive price scale. Diagonal
+self-transfers remain irrelevant because the printed budgets exclude them. This is the
+appropriate meaning of uniqueness, not a substantive source correction.
 
 ## Problem 15.12: the front-cover picture
 

@@ -12,11 +12,11 @@ finiteness is explicit where the printed differentiability proof requires it.
 The [source map](docs/source-map.md) records exact coverage and remaining work,
 including the integrability discussion and remaining examples, exercises and challenges.
 
-The checkpoint passed the full build, fresh source elaboration and all 1,067 declaration
-axiom audits (806 theorems). All 14 verifier regression tests passed.
+The checkpoint passed the full build, fresh source elaboration and all 1,085 declaration
+axiom audits (821 theorems). All 14 verifier regression tests passed.
 
-The library contains 181 chapter-specific theorems and 625 attributed
-prerequisite theorems across 64 modules. These totals describe the implemented
+The library contains 196 chapter-specific theorems and 625 attributed
+prerequisite theorems across 67 modules. These totals describe the implemented
 checkpoint; they do not establish complete coverage of Chapter 9.
 See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 
@@ -83,12 +83,12 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 | [VaryingOutputCosts](CompetitiveFirms/VaryingOutputCosts.lean) | 6 | Kreps 9.26; joint semicontinuity and argmin graph; Problems 9.13–9.14 |
 | [JumpingInputCosts](CompetitiveFirms/JumpingInputCosts.lean) | 4 | Literal p. 227 closed-graph, nested-input, discontinuous-cost example |
 | [LiteralTechnologyExamples](CompetitiveFirms/LiteralTechnologyExamples.lean) | 6 | Literal five-commodity and three-plan examples; Problem 9.1; shutdown criterion |
-
 | [ProfitDomainExamples](CompetitiveFirms/ProfitDomainExamples.lean) | 18 | Profit-domain and nonattainment examples; see source map for exact claims |
-
 | [ProfitDomainContinuity](CompetitiveFirms/ProfitDomainContinuity.lean) | 11 | Extended profit domains and continuity; see source map for exact claims |
-
 | [SqrtProfitExample](CompetitiveFirms/SqrtProfitExample.lean) | 12 | The literal square-root technology; see source map for exact claims |
+| [AdditiveProduction](CompetitiveFirms/AdditiveProduction.lean) | 9 | Additive production |
+| [ProjectedSupply](CompetitiveFirms/ProjectedSupply.lean) | 2 | Continuity of projected supply |
+| [UpperTechnologyRecession](CompetitiveFirms/UpperTechnologyRecession.lean) | 4 | The upper identified technology and recession |
 
 From this directory, run the standard build and proof audit.
 

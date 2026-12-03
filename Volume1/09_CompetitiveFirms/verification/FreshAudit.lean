@@ -14928,6 +14928,291 @@ theorem sqrtTechnology_boundary_discontinuous :
 
 end Kreps.CompetitiveFirms
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Additive production
+
+Kreps, Problem 9.5, p. 230. Neither additivity nor increasing returns implies
+the other. Profit is nonpositive or infinite; shutdown strengthens this to zero or infinity.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand
+
+/-- Problem 9.5: feasible plans can be operated together by adding their netputs. -/
+def AdditiveTechnology {k : ℕ} (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ w ∈ Z, z + w ∈ Z
+
+/-- Additivity permits every positive integer number of copies of a feasible plan. -/
+theorem additive_nat_succ_smul {k : ℕ} {Z : Set (Fin k → ℝ)}
+    (hZ : AdditiveTechnology Z) {z : Fin k → ℝ} (hz : z ∈ Z) (n : ℕ) :
+    ((n + 1 : ℕ) : ℝ) • z ∈ Z := by
+  induction n with
+  | zero => simpa using hz
+  | succ n ih =>
+    have h := hZ _ ih z hz
+    simpa only [Nat.cast_add, Nat.cast_one, add_smul, one_smul] using h
+
+/-- A profitable feasible plan can be replicated to yield infinite profit. -/
+theorem additive_positive_profit_top {k : ℕ} {Z : Set (Fin k → ℝ)}
+    (hZ : AdditiveTechnology Z) {z p : Fin k → ℝ} (hz : z ∈ Z) (hp : 0 < p ⬝ᵥ z) :
+    profitFn Z p = ⊤ := by
+  apply profitFn_eq_top
+  rw [not_bddAbove_iff]
+  intro R
+  obtain ⟨n, hn⟩ := exists_nat_gt (R / (p ⬝ᵥ z))
+  refine ⟨p ⬝ᵥ (((n + 1 : ℕ) : ℝ) • z),
+    ⟨_, additive_nat_succ_smul hZ hz n, rfl⟩, ?_⟩
+  rw [dotProduct_smul, smul_eq_mul, Nat.cast_add, Nat.cast_one]
+  have h := (div_lt_iff₀ hp).mp hn
+  nlinarith
+
+/-- Additive technology has nonpositive profit or infinite profit, without assuming shutdown. -/
+theorem problem_9_5b {k : ℕ} {Z : Set (Fin k → ℝ)} (hZ : AdditiveTechnology Z)
+    (p : Fin k → ℝ) : profitFn Z p ≤ 0 ∨ profitFn Z p = ⊤ := by
+  by_cases h : ∀ z ∈ Z, p ⬝ᵥ z ≤ 0
+  · left
+    exact profitFn_le fun z hz => by exact_mod_cast h z hz
+  · push Not at h
+    obtain ⟨z, hz, hp⟩ := h
+    exact Or.inr (additive_positive_profit_top hZ hz hp)
+
+/-- With shutdown feasible, additive technology has zero or infinite profit. -/
+theorem additive_shutdown_profit {k : ℕ} {Z : Set (Fin k → ℝ)}
+    (hZ : AdditiveTechnology Z) (h0 : (0 : Fin k → ℝ) ∈ Z) (p : Fin k → ℝ) :
+    profitFn Z p = 0 ∨ profitFn Z p = ⊤ := by
+  rcases problem_9_5b hZ p with h | h
+  · left
+    exact le_antisymm h (by simpa using le_profitFn (p := p) h0)
+  · exact Or.inr h
+
+/-- Integer nonnegative outputs, an additive technology with indivisible scale. -/
+def IntegerOutputTechnology : Set (Fin 1 → ℝ) := {z | ∃ n : ℕ, z 0 = n}
+
+/-- Integer outputs are additive. -/
+theorem integerOutput_additive : AdditiveTechnology IntegerOutputTechnology := by
+  rintro z ⟨n, hn⟩ w ⟨m, hm⟩
+  exact ⟨n + m, by simp only [Pi.add_apply, hn, hm, Nat.cast_add]⟩
+
+/-- Problem 9.5(a): additivity does not imply increasing returns. -/
+theorem integerOutput_not_increasingReturns : ¬IncreasingReturns IntegerOutputTechnology := by
+  intro h
+  have hz : (fun _ : Fin 1 => (1 : ℝ)) ∈ IntegerOutputTechnology := ⟨1, by norm_num⟩
+  obtain ⟨n, hn⟩ := h _ hz (3 / 2) (by norm_num)
+  simp only [Pi.smul_apply, smul_eq_mul, mul_one] at hn
+  have ha : (1 : ℝ) < n := by linarith
+  have hb : (n : ℝ) < 2 := by linarith
+  have ha' : 1 < n := by exact_mod_cast ha
+  have hb' : n < 2 := by exact_mod_cast hb
+  omega
+
+/-- The two coordinate axes, admitting scaling but not joint operation across axes. -/
+def AxesTechnology : Set (Fin 2 → ℝ) := {z | z 0 = 0 ∨ z 1 = 0}
+
+/-- The union of the axes has increasing returns. -/
+theorem axes_increasingReturns : IncreasingReturns AxesTechnology := by
+  intro z hz a _
+  rcases hz with h | h
+  · left; simp only [Pi.smul_apply, smul_eq_mul, h, mul_zero]
+  · right; simp only [Pi.smul_apply, smul_eq_mul, h, mul_zero]
+
+/-- Problem 9.5(a): increasing returns does not imply additivity. -/
+theorem axes_not_additive : ¬AdditiveTechnology AxesTechnology := by
+  intro h
+  have hz : (![1, 0] : Fin 2 → ℝ) ∈ AxesTechnology := Or.inr (by simp)
+  have hw : (![0, 1] : Fin 2 → ℝ) ∈ AxesTechnology := Or.inl (by simp)
+  have hc := h _ hz _ hw
+  norm_num [AxesTechnology] at hc
+
+/-- Strictly negative finite profit is possible without shutdown, even with additivity. -/
+theorem additive_strictly_negative_profit :
+    AdditiveTechnology (Set.Iic (fun _ : Fin 1 => (-1 : ℝ))) ∧
+      profitFn (Set.Iic (fun _ : Fin 1 => (-1 : ℝ))) (fun _ => 1) = -1 := by
+  constructor
+  · intro z hz w hw i
+    have hz' := hz i
+    have hw' := hw i
+    change z i + w i ≤ -1
+    linarith
+  · have hs : (fun _ : Fin 1 => (-1 : ℝ)) ∈
+        supply (Set.Iic (fun _ : Fin 1 => (-1 : ℝ))) (fun _ => 1) := by
+      refine ⟨fun _ => le_rfl, ?_⟩
+      intro z hz
+      simpa only [dotProduct, Fin.sum_univ_one, one_mul] using hz 0
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul, EReal.coe_neg,
+      EReal.coe_one] using profitFn_eq_of_mem_supply hs
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuity of projected supply
+
+Kreps, Problem 9.4, p. 230. The primitive recession and closedness assumptions
+give continuity of a uniquely determined quantity, without unique full production plans.
+The argument extends the existing Chapter 9 selection theorem to continuous observables.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand Filter Topology
+
+/-- Any continuous observable of optimal plans has continuous local selections at a singleton
+image. -/
+theorem continuousAt_projected_supply {P W : Type*} [TopologicalSpace P]
+    [TopologicalSpace W] {k : ℕ} {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    (hne : Z.Nonempty) {π : P → Fin k → ℝ} {t : P} (hπ : ContinuousAt π t)
+    (hfin : ∀ᶠ p in 𝓝 (π t), BddAbove ((fun z => p ⬝ᵥ z) '' Z))
+    (g : (Fin k → ℝ) → W) (hg : Continuous g) (q : P → W)
+    (hs : g '' supply Z (π t) = {q t})
+    (hq : ∀ᶠ r in 𝓝 t, q r ∈ g '' supply Z (π r)) : ContinuousAt q t := by
+  rw [continuousAt_def]
+  intro U hU
+  obtain ⟨V, hVU, hVo, htV⟩ := mem_nhds_iff.mp hU
+  have hu := supply_upperHemicontinuousAt hcl hne hfin
+  have hsub : supply Z (π t) ⊆ g ⁻¹' V := by
+    intro z hz
+    have he : g z = q t := Set.mem_singleton_iff.mp (hs ▸ ⟨z, hz, rfl⟩)
+    simpa only [Set.mem_preimage, he] using htV
+  have hv := hu.forall_isOpen (g ⁻¹' V) (hVo.preimage hg) hsub
+  filter_upwards [hπ.tendsto.eventually hv, hq] with r hr hqr
+  obtain ⟨z, hz, he⟩ := hqr
+  change q r ∈ U
+  rw [← he]
+  exact hVU (hr hz)
+
+/-- Problem 9.4: a uniquely determined coordinate of supply varies continuously on its price
+interval. -/
+theorem problem_9_4 {k : ℕ} {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    (hne : Z.Nonempty) (hrec : RecessionProperty Z) (p : Fin k → ℝ)
+    (i : Fin k) (hp : ∀ j, j ≠ i → 0 < p j) {a b : ℝ}
+    (hpos : Set.Ioo a b ⊆ Set.Ioi (0 : ℝ)) (q : ℝ → ℝ)
+    (hs : ∀ t ∈ Set.Ioo a b,
+      (fun z : Fin k → ℝ => z i) '' supply Z (Function.update p i t) = {q t}) :
+    ContinuousOn q (Set.Ioo a b) := by
+  intro t ht
+  have htpos : StrictlyPositive (Function.update p i t) := by
+    intro j
+    by_cases hji : j = i
+    · subst j; simpa using hpos ht
+    · simpa only [Function.update_of_ne hji] using hp j hji
+  apply ContinuousAt.continuousWithinAt
+  apply continuousAt_projected_supply hcl hne
+    (π := fun t => Function.update p i t) (by fun_prop)
+    (finitePositiveProfit_eventually (finitePositiveProfit_of_recession hrec) htpos)
+    (fun z => z i) (continuous_apply i) q (hs t ht)
+  filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
+  rw [hs r hr]
+  rfl
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The upper identified technology and recession
+
+Kreps, p. 210. The finite-data upper identified set has closed convex disposal
+geometry but fails recession for at least two goods. The one-good exception is explicit.
+-/
+
+namespace Kreps.CompetitiveFirms
+open ConsumerChoice ClassicalDemand
+
+/-- The recession property forces every feasible unbounded ray to point weakly downward. -/
+theorem recession_nonpositive_ray {k : ℕ} {Z : Set (Fin k → ℝ)}
+    (hrec : RecessionProperty Z) (z v : Fin k → ℝ)
+    (hv : ∀ t : ℝ, 0 ≤ t → z + t • v ∈ Z) : v ≤ 0 := by
+  apply nonpos_of_positive_tests
+  intro p hp
+  by_contra hn
+  have hpos : 0 < p ⬝ᵥ v := lt_of_not_ge hn
+  obtain ⟨M, hM⟩ := finitePositiveProfit_of_recession hrec p hp
+  let t := (|M - p ⬝ᵥ z| + 1) / (p ⬝ᵥ v)
+  have ht : 0 ≤ t := le_of_lt (div_pos (by positivity) hpos)
+  have hbound := hM ⟨z + t • v, hv t ht, rfl⟩
+  change p ⬝ᵥ (z + t • v) ≤ M at hbound
+  rw [dotProduct_add, dotProduct_smul, smul_eq_mul] at hbound
+  have he : t * (p ⬝ᵥ v) = |M - p ⬝ᵥ z| + 1 := div_mul_cancel₀ _ hpos.ne'
+  rw [he] at hbound
+  linarith [le_abs_self (M - p ⬝ᵥ z)]
+
+/-- The upper identified technology is closed, convex and free-disposal at nonnegative prices. -/
+theorem productionUpperSet_geometry {I : Type*} {k : ℕ}
+    (p z : I → Fin k → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    IsClosed (ProductionUpperSet p z) ∧ Convex ℝ (ProductionUpperSet p z) ∧
+      FreeDisposal (ProductionUpperSet p z) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have he : ProductionUpperSet p z = ⋂ i, {w | p i ⬝ᵥ w ≤ p i ⬝ᵥ z i} := by
+      ext w; simp [ProductionUpperSet]
+    rw [he]
+    exact isClosed_iInter fun i => isClosed_le (by fun_prop) continuous_const
+  · intro x hx y hy a b ha hb hab i
+    rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+    calc a * (p i ⬝ᵥ x) + b * (p i ⬝ᵥ y) ≤
+        a * (p i ⬝ᵥ z i) + b * (p i ⬝ᵥ z i) :=
+          add_le_add (mul_le_mul_of_nonneg_left (hx i) ha)
+            (mul_le_mul_of_nonneg_left (hy i) hb)
+      _ = p i ⬝ᵥ z i := by rw [← add_mul, hab, one_mul]
+  · intro x hx y hy i
+    exact (Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hy j) (hp i j)).trans
+      (hx i)
+
+/-- Page 210: finite strictly positive-price data leave an escaping ray when there are at least
+two goods. -/
+theorem productionUpperSet_not_recession {I : Type*} [Finite I] {k : ℕ}
+    (p z : I → Fin (k + 2) → ℝ) (hp : ∀ i, StrictlyPositive (p i))
+    (hne : (ProductionUpperSet p z).Nonempty) : ¬RecessionProperty (ProductionUpperSet p z) := by
+  classical
+  let : Fintype I := Fintype.ofFinite I
+  let M := ∑ i, |p i 0 / p i 1|
+  let v : Fin (k + 2) → ℝ := Pi.single 0 1 - M • Pi.single 1 1
+  have hdir : ∀ i, p i ⬝ᵥ v ≤ 0 := by
+    intro i
+    have hb : |p i 0 / p i 1| ≤ M :=
+      Finset.single_le_sum (fun j _ => abs_nonneg (p j 0 / p j 1)) (Finset.mem_univ i)
+    have hr : p i 0 / p i 1 ≤ M := (le_abs_self _).trans hb
+    have hm := (div_le_iff₀ (hp i 1)).mp hr
+    simp only [v, dotProduct_sub, dotProduct_smul, dotProduct_single, mul_one, smul_eq_mul]
+    linarith
+  obtain ⟨x, hx⟩ := hne
+  intro hrec
+  have hv := recession_nonpositive_ray hrec x v (by
+    intro t ht i
+    rw [dotProduct_add, dotProduct_smul, smul_eq_mul]
+    exact (add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos ht (hdir i))).trans
+      (hx i))
+  have hzero := hv 0
+  norm_num [v, Pi.single_apply] at hzero
+
+/-- The page 210 failure requires dimension at least two: this one-good identified set has
+recession. -/
+theorem one_good_upperSet_recession :
+    RecessionProperty (ProductionUpperSet (fun _ : Unit => (fun _ : Fin 1 => (1 : ℝ)))
+      (fun _ => 0)) := by
+  apply recession_of_finitePositiveProfit
+  intro p hp
+  refine ⟨0, ?_⟩
+  rintro _ ⟨z, hz, rfl⟩
+  have h := hz ()
+  simp only [dotProduct, Fin.sum_univ_one, one_mul, Pi.zero_apply] at h ⊢
+  exact mul_nonpos_of_nonneg_of_nonpos (hp 0).le h
+
+end Kreps.CompetitiveFirms
+
 set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.NoFreeLunch
 #print axioms Kreps.CompetitiveFirms.InactionPossible
@@ -15996,3 +16281,21 @@ set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.sqrtTechnology_finite_domain
 #print axioms Kreps.CompetitiveFirms.sqrtTechnology_profit_zero
 #print axioms Kreps.CompetitiveFirms.sqrtTechnology_boundary_discontinuous
+#print axioms Kreps.CompetitiveFirms.AdditiveTechnology
+#print axioms Kreps.CompetitiveFirms.additive_nat_succ_smul
+#print axioms Kreps.CompetitiveFirms.additive_positive_profit_top
+#print axioms Kreps.CompetitiveFirms.problem_9_5b
+#print axioms Kreps.CompetitiveFirms.additive_shutdown_profit
+#print axioms Kreps.CompetitiveFirms.IntegerOutputTechnology
+#print axioms Kreps.CompetitiveFirms.integerOutput_additive
+#print axioms Kreps.CompetitiveFirms.integerOutput_not_increasingReturns
+#print axioms Kreps.CompetitiveFirms.AxesTechnology
+#print axioms Kreps.CompetitiveFirms.axes_increasingReturns
+#print axioms Kreps.CompetitiveFirms.axes_not_additive
+#print axioms Kreps.CompetitiveFirms.additive_strictly_negative_profit
+#print axioms Kreps.CompetitiveFirms.continuousAt_projected_supply
+#print axioms Kreps.CompetitiveFirms.problem_9_4
+#print axioms Kreps.CompetitiveFirms.recession_nonpositive_ray
+#print axioms Kreps.CompetitiveFirms.productionUpperSet_geometry
+#print axioms Kreps.CompetitiveFirms.productionUpperSet_not_recession
+#print axioms Kreps.CompetitiveFirms.one_good_upperSet_recession

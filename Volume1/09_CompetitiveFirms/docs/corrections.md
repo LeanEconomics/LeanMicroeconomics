@@ -43,3 +43,8 @@ This inventory is provisional while Chapter 9 remains in progress.
   with positive `t` profit is `1/4`, while profit at zero is zero. Thus even
   continuity relative to the finite domain can fail at its boundary. Extended
   lower semicontinuity and continuity at infinite-profit prices still hold.
+- The upper-identified-set recession failure on p. 210 requires at least two goods
+  (and a nonempty identified set). `productionUpperSet_not_recession` proves this
+  for arbitrary finite strictly positive-price observations by constructing a ray
+  with one positive coordinate. In one dimension the observation `(p,z)=(1,0)`
+  yields the negative half-line, which satisfies recession; the exception is proved.

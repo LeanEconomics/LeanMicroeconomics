@@ -11439,6 +11439,1037 @@ theorem example_100_consumers_perCapita_not_convex {E : Type*} [AddCommGroup E]
 
 end Kreps.Aggregation
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+Local copy from Chapter 3 `ConsumerDemand/HomotheticDemand.lean`,
+at commit `1ebcd70`; imports and namespace adapted for Chapter 13.
+
+# Homothetic preference and income scaling of all demand
+
+Kreps I, Problem 3.10(b), p. 65. Positive income scaling transports every
+maximizer, and transports the full choice set bijectively. Zero target income is
+handled separately; the origin at zero source income does not identify choices
+at positive income. Neither continuity nor uniqueness is assumed.
+
+The homotheticity definition and elementary scaling identities are selected
+local copies from Chapter 2's `Homotheticity`, originating at commit `7d496c5`.
+-/
+
+namespace Kreps.Aggregation.Consumer
+
+open scoped NNReal
+
+variable {k : ℕ}
+
+/-- Every common nonnegative scaling preserves weak preference. -/
+def HomotheticPreference (r : NonnegativeOrthant k → NonnegativeOrthant k → Prop) : Prop :=
+  ∀ x z t, r x z → r (ScaleBundle t x) (ScaleBundle t z)
+
+/-- A zero scalar gives the zero commodity bundle. -/
+theorem scaleBundle_zero_scalar (x : NonnegativeOrthant k) :
+    ScaleBundle 0 x = ZeroBundle k := by
+  apply Subtype.ext
+  ext j
+  simp [ScaleBundle, ZeroBundle]
+
+/-- Successive scalings multiply their factors. -/
+theorem scaleBundle_mul (a b : ℝ≥0) (x : NonnegativeOrthant k) :
+    ScaleBundle (a * b) x = ScaleBundle a (ScaleBundle b x) := by
+  apply Subtype.ext
+  ext j
+  simp [ScaleBundle, mul_assoc]
+
+/-- Every positive scalar can be undone inside the consumption domain. -/
+theorem scaleBundle_inv {a : ℝ≥0} (ha : a ≠ 0) (x : NonnegativeOrthant k) :
+    ScaleBundle a⁻¹ (ScaleBundle a x) = x := by
+  rw [← scaleBundle_mul, inv_mul_cancel₀ ha, scaleBundle_one]
+
+/-- Positive scaling preserves and reflects weak preference. -/
+theorem homothetic_scale_iff {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop}
+    (hh : HomotheticPreference r) {a : ℝ≥0} (ha : 0 < a) (x z : NonnegativeOrthant k) :
+    r (ScaleBundle a x) (ScaleBundle a z) ↔ r x z := by
+  refine ⟨fun h => ?_, hh x z a⟩
+  simpa only [scaleBundle_inv ha.ne'] using hh _ _ a⁻¹ h
+
+/-- Positive scaling exactly transports budget feasibility at fixed prices. -/
+theorem mem_budgetSet_scale_bundle_iff (p : PositivePrices k) (y : ℝ≥0)
+    {a : ℝ≥0} (ha : 0 < a) (x : NonnegativeOrthant k) :
+    ScaleBundle a x ∈ BudgetSet p (a * y) ↔ x ∈ BudgetSet p y := by
+  change Expenditure p (ScaleBundle a x) ≤ ((a * y : ℝ≥0) : ℝ) ↔ _
+  rw [expenditure_scaleBundle, NNReal.coe_mul]
+  exact mul_le_mul_iff_right₀ ha
+
+/-- A chosen bundle stays chosen under a positive common scaling of consumption and income. -/
+theorem homothetic_choice_scale_pos
+    {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop} (hh : HomotheticPreference r)
+    (p : PositivePrices k) (y : ℝ≥0) {a : ℝ≥0} (ha : 0 < a)
+    {x : NonnegativeOrthant k} (hx : x ∈ PrefChoice r (BudgetSet p y)) :
+    ScaleBundle a x ∈ PrefChoice r (BudgetSet p (a * y)) := by
+  refine ⟨(mem_budgetSet_scale_bundle_iff p y ha x).mpr hx.1, ?_⟩
+  intro z hz
+  have hz' : ScaleBundle a⁻¹ z ∈ BudgetSet p y := by
+    have h := (mem_budgetSet_scale_bundle_iff p (a * y) (inv_pos.mpr ha) z).mpr hz
+    simpa [← mul_assoc, inv_mul_cancel₀ ha.ne'] using h
+  have hr := hh x (ScaleBundle a⁻¹ z) a (hx.2 _ hz')
+  rwa [← scaleBundle_mul, mul_inv_cancel₀ ha.ne', scaleBundle_one] at hr
+
+/-- The scaled choice is optimal exactly when the original choice is optimal. -/
+theorem homothetic_choice_scale_iff
+    {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop} (hh : HomotheticPreference r)
+    (p : PositivePrices k) (y : ℝ≥0) {a : ℝ≥0} (ha : 0 < a) (x : NonnegativeOrthant k) :
+    ScaleBundle a x ∈ PrefChoice r (BudgetSet p (a * y)) ↔
+      x ∈ PrefChoice r (BudgetSet p y) := by
+  constructor
+  · intro h
+    have h' := homothetic_choice_scale_pos hh p (a * y) (inv_pos.mpr ha) h
+    simpa [scaleBundle_inv ha.ne', ← mul_assoc, inv_mul_cancel₀ ha.ne'] using h'
+  · exact homothetic_choice_scale_pos hh p y ha
+
+/-- At positive incomes, the entire demand correspondence scales, including multiple maxima. -/
+theorem homothetic_choice_set_scale
+    {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop} (hh : HomotheticPreference r)
+    (p : PositivePrices k) (y : ℝ≥0) {a : ℝ≥0} (ha : 0 < a) :
+    PrefChoice r (BudgetSet p (a * y)) = ScaleBundle a '' PrefChoice r (BudgetSet p y) := by
+  ext z
+  constructor
+  · intro hz
+    refine ⟨ScaleBundle a⁻¹ z, ?_, ?_⟩
+    · have h := homothetic_choice_scale_pos hh p (a * y) (inv_pos.mpr ha) hz
+      simpa [← mul_assoc, inv_mul_cancel₀ ha.ne'] using h
+    · rw [← scaleBundle_mul, mul_inv_cancel₀ ha.ne', scaleBundle_one]
+  · rintro ⟨x, hx, rfl⟩
+    exact homothetic_choice_scale_pos hh p y ha hx
+
+/-- **Problem 3.10(b):** from positive income, every chosen bundle scales by the income ratio. -/
+theorem problem_3_10b
+    {r : NonnegativeOrthant k → NonnegativeOrthant k → Prop} (hh : HomotheticPreference r)
+    (p : PositivePrices k) (y y' : ℝ≥0) (hy : 0 < y)
+    {x : NonnegativeOrthant k} (hx : x ∈ PrefChoice r (BudgetSet p y)) :
+    ScaleBundle (y' / y) x ∈ PrefChoice r (BudgetSet p y') := by
+  by_cases hy' : y' = 0
+  · subst y'
+    simp only [zero_div, scaleBundle_zero_scalar, budgetSet_zero]
+    refine ⟨rfl, ?_⟩
+    intro z hz
+    rw [Set.mem_singleton_iff.mp hz]
+    simpa only [scaleBundle_zero_scalar] using hh x x 0 (hx.2 x hx.1)
+  · have h := homothetic_choice_scale_pos hh p y (div_pos (pos_iff_ne_zero.mpr hy') hy) hx
+    simpa only [div_mul_cancel₀ _ hy.ne'] using h
+
+/-- Degree-one homogeneous utility represents homothetic preference, including at zero scale. -/
+theorem homothetic_of_homogeneous {u : NonnegativeOrthant k → ℝ}
+    (hu : ∀ a x, u (ScaleBundle a x) = (a : ℝ) * u x) : HomotheticPreference (UtilityPref u) := by
+  intro x z a hxz
+  change u (ScaleBundle a z) ≤ u (ScaleBundle a x)
+  rw [hu, hu]
+  exact mul_le_mul_of_nonneg_left hxz a.property
+
+end Kreps.Aggregation.Consumer
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Antonelli aggregation
+
+Proposition 13.2, Kreps pp. 311–312. Identical convex homothetic preferences yield
+equality of the entire aggregate demand correspondence and demand at total income.
+Individual incomes may be zero, all incomes may be zero, and demand need not be unique.
+-/
+
+namespace Kreps.Aggregation
+
+open Consumer
+open scoped NNReal Pointwise
+
+/-- Marshallian demand in the ambient commodity vector space, for Minkowski addition. -/
+def ambientDemand {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (y : ℝ≥0) : Set (Fin k → ℝ) :=
+  Subtype.val '' MarshallianDemand u p y
+
+/-- Internal menu convexity is exactly the usual ambient convexity of its image. -/
+theorem convexMenu_image {E : Type*} [AddCommGroup E] [Module ℝ E] {S : Set E}
+    (hS : Convex ℝ S) {A : Set S} (hA : ConvexMenu hS A) :
+    Convex ℝ (Subtype.val '' A) := by
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨z, hz, rfl⟩ a b ha hb hab
+  have ha' : a ∈ Set.Icc (0 : ℝ) 1 := ⟨ha, by linarith⟩
+  refine ⟨Mix hS x z a ha', hA x hx z hz a ha', ?_⟩
+  change a • x.val + (1 - a) • z.val = a • x.val + b • z.val
+  congr 1
+  congr 1
+  linarith
+
+/-- Convex preferences make the entire maximizing menu convex. -/
+theorem marshallian_convex_of_preference {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (y : ℝ≥0) :
+    ConvexMenu (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (MarshallianDemand u p y) := by
+  intro x hx z hz a ha
+  refine ⟨budgetSet_convex p y x hx.1 z hz.1 a ha, ?_⟩
+  intro w hw
+  exact (hz.2 w hw).trans (hc x z (hx.2 z hz.1) a ha)
+
+/-- The demand image is convex under the source's preference hypothesis. -/
+theorem ambientDemand_convex {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (y : ℝ≥0) : Convex ℝ (ambientDemand u p y) :=
+  convexMenu_image _ (marshallian_convex_of_preference hc p y)
+
+/-- Zero income has exactly the zero bundle as demand. -/
+theorem ambientDemand_zero {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) : ambientDemand u p 0 = {0} := by
+  ext x
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    have hz0 : z = ZeroBundle k := by simpa only [budgetSet_zero, Set.mem_singleton_iff] using hz.1
+    simp [hz0, ZeroBundle]
+  · intro hx
+    rw [Set.mem_singleton_iff] at hx
+    subst x
+    refine ⟨ZeroBundle k, ⟨?_, ?_⟩, rfl⟩
+    · rw [budgetSet_zero]; exact Set.mem_singleton _
+    · intro z hz
+      rw [budgetSet_zero, Set.mem_singleton_iff] at hz
+      subst z
+      exact le_rfl
+
+/-- Every nonnegative income scales the full unit-income demand set. -/
+theorem ambientDemand_income_scale {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (hh : HomotheticPreference (UtilityPref u))
+    (p : PositivePrices k) (y : ℝ≥0) :
+    ambientDemand u p y = (y : ℝ) • ambientDemand u p 1 := by
+  by_cases hy : y = 0
+  · subst y
+    have hne : (ambientDemand u p 1).Nonempty := (proposition_3_1b hu p 1).image _
+    rw [ambientDemand_zero, NNReal.coe_zero, Set.zero_smul_set hne]
+    rfl
+  · have hs := homothetic_choice_set_scale hh p 1 (pos_iff_ne_zero.mpr hy)
+    simp only [mul_one] at hs
+    change Subtype.val '' PrefChoice (UtilityPref u) (BudgetSet p y) = _
+    rw [hs]
+    ext z
+    constructor
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨x.val, ⟨x, hx, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨ScaleBundle y x, ⟨x, hx, rfl⟩, rfl⟩
+
+/-- Minkowski sums of nonnegative multiples of a nonempty convex set add their scalars. -/
+theorem sum_smul_convex {ι E : Type*} [AddCommGroup E] [Module ℝ E]
+    {C : Set E} (hc : Convex ℝ C) (hne : C.Nonempty) (s : Finset ι)
+    (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) :
+    ∑ i ∈ s, w i • C = (∑ i ∈ s, w i) • C := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp only [Finset.sum_empty, Set.zero_smul_set hne]
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi, Finset.sum_insert hi,
+      ih (fun j hj => hw j (Finset.mem_insert_of_mem hj))]
+    exact (hc.add_smul (hw i (Finset.mem_insert_self i s))
+      (Finset.sum_nonneg fun j hj => hw j (Finset.mem_insert_of_mem hj))).symm
+
+/-- **Proposition 13.2 (Antonelli)**: identical convex homothetic preferences aggregate
+exactly, as correspondences, at every nonnegative income distribution. -/
+theorem proposition_13_2 {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : NonnegativeOrthant k → ℝ} (hu : Continuous u)
+    (hc : ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (hh : HomotheticPreference (UtilityPref u)) (p : PositivePrices k) (w : ι → ℝ≥0) :
+    ∑ i, ambientDemand u p (w i) = ambientDemand u p (∑ i, w i) := by
+  calc
+    ∑ i, ambientDemand u p (w i) = ∑ i, (w i : ℝ) • ambientDemand u p 1 :=
+      Finset.sum_congr rfl fun i _ => ambientDemand_income_scale hu hh p (w i)
+    _ = (∑ i, (w i : ℝ)) • ambientDemand u p 1 :=
+      sum_smul_convex (ambientDemand_convex hc p 1)
+        ((proposition_3_1b hu p 1).image _) Finset.univ (fun i => (w i : ℝ))
+        (fun i _ => (w i).property)
+    _ = ambientDemand u p (∑ i, w i) := by
+      rw [ambientDemand_income_scale hu hh p (∑ i, w i), NNReal.coe_sum]
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Consumer demand with endowment income
+
+Kreps, Proposition 13.4, p. 315. The parameter space consists of strictly positive
+prices and arbitrary nonnegative endowments, including the zero endowment. The
+continuous map from these parameters to the ordinary price-income problem discharges
+all existence and continuity hypotheses using the already proved Chapter 3 results.
+-/
+
+namespace Kreps.Aggregation
+
+open Consumer Filter
+open scoped NNReal Topology
+
+/-- Positive prices and a nonnegative endowment, the parameter domain of the CP-E. -/
+abbrev EndowmentParameters (k : ℕ) := PositivePrices k × NonnegativeOrthant k
+
+/-- The value of the endowment at current prices, as nonnegative money income. -/
+def endowmentWealth {k : ℕ} (p : PositivePrices k) (e : NonnegativeOrthant k) : ℝ≥0 :=
+  ⟨Expenditure p e, expenditure_nonneg p e⟩
+
+/-- The CP-E is the ordinary consumer problem at endowment-valued income. -/
+def EndowmentDemand {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : Set (NonnegativeOrthant k) :=
+  MarshallianDemand u p (endowmentWealth p e)
+
+/-- The value of the CP-E objective. -/
+noncomputable def EndowmentValue {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : ℝ :=
+  IndirectUtility u p (endowmentWealth p e)
+
+/-- The endowment-to-income parameter map is continuous, also at zero endowment. -/
+theorem continuous_endowmentParameters {k : ℕ} :
+    Continuous (fun θ : EndowmentParameters k => (θ.1, endowmentWealth θ.1 θ.2)) := by
+  apply continuous_fst.prodMk
+  exact expenditure_joint_continuous.subtype_mk _
+
+/-- Continuous changes of parameters preserve the sequential closed-graph property. -/
+theorem sequentialUpper_comp {P Q X : Type*} [TopologicalSpace P] [TopologicalSpace Q]
+    [TopologicalSpace X] {A : P → Set X} (hA : SequentialUpper A)
+    {f : Q → P} (hf : Continuous f) : SequentialUpper (fun q => A (f q)) := by
+  intro q x q₀ x₀ hq hx hm
+  exact hA (fun n => f (q n)) x (f q₀) x₀ (hf.continuousAt.tendsto.comp hq) hx hm
+
+/-- A continuous parameter map pulls back local compact bounds. -/
+theorem localCompactBound_comp {P Q X : Type*} [TopologicalSpace P] [TopologicalSpace Q]
+    [TopologicalSpace X] {A : P → Set X} (hA : LocalCompactBound A)
+    {f : Q → P} (hf : Continuous f) : LocalCompactBound (fun q => A (f q)) := by
+  intro q
+  obtain ⟨K, hK, hlocal⟩ := hA (f q)
+  exact ⟨K, hK, hf.continuousAt.eventually hlocal⟩
+
+/-- **Proposition 13.4(a)** (Kreps, p. 315). The CP-E has a solution for every
+strictly positive price vector and nonnegative endowment. -/
+theorem proposition_13_4_a {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : (EndowmentDemand u p e).Nonempty :=
+  proposition_3_1b hu p (endowmentWealth p e)
+
+/-- **Proposition 13.4(a)**: the supremum is attained and is a finite real utility value. -/
+theorem proposition_13_4_a_value {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    ∃ x ∈ EndowmentDemand u p e, EndowmentValue u p e = u x := by
+  obtain ⟨x, hx⟩ := proposition_13_4_a hu p e
+  exact ⟨x, hx, indirectUtility_eq_of_mem hx⟩
+
+/-- **Proposition 13.4(b)**: quasi-concavity makes the entire endowment-demand set convex. -/
+theorem proposition_13_4_b_convex {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : QuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    ConvexMenu (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (EndowmentDemand u p e) :=
+  proposition_3_1c_convex hu p (endowmentWealth p e)
+
+/-- **Proposition 13.4(b)**: strict quasi-concavity and continuity give exactly one solution. -/
+theorem proposition_13_4_b_unique {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : Continuous u)
+    (hu : StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : ∃! x, x ∈ EndowmentDemand u p e :=
+  proposition_3_1c_unique hc hu p (endowmentWealth p e)
+
+/-- **Proposition 13.4(c)**: endowment demand is upper semicontinuous in the book's
+sequential convention and locally bounded, and indirect utility is continuous. -/
+theorem proposition_13_4_c {k : ℕ} {u : NonnegativeOrthant k → ℝ} (hu : Continuous u) :
+    SequentialUpper (fun θ : EndowmentParameters k => EndowmentDemand u θ.1 θ.2) ∧
+      LocalCompactBound (fun θ : EndowmentParameters k => EndowmentDemand u θ.1 θ.2) ∧
+      Continuous (fun θ : EndowmentParameters k => EndowmentValue u θ.1 θ.2) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro θ x θ₀ x₀ hθ hx hm
+    exact proposition_3_3b hu (fun n => ((θ n).1, endowmentWealth (θ n).1 (θ n).2))
+      x (θ₀.1, endowmentWealth θ₀.1 θ₀.2) x₀
+      (continuous_endowmentParameters.continuousAt.tendsto.comp hθ) hx hm
+  · intro θ
+    obtain ⟨K, hK, hlocal⟩ := marshallianDemand_localCompactBound hu
+      (θ.1, endowmentWealth θ.1 θ.2)
+    refine ⟨K, hK, ?_⟩
+    exact continuous_endowmentParameters.continuousAt.eventually hlocal
+  · change Continuous ((fun θ : PriceIncome k => IndirectUtility u θ.1 θ.2) ∘
+      (fun θ : EndowmentParameters k => (θ.1, endowmentWealth θ.1 θ.2)))
+    exact (proposition_3_3c hu).comp continuous_endowmentParameters
+
+/-- Endowment wealth changes by the same positive factor as all prices. -/
+theorem endowmentWealth_scale {k : ℕ} (p : PositivePrices k) (e : NonnegativeOrthant k)
+    {a : ℝ} (ha : 0 < a) :
+    (endowmentWealth (ScalePrices a ha p) e : ℝ) = a * endowmentWealth p e :=
+  expenditure_scalePrices a ha p e
+
+/-- **Proposition 13.4(d)**: demand and value are homogeneous of degree zero in prices
+when the endowment is held fixed. -/
+theorem proposition_13_4_d {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) {a : ℝ} (ha : 0 < a) :
+    EndowmentDemand u (ScalePrices a ha p) e = EndowmentDemand u p e ∧
+      EndowmentValue u (ScalePrices a ha p) e = EndowmentValue u p e := by
+  have hb : BudgetSet (ScalePrices a ha p) (endowmentWealth (ScalePrices a ha p) e) =
+      BudgetSet p (endowmentWealth p e) := by
+    ext x
+    change Expenditure (ScalePrices a ha p) x ≤ Expenditure (ScalePrices a ha p) e ↔
+      Expenditure p x ≤ Expenditure p e
+    rw [expenditure_scalePrices, expenditure_scalePrices, mul_le_mul_iff_right₀ ha]
+  exact ⟨by simp only [EndowmentDemand, MarshallianDemand, hb],
+    by simp only [EndowmentValue, IndirectUtility, hb]⟩
+
+/-- **Proposition 13.4(e)**: a locally insatiable consumer spends exactly the value
+of her endowment at every solution. -/
+theorem proposition_13_4_e {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : LocallyInsatiable (UtilityPref u)) (p : PositivePrices k)
+    (e : NonnegativeOrthant k) {x : NonnegativeOrthant k} (hx : x ∈ EndowmentDemand u p e) :
+    Expenditure p x = Expenditure p e := proposition_3_1d hu p (endowmentWealth p e) hx
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Finite aggregation of correspondences
+
+The topology needed for Proposition 13.6 and Problem 13.5. Finite products preserve
+the sequential closed-graph property and local compact bounds. A continuous image
+preserves the former property when the preimage correspondence has a local compact bound;
+this compactness hypothesis is essential and is not inferred from a closed graph alone.
+-/
+
+namespace Kreps.Aggregation
+
+open Consumer Filter
+open scoped Topology
+
+/-- Finite products preserve sequential upper semicontinuity. -/
+theorem sequentialUpper_pi {P ι X : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    (A : ι → P → Set X) (hA : ∀ i, SequentialUpper (A i)) :
+    SequentialUpper (fun p => {x : ι → X | ∀ i, x i ∈ A i p}) := by
+  intro p x p₀ x₀ hp hx hm i
+  exact hA i p (fun n => x n i) p₀ (x₀ i) hp ((tendsto_pi_nhds.mp hx) i)
+    (fun n => hm n i)
+
+/-- A finite family of locally compact-bounded correspondences has a product bound. -/
+theorem localCompactBound_pi {P ι X : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    [Finite ι] (A : ι → P → Set X) (hA : ∀ i, LocalCompactBound (A i)) :
+    LocalCompactBound (fun p => {x : ι → X | ∀ i, x i ∈ A i p}) := by
+  intro p
+  choose K hK hlocal using fun i => hA i p
+  refine ⟨{x : ι → X | ∀ i, x i ∈ K i}, isCompact_pi_infinite hK, ?_⟩
+  filter_upwards [Filter.eventually_all.mpr hlocal] with q hq x hx i
+  exact hq i (hx i)
+
+/-- Continuous images preserve local compact bounds. -/
+theorem localCompactBound_image {P X Y : Type*} [TopologicalSpace P]
+    [TopologicalSpace X] [TopologicalSpace Y] {A : P → Set X}
+    (hA : LocalCompactBound A) {f : X → Y} (hf : Continuous f) :
+    LocalCompactBound (fun p => f '' A p) := by
+  intro p
+  obtain ⟨K, hK, hlocal⟩ := hA p
+  refine ⟨f '' K, hK.image hf, ?_⟩
+  filter_upwards [hlocal] with q hq
+  exact Set.image_mono hq
+
+/-- The compact-preimage argument for upper semicontinuity of an aggregate. -/
+theorem sequentialUpper_image {P X Y : Type*} [TopologicalSpace P]
+    [TopologicalSpace X] [FirstCountableTopology X] [TopologicalSpace Y] [T2Space Y]
+    {A : P → Set X} (hA : SequentialUpper A) (hB : LocalCompactBound A)
+    {f : X → Y} (hf : Continuous f) : SequentialUpper (fun p => f '' A p) := by
+  intro p y p₀ y₀ hp hy hm
+  choose x hx hxy using hm
+  obtain ⟨K, hK, hlocal⟩ := hB p₀
+  have hev : ∀ᶠ n in atTop, x n ∈ K := by
+    filter_upwards [hp hlocal] with n hn
+    exact hn (hx n)
+  obtain ⟨x₀, _, ns, hns, hlim⟩ := hK.tendsto_subseq' hev.frequently
+  have hx₀ : x₀ ∈ A p₀ := hA (fun n => p (ns n)) (fun n => x (ns n)) p₀ x₀
+    (hp.comp hns.tendsto_atTop) hlim (fun n => hx (ns n))
+  refine ⟨x₀, hx₀, ?_⟩
+  have hfx := hf.continuousAt.tendsto.comp hlim
+  have hfy : Tendsto (fun n => f (x (ns n))) atTop (𝓝 y₀) := by
+    simpa only [Function.comp_def, hxy] using hy.comp hns.tendsto_atTop
+  exact tendsto_nhds_unique hfx hfy
+
+/-- Adding the current parameter to a correspondence preserves its closed graph. -/
+theorem sequentialUpper_parameterGraph {P X : Type*} [TopologicalSpace P] [T2Space P]
+    [TopologicalSpace X] {A : P → Set X} (hA : SequentialUpper A) :
+    SequentialUpper (fun p => {q : P × X | q.1 = p ∧ q.2 ∈ A p}) := by
+  intro p q p₀ q₀ hp hq hm
+  have hfirst : q₀.1 = p₀ := tendsto_nhds_unique
+    (continuous_fst.continuousAt.tendsto.comp hq)
+    (by simpa only [Function.comp_def, show (fun n => (q n).1) = p from
+      funext fun n => (hm n).1] using hp)
+  exact ⟨hfirst, hA p (fun n => (q n).2) p₀ q₀.2 hp
+    (continuous_snd.continuousAt.tendsto.comp hq) (fun n => (hm n).2)⟩
+
+/-- A compact neighborhood of the parameter and a local compact bound give a compact
+bound for the parameterized graph. -/
+theorem localCompactBound_parameterGraph {P X : Type*} [TopologicalSpace P]
+    [WeaklyLocallyCompactSpace P] [TopologicalSpace X] {A : P → Set X}
+    (hA : LocalCompactBound A) :
+    LocalCompactBound (fun p => {q : P × X | q.1 = p ∧ q.2 ∈ A p}) := by
+  intro p
+  obtain ⟨C, hC, hCp⟩ := exists_compact_mem_nhds p
+  obtain ⟨K, hK, hlocal⟩ := hA p
+  refine ⟨C ×ˢ K, hC.prod hK, ?_⟩
+  filter_upwards [hCp, hlocal] with q hq hlocal z hz
+  exact ⟨hz.1.symm ▸ hq, hlocal hz.2⟩
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Individual and aggregate excess demand
+
+Kreps Definition 13.5, Proposition 13.6 and Problem 13.5, pp. 315–316 and 328.
+Consumption remains nonnegative; net trades are unrestricted real commodity vectors.
+All results include zero endowments and correspondence-valued consumer demand.
+-/
+
+namespace Kreps.Aggregation
+
+open Consumer Filter
+open scoped NNReal Pointwise Topology
+
+/-- **Definition 13.5(a)**: net trades obtained by subtracting the endowment from demand. -/
+def ExcessDemand {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : Set (Fin k → ℝ) :=
+  (fun x : NonnegativeOrthant k => x.val - e.val) '' EndowmentDemand u p e
+
+/-- The source's translated-membership formulation of excess demand. -/
+theorem mem_excessDemand_iff {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) (z : Fin k → ℝ) :
+    z ∈ ExcessDemand u p e ↔ ∃ h : 0 ≤ z + e.val,
+      (⟨z + e.val, h⟩ : NonnegativeOrthant k) ∈ EndowmentDemand u p e := by
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    simpa only [sub_add_cancel] using ⟨x.property, hx⟩
+  · rintro ⟨h, hx⟩
+    exact ⟨⟨z + e.val, h⟩, hx, add_sub_cancel_right z e.val⟩
+
+/-- Every feasible net trade is bounded below by the negative endowment. -/
+theorem excessDemand_lower_bound {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) {z : Fin k → ℝ}
+    (hz : z ∈ ExcessDemand u p e) : -e.val ≤ z := by
+  rcases hz with ⟨x, _, rfl⟩
+  intro j
+  have hx := x.property j
+  change (0 : ℝ) ≤ x.val j at hx
+  dsimp
+  linarith
+
+/-- **Problem 13.5(a)**: the individual excess-demand set is nonempty. -/
+theorem excessDemand_nonempty {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    (ExcessDemand u p e).Nonempty := (proposition_13_4_a hu p e).image _
+
+/-- **Problem 13.5(a,c,d)**: translating optimizers preserves the attained indirect
+utility value; its continuity and price homogeneity are Proposition 13.4(c,d). -/
+theorem excessDemand_attains_value {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    ∃ z ∈ ExcessDemand u p e, ∃ h : 0 ≤ z + e.val,
+      EndowmentValue u p e = u ⟨z + e.val, h⟩ := by
+  obtain ⟨x, hx, hv⟩ := proposition_13_4_a_value hu p e
+  refine ⟨x.val - e.val, ⟨x, hx, rfl⟩, ?_⟩
+  simpa only [sub_add_cancel] using ⟨x.property, hv⟩
+
+/-- Quasi-concavity implies the source's ordinal convexity condition. -/
+theorem convexPreference_of_quasiConcave {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : QuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u) :
+    ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u) := by
+  intro x y hxy a ha
+  have h := hc x y a ha
+  rwa [min_eq_right hxy] at h
+
+/-- **Problem 13.5(b)**: convex preferences give convex excess-demand sets. -/
+theorem excessDemand_convex {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : Convex ℝ (ExcessDemand u p e) := by
+  have heq : ExcessDemand u p e = (fun x : Fin k → ℝ => x - e.val) ''
+      ambientDemand u p (endowmentWealth p e) := by
+    simp only [ExcessDemand, ambientDemand, EndowmentDemand, Set.image_image]
+  rw [heq]
+  simpa only [sub_eq_add_neg, add_comm] using
+    (ambientDemand_convex hc p (endowmentWealth p e)).translate (-e.val)
+
+/-- **Problem 13.5(b)** in Proposition 13.4's utility formulation. -/
+theorem excessDemand_convex_of_quasiConcave {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : QuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : Convex ℝ (ExcessDemand u p e) :=
+  excessDemand_convex (convexPreference_of_quasiConcave hc) p e
+
+/-- **Problem 13.5(c)**: individual excess demand has a sequentially closed graph. -/
+theorem excessDemand_sequentialUpper {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) :
+    SequentialUpper (fun θ : EndowmentParameters k => ExcessDemand u θ.1 θ.2) := by
+  intro θ z θ₀ z₀ hθ hz hm
+  choose x hx hxz using hm
+  have hxval : Tendsto (fun n => (x n).val) atTop (𝓝 (z₀ + θ₀.2.val)) := by
+    have he := (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp hθ
+    have heq : (fun n => (x n).val) = (fun n => z n + (θ n).2.val) := by
+      funext n
+      rw [← hxz n, sub_add_cancel]
+    rw [heq]
+    exact hz.add he
+  have hnonneg : 0 ≤ z₀ + θ₀.2.val :=
+    isClosed_Ici.mem_of_tendsto hxval (Eventually.of_forall fun n => (x n).property)
+  have hxlim : Tendsto x atTop (𝓝 (⟨z₀ + θ₀.2.val, hnonneg⟩ : NonnegativeOrthant k)) :=
+    tendsto_subtype_rng.mpr hxval
+  refine ⟨⟨z₀ + θ₀.2.val, hnonneg⟩,
+    (proposition_13_4_c hu).1 θ x θ₀ _ hθ hxlim hx, ?_⟩
+  exact add_sub_cancel_right z₀ θ₀.2.val
+
+/-- **Problem 13.5(c)**: varying both prices and endowments preserves local boundedness. -/
+theorem excessDemand_localCompactBound {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) :
+    LocalCompactBound (fun θ : EndowmentParameters k => ExcessDemand u θ.1 θ.2) := by
+  intro θ
+  obtain ⟨K, hK, hlocal⟩ := (proposition_13_4_c hu).2.1 θ
+  let F : (Fin k → ℝ) × (Fin k → ℝ) → Fin k → ℝ := fun q => q.1 - q.2
+  have hF : Continuous F := continuous_fst.sub continuous_snd
+  refine ⟨F '' ((Subtype.val '' K) ×ˢ Metric.closedBall θ.2.val 1),
+    ((hK.image continuous_subtype_val).prod (isCompact_closedBall _ _)).image hF, ?_⟩
+  have he : ∀ᶠ η : EndowmentParameters k in 𝓝 θ,
+      η.2.val ∈ Metric.closedBall θ.2.val 1 :=
+    (continuous_subtype_val.comp continuous_snd).continuousAt
+      (Metric.closedBall_mem_nhds _ zero_lt_one)
+  filter_upwards [hlocal, he] with η hη heη z hz
+  rcases hz with ⟨x, hx, rfl⟩
+  exact ⟨(x.val, η.2.val), ⟨⟨x, hη hx, rfl⟩, heη⟩, rfl⟩
+
+/-- **Problem 13.5(d)**: net trades are unchanged by a common positive price scaling. -/
+theorem excessDemand_homogeneous {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) {a : ℝ} (ha : 0 < a) :
+    ExcessDemand u (ScalePrices a ha p) e = ExcessDemand u p e := by
+  simp only [ExcessDemand, (proposition_13_4_d u p e ha).1]
+
+/-- **Problem 13.5(e)**: a demanded net trade has zero value at current prices. -/
+theorem excessDemand_walras {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : LocallyInsatiable (UtilityPref u)) (p : PositivePrices k)
+    (e : NonnegativeOrthant k) {z : Fin k → ℝ} (hz : z ∈ ExcessDemand u p e) :
+    ∑ j, p.val j * z j = 0 := by
+  rcases hz with ⟨x, hx, rfl⟩
+  have h := proposition_13_4_e hu p e hx
+  simp only [Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
+  exact sub_eq_zero.mpr h
+
+/-- **Revealed-preference restriction, p. 317**: two individually demanded net trades
+cannot both be strictly affordable at the other observation's price. -/
+theorem excessDemand_no_mutual_strict_affordability {k : ℕ}
+    {u : NonnegativeOrthant k → ℝ} (hu : LocallyInsatiable (UtilityPref u))
+    (p q : PositivePrices k) (e : NonnegativeOrthant k) {z z' : Fin k → ℝ}
+    (hz : z ∈ ExcessDemand u p e) (hz' : z' ∈ ExcessDemand u q e) :
+    ¬ ((∑ j, p.val j * z' j) < 0 ∧ (∑ j, q.val j * z j) < 0) := by
+  rcases hz with ⟨x, hx, rfl⟩
+  rcases hz' with ⟨y, hy, rfl⟩
+  rintro ⟨hp, hq⟩
+  simp only [Pi.sub_apply, mul_sub, Finset.sum_sub_distrib] at hp hq
+  have hpy : Expenditure p y < Expenditure p e := sub_neg.mp hp
+  have hqx : Expenditure q x < Expenditure q e := sub_neg.mp hq
+  have hxy : u x ≤ u y := hy.2 x hqx.le
+  have hyp : y ∈ EndowmentDemand u p e :=
+    ⟨hpy.le, fun w hw => (hx.2 w hw).trans hxy⟩
+  exact hpy.ne (proposition_13_4_e hu p e hyp)
+
+/-- **Definition 13.5(b)**: aggregate excess demand is the finite Minkowski sum. -/
+def AggregateExcessDemand {k : ℕ} {ι : Type*} [Fintype ι]
+    (u : ι → NonnegativeOrthant k → ℝ) (e : ι → NonnegativeOrthant k)
+    (p : PositivePrices k) : Set (Fin k → ℝ) := ∑ i, ExcessDemand (u i) p (e i)
+
+/-- The Minkowski sum is the continuous summation image of the product correspondence. -/
+theorem aggregateExcessDemand_image {k : ℕ} {ι : Type*} [Fintype ι]
+    (u : ι → NonnegativeOrthant k → ℝ) (e : ι → NonnegativeOrthant k)
+    (p : PositivePrices k) :
+    AggregateExcessDemand u e p = (fun z : ι → Fin k → ℝ => ∑ i, z i) ''
+      {z | ∀ i, z i ∈ ExcessDemand (u i) p (e i)} := by
+  ext z
+  simp only [AggregateExcessDemand, Set.mem_finsetSum, Finset.mem_univ, forall_const,
+    Set.mem_image, Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨g, hg, hz⟩
+    exact ⟨g, fun i => hg, hz⟩
+  · rintro ⟨g, hg, hz⟩
+    exact ⟨g, fun {i} => hg i, hz⟩
+
+/-- **Proposition 13.6**: aggregate excess demand has a sequentially closed graph
+and a local compact bound, proved from the primitive continuity of individual utilities. -/
+theorem proposition_13_6_continuity {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, Continuous (u i))
+    (e : ι → NonnegativeOrthant k) :
+    SequentialUpper (AggregateExcessDemand u e) ∧
+      LocalCompactBound (AggregateExcessDemand u e) := by
+  let A := fun i (p : PositivePrices k) => ExcessDemand (u i) p (e i)
+  have hA : ∀ i, SequentialUpper (A i) := fun i =>
+    sequentialUpper_comp (f := fun p : PositivePrices k => (p, e i))
+      (excessDemand_sequentialUpper (hu i)) (continuous_id.prodMk continuous_const)
+  have hB : ∀ i, LocalCompactBound (A i) := fun i =>
+    localCompactBound_comp (f := fun p : PositivePrices k => (p, e i))
+      (excessDemand_localCompactBound (hu i))
+      (continuous_id.prodMk continuous_const)
+  have hf : Continuous (fun z : ι → Fin k → ℝ => ∑ i, z i) :=
+    continuous_finsetSum _ (fun i _ => continuous_apply i)
+  have heq : AggregateExcessDemand u e = (fun p =>
+      (fun z : ι → Fin k → ℝ => ∑ i, z i) '' {z | ∀ i, z i ∈ A i p}) :=
+    funext (aggregateExcessDemand_image u e)
+  rw [heq]
+  exact ⟨sequentialUpper_image (sequentialUpper_pi A hA) (localCompactBound_pi A hB) hf,
+    localCompactBound_image (localCompactBound_pi A hB) hf⟩
+
+/-- **Proposition 13.6**: aggregate excess demand is homogeneous of degree zero. -/
+theorem proposition_13_6_homogeneous {k : ℕ} {ι : Type*} [Fintype ι]
+    (u : ι → NonnegativeOrthant k → ℝ) (e : ι → NonnegativeOrthant k)
+    (p : PositivePrices k) {a : ℝ} (ha : 0 < a) :
+    AggregateExcessDemand u e (ScalePrices a ha p) = AggregateExcessDemand u e p := by
+  exact Finset.sum_congr rfl fun i _ => excessDemand_homogeneous (u i) p (e i) ha
+
+/-- **Proposition 13.6**: each aggregate excess demand obeys Walras' law. -/
+theorem proposition_13_6_walras {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, LocallyInsatiable (UtilityPref (u i)))
+    (e : ι → NonnegativeOrthant k) (p : PositivePrices k) {z : Fin k → ℝ}
+    (hz : z ∈ AggregateExcessDemand u e p) : ∑ j, p.val j * z j = 0 := by
+  rw [aggregateExcessDemand_image] at hz
+  rcases hz with ⟨d, hd, rfl⟩
+  simp only [Finset.sum_apply, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_eq_zero fun i _ => excessDemand_walras (hu i) p (e i) (hd i)
+
+/-- **Proposition 13.6**: convex individual preferences give convex aggregate excess demand. -/
+theorem proposition_13_6_convex {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ}
+    (hc : ∀ i, ConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref (u i)))
+    (e : ι → NonnegativeOrthant k) (p : PositivePrices k) :
+    Convex ℝ (AggregateExcessDemand u e p) :=
+  convex_sum _ (fun i _ => excessDemand_convex (hc i) p (e i))
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuous excess-demand functions
+
+Corollary 13.7 and the uniqueness part of Problem 13.5. Strict convexity of preferences
+is a primitive hypothesis; neither singleton demand nor continuity of a selection is assumed.
+-/
+
+namespace Kreps.Aggregation
+
+open Consumer Filter
+open scoped NNReal Pointwise Topology
+
+/-- Strict convexity of utility-induced preference is the strict quasi-concavity condition. -/
+theorem strictlyQuasiConcave_of_preference {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u)) :
+    StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u := by
+  intro x y hxy h a ha
+  exact lt_of_not_ge (hc x y hxy h a ha).2
+
+/-- Strict quasi-concavity gives strictly convex represented preferences. -/
+theorem strictlyConvexPreference_of_quasiConcave {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hc : StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u) :
+    StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u) := by
+  intro x y hxy h a ha
+  exact ⟨(hc x y hxy h a ha).le, not_le.mpr (hc x y hxy h a ha)⟩
+
+/-- Choose an actual optimizer, whose existence follows from continuity of utility. -/
+noncomputable def endowmentSelection {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    NonnegativeOrthant k := Classical.choose (proposition_13_4_a hu p e)
+
+/-- The selected consumption bundle solves the endowment consumer problem. -/
+theorem endowmentSelection_mem {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    endowmentSelection u hu p e ∈ EndowmentDemand u p e :=
+  Classical.choose_spec (proposition_13_4_a hu p e)
+
+/-- Strictly convex preferences make the entire consumption correspondence a singleton. -/
+theorem endowmentDemand_singleton {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    EndowmentDemand u p e = {endowmentSelection u hu p e} := by
+  obtain ⟨x, _, huniq⟩ := proposition_13_4_b_unique hu
+    (strictlyQuasiConcave_of_preference hc) p e
+  ext z
+  constructor
+  · intro hz
+    exact (huniq z hz).trans (huniq _ (endowmentSelection_mem u hu p e)).symm
+  · intro hz
+    rw [Set.mem_singleton_iff.mp hz]
+    exact endowmentSelection_mem u hu p e
+
+/-- The endowment demand selection is jointly continuous under strict convexity. -/
+theorem endowmentSelection_continuous {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u)) :
+    Continuous (fun θ : EndowmentParameters k => endowmentSelection u hu θ.1 θ.2) := by
+  apply continuous_of_singleton_correspondence
+  · intro θ x θ₀ x₀ hθ hx hm
+    have hmem : x₀ ∈ EndowmentDemand u θ₀.1 θ₀.2 :=
+      (proposition_13_4_c hu).1 θ x θ₀ x₀ hθ hx (fun n => by
+        change x n ∈ EndowmentDemand u (θ n).1 (θ n).2
+        rw [endowmentDemand_singleton hu hc]
+        exact hm n)
+    rwa [endowmentDemand_singleton hu hc] at hmem
+  · intro θ
+    obtain ⟨K, hK, hlocal⟩ := (proposition_13_4_c hu).2.1 θ
+    refine ⟨K, hK, ?_⟩
+    filter_upwards [hlocal] with η hη
+    rwa [endowmentDemand_singleton hu hc] at hη
+
+/-- **Definition 13.5(a)**: the selected individual net-trade function. -/
+noncomputable def excessFunction {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) : Fin k → ℝ :=
+  (endowmentSelection u hu p e).val - e.val
+
+/-- Selected excess demand belongs to the actual optimizing net-trade correspondence. -/
+theorem excessFunction_mem {k : ℕ} (u : NonnegativeOrthant k → ℝ)
+    (hu : Continuous u) (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    excessFunction u hu p e ∈ ExcessDemand u p e :=
+  ⟨_, endowmentSelection_mem u hu p e, rfl⟩
+
+/-- **Problem 13.5(b)**: strict convexity makes individual excess demand a singleton. -/
+theorem excessDemand_singleton {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    ExcessDemand u p e = {excessFunction u hu p e} := by
+  simp only [ExcessDemand, endowmentDemand_singleton hu hc, Set.image_singleton,
+    excessFunction]
+
+/-- **Problem 13.5(b)**: strict quasi-concavity gives precisely one excess-demand vector. -/
+theorem excessDemand_unique {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyQuasiConcaveUtility (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) u)
+    (p : PositivePrices k) (e : NonnegativeOrthant k) : ∃! z, z ∈ ExcessDemand u p e := by
+  rw [excessDemand_singleton hu (strictlyConvexPreference_of_quasiConcave hc)]
+  exact ⟨_, rfl, fun _ h => h⟩
+
+/-- **Corollary 13.7**: individual excess demand is jointly continuous in prices and endowment. -/
+theorem corollary_13_7_individual_continuous {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u)) :
+    Continuous (fun θ : EndowmentParameters k => excessFunction u hu θ.1 θ.2) :=
+  (continuous_subtype_val.comp (endowmentSelection_continuous hu hc)).sub
+    (continuous_subtype_val.comp continuous_snd)
+
+/-- **Corollary 13.7**: the individual function is homogeneous of degree zero in prices. -/
+theorem corollary_13_7_individual_homogeneous {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u)
+    (hc : StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ)) (UtilityPref u))
+    (p : PositivePrices k) (e : NonnegativeOrthant k) {a : ℝ} (ha : 0 < a) :
+    excessFunction u hu (ScalePrices a ha p) e = excessFunction u hu p e := by
+  have h := excessFunction_mem u hu (ScalePrices a ha p) e
+  rwa [excessDemand_homogeneous u p e ha, excessDemand_singleton hu hc,
+    Set.mem_singleton_iff] at h
+
+/-- **Corollary 13.7**: the individual function satisfies Walras' law. -/
+theorem corollary_13_7_individual_walras {k : ℕ} {u : NonnegativeOrthant k → ℝ}
+    (hu : Continuous u) (hn : LocallyInsatiable (UtilityPref u))
+    (p : PositivePrices k) (e : NonnegativeOrthant k) :
+    ∑ j, p.val j * excessFunction u hu p e j = 0 :=
+  excessDemand_walras hn p e (excessFunction_mem u hu p e)
+
+/-- **Definition 13.5(b)**: the aggregate excess-demand function. -/
+noncomputable def aggregateExcessFunction {k : ℕ} {ι : Type*} [Fintype ι]
+    (u : ι → NonnegativeOrthant k → ℝ) (hu : ∀ i, Continuous (u i))
+    (e : ι → NonnegativeOrthant k) (p : PositivePrices k) : Fin k → ℝ :=
+  ∑ i, excessFunction (u i) (hu i) p (e i)
+
+/-- The aggregate selected function is a member of the Minkowski aggregate correspondence. -/
+theorem aggregateExcessFunction_mem {k : ℕ} {ι : Type*} [Fintype ι]
+    (u : ι → NonnegativeOrthant k → ℝ) (hu : ∀ i, Continuous (u i))
+    (e : ι → NonnegativeOrthant k) (p : PositivePrices k) :
+    aggregateExcessFunction u hu e p ∈ AggregateExcessDemand u e p := by
+  rw [aggregateExcessDemand_image]
+  exact ⟨_, fun i => excessFunction_mem (u i) (hu i) p (e i), rfl⟩
+
+/-- The aggregate correspondence is precisely the singleton containing the aggregate function. -/
+theorem aggregateExcessDemand_singleton {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, Continuous (u i))
+    (hc : ∀ i, StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ))
+      (UtilityPref (u i))) (e : ι → NonnegativeOrthant k) (p : PositivePrices k) :
+    AggregateExcessDemand u e p = {aggregateExcessFunction u hu e p} := by
+  ext z
+  constructor
+  · intro hz
+    rw [aggregateExcessDemand_image] at hz
+    rcases hz with ⟨d, hd, rfl⟩
+    apply Finset.sum_congr rfl
+    intro i _
+    have h := hd i
+    rwa [excessDemand_singleton (hu i) (hc i), Set.mem_singleton_iff] at h
+  · intro hz
+    rw [Set.mem_singleton_iff.mp hz]
+    exact aggregateExcessFunction_mem u hu e p
+
+/-- **Corollary 13.7**: the aggregate excess-demand function is continuous. -/
+theorem corollary_13_7_aggregate_continuous {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, Continuous (u i))
+    (hc : ∀ i, StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ))
+      (UtilityPref (u i))) (e : ι → NonnegativeOrthant k) :
+    Continuous (aggregateExcessFunction u hu e) := by
+  change Continuous (fun p : PositivePrices k => ∑ i, excessFunction (u i) (hu i) p (e i))
+  refine continuous_finsetSum Finset.univ (fun i _ => ?_)
+  exact Continuous.comp
+    (g := fun θ : EndowmentParameters k => excessFunction (u i) (hu i) θ.1 θ.2)
+    (f := fun p : PositivePrices k => (p, e i))
+    (corollary_13_7_individual_continuous (hu i) (hc i))
+    (show Continuous (fun p : PositivePrices k => (p, e i)) from
+      continuous_id.prodMk continuous_const)
+
+/-- **Corollary 13.7**: the aggregate function is homogeneous of degree zero. -/
+theorem corollary_13_7_aggregate_homogeneous {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, Continuous (u i))
+    (hc : ∀ i, StrictlyConvexPreference (convex_Ici (𝕜 := ℝ) (0 : Fin k → ℝ))
+      (UtilityPref (u i))) (e : ι → NonnegativeOrthant k) (p : PositivePrices k)
+    {a : ℝ} (ha : 0 < a) :
+    aggregateExcessFunction u hu e (ScalePrices a ha p) = aggregateExcessFunction u hu e p :=
+  Finset.sum_congr rfl fun i _ => corollary_13_7_individual_homogeneous (hu i) (hc i) p (e i) ha
+
+/-- **Corollary 13.7**: the aggregate function satisfies Walras' law. -/
+theorem corollary_13_7_aggregate_walras {k : ℕ} {ι : Type*} [Fintype ι]
+    {u : ι → NonnegativeOrthant k → ℝ} (hu : ∀ i, Continuous (u i))
+    (hn : ∀ i, LocallyInsatiable (UtilityPref (u i)))
+    (e : ι → NonnegativeOrthant k) (p : PositivePrices k) :
+    ∑ j, p.val j * aggregateExcessFunction u hu e p j = 0 :=
+  proposition_13_6_walras hn e p (aggregateExcessFunction_mem u hu e p)
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Endowment income and price monotonicity
+
+The paragraph following Proposition 13.4 (Kreps p. 315) says that endowment-based
+indirect utility is nonincreasing in prices. The statement is false at fixed endowment:
+with utility `u(x)=x₁` and endowment `(0,1)`, raising prices from `(1,1)` to `(1,2)`
+increases indirect utility from 1 to 2. The utility is continuous and locally insatiable.
+This does not contradict the fixed-money-income result in Chapter 3.
+-/
+
+namespace Kreps.Aggregation.EndowmentPriceCounterexample
+
+open Consumer
+
+/-- Only the first commodity enters utility. -/
+def utility (x : NonnegativeOrthant 2) : ℝ := x.val 0
+
+/-- Initial prices. -/
+def firstPrices : PositivePrices 2 := ⟨![1, 1], by intro i; fin_cases i <;> norm_num⟩
+
+/-- The price of the endowed good rises. -/
+def secondPrices : PositivePrices 2 := ⟨![1, 2], by intro i; fin_cases i <;> norm_num⟩
+
+/-- One unit of the second good and none of the first. -/
+def endowment : NonnegativeOrthant 2 := ⟨![0, 1], by intro i; fin_cases i <;> norm_num⟩
+
+/-- A nonnegative amount of the first good, with no second good. -/
+def firstGood (a : ℝ) (ha : 0 ≤ a) : NonnegativeOrthant 2 :=
+  ⟨![a, 0], by
+    intro i
+    fin_cases i
+    · exact ha
+    · exact le_rfl⟩
+
+/-- The utility satisfies the continuity hypothesis of the CP-E. -/
+theorem utility_continuous : Continuous utility :=
+  (continuous_apply 0).comp continuous_subtype_val
+
+/-- Increasing all coordinates by an arbitrarily small amount proves local insatiability. -/
+theorem utility_locallyInsatiable : LocallyInsatiable (UtilityPref utility) := by
+  intro x ε hε
+  let y : NonnegativeOrthant 2 := ⟨fun i => x.val i + ε / 2,
+    fun i => add_nonneg (x.property i) (by positivity)⟩
+  refine ⟨y, ?_, ?_⟩
+  · change dist y.val x.val ≤ ε
+    apply (dist_pi_le_iff hε.le).mpr
+    intro i
+    change dist (x.val i + ε / 2) (x.val i) ≤ ε
+    rw [Real.dist_eq]
+    have h : x.val i + ε / 2 - x.val i = ε / 2 := by ring
+    rw [h, abs_of_nonneg (by positivity)]
+    linarith
+  · change x.val 0 ≤ x.val 0 + ε / 2 ∧ ¬ x.val 0 + ε / 2 ≤ x.val 0
+    constructor <;> linarith
+
+/-- At the initial prices, selling the entire endowment buys one unit of the useful good. -/
+theorem first_optimal :
+    firstGood 1 (by norm_num) ∈ EndowmentDemand utility firstPrices endowment := by
+  refine ⟨?_, ?_⟩
+  · change Expenditure firstPrices (firstGood 1 _) ≤ Expenditure firstPrices endowment
+    norm_num [Expenditure, firstPrices, endowment,
+      firstGood, Fin.sum_univ_two]
+  · intro x hx
+    change Expenditure firstPrices x ≤ Expenditure firstPrices endowment at hx
+    have hb : x.val 0 + x.val 1 ≤ 1 := by
+      simpa [Expenditure, firstPrices, endowment,
+        Fin.sum_univ_two] using hx
+    have hn : 0 ≤ x.val 1 := x.property 1
+    change x.val 0 ≤ 1
+    linarith
+
+/-- At the higher endowment price, the same endowment buys two units of the useful good. -/
+theorem second_optimal :
+    firstGood 2 (by norm_num) ∈ EndowmentDemand utility secondPrices endowment := by
+  refine ⟨?_, ?_⟩
+  · change Expenditure secondPrices (firstGood 2 _) ≤ Expenditure secondPrices endowment
+    norm_num [Expenditure, secondPrices, endowment,
+      firstGood, Fin.sum_univ_two]
+  · intro x hx
+    change Expenditure secondPrices x ≤ Expenditure secondPrices endowment at hx
+    have hb : x.val 0 + 2 * x.val 1 ≤ 2 := by
+      simpa [Expenditure, secondPrices, endowment,
+        Fin.sum_univ_two] using hx
+    have hn : 0 ≤ x.val 1 := x.property 1
+    change x.val 0 ≤ 2
+    linarith
+
+/-- **Correction to the p. 315 paragraph**: componentwise higher prices can strictly
+increase endowment-based indirect utility, even for continuous locally insatiable utility. -/
+theorem price_increase_raises_value :
+    firstPrices.val ≤ secondPrices.val ∧
+      EndowmentValue utility firstPrices endowment = 1 ∧
+      EndowmentValue utility secondPrices endowment = 2 := by
+  refine ⟨?_, indirectUtility_eq_of_mem first_optimal, indirectUtility_eq_of_mem second_optimal⟩
+  intro i
+  fin_cases i <;> norm_num [firstPrices, secondPrices]
+
+/-- There is no general antitonicity theorem in prices at fixed endowment. -/
+theorem endowmentValue_not_antitone :
+    ¬ Antitone (fun p : PositivePrices 2 => EndowmentValue utility p endowment) := by
+  intro h
+  have hv := h price_increase_raises_value.1
+  change EndowmentValue utility secondPrices endowment ≤
+    EndowmentValue utility firstPrices endowment at hv
+  rw [price_increase_raises_value.2.1, price_increase_raises_value.2.2] at hv
+  norm_num at hv
+
+end Kreps.Aggregation.EndowmentPriceCounterexample
+
 set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt_at
@@ -12304,3 +13335,92 @@ set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.example_100_consumers_perCapita
 #print axioms Kreps.Aggregation.twoPoint_minkowski_not_convex
 #print axioms Kreps.Aggregation.example_100_consumers_perCapita_not_convex
+#print axioms Kreps.Aggregation.Consumer.HomotheticPreference
+#print axioms Kreps.Aggregation.Consumer.scaleBundle_zero_scalar
+#print axioms Kreps.Aggregation.Consumer.scaleBundle_mul
+#print axioms Kreps.Aggregation.Consumer.scaleBundle_inv
+#print axioms Kreps.Aggregation.Consumer.homothetic_scale_iff
+#print axioms Kreps.Aggregation.Consumer.mem_budgetSet_scale_bundle_iff
+#print axioms Kreps.Aggregation.Consumer.homothetic_choice_scale_pos
+#print axioms Kreps.Aggregation.Consumer.homothetic_choice_scale_iff
+#print axioms Kreps.Aggregation.Consumer.homothetic_choice_set_scale
+#print axioms Kreps.Aggregation.Consumer.problem_3_10b
+#print axioms Kreps.Aggregation.Consumer.homothetic_of_homogeneous
+#print axioms Kreps.Aggregation.ambientDemand
+#print axioms Kreps.Aggregation.convexMenu_image
+#print axioms Kreps.Aggregation.marshallian_convex_of_preference
+#print axioms Kreps.Aggregation.ambientDemand_convex
+#print axioms Kreps.Aggregation.ambientDemand_zero
+#print axioms Kreps.Aggregation.ambientDemand_income_scale
+#print axioms Kreps.Aggregation.sum_smul_convex
+#print axioms Kreps.Aggregation.proposition_13_2
+#print axioms Kreps.Aggregation.EndowmentParameters
+#print axioms Kreps.Aggregation.endowmentWealth
+#print axioms Kreps.Aggregation.EndowmentDemand
+#print axioms Kreps.Aggregation.EndowmentValue
+#print axioms Kreps.Aggregation.continuous_endowmentParameters
+#print axioms Kreps.Aggregation.sequentialUpper_comp
+#print axioms Kreps.Aggregation.localCompactBound_comp
+#print axioms Kreps.Aggregation.proposition_13_4_a
+#print axioms Kreps.Aggregation.proposition_13_4_a_value
+#print axioms Kreps.Aggregation.proposition_13_4_b_convex
+#print axioms Kreps.Aggregation.proposition_13_4_b_unique
+#print axioms Kreps.Aggregation.proposition_13_4_c
+#print axioms Kreps.Aggregation.endowmentWealth_scale
+#print axioms Kreps.Aggregation.proposition_13_4_d
+#print axioms Kreps.Aggregation.proposition_13_4_e
+#print axioms Kreps.Aggregation.sequentialUpper_pi
+#print axioms Kreps.Aggregation.localCompactBound_pi
+#print axioms Kreps.Aggregation.localCompactBound_image
+#print axioms Kreps.Aggregation.sequentialUpper_image
+#print axioms Kreps.Aggregation.sequentialUpper_parameterGraph
+#print axioms Kreps.Aggregation.localCompactBound_parameterGraph
+#print axioms Kreps.Aggregation.ExcessDemand
+#print axioms Kreps.Aggregation.mem_excessDemand_iff
+#print axioms Kreps.Aggregation.excessDemand_lower_bound
+#print axioms Kreps.Aggregation.excessDemand_nonempty
+#print axioms Kreps.Aggregation.excessDemand_attains_value
+#print axioms Kreps.Aggregation.convexPreference_of_quasiConcave
+#print axioms Kreps.Aggregation.excessDemand_convex
+#print axioms Kreps.Aggregation.excessDemand_convex_of_quasiConcave
+#print axioms Kreps.Aggregation.excessDemand_sequentialUpper
+#print axioms Kreps.Aggregation.excessDemand_localCompactBound
+#print axioms Kreps.Aggregation.excessDemand_homogeneous
+#print axioms Kreps.Aggregation.excessDemand_walras
+#print axioms Kreps.Aggregation.excessDemand_no_mutual_strict_affordability
+#print axioms Kreps.Aggregation.AggregateExcessDemand
+#print axioms Kreps.Aggregation.aggregateExcessDemand_image
+#print axioms Kreps.Aggregation.proposition_13_6_continuity
+#print axioms Kreps.Aggregation.proposition_13_6_homogeneous
+#print axioms Kreps.Aggregation.proposition_13_6_walras
+#print axioms Kreps.Aggregation.proposition_13_6_convex
+#print axioms Kreps.Aggregation.strictlyQuasiConcave_of_preference
+#print axioms Kreps.Aggregation.strictlyConvexPreference_of_quasiConcave
+#print axioms Kreps.Aggregation.endowmentSelection
+#print axioms Kreps.Aggregation.endowmentSelection_mem
+#print axioms Kreps.Aggregation.endowmentDemand_singleton
+#print axioms Kreps.Aggregation.endowmentSelection_continuous
+#print axioms Kreps.Aggregation.excessFunction
+#print axioms Kreps.Aggregation.excessFunction_mem
+#print axioms Kreps.Aggregation.excessDemand_singleton
+#print axioms Kreps.Aggregation.excessDemand_unique
+#print axioms Kreps.Aggregation.corollary_13_7_individual_continuous
+#print axioms Kreps.Aggregation.corollary_13_7_individual_homogeneous
+#print axioms Kreps.Aggregation.corollary_13_7_individual_walras
+#print axioms Kreps.Aggregation.aggregateExcessFunction
+#print axioms Kreps.Aggregation.aggregateExcessFunction_mem
+#print axioms Kreps.Aggregation.aggregateExcessDemand_singleton
+#print axioms Kreps.Aggregation.corollary_13_7_aggregate_continuous
+#print axioms Kreps.Aggregation.corollary_13_7_aggregate_homogeneous
+#print axioms Kreps.Aggregation.corollary_13_7_aggregate_walras
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.utility
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.firstPrices
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.secondPrices
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.endowment
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.firstGood
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.utility_continuous
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.utility_locallyInsatiable
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.first_optimal
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.second_optimal
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.price_increase_raises_value
+#print axioms Kreps.Aggregation.EndowmentPriceCounterexample.endowmentValue_not_antitone

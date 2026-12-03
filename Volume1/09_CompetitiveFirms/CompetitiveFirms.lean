@@ -71,6 +71,12 @@ import CompetitiveFirms.ProfitDomainContinuity
 
 import CompetitiveFirms.SqrtProfitExample
 
+import CompetitiveFirms.AdditiveProduction
+
+import CompetitiveFirms.ProjectedSupply
+
+import CompetitiveFirms.UpperTechnologyRecession
+
 /-!
 # Competitive firms
 

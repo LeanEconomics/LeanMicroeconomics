@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class ConsistencyTests(unittest.TestCase):
     def test_current_copy_inventory_and_parity(self):
         manifest = json.loads((ROOT / "consistency/copies.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["copies"]), 288)
+        self.assertEqual(len(manifest["copies"]), 289)
         destinations = [entry["destination"] for entry in manifest["copies"]]
-        self.assertEqual(len(set(destinations)), 288)
+        self.assertEqual(len(set(destinations)), 289)
         consistency.check_copies(ROOT)
 
     def test_current_environment_matches_across_all_chapters(self):

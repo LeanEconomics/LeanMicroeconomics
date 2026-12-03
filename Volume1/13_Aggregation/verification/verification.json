@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:30:51.032220+00:00",
-  "theorems": 637,
+  "checked_at_utc": "2026-12-03T15:00:37.702117+00:00",
+  "theorems": 710,
   "module_theorems": {
     "Aggregation/ClassicalDemand/AppendixMC.lean": 29,
     "Aggregation/Consumer/Prerequisites.lean": 1,
@@ -49,9 +49,16 @@
     "Aggregation/InnerRadius.lean": 18,
     "Aggregation/LargestRadii.lean": 6,
     "Aggregation/RadiusNonattainment.lean": 6,
-    "Aggregation/TwoPointReplication.lean": 7
+    "Aggregation/TwoPointReplication.lean": 7,
+    "Aggregation/Consumer/HomotheticDemand.lean": 10,
+    "Aggregation/Antonelli.lean": 7,
+    "Aggregation/EndowmentDemand.lean": 11,
+    "Aggregation/CorrespondenceAggregation.lean": 6,
+    "Aggregation/ExcessDemand.lean": 17,
+    "Aggregation/ExcessDemandFunction.lean": 16,
+    "Aggregation/EndowmentPriceCounterexample.lean": 6
   },
-  "audited_declarations": 864,
+  "audited_declarations": 953,
   "declarations": [
     {
       "name": "Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt",
@@ -4372,6 +4379,451 @@
       "name": "Kreps.Aggregation.example_100_consumers_perCapita_not_convex",
       "kind": "theorem",
       "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.HomotheticPreference",
+      "kind": "def",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.scaleBundle_zero_scalar",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.scaleBundle_mul",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.scaleBundle_inv",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.homothetic_scale_iff",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.mem_budgetSet_scale_bundle_iff",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.homothetic_choice_scale_pos",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.homothetic_choice_scale_iff",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.homothetic_choice_set_scale",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.problem_3_10b",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.Consumer.homothetic_of_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/Consumer/HomotheticDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.ambientDemand",
+      "kind": "def",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.convexMenu_image",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.marshallian_convex_of_preference",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.ambientDemand_convex",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.ambientDemand_zero",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.ambientDemand_income_scale",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sum_smul_convex",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_2",
+      "kind": "theorem",
+      "module": "Aggregation/Antonelli.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentParameters",
+      "kind": "abbrev",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentWealth",
+      "kind": "def",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentDemand",
+      "kind": "def",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentValue",
+      "kind": "def",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.continuous_endowmentParameters",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sequentialUpper_comp",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.localCompactBound_comp",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_a",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_a_value",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_b_convex",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_b_unique",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_c",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentWealth_scale",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_d",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_4_e",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sequentialUpper_pi",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.localCompactBound_pi",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.localCompactBound_image",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sequentialUpper_image",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sequentialUpper_parameterGraph",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.localCompactBound_parameterGraph",
+      "kind": "theorem",
+      "module": "Aggregation/CorrespondenceAggregation.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.ExcessDemand",
+      "kind": "def",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.mem_excessDemand_iff",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_lower_bound",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_nonempty",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_attains_value",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.convexPreference_of_quasiConcave",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_convex",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_convex_of_quasiConcave",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_sequentialUpper",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_localCompactBound",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_walras",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_no_mutual_strict_affordability",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.AggregateExcessDemand",
+      "kind": "def",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.aggregateExcessDemand_image",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_6_continuity",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_6_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_6_walras",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_6_convex",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.strictlyQuasiConcave_of_preference",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.strictlyConvexPreference_of_quasiConcave",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentSelection",
+      "kind": "def",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentSelection_mem",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentDemand_singleton",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.endowmentSelection_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessFunction",
+      "kind": "def",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessFunction_mem",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_singleton",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.excessDemand_unique",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_individual_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_individual_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_individual_walras",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.aggregateExcessFunction",
+      "kind": "def",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.aggregateExcessFunction_mem",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.aggregateExcessDemand_singleton",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_aggregate_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_aggregate_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_7_aggregate_walras",
+      "kind": "theorem",
+      "module": "Aggregation/ExcessDemandFunction.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.utility",
+      "kind": "def",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.firstPrices",
+      "kind": "def",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.secondPrices",
+      "kind": "def",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.endowment",
+      "kind": "def",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.firstGood",
+      "kind": "def",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.utility_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.utility_locallyInsatiable",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.first_optimal",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.second_optimal",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.price_increase_raises_value",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.EndowmentPriceCounterexample.endowmentValue_not_antitone",
+      "kind": "theorem",
+      "module": "Aggregation/EndowmentPriceCounterexample.lean"
     }
   ],
   "full_build": "passed",
@@ -8509,6 +8961,449 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.HomotheticPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.scaleBundle_zero_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.scaleBundle_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.scaleBundle_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.homothetic_scale_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.mem_budgetSet_scale_bundle_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.homothetic_choice_scale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.homothetic_choice_scale_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.homothetic_choice_set_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.problem_3_10b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.Consumer.homothetic_of_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.ambientDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.convexMenu_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.marshallian_convex_of_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.ambientDemand_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.ambientDemand_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.ambientDemand_income_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sum_smul_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentParameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.continuous_endowmentParameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sequentialUpper_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.localCompactBound_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_a_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_b_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_b_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentWealth_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sequentialUpper_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.localCompactBound_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.localCompactBound_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sequentialUpper_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sequentialUpper_parameterGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.localCompactBound_parameterGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.ExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.mem_excessDemand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_attains_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.convexPreference_of_quasiConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_convex_of_quasiConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_localCompactBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_no_mutual_strict_affordability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.AggregateExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.aggregateExcessDemand_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_6_continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_6_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_6_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_6_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.strictlyQuasiConcave_of_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.strictlyConvexPreference_of_quasiConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentSelection_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentDemand_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.endowmentSelection_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessFunction_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.excessDemand_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_individual_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_individual_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_individual_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.aggregateExcessFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.aggregateExcessFunction_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.aggregateExcessDemand_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_aggregate_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_aggregate_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_7_aggregate_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.firstPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.secondPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.endowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.firstGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.utility_locallyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.first_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.second_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.price_increase_raises_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.EndowmentPriceCounterexample.endowmentValue_not_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -8560,16 +9455,23 @@
     "Aggregation/LargestRadii.lean": "8a28b4469602f0d08f8e06be1f9144550a843a5e1cf861f71851445962fb3e0a",
     "Aggregation/RadiusNonattainment.lean": "4e3a7b50cc2e25e9e87680c884fbbe9af4e01bbe3db3a7de700491e4d555fb0b",
     "Aggregation/TwoPointReplication.lean": "c2c8c80efbaac8566d454849a9f0bd16fa8f037fa7e071749b8122b3234b685d",
-    "Aggregation.lean": "a97843ef55ae8bbe2fd2eb1c383b5f3c6cd43c133ac2b8a98982dff47cd55ad3",
+    "Aggregation/Consumer/HomotheticDemand.lean": "31826922526de7054de0a33bd0a1b558c4ef454385cd90be36f9a33e6bb4cfd6",
+    "Aggregation/Antonelli.lean": "bf03f9a43068d99b710546282c07dbe38cdfa56f503f16c4aa1cdfee854bbaee",
+    "Aggregation/EndowmentDemand.lean": "72d67a6ae695e5c49d44f09b5b76583cf4eb112058f3433fbc236c6fca7a6cc8",
+    "Aggregation/CorrespondenceAggregation.lean": "54de718bd2e6662217414c9817c8eb0a52e0b1a44645a979b37b02cd45893ca6",
+    "Aggregation/ExcessDemand.lean": "6b672c542ee882f2a2d6e120cf7c76eae1a754ba8f038b49dc7b77e9a77701fe",
+    "Aggregation/ExcessDemandFunction.lean": "bac953adc6b96bb2cb56777158a7b6bfdf007a0a7eebec8a175c2a06b43f591a",
+    "Aggregation/EndowmentPriceCounterexample.lean": "1dabc8d2791f7f260056072d881970eed2b3cf1295332b486e53b40b8e86cec2",
+    "Aggregation.lean": "5c9d393a831eeee80e2df19a66133db3439239fa9be6795131536e22059cface",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "ce5a04760a2f67870a892bf89db4bfe1a96ec88f846509c27924d64440be4785",
     "lake-manifest.json": "103c8917ab95a83d0a77337807354f00c74e8fff9523bb14180dbf8b15fb6872",
-    "proof-manifest.json": "3cec3924039c981feef406acafc56e1ec763483254b8c5c52e794ad1090aec88",
+    "proof-manifest.json": "080df2e63de538abe2283e77feb9f49dfc76bf4dca8dd47820c780fb1712b1c4",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "23462d299686cbd68953b9a2ce4355fbbb2a73845758500544289d798c03da7d",
+  "fresh_audit_sha256": "f9697f1a6970731693f0b674844281311faf01833dfb6f5878055b962c5d59e4",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Chapter 13 checkpoint: Proposition 13.1; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1 and 13.3. The source map enumerates remaining obligations; this is not a complete chapter.",
+  "scope": "Chapter 13 checkpoint: Propositions 13.1, 13.2, 13.4, Definition 13.5, Proposition 13.6 and Corollary 13.7; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1, 13.3 and 13.5; the individual excess-demand revealed-preference restriction and a counterexample to endowment-value price antitonicity on p. 315. The source map enumerates remaining obligations; this is not a complete chapter.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 13, pp. 306\u2013328."
 }

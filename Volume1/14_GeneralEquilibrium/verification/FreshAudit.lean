@@ -3388,6 +3388,573 @@ theorem ratioExcessDemand_existence {k : ℕ} (hk : 0 < k) {q : Fin k → ℝ}
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal boundary price correspondence
+
+Kreps I, Problem 14.9, pp. 356–357. In the interior, new prices put positive weight
+only on greatest excess demands. On the boundary, positive weight is restricted to
+goods with zero current price. The boundary-divergence condition makes this precise
+piecewise correspondence upper semicontinuous; Kakutani produces an interior zero.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+/-- Boundary prices put positive weight only on currently free goods. -/
+def zeroPriceSupport {k : ℕ} (p : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {q | q ∈ priceSimplex k ∧ ∀ i, 0 < q i → p i = 0}
+
+/-- The exact two-branch price correspondence specified in Problem 14.9. -/
+noncomputable def boundaryPriceMap {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : Set (Fin k → ℝ) := by
+  classical
+  exact if p ∈ openPriceSimplex k then auctioneerPrices (z p) else zeroPriceSupport p
+
+/-- The map's values always consist of normalized nonnegative prices. -/
+theorem boundaryPriceMap_subset {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : boundaryPriceMap z p ⊆ priceSimplex k := by
+  intro q hq
+  unfold boundaryPriceMap at hq
+  split_ifs at hq <;> exact hq.1
+
+/-- Boundary support is convex, including mixtures whose weights are zero. -/
+theorem zeroPriceSupport_convex {k : ℕ} (p : Fin k → ℝ) :
+    Convex ℝ (zeroPriceSupport p) := by
+  intro q hq r hr a b ha hb hab
+  refine ⟨priceSimplex_convex k hq.1 hr.1 ha hb hab, fun i hi => ?_⟩
+  by_contra hn
+  have hqi : q i = 0 := le_antisymm (le_of_not_gt fun h => hn (hq.2 i h)) (hq.1.1 i)
+  have hri : r i = 0 := le_antisymm (le_of_not_gt fun h => hn (hr.2 i h)) (hr.1.1 i)
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hqi, hri, mul_zero, add_zero,
+    lt_self_iff_false] at hi
+
+/-- A boundary price has a zero coordinate, which supplies a vertex in its support set. -/
+theorem zeroPriceSupport_nonempty {k : ℕ} {p : Fin k → ℝ}
+    (hp : p ∈ priceSimplex k) (hn : p ∉ openPriceSimplex k) :
+    (zeroPriceSupport p).Nonempty := by
+  have hnpos : ¬ ∀ i, 0 < p i := fun h => hn ⟨h, hp.2⟩
+  obtain ⟨i, hi⟩ : ∃ i, p i ≤ 0 := by simpa only [not_forall, not_lt] using hnpos
+  have hz : p i = 0 := le_antisymm hi (hp.1 i)
+  refine ⟨Pi.single i 1, priceSimplex_vertex i, fun j hj => ?_⟩
+  by_cases hji : j = i
+  · simpa only [hji] using hz
+  · simp [hji] at hj
+
+/-- The exact price map is nonempty-valued on the closed simplex. -/
+theorem boundaryPriceMap_nonempty {k : ℕ} (hk : 0 < k)
+    (z : (Fin k → ℝ) → Fin k → ℝ) {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) :
+    (boundaryPriceMap z p).Nonempty := by
+  unfold boundaryPriceMap
+  split_ifs with h
+  · exact auctioneerPrices_nonempty hk _
+  · exact zeroPriceSupport_nonempty hp h
+
+/-- The exact price map is convex-valued. -/
+theorem boundaryPriceMap_convex {k : ℕ} (z : (Fin k → ℝ) → Fin k → ℝ)
+    (p : Fin k → ℝ) : Convex ℝ (boundaryPriceMap z p) := by
+  unfold boundaryPriceMap
+  split_ifs
+  · exact auctioneerPrices_convex _
+  · exact zeroPriceSupport_convex _
+
+/-- Only the coordinate whose price stays positive is needed for this demand bound. -/
+theorem excessDemand_coordinate_bound {k : ℕ} {p v : Fin k → ℝ} {δ L : ℝ}
+    (hp : p ∈ priceSimplex k) (hδ : 0 < δ) (hL : 0 ≤ L) (i : Fin k)
+    (hpi : δ ≤ p i) (hlower : ∀ j, -L ≤ v j) (hw : p ⬝ᵥ v = 0) :
+    v i ≤ L / δ := by
+  have hsum : ∑ j, p j * (v j + L) = L := by
+    simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, hp.2, one_mul]
+    change p ⬝ᵥ v + L = L
+    rw [hw, zero_add]
+  have hnon : ∀ j ∈ Finset.univ, 0 ≤ p j * (v j + L) :=
+    fun j _ => mul_nonneg (hp.1 j) (by linarith [hlower j])
+  have hi := Finset.single_le_sum hnon (Finset.mem_univ i)
+  rw [hsum] at hi
+  have hf := mul_le_mul_of_nonneg_right hpi (show 0 ≤ v i + L by linarith [hlower i])
+  apply (le_div_iff₀ hδ).mpr
+  nlinarith [mul_nonneg hδ.le hL]
+
+/-- Upper semicontinuity of the literal map: positive limiting current prices cannot
+receive positive new weight at a boundary limit, because that would bound every demand. -/
+theorem boundaryPriceMap_upper {k : ℕ} {z : (Fin k → ℝ) → Fin k → ℝ}
+    (hc : ContinuousOn z (openPriceSimplex k))
+    (hw : ∀ p ∈ openPriceSimplex k, p ⬝ᵥ z p = 0)
+    (hb : ∃ B : ℝ, ∀ p ∈ openPriceSimplex k, ∀ i, B ≤ z p i)
+    (hd : ∀ (p : ℕ → Fin k → ℝ) (p₀ : Fin k → ℝ),
+      (∀ n, p n ∈ openPriceSimplex k) → Tendsto p atTop (𝓝 p₀) →
+      (¬ ∀ i, 0 < p₀ i) → Tendsto (fun n => euclideanBundleNorm (z (p n))) atTop atTop) :
+    UpperSemicontinuousCorrespondence (priceSimplex k) (boundaryPriceMap z) := by
+  intro p q p₀ q₀ hp hp₀ hq hplim hqlim
+  have hq₀ : q₀ ∈ priceSimplex k := (priceSimplex_isClosed k).mem_of_tendsto hqlim
+    (Eventually.of_forall fun n => boundaryPriceMap_subset z _ (hq n))
+  by_cases hopen : p₀ ∈ openPriceSimplex k
+  · have hevent : ∀ᶠ n in atTop, p n ∈ openPriceSimplex k := by
+      have hpos : ∀ i, ∀ᶠ n in atTop, 0 < p n i := fun i =>
+        (((continuous_apply i).tendsto p₀).comp hplim).eventually
+          (eventually_gt_nhds (hopen.1 i))
+      filter_upwards [Filter.eventually_all.mpr hpos] with n hn
+      exact ⟨hn, (hp n).2⟩
+    have hzlim := (hc p₀ hopen).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨hplim, hevent⟩)
+    have hmax : q₀ ∈ auctioneerPrices (z p₀) :=
+      (auctioneerPrices_closedGraph k).mem_of_tendsto (hzlim.prodMk_nhds hqlim) (by
+        filter_upwards [hevent] with n hn
+        simpa only [boundaryPriceMap, ite_eq_left hn, Function.comp_apply] using hq n)
+    simpa only [boundaryPriceMap, ite_eq_left hopen] using hmax
+  · simp only [boundaryPriceMap, ite_eq_right hopen]
+    refine ⟨hq₀, fun i hqi => ?_⟩
+    by_contra hpi
+    have hpipos : 0 < p₀ i := lt_of_le_of_ne (hp₀.1 i) (Ne.symm hpi)
+    let δ := p₀ i / 2
+    have hδ : 0 < δ := by dsimp [δ]; positivity
+    have hδp : δ < p₀ i := by dsimp [δ]; linarith
+    have hpevent : ∀ᶠ n in atTop, δ < p n i :=
+      (((continuous_apply i).tendsto p₀).comp hplim).eventually (eventually_gt_nhds hδp)
+    have hqevent : ∀ᶠ n in atTop, 0 < q n i :=
+      (((continuous_apply i).tendsto q₀).comp hqlim).eventually (eventually_gt_nhds hqi)
+    obtain ⟨N, hN⟩ := eventually_atTop.mp (hpevent.and hqevent)
+    have htail : ∀ n, δ < p (n + N) i ∧ 0 < q (n + N) i :=
+      fun n => hN (n + N) (Nat.le_add_left _ _)
+    have htailopen : ∀ n, p (n + N) ∈ openPriceSimplex k := by
+      intro n
+      by_contra hn
+      have hzero : p (n + N) i = 0 := by
+        have hsupport : q (n + N) ∈ zeroPriceSupport (p (n + N)) := by
+          simpa only [boundaryPriceMap, ite_eq_right hn] using hq (n + N)
+        exact hsupport.2 i (htail n).2
+      linarith [(htail n).1]
+    have htailmax : ∀ n, q (n + N) ∈ auctioneerPrices (z (p (n + N))) := by
+      intro n
+      simpa only [boundaryPriceMap, ite_eq_left (htailopen n)] using hq (n + N)
+    obtain ⟨B, hB⟩ := hb
+    let L : ℝ := max (-B) 0
+    have hL : 0 ≤ L := le_max_right _ _
+    have hlower : ∀ n j, -L ≤ z (p (n + N)) j := by
+      intro n j
+      have hBL : -B ≤ L := le_max_left _ _
+      linarith [hB _ (htailopen n) j]
+    have hupper : ∀ n j, z (p (n + N)) j ≤ L / δ := by
+      intro n j
+      have hj := (auctioneerPrices_iff_maximal_support.mp (htailmax n)).2 i (htail n).2 j
+      exact hj.trans (excessDemand_coordinate_bound (hp (n + N)) hδ hL i
+        (htail n).1.le (hlower n) (hw _ (htailopen n)))
+    let K : Set (Fin k → ℝ) := Set.Icc (fun _ => -L) (fun _ => L / δ)
+    have hKne : K.Nonempty := ⟨0, fun _ => by simpa using neg_nonpos.mpr hL,
+      fun _ => by simpa using div_nonneg hL hδ.le⟩
+    obtain ⟨v, _, hmax⟩ := (isCompact_Icc : IsCompact K).exists_isMaxOn hKne
+      (euclideanBundleNorm_continuous k).continuousOn
+    have hbounded : ∀ n, euclideanBundleNorm (z (p (n + N))) ≤ euclideanBundleNorm v :=
+      fun n => hmax ⟨hlower n, hupper n⟩
+    have hnotpos : ¬ ∀ j, 0 < p₀ j := fun hj => hopen ⟨hj, hp₀.2⟩
+    have hdiv := hd (fun n => p (n + N)) p₀ htailopen
+      (hplim.comp (tendsto_add_atTop_nat N)) hnotpos
+    obtain ⟨n, hn⟩ := (tendsto_atTop.mp hdiv (euclideanBundleNorm v + 1)).exists
+    linarith [hbounded n]
+
+/-- Every fixed point of the literal map is interior and has zero excess demand. -/
+theorem boundaryPriceMap_fixedPoint {k : ℕ} {z : (Fin k → ℝ) → Fin k → ℝ}
+    (hw : ∀ p ∈ openPriceSimplex k, p ⬝ᵥ z p = 0)
+    {p : Fin k → ℝ} (hp : p ∈ priceSimplex k) (hfix : p ∈ boundaryPriceMap z p) :
+    p ∈ openPriceSimplex k ∧ z p = 0 := by
+  have hopen : p ∈ openPriceSimplex k := by
+    by_contra hn
+    have hs : p ∈ zeroPriceSupport p := by
+      simpa only [boundaryPriceMap, ite_eq_right hn] using hfix
+    have hz : ∀ i, p i = 0 := fun i =>
+      le_antisymm (le_of_not_gt fun hi => (ne_of_gt hi) (hs.2 i hi)) (hp.1 i)
+    have hsum := hp.2
+    simp only [hz, Finset.sum_const_zero] at hsum
+    norm_num at hsum
+  have hm : p ∈ auctioneerPrices (z p) := by
+    simpa only [boundaryPriceMap, ite_eq_left hopen] using hfix
+  refine ⟨hopen, nonpositive_excessDemand_eq_zero hopen.1 (hw p hopen) (fun i => ?_)⟩
+  simpa only [hw p hopen] using coordinate_le_auctioneer_value hm i
+
+/-- Problem 14.9: Kakutani applied to the specified interior/boundary price map gives
+an interior zero of excess demand, with all map properties derived above. -/
+theorem problem_14_9 {k : ℕ} (hk : 0 < k) {z : (Fin k → ℝ) → Fin k → ℝ}
+    (hc : ContinuousOn z (openPriceSimplex k))
+    (hw : ∀ p ∈ openPriceSimplex k, p ⬝ᵥ z p = 0)
+    (hb : ∃ B : ℝ, ∀ p ∈ openPriceSimplex k, ∀ i, B ≤ z p i)
+    (hd : ∀ (p : ℕ → Fin k → ℝ) (p₀ : Fin k → ℝ),
+      (∀ n, p n ∈ openPriceSimplex k) → Tendsto p atTop (𝓝 p₀) →
+      (¬ ∀ i, 0 < p₀ i) → Tendsto (fun n => euclideanBundleNorm (z (p n))) atTop atTop) :
+    ∃ p ∈ openPriceSimplex k, z p = 0 := by
+  obtain ⟨p, hp, hfix⟩ := proposition_A8_3 (priceSimplex_nonempty hk)
+    (priceSimplex_isCompact k) (priceSimplex_convex k) (boundaryPriceMap_upper hc hw hb hd)
+    (fun p hp => boundaryPriceMap_nonempty hk z hp) (fun p _ => boundaryPriceMap_convex z p)
+    (fun p _ => boundaryPriceMap_subset z p)
+  exact ⟨p, boundaryPriceMap_fixedPoint hw hp hfix⟩
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Normalization alone does not repair Proposition 14.14
+
+Kreps I, p. 354 and Problem 14.11. Endowments in the source are nonnegative, so
+wealth can vanish at a nonzero normalized price. One consumer values only the second
+of two goods and owns `(0,1)`. Positive normalized second prices support her endowment;
+their limit `(1,0)` makes her desirable good free and destroys optimality.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- A two-good pure-exchange family with continuous utility equal to the second coordinate. -/
+def secondGoodEconomy (e : Fin 2 → ℝ) (he : 0 ≤ e) : Economy Unit Empty 2 where
+  consumption := fun _ => Set.Ici 0
+  utility := fun _ x => x 1
+  endowment := fun _ => e
+  endowment_mem := fun _ => he
+  production := fun f => nomatch f
+  production_nonempty := fun f => nomatch f
+  share := fun _ f => nomatch f
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- The source's utility continuity assumption holds on the entire commodity space. -/
+theorem secondGood_utility_continuous (e : Fin 2 → ℝ) (he : 0 ≤ e) :
+    Continuous ((secondGoodEconomy e he).utility ()) := continuous_apply 1
+
+/-- Increasing the second good strictly improves utility throughout the orthant. -/
+theorem secondGood_desirable (e : Fin 2 → ℝ) (he : 0 ≤ e) :
+    StrictlyDesirableGood ((secondGoodEconomy e he).consumption ())
+      ((secondGoodEconomy e he).utility ()) 1 := by
+  intro y hy t ht
+  constructor
+  · intro j
+    change 0 ≤ y j + t * (Pi.single (1 : Fin 2) (1 : ℝ) : Fin 2 → ℝ) j
+    exact add_nonneg (hy j) (mul_nonneg ht.le (by by_cases hj : j = 1 <;> simp [hj]))
+  · change y 1 < y 1 + t * (Pi.single (1 : Fin 2) (1 : ℝ) : Fin 2 → ℝ) 1
+    simpa using ht
+
+/-- Every equilibrium in the family has nonnegative prices and a strictly positive
+second price, so the source hypothesis holds for all endowments, including zero ones. -/
+theorem secondGood_equilibrium_price_conditions (e : Fin 2 → ℝ) (he : 0 ≤ e) {p x z}
+    (hW : WalrasianEquilibrium (secondGoodEconomy e he) p x z) :
+    (∀ i, 0 ≤ p i) ∧ 0 < p 1 := by
+  have hd := secondGood_desirable e he
+  have hu : GloballyInsatiableOn ((secondGoodEconomy e he).consumption ())
+      ((secondGoodEconomy e he).utility ()) := by
+    intro y hy
+    exact ⟨y + (1 : ℝ) • Pi.single 1 1, (hd y hy 1 zero_lt_one).1,
+      (hd y hy 1 zero_lt_one).2⟩
+  exact ⟨fun i => proposition_14_4d_consumer hW rfl hu
+    (fun _ _ _ _ hle => hle 1) i, proposition_14_5_part1 hW hd⟩
+
+/-- The literal fixed endowment used in the normalized counterexample. -/
+def freeGoodEndowment : Fin 2 → ℝ := ![0, 1]
+
+/-- This endowment is admissible in the source's nonnegative orthant. -/
+theorem freeGoodEndowment_nonneg : 0 ≤ freeGoodEndowment := by
+  intro i
+  fin_cases i <;> norm_num [freeGoodEndowment]
+
+/-- At any nonnegative first price and positive second price, keeping this endowment is optimal. -/
+theorem secondGood_equilibrium {p : Fin 2 → ℝ} (hp₀ : 0 ≤ p 0) (hp₁ : 0 < p 1) :
+    WalrasianEquilibrium (secondGoodEconomy freeGoodEndowment freeGoodEndowment_nonneg)
+      p (fun _ => freeGoodEndowment) (fun f => nomatch f) := by
+  constructor
+  · exact fun _ => freeGoodEndowment_nonneg
+  · intro h
+    simp [wealth, secondGoodEconomy]
+  · intro h y hy hb
+    have hfirst : 0 ≤ p 0 * y 0 := mul_nonneg hp₀ (hy 0)
+    simp only [wealth, secondGoodEconomy, Finset.univ_eq_empty, Finset.sum_empty,
+      add_zero, dotProduct, Fin.sum_univ_two, freeGoodEndowment,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_zero,
+      mul_one, zero_add] at hb ⊢
+    nlinarith
+  · intro f; exact nomatch f
+  · intro f; exact nomatch f
+  · intro i
+    simp [secondGoodEconomy]
+
+/-- A normalized equilibrium price sequence with a nonzero boundary limit. -/
+noncomputable def boundaryEquilibriumPrices (n : ℕ) : Fin 2 → ℝ :=
+  ![1 - 1 / ((n : ℝ) + 1), 1 / ((n : ℝ) + 1)]
+
+/-- Every price of the sequence lies in the closed normalized simplex. -/
+theorem boundaryEquilibriumPrices_mem (n : ℕ) :
+    boundaryEquilibriumPrices n ∈ priceSimplex 2 := by
+  have hn : 1 / ((n : ℝ) + 1) ≤ 1 :=
+    (div_le_one (by positivity)).mpr (by linarith [Nat.cast_nonneg (α := ℝ) n])
+  constructor
+  · intro i
+    fin_cases i
+    · change 0 ≤ 1 - 1 / ((n : ℝ) + 1)
+      linarith
+    · change 0 ≤ 1 / ((n : ℝ) + 1)
+      positivity
+  · simp [boundaryEquilibriumPrices, Fin.sum_univ_two]
+
+/-- The normalized price sequence supports the same allocation in the same economy. -/
+theorem boundaryEquilibriumPrices_equilibrium (n : ℕ) :
+    WalrasianEquilibrium (secondGoodEconomy freeGoodEndowment freeGoodEndowment_nonneg)
+      (boundaryEquilibriumPrices n) (fun _ => freeGoodEndowment) (fun f => nomatch f) :=
+  secondGood_equilibrium ((boundaryEquilibriumPrices_mem n).1 0) (by
+    change 0 < 1 / ((n : ℝ) + 1)
+    positivity)
+
+/-- The limit price is the nonzero normalized vector `(1,0)`. -/
+theorem boundaryEquilibriumPrices_limit :
+    Tendsto boundaryEquilibriumPrices atTop (𝓝 (![1, 0] : Fin 2 → ℝ)) := by
+  apply tendsto_pi_nhds.mpr
+  intro i
+  fin_cases i
+  · change Tendsto (fun n : ℕ => 1 - 1 / ((n : ℝ) + 1)) atTop (𝓝 (1 : ℝ))
+    simpa only [sub_zero] using
+      (tendsto_const_nhds (x := (1 : ℝ))).sub tendsto_one_div_add_atTop_nhds_zero_nat
+  · exact tendsto_one_div_add_atTop_nhds_zero_nat
+
+/-- Even the normalized equilibrium-price set at fixed endowment and allocation is not closed. -/
+theorem proposition_14_14_normalized_counterexample :
+    ¬ IsClosed {p : Fin 2 → ℝ | p ∈ priceSimplex 2 ∧
+      WalrasianEquilibrium (secondGoodEconomy freeGoodEndowment freeGoodEndowment_nonneg)
+        p (fun _ => freeGoodEndowment) (fun f => nomatch f)} := by
+  intro hc
+  have hw := (hc.mem_of_tendsto boundaryEquilibriumPrices_limit
+    (Eventually.of_forall fun n => ⟨boundaryEquilibriumPrices_mem n,
+      boundaryEquilibriumPrices_equilibrium n⟩)).2
+  have hpos := (secondGood_equilibrium_price_conditions _ _ hw).2
+  norm_num at hpos
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Corrected continuity of the equilibrium correspondence
+
+Kreps I, Proposition 14.14 and Problem 14.11, pp. 354, 357. Closed consumption and
+production sets, continuous utility and strict budget feasibility at the limit give
+the asserted sequential limit result. On the nonnegative orthant, positive limiting
+wealth supplies strict feasibility. Normalization alone does not ensure this condition.
+
+The companion-sequence proof generalizes this chapter's `linearBudget_companion` to
+independently varying price and wealth sequences; the economic application allows
+endowments and equilibrium production profits to vary simultaneously.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+/-- Strict feasibility gives companion budgets when both prices and wealth vary. -/
+theorem budgetSequence_companion {k : ℕ} {X : Set (Fin k → ℝ)} (hX : Convex ℝ X)
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ} {ws : ℕ → ℝ} {w : ℝ}
+    (hplim : Tendsto ps atTop (𝓝 p)) (hwlim : Tendsto ws atTop (𝓝 w))
+    {y : Fin k → ℝ} (hy : y ∈ X) (hbudget : p ⬝ᵥ y ≤ w)
+    (hslater : ∃ x ∈ X, p ⬝ᵥ x < w) :
+    ∃ ys : ℕ → Fin k → ℝ, (∀ᶠ n in atTop, ys n ∈ X ∧ ps n ⬝ᵥ ys n ≤ ws n) ∧
+      Tendsto ys atTop (𝓝 y) := by
+  obtain ⟨x, hx, hstrict⟩ := hslater
+  have hcy : Tendsto (fun n => ps n ⬝ᵥ y) atTop (𝓝 (p ⬝ᵥ y)) :=
+    ((show Continuous (fun q => q ⬝ᵥ y) by fun_prop).tendsto p).comp hplim
+  have hcx : Tendsto (fun n => ps n ⬝ᵥ x) atTop (𝓝 (p ⬝ᵥ x)) :=
+    ((show Continuous (fun q => q ⬝ᵥ x) by fun_prop).tendsto p).comp hplim
+  rcases lt_or_eq_of_le hbudget with hylt | hyeq
+  · refine ⟨fun _ => y, ?_, tendsto_const_nhds⟩
+    have he := (hwlim.sub hcy).eventually (lt_mem_nhds (sub_pos.mpr hylt))
+    exact he.mono fun n hn => ⟨hy, (sub_pos.mp hn).le⟩
+  · let t : ℕ → ℝ := fun n => max 0 (ps n ⬝ᵥ y - ws n) / (ps n ⬝ᵥ y - ps n ⬝ᵥ x)
+    have hden : 0 < p ⬝ᵥ y - p ⬝ᵥ x := by rw [hyeq]; exact sub_pos.mpr hstrict
+    have htlim : Tendsto t atTop (𝓝 (0 : ℝ)) := by
+      have hn := (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)).max
+        (hcy.sub hwlim)
+      have ht := hn.div (hcy.sub hcx) hden.ne'
+      convert ht using 1
+      simp only [hyeq, sub_self, max_self, zero_div]
+    have hdpos := (hcy.sub hcx).eventually (lt_mem_nhds hden)
+    have hxcheap := (hwlim.sub hcx).eventually (lt_mem_nhds (sub_pos.mpr hstrict))
+    refine ⟨fun n => (1 - t n) • y + t n • x, ?_, ?_⟩
+    · filter_upwards [hdpos, hxcheap] with n hnD hnC
+      have ht0 : 0 ≤ t n := div_nonneg (le_max_left _ _) hnD.le
+      have ht1 : t n ≤ 1 := (div_le_one hnD).mpr (max_le hnD.le (by linarith))
+      have htprod : t n * (ps n ⬝ᵥ y - ps n ⬝ᵥ x) =
+          max 0 (ps n ⬝ᵥ y - ws n) := div_mul_cancel₀ _ hnD.ne'
+      refine ⟨hX hy hx (sub_nonneg.mpr ht1) ht0 (by ring), ?_⟩
+      rw [dotProduct_add, dotProduct_smul, dotProduct_smul]
+      change (1 - t n) * (ps n ⬝ᵥ y) + t n * (ps n ⬝ᵥ x) ≤ ws n
+      have hmax := le_max_right 0 (ps n ⬝ᵥ y - ws n)
+      nlinarith
+    · have h1 : Tendsto (fun n => (1 : ℝ) - t n) atTop (𝓝 1) := by
+        simpa using tendsto_const_nhds.sub htlim
+      have h2 := (h1.smul (tendsto_const_nhds (x := y))).add
+        (htlim.smul (tendsto_const_nhds (x := x)))
+      simpa only [one_smul, zero_smul, add_zero] using h2
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Vary only household endowments, keeping consumers, firms and ownership shares fixed. -/
+def withEndowment (E : Economy H F k) (e : H → Fin k → ℝ)
+    (he : ∀ h, e h ∈ E.consumption h) : Economy H F k :=
+  { E with endowment := e, endowment_mem := he }
+
+/-- Wealth is continuous jointly in endowments, prices and production plans. -/
+theorem wealth_endowment_tendsto (E : Economy H F k)
+    {es : ℕ → H → Fin k → ℝ} {e : H → Fin k → ℝ}
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ}
+    {zs : ℕ → F → Fin k → ℝ} {z : F → Fin k → ℝ}
+    (hes : ∀ n h, es n h ∈ E.consumption h) (he : ∀ h, e h ∈ E.consumption h)
+    (helim : Tendsto es atTop (𝓝 e)) (hplim : Tendsto ps atTop (𝓝 p))
+    (hzlim : Tendsto zs atTop (𝓝 z)) (h : H) :
+    Tendsto (fun n => wealth (withEndowment E (es n) (hes n)) (ps n) (zs n) h) atTop
+      (𝓝 (wealth (withEndowment E e he) p z h)) := by
+  change Tendsto (fun n => ps n ⬝ᵥ es n h + ∑ f, E.share h f * (ps n ⬝ᵥ zs n f)) atTop
+    (𝓝 (p ⬝ᵥ e h + ∑ f, E.share h f * (p ⬝ᵥ z f)))
+  have hc : Continuous (fun s : (H → Fin k → ℝ) × (Fin k → ℝ) × (F → Fin k → ℝ) =>
+      s.2.1 ⬝ᵥ s.1 h + ∑ f, E.share h f * (s.2.1 ⬝ᵥ s.2.2 f)) := by fun_prop
+  simpa only [Function.comp_def] using
+    (hc.tendsto (e, p, z)).comp (helim.prodMk_nhds (hplim.prodMk_nhds hzlim))
+
+/-- Corrected Proposition 14.14: equilibrium limits remain equilibria when each limiting
+budget has a strictly affordable bundle. No compactness, nonsatiation or convexity of
+preferences is required, and prices need not be normalized for this qualified statement. -/
+theorem equilibrium_limit_of_strict_budget (E : Economy H F k)
+    (hXc : ∀ h, IsClosed (E.consumption h)) (hXv : ∀ h, Convex ℝ (E.consumption h))
+    (huc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hZc : ∀ f, IsClosed (E.production f))
+    {es : ℕ → H → Fin k → ℝ} {e : H → Fin k → ℝ}
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ}
+    {xs : ℕ → H → Fin k → ℝ} {x : H → Fin k → ℝ}
+    {zs : ℕ → F → Fin k → ℝ} {z : F → Fin k → ℝ}
+    (hes : ∀ n h, es n h ∈ E.consumption h) (he : ∀ h, e h ∈ E.consumption h)
+    (helim : Tendsto es atTop (𝓝 e)) (hplim : Tendsto ps atTop (𝓝 p))
+    (hxlim : Tendsto xs atTop (𝓝 x)) (hzlim : Tendsto zs atTop (𝓝 z))
+    (hW : ∀ n, WalrasianEquilibrium (withEndowment E (es n) (hes n)) (ps n) (xs n) (zs n))
+    (hstrict : ∀ h, ∃ y ∈ E.consumption h,
+      p ⬝ᵥ y < wealth (withEndowment E e he) p z h) :
+    WalrasianEquilibrium (withEndowment E e he) p x z := by
+  have hxl : ∀ h, Tendsto (fun n => xs n h) atTop (𝓝 (x h)) :=
+    fun h => ((continuous_apply h).tendsto x).comp hxlim
+  have hzl : ∀ f, Tendsto (fun n => zs n f) atTop (𝓝 (z f)) :=
+    fun f => ((continuous_apply f).tendsto z).comp hzlim
+  have hxm : ∀ h, x h ∈ E.consumption h := fun h => (hXc h).mem_of_tendsto (hxl h)
+    (Eventually.of_forall fun n => (hW n).consumption_mem h)
+  have hwm := wealth_endowment_tendsto E hes he helim hplim hzlim
+  have hdot : Continuous (fun s : (Fin k → ℝ) × (Fin k → ℝ) => s.1 ⬝ᵥ s.2) := by
+    fun_prop
+  constructor
+  · exact hxm
+  · intro h
+    exact le_of_tendsto_of_tendsto ((hdot.tendsto (p, x h)).comp
+      (hplim.prodMk_nhds (hxl h))) (hwm h)
+      (Eventually.of_forall fun n => (hW n).budget h)
+  · intro h y hy hb
+    obtain ⟨ys, hys, hyslim⟩ := budgetSequence_companion (hXv h) hplim (hwm h) hy hb (hstrict h)
+    have huys := (huc h y hy).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨hyslim, hys.mono fun _ hn => hn.1⟩)
+    have huxs := (huc h (x h) (hxm h)).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨hxl h,
+        Eventually.of_forall fun n => (hW n).consumption_mem h⟩)
+    apply le_of_tendsto_of_tendsto huys huxs
+    exact hys.mono fun n hn => (hW n).consumer_optimal h (ys n) hn.1 hn.2
+  · intro f
+    exact (hZc f).mem_of_tendsto (hzl f)
+      (Eventually.of_forall fun n => (hW n).production_mem f)
+  · intro f y hy
+    have hleft := (hdot.tendsto (p, y)).comp (hplim.prodMk_nhds tendsto_const_nhds)
+    have hright := (hdot.tendsto (p, z f)).comp (hplim.prodMk_nhds (hzl f))
+    exact le_of_tendsto_of_tendsto hleft hright
+      (Eventually.of_forall fun n => (hW n).firm_optimal f y hy)
+  · intro i
+    have hleft : Continuous (fun a : H → Fin k → ℝ => ∑ h, a h i) := by fun_prop
+    have hright : Continuous (fun a : (H → Fin k → ℝ) × (F → Fin k → ℝ) =>
+        (∑ h, a.1 h i) + ∑ f, a.2 f i) := by fun_prop
+    exact le_of_tendsto_of_tendsto ((hleft.tendsto x).comp hxlim)
+      ((hright.tendsto (e, z)).comp (helim.prodMk_nhds hzlim))
+      (Eventually.of_forall fun n => (hW n).clearing i)
+
+/-- On the source's orthant domains, positive limiting wealth supplies the missing
+strict-feasibility condition and hence the corrected equilibrium-correspondence limit. -/
+theorem proposition_14_14_positive_wealth (E : Economy H F k)
+    (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (huc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hZc : ∀ f, IsClosed (E.production f))
+    {es : ℕ → H → Fin k → ℝ} {e : H → Fin k → ℝ}
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ}
+    {xs : ℕ → H → Fin k → ℝ} {x : H → Fin k → ℝ}
+    {zs : ℕ → F → Fin k → ℝ} {z : F → Fin k → ℝ}
+    (hes : ∀ n h, es n h ∈ E.consumption h) (he : ∀ h, e h ∈ E.consumption h)
+    (helim : Tendsto es atTop (𝓝 e)) (hplim : Tendsto ps atTop (𝓝 p))
+    (hxlim : Tendsto xs atTop (𝓝 x)) (hzlim : Tendsto zs atTop (𝓝 z))
+    (hW : ∀ n, WalrasianEquilibrium (withEndowment E (es n) (hes n)) (ps n) (xs n) (zs n))
+    (hwealth : ∀ h, 0 < wealth (withEndowment E e he) p z h) :
+    WalrasianEquilibrium (withEndowment E e he) p x z := by
+  apply equilibrium_limit_of_strict_budget E
+    (fun h => hX h ▸ isClosed_Ici) (fun h => hX h ▸ convex_Ici 0) huc hZc
+    hes he helim hplim hxlim hzlim hW
+  intro h
+  exact ⟨0, hX h ▸ Set.self_mem_Ici, by simpa only [dotProduct_zero] using hwealth h⟩
+
+/-- A primitive sufficient condition for the corrected limit result: strictly positive
+limiting endowments and feasible zero production imply positive wealth at a nonzero
+nonnegative limit price. Profit nonnegativity is derived from the equilibrium sequence. -/
+theorem proposition_14_14_positive_endowments (E : Economy H F k)
+    (hX : ∀ h, E.consumption h = Set.Ici 0)
+    (huc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (hZc : ∀ f, IsClosed (E.production f)) (hZzero : ∀ f, (0 : Fin k → ℝ) ∈ E.production f)
+    {es : ℕ → H → Fin k → ℝ} {e : H → Fin k → ℝ}
+    {ps : ℕ → Fin k → ℝ} {p : Fin k → ℝ}
+    {xs : ℕ → H → Fin k → ℝ} {x : H → Fin k → ℝ}
+    {zs : ℕ → F → Fin k → ℝ} {z : F → Fin k → ℝ}
+    (hes : ∀ n h, es n h ∈ E.consumption h) (he : ∀ h, e h ∈ E.consumption h)
+    (helim : Tendsto es atTop (𝓝 e)) (hplim : Tendsto ps atTop (𝓝 p))
+    (hxlim : Tendsto xs atTop (𝓝 x)) (hzlim : Tendsto zs atTop (𝓝 z))
+    (hW : ∀ n, WalrasianEquilibrium (withEndowment E (es n) (hes n)) (ps n) (xs n) (zs n))
+    (hepos : ∀ h i, 0 < e h i) (hpnonneg : ∀ i, 0 ≤ p i) (hpne : p ≠ 0) :
+    WalrasianEquilibrium (withEndowment E e he) p x z := by
+  apply proposition_14_14_positive_wealth E hX huc hZc hes he helim hplim hxlim hzlim hW
+  intro h
+  obtain ⟨i, hi⟩ : ∃ i, 0 < p i := by
+    by_contra hn
+    push Not at hn
+    exact hpne (funext fun i => le_antisymm (hn i) (hpnonneg i))
+  have hendowment : 0 < p ⬝ᵥ e h := Finset.sum_pos'
+    (fun j (_ : j ∈ Finset.univ) => mul_nonneg (hpnonneg j) (hepos h j).le)
+    ⟨i, Finset.mem_univ i, mul_pos hi (hepos h i)⟩
+  have hprofits : ∀ f, 0 ≤ p ⬝ᵥ z f := by
+    intro f
+    have hc : Continuous (fun s : (Fin k → ℝ) × (F → Fin k → ℝ) => s.1 ⬝ᵥ s.2 f) := by
+      fun_prop
+    apply le_of_tendsto_of_tendsto tendsto_const_nhds
+      ((hc.tendsto (p, z)).comp (hplim.prodMk_nhds hzlim))
+    exact Eventually.of_forall fun n => by
+      change 0 ≤ ps n ⬝ᵥ zs n f
+      simpa only [dotProduct_zero] using (hW n).firm_optimal f 0 (hZzero f)
+  exact add_pos_of_pos_of_nonneg hendowment (Finset.sum_nonneg fun f _ =>
+    mul_nonneg (E.share_nonneg h f) (hprofits f))
+
+/-- With a continuous excess-demand function, the set of its zeros is closed relative
+to its domain, including the open simplex used in the chapter's equilibrium-set discussion. -/
+theorem excessDemand_zero_set_closed {k : ℕ} {S : Set (Fin k → ℝ)}
+    {z : (Fin k → ℝ) → Fin k → ℝ} (hc : ContinuousOn z S) :
+    IsClosed {p : S | z p = 0} :=
+  isClosed_eq hc.domRestrict continuous_const
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -3604,3 +4171,33 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.ratioExcessDemand_boundary
 #print axioms Kreps.GeneralEquilibrium.ratioExcessDemand_zero_iff
 #print axioms Kreps.GeneralEquilibrium.ratioExcessDemand_existence
+#print axioms Kreps.GeneralEquilibrium.zeroPriceSupport
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap_subset
+#print axioms Kreps.GeneralEquilibrium.zeroPriceSupport_convex
+#print axioms Kreps.GeneralEquilibrium.zeroPriceSupport_nonempty
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap_nonempty
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap_convex
+#print axioms Kreps.GeneralEquilibrium.excessDemand_coordinate_bound
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap_upper
+#print axioms Kreps.GeneralEquilibrium.boundaryPriceMap_fixedPoint
+#print axioms Kreps.GeneralEquilibrium.problem_14_9
+#print axioms Kreps.GeneralEquilibrium.secondGoodEconomy
+#print axioms Kreps.GeneralEquilibrium.secondGood_utility_continuous
+#print axioms Kreps.GeneralEquilibrium.secondGood_desirable
+#print axioms Kreps.GeneralEquilibrium.secondGood_equilibrium_price_conditions
+#print axioms Kreps.GeneralEquilibrium.freeGoodEndowment
+#print axioms Kreps.GeneralEquilibrium.freeGoodEndowment_nonneg
+#print axioms Kreps.GeneralEquilibrium.secondGood_equilibrium
+#print axioms Kreps.GeneralEquilibrium.boundaryEquilibriumPrices
+#print axioms Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_mem
+#print axioms Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_equilibrium
+#print axioms Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_limit
+#print axioms Kreps.GeneralEquilibrium.proposition_14_14_normalized_counterexample
+#print axioms Kreps.GeneralEquilibrium.budgetSequence_companion
+#print axioms Kreps.GeneralEquilibrium.withEndowment
+#print axioms Kreps.GeneralEquilibrium.wealth_endowment_tendsto
+#print axioms Kreps.GeneralEquilibrium.equilibrium_limit_of_strict_budget
+#print axioms Kreps.GeneralEquilibrium.proposition_14_14_positive_wealth
+#print axioms Kreps.GeneralEquilibrium.proposition_14_14_positive_endowments
+#print axioms Kreps.GeneralEquilibrium.excessDemand_zero_set_closed

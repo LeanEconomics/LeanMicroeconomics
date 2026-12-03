@@ -1,6 +1,6 @@
 # Source qualifications
 
-## Proposition 14.14 and Problem 14.11: zero-price limits
+## Proposition 14.14 and Problem 14.11: price and wealth limits
 
 Definition 14.2 (p. 330) permits a price vector in the full commodity space, and the
 remarks on p. 332 explicitly do not impose nonzero prices as part of the definition.
@@ -19,9 +19,37 @@ constant. At zero prices the consumer has no maximizer.
 `CorrespondenceCounterexample.lean` defines these economic primitives and proves
 these claims, including nonclosedness of the resulting equilibrium-price set. It
 therefore supplies a counterexample to the unqualified claim, not a purported proof.
-Normalizing prices to the unit simplex, or stating the limit conclusion only for
-nonzero limiting prices, removes this obstruction. The general corrected result
-from primitive economy assumptions remains open in this checkpoint.
+Normalization removes that particular obstruction, but is not sufficient on the
+source's full domain. The printed page specifies nonnegative endowments, including
+zero coordinates. Consider one consumer, two goods, continuous utility `u(x)=x₂`,
+and fixed endowment `(0,1)`. For every nonnegative first price and positive second
+price, keeping the endowment is optimal and clears the market. All equilibria in
+this family, for every admissible endowment, have nonnegative prices and a strictly
+positive second price. Thus the book's hypothesis on equilibrium prices holds.
+
+Nevertheless, normalized prices `(1-1/(n+1), 1/(n+1))` converge to `(1,0)`, while
+the allocation and endowment stay fixed. At the limit the desirable second good
+is free, so there is no maximizer. `NormalizedCounterexample.lean` proves these
+claims and nonclosedness even of the normalized equilibrium-price set. Limiting
+wealth is zero; excluding only the zero price vector does not repair this failure.
+
+`EquilibriumContinuity.lean` proves a qualified correction. Closed convex consumption
+sets, continuous utilities and closed technologies preserve convergent equilibria
+if every consumer has a strictly affordable bundle at the limit. The companion
+budget sequence, consumer optimality, profit optimality and clearing are all derived;
+no equilibrium conclusion or demand continuity is assumed. The theorem permits
+endowments, prices, allocations and production plans to vary simultaneously.
+
+On the source's orthant domains, positive limiting wealth supplies strict feasibility
+via the zero bundle (`proposition_14_14_positive_wealth`). A primitive sufficient
+condition is strictly positive limiting endowments, feasible zero production, and
+nonzero nonnegative limiting prices (`proposition_14_14_positive_endowments`): the
+proof derives nonnegative limiting profits and positive wealth. These are explicit
+additional conditions, not claims about the unqualified printed statement. Positive
+wealth is a sufficient condition; it is not asserted to be necessary in every economy.
+The one-good economy with positive endowment already formalized in
+`CorrespondenceCounterexample.lean` supplies a nonvacuous instance at any positive
+limit price.
 
 ## Corollary A8.4: nonemptiness
 

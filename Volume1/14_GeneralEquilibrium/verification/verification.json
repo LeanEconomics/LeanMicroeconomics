@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:42:57.225816+00:00",
-  "theorems": 144,
+  "checked_at_utc": "2026-12-03T15:06:56.883892+00:00",
+  "theorems": 168,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -22,9 +22,12 @@
     "GeneralEquilibrium/BoundedEquilibriumExistence.lean": 4,
     "GeneralEquilibrium/BoundedEconomyExample.lean": 7,
     "GeneralEquilibrium/InteriorExcessDemand.lean": 8,
-    "GeneralEquilibrium/InteriorExcessDemandExamples.lean": 9
+    "GeneralEquilibrium/InteriorExcessDemandExamples.lean": 9,
+    "GeneralEquilibrium/BoundaryPriceMap.lean": 9,
+    "GeneralEquilibrium/NormalizedCounterexample.lean": 9,
+    "GeneralEquilibrium/EquilibriumContinuity.lean": 6
   },
-  "audited_declarations": 215,
+  "audited_declarations": 245,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -1100,6 +1103,156 @@
       "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_existence",
       "kind": "theorem",
       "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.zeroPriceSupport",
+      "kind": "def",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap",
+      "kind": "def",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap_subset",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.zeroPriceSupport_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.zeroPriceSupport_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap_nonempty",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.excessDemand_coordinate_bound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap_upper",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryPriceMap_fixedPoint",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.problem_14_9",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/BoundaryPriceMap.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.secondGoodEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.secondGood_utility_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.secondGood_desirable",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.secondGood_equilibrium_price_conditions",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.freeGoodEndowment",
+      "kind": "def",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.freeGoodEndowment_nonneg",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.secondGood_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices",
+      "kind": "def",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_mem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_limit",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_14_normalized_counterexample",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/NormalizedCounterexample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.budgetSequence_companion",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.withEndowment",
+      "kind": "def",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.wealth_endowment_tendsto",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.equilibrium_limit_of_strict_budget",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_14_positive_wealth",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_14_positive_endowments",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.excessDemand_zero_set_closed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
     }
   ],
   "full_build": "passed",
@@ -2167,6 +2320,156 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.zeroPriceSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.zeroPriceSupport_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.zeroPriceSupport_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.excessDemand_coordinate_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryPriceMap_fixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.problem_14_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.secondGoodEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.secondGood_utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.secondGood_desirable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.secondGood_equilibrium_price_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.freeGoodEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.freeGoodEndowment_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.secondGood_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.boundaryEquilibriumPrices_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_14_normalized_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.budgetSequence_companion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.withEndowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.wealth_endowment_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.equilibrium_limit_of_strict_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_14_positive_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_14_positive_endowments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.excessDemand_zero_set_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2191,16 +2494,19 @@
     "GeneralEquilibrium/BoundedEconomyExample.lean": "398dc9fb481338f048a8d6a571807de040347e2faf0b42d2524b3223d4417818",
     "GeneralEquilibrium/InteriorExcessDemand.lean": "44bb832edadd0f1ffedfa3f873d46fa02ef5662df2fb9dd4d0f14fbca6167518",
     "GeneralEquilibrium/InteriorExcessDemandExamples.lean": "ec706e4fda1a61829b833c39450e226bb478667b78e4a01805b474b67561a400",
-    "GeneralEquilibrium.lean": "803eedc6cbb74f73b24c295288e49a0cdfcc5aa72408a1be1b09278f5ee2bb31",
+    "GeneralEquilibrium/BoundaryPriceMap.lean": "75ff4d01bf7c844a2c878d84618056c7d6167fd4841bf0922171d1457545c501",
+    "GeneralEquilibrium/NormalizedCounterexample.lean": "a9c49e0ae002c76aa6c2309b217aebf09dfe59f67e0e002dce939a884bd5c103",
+    "GeneralEquilibrium/EquilibriumContinuity.lean": "a5340004060e59bfd1bb146e4abeb1529127e7dc74ad307be8acbe3bdf333690",
+    "GeneralEquilibrium.lean": "f7a239d0b16e250f16f8f32fbbd53ee8a02b983ecd49ef27543dee8bb9407beb",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "ddb936ff4ba02041898352e85da5b4b78f3fbb8bdfcf46fb9caafc167890b440",
+    "proof-manifest.json": "ee20ff743012c5b37e23555b1fae96d2e7bdaebf055b95c512863e87f5760325",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "f1a942cb2c95b84d2fc02093da8bcc38b3acff3174b1f6887e2e34851804311c",
+  "fresh_audit_sha256": "1a71a028b7a2d70571dfa537f4e1bd0f6ac63ff6ae0a80dfe476de0812bb31eb",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties, generalized-game existence, bounded primitive-economy existence 14.9, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, Problems 14.6\u201314.8 and 14.10, and the unnormalized-price counterexample to 14.14; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Existence/realization results 14.10 and 14.13, several examples/problems including the literal alternative map of 14.9, the corrected correspondence theorem, and the rational-interval Tarski example remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties, generalized-game existence, bounded primitive-economy existence 14.9, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.6\u201314.10, unnormalized and normalized counterexamples to 14.14, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Existence/realization results 14.10 and 14.13, several examples/problems, and the rational-interval Tarski example remain open; see docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }

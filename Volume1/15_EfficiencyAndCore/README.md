@@ -1,9 +1,10 @@
 # General Equilibrium, Efficiency, and the Core
 
-This independent package develops Chapter 15 of Kreps I, pp. 358–385. Work is in progress.
-The checkpoint contains 283 theorems and 474 declarations across 36 modules: 174 chapter
+This independent package formalizes Chapter 15 of Kreps I, pp. 358–385. Its finite-economy
+results, exercises and mathematical diagram claims have completed source review.
+The checkpoint contains 310 theorems and 508 declarations across 41 modules: 201 chapter
 results and 109 attributed prerequisites. The [source map](docs/source-map.md)
-records every numbered result, example and problem, including the remaining obligations.
+records every numbered result, example and problem, with the scope of contextual discussions.
 
 Both welfare theorems, quasi-equilibrium qualifications, weak-blocking core membership,
 all five production-rights cases, equal treatment and Lindahl efficiency are formalized.
@@ -17,8 +18,9 @@ endowment while allowing individual endowments to vanish; Proposition 15.12 requ
 convexity, monotonicity or positive endowment. The differential alternative, weak-to-strict
 blocking construction, replica-core nesting and all explicit exercise requests are now proved.
 The literal logarithmic externality example has a complete efficient frontier and ordinary
-equilibrium classification, plus an exact efficient Lindahl equilibrium. Its parenthetical
-global uniqueness assertion remains open. A [source correction](docs/corrections.md) records
+equilibrium classification, plus an exact efficient Lindahl equilibrium and global uniqueness
+up to common positive price scaling and irrelevant self-transfers. No interiority or transfer
+sign is assumed in that uniqueness theorem. A [source correction](docs/corrections.md) records
 the omitted nonzero-price qualification in Proposition 15.4.
 
 The Lake package and Lean library are `EfficiencyAndCore`; chapter numbers appear only in
@@ -30,7 +32,7 @@ python -m unittest discover -s scripts -p 'test_*.py' -v
 python scripts/verify.py
 ```
 
-The full build, fresh source compilation, all 474 declaration axiom audits and all 14 verifier
+The full build, fresh source compilation, all 508 declaration axiom audits and all 14 verifier
 tests passed on 2026-12-03. Only `propext`, `Classical.choice` and `Quot.sound` occur in
 transitive proof dependencies. The verification record identifies the exact checked snapshot.
 
@@ -62,6 +64,11 @@ transitive proof dependencies. The verification record identifies the exact chec
 | `ExternalityFrontier` | 13 | Exact characterization of every efficient allocation, including boundaries |
 | `ExternalityOrdinary` | 15 | All ordinary equilibria and their inefficiency, with endogenous positive prices |
 | `ExternalityLindahl` | 7 | Exact algebraic Lindahl witness, global optimization and Pareto efficiency |
+| `LogBudgetKKT` | 9 | Primitive global logarithmic optimization, derived price signs and boundary KKT conditions |
+| `ExternalityBoundary` | 5 | Exclusion of every boundary and exact quadratic elimination |
+| `ExternalityBudgets` | 8 | Full four-coordinate optimization with arbitrary signed bilateral transfers |
+| `ExternalityUniqueness` | 1 | Global uniqueness at normalized prices, including zero irrelevant transfers |
+| `ExternalityGlobal` | 4 | Derived positive first price, scale invariance and unrestricted-price uniqueness |
 | `CoverGeometry` | 3 | Opposite net trades, zero midpoint and translated supporting budget hyperplane |
 | `Averaging` | 4 | Attributed finite-averaging proofs supporting exact equal treatment |
 | `GeneralEquilibrium/Basic` | 10 | Attributed Chapter 14 economy and equilibrium foundations |

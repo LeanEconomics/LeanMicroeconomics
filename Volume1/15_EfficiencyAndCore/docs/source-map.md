@@ -2,10 +2,10 @@
 
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 15,
 “General Equilibrium, Efficiency, and the Core,” printed pp. 358–385.
-All numbered propositions and explicit exercise requests are covered, with Proposition 15.4
-corrected as recorded below. The parenthetical uniqueness assertion in Problem 15.11(c)
-remains pending; producing the exact equilibrium and proving its efficiency are complete.
-The audit verifies the listed statements, not that remaining assertion.
+All numbered propositions, exercises and mathematical diagram claims are covered, with
+Proposition 15.4 corrected as recorded below. Problem 15.11(c) includes the global uniqueness
+assertion, with arbitrary signed prices and transfers initially allowed. The contextual
+continuum passage is distinguished from the chapter's fully stated finite-economy results.
 
 The source text was read in full. Rendered pages 360, 362–363, 365, 372–373, 377–379, 382–385 were used to
 check price inequalities, the quasi-equilibrium definition, redistribution, averaging,
@@ -69,7 +69,7 @@ depend on every consumer's consumption and every firm's production.
 | 15.10, p. 385 | Proved | `replica_core_disjoint` labels arbitrary finite convex-combination occurrences separately instead of averaging trades by type; `all_replica_cores_quasi` uses local insatiability for the supporting limit. `proposition_15_12` adds the full interior-consumer exclusion clause |
 | 15.11(a), p. 385 | Proved | `problem_15_11a` characterizes the entire efficient set by clipped rational planner formulas, including zero-weight endpoints and ruling out disposal |
 | 15.11(b), p. 385 | Proved | `problem_15_11b_equilibria`: all prices are positive multiples of `(1,1)` and both consumers receive `(2,2)`. `problem_15_11b_inefficient` proves this allocation is not efficient |
-| 15.11(c), p. 385 | Requested witness and efficiency proved; uniqueness assertion pending | `problem_15_11c_lindahl` gives exact algebraic prices/transfers and allocation with full-plan global optimization; `problem_15_11c_efficient` proves efficiency. The parenthetical assertion that this is the only equilibrium has not yet been proved |
+| 15.11(c), p. 385 | Proved | `problem_15_11c_lindahl` gives exact algebraic prices/transfers and allocation with full-plan global optimization; `problem_15_11c_efficient` proves efficiency. `problem_15_11c_unique` proves global uniqueness up to common positive scaling and irrelevant diagonal self-transfers, deriving price signs, KKT conditions and interiority from arbitrary-price equilibrium |
 | 15.12, p. 385 | Interpreted; mathematical identities proved | The author's public student guide identifies the Edgeworth-box/improving-net-trade picture. `CoverGeometry` proves opposite net trades, the zero midpoint and the translated budget hyperplane; the convex-hull separation argument is already formalized in `CoreSeparation`. See [exercise notes](exercise-notes.md) |
 
 ## Dependencies and consistency
@@ -114,3 +114,11 @@ allocations are included by clipping, not discarded through interiority assumpti
 All ordinary equilibrium prices are derived to be strictly positive before using small
 feasible budget trades to prove equal relative prices. The exact Lindahl witness verifies
 both consumers' optimization over all individually admissible full plans.
+
+For Lindahl uniqueness, the four-coordinate logarithmic budget analysis permits zero utility
+weights and initially signed effective prices. Existence of an optimum forces nonnegative
+prices on ignored coordinates and positive prices on valued coordinates; ignored coordinates
+have zero expenditure. The derived KKT inequalities exclude every boundary allocation, then
+budget identities reduce the first consumption coordinate to `35a²−74a−73 = 0`, which has
+only one positive root. The first ordinary price is proved positive before normalization.
+Thus the global result assumes neither interiority nor the witness's special transfer pattern.

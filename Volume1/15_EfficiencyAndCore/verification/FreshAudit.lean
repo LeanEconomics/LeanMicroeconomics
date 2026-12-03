@@ -5374,6 +5374,191 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Boundary exclusion for the logarithmic Lindahl example
+
+Intermediate algebra for Problem 15.11(c). The multipliers here are the first-order
+conditions to be derived from full-plan optimization; this lemma alone is not uniqueness.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+/-- Positive prices, feasibility, exhausted budgets and logarithmic optimality conditions
+exclude every consumption boundary in the literal Lindahl economy. -/
+theorem lindahl_kkt_interior {a b c d p s L M : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hclear0 : a + c = 4) (hclear1 : b + d = 4)
+    (hs : 0 < s) (hs1 : s < 1) (hL : 0 < L) (hM : 0 < M)
+    (hbudget : (1 - s) * a + p * b = 4)
+    (hA0 : 0 < a → L * (1 - s) * (a + 1) = 1)
+    (hA1 : 0 < b → L * p * (b + 1) = 1)
+    (hB0 : 1 ≤ M * (c + 1)) (hB1 : 1 ≤ M * p * (d + 1))
+    (hBA : 1 / 2 ≤ M * s * (a + 1))
+    (hB0e : 0 < c → M * (c + 1) = 1)
+    (hB1e : 0 < d → M * p * (d + 1) = 1)
+    (hBAe : 0 < a → M * s * (a + 1) = 1 / 2) :
+    0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d := by
+  have ha' : 0 < a := by
+    by_contra hn
+    have haz : a = 0 := by linarith
+    have hcz : c = 4 := by linarith
+    have hh := hB0e (by linarith)
+    rw [hcz] at hh
+    rw [haz] at hBA
+    norm_num at hh hBA
+    have hm : M = 1 / 5 := by linarith
+    rw [hm] at hBA
+    linarith
+  have hb' : 0 < b := by
+    by_contra hn
+    have hbz : b = 0 := by linarith
+    rw [hbz] at hbudget
+    nlinarith [mul_pos hs ha']
+  have hAe0 := hA0 ha'
+  have hAe1 := hA1 hb'
+  have hAeB := hBAe ha'
+  have hc' : 0 < c := by
+    by_contra hn
+    have hcz : c = 0 := by linarith
+    have haz : a = 4 := by linarith
+    rw [hcz] at hB0
+    rw [haz] at hAe0 hAeB hbudget
+    have hMs : M * s = 1 / 10 := by nlinarith only [hAeB]
+    have hsbound : s ≤ 1 / 10 := by nlinarith only [hMs, hB0, hs]
+    have hpb : p * b = 4 * s := by nlinarith only [hbudget]
+    have hd' : 0 < d := by
+      by_contra hdn
+      have hdz : d = 0 := by linarith
+      have hbz : b = 4 := by linarith
+      rw [hbz] at hAe1 hpb
+      have hps : p = s := by linarith
+      have hpone : p = 1 - s := by
+        apply (mul_left_cancel₀ hL.ne')
+        nlinarith
+      linarith
+    have hDe := hB1e hd'
+    have hMpb : M * p * b = 4 / 10 := by
+      nlinarith only [hMs, congrArg (fun z : ℝ => M * z) hpb]
+    have hMp : M * p = 7 / 25 := by
+      nlinarith only [hDe, hMpb, congrArg (fun z : ℝ => M * p * z) hclear1]
+    have hbval : b = 10 / 7 := by nlinarith only [hMp, hMpb]
+    have hpbound : p ≤ 7 / 25 := by nlinarith only [hMp, hB0, hM]
+    have hLbound : L ≤ 2 / 9 := by nlinarith only [hAe0, hsbound, hL]
+    have hLp : L * p = 7 / 17 := by rw [hbval] at hAe1; nlinarith only [hAe1]
+    nlinarith only [hLp, hLbound, mul_nonneg hL.le (sub_nonneg.mpr hpbound)]
+  have hCe := hB0e hc'
+  have hd' : 0 < d := by
+    by_contra hn
+    have hdz : d = 0 := by linarith
+    have hbz : b = 4 := by linarith
+    rw [hdz] at hB1
+    rw [hbz] at hAe1
+    have hpc : c + 1 ≤ p := by nlinarith only [hB1, hCe, hM]
+    have hleft : (1 - s) * (a + 1) = 5 * p := by
+      apply mul_left_cancel₀ hL.ne'
+      nlinarith only [hAe0, hAe1]
+    have hright : s * (a + 1) = (c + 1) / 2 := by
+      apply mul_left_cancel₀ hM.ne'
+      nlinarith only [hCe, hAeB]
+    nlinarith only [hleft, hright, hpc, hclear0, hc]
+  exact ⟨ha', hb', hc', hd'⟩
+
+/-- Eliminating the positive multipliers leaves one quadratic and three affine identities. -/
+theorem lindahl_interior_invariants {a b c d p s L M : ℝ}
+    (hclear0 : a + c = 4) (hclear1 : b + d = 4) (hL : 0 < L) (hM : 0 < M)
+    (hbudget : (1 - s) * a + p * b = 4)
+    (hA0 : L * (1 - s) * (a + 1) = 1) (hA1 : L * p * (b + 1) = 1)
+    (hB0 : M * (c + 1) = 1) (hB1 : M * p * (d + 1) = 1)
+    (hBA : M * s * (a + 1) = 1 / 2) :
+    35 * a ^ 2 - 74 * a - 73 = 0 ∧ 12 * p = a + 7 ∧
+      12 * (p * b) = 17 * a - 25 ∧ 2 * s * (a + 1) = 5 - a := by
+  have hr0 : (1 - s) * (a + 1) = p * (b + 1) := by
+    apply mul_left_cancel₀ hL.ne'
+    nlinarith only [hA0, hA1]
+  have hr1 : p * (d + 1) = c + 1 := by
+    apply mul_left_cancel₀ hM.ne'
+    nlinarith only [hB0, hB1]
+  have hrs : 2 * s * (a + 1) = c + 1 := by
+    apply mul_left_cancel₀ hM.ne'
+    nlinarith only [hB0, hBA]
+  have hprice : 12 * p = a + 7 := by
+    nlinarith only [hr0, hr1, hrs, hclear0,
+      congrArg (fun z : ℝ => p * z) hclear1]
+  have hspend : 12 * (p * b) = 17 * a - 25 := by
+    nlinarith only [hr0, hrs, hclear0, hprice]
+  have hsub : 2 * s * (a + 1) = 5 - a := by linarith only [hrs, hclear0]
+  refine ⟨?_, hprice, hspend, hsub⟩
+  nlinarith only [congrArg (fun z : ℝ => 12 * (a + 1) * z) hbudget,
+    congrArg (fun z : ℝ => 6 * a * z) hsub,
+    congrArg (fun z : ℝ => (a + 1) * z) hspend]
+
+/-- The quadratic obtained from the equilibrium budgets has at most one positive root. -/
+theorem lindahl_positive_root_unique {a a' : ℝ} (ha : 0 < a) (ha' : 0 < a')
+    (he : 35 * a ^ 2 - 74 * a - 73 = 0)
+    (he' : 35 * a' ^ 2 - 74 * a' - 73 = 0) : a = a' := by
+  have hh : (a - a') * (35 * (a + a') - 74) = 0 := by nlinarith only [he, he']
+  rcases mul_eq_zero.mp hh with h | h
+  · linarith
+  · nlinarith only [he, h, mul_pos ha ha']
+
+/-- The constructed exact equilibrium satisfies the four eliminated equations. -/
+theorem lindahl_exact_invariants :
+    35 * plannerA lindahlWeight ^ 2 - 74 * plannerA lindahlWeight - 73 = 0 ∧
+      12 * relativePrice lindahlWeight = plannerA lindahlWeight + 7 ∧
+      12 * (relativePrice lindahlWeight * plannerB lindahlWeight) =
+        17 * plannerA lindahlWeight - 25 ∧
+      2 * (-subsidy lindahlWeight) * (plannerA lindahlWeight + 1) =
+        5 - plannerA lindahlWeight := by
+  obtain ⟨hl, _, he⟩ := lindahlWeight_facts
+  have h1 : lindahlWeight + 1 ≠ 0 := by positivity
+  have h2 : 2 * lindahlWeight + 1 ≠ 0 := by positivity
+  have h3 : 2 * lindahlWeight + 3 ≠ 0 := by positivity
+  dsimp [plannerA, plannerB, relativePrice, subsidy]
+  constructor
+  · field_simp
+    nlinarith only [he]
+  constructor
+  · field_simp
+    ring
+  constructor <;> field_simp <;> ring
+
+/-- Positive interior first-order conditions and the actual budgets determine all
+normalized prices and consumption coordinates uniquely. -/
+theorem lindahl_interior_unique {a b c d p s L M : ℝ} (ha : 0 < a)
+    (hclear0 : a + c = 4) (hclear1 : b + d = 4) (hL : 0 < L) (hM : 0 < M)
+    (hbudget : (1 - s) * a + p * b = 4)
+    (hA0 : L * (1 - s) * (a + 1) = 1) (hA1 : L * p * (b + 1) = 1)
+    (hB0 : M * (c + 1) = 1) (hB1 : M * p * (d + 1) = 1)
+    (hBA : M * s * (a + 1) = 1 / 2) :
+    a = plannerA lindahlWeight ∧ b = plannerB lindahlWeight ∧
+      c = 4 - plannerA lindahlWeight ∧ d = 4 - plannerB lindahlWeight ∧
+      p = relativePrice lindahlWeight ∧ s = -subsidy lindahlWeight := by
+  obtain ⟨hpoly, hprice, hspend, hsub⟩ := lindahl_interior_invariants
+    hclear0 hclear1 hL hM hbudget hA0 hA1 hB0 hB1 hBA
+  obtain ⟨hepoly, heprice, hespend, hesub⟩ := lindahl_exact_invariants
+  have hae := lindahl_positive_root_unique ha lindahl_allocation_bounds.1.1 hpoly hepoly
+  have hpe : p = relativePrice lindahlWeight := by linarith only [hprice, heprice, hae]
+  have hp : 0 < relativePrice lindahlWeight := by
+    unfold relativePrice
+    have hh := lindahlWeight_facts.1
+    positivity
+  have hbe : b = plannerB lindahlWeight := by
+    rw [hae, hpe] at hspend
+    nlinarith only [hspend, hespend, hp]
+  have hse : s = -subsidy lindahlWeight := by
+    rw [hae] at hsub
+    nlinarith only [hsub, hesub, lindahl_allocation_bounds.1.1]
+  exact ⟨hae, hbe, by linarith only [hclear0, hae],
+    by linarith only [hclear1, hbe], hpe, hse⟩
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Ordinary competitive equilibrium with the literal externality
 
 Kreps I, Problem 15.11(b), p. 385. Each consumer takes the other's bundle as fixed.
@@ -5648,6 +5833,634 @@ theorem problem_15_11b_inefficient : ¬ Efficient (splitAllocation 2 2) := by
   rw [← ha] at h2 h3
   norm_num at h0 h1 h2 h3
   linarith
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Primitive logarithmic budget optimality conditions
+
+Analytic prerequisites for the uniqueness assertion in Kreps I, Problem 15.11(c).
+The multipliers are derived from global utility maximization, including boundary choices.
+-/
+
+namespace Kreps.EfficiencyAndCore
+
+open scoped BigOperators
+
+variable {n : ℕ}
+
+/-- A separable weighted logarithmic objective with unit shifts in each coordinate. -/
+noncomputable def weightedLog (w x : Fin n → ℝ) : ℝ := ∑ i, w i * Real.log (x i + 1)
+
+/-- Its derivative along any straight line, evaluated at a nonnegative bundle. -/
+theorem weightedLog_line_derivative {w x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
+    (v : Fin n → ℝ) :
+    HasDerivAt (fun t : ℝ => weightedLog w (x + t • v))
+      (∑ i, (w i / (x i + 1)) * v i) 0 := by
+  have hi : ∀ i : Fin n, HasDerivAt
+      (fun t : ℝ => w i * Real.log (x i + t * v i + 1))
+      ((w i / (x i + 1)) * v i) 0 := by
+    intro i
+    have hd := (((hasDerivAt_id (0 : ℝ)).mul_const (v i)).const_add (x i)).add_const 1
+    convert! (hd.log (by simp only [id_eq, zero_mul, add_zero]; linarith [hx i])).const_mul
+      (w i) using 1
+    simp
+    ring
+  convert! HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hi i) using 1
+
+/-- Increasing one coordinate strictly raises a positive-weight logarithmic objective. -/
+theorem weightedLog_increase {w x : Fin n → ℝ}
+    (hx : ∀ i, 0 ≤ x i) (j : Fin n) (hw : 0 < w j) {t : ℝ} (ht : 0 < t) :
+    weightedLog w x < weightedLog w (x + Pi.single j t) := by
+  apply Finset.sum_lt_sum
+  · intro i _
+    by_cases hij : i = j
+    · subst i
+      apply mul_le_mul_of_nonneg_left _ hw.le
+      simp only [Pi.add_apply, Pi.single_eq_same]
+      apply Real.log_le_log (by linarith [hx j])
+      linarith
+    · simp [hij]
+  · refine ⟨j, Finset.mem_univ _, ?_⟩
+    apply mul_lt_mul_of_pos_left _ hw
+    simp only [Pi.add_apply, Pi.single_eq_same]
+    exact Real.log_lt_log (by linarith [hx j]) (by linarith)
+
+/-- An optimizer at strictly positive prices exhausts its logarithmic budget. -/
+theorem weightedLog_budget_eq {w q x : Fin n → ℝ} {W : ℝ} (j : Fin n)
+    (hw : 0 < w j) (hq : 0 < q j) (hx : ∀ i, 0 ≤ x i)
+    (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x) :
+    q ⬝ᵥ x = W := by
+  by_contra hn
+  have hslack : 0 < W - q ⬝ᵥ x := sub_pos.mpr (lt_of_le_of_ne hb hn)
+  let t := (W - q ⬝ᵥ x) / (2 * q j)
+  have ht : 0 < t := div_pos hslack (mul_pos (by norm_num) hq)
+  have hy : ∀ i, 0 ≤ (x + Pi.single j t : Fin n → ℝ) i := by
+    intro i
+    by_cases hij : i = j
+    · subst i; simp; linarith [hx j]
+    · simpa [Pi.single_apply, hij] using hx i
+  have hcost : q ⬝ᵥ (x + Pi.single j t) ≤ W := by
+    rw [dotProduct_add, dotProduct_single]
+    have he : t * (2 * q j) = W - q ⬝ᵥ x := div_mul_cancel₀ _ (mul_pos (by norm_num) hq).ne'
+    nlinarith only [he, hb]
+  exact (not_lt_of_ge (ho _ hy hcost)) (weightedLog_increase hx j hw ht)
+
+/-- A small expenditure-neutral transfer away from a positive coordinate gives the
+one-sided marginal-value inequality, without assuming the other coordinate is interior. -/
+theorem weightedLog_exchange_inequality {w q x : Fin n → ℝ} {W : ℝ}
+    (i j : Fin n) (hqi : 0 < q i) (hqj : 0 < q j) (hx : ∀ i, 0 ≤ x i) (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x)
+    (hj : 0 < x j) :
+    (w i / (x i + 1)) * q j ≤ (w j / (x j + 1)) * q i := by
+  by_cases hij : i = j
+  · subst i; rfl
+  by_contra hn
+  let v : Fin n → ℝ := Pi.single i (q j) - Pi.single j (q i)
+  have hder := weightedLog_line_derivative (w := w) hx v
+  have hdir : 0 < ∑ k, (w k / (x k + 1)) * v k := by
+    simp only [v, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
+    simp only [Pi.single_apply, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+      ite_true]
+    linarith
+  obtain ⟨a, ha, hgain⟩ := ExternalityExample.positive_derivative_gain hder hdir
+  let t := min a (x j / q i) / 2
+  have ht : 0 < t := half_pos (lt_min ha (div_pos hj hqi))
+  have hta : t < a := (half_lt_self (lt_min ha (div_pos hj hqi))).trans_le
+    (min_le_left _ _)
+  have htj : t < x j / q i := (half_lt_self (lt_min ha (div_pos hj hqi))).trans_le
+    (min_le_right _ _)
+  have hxt : ∀ k, 0 ≤ (x + t • v) k := by
+    intro k
+    have htt := (lt_div_iff₀ hqi).mp htj
+    by_cases hki : k = i
+    · subst k
+      simp [v, hij]
+      nlinarith only [hx i, mul_pos ht hqj]
+    by_cases hkj : k = j
+    · subst k
+      simp [v, Ne.symm hij]
+      nlinarith only [htt]
+    · simpa [v, Pi.single_apply, hki, hkj] using hx k
+  have hcost : q ⬝ᵥ (x + t • v) ≤ W := by
+    have hz : q ⬝ᵥ v = 0 := by simp [v, dotProduct_sub, dotProduct_single, mul_comm]
+    simpa [dotProduct_add, dotProduct_smul, hz] using hb
+  have hh := ho _ hxt hcost
+  have hg := hgain t ht hta
+  simp only [zero_smul, add_zero] at hg
+  exact (not_lt_of_ge hh) hg
+
+/-- Global logarithmic maximization yields an exhausted budget and a strictly positive
+multiplier, with marginal inequalities at zeros and equalities at positive coordinates. -/
+theorem weightedLog_budget_kkt {w q x : Fin n → ℝ} {W : ℝ} (j₀ : Fin n)
+    (hw : ∀ i, 0 < w i) (hq : ∀ i, 0 < q i) (hx : ∀ i, 0 ≤ x i)
+    (hW : 0 < W) (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x) :
+    q ⬝ᵥ x = W ∧ ∃ L : ℝ, 0 < L ∧ ∀ i,
+      w i ≤ L * q i * (x i + 1) ∧ (0 < x i → L * q i * (x i + 1) = w i) := by
+  have hbe := weightedLog_budget_eq j₀ (hw j₀) (hq j₀) hx hb ho
+  have hex : ∃ j, 0 < x j := by
+    by_contra hn
+    push Not at hn
+    have hz : x = 0 := by funext i; exact le_antisymm (hn i) (hx i)
+    simp only [hz, dotProduct_zero] at hbe
+    linarith
+  obtain ⟨j, hj⟩ := hex
+  let g : Fin n → ℝ := fun i => w i / (x i + 1)
+  let L := g j / q j
+  have hL : 0 < L := div_pos (div_pos (hw j) (by linarith)) (hq j)
+  have hLg : L * q j = g j := div_mul_cancel₀ _ (hq j).ne'
+  have hineq : ∀ i, g i ≤ L * q i := by
+    intro i
+    apply (mul_le_mul_iff_left₀ (hq j)).mp
+    calc
+      g i * q j ≤ g j * q i := weightedLog_exchange_inequality i j (hq i) (hq j) hx hb ho hj
+      _ = (L * q i) * q j := by rw [← hLg]; ring
+  refine ⟨hbe, L, hL, fun i => ⟨?_, ?_⟩⟩
+  · exact (div_le_iff₀ (show 0 < x i + 1 by linarith [hx i])).mp (hineq i)
+  · intro hi
+    have he : g i = L * q i := by
+      apply le_antisymm (hineq i)
+      apply (mul_le_mul_iff_left₀ (hq j)).mp
+      calc
+        (L * q i) * q j = g j * q i := by rw [← hLg]; ring
+        _ ≤ g i * q j := weightedLog_exchange_inequality j i (hq j) (hq i) hx hb ho hi
+    exact ((div_eq_iff (show x i + 1 ≠ 0 by linarith [hx i])).mp he).symm
+
+/-- Nonnegative logarithmic weights make the objective nondecreasing on the orthant. -/
+theorem weightedLog_monotone {w x y : Fin n → ℝ} (hw : ∀ i, 0 ≤ w i)
+    (hx : ∀ i, 0 ≤ x i) (hxy : x ≤ y) : weightedLog w x ≤ weightedLog w y := by
+  apply Finset.sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (hw i)
+  exact Real.log_le_log (by linarith [hx i]) (by linarith [hxy i])
+
+/-- Existence of an optimum rules out negative prices even for ignored coordinates,
+and rules out zero prices for every positively weighted coordinate. -/
+theorem weightedLog_price_signs {w q x : Fin n → ℝ} {W : ℝ} (j : Fin n)
+    (hw : ∀ i, 0 ≤ w i) (hwj : 0 < w j) (hx : ∀ i, 0 ≤ x i) (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x) :
+    (∀ i, 0 ≤ q i) ∧ ∀ i, 0 < w i → 0 < q i := by
+  have hnonneg : ∀ i, 0 ≤ q i := by
+    intro i
+    by_contra hn
+    have hqi : q i < 0 := lt_of_not_ge hn
+    let t := (max (q j) 0 + 1) / (-q i)
+    have ht : 0 < t := div_pos (by linarith [le_max_right (q j) 0]) (by linarith)
+    let y := x + Pi.single i t
+    have hxy : x ≤ y := by
+      intro k
+      by_cases hki : k = i
+      · subst k; simp [y]; linarith
+      · simp [y, hki]
+    have hy : ∀ k, 0 ≤ y k := fun k => (hx k).trans (hxy k)
+    have hz : ∀ k, 0 ≤ (y + Pi.single j 1 : Fin n → ℝ) k := by
+      intro k
+      by_cases hkj : k = j
+      · subst k; simp; linarith [hy j]
+      · simpa [Pi.single_apply, hkj] using hy k
+    have hcost : q ⬝ᵥ (y + Pi.single j 1) ≤ W := by
+      simp only [y, dotProduct_add, dotProduct_single, mul_one]
+      have he : t * (-q i) = max (q j) 0 + 1 := div_mul_cancel₀ _ (by linarith)
+      nlinarith only [he, hb, le_max_left (q j) 0]
+    have hgain := (weightedLog_monotone hw hx hxy).trans_lt
+      (weightedLog_increase hy j hwj zero_lt_one)
+    exact (not_lt_of_ge (ho _ hz hcost)) hgain
+  refine ⟨hnonneg, fun i hwi => ?_⟩
+  by_contra hn
+  have hqi : q i = 0 := le_antisymm (le_of_not_gt hn) (hnonneg i)
+  have hy : ∀ k, 0 ≤ (x + Pi.single i 1 : Fin n → ℝ) k := by
+    intro k
+    by_cases hki : k = i
+    · subst k; simp; linarith [hx i]
+    · simpa [Pi.single_apply, hki] using hx k
+  have hcost : q ⬝ᵥ (x + Pi.single i 1) ≤ W := by
+    simpa [dotProduct_add, dotProduct_single, hqi] using hb
+  exact (not_lt_of_ge (ho _ hy hcost)) (weightedLog_increase hx i hwi zero_lt_one)
+
+/-- An ignored coordinate has zero expenditure at any optimum. -/
+theorem weightedLog_ignored_expenditure {w q x : Fin n → ℝ} {W : ℝ} (j : Fin n)
+    (hw : ∀ i, 0 ≤ w i) (hwj : 0 < w j) (hx : ∀ i, 0 ≤ x i) (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x)
+    (i : Fin n) (hwi : w i = 0) : q i * x i = 0 := by
+  have hq := weightedLog_price_signs j hw hwj hx hb ho
+  have he := weightedLog_budget_eq j hwj (hq.2 j hwj) hx hb ho
+  let y := Function.update x i 0
+  have hy : ∀ k, 0 ≤ y k := by
+    intro k
+    by_cases hki : k = i <;> simp [y, hki, hx k]
+  have hsub : y = x - Pi.single i (x i) := by
+    funext k
+    by_cases hki : k = i <;> simp [y, hki]
+  have hvalue : q ⬝ᵥ y = q ⬝ᵥ x - q i * x i := by
+    rw [hsub, dotProduct_sub, dotProduct_single]
+  have hyb : q ⬝ᵥ y ≤ W := by
+    rw [hvalue]
+    linarith [mul_nonneg (hq.1 i) (hx i)]
+  have hu : weightedLog w y = weightedLog w x := by
+    apply Finset.sum_congr rfl
+    intro k _
+    by_cases hki : k = i
+    · subst k; simp [hwi]
+    · simp [y, hki]
+  have hyo : ∀ z, (∀ k, 0 ≤ z k) → q ⬝ᵥ z ≤ W → weightedLog w z ≤ weightedLog w y := by
+    intro z hz hzb
+    rw [hu]
+    exact ho z hz hzb
+  have hey := weightedLog_budget_eq j hwj (hq.2 j hwj) hy hyb hyo
+  linarith only [hey, hvalue, he]
+
+/-- Boundary-inclusive KKT conditions with arbitrary initially signed prices and ignored
+coordinates. Price signs, zero expenditure on ignored coordinates and budget exhaustion
+follow from global optimization, rather than being additional economic assumptions. -/
+theorem weightedLog_mixed_budget_kkt {w q x : Fin n → ℝ} {W : ℝ} (j₀ : Fin n)
+    (hw : ∀ i, 0 ≤ w i) (hw₀ : 0 < w j₀) (hx : ∀ i, 0 ≤ x i)
+    (hW : 0 < W) (hb : q ⬝ᵥ x ≤ W)
+    (ho : ∀ y, (∀ i, 0 ≤ y i) → q ⬝ᵥ y ≤ W → weightedLog w y ≤ weightedLog w x) :
+    q ⬝ᵥ x = W ∧ ∃ L : ℝ, 0 < L ∧ ∀ i,
+      w i ≤ L * q i * (x i + 1) ∧ (0 < x i → L * q i * (x i + 1) = w i) := by
+  have hq := weightedLog_price_signs j₀ hw hw₀ hx hb ho
+  have hbe := weightedLog_budget_eq j₀ hw₀ (hq.2 j₀ hw₀) hx hb ho
+  have hex : ∃ j, 0 < w j ∧ 0 < x j := by
+    by_contra hn
+    have hz : ∀ i, q i * x i = 0 := by
+      intro i
+      rcases (hw i).eq_or_lt with hwz | hwp
+      · exact weightedLog_ignored_expenditure j₀ hw hw₀ hx hb ho i hwz.symm
+      · have hxi : x i = 0 := by
+          apply le_antisymm _ (hx i)
+          by_contra hnn
+          exact hn ⟨i, hwp, lt_of_not_ge hnn⟩
+        rw [hxi, mul_zero]
+    have hzero : q ⬝ᵥ x = 0 := Finset.sum_eq_zero (fun i _ => hz i)
+    linarith only [hbe, hzero, hW]
+  obtain ⟨j, hwj, hj⟩ := hex
+  let g : Fin n → ℝ := fun i => w i / (x i + 1)
+  let L := g j / q j
+  have hL : 0 < L := div_pos (div_pos hwj (by linarith)) (hq.2 j hwj)
+  have hLg : L * q j = g j := div_mul_cancel₀ _ (hq.2 j hwj).ne'
+  refine ⟨hbe, L, hL, fun i => ?_⟩
+  rcases (hw i).eq_or_lt with hwz | hwi
+  · have hzero := weightedLog_ignored_expenditure j₀ hw hw₀ hx hb ho i hwz.symm
+    refine ⟨?_, fun hi => ?_⟩
+    · rw [← hwz]
+      exact mul_nonneg (mul_nonneg hL.le (hq.1 i)) (by linarith [hx i])
+    · have hqi : q i = 0 := (mul_eq_zero.mp hzero).resolve_right hi.ne'
+      simp [hqi, ← hwz]
+  · have hineq : g i ≤ L * q i := by
+      apply (mul_le_mul_iff_left₀ (hq.2 j hwj)).mp
+      calc
+        g i * q j ≤ g j * q i :=
+          weightedLog_exchange_inequality i j (hq.2 i hwi) (hq.2 j hwj) hx hb ho hj
+        _ = (L * q i) * q j := by rw [← hLg]; ring
+    refine ⟨(div_le_iff₀ (show 0 < x i + 1 by linarith [hx i])).mp hineq, ?_⟩
+    intro hi
+    have he : g i = L * q i := by
+      apply le_antisymm hineq
+      apply (mul_le_mul_iff_left₀ (hq.2 j hwj)).mp
+      calc
+        (L * q i) * q j = g j * q i := by rw [← hLg]; ring
+        _ ≤ g i * q j :=
+          weightedLog_exchange_inequality j i (hq.2 j hwj) (hq.2 i hwi) hx hb ho hi
+    exact ((div_eq_iff (show x i + 1 ≠ 0 by linarith [hx i])).mp he).symm
+
+end Kreps.EfficiencyAndCore
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Arbitrary transfer prices in the literal Lindahl economy
+
+Kreps I, Problem 15.11(c). Both consumers choose all four consumption coordinates.
+No sign restrictions or zero irrelevant transfers are assumed in these budget reductions.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+/-- Put the full allocation in the order Alice good 1, Alice good 2, Bob good 1, Bob good 2. -/
+def flatten (x : Fin 2 → Fin 2 → ℝ) : Fin 4 → ℝ := ![x 0 0, x 0 1, x 1 0, x 1 1]
+
+/-- Reconstruct the full allocation from its four consumption coordinates. -/
+def unflatten (y : Fin 4 → ℝ) : Fin 2 → Fin 2 → ℝ := ![![y 0, y 1], ![y 2, y 3]]
+
+/-- Alice ignores both coordinates of Bob's bundle. -/
+def aliceWeights : Fin 4 → ℝ := ![1, 1, 0, 0]
+
+/-- Bob's additional half-weight falls on Alice's first good only. -/
+noncomputable def bobWeights : Fin 4 → ℝ := ![1 / 2, 0, 1, 1]
+
+/-- Alice's four effective prices at normalized ordinary prices `(1,p)`. -/
+def alicePrices (p : ℝ) (r : Fin 2 → Fin 2 → Fin 2 → ℝ) : Fin 4 → ℝ :=
+  ![1 + r 0 1 0, p + r 0 1 1, -r 1 0 0, -r 1 0 1]
+
+/-- Bob's effective prices include his proposed transfers from Alice. -/
+def bobPrices (p : ℝ) (r : Fin 2 → Fin 2 → Fin 2 → ℝ) : Fin 4 → ℝ :=
+  ![-r 0 1 0, -r 0 1 1, 1 + r 1 0 0, p + r 1 0 1]
+
+/-- Flattening and then reconstructing a plan changes nothing. -/
+theorem unflatten_flatten (x : Fin 2 → Fin 2 → ℝ) : unflatten (flatten x) = x := by
+  funext h i
+  fin_cases h <;> fin_cases i <;> rfl
+
+/-- The inverse coordinate conversion preserves all four entries. -/
+theorem flatten_unflatten (y : Fin 4 → ℝ) : flatten (unflatten y) = y := by
+  funext i
+  fin_cases i <;> rfl
+
+/-- Alice's literal utility is the four-coordinate logarithmic objective with zero Bob weights. -/
+theorem alice_weightedLog (x : Fin 2 → Fin 2 → ℝ) :
+    weightedLog aliceWeights (flatten x) = utility 0 x := by
+  simp [weightedLog, aliceWeights, flatten, utility, ownUtility, Fin.sum_univ_succ]
+
+/-- Bob's literal utility is the same objective with the printed externality half-weight. -/
+theorem bob_weightedLog (x : Fin 2 → Fin 2 → ℝ) :
+    weightedLog bobWeights (flatten x) = utility 1 x := by
+  simp [weightedLog, bobWeights, flatten, utility, ownUtility, Fin.sum_univ_succ]
+  ring
+
+/-- Alice's full printed budget with arbitrary bilateral transfer prices. -/
+theorem alice_general_balance (p r) (v : ActivityPlan (Fin 2) Empty 2) :
+    lindahlBalance economy ![1, p] Empty.elim r 0 v = alicePrices p r ⬝ᵥ flatten v.1 - 4 := by
+  simp [lindahlBalance, economy, alicePrices, flatten, dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- Bob's full printed budget with arbitrary bilateral transfer prices. -/
+theorem bob_general_balance (p r) (v : ActivityPlan (Fin 2) Empty 2) :
+    lindahlBalance economy ![1, p] Empty.elim r 1 v = bobPrices p r ⬝ᵥ flatten v.1 - 4 * p := by
+  simp [lindahlBalance, economy, bobPrices, flatten, dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- Every nonnegative vector corresponds to an individually admissible full activity plan. -/
+theorem unflatten_admissible {y : Fin 4 → ℝ} (hy : ∀ i, 0 ≤ y i) :
+    (unflatten y, Empty.elim) ∈ AdmissiblePlan economy := by
+  refine ⟨?_, fun f => nomatch f⟩
+  intro h i
+  fin_cases h <;> fin_cases i <;> exact hy _
+
+/-- Equilibrium full-plan optimality gives two genuine four-coordinate logarithmic problems. -/
+theorem lindahl_log_optimization {p r x}
+    (he : LindahlEquilibrium economy planUtility ![1, p] Empty.elim r (x, Empty.elim)) :
+    (∀ i, 0 ≤ flatten x i) ∧
+      (alicePrices p r ⬝ᵥ flatten x ≤ 4) ∧
+      (bobPrices p r ⬝ᵥ flatten x ≤ 4 * p) ∧
+      (∀ y, (∀ i, 0 ≤ y i) → alicePrices p r ⬝ᵥ y ≤ 4 →
+        weightedLog aliceWeights y ≤ weightedLog aliceWeights (flatten x)) ∧
+      (∀ y, (∀ i, 0 ≤ y i) → bobPrices p r ⬝ᵥ y ≤ 4 * p →
+        weightedLog bobWeights y ≤ weightedLog bobWeights (flatten x)) := by
+  have hA := he.budget 0
+  have hB := he.budget 1
+  rw [alice_general_balance] at hA
+  rw [bob_general_balance] at hB
+  refine ⟨?_, by linarith, by linarith, ?_, ?_⟩
+  · intro i; fin_cases i <;> exact he.feasible.1.1 _ _
+  · intro y hy hb
+    have hh := he.optimal 0 (unflatten y, Empty.elim) (unflatten_admissible hy)
+      (by rw [alice_general_balance, flatten_unflatten]; linarith)
+    change utility 0 (unflatten y) ≤ utility 0 x at hh
+    rw [← alice_weightedLog, ← alice_weightedLog, flatten_unflatten] at hh
+    exact hh
+  · intro y hy hb
+    have hh := he.optimal 1 (unflatten y, Empty.elim) (unflatten_admissible hy)
+      (by rw [bob_general_balance, flatten_unflatten]; linarith)
+    change utility 1 (unflatten y) ≤ utility 1 x at hh
+    rw [← bob_weightedLog, ← bob_weightedLog, flatten_unflatten] at hh
+    exact hh
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Global uniqueness of the literal Lindahl equilibrium
+
+Kreps I, Problem 15.11(c). Normalized ordinary prices retain arbitrary signed bilateral
+transfer prices initially. Global optimization derives their signs and excludes boundaries.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+/-- **Problem 15.11(c), uniqueness:** at first ordinary price one, every equilibrium has
+the exact constructed allocation and all its economically relevant transfer prices. -/
+theorem normalized_lindahl_unique {p r x}
+    (he : LindahlEquilibrium economy planUtility ![1, p] Empty.elim r (x, Empty.elim)) :
+    x = splitAllocation (plannerA lindahlWeight) (plannerB lindahlWeight) ∧
+      p = relativePrice lindahlWeight ∧ r 0 1 0 = subsidy lindahlWeight ∧
+      r 0 1 1 = 0 ∧ r 1 0 0 = 0 ∧ r 1 0 1 = 0 := by
+  obtain ⟨hx, hbA, hbB, hoA, hoB⟩ := lindahl_log_optimization he
+  have hwA : ∀ i, 0 ≤ aliceWeights i := by intro i; fin_cases i <;> norm_num [aliceWeights]
+  have hwB : ∀ i, 0 ≤ bobWeights i := by intro i; fin_cases i <;> norm_num [bobWeights]
+  have hqA := weightedLog_price_signs 0 hwA (by norm_num [aliceWeights]) hx hbA hoA
+  have hqB := weightedLog_price_signs 2 hwB (by norm_num [bobWeights]) hx hbB hoB
+  have hAp0 := hqA.2 0 (by norm_num [aliceWeights])
+  have hAp1 := hqA.2 1 (by norm_num [aliceWeights])
+  have hBp0 := hqB.2 0 (by norm_num [bobWeights])
+  have hBn1 := hqB.1 1
+  have hAn2 := hqA.1 2
+  have hAn3 := hqA.1 3
+  norm_num [alicePrices, bobPrices] at hAp0 hAp1 hBp0 hBn1 hAn2 hAn3
+  have hp : 0 < p := by linarith only [hAp1, hBn1]
+  have hs : 0 < -r 0 1 0 := by linarith only [hBp0]
+  have hs1 : -r 0 1 0 < 1 := by linarith only [hAp0]
+  obtain ⟨hAe, L, hL, hLA⟩ := weightedLog_mixed_budget_kkt 0 hwA
+    (by norm_num [aliceWeights]) hx (by norm_num) hbA hoA
+  obtain ⟨hBe, M, hM, hMB⟩ := weightedLog_mixed_budget_kkt 2 hwB
+    (by norm_num [bobWeights]) hx (mul_pos (by norm_num) hp) hbB hoB
+  have hAz2 := weightedLog_ignored_expenditure 0 hwA (by norm_num [aliceWeights]) hx hbA hoA
+    2 (by norm_num [aliceWeights])
+  have hAz3 := weightedLog_ignored_expenditure 0 hwA (by norm_num [aliceWeights]) hx hbA hoA
+    3 (by norm_num [aliceWeights])
+  have hBz1 := weightedLog_ignored_expenditure 2 hwB (by norm_num [bobWeights]) hx hbB hoB
+    1 (by norm_num [bobWeights])
+  change (-r 1 0 0) * x 1 0 = 0 at hAz2
+  change (-r 1 0 1) * x 1 1 = 0 at hAz3
+  change (-r 0 1 1) * x 0 1 = 0 at hBz1
+  have hLA0 := hLA 0
+  have hLA1 := hLA 1
+  have hMB0 := hMB 0
+  have hMB2 := hMB 2
+  have hMB3 := hMB 3
+  norm_num [aliceWeights, bobWeights, alicePrices, bobPrices,
+    flatten] at hLA0 hLA1 hMB0 hMB2 hMB3
+  have ha : 0 ≤ x 0 0 := he.feasible.1.1 0 0
+  have hb : 0 ≤ x 0 1 := he.feasible.1.1 0 1
+  have hc : 0 ≤ x 1 0 := he.feasible.1.1 1 0
+  have hd : 0 ≤ x 1 1 := he.feasible.1.1 1 1
+  have hc0 := he.feasible.2 0
+  have hc1 := he.feasible.2 1
+  norm_num [economy, Fin.sum_univ_two] at hc0 hc1
+  replace hAe : (1 + r 0 1 0) * x 0 0 + ((p + r 0 1 1) * x 0 1 +
+      ((-r 1 0 0) * x 1 0 + (-r 1 0 1) * x 1 1)) = 4 := by
+    simpa [alicePrices, flatten, dotProduct, Fin.sum_univ_succ] using hAe
+  replace hBe : (-r 0 1 0) * x 0 0 + ((-r 0 1 1) * x 0 1 +
+      ((1 + r 1 0 0) * x 1 0 + (p + r 1 0 1) * x 1 1)) = 4 * p := by
+    simpa [bobPrices, flatten, dotProduct, Fin.sum_univ_succ] using hBe
+  have hval : x 0 0 + x 1 0 + p * (x 0 1 + x 1 1) = 4 + 4 * p := by
+    nlinarith only [hAe, hBe]
+  have hclear0 : x 0 0 + x 1 0 = 4 := by
+    nlinarith only [hval, hc0, mul_nonneg hp.le (sub_nonneg.mpr hc1)]
+  have hclear1 : x 0 1 + x 1 1 = 4 := by
+    nlinarith only [hval, hclear0, hp]
+  have hbudget : (1 - (-r 0 1 0)) * x 0 0 + p * x 0 1 = 4 := by
+    nlinarith only [hAe, hAz2, hAz3, hBz1]
+  have hA0 : 0 < x 0 0 → L * (1 - (-r 0 1 0)) * (x 0 0 + 1) = 1 := by
+    simpa using hLA0.2
+  have hA1 : 0 < x 0 1 → L * p * (x 0 1 + 1) = 1 := by
+    intro hi
+    have hr : r 0 1 1 = 0 := by nlinarith only [hBz1, hi]
+    simpa [hr] using hLA1.2 hi
+  have hB0 : 1 ≤ M * (x 1 0 + 1) := by
+    have hn := mul_nonpos_of_nonneg_of_nonpos
+      (mul_nonneg hM.le (show 0 ≤ x 1 0 + 1 by linarith)) (show r 1 0 0 ≤ 0 by linarith)
+    nlinarith only [hMB2.1, hn]
+  have hB1 : 1 ≤ M * p * (x 1 1 + 1) := by
+    have hn := mul_nonpos_of_nonneg_of_nonpos
+      (mul_nonneg hM.le (show 0 ≤ x 1 1 + 1 by linarith)) (show r 1 0 1 ≤ 0 by linarith)
+    nlinarith only [hMB3.1, hn]
+  have hB0e : 0 < x 1 0 → M * (x 1 0 + 1) = 1 := by
+    intro hi
+    have hr : r 1 0 0 = 0 := by nlinarith only [hAz2, hi]
+    simpa [hr] using hMB2.2 hi
+  have hB1e : 0 < x 1 1 → M * p * (x 1 1 + 1) = 1 := by
+    intro hi
+    have hr : r 1 0 1 = 0 := by nlinarith only [hAz3, hi]
+    simpa [hr] using hMB3.2 hi
+  have hBA : 1 / 2 ≤ M * (-r 0 1 0) * (x 0 0 + 1) := by simpa using hMB0.1
+  have hBAe : 0 < x 0 0 → M * (-r 0 1 0) * (x 0 0 + 1) = 1 / 2 := by
+    simpa using hMB0.2
+  obtain ⟨ha', hb', hc', hd'⟩ := lindahl_kkt_interior ha hb hc hd hclear0 hclear1
+    hs hs1 hL hM hbudget hA0 hA1 hB0 hB1 hBA hB0e hB1e hBAe
+  obtain ⟨hea, heb, hec, hed, hep, hes⟩ := lindahl_interior_unique ha' hclear0 hclear1 hL hM
+    hbudget (hA0 ha') (hA1 hb') (hB0e hc') (hB1e hd') (hBAe ha')
+  refine ⟨?_, hep, by linarith only [hes], by nlinarith only [hBz1, hb'],
+    by nlinarith only [hAz2, hc'], by nlinarith only [hAz3, hd']⟩
+  funext h i
+  fin_cases h <;> fin_cases i <;> simp [splitAllocation, hea, heb, hec, hed]
+
+end Kreps.EfficiencyAndCore.ExternalityExample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Unrestricted-price uniqueness in the literal Lindahl economy
+
+Kreps I, Problem 15.11(c). The first ordinary price is derived to be positive before
+normalizing it. Self-transfers remain irrelevant, as excluded in the book's budgets.
+-/
+
+namespace Kreps.EfficiencyAndCore.ExternalityExample
+
+/-- Every Lindahl equilibrium has a strictly positive first ordinary price because
+both consumers strictly value Alice's consumption of the first good. -/
+theorem lindahl_first_price_positive {p r x}
+    (he : LindahlEquilibrium economy planUtility p Empty.elim r (x, Empty.elim)) : 0 < p 0 := by
+  let y : Fin 2 → Fin 2 → ℝ := ![![x 0 0 + 1, x 0 1], x 1]
+  have hym : (y, Empty.elim) ∈ AdmissiblePlan economy := by
+    refine ⟨?_, fun f => nomatch f⟩
+    intro h i
+    fin_cases h <;> fin_cases i <;> simp [y] <;> linarith [he.feasible.1.1 0 0,
+      he.feasible.1.1 0 1, he.feasible.1.1 1 0, he.feasible.1.1 1 1]
+  have hlog := Real.log_lt_log
+    (show 0 < x 0 0 + 1 by linarith [he.feasible.1.1 0 0])
+    (show x 0 0 + 1 < x 0 0 + 1 + 1 by linarith)
+  have hgainA : planUtility 0 (x, Empty.elim) < planUtility 0 (y, Empty.elim) := by
+    simpa [planUtility, utility, ownUtility, y] using hlog
+  have hgainB : planUtility 1 (x, Empty.elim) < planUtility 1 (y, Empty.elim) := by
+    simp only [planUtility, utility, ownUtility, y, Fin.isValue, Matrix.cons_val_zero,
+      Matrix.cons_val_one, ite_true]
+    linarith only [hlog]
+  have hAchange : lindahlBalance economy p Empty.elim r 0 (y, Empty.elim) =
+      lindahlBalance economy p Empty.elim r 0 (x, Empty.elim) + (p 0 + r 0 1 0) := by
+    simp [lindahlBalance, economy, dotProduct, Fin.sum_univ_two, y]
+    ring
+  have hBchange : lindahlBalance economy p Empty.elim r 1 (y, Empty.elim) =
+      lindahlBalance economy p Empty.elim r 1 (x, Empty.elim) - r 0 1 0 := by
+    simp [lindahlBalance, economy, dotProduct, Fin.sum_univ_two, y]
+    ring
+  have hApos : 0 < p 0 + r 0 1 0 := by
+    by_contra hn
+    have hb : lindahlBalance economy p Empty.elim r 0 (y, Empty.elim) ≤ 0 := by
+      linarith only [hAchange, he.budget 0, le_of_not_gt hn]
+    exact (not_lt_of_ge (he.optimal 0 _ hym hb)) hgainA
+  have hBpos : 0 < -r 0 1 0 := by
+    by_contra hn
+    have hb : lindahlBalance economy p Empty.elim r 1 (y, Empty.elim) ≤ 0 := by
+      linarith only [hBchange, he.budget 1, le_of_not_gt hn]
+    exact (not_lt_of_ge (he.optimal 1 _ hym hb)) hgainB
+  linarith only [hApos, hBpos]
+
+/-- Scaling all ordinary and transfer prices scales each printed budget balance. -/
+theorem lindahl_balance_scale (c : ℝ) (p r) (h : Fin 2) (v : ActivityPlan (Fin 2) Empty 2) :
+    lindahlBalance economy (c • p) Empty.elim (fun h j => c • r h j) h v =
+      c * lindahlBalance economy p Empty.elim r h v := by
+  fin_cases h <;> simp [lindahlBalance, economy, dotProduct, Fin.sum_univ_two] <;> ring
+
+/-- Common positive rescaling of every relevant price preserves full-plan equilibrium. -/
+theorem lindahl_scale {p r x}
+    (he : LindahlEquilibrium economy planUtility p Empty.elim r (x, Empty.elim))
+    {c : ℝ} (hc : 0 < c) :
+    LindahlEquilibrium economy planUtility (c • p) Empty.elim
+      (fun h j => c • r h j) (x, Empty.elim) := by
+  refine ⟨he.feasible, ?_, ?_, fun f => nomatch f⟩
+  · intro h
+    rw [lindahl_balance_scale]
+    exact mul_nonpos_of_nonneg_of_nonpos hc.le (he.budget h)
+  · intro h v hv hb
+    rw [lindahl_balance_scale] at hb
+    exact he.optimal h v hv (by nlinarith only [hb, hc])
+
+/-- **Problem 15.11(c):** global uniqueness up to common positive price scaling and
+the irrelevant self-transfers. No boundary or transfer-sign hypothesis is imposed. -/
+theorem problem_15_11c_unique {p r x}
+    (he : LindahlEquilibrium economy planUtility p Empty.elim r (x, Empty.elim)) :
+    ∃ c : ℝ, 0 < c ∧ p = c • ![1, relativePrice lindahlWeight] ∧
+      x = splitAllocation (plannerA lindahlWeight) (plannerB lindahlWeight) ∧
+      r 0 1 0 = c * subsidy lindahlWeight ∧ r 0 1 1 = 0 ∧ r 1 0 0 = 0 ∧ r 1 0 1 = 0 := by
+  have hp := lindahl_first_price_positive he
+  let r' : Fin 2 → Fin 2 → Fin 2 → ℝ := fun h j i => r h j i / p 0
+  have hnorm : LindahlEquilibrium economy planUtility ![1, p 1 / p 0] Empty.elim
+      r' (x, Empty.elim) := by
+    have hs := lindahl_scale he (inv_pos.mpr hp)
+    have hprice : (p 0)⁻¹ • p = ![1, p 1 / p 0] := by
+      funext i
+      fin_cases i <;> simp [div_eq_mul_inv, mul_comm, hp.ne']
+    have htrans : (fun h j => (p 0)⁻¹ • r h j) = r' := by
+      funext h j i
+      simp [r', div_eq_mul_inv, mul_comm]
+    rwa [hprice, htrans] at hs
+  obtain ⟨hx, hpr, hr0, hr1, hr2, hr3⟩ := normalized_lindahl_unique hnorm
+  change p 1 / p 0 = relativePrice lindahlWeight at hpr
+  change r 0 1 0 / p 0 = subsidy lindahlWeight at hr0
+  change r 0 1 1 / p 0 = 0 at hr1
+  change r 1 0 0 / p 0 = 0 at hr2
+  change r 1 0 1 / p 0 = 0 at hr3
+  refine ⟨p 0, hp, ?_, hx, ?_, ?_, ?_, ?_⟩
+  · funext i
+    fin_cases i
+    · simp
+    · simpa [mul_comm] using (div_eq_iff hp.ne').mp hpr
+  · simpa [mul_comm] using (div_eq_iff hp.ne').mp hr0
+  · exact (div_eq_zero_iff.mp hr1).resolve_right hp.ne'
+  · exact (div_eq_zero_iff.mp hr2).resolve_right hp.ne'
+  · exact (div_eq_zero_iff.mp hr3).resolve_right hp.ne'
 
 end Kreps.EfficiencyAndCore.ExternalityExample
 
@@ -6424,6 +7237,11 @@ set_option linter.style.longLine false
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11c_lindahl
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_planner
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11c_efficient
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_kkt_interior
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_interior_invariants
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_positive_root_unique
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_exact_invariants
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_interior_unique
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.own_increase
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.own_lns
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_prices_positive
@@ -6439,6 +7257,35 @@ set_option linter.style.longLine false
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.ordinary_equilibrium
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11b_equilibria
 #print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11b_inefficient
+#print axioms Kreps.EfficiencyAndCore.weightedLog
+#print axioms Kreps.EfficiencyAndCore.weightedLog_line_derivative
+#print axioms Kreps.EfficiencyAndCore.weightedLog_increase
+#print axioms Kreps.EfficiencyAndCore.weightedLog_budget_eq
+#print axioms Kreps.EfficiencyAndCore.weightedLog_exchange_inequality
+#print axioms Kreps.EfficiencyAndCore.weightedLog_budget_kkt
+#print axioms Kreps.EfficiencyAndCore.weightedLog_monotone
+#print axioms Kreps.EfficiencyAndCore.weightedLog_price_signs
+#print axioms Kreps.EfficiencyAndCore.weightedLog_ignored_expenditure
+#print axioms Kreps.EfficiencyAndCore.weightedLog_mixed_budget_kkt
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.flatten
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.unflatten
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.aliceWeights
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.bobWeights
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.alicePrices
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.bobPrices
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.unflatten_flatten
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.flatten_unflatten
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.alice_weightedLog
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.bob_weightedLog
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.alice_general_balance
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.bob_general_balance
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.unflatten_admissible
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_log_optimization
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.normalized_lindahl_unique
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_first_price_positive
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_balance_scale
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.lindahl_scale
+#print axioms Kreps.EfficiencyAndCore.ExternalityExample.problem_15_11c_unique
 #print axioms Kreps.EfficiencyAndCore.aliceUtility
 #print axioms Kreps.EfficiencyAndCore.bobCubic
 #print axioms Kreps.EfficiencyAndCore.bobUtility

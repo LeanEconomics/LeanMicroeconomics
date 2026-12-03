@@ -9,7 +9,7 @@ existence under boundary divergence (14.12) are proved. Unbounded-economy existe
 (14.10), Mas-Colell's realization theorem (14.13), and several examples and exercises remain
 open. The complete [source map](docs/source-map.md) separates these obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
-unnormalized-price issue in Proposition 14.14.
+zero-price and zero-wealth issues in Proposition 14.14, together with the proved corrections.
 
 ## Library map
 
@@ -22,6 +22,7 @@ unnormalized-price issue in Proposition 14.14.
 | `InteriorExcessDemand` | Proves correspondence-valued interior existence from Walras' law, a uniform lower bound, and Euclidean boundary divergence. |
 | `InteriorExcessDemandExamples` | Proves the function specialization and ratio-function witnesses with a prescribed unique interior equilibrium. |
 | `BrouwerPriceUpdate` | Proves the literal maximum-and-normalization price construction and Brouwer argument in Problem 14.8. |
+| `BoundaryPriceMap` | Proves the literal interior/boundary correspondence, upper semicontinuity, and Kakutani argument in Problem 14.9. |
 | `BoundedBudgetContinuity` | Proves closed budget graphs and companion sequences from strict feasibility, including binding budgets. |
 | `BoundedEconomy` | Proves profit attainment, continuous maximized-profit wealth, and strict budget feasibility for the bounded game. |
 | `BoundedEquilibriumExistence` | Proves bounded-economy equilibrium existence from economic primitives through the constructed generalized game. |
@@ -29,6 +30,8 @@ unnormalized-price issue in Proposition 14.14.
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
+| `NormalizedCounterexample` | Proves that normalized nonzero prices also fail to preserve equilibrium when limiting wealth vanishes. |
+| `EquilibriumContinuity` | Proves equilibrium limits under strict budget feasibility, with positive-wealth and positive-endowment specializations. |
 | `Appendix8` | Proves interval fixed points, Brouwer, Kakutani, homeomorphic transport, Banach, Tarski, and Zhou. |
 | `Nadler` | Proves the compact-valued contraction theorem on arbitrary complete metric spaces. |
 | `FixedPoint/BrouwerRetraction` | Proves the analytic obstruction to retracting a ball onto its sphere. |
@@ -65,6 +68,13 @@ a common bound on their demands, and passes to an interior limit. Its divergence
 condition uses explicit Euclidean length. The ratio-function examples verify every
 hypothesis in arbitrary positive dimension; they do not claim economic realization.
 
+For Proposition 14.14, normalization alone does not repair the printed claim on its
+nonnegative-endowment domain. The corrected theorem derives equilibrium limits from
+closed consumption and production sets, continuous utility, convex consumption sets,
+and a strictly affordable bundle for each consumer at the limit. Positive wealth
+suffices on the orthant. A further wrapper derives positive wealth from strictly
+positive endowments, feasible zero production and nonzero nonnegative limiting prices.
+
 The local fixed-point foundation is attributed in [THIRD_PARTY.md](THIRD_PARTY.md).
 There is no dependency on another chapter or on the external LeanEconomics package.
 The external proofs have the same Lean and Mathlib pins as this project.
@@ -80,7 +90,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 21 modules, and transitive-axiom audits of all 215 declarations (144 theorems).
+of all 24 modules, and transitive-axiom audits of all 245 declarations (168 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

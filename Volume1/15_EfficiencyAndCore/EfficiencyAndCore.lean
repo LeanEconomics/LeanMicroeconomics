@@ -36,12 +36,17 @@ import EfficiencyAndCore.LogPlanner
 import EfficiencyAndCore.UtilitySeparation
 import EfficiencyAndCore.ExternalityFrontier
 import EfficiencyAndCore.ExternalityLindahl
+import EfficiencyAndCore.ExternalityBoundary
 import EfficiencyAndCore.ExternalityOrdinary
+import EfficiencyAndCore.LogBudgetKKT
+import EfficiencyAndCore.ExternalityBudgets
+import EfficiencyAndCore.ExternalityUniqueness
+import EfficiencyAndCore.ExternalityGlobal
 import EfficiencyAndCore.SatiationExample
 import EfficiencyAndCore.WelfareExercises
 
 /-!
 # General equilibrium, efficiency and the core
 
-An audited partial development of Kreps I Chapter 15. See `docs/source-map.md` for scope.
+A source-reviewed development of Kreps I Chapter 15. See `docs/source-map.md` for exact scope.
 -/

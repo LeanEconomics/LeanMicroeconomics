@@ -31,11 +31,17 @@ the standard function-space supremum norm on `Fin k → ℝ` is not interchangea
 
 ## Endowment income and price monotonicity
 
-The unnumbered paragraph following Proposition 13.4, p. 315, includes a price-monotonicity
-claim for indirect utility after introducing income as the value of endowments. Fixed-money
-income monotonicity does not automatically transfer to this setting. This requires a direct
-page-image review and either a faithful theorem with the proper fixed arguments or an explicit
-counterexample. The checkpoint makes no price-monotonicity claim for endowment income.
+A rendered-page check confirms that the unnumbered paragraph following Proposition 13.4,
+p. 315, claims that indirect utility is nonincreasing in prices, after income has been defined
+as the value of a fixed endowment. This claim is false.
+
+`EndowmentPriceCounterexample.lean` uses continuous locally insatiable utility `u(x)=x₁`
+and endowment `(0,1)`. At prices `(1,1)`, `(1,0)` is optimal and value is 1. Raising only
+the second price to obtain `(1,2)` makes `(2,0)` optimal and value 2. The endowment
+becomes more valuable; both optimizer statements, exact values, price ordering and the
+failure of antitonicity are proved. The fixed-money-income price-monotonicity result
+from Chapter 3 remains unaffected. The paragraph's other comparative-statics claims
+are separately outstanding and are not represented as checked by this counterexample.
 
 ## Extended-real profit
 

@@ -31,3 +31,9 @@ MWG source. New Kreps wrappers, scalar and certificate radius proofs, the Euclid
 nonattainment counterexample, exact replication grids, and utility witnesses
 are distinguished from these copies in the source map. The MWG book is Mas-Colell, Whinston
 and Green, *Microeconomic Theory*, Oxford University Press (1995).
+
+Chapter 3's `ConsumerDemand/HomotheticDemand.lean` is additionally copied at commit
+`1ebcd70`, with only import/namespace substitutions and attribution. It provides the
+preference-based scaling of the full demand correspondence used in Antonelli's theorem.
+The source and substitutions are recorded in `docs/new-copy-mappings.json` for the
+joint consistency audit.

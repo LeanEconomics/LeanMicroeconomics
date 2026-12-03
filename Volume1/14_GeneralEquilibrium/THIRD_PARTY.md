@@ -46,3 +46,8 @@ Kreps Chapter 3, generalized here to arbitrary real prices and consumption sets.
 `Economy`, its utility-based equilibrium notion and the generalized-game proof are
 chapter-local definitions/proofs. Cross-chapter semantic bridges are coordinated at
 the repository root, preserving independent Lake packages.
+
+`EquilibriumContinuity.budgetSequence_companion` adapts this chapter's own
+`BoundedBudgetContinuity.linearBudget_companion` to independently varying price and
+wealth sequences. This is a local generalization, with no additional external source
+or Lake dependency.

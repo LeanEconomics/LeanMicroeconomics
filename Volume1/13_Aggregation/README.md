@@ -7,6 +7,12 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Source | Checked result | Module |
 | --- | --- | --- |
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
+| Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `Antonelli` |
+| Proposition 13.4(a–e), p. 315 | Proved: the endowment consumer problem has optimizing solutions, the stated convexity/uniqueness and continuity properties, price homogeneity and Walras' law, including zero endowments. | `EndowmentDemand` |
+| Definition 13.5; Proposition 13.6; Problem 13.5, pp. 315–316, 328 | Proved: individual and aggregate excess demand have the required existence, convexity, sequential continuity, local boundedness, homogeneity and Walras properties. | `ExcessDemand`, `CorrespondenceAggregation` |
+| Corollary 13.7, p. 316 | Proved: strictly convex preferences yield continuous individual and aggregate excess-demand functions, homogeneous in prices and satisfying Walras' law. | `ExcessDemandFunction` |
+| Revealed preference, p. 317 | Proved: individual net trades cannot be mutually strictly affordable at two observed prices. | `ExcessDemand` |
+| Endowment-value price monotonicity, p. 315 | Corrected: a continuous locally insatiable utility and fixed endowment have indirect values 1 and 2 at componentwise increasing prices. | `EndowmentPriceCounterexample` |
 | Example p. 313; Problem 13.3, p. 327 | Proved: the literal individual choices maximize explicit continuous concave locally nonsatiated utilities; their aggregates have no locally nonsatiated representative utility. | `FixedShareExample` |
 | Proposition 13.10(a,b), p. 320 | Proved: convex hull commutes with finite sums, and only dimension-many summands need convexification. | `Convexification` |
 | Definition 13.9, p. 320 | Corrected and proved: scalar radius is an extended nonnegative infimum; bounded sets have finite radius, convex sets have zero radius, and finite sets attain it. A Euclidean counterexample disproves unconditional attainment. | `InnerRadius`, `RadiusNonattainment` |
@@ -37,6 +43,11 @@ are formalized; see [corrections](docs/corrections.md). The proofs never assume 
 | Module or directory | Purpose |
 | --- | --- |
 | `FirmAggregation` | Chapter-numbered profit, supply and attainment statements. |
+| `Antonelli` | Full correspondence aggregation from convex homothetic preferences, including zero incomes. |
+| `EndowmentDemand` | The explicit endowment-to-income bridge and all parts of Proposition 13.4. |
+| `CorrespondenceAggregation` | Product and continuous-image topology, with the necessary local compact bounds. |
+| `ExcessDemand`, `ExcessDemandFunction` | Net-trade definitions, aggregate correspondence properties and continuous unique selections. |
+| `EndowmentPriceCounterexample` | Checked correction to price monotonicity at fixed endowment. |
 | `FixedShareExample` | All four literal observations, spending identities, explicit utility witnesses and aggregate impossibility. |
 | `Convexification` | Minkowski sums, Shapley–Folkman, radius certificates and heterogeneous per-capita bounds. |
 | `InnerRadius` | Scalar inner radius, finite-set attainment, scalar Shapley–Folkman bounds, exact scaling and sequence bounds. |
