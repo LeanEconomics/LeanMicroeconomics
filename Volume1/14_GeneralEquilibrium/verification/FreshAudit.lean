@@ -3955,6 +3955,558 @@ theorem excessDemand_zero_set_closed {k : ℕ} {S : Set (Fin k → ℝ)}
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Existence with bounded aggregate resources
+
+Kreps I, Proposition 14.10, pp. 345–346. Closedness of consumption sets is explicit:
+it is needed for compactness of the bounded auxiliary economy and is absent from
+the literal printed statement. The corrected theorem truncates consumers and firms,
+uses Proposition 14.9, and extends optimality using semi-strict preferences.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+open scoped BigOperators
+
+/-- The strict-improvement clause of semi-strict quasi-concavity, in ambient coordinates.
+Together with `QuasiconcaveOn`, this is the Chapter 2 definition after restricting to the domain. -/
+def SemiStrictImprovement {k : ℕ} (X : Set (Fin k → ℝ)) (u : (Fin k → ℝ) → ℝ) : Prop :=
+  ∀ x ∈ X, ∀ y ∈ X, u x < u y → ∀ t : ℝ, 0 < t → t < 1 →
+    u x < u ((1 - t) • x + t • y)
+
+/-- Mixtures with sufficiently small positive weight remain inside a ball around the origin. -/
+theorem exists_small_mixture {k : ℕ} (x y : Fin k → ℝ) {R : ℝ} (hx : ‖x‖ < R) :
+    ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ‖(1 - t) • x + t • y‖ < R := by
+  let t : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
+  have ht : Tendsto t atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  have hm : Tendsto (fun n => (1 - t n) • x + t n • y) atTop (𝓝 x) := by
+    have h1 : Tendsto (fun n => (1 : ℝ) - t n) atTop (𝓝 1) := by
+      simpa only [sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub ht
+    simpa only [one_smul, zero_smul, add_zero] using
+      (h1.smul (tendsto_const_nhds (x := x))).add (ht.smul (tendsto_const_nhds (x := y)))
+  have hn := ((continuous_norm.tendsto x).comp hm).eventually (gt_mem_nhds hx)
+  have hsmall := ht.eventually (gt_mem_nhds zero_lt_one)
+  obtain ⟨n, hn, hsmall⟩ := (hn.and hsmall).exists
+  exact ⟨t n, by dsimp [t]; positivity, hsmall, hn⟩
+
+/-- A maximizer strictly inside the artificial bound is a global maximizer under
+semi-strict preferences. This is the nonbinding-truncation step of Proposition 14.10. -/
+theorem maximizer_untruncate {k : ℕ} {X : Set (Fin k → ℝ)} {u : (Fin k → ℝ) → ℝ}
+    (hX : Convex ℝ X) (hu : SemiStrictImprovement X u) {x : Fin k → ℝ} {R : ℝ}
+    (hx : x ∈ X) (hxR : ‖x‖ < R)
+    (hmax : ∀ y ∈ X, ‖y‖ ≤ R → u y ≤ u x) : ∀ y ∈ X, u y ≤ u x := by
+  intro y hy
+  by_contra hn
+  have hbetter := lt_of_not_ge hn
+  obtain ⟨t, ht0, ht1, hmix⟩ := exists_small_mixture x y hxR
+  have hmem := hX hx hy (sub_nonneg.mpr ht1.le) ht0.le (by ring)
+  exact not_lt_of_ge (hmax _ hmem hmix.le) (hu x hx y hy hbetter t ht0 ht1)
+
+/-- Linear profit has the strict-improvement property on every production set. -/
+theorem linearPayoff_semistrict {k : ℕ} (X : Set (Fin k → ℝ)) (p : Fin k → ℝ) :
+    SemiStrictImprovement X (fun z => p ⬝ᵥ z) := by
+  intro x _ y _ hxy t ht _
+  change p ⬝ᵥ x < p ⬝ᵥ ((1 - t) • x + t • y)
+  rw [dotProduct_add, dotProduct_smul, dotProduct_smul]
+  change p ⬝ᵥ x < (1 - t) * (p ⬝ᵥ x) + t * (p ⬝ᵥ y)
+  nlinarith [mul_pos ht (sub_pos.mpr hxy)]
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Primitive assumptions of Proposition 14.10, with the necessary closed-consumption
+qualification. The resource bound is the source's bound on each feasible production plan. -/
+structure ResourceBoundedEconomyHyp (E : Economy H F k) : Prop where
+  /-- Closedness makes the truncated consumption spaces compact. -/
+  consumption_closed : ∀ h, IsClosed (E.consumption h)
+  /-- Consumption spaces are convex. -/
+  consumption_convex : ∀ h, Convex ℝ (E.consumption h)
+  /-- Only nonnegative commodity bundles are consumed. -/
+  consumption_nonneg : ∀ h, E.consumption h ⊆ Set.Ici 0
+  /-- Endowments are interior. -/
+  endowment_interior : ∀ h, E.endowment h ∈ interior (E.consumption h)
+  /-- Preferences have continuous utility representations. -/
+  utility_continuous : ∀ h, ContinuousOn (E.utility h) (E.consumption h)
+  /-- The weak part of semi-strictly convex preferences. -/
+  utility_quasiconcave : ∀ h, QuasiconcaveOn ℝ (E.consumption h) (E.utility h)
+  /-- The strict-improvement part of semi-strictly convex preferences. -/
+  utility_semistrict : ∀ h, SemiStrictImprovement (E.consumption h) (E.utility h)
+  /-- Technologies retain the standing closedness assumption. -/
+  production_closed : ∀ f, IsClosed (E.production f)
+  /-- Technologies are convex. -/
+  production_convex : ∀ f, Convex ℝ (E.production f)
+  /-- Zero production is feasible. -/
+  production_zero : ∀ f, (0 : Fin k → ℝ) ∈ E.production f
+  /-- Source condition (c), using explicit Euclidean length. -/
+  resource_bound : ∃ B : ℝ, ∀ z : F → Fin k → ℝ,
+    (∀ f, z f ∈ E.production f) → (∀ i, 0 ≤ (∑ h, E.endowment h i) + ∑ f, z f i) →
+    ∀ f, euclideanBundleNorm (z f) ≤ B
+
+/-- The coordinate norm is bounded by the Euclidean norm used in the resource hypothesis. -/
+theorem coordinateNorm_le_euclideanBundleNorm {k : ℕ} (x : Fin k → ℝ) :
+    ‖x‖ ≤ euclideanBundleNorm x := by
+  have hnon : 0 ≤ euclideanBundleNorm x := norm_nonneg _
+  exact (pi_norm_le_iff_of_nonneg hnon).mpr fun i => coordinate_abs_le_euclideanBundleNorm x i
+
+/-- A nonnegative household bundle is bounded in norm by the aggregate resource vector
+whenever the aggregate of household bundles is componentwise below that vector. -/
+theorem household_norm_le_resources (x : H → Fin k → ℝ) (r : Fin k → ℝ)
+    (hx : ∀ h i, 0 ≤ x h i) (hclear : ∀ i, ∑ h, x h i ≤ r i) (h : H) :
+    ‖x h‖ ≤ ‖r‖ := by
+  apply (pi_norm_le_iff_of_nonneg (norm_nonneg r)).mpr
+  intro i
+  have hi := Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) => hx j i)
+    (Finset.mem_univ h)
+  rw [Real.norm_of_nonneg (hx h i)]
+  exact (hi.trans (hclear i)).trans ((le_abs_self _).trans (norm_le_pi_norm r i))
+
+/-- Truncate the original consumption and production sets by a common closed ball.
+Endowments, utilities and ownership are unchanged. -/
+noncomputable def truncatedEconomy (E : Economy H F k) (R : ℝ) (hR : 0 ≤ R)
+    (he : ∀ h, ‖E.endowment h‖ ≤ R) (hz : ∀ f, (0 : Fin k → ℝ) ∈ E.production f) :
+    Economy H F k where
+  consumption := fun h => E.consumption h ∩ Metric.closedBall 0 R
+  utility := E.utility
+  endowment := E.endowment
+  endowment_mem := fun h => ⟨E.endowment_mem h, mem_closedBall_zero_iff.mpr (he h)⟩
+  production := fun f => E.production f ∩ Metric.closedBall 0 R
+  production_nonempty := fun f => ⟨0, hz f, Metric.mem_closedBall_self hR⟩
+  share := E.share
+  share_nonneg := E.share_nonneg
+  share_sum := E.share_sum
+
+/-- The closed truncated economy satisfies every primitive hypothesis of Proposition 14.9. -/
+theorem truncatedEconomy_bounded {E : Economy H F k} (hE : ResourceBoundedEconomyHyp E)
+    {R : ℝ} (hR : 0 < R) (he : ∀ h, ‖E.endowment h‖ < R) :
+    BoundedEconomyHyp (truncatedEconomy E R hR.le (fun h => (he h).le) hE.production_zero) := by
+  constructor
+  · intro h
+    exact (isCompact_closedBall (0 : Fin k → ℝ) R).of_isClosed_subset
+      ((hE.consumption_closed h).inter Metric.isClosed_closedBall) Set.inter_subset_right
+  · intro h
+    exact (hE.consumption_convex h).inter (convex_closedBall _ _)
+  · intro h
+    apply mem_interior_iff_mem_nhds.mpr
+    exact Filter.inter_mem (mem_interior_iff_mem_nhds.mp (hE.endowment_interior h))
+      (Metric.closedBall_mem_nhds_of_mem (mem_ball_zero_iff.mpr (he h)))
+  · intro h
+    exact (hE.utility_continuous h).mono Set.inter_subset_left
+  · intro h
+    rw [quasiconcaveOn_iff_min_le]
+    have hqc := quasiconcaveOn_iff_min_le.mp (hE.utility_quasiconcave h)
+    refine ⟨(hE.consumption_convex h).inter (convex_closedBall _ _), ?_⟩
+    intro x hx y hy a b ha hb hab
+    exact hqc.2 hx.1 hy.1 ha hb hab
+  · intro f
+    exact (isCompact_closedBall (0 : Fin k → ℝ) R).of_isClosed_subset
+      ((hE.production_closed f).inter Metric.isClosed_closedBall) Set.inter_subset_right
+  · intro f
+    exact (hE.production_convex f).inter (convex_closedBall _ _)
+  · intro f
+    exact ⟨hE.production_zero f, Metric.mem_closedBall_self hR.le⟩
+
+/-- Corrected Proposition 14.10: bounded aggregate resources give equilibrium from
+economic primitives when the consumption sets are closed. The resource bound is used
+to prove that every artificial truncation is slack at the bounded-economy equilibrium. -/
+theorem proposition_14_10_closed_consumption {E : Economy H F k}
+    (hE : ResourceBoundedEconomyHyp E) (hk : 0 < k) :
+    ∃ p ∈ priceSimplex k, ∃ x z, WalrasianEquilibrium E p x z := by
+  obtain ⟨B₀, hB₀⟩ := hE.resource_bound
+  let B : ℝ := max B₀ 0
+  let A : ℝ := ‖∑ h, E.endowment h‖
+  let R : ℝ := A + (Fintype.card F + 1) * B + 1
+  have hB : 0 ≤ B := le_max_right _ _
+  have hA : 0 ≤ A := norm_nonneg _
+  have hF : (0 : ℝ) ≤ Fintype.card F := Nat.cast_nonneg _
+  have hR : 0 < R := by dsimp [R]; positivity
+  have hAR : A < R := by
+    have hprod := mul_nonneg (show (0 : ℝ) ≤ Fintype.card F + 1 by positivity) hB
+    dsimp [R]
+    linarith
+  have hBR : B < R := by
+    have hFB := mul_nonneg hF hB
+    dsimp [R]
+    nlinarith
+  have htotalR : A + Fintype.card F * B < R := by dsimp [R]; linarith
+  have hend : ∀ h i, 0 ≤ E.endowment h i :=
+    fun h => hE.consumption_nonneg h (E.endowment_mem h)
+  have heA : ∀ h, ‖E.endowment h‖ ≤ A := fun h =>
+    household_norm_le_resources E.endowment (∑ h, E.endowment h) hend
+      (fun i => by simp only [Finset.sum_apply, le_refl]) h
+  have heR : ∀ h, ‖E.endowment h‖ < R := fun h => (heA h).trans_lt hAR
+  let E' := truncatedEconomy E R hR.le (fun h => (heR h).le) hE.production_zero
+  have hE' : BoundedEconomyHyp E' := truncatedEconomy_bounded hE hR heR
+  obtain ⟨p, hp, x, z, hW⟩ := proposition_14_9 hE' hk
+  have hxm : ∀ h, x h ∈ E.consumption h := fun h => (hW.consumption_mem h).1
+  have hzm : ∀ f, z f ∈ E.production f := fun f => (hW.production_mem f).1
+  have hxnonneg : ∀ h i, 0 ≤ x h i := fun h => hE.consumption_nonneg h (hxm h)
+  have hresource_nonneg : ∀ i, 0 ≤ (∑ h, E.endowment h i) + ∑ f, z f i := by
+    intro i
+    exact (Finset.sum_nonneg fun h (_ : h ∈ Finset.univ) => hxnonneg h i).trans (hW.clearing i)
+  have hzB : ∀ f, ‖z f‖ ≤ B := fun f =>
+    (coordinateNorm_le_euclideanBundleNorm (z f)).trans
+      ((hB₀ z hzm hresource_nonneg f).trans (le_max_left _ _))
+  have hresource : ‖(∑ h, E.endowment h) + ∑ f, z f‖ ≤ A + Fintype.card F * B := by
+    calc ‖(∑ h, E.endowment h) + ∑ f, z f‖ ≤ A + ‖∑ f, z f‖ := norm_add_le _ _
+      _ ≤ A + ∑ f, ‖z f‖ := add_le_add le_rfl (norm_sum_le _ _)
+      _ ≤ A + Fintype.card F * B := by
+        apply add_le_add le_rfl
+        simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using
+          Finset.sum_le_sum (fun f (_ : f ∈ Finset.univ) => hzB f)
+  have hxR : ∀ h, ‖x h‖ < R := by
+    intro h
+    apply (household_norm_le_resources x ((∑ h, E.endowment h) + ∑ f, z f)
+      hxnonneg (fun i => ?_) h).trans_lt (hresource.trans_lt htotalR)
+    simpa only [Pi.add_apply, Finset.sum_apply, E', truncatedEconomy] using hW.clearing i
+  refine ⟨p, hp, x, z, hxm, hW.budget, ?_, hzm, ?_, hW.clearing⟩
+  · intro h y hy hb
+    let C := linearBudget (E.consumption h) (fun _ => wealth E p z h) p
+    have hCv : Convex ℝ C := linearBudget_convex (hE.consumption_convex h) _ _
+    have hCs : SemiStrictImprovement C (E.utility h) :=
+      fun a ha b hb hab t ht0 ht1 => hE.utility_semistrict h a ha.1 b hb.1 hab t ht0 ht1
+    have hmax : ∀ a ∈ C, ‖a‖ ≤ R → E.utility h a ≤ E.utility h (x h) := by
+      intro a ha haR
+      exact hW.consumer_optimal h a ⟨ha.1, mem_closedBall_zero_iff.mpr haR⟩ ha.2
+    exact maximizer_untruncate hCv hCs ⟨hxm h, hW.budget h⟩ (hxR h) hmax y ⟨hy, hb⟩
+  · intro f y hy
+    exact maximizer_untruncate (hE.production_convex f) (linearPayoff_semistrict _ p)
+      (hzm f) ((hzB f).trans_lt hBR)
+      (fun a ha haR => hW.firm_optimal f a ⟨ha, mem_closedBall_zero_iff.mpr haR⟩) y hy
+
+/-- Pure exchange automatically satisfies the production-resource condition. -/
+theorem pureExchange_resource_bound (E : Economy H Empty k) :
+    ∃ B : ℝ, ∀ z : Empty → Fin k → ℝ, (∀ f, z f ∈ E.production f) →
+      (∀ i, 0 ≤ (∑ h, E.endowment h i) + ∑ f, z f i) →
+      ∀ f, euclideanBundleNorm (z f) ≤ B :=
+  ⟨0, fun _ _ _ f => nomatch f⟩
+
+/-- The source's pure-exchange specialization, with closed consumption spaces explicit. -/
+theorem proposition_14_10_pure_exchange (E : Economy H Empty k) (hk : 0 < k)
+    (hXc : ∀ h, IsClosed (E.consumption h)) (hXv : ∀ h, Convex ℝ (E.consumption h))
+    (hXn : ∀ h, E.consumption h ⊆ Set.Ici 0)
+    (hei : ∀ h, E.endowment h ∈ interior (E.consumption h))
+    (huc : ∀ h, ContinuousOn (E.utility h) (E.consumption h))
+    (huq : ∀ h, QuasiconcaveOn ℝ (E.consumption h) (E.utility h))
+    (hus : ∀ h, SemiStrictImprovement (E.consumption h) (E.utility h)) :
+    ∃ p ∈ priceSimplex k, ∃ x z, WalrasianEquilibrium E p x z :=
+  proposition_14_10_closed_consumption
+    ⟨hXc, hXv, hXn, hei, huc, huq, hus, (fun f => nomatch f),
+      (fun f => nomatch f), (fun f => nomatch f), pureExchange_resource_bound E⟩ hk
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The closed-consumption qualification in Proposition 14.10
+
+Kreps I, pp. 345–346. Two consumers on the strict positive orthant value different goods
+and each own `(1,1)`. These convex open consumption sets satisfy the literal assumptions,
+but there is no equilibrium. A one-good closed-orthant economy supplies an explicit witness
+to the corrected primitive theorem. The resource-condition examples use the same coordinates.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open Filter Topology
+
+/-- Commodity bundles with every coordinate strictly positive. -/
+def strictPositiveBundles (k : ℕ) : Set (Fin k → ℝ) := {x | ∀ i, 0 < x i}
+
+/-- The strict orthant is open. -/
+theorem strictPositiveBundles_open (k : ℕ) : IsOpen (strictPositiveBundles k) := by
+  have heq : strictPositiveBundles k = ⋂ i, {x : Fin k → ℝ | 0 < x i} := by
+    ext x
+    simp [strictPositiveBundles]
+  rw [heq]
+  exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
+
+/-- The strict orthant is convex despite not being closed. -/
+theorem strictPositiveBundles_convex (k : ℕ) : Convex ℝ (strictPositiveBundles k) := by
+  intro x hx y hy a b ha hb hab i
+  change 0 < a * x i + b * y i
+  rcases lt_or_eq_of_le ha with ha | hzero
+  · exact add_pos_of_pos_of_nonneg (mul_pos ha (hx i)) (mul_nonneg hb (hy i).le)
+  · have hb1 : b = 1 := by linarith
+    simp only [← hzero, hb1, zero_mul, one_mul, zero_add]
+    exact hy i
+
+/-- Two consumers each value their own indexed good and must consume both goods positively. -/
+def strictExchangeEconomy : Economy (Fin 2) Empty 2 where
+  consumption := fun _ => strictPositiveBundles 2
+  utility := fun h x => x h
+  endowment := fun _ _ => 1
+  endowment_mem := fun _ _ => zero_lt_one
+  production := fun f => nomatch f
+  production_nonempty := fun f => nomatch f
+  share := fun _ f => nomatch f
+  share_nonneg := fun _ f => nomatch f
+  share_sum := fun f => nomatch f
+
+/-- Each consumer's preferred good is strictly desirable on the actual open domain. -/
+theorem strictExchange_desirable (h : Fin 2) :
+    StrictlyDesirableGood (strictExchangeEconomy.consumption h)
+      (strictExchangeEconomy.utility h) h := by
+  intro x hx t ht
+  constructor
+  · intro j
+    change 0 < x j + t * (Pi.single h (1 : ℝ) : Fin 2 → ℝ) j
+    exact add_pos_of_pos_of_nonneg (hx j)
+      (mul_nonneg ht.le (by by_cases hj : j = h <;> simp [hj]))
+  · change x h < x h + t * (Pi.single h (1 : ℝ) : Fin 2 → ℝ) h
+    simpa using ht
+
+/-- Every literal primitive assumption of 14.10 holds in the open-domain example.
+Closedness of consumption sets, needed by the proof but not printed, is deliberately absent. -/
+theorem strictExchange_literal_assumptions :
+    (∀ h, Convex ℝ (strictExchangeEconomy.consumption h) ∧
+      strictExchangeEconomy.consumption h ⊆ Set.Ici 0 ∧
+      strictExchangeEconomy.endowment h ∈ interior (strictExchangeEconomy.consumption h) ∧
+      ContinuousOn (strictExchangeEconomy.utility h) (strictExchangeEconomy.consumption h) ∧
+      QuasiconcaveOn ℝ (strictExchangeEconomy.consumption h) (strictExchangeEconomy.utility h) ∧
+      SemiStrictImprovement (strictExchangeEconomy.consumption h)
+        (strictExchangeEconomy.utility h)) ∧
+    (∀ f, IsClosed (strictExchangeEconomy.production f) ∧
+      Convex ℝ (strictExchangeEconomy.production f) ∧ 0 ∈ strictExchangeEconomy.production f) ∧
+    (∃ B : ℝ, ∀ z : Empty → Fin 2 → ℝ,
+      (∀ f, z f ∈ strictExchangeEconomy.production f) →
+      (∀ i, 0 ≤ (∑ h, strictExchangeEconomy.endowment h i) + ∑ f, z f i) →
+      ∀ f, euclideanBundleNorm (z f) ≤ B) := by
+  refine ⟨?_, (fun f => nomatch f), pureExchange_resource_bound strictExchangeEconomy⟩
+  intro h
+  refine ⟨strictPositiveBundles_convex 2, (fun x hx i => (hx i).le), ?_,
+    (continuous_apply h).continuousOn, ?_, ?_⟩
+  · change (fun _ : Fin 2 => (1 : ℝ)) ∈ interior (strictPositiveBundles 2)
+    rw [(strictPositiveBundles_open 2).interior_eq]
+    exact strictExchangeEconomy.endowment_mem h
+  · change QuasiconcaveOn ℝ (strictPositiveBundles 2) (fun x => x h)
+    simpa only [single_dotProduct, one_mul] using
+      dotProduct_quasiconcave (strictPositiveBundles_convex 2)
+        (Pi.single h (1 : ℝ) : Fin 2 → ℝ)
+  · change SemiStrictImprovement (strictPositiveBundles 2) (fun x => x h)
+    simpa only [single_dotProduct, one_mul] using
+      linearPayoff_semistrict (strictPositiveBundles 2) (Pi.single h (1 : ℝ) : Fin 2 → ℝ)
+
+/-- The literal Proposition 14.10 is false without closed consumption sets: every
+strictly positive bundle admits an affordable strict improvement for one of these consumers. -/
+theorem proposition_14_10_open_consumption_counterexample :
+    ¬ ∃ p x z, WalrasianEquilibrium strictExchangeEconomy p x z := by
+  rintro ⟨p, x, z, hW⟩
+  have hp : ∀ i, 0 < p i := fun i => proposition_14_5_part1 hW (strictExchange_desirable i)
+  let c := x 0
+  have hc : ∀ i, 0 < c i := hW.consumption_mem 0
+  let d : ℝ := p 1 * c 1 / (2 * p 0)
+  have hd : 0 < d := div_pos (mul_pos (hp 1) (hc 1)) (mul_pos (by norm_num) (hp 0))
+  let y : Fin 2 → ℝ := ![c 0 + d, c 1 / 2]
+  have hy : y ∈ strictExchangeEconomy.consumption 0 := by
+    intro i
+    fin_cases i
+    · change 0 < c 0 + d
+      exact add_pos (hc 0) hd
+    · change 0 < c 1 / 2
+      exact div_pos (hc 1) (by norm_num)
+  have hcost : p ⬝ᵥ y = p ⬝ᵥ c := by
+    simp only [dotProduct, Fin.sum_univ_two, y, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    dsimp [d]
+    field_simp [(hp 0).ne']
+    ring
+  have hbudget : p ⬝ᵥ y ≤ wealth strictExchangeEconomy p z 0 := by
+    rw [hcost]
+    exact hW.budget 0
+  have hopt := hW.consumer_optimal 0 y hy hbudget
+  change c 0 + d ≤ c 0 at hopt
+  linarith
+
+/-- The one-good closed-orthant economy satisfies every corrected primitive hypothesis. -/
+theorem oneGood_resourceBoundedHyp : ResourceBoundedEconomyHyp (oneGoodEconomy 1 zero_le_one) := by
+  constructor
+  · intro h; exact isClosed_Ici
+  · intro h; exact convex_Ici 0
+  · intro h; exact Set.Subset.rfl
+  · intro h
+    apply mem_interior_iff_mem_nhds.mpr
+    have hpos : (fun _ : Fin 1 => (1 : ℝ)) ∈ strictPositiveBundles 1 := fun _ => zero_lt_one
+    exact Filter.mem_of_superset ((strictPositiveBundles_open 1).mem_nhds hpos)
+      (fun x hx i => (hx i).le)
+  · intro h; exact (continuous_apply 0).continuousOn
+  · intro h
+    change QuasiconcaveOn ℝ (Set.Ici (0 : Fin 1 → ℝ)) (fun x => x 0)
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul] using
+      dotProduct_quasiconcave (convex_Ici (0 : Fin 1 → ℝ)) (fun _ => 1)
+  · intro h
+    change SemiStrictImprovement (Set.Ici (0 : Fin 1 → ℝ)) (fun x => x 0)
+    simpa only [dotProduct, Fin.sum_univ_one, one_mul] using
+      linearPayoff_semistrict (Set.Ici (0 : Fin 1 → ℝ)) (fun _ => 1)
+  · intro f; exact nomatch f
+  · intro f; exact nomatch f
+  · intro f; exact nomatch f
+  · exact pureExchange_resource_bound _
+
+/-- Applying the corrected theorem to its explicit primitive witness produces equilibrium. -/
+theorem oneGood_resourceBounded_equilibrium :
+    ∃ p ∈ priceSimplex 1, ∃ x z, WalrasianEquilibrium (oneGoodEconomy 1 zero_le_one) p x z :=
+  proposition_14_10_closed_consumption oneGood_resourceBoundedHyp (by norm_num)
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Constant returns and the bounded-resource condition
+
+Kreps I, pp. 332 and 345. Equilibrium profit vanishes under constant returns. The
+literal reciprocal conversion examples with output ratios `1.1` and `1` violate the
+resource bound even though the technologies are closed convex cones containing zero.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+open scoped BigOperators
+
+/-- The constant-returns observation on p. 332, in the nonnegative-scaling form of
+Chapter 9's `ConstantReturns`: profit maximization and ray closure force zero profit. -/
+theorem constantReturns_equilibrium_profit_zero {H F : Type*} [Fintype H] [Fintype F]
+    {k : ℕ} {E : Economy H F k} {p x z} (hW : WalrasianEquilibrium E p x z) (f : F)
+    (hscale : ∀ y ∈ E.production f, ∀ t : ℝ, 0 ≤ t → t • y ∈ E.production f) :
+    p ⬝ᵥ z f = 0 := by
+  have hzero : (0 : Fin k → ℝ) ∈ E.production f := by
+    simpa only [zero_smul] using hscale (z f) (hW.production_mem f) 0 le_rfl
+  have hnon := hW.firm_optimal f 0 hzero
+  have hdouble := hW.firm_optimal f ((2 : ℝ) • z f)
+    (hscale (z f) (hW.production_mem f) 2 (by norm_num))
+  simp only [dotProduct_zero] at hnon
+  simp only [dotProduct_smul, smul_eq_mul] at hdouble
+  linarith
+
+/-- Positive ray closure suffices under the standing closed-technology assumption;
+zero production is derived by taking the limit of smaller positive rescalings. -/
+theorem positiveConstantReturns_equilibrium_profit_zero {H F : Type*}
+    [Fintype H] [Fintype F] {k : ℕ} {E : Economy H F k} {p x z}
+    (hW : WalrasianEquilibrium E p x z) (f : F) (hclosed : IsClosed (E.production f))
+    (hscale : ∀ y ∈ E.production f, ∀ t : ℝ, 0 < t → t • y ∈ E.production f) :
+    p ⬝ᵥ z f = 0 := by
+  have hlim : Filter.Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1)) • z f)
+      Filter.atTop (nhds (0 : Fin k → ℝ)) := by
+    simpa only [zero_smul] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).smul
+      (tendsto_const_nhds (x := z f))
+  have hzero := hclosed.mem_of_tendsto hlim (Filter.Eventually.of_forall fun n =>
+    hscale (z f) (hW.production_mem f) (1 / ((n : ℝ) + 1)) (by positivity))
+  apply constantReturns_equilibrium_profit_zero hW f
+  intro y hy t ht
+  rcases lt_or_eq_of_le ht with ht | hzeroT
+  · exact hscale y hy t ht
+  · simpa only [← hzeroT, zero_smul] using hzero
+
+/-- A technology converts input good `i` to output good `j` at a fixed ratio. -/
+def conversionRay (r : ℝ) (i j : Fin 2) : Set (Fin 2 → ℝ) :=
+  {z | z i ≤ 0 ∧ z j = -r * z i}
+
+/-- These constant-returns technologies are closed. -/
+theorem conversionRay_closed (r : ℝ) (i j : Fin 2) : IsClosed (conversionRay r i j) :=
+  (isClosed_le (continuous_apply i) continuous_const).inter
+    (isClosed_eq (continuous_apply j) (by fun_prop))
+
+/-- These technologies are convex. -/
+theorem conversionRay_convex (r : ℝ) (i j : Fin 2) : Convex ℝ (conversionRay r i j) := by
+  intro x hx y hy a b ha hb _
+  constructor
+  · exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos ha hx.1)
+      (mul_nonpos_of_nonneg_of_nonpos hb hy.1)
+  · change a * x j + b * y j = -r * (a * x i + b * y i)
+    rw [hx.2, hy.2]
+    ring
+
+/-- Every nonnegative rescaling of a conversion plan is feasible. -/
+theorem conversionRay_scale (r : ℝ) (i j : Fin 2) {z : Fin 2 → ℝ}
+    (hz : z ∈ conversionRay r i j) {t : ℝ} (ht : 0 ≤ t) :
+    t • z ∈ conversionRay r i j := by
+  refine ⟨mul_nonpos_of_nonneg_of_nonpos ht hz.1, ?_⟩
+  change t * z j = -r * (t * z i)
+  rw [hz.2]
+  ring
+
+/-- Zero production is feasible. -/
+theorem conversionRay_zero (r : ℝ) (i j : Fin 2) : (0 : Fin 2 → ℝ) ∈ conversionRay r i j := by
+  constructor <;> simp
+
+/-- The first firm converts good 1 to 2; the second converts good 2 to 1. -/
+def reciprocalTechnology (r : ℝ) (f : Fin 2) : Set (Fin 2 → ℝ) :=
+  if f = 0 then conversionRay r 0 1 else conversionRay r 1 0
+
+/-- Both technologies are closed, convex, contain zero and have constant returns. -/
+theorem reciprocalTechnology_properties (r : ℝ) (f : Fin 2) :
+    IsClosed (reciprocalTechnology r f) ∧ Convex ℝ (reciprocalTechnology r f) ∧
+      (0 : Fin 2 → ℝ) ∈ reciprocalTechnology r f ∧
+      ∀ z ∈ reciprocalTechnology r f, ∀ t : ℝ, 0 ≤ t → t • z ∈ reciprocalTechnology r f := by
+  unfold reciprocalTechnology
+  split_ifs <;> exact ⟨conversionRay_closed _ _ _, conversionRay_convex _ _ _,
+    conversionRay_zero _ _ _, fun _ hz _ ht => conversionRay_scale _ _ _ hz ht⟩
+
+/-- Both firms operate at the same nonnegative input scale. -/
+def reciprocalPlans (r t : ℝ) (f : Fin 2) : Fin 2 → ℝ :=
+  if f = 0 then ![-t, r * t] else ![r * t, -t]
+
+/-- Equal-scale plans are feasible in each technology. -/
+theorem reciprocalPlans_feasible (r : ℝ) {t : ℝ} (ht : 0 ≤ t) (f : Fin 2) :
+    reciprocalPlans r t f ∈ reciprocalTechnology r f := by
+  fin_cases f <;> simp [reciprocalPlans, reciprocalTechnology, conversionRay, ht]
+
+/-- The two firms together produce `(r-1)t` units of each commodity. -/
+theorem reciprocalPlans_aggregate (r t : ℝ) (i : Fin 2) :
+    ∑ f, reciprocalPlans r t f i = (r - 1) * t := by
+  fin_cases i <;> simp [reciprocalPlans, Fin.sum_univ_two] <;> ring
+
+/-- At any ratio at least one, resource-feasible plans have no uniform bound. -/
+theorem reciprocalTechnology_no_resource_bound {r : ℝ} (hr : 1 ≤ r)
+    (e : Fin 2 → ℝ) (he : ∀ i, 0 ≤ e i) :
+    ¬ ∃ B : ℝ, ∀ z : Fin 2 → Fin 2 → ℝ,
+      (∀ f, z f ∈ reciprocalTechnology r f) →
+      (∀ i, 0 ≤ e i + ∑ f, z f i) → ∀ f, euclideanBundleNorm (z f) ≤ B := by
+  rintro ⟨B, hB⟩
+  let t : ℝ := max B 0 + 1
+  have ht : 0 ≤ t := by dsimp [t]; positivity
+  have hBt : B < t := by have := le_max_left B 0; dsimp [t]; linarith
+  have hag : ∀ i, 0 ≤ e i + ∑ f, reciprocalPlans r t f i := by
+    intro i
+    rw [reciprocalPlans_aggregate]
+    exact add_nonneg (he i) (mul_nonneg (sub_nonneg.mpr hr) ht)
+  have hnorm := coordinate_abs_le_euclideanBundleNorm (reciprocalPlans r t 0) 0
+  change |(-t : ℝ)| ≤ euclideanBundleNorm (reciprocalPlans r t 0) at hnorm
+  rw [abs_neg, abs_of_nonneg ht] at hnorm
+  have hbound := hB (reciprocalPlans r t) (reciprocalPlans_feasible r ht) hag 0
+  linarith
+
+/-- The literal `1.1`-for-one perpetual-motion example on p. 345. -/
+theorem perpetualMotion_11_tenths (e : Fin 2 → ℝ) (he : ∀ i, 0 ≤ e i) :
+    ¬ ∃ B : ℝ, ∀ z : Fin 2 → Fin 2 → ℝ,
+      (∀ f, z f ∈ reciprocalTechnology (11 / 10) f) →
+      (∀ i, 0 ≤ e i + ∑ f, z f i) → ∀ f, euclideanBundleNorm (z f) ≤ B :=
+  reciprocalTechnology_no_resource_bound (by norm_num) e he
+
+/-- The literal one-for-one knife-edge example also violates the bound on individual plans. -/
+theorem perpetualMotion_one_for_one (e : Fin 2 → ℝ) (he : ∀ i, 0 ≤ e i) :
+    ¬ ∃ B : ℝ, ∀ z : Fin 2 → Fin 2 → ℝ,
+      (∀ f, z f ∈ reciprocalTechnology 1 f) →
+      (∀ i, 0 ≤ e i + ∑ f, z f i) → ∀ f, euclideanBundleNorm (z f) ≤ B :=
+  reciprocalTechnology_no_resource_bound le_rfl e he
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -4201,3 +4753,51 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.proposition_14_14_positive_wealth
 #print axioms Kreps.GeneralEquilibrium.proposition_14_14_positive_endowments
 #print axioms Kreps.GeneralEquilibrium.excessDemand_zero_set_closed
+#print axioms Kreps.GeneralEquilibrium.SemiStrictImprovement
+#print axioms Kreps.GeneralEquilibrium.exists_small_mixture
+#print axioms Kreps.GeneralEquilibrium.maximizer_untruncate
+#print axioms Kreps.GeneralEquilibrium.linearPayoff_semistrict
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.mk
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_closed
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_convex
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_nonneg
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.endowment_interior
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_continuous
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_quasiconcave
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_semistrict
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_closed
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_convex
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_zero
+#print axioms Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.resource_bound
+#print axioms Kreps.GeneralEquilibrium.coordinateNorm_le_euclideanBundleNorm
+#print axioms Kreps.GeneralEquilibrium.household_norm_le_resources
+#print axioms Kreps.GeneralEquilibrium.truncatedEconomy
+#print axioms Kreps.GeneralEquilibrium.truncatedEconomy_bounded
+#print axioms Kreps.GeneralEquilibrium.proposition_14_10_closed_consumption
+#print axioms Kreps.GeneralEquilibrium.pureExchange_resource_bound
+#print axioms Kreps.GeneralEquilibrium.proposition_14_10_pure_exchange
+#print axioms Kreps.GeneralEquilibrium.strictPositiveBundles
+#print axioms Kreps.GeneralEquilibrium.strictPositiveBundles_open
+#print axioms Kreps.GeneralEquilibrium.strictPositiveBundles_convex
+#print axioms Kreps.GeneralEquilibrium.strictExchangeEconomy
+#print axioms Kreps.GeneralEquilibrium.strictExchange_desirable
+#print axioms Kreps.GeneralEquilibrium.strictExchange_literal_assumptions
+#print axioms Kreps.GeneralEquilibrium.proposition_14_10_open_consumption_counterexample
+#print axioms Kreps.GeneralEquilibrium.oneGood_resourceBoundedHyp
+#print axioms Kreps.GeneralEquilibrium.oneGood_resourceBounded_equilibrium
+#print axioms Kreps.GeneralEquilibrium.constantReturns_equilibrium_profit_zero
+#print axioms Kreps.GeneralEquilibrium.positiveConstantReturns_equilibrium_profit_zero
+#print axioms Kreps.GeneralEquilibrium.conversionRay
+#print axioms Kreps.GeneralEquilibrium.conversionRay_closed
+#print axioms Kreps.GeneralEquilibrium.conversionRay_convex
+#print axioms Kreps.GeneralEquilibrium.conversionRay_scale
+#print axioms Kreps.GeneralEquilibrium.conversionRay_zero
+#print axioms Kreps.GeneralEquilibrium.reciprocalTechnology
+#print axioms Kreps.GeneralEquilibrium.reciprocalTechnology_properties
+#print axioms Kreps.GeneralEquilibrium.reciprocalPlans
+#print axioms Kreps.GeneralEquilibrium.reciprocalPlans_feasible
+#print axioms Kreps.GeneralEquilibrium.reciprocalPlans_aggregate
+#print axioms Kreps.GeneralEquilibrium.reciprocalTechnology_no_resource_bound
+#print axioms Kreps.GeneralEquilibrium.perpetualMotion_11_tenths
+#print axioms Kreps.GeneralEquilibrium.perpetualMotion_one_for_one

@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T14:06:31.458186+00:00",
-  "theorems": 266,
+  "checked_at_utc": "2026-12-03T15:28:29.257026+00:00",
+  "theorems": 304,
   "module_theorems": {
     "DynamicChoice/Basic.lean": 5,
     "DynamicChoice/Rationalization.lean": 12,
@@ -28,9 +28,14 @@
     "DynamicChoice/DiscountedValueIteration.lean": 6,
     "DynamicChoice/BoundedSignedBridge.lean": 5,
     "DynamicChoice/DiscountedEnvelopes.lean": 6,
-    "DynamicChoice/DelayedLoss.lean": 8
+    "DynamicChoice/DelayedLoss.lean": 8,
+    "DynamicChoice/OneSidedConvergence.lean": 11,
+    "DynamicChoice/NegativeEnvelopes.lean": 2,
+    "DynamicChoice/ConditionalPaths.lean": 10,
+    "DynamicChoice/SignedOptimality.lean": 11,
+    "DynamicChoice/SignedRewardOptimality.lean": 4
   },
-  "audited_declarations": 394,
+  "audited_declarations": 450,
   "declarations": [
     {
       "name": "Kreps.DynamicChoice.FullMenus",
@@ -2001,6 +2006,286 @@
       "name": "Kreps.DynamicChoice.delayedLoss_value_iteration_fails",
       "kind": "theorem",
       "module": "DynamicChoice/DelayedLoss.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_lower_shift",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_tendsto_monotone",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.quasiIntegrable_of_lower_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_neg",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.quasiIntegrable_of_upper_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_mono",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_const",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_mono_ae",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_congr_ae",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_const_ereal",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_tendsto_antitone",
+      "kind": "theorem",
+      "module": "DynamicChoice/OneSidedConvergence.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.negative_rewards_upper_envelope_bound",
+      "kind": "theorem",
+      "module": "DynamicChoice/NegativeEnvelopes.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.negative_rewards_upper_convergence",
+      "kind": "theorem",
+      "module": "DynamicChoice/NegativeEnvelopes.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_comp_lower",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.extendedExpectation_comp_upper",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.PartialHistory",
+      "kind": "abbrev",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.HistoryTransition",
+      "kind": "abbrev",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw",
+      "kind": "def",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_isMarkov",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_marginal",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_past",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_next",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_unique",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_comp",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_lintegral",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conditionalPathLaw_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/ConditionalPaths.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem",
+      "kind": "structure",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.mk",
+      "kind": "constructor",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.path",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.next",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.path_probability",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.next_probability",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.history",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.history_measurable",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.support",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedPathProblem.tower",
+      "kind": "projection",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signedPathValue",
+      "kind": "def",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signedOptimalValue",
+      "kind": "def",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedConserving",
+      "kind": "def",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.SignedUnimprovable",
+      "kind": "def",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.observed_expectation",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_conservation_iterates",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signed_no_improvement_iterates",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.signedPathValue_le_upperEnvelope",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.lowerEnvelope_le_signedPathValue",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.upperEnvelope_measurable",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.lowerEnvelope_measurable",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.conserving_optimal_upper_convergent",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.unimprovable_optimal_lower_convergent",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fullyObservedProblem",
+      "kind": "def",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fullyObservedProblem_value",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.fullyObservedProblem_optimal",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.positive_rewards_ereal_lower_convergence",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedRewardOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_8a",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedRewardOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_8b",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedRewardOptimality.lean"
+    },
+    {
+      "name": "Kreps.DynamicChoice.proposition_A6_8c",
+      "kind": "theorem",
+      "module": "DynamicChoice/SignedRewardOptimality.lean"
     }
   ],
   "full_build": "passed",
@@ -3858,6 +4143,286 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_lower_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_tendsto_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.quasiIntegrable_of_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.quasiIntegrable_of_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_mono_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_congr_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_const_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_tendsto_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.negative_rewards_upper_envelope_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.negative_rewards_upper_convergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_comp_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.extendedExpectation_comp_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.PartialHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.HistoryTransition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_isMarkov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_past": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_lintegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conditionalPathLaw_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.path_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.next_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.history": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.history_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedPathProblem.tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signedPathValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signedOptimalValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedConserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.SignedUnimprovable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.observed_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_conservation_iterates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signed_no_improvement_iterates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.signedPathValue_le_upperEnvelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.lowerEnvelope_le_signedPathValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.upperEnvelope_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.lowerEnvelope_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.conserving_optimal_upper_convergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.unimprovable_optimal_lower_convergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fullyObservedProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fullyObservedProblem_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.fullyObservedProblem_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.positive_rewards_ereal_lower_convergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_8a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_8b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.DynamicChoice.proposition_A6_8c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -3888,16 +4453,21 @@
     "DynamicChoice/BoundedSignedBridge.lean": "28f10bb023659bbda1c9bea2ead0601af56f7aeaee49a186e8532e9edbfb1fbd",
     "DynamicChoice/DiscountedEnvelopes.lean": "2617c851f146c6cb4793fce7afd9783dbe9a69cbd2d7d748eba48c9c2dc4f189",
     "DynamicChoice/DelayedLoss.lean": "8b77ac57d8d2a5ebde217b4ccd83670fe3bd82fbbd3ef3928e71029606b63215",
-    "DynamicChoice.lean": "fc548ef97ac826762b6781053a6cc27813ea18ceea37a5a2c5be29e8f4f8a875",
+    "DynamicChoice/OneSidedConvergence.lean": "2b9eaa7ead3883fdc0a4ca02feba176ba694f5f74b2ef51851d5b686b9aa8442",
+    "DynamicChoice/NegativeEnvelopes.lean": "ce5b435d0062506d464ec5e5aae775dc1e02ad00351a34b1cce4cbfb1d7ba100",
+    "DynamicChoice/ConditionalPaths.lean": "cbd545d0afa12de05cd84d4e7256d6c852cf4b60f8aaebca56ccac0f3b891820",
+    "DynamicChoice/SignedOptimality.lean": "7bcb0d6c436e6e806b1b3b499c835eccff59f46d51f831a2645bccc30a4e83d9",
+    "DynamicChoice/SignedRewardOptimality.lean": "d4a128ba6e852457beea3efe21192c6f7d8c8d586dbe35aa8eb8cf71c44e7660",
+    "DynamicChoice.lean": "db31d7fa2854c33d7a567a25027201eb128ca73953e2a530ed06be335e62e81c",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "2d2b738babd1b12d29d97d3b77f7d93fb8a13eecdec2e3fb3075bdf8af83d761",
     "lake-manifest.json": "ba20e4e91d280fc955eced0655059da0adc0bbbc6b5517a0d23e9b996815c8a5",
-    "proof-manifest.json": "d97fa455fb598dc2f0b03836cded8f8ccd960a37bb697b693edb733c357f3779",
+    "proof-manifest.json": "4a645c982d0b2d79f233efbbcefdf2d631381acad9bb0688d03717171b8116be",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "35da635addcd75a341648a0182cbc61794cca591800507e176fab3fc31963682",
+  "fresh_audit_sha256": "35979f05cd0f8940192cb43170455913b83b06e0d7f7c084ef0de9a3b7d0e384",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 7 and Appendix 6 checkpoint. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and the main representation in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample. Remaining general Appendix 6 foundations, signed Bellman theory and optimality, its literal applications and the additional additive representation remain pending as recorded in the source maps.",
+  "scope": "Partial Chapter 7 and Appendix 6 checkpoint. Proposition 7.1, Problems 7.1(a-e), 7.2(a-c), 7.3 and the main representation in 7.4; literal menus and general joint reward/menu restrictions; nonnegative discrete Bellman and finite-horizon optimality; general measurable positive-reward convergence, signed quasi-integrable one-sided value convergence (A6.11), signed optimal-value liminf bound (A6.12a), bounded-discounted optimal-value convergence (A6.12b), bounded-discounted history-envelope convergence and the delayed-loss counterexample; general Ionescu-Tulcea conditional path laws and signed tower laws; one-sided signed monotone convergence and A6.7/A6.8 strategy verification in a common countable history-type interface. Remaining varying-history adapter, signed Bellman pasting, finite-action existence, further Appendix 6 foundations and literal applications and the additional additive representation remain pending as recorded in the source maps.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 7, pp. 148\u2013165; Appendix 6 inventory, pp. 485\u2013533."
 }

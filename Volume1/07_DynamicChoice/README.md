@@ -8,16 +8,19 @@ Problems 7.1–7.3, the main representation in Problem 7.4, the general reward/m
 restrictions, and the literal menu examples.
 It also develops nonnegative discrete Bellman theory, positive-reward convergence and
 signed quasi-integrable convergence on general measurable path spaces. Bounded-discounted
-optimal values and upper/lower history envelopes now have uniform convergence proofs.
+optimal values and upper/lower history envelopes have uniform convergence proofs.
+The new path-law construction works on arbitrary measurable coordinate spaces and proves
+the signed tower law. A6.7 and A6.8 strategy verification are proved for a common countable
+history-type interface; its adapter from varying partial-history spaces remains pending.
 The [source map](docs/source-map.md) records the additional additive representation in
 Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 266 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 239 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 304 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 277 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 394 named declarations across 27 modules.
+compilation and the transitive-axiom audit of all 450 named declarations across 32 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -49,27 +52,35 @@ The generated verification record identifies the checked source snapshot.
 | [BoundedSignedBridge](DynamicChoice/BoundedSignedBridge.lean) | 5 | Real discounted utilities and Bochner expectations equal their general signed extended counterparts. |
 | [DiscountedEnvelopes](DynamicChoice/DiscountedEnvelopes.lean) | 6 | A6.8(c)'s upper/lower history-envelope bounds and convergence, including zero discount. |
 | [DelayedLoss](DynamicChoice/DelayedLoss.lean) | 8 | Literal delayed-loss counterexample to interchanging horizon limits and optimization. |
+| [OneSidedConvergence](DynamicChoice/OneSidedConvergence.lean) | 11 | Signed monotone and antitone convergence with one finite uniform bound, expectation order and infinite constants. |
+| [NegativeEnvelopes](DynamicChoice/NegativeEnvelopes.lean) | 2 | Negative-reward upper convergence, including utility equal to minus infinity. |
+| [ConditionalPaths](DynamicChoice/ConditionalPaths.lean) | 10 | General Ionescu–Tulcea conditional path laws, finite marginals, uniqueness, consistency and signed tower laws. |
+| [SignedOptimality](DynamicChoice/SignedOptimality.lean) | 11 | One-step conservation and no-improvement imply their finite iterations; A6.7 verification on common countable history spaces. |
+| [SignedRewardOptimality](DynamicChoice/SignedRewardOptimality.lean) | 4 | Positive, negative and bounded-discounted strategy-optimality implications through the signed interface. |
 
-The Bellman interface permits infinite history and strategy spaces and infinite nonnegative
-values. Its tower and pasting laws are explicit assumptions, with concrete witnesses in
-`OnePeriodDecision`; deriving these laws from general history-based path measures and
-extending Bellman/strategy optimality to signed quasi-integrable utility remain pending.
-A theorem proved for that interface does not complete the unrestricted Appendix 6 statement.
+The original nonnegative Bellman interface permits infinite history and strategy spaces.
+Its tower and pasting laws are explicit assumptions, with concrete witnesses in
+`OnePeriodDecision`. Signed Bellman pasting and epsilon-optimal strategy selection remain
+open. They are separate from constructing a law for a given measurable strategy.
 
-Separately, `SignedRewards` proves the general expectation-convergence argument in A6.11
-under the book's one-sided uniform path bound. The proof permits mixed-sign rewards,
-arbitrary measurable path spaces and either infinite endpoint. `ExtendedExpectation`
-uses positive and negative Lebesgue integrals and proves the required decomposition;
-`signed_reward_path_converges` identifies infinite utility with the actual limit of finite
-real sums. These results apply to any conditional probability law once that law is supplied;
-the outstanding general construction of the laws is recorded separately in the source map.
+`ConditionalPaths` constructs the latter using Mathlib's Ionescu–Tulcea theorem, with
+arbitrary measurable coordinate spaces, no finite-state assumption and no attainment
+assumption. It proves the signed tower law under either finite uniform utility bound.
+`SignedRewards` separately proves A6.11 and identifies infinite additive utility with the
+limit of finite real reward sums, allowing mixed signs and either infinite endpoint.
 
-The bounded-discounted optimal-value theorem allows arbitrary nonempty strategy spaces,
-strategy-dependent probability laws and unattained suprema. Its uniform estimate is
-`δ^N M / (1 - δ)` when `M` bounds the absolute period rewards. The envelope estimate is
-`2 M δ^N / (1 - δ)`. The real/extended bridge proves that this development uses the same
-utility and expectation as the signed theory; A6.7's general strategy-optimality implications
-are still pending.
+`SignedOptimality` derives both A6.7 sufficiency arguments from supported conditional
+probability kernels and their one-step composition law. It proves finite iteration from
+the conserving/unimprovable definitions, then uses one-sided monotone convergence.
+Partial histories use a common countable type, matching the source's countability
+qualification but still requiring an adapter for varying date-indexed history spaces.
+The fully observed persistent-state construction witnesses the interface. Finite-action
+existence and the remaining signed Bellman equivalences are not claimed here.
+
+The bounded-discounted optimal-value estimate is `δ^N M / (1 - δ)` and the envelope
+estimate is `2 M δ^N / (1 - δ)`. The real/extended bridge identifies their utilities and
+expectations with the signed definitions. `proposition_A6_8a`, `proposition_A6_8b` and
+`proposition_A6_8c` connect all three reward conditions to the new verification interface.
 
 ## Build and verification
 

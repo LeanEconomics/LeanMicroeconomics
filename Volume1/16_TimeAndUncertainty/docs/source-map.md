@@ -8,9 +8,9 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Source | Status and precise coverage |
 | --- | --- |
-| §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. `informationEventTree` constructs the predecessor tree, and `contingency_finite` proves finiteness. The literal Figure 16.1 instance remains open. |
-| §16.2; Assumption 16.1, pp. 389–390 | Contingent-value arithmetic and pure-exchange Walrasian structure formalized. Full production economy, wheat-coordinate insatiability predicate and reduction to Chapters 14–15 remain open. |
-| Proposition 16.2, p. 391 | OPEN: primitive price sign/strict wheat price, budget exhaustion and production-economy welfare wrapper. |
+| §16.1, pp. 386–388 | `InformationStructure`, `Contingency`, `ancestor`, `terminalEquiv`: primitive initial/terminal/refinement assumptions, date tags and unique ancestors proved. `informationEventTree` constructs the predecessor tree, and `contingency_finite` proves finiteness. `figure16Information` and `figure16Tree` instantiate the exact Figure 16.1 partitions; quotient cardinalities and the printed state history are proved. |
+| §16.2; Assumption 16.1, pp. 389–390 | `WheatInsatiable` and `WheatRegularConsumers` formalize the primitive wheat-coordinate assumptions. Contingent-value arithmetic and both unrestricted-price and nonnegative-price pure-exchange equilibria are formalized. The production economy and reduction to Chapters 14–15 remain open. |
+| Proposition 16.2, p. 391 | PARTIAL: `proposition_16_2_exchange` proves all four conclusions in pure exchange, starting from unrestricted prices. `optimal_price_nonnegative` derives price signs from primitive consumer optimality and preferences. The production-economy wrapper remains OPEN. |
 | Definition 16.3, pp. 393–394 | COMPLETE: `FuturesBudget` is exactly both lines of (16.1), with unrestricted-sign wheat positions; `FuturesEquilibrium` includes all price, feasibility, optimality and clearing clauses. |
 | Proposition 16.4, pp. 395–398 | COMPLETE: `proposition_16_4_forward` and `proposition_16_4_reverse`, including literal price/portfolio formulas, wheat/futures price positivity, budget equivalence and derived zero aggregate futures positions. |
 | Assumption 16.1', p. 399 | `RegularConsumers` formalizes continuous, nondecreasing, locally insatiable consumers and a globally insatiable consumer at each contingency. `wheatRegularConsumers_regular` derives it from the stronger contingency-wheat assumption. |
@@ -26,7 +26,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Lemma 16.11(a,b), pp. 411–412 | COMPLETE: `lemma_16_11a_formula`, `lemma_16_11a_positive`, `lemma_16_11b`, and `presentValue_market`; exact ancestral telescoping, legitimate buy-and-hold witness, positive future-payout criterion, and explicit viable price construction. |
 | Proposition 16.12, pp. 412–413 | COMPLETE: `proposition_16_12`; viable present-value prices are constructed, `walrasian_budget_equality` and `required_transfers_sum_zero` derive the transfer constraints, and `zeroSum_preimages`/`walrasian_to_epppe` construct market-clearing portfolios. Both implications use the primitive source hypotheses. |
 | Proposition 16.13, pp. 414–416 | OPEN: nondefunct-security lower bound, extension of trading dates, liquidation and successor-rank proof. |
-| §16.5, pp. 418–420 | `wheat_price_normalization` proves the price-factorization identities. Full real-dividend correspondence is OPEN. |
+| §16.5, pp. 418–420 | COMPLETE for the real-dividend equilibrium correspondence: `realDividendMarket` values wheat dividends at the current wheat price; `realEPPPE_iff` proves exact normalized budget/equilibrium identity. `walrasian_to_realEPPPE` and `real_complete_equivalence` derive the full allocation correspondence with state prices equal to contingent wheat prices and spot prices their commodity-price ratios. The source's financial lemmas therefore apply directly at unit wheat spot prices. |
 | Definition 16.14, pp. 422–423 | `netTradeSet`, `NonnegativePrice`, `ConstrainedLNS`, `ConstrainedEquilibrium`; strict/weak radius bridge proved. The theorem holds without adding the introductory nonzero-purchasable-bundle assumption. |
 | Proposition 16.15, p. 423 | COMPLETE: `proposition_16_15`, with no continuity/convexity of utility added and the actual constrained local-insatiability hypothesis. |
 
@@ -34,14 +34,14 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Source | Status |
 | --- | --- |
-| Figure 16.1 and node count 33, p. 388 | OPEN: literal 16-state, five-date tree and all predecessor/successor lists. |
+| Figure 16.1 and node count 33, p. 388 | COMPLETE: `figure16Information` specifies all five literal partitions, `figure16Tree` gives their predecessor tree, and `figure16Successors` computes every immediate successor set. `figure16_cell_counts`, `figure16_node_count` and `figure16_omega4_history` prove all printed numerical and history statements. |
 | Contingency-stamped storage/production, pp. 389–391 | OPEN: explicit storage/spoilage technologies, timing and no-breach model. |
-| Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. Explicit monetary rescaling formulas and market counts remain OPEN. |
+| Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. The literal market counts are proved in `MarketCounts`; explicit monetary rescaling formulas remain OPEN. |
 | Nonseparable/preferences example, pp. 400–402 | OPEN: literal hypothetical-consumption preference example and dynamic-plan comparison. |
 | Securities examples, p. 404 | OPEN: Arrow–Debreu, fixed-date debt and rolling claims as concrete securities structures. General transfer primitives are available. |
 | Supporting economy in proof 16.8(b), p. 407 | COMPLETE: one consumer, one good, endowment/spot price one, utility weighted by strictly positive state prices, zero trade. |
 | Full, state-based and rolling claims, pp. 413–414 | OPEN: exact finite-tree complete-market constructions. |
-| Table 16.1, p. 415 | OPEN: literal counts for all four market structures and every stated maximum. |
+| Table 16.1, p. 415 | COMPLETE for the table counts: `table_16_1` computes all twenty entries from the literal partitions, remaining-state sets and immediate successors. State and rolling maxima are taken over actual histories, not postulated. The separate completeness proofs for the security structures remain open. |
 | Security-price indeterminacy, pp. 417–418 | OPEN: full arbitrary-positive-price EPPPE construction (also Problem 16.12). |
 | Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
 | Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
@@ -53,8 +53,8 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 
 | Problem | Status |
 | --- | --- |
-| 16.1(a–c), p. 432 | Part (c) for contingent futures is COMPLETE: `futures_wheat_positive`, `futures_price_positive`. The Walrasian wheat-price proof is also implemented. The full production welfare wrapper and unrestricted-sign/general-security-market price results remain OPEN. |
-| 16.2(a–c), p. 432 | Parts (b,c) COMPLETE: `problem_16_2bc_forward`, `problem_16_2bc_reverse` give exact financial-claim budgets, positive claim prices and both allocation conversions under Assumption 16.1'. Part (a): the implication from 16.1 is proved; an explicit counterexample to its converse remains OPEN. |
+| 16.1(a–c), p. 432 | Part (c) for contingent futures is COMPLETE: `futures_wheat_positive`, `futures_price_positive`. The Walrasian wheat-price proof is also implemented. `proposition_16_2_exchange` also proves all exchange conclusions from unrestricted prices. The production welfare wrapper and unrestricted-sign general-security-market results remain OPEN. |
+| 16.2(a–c), p. 432 | Parts (b,c) COMPLETE: `problem_16_2bc_forward`, `problem_16_2bc_reverse` give exact financial-claim budgets, positive claim prices and both allocation conversions under Assumption 16.1'. Part (a) COMPLETE: `wheatRegularConsumers_regular` proves the implication, and `problem_16_2a_counterexample` proves that a corn-only consumer satisfies all of 16.1' but fails 16.1. |
 | 16.3, p. 433 | OPEN: subjective expected-utility sufficient/necessary conditions for contingency-specific global insatiability. |
 | 16.4, p. 433 | COMPLETE: `problem_16_4_counterexample` and `problem_16_4_budget_binds`. The explicit counterexample checks all consumer assumptions and actual equilibrium, not just budget arithmetic. |
 | 16.5, p. 433 | COMPLETE: full Lemma 16.11, `transfer_presentValue_identity`, and the buy-and-hold proof of the converse and price-positivity criterion. |
@@ -84,3 +84,16 @@ Forward portfolios are the printed net expenditure divided by wheat price; monet
 positions are the net expenditure itself. The latter construction chooses unit claim
 prices and proves all clearing conditions. Both conversions retain inequality goods
 clearing and exact zero-supply claim clearing.
+
+## Literal tree and real-dividend conventions
+
+Figure 16.1 was checked visually on printed p. 388. `Fin 16` indexes the ordered
+leaves from zero, so printed ω₄ is index 3. Cell labels are the least leaf index
+in the cell; dates remain part of the contingency. Table 16.1 was checked visually
+on printed p. 415. Its maxima count only claim markets that can still pay, and
+rolling claims are counted once at issue along each realized history.
+
+The real-dividend construction was checked visually on printed p. 419. It uses
+π(n) = p(n,w), r(n,k) = p(n,k)/p(n,w), and present-value security prices. Positivity
+of every denominator is derived from Assumption 16.1. The proof covers arbitrary
+finite future contingencies (`Option N`), with the original event tree explicit.

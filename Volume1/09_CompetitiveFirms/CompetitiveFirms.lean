@@ -77,6 +77,10 @@ import CompetitiveFirms.ProjectedSupply
 
 import CompetitiveFirms.UpperTechnologyRecession
 
+import CompetitiveFirms.SmoothCriteria
+
+import CompetitiveFirms.InputData
+
 /-!
 # Competitive firms
 

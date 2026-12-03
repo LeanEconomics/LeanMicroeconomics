@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T15:06:56.883892+00:00",
-  "theorems": 168,
+  "checked_at_utc": "2026-12-03T15:24:52.868417+00:00",
+  "theorems": 196,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -25,9 +25,12 @@
     "GeneralEquilibrium/InteriorExcessDemandExamples.lean": 9,
     "GeneralEquilibrium/BoundaryPriceMap.lean": 9,
     "GeneralEquilibrium/NormalizedCounterexample.lean": 9,
-    "GeneralEquilibrium/EquilibriumContinuity.lean": 6
+    "GeneralEquilibrium/EquilibriumContinuity.lean": 6,
+    "GeneralEquilibrium/ResourceBoundedExistence.lean": 9,
+    "GeneralEquilibrium/ResourceBoundedExamples.lean": 7,
+    "GeneralEquilibrium/ProductionBounds.lean": 12
   },
-  "audited_declarations": 245,
+  "audited_declarations": 293,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -1253,6 +1256,246 @@
       "name": "Kreps.GeneralEquilibrium.excessDemand_zero_set_closed",
       "kind": "theorem",
       "module": "GeneralEquilibrium/EquilibriumContinuity.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.SemiStrictImprovement",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.exists_small_mixture",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.maximizer_untruncate",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.linearPayoff_semistrict",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp",
+      "kind": "structure",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.mk",
+      "kind": "constructor",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_closed",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_convex",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_nonneg",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.endowment_interior",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_continuous",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_quasiconcave",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_semistrict",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_closed",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_convex",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_zero",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.resource_bound",
+      "kind": "projection",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.coordinateNorm_le_euclideanBundleNorm",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.household_norm_le_resources",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.truncatedEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.truncatedEconomy_bounded",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_10_closed_consumption",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.pureExchange_resource_bound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_10_pure_exchange",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExistence.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictPositiveBundles",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictPositiveBundles_open",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictPositiveBundles_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictExchangeEconomy",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictExchange_desirable",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.strictExchange_literal_assumptions",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_10_open_consumption_counterexample",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.oneGood_resourceBoundedHyp",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.oneGood_resourceBounded_equilibrium",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ResourceBoundedExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.constantReturns_equilibrium_profit_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.positiveConstantReturns_equilibrium_profit_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.conversionRay",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.conversionRay_closed",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.conversionRay_convex",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.conversionRay_scale",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.conversionRay_zero",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalTechnology",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalTechnology_properties",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalPlans",
+      "kind": "def",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalPlans_feasible",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalPlans_aggregate",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.reciprocalTechnology_no_resource_bound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.perpetualMotion_11_tenths",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.perpetualMotion_one_for_one",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/ProductionBounds.lean"
     }
   ],
   "full_build": "passed",
@@ -2470,6 +2713,246 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.SemiStrictImprovement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.exists_small_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.maximizer_untruncate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.linearPayoff_semistrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.consumption_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.endowment_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.utility_semistrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.production_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ResourceBoundedEconomyHyp.resource_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.coordinateNorm_le_euclideanBundleNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.household_norm_le_resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.truncatedEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.truncatedEconomy_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_10_closed_consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.pureExchange_resource_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_10_pure_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictPositiveBundles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictPositiveBundles_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictPositiveBundles_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictExchangeEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictExchange_desirable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.strictExchange_literal_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_10_open_consumption_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.oneGood_resourceBoundedHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.oneGood_resourceBounded_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.constantReturns_equilibrium_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.positiveConstantReturns_equilibrium_profit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.conversionRay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.conversionRay_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.conversionRay_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.conversionRay_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.conversionRay_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalTechnology_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalPlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalPlans_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalPlans_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.reciprocalTechnology_no_resource_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.perpetualMotion_11_tenths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.perpetualMotion_one_for_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2497,16 +2980,19 @@
     "GeneralEquilibrium/BoundaryPriceMap.lean": "75ff4d01bf7c844a2c878d84618056c7d6167fd4841bf0922171d1457545c501",
     "GeneralEquilibrium/NormalizedCounterexample.lean": "a9c49e0ae002c76aa6c2309b217aebf09dfe59f67e0e002dce939a884bd5c103",
     "GeneralEquilibrium/EquilibriumContinuity.lean": "a5340004060e59bfd1bb146e4abeb1529127e7dc74ad307be8acbe3bdf333690",
-    "GeneralEquilibrium.lean": "f7a239d0b16e250f16f8f32fbbd53ee8a02b983ecd49ef27543dee8bb9407beb",
+    "GeneralEquilibrium/ResourceBoundedExistence.lean": "d95ba814e7a6fbe45614d2b00d54eccd5f863f7910083a8e2abce616350cb5f5",
+    "GeneralEquilibrium/ResourceBoundedExamples.lean": "c0a35005260df82626a06f2065351d41264c7af839fa4f7f0682a375a3b5984e",
+    "GeneralEquilibrium/ProductionBounds.lean": "b49c71f0a17290da455cd11aee3ccffa79eed55caf8b6afd5882c13026c37a7c",
+    "GeneralEquilibrium.lean": "62e43598ee860ca24f61b34ec1382f754df3fbb732ac585242c20db1ae6cfd19",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "ee20ff743012c5b37e23555b1fae96d2e7bdaebf055b95c512863e87f5760325",
+    "proof-manifest.json": "6f06b3dcba40c176fd88dd618965885a573a598bc754b00ee61ff915cb43125e",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "1a71a028b7a2d70571dfa537f4e1bd0f6ac63ff6ae0a80dfe476de0812bb31eb",
+  "fresh_audit_sha256": "befeca0e76098bef407d4cf5d983a0f429988448cc886f161bcdc32cad3d8634",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties, generalized-game existence, bounded primitive-economy existence 14.9, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.6\u201314.10, unnormalized and normalized counterexamples to 14.14, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Existence/realization results 14.10 and 14.13, several examples/problems, and the rational-interval Tarski example remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties and constant-returns zero profits, generalized-game existence, bounded primitive-economy existence 14.9, corrected primitive resource-bounded existence 14.10 with closed consumption and open-domain counterexample, literal reciprocal-production examples, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, literal Problems 14.6\u201314.10, unnormalized and normalized counterexamples to 14.14, and corrected equilibrium continuity under strict budget feasibility with positive-wealth and primitive positive-endowment wrappers; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Realization result 14.13, several examples/problems, and the rational-interval Tarski example remain open; see docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }

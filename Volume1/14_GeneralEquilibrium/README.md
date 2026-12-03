@@ -5,11 +5,13 @@ Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 
 **Status: audited partial checkpoint.** Bounded-economy existence from primitives
 (Proposition 14.9), the correspondence-valued DGKN lemma (14.11), and interior
-existence under boundary divergence (14.12) are proved. Unbounded-economy existence
-(14.10), Mas-Colell's realization theorem (14.13), and several examples and exercises remain
+existence under boundary divergence (14.12) are proved. Resource-bounded existence
+(14.10) is proved with closed consumption sets explicit, together with a counterexample
+on the printed nonclosed domain. Mas-Colell's realization theorem (14.13), and several
+examples and exercises remain
 open. The complete [source map](docs/source-map.md) separates these obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
-zero-price and zero-wealth issues in Proposition 14.14, together with the proved corrections.
+consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved corrections.
 
 ## Library map
 
@@ -27,6 +29,9 @@ zero-price and zero-wealth issues in Proposition 14.14, together with the proved
 | `BoundedEconomy` | Proves profit attainment, continuous maximized-profit wealth, and strict budget feasibility for the bounded game. |
 | `BoundedEquilibriumExistence` | Proves bounded-economy equilibrium existence from economic primitives through the constructed generalized game. |
 | `BoundedEconomyExample` | Proves a primitive-hypothesis witness and the empty-budget obstruction to current-profit constraints in Problem 14.7. |
+| `ResourceBoundedExistence` | Proves corrected 14.10 from primitive bounded resources and extends truncated optima to the original economy. |
+| `ResourceBoundedExamples` | Proves the missing-closedness counterexample and an explicit witness for the corrected existence theorem. |
+| `ProductionBounds` | Proves zero equilibrium profits under constant returns and failure of the resource bound in both reciprocal-production examples. |
 | `EquilibriumSets` | Proves the literal distance-ratio construction requested in Problem 14.10. |
 | `LiteralExamples` | Proves that every price in the closed simplex supports the literal Leontief economy. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
@@ -62,6 +67,13 @@ the generalized game's hypotheses, and market clearing. A positive number of goo
 is explicit in the simplex existence results. The bounded-economy theorem also permits
 consumption sets beyond the nonnegative orthant; the book's case is included.
 
+For Proposition 14.10, `ResourceBoundedEconomyHyp` makes closed consumption sets
+explicit. The original Euclidean bound on resource-feasible production plans yields
+a slack common bound for consumers and firms. Compactness, the bounded-economy
+equilibrium, and its extension to the original economy are derived. Semi-strict
+preferences are expressed as `QuasiconcaveOn` plus `SemiStrictImprovement`, the
+ambient-coordinate strict-mixture clause from Chapter 2.
+
 For Proposition 14.12, excess demand may be set-valued and unbounded near the
 boundary. The proof constructs fixed points on truncated price simplices, derives
 a common bound on their demands, and passes to an interior limit. Its divergence
@@ -90,7 +102,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 24 modules, and transitive-axiom audits of all 245 declarations (168 theorems).
+of all 27 modules, and transitive-axiom audits of all 293 declarations (196 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

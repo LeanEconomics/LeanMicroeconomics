@@ -1,5 +1,38 @@
 # Source qualifications
 
+## Proposition 14.10: closed consumption spaces
+
+The printed statement on p. 345 permits convex consumption subsets of the
+nonnegative orthant, with interior endowments and continuous semi-strictly convex
+preferences. It does not say that these subsets are closed. The proof intersects
+them with a closed ball and invokes the compactness required by 14.9. Convexity
+alone does not supply that compactness. This wording was checked on the rendered page.
+
+Under the literal allowance of nonclosed consumption subsets, the conclusion is
+false. Let two consumers each own `(1,1)` and require both coordinates of consumption
+to be strictly positive. Consumer 1 values only good 1 and consumer 2 only good 2.
+Their utility functions are continuous and linear; their preferences satisfy the
+stated convexity and semi-strict improvement conditions. There are no firms, so the
+production-resource bound is automatic. Each endowment is interior.
+
+Any equilibrium would give strictly positive prices to both desirable goods. But
+consumer 1 could halve her positive holding of good 2 and spend the saving on good 1,
+strictly improving at unchanged cost. This contradicts optimality. The assumptions
+and nonexistence are proved in `ResourceBoundedExamples.lean`.
+
+`proposition_14_10_closed_consumption` proves the intended general result with closed
+consumption spaces explicit. It constructs a common bounded auxiliary economy, derives
+all 14.9 hypotheses, obtains its equilibrium, proves that all its consumption and
+production bounds are slack, and uses semi-strict preferences and linear profit to
+extend optimality to the original sets. The production bound retains the source's
+Euclidean length. Truncation uses the equivalent finite-coordinate norm with a
+sufficiently large radius; its relation to the Euclidean resource bound is proved.
+
+If Assumption 14.1 is instead read as retaining the full nonnegative orthant throughout
+14.10, closedness is automatic and this correction adds no restriction. The explicit
+qualification resolves the broader consumption-subset reading of part (a). The
+pure-exchange specialization and a closed-orthant witness are also proved.
+
 ## Proposition 14.14 and Problem 14.11: price and wealth limits
 
 Definition 14.2 (p. 330) permits a price vector in the full commodity space, and the

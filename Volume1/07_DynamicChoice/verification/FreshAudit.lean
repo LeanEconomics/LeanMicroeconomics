@@ -23,6 +23,8 @@ import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 set_option autoImplicit false
 
 /-
@@ -4071,6 +4073,713 @@ theorem delayedLoss_value_iteration_fails :
 
 end Kreps.DynamicChoice
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# One-sided convergence of signed extended expectations
+
+Kreps I, Proposition A6.7, pp. 500–502. Monotone convergence remains valid when
+utility is bounded on only one side. The other side can have infinite expectation.
+Shifting by a finite constant reduces the argument to nonnegative integration.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped ENNReal NNReal Topology
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- A finite lower bound permits nonnegative integration after translation. -/
+theorem extendedExpectation_lower_shift (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : Ω → EReal} (hf : Measurable f) (K : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ f ω) :
+    extendedExpectation μ f =
+      ((∫⁻ ω, (f ω + ((K : ℝ) : EReal)).toENNReal ∂μ) : EReal) - (K : ℝ) := by
+  have hn : ∀ ω, 0 ≤ f ω + ((K : ℝ) : EReal) := by
+    intro ω
+    have h := add_le_add (hb ω) (le_refl ((K : ℝ) : EReal))
+    simpa only [← EReal.coe_neg, ← EReal.coe_add, neg_add_cancel, EReal.coe_zero] using h
+  have he : f = fun ω =>
+      ((f ω + ((K : ℝ) : EReal)).toENNReal : EReal) - ((K : ℝ≥0∞) : EReal) := by
+    funext ω
+    rw [EReal.coe_toENNReal (hn ω)]
+    exact EReal.add_sub_cancel_right.symm
+  calc
+    _ = extendedExpectation μ (fun ω =>
+        ((f ω + ((K : ℝ) : EReal)).toENNReal : EReal) - ((K : ℝ≥0∞) : EReal)) :=
+      congrArg (extendedExpectation μ) he
+    _ = _ := by
+      rw [extendedExpectation_difference (f := fun ω =>
+        (f ω + ((K : ℝ) : EReal)).toENNReal) (g := fun _ => (K : ℝ≥0∞))
+        (EReal.continuous_toENNReal.measurable.comp (hf.add measurable_const))
+        measurable_const (Or.inr (by simp))]
+      simp only [lintegral_const, measure_univ, mul_one]
+      congr 1
+
+/-- Increasing utility with a common finite lower bound satisfies monotone convergence. -/
+theorem extendedExpectation_tendsto_monotone (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : ℕ → Ω → EReal} {u : Ω → EReal}
+    (hf : ∀ n, Measurable (f n)) (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ n ω, -((K : ℝ) : EReal) ≤ f n ω)
+    (hbu : ∀ ω, -((K : ℝ) : EReal) ≤ u ω)
+    (hm : ∀ ω, Monotone (fun n => f n ω))
+    (ht : ∀ ω, Tendsto (fun n => f n ω) atTop (𝓝 (u ω))) :
+    Tendsto (fun n => extendedExpectation μ (f n)) atTop
+      (𝓝 (extendedExpectation μ u)) := by
+  have hshift (ω : Ω) :
+      Tendsto (fun n => f n ω + ((K : ℝ) : EReal)) atTop
+        (𝓝 (u ω + ((K : ℝ) : EReal))) := by
+    exact (EReal.continuousAt_add (p := (u ω, ((K : ℝ) : EReal))) (Or.inr (by simp))
+      (Or.inr (by simp))).tendsto.comp
+        (by rw [nhds_prod_eq]; exact (ht ω).prodMk tendsto_const_nhds)
+  have hi := lintegral_tendsto_of_tendsto_of_monotone
+    (fun n => (EReal.continuous_toENNReal.measurable.comp
+      ((hf n).add measurable_const)).aemeasurable)
+    (Eventually.of_forall (fun ω i j hij =>
+      EReal.toENNReal_le_toENNReal (add_le_add (hm ω hij) le_rfl)))
+    (Eventually.of_forall (fun ω =>
+      EReal.continuous_toENNReal.tendsto _ |>.comp (hshift ω))) (μ := μ)
+  simp_rw [extendedExpectation_lower_shift μ (hf _) K (hb _)]
+  rw [extendedExpectation_lower_shift μ hu K hbu]
+  exact (EReal.continuousAt_add (p :=
+    (((∫⁻ ω, (u ω + ((K : ℝ) : EReal)).toENNReal ∂μ) : EReal), -((K : ℝ) : EReal)))
+    (Or.inr (by simp))
+    (Or.inr (by simp))).tendsto.comp
+      (by rw [nhds_prod_eq]
+          exact (continuous_coe_ennreal_ereal.tendsto _ |>.comp hi).prodMk
+            tendsto_const_nhds)
+
+/-- A uniform finite lower bound guarantees quasi-integrability. -/
+theorem quasiIntegrable_of_lower_bound (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : Ω → EReal} (K : ℝ≥0) (hb : ∀ ω, -((K : ℝ) : EReal) ≤ f ω) :
+    QuasiIntegrable μ f := by
+  right
+  apply ne_top_of_le_ne_top (ENNReal.coe_ne_top : (K : ℝ≥0∞) ≠ ∞)
+  calc
+    _ ≤ ∫⁻ _ : Ω, (K : ℝ≥0∞) ∂μ := by
+      apply lintegral_mono
+      intro ω
+      have h := EReal.toENNReal_le_toENNReal (EReal.neg_le_neg_iff.mpr (hb ω))
+      simpa only [neg_neg, EReal.real_coe_toENNReal, ENNReal.ofReal_coe_nnreal] using h
+    _ = _ := by simp
+
+/-- Negation commutes with every well-defined signed extended expectation. -/
+theorem extendedExpectation_neg (μ : Measure Ω) {f : Ω → EReal}
+    (hf : QuasiIntegrable μ f) :
+    extendedExpectation μ (fun ω => -f ω) = -extendedExpectation μ f := by
+  unfold extendedExpectation
+  simp only [neg_neg]
+  exact (ennreal_difference_neg hf).symm
+
+/-- A uniform finite upper bound guarantees quasi-integrability. -/
+theorem quasiIntegrable_of_upper_bound (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : Ω → EReal} (K : ℝ≥0) (hb : ∀ ω, f ω ≤ ((K : ℝ) : EReal)) :
+    QuasiIntegrable μ f := by
+  left
+  apply ne_top_of_le_ne_top (ENNReal.coe_ne_top : (K : ℝ≥0∞) ≠ ∞)
+  calc
+    _ ≤ ∫⁻ _ : Ω, (K : ℝ≥0∞) ∂μ := by
+      apply lintegral_mono
+      intro ω
+      have h := EReal.toENNReal_le_toENNReal (hb ω)
+      simpa only [EReal.real_coe_toENNReal, ENNReal.ofReal_coe_nnreal] using h
+    _ = _ := by simp
+
+/-- Order of payoffs passes to their signed extended expectations. -/
+theorem extendedExpectation_mono (μ : Measure Ω) {f g : Ω → EReal}
+    (h : ∀ ω, f ω ≤ g ω) : extendedExpectation μ f ≤ extendedExpectation μ g := by
+  apply EReal.sub_le_sub
+  · exact EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+      (lintegral_mono fun ω => EReal.toENNReal_le_toENNReal (h ω))
+  · exact EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+      (lintegral_mono fun ω => EReal.toENNReal_le_toENNReal
+        (EReal.neg_le_neg_iff.mpr (h ω)))
+
+/-- The extended expectation of a finite constant equals that constant. -/
+theorem extendedExpectation_const (μ : Measure Ω) [IsProbabilityMeasure μ] (c : ℝ) :
+    extendedExpectation μ (fun _ => (c : EReal)) = c := by
+  simp only [extendedExpectation, lintegral_const, measure_univ, mul_one,
+    EReal.real_coe_toENNReal, ← EReal.coe_neg, EReal.coe_ennreal_ofReal]
+  rw [← EReal.coe_sub]
+  congr 1
+  rcases le_total 0 c with h | h
+  · simp [max_eq_left h, max_eq_right (neg_nonpos.mpr h)]
+  · simp [max_eq_right h, max_eq_left (neg_nonneg.mpr h)]
+
+/-- Almost-sure payoff order suffices for comparison of extended expectations. -/
+theorem extendedExpectation_mono_ae (μ : Measure Ω) {f g : Ω → EReal}
+    (h : ∀ᵐ ω ∂μ, f ω ≤ g ω) : extendedExpectation μ f ≤ extendedExpectation μ g := by
+  apply EReal.sub_le_sub
+  · exact EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+      (lintegral_mono_ae (h.mono fun _ hw => EReal.toENNReal_le_toENNReal hw))
+  · exact EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+      (lintegral_mono_ae (h.mono fun _ hw =>
+        EReal.toENNReal_le_toENNReal (EReal.neg_le_neg_iff.mpr hw)))
+
+/-- Almost-surely equal utility has the same extended expectation. -/
+theorem extendedExpectation_congr_ae (μ : Measure Ω) {f g : Ω → EReal}
+    (h : f =ᵐ[μ] g) : extendedExpectation μ f = extendedExpectation μ g :=
+  le_antisymm (extendedExpectation_mono_ae μ (h.mono fun _ hw => hw.le))
+    (extendedExpectation_mono_ae μ (h.mono fun _ hw => hw.ge))
+
+/-- Probability expectations preserve constants, including both infinite endpoints. -/
+theorem extendedExpectation_const_ereal (μ : Measure Ω) [IsProbabilityMeasure μ] (c : EReal) :
+    extendedExpectation μ (fun _ => c) = c := by
+  induction c using EReal.rec with
+  | bot => simp [extendedExpectation]
+  | coe r => exact extendedExpectation_const μ r
+  | top => simp [extendedExpectation]
+
+/-- Decreasing utility with a common finite upper bound satisfies monotone convergence. -/
+theorem extendedExpectation_tendsto_antitone (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {f : ℕ → Ω → EReal} {u : Ω → EReal}
+    (hf : ∀ n, Measurable (f n)) (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ n ω, f n ω ≤ ((K : ℝ) : EReal))
+    (hbu : ∀ ω, u ω ≤ ((K : ℝ) : EReal))
+    (hm : ∀ ω, Antitone (fun n => f n ω))
+    (ht : ∀ ω, Tendsto (fun n => f n ω) atTop (𝓝 (u ω))) :
+    Tendsto (fun n => extendedExpectation μ (f n)) atTop
+      (𝓝 (extendedExpectation μ u)) := by
+  have hl n ω := EReal.neg_le_neg_iff.mpr (hb n ω)
+  have hlu ω := EReal.neg_le_neg_iff.mpr (hbu ω)
+  have hc := extendedExpectation_tendsto_monotone μ (fun n => (hf n).neg) hu.neg K
+    hl hlu (fun ω i j hij => EReal.neg_le_neg_iff.mpr (hm ω hij)) (fun ω => (ht ω).neg)
+  have he n : extendedExpectation μ (f n) =
+      -extendedExpectation μ (fun ω => -f n ω) := by
+    have h := extendedExpectation_neg μ (quasiIntegrable_of_lower_bound μ K (hl n))
+    simpa only [neg_neg] using h
+  have heu : extendedExpectation μ u = -extendedExpectation μ (fun ω => -u ω) := by
+    have h := extendedExpectation_neg μ (quasiIntegrable_of_lower_bound μ K hlu)
+    simpa only [neg_neg] using h
+  simp_rw [he]
+  rw [heu]
+  exact hc.neg
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Upper convergence of negative rewards
+
+Kreps I, Proposition A6.8(b), p. 502. Nonpositive rewards are negatives of
+nonnegative costs. Already incurred costs bound every compatible continuation,
+including paths with infinite total cost and utility equal to minus infinity.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped ENNReal Topology
+
+variable {Ω H : Type*}
+
+/-- Incurred costs give an upper bound on the utility of every compatible continuation. -/
+theorem negative_rewards_upper_envelope_bound (history : ℕ → Ω → H)
+    (c : ℕ → Ω → ℝ≥0∞) (hc : RewardAdapted history c) (t : ℕ) (ω : Ω) :
+    upperHistoryEnvelope history (fun η => -(totalReward c η : EReal)) t ω ≤
+      -(truncatedReward c t ω : EReal) := by
+  apply iSup_le
+  intro η
+  apply iSup_le
+  intro he
+  apply EReal.neg_le_neg_iff.mpr
+  apply EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+  have ht := truncatedReward_le_lowerEnvelope history c hc t ω
+  exact ht.trans (iInf_le_of_le η (iInf_le_of_le he le_rfl))
+
+/-- **Proposition A6.8(b)**: nonpositive adapted rewards have upper-convergent utility. -/
+theorem negative_rewards_upper_convergence (history : ℕ → Ω → H)
+    (c : ℕ → Ω → ℝ≥0∞) (hc : RewardAdapted history c) (ω : Ω) :
+    Tendsto (fun t => upperHistoryEnvelope history
+      (fun η => -(totalReward c η : EReal)) t ω) atTop
+        (𝓝 (-(totalReward c ω : EReal))) := by
+  have ht : Tendsto (fun t => truncatedReward c t ω) atTop (𝓝 (totalReward c ω)) := by
+    rw [totalReward_eq_iSup]
+    exact tendsto_atTop_iSup (fun _ _ h => truncatedReward_monotone c h ω)
+  have hn := (continuous_coe_ennreal_ereal.tendsto _ |>.comp ht).neg
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hn
+    (fun t => utility_le_upperHistoryEnvelope history
+      (fun η => -(totalReward c η : EReal)) t ω)
+    (fun t => negative_rewards_upper_envelope_bound history c hc t ω)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Conditional probability laws on infinite histories
+
+Kreps I, Appendix 6, pp. 492–494. Measurable history-dependent probability kernels
+generate unique consistent probability laws on infinite histories. We use Mathlib's
+Ionescu–Tulcea construction on arbitrary measurable coordinate spaces. This construction
+does not assume finite or countable state spaces. Strategy selection and pasting remain
+separate requirements: measurability of a given kernel is not a selection theorem.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Finset Preorder
+open scoped ENNReal
+
+variable {X : ℕ → Type*} [∀ n, MeasurableSpace (X n)]
+
+variable {A B C : Type*} [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C]
+
+/-- A finite lower bound permits the signed tower law, even at positive infinity. -/
+theorem extendedExpectation_comp_lower (κ : Kernel A B) (η : Kernel B C)
+    [IsMarkovKernel κ] [IsMarkovKernel η] (a : A) {u : C → EReal}
+    (hu : Measurable u) (K : NNReal) (hb : ∀ c, -((K : ℝ) : EReal) ≤ u c) :
+    extendedExpectation ((η ∘ₖ κ) a) u =
+      extendedExpectation (κ a) (fun b => extendedExpectation (η b) u) := by
+  have hg : Measurable (fun c => (u c + ((K : ℝ) : EReal)).toENNReal) :=
+    EReal.continuous_toENNReal.measurable.comp (hu.add measurable_const)
+  have he b := extendedExpectation_lower_shift (η b) hu K hb
+  have hm : Measurable (fun b => extendedExpectation (η b) u) := by
+    simp_rw [he]
+    exact (continuous_coe_ennreal_ereal.measurable.comp hg.lintegral_kernel).sub measurable_const
+  have hl b : -((K : ℝ) : EReal) ≤ extendedExpectation (η b) u := by
+    have h := extendedExpectation_mono (η b) hb
+    simpa only [← EReal.coe_neg, extendedExpectation_const] using h
+  rw [extendedExpectation_lower_shift ((η ∘ₖ κ) a) hu K hb,
+    extendedExpectation_lower_shift (κ a) hm K hl, Kernel.lintegral_comp η κ a hg]
+  simp_rw [he, EReal.sub_add_cancel, EReal.toENNReal_coe]
+
+/-- A finite upper bound permits the signed tower law, even at negative infinity. -/
+theorem extendedExpectation_comp_upper (κ : Kernel A B) (η : Kernel B C)
+    [IsMarkovKernel κ] [IsMarkovKernel η] (a : A) {u : C → EReal}
+    (hu : Measurable u) (K : NNReal) (hb : ∀ c, u c ≤ ((K : ℝ) : EReal)) :
+    extendedExpectation ((η ∘ₖ κ) a) u =
+      extendedExpectation (κ a) (fun b => extendedExpectation (η b) u) := by
+  have hl c := EReal.neg_le_neg_iff.mpr (hb c)
+  have hi := extendedExpectation_comp_lower κ η a hu.neg K hl
+  have hv b : extendedExpectation (η b) u ≤ ((K : ℝ) : EReal) := by
+    have h := extendedExpectation_mono (η b) hb
+    simpa only [extendedExpectation_const] using h
+  calc
+    _ = -extendedExpectation ((η ∘ₖ κ) a) (fun c => -u c) := by
+      rw [extendedExpectation_neg _ (quasiIntegrable_of_upper_bound _ K hb), neg_neg]
+    _ = -extendedExpectation (κ a) (fun b => extendedExpectation (η b) (fun c => -u c)) :=
+      congrArg Neg.neg hi
+    _ = _ := by
+      simp_rw [extendedExpectation_neg _ (quasiIntegrable_of_upper_bound _ K hb)]
+      rw [extendedExpectation_neg _ (quasiIntegrable_of_upper_bound _ K hv), neg_neg]
+
+/-- A partial history records every coordinate up to and including the present date. -/
+abbrev PartialHistory (X : ℕ → Type*) (t : ℕ) := (i : Iic t) → X i
+
+/-- A measurable strategy induces a probability kernel for the next observed coordinate. -/
+abbrev HistoryTransition (X : ℕ → Type*) [∀ n, MeasurableSpace (X n)] :=
+  (t : ℕ) → Kernel (PartialHistory X t) (X (t + 1))
+
+/-- The probability law of the whole infinite history conditional on a partial history. -/
+noncomputable def conditionalPathLaw (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] (t : ℕ) : Kernel (PartialHistory X t) (∀ n, X n) :=
+  Kernel.traj κ t
+
+/-- Every constructed conditional path law is a probability kernel. -/
+theorem conditionalPathLaw_isMarkov (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] (t : ℕ) : IsMarkovKernel (conditionalPathLaw κ t) :=
+  inferInstanceAs (IsMarkovKernel (Kernel.traj κ t))
+
+attribute [instance] conditionalPathLaw_isMarkov
+
+/-- Every finite-dimensional marginal is the law generated by finitely many transitions. -/
+theorem conditionalPathLaw_marginal (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] (t s : ℕ) :
+    (conditionalPathLaw κ t).map (frestrictLe s) = Kernel.partialTraj κ t s :=
+  Kernel.traj_map_frestrictLe t s
+
+/-- Conditioning keeps all coordinates of the observed history fixed. -/
+theorem conditionalPathLaw_past (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] {s t : ℕ} (hst : s ≤ t) :
+    (conditionalPathLaw κ t).map (frestrictLe s) =
+      Kernel.deterministic (frestrictLe₂ hst) (measurable_frestrictLe₂ _) :=
+  Kernel.traj_map_frestrictLe_of_le hst
+
+/-- The first unobserved coordinate has exactly the prescribed transition distribution. -/
+theorem conditionalPathLaw_next (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] (t : ℕ) :
+    (conditionalPathLaw κ t).map (fun ω => ω (t + 1)) = κ t :=
+  Kernel.map_traj_succ_self
+
+/-- Consistency of all finite marginals determines the conditional infinite-history law. -/
+theorem conditionalPathLaw_unique (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] (t : ℕ)
+    (η : Kernel (PartialHistory X t) (∀ n, X n))
+    (hη : ∀ s, η.map (frestrictLe s) = Kernel.partialTraj κ t s) :
+    η = conditionalPathLaw κ t := Kernel.eq_traj κ η hη
+
+/-- Evolving to an intermediate history and then continuing gives the original path law. -/
+theorem conditionalPathLaw_comp (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] {s t : ℕ} (hst : s ≤ t) :
+    (conditionalPathLaw κ t) ∘ₖ (Kernel.partialTraj κ s t) = conditionalPathLaw κ s :=
+  Kernel.traj_comp_partialTraj hst
+
+/-- Nonnegative conditional utility satisfies the tower law at every later finite date. -/
+theorem conditionalPathLaw_lintegral (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] {s t : ℕ} (hst : s ≤ t)
+    (h : PartialHistory X s) {u : (∀ n, X n) → ℝ≥0∞} (hu : Measurable u) :
+    (∫⁻ ω, u ω ∂conditionalPathLaw κ s h) =
+      ∫⁻ k, ∫⁻ ω, u ω ∂conditionalPathLaw κ t k ∂Kernel.partialTraj κ s t h := by
+  rw [← conditionalPathLaw_comp κ hst]
+  exact Kernel.lintegral_comp _ _ _ hu
+
+/-- Conditional signed utilities obey the tower law under the source's one-sided bound. -/
+theorem conditionalPathLaw_expectation (κ : HistoryTransition X)
+    [∀ t, IsMarkovKernel (κ t)] {s t : ℕ} (hst : s ≤ t)
+    (h : PartialHistory X s) {u : (∀ n, X n) → EReal} (hu : Measurable u) (K : NNReal)
+    (hb : (∀ ω, -((K : ℝ) : EReal) ≤ u ω) ∨ (∀ ω, u ω ≤ ((K : ℝ) : EReal))) :
+    extendedExpectation (conditionalPathLaw κ s h) u =
+      extendedExpectation (Kernel.partialTraj κ s t h)
+        (fun k => extendedExpectation (conditionalPathLaw κ t k) u) := by
+  rw [← conditionalPathLaw_comp κ hst]
+  rcases hb with hl | hu'
+  · exact extendedExpectation_comp_lower _ _ _ hu K hl
+  · exact extendedExpectation_comp_upper _ _ _ hu K hu'
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Signed optimality from upper and lower convergence
+
+Kreps I, Proposition A6.7, pp. 499–501. Partial histories are countable, as in the
+source's rigorous treatment on pp. 492–494; strategies and complete-history spaces
+need not be finite. Conditional path kernels and their one-step composition law are
+primitive inputs. Conservation is iterated from its one-step definition, not assumed
+as a finite-horizon conclusion. Utility may reach either infinite endpoint.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped ENNReal NNReal Topology
+
+variable {Ω H P : Type*} [MeasurableSpace Ω] [MeasurableSpace H]
+  [Countable H] [MeasurableSingletonClass H]
+
+/-- Consistent conditional probability laws, observed histories and one-period transitions. -/
+structure SignedPathProblem (Ω H P : Type*) [MeasurableSpace Ω] [MeasurableSpace H] where
+  path : P → ℕ → Kernel H Ω
+  next : P → ℕ → Kernel H H
+  path_probability : ∀ σ t, IsMarkovKernel (path σ t)
+  next_probability : ∀ σ t, IsMarkovKernel (next σ t)
+  history : ℕ → Ω → H
+  history_measurable : ∀ t, Measurable (history t)
+  support : ∀ σ t h, ∀ᵐ ω ∂path σ t h, history t ω = h
+  tower : ∀ σ t, (path σ (t + 1)) ∘ₖ (next σ t) = path σ t
+
+attribute [instance] SignedPathProblem.path_probability SignedPathProblem.next_probability
+
+/-- Conditional expected utility from a history under a given strategy. -/
+noncomputable def signedPathValue (D : SignedPathProblem Ω H P) (u : Ω → EReal)
+    (σ : P) (t : ℕ) (h : H) : EReal := extendedExpectation (D.path σ t h) u
+
+/-- The extended supremum of feasible conditional strategy values. -/
+noncomputable def signedOptimalValue (D : SignedPathProblem Ω H P) (u : Ω → EReal)
+    (t : ℕ) (h : H) : EReal := ⨆ σ, signedPathValue D u σ t h
+
+/-- Conservation preserves the optimal continuation value over one period. -/
+def SignedConserving (D : SignedPathProblem Ω H P) (u : Ω → EReal) (σ : P) : Prop :=
+  ∀ t h, signedOptimalValue D u t h =
+    extendedExpectation (D.next σ t h) (signedOptimalValue D u (t + 1))
+
+/-- Unimprovability rules out a profitable one-period deviation followed by the same plan. -/
+def SignedUnimprovable (D : SignedPathProblem Ω H P) (u : Ω → EReal) (σ : P) : Prop :=
+  ∀ π t h, extendedExpectation (D.next π t h) (signedPathValue D u σ (t + 1)) ≤
+    signedPathValue D u σ t h
+
+omit [Countable H] [MeasurableSingletonClass H] in
+/-- The conditional expectation of an already observed quantity is that quantity. -/
+theorem observed_expectation (D : SignedPathProblem Ω H P) (σ : P) (t : ℕ)
+    (h : H) (v : H → EReal) :
+    extendedExpectation (D.path σ t h) (fun ω => v (D.history t ω)) = v h := by
+  calc
+    _ = extendedExpectation (D.path σ t h) (fun _ => v h) :=
+      extendedExpectation_congr_ae _ ((D.support σ t h).mono fun _ he => congrArg v he)
+    _ = _ := extendedExpectation_const_ereal _ _
+
+/-- One-step conservation iterates through every finite number of periods. -/
+theorem signed_conservation_iterates (D : SignedPathProblem Ω H P) (σ : P)
+    (v : ℕ → H → EReal) (K : ℝ≥0) (hb : ∀ t h, v t h ≤ ((K : ℝ) : EReal))
+    (hc : ∀ t h, v t h = extendedExpectation (D.next σ t h) (v (t + 1)))
+    (n t : ℕ) (h : H) :
+    v t h = extendedExpectation (D.path σ t h) (fun ω => v (t + n) (D.history (t + n) ω)) := by
+  induction n generalizing t h with
+  | zero => exact (observed_expectation D σ t h (v t)).symm
+  | succ n ih =>
+      let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
+      have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
+      have ht := extendedExpectation_comp_upper (D.next σ t) (D.path σ (t + 1)) h
+        hm K (fun ω => hb _ _)
+      rw [D.tower] at ht
+      rw [ht, hc t h]
+      apply congrArg (extendedExpectation (D.next σ t h))
+      funext k
+      simpa only [f, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using ih (t + 1) k
+
+/-- One-step no-improvement iterates through every finite block of deviations. -/
+theorem signed_no_improvement_iterates (D : SignedPathProblem Ω H P) (π : P)
+    (v : ℕ → H → EReal) (K : ℝ≥0) (hb : ∀ t h, -((K : ℝ) : EReal) ≤ v t h)
+    (hc : ∀ t h, extendedExpectation (D.next π t h) (v (t + 1)) ≤ v t h)
+    (n t : ℕ) (h : H) :
+    extendedExpectation (D.path π t h) (fun ω => v (t + n) (D.history (t + n) ω)) ≤ v t h := by
+  induction n generalizing t h with
+  | zero => exact (observed_expectation D π t h (v t)).le
+  | succ n ih =>
+      let f : Ω → EReal := fun ω => v (t + (n + 1)) (D.history (t + (n + 1)) ω)
+      have hm : Measurable f := (measurable_of_countable _).comp (D.history_measurable _)
+      have ht := extendedExpectation_comp_lower (D.next π t) (D.path π (t + 1)) h
+        hm K (fun ω => hb _ _)
+      rw [D.tower] at ht
+      rw [ht]
+      apply le_trans (extendedExpectation_mono _ ?_) (hc t h)
+      intro k
+      simpa only [f, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using ih (t + 1) k
+
+omit [Countable H] [MeasurableSingletonClass H] in
+/-- Conditional expected utility cannot exceed the best compatible complete-history utility. -/
+theorem signedPathValue_le_upperEnvelope (D : SignedPathProblem Ω H P) (u : Ω → EReal)
+    (σ : P) (t : ℕ) (ω : Ω) :
+    signedPathValue D u σ t (D.history t ω) ≤ upperHistoryEnvelope D.history u t ω := by
+  have h := extendedExpectation_mono_ae (D.path σ t (D.history t ω))
+    ((D.support σ t (D.history t ω)).mono fun η he =>
+      le_iSup_of_le η (le_iSup_of_le he le_rfl) :
+        ∀ᵐ η ∂D.path σ t (D.history t ω), u η ≤ upperHistoryEnvelope D.history u t ω)
+  simpa only [extendedExpectation_const_ereal, signedPathValue] using h
+
+omit [Countable H] [MeasurableSingletonClass H] in
+/-- Conditional expected utility cannot fall below the worst compatible utility. -/
+theorem lowerEnvelope_le_signedPathValue (D : SignedPathProblem Ω H P) (u : Ω → EReal)
+    (σ : P) (t : ℕ) (ω : Ω) :
+    lowerHistoryEnvelope D.history u t ω ≤ signedPathValue D u σ t (D.history t ω) := by
+  have h := extendedExpectation_mono_ae (D.path σ t (D.history t ω))
+    ((D.support σ t (D.history t ω)).mono fun η he =>
+      iInf_le_of_le η (iInf_le_of_le he le_rfl) :
+        ∀ᵐ η ∂D.path σ t (D.history t ω), lowerHistoryEnvelope D.history u t ω ≤ u η)
+  simpa only [extendedExpectation_const_ereal, signedPathValue] using h
+
+/-- Countable partial histories make upper envelopes measurable without selecting a maximizer. -/
+theorem upperEnvelope_measurable (D : SignedPathProblem Ω H P) (u : Ω → EReal) (t : ℕ) :
+    Measurable (upperHistoryEnvelope D.history u t) := by
+  exact (measurable_of_countable _ : Measurable
+    (fun h => ⨆ η, ⨆ (_ : D.history t η = h), u η)).comp (D.history_measurable t)
+
+/-- Countable partial histories also make lower envelopes measurable. -/
+theorem lowerEnvelope_measurable (D : SignedPathProblem Ω H P) (u : Ω → EReal) (t : ℕ) :
+    Measurable (lowerHistoryEnvelope D.history u t) := by
+  exact (measurable_of_countable _ : Measurable
+    (fun h => ⨅ η, ⨅ (_ : D.history t η = h), u η)).comp (D.history_measurable t)
+
+/-- **Proposition A6.7**, upper-convergent case: conserving strategies are optimal. -/
+theorem conserving_optimal_upper_convergent (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.history) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, u ω ≤ ((K : ℝ) : EReal))
+    (ht : ∀ ω, Tendsto (fun n => upperHistoryEnvelope D.history u n ω) atTop (𝓝 (u ω)))
+    {σ : P} (hσ : SignedConserving D u σ) (t : ℕ) (h : H) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have hv : ∀ s k, signedOptimalValue D u s k ≤ ((K : ℝ) : EReal) := by
+    intro s k
+    apply iSup_le
+    intro π
+    have hp := extendedExpectation_mono (D.path π s k) hb
+    simpa only [signedPathValue, extendedExpectation_const] using hp
+  have hlim := extendedExpectation_tendsto_antitone (D.path σ t h)
+    (fun n => upperEnvelope_measurable D u (t + n)) hu K
+    (fun n ω => upperHistoryEnvelope_le D.history u hb (t + n) ω) hb
+    (fun ω i j hij => upperHistoryEnvelope_antitone D.history hh u ω (Nat.add_le_add_left hij t))
+    (fun ω => by
+      simpa only [Function.comp_def, Nat.add_comm] using
+        (ht ω).comp (tendsto_add_atTop_nat t))
+  apply le_antisymm (le_iSup (fun π => signedPathValue D u π t h) σ)
+  change signedOptimalValue D u t h ≤ extendedExpectation (D.path σ t h) u
+  apply ge_of_tendsto hlim
+  apply Eventually.of_forall
+  intro n
+  rw [signed_conservation_iterates D σ (signedOptimalValue D u) K hv hσ n t h]
+  apply extendedExpectation_mono
+  intro ω
+  exact iSup_le fun π => signedPathValue_le_upperEnvelope D u π (t + n) ω
+
+/-- **Proposition A6.7**, lower-convergent case: unimprovable strategies are optimal. -/
+theorem unimprovable_optimal_lower_convergent (D : SignedPathProblem Ω H P)
+    (hh : HistoryRefines D.history) {u : Ω → EReal} (hu : Measurable u) (K : ℝ≥0)
+    (hb : ∀ ω, -((K : ℝ) : EReal) ≤ u ω)
+    (ht : ∀ ω, Tendsto (fun n => lowerHistoryEnvelope D.history u n ω) atTop (𝓝 (u ω)))
+    {σ : P} (hσ : SignedUnimprovable D u σ) (t : ℕ) (h : H) :
+    signedPathValue D u σ t h = signedOptimalValue D u t h := by
+  have hv : ∀ s k, -((K : ℝ) : EReal) ≤ signedPathValue D u σ s k := by
+    intro s k
+    have hp := extendedExpectation_mono (D.path σ s k) hb
+    simpa only [signedPathValue, ← EReal.coe_neg, extendedExpectation_const] using hp
+  apply le_antisymm (le_iSup (fun π => signedPathValue D u π t h) σ)
+  apply iSup_le
+  intro π
+  have hl n ω : -((K : ℝ) : EReal) ≤ lowerHistoryEnvelope D.history u (t + n) ω :=
+    le_iInf fun η => le_iInf fun _ => hb η
+  have hlim := extendedExpectation_tendsto_monotone (D.path π t h)
+    (fun n => lowerEnvelope_measurable D u (t + n)) hu K hl hb
+    (fun ω i j hij => lowerHistoryEnvelope_monotone D.history hh u ω
+      (Nat.add_le_add_left hij t))
+    (fun ω => by
+      simpa only [Function.comp_def, Nat.add_comm] using
+        (ht ω).comp (tendsto_add_atTop_nat t))
+  change extendedExpectation (D.path π t h) u ≤ signedPathValue D u σ t h
+  apply le_of_tendsto hlim
+  apply Eventually.of_forall
+  intro n
+  have hi := signed_no_improvement_iterates D π (signedPathValue D u σ) K hv (hσ π) n t h
+  exact (extendedExpectation_mono _ fun ω =>
+    lowerEnvelope_le_signedPathValue D u σ (t + n) ω).trans hi
+
+/-- A fully observed persistent state supplies a nonvacuous conditional-kernel model. -/
+noncomputable def fullyObservedProblem : SignedPathProblem H H P where
+  path := fun _ _ => Kernel.id
+  next := fun _ _ => Kernel.id
+  path_probability := fun _ _ => inferInstance
+  next_probability := fun _ _ => inferInstance
+  history := fun _ => id
+  history_measurable := fun _ => measurable_id
+  support := fun _ _ h => by
+    simpa only [Kernel.id_apply, Filter.EventuallyEq, Function.const_apply, id_eq] using
+      (ae_eq_dirac (a := h) id)
+  tower := fun _ _ => Kernel.id_comp Kernel.id
+
+omit [Countable H] in
+/-- In the fully observed model the conditional value is exactly the observed utility. -/
+theorem fullyObservedProblem_value (u : H → EReal) (σ : P) (t : ℕ) (h : H) :
+    signedPathValue fullyObservedProblem u σ t h = u h :=
+  observed_expectation fullyObservedProblem σ t h u
+
+omit [Countable H] in
+/-- The model's optimal value is also the observed utility, on arbitrary states. -/
+theorem fullyObservedProblem_optimal [Nonempty P] (u : H → EReal) (t : ℕ) (h : H) :
+    signedOptimalValue (fullyObservedProblem : SignedPathProblem H H P) u t h = u h := by
+  simp only [signedOptimalValue, fullyObservedProblem_value, iSup_const]
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Reward conditions implying optimality
+
+Kreps I, Proposition A6.8, pp. 501–504. The history-envelope convergence results
+combine with the signed verification theorem. Infinite cumulative rewards and losses
+remain in the domain; no bounded or finite-state replacement is made.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter MeasureTheory
+open scoped ENNReal NNReal Topology
+
+variable {Ω H P : Type*}
+
+/-- Positive rewards have lower-convergent utility in the signed extended-real domain. -/
+theorem positive_rewards_ereal_lower_convergence (history : ℕ → Ω → H)
+    (r : ℕ → Ω → ℝ≥0∞) (hr : RewardAdapted history r) (ω : Ω) :
+    Tendsto (fun t => lowerHistoryEnvelope history
+      (fun η => (totalReward r η : EReal)) t ω) atTop (𝓝 (totalReward r ω : EReal)) := by
+  have ht : Tendsto (fun t => truncatedReward r t ω) atTop (𝓝 (totalReward r ω)) := by
+    rw [totalReward_eq_iSup]
+    exact tendsto_atTop_iSup (fun _ _ h => truncatedReward_monotone r h ω)
+  have hp := continuous_coe_ennreal_ereal.tendsto _ |>.comp ht
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le hp tendsto_const_nhds
+  · intro t
+    apply le_iInf
+    intro η
+    apply le_iInf
+    intro he
+    apply EReal.coe_ennreal_le_coe_ennreal_iff.mpr
+    exact (truncatedReward_le_lowerEnvelope history r hr t ω).trans
+      (iInf_le_of_le η (iInf_le_of_le he le_rfl))
+  · exact fun t => lowerHistoryEnvelope_le_utility history
+      (fun η => (totalReward r η : EReal)) t ω
+
+variable [MeasurableSpace Ω] [MeasurableSpace H] [Countable H] [MeasurableSingletonClass H]
+
+/-- **Proposition A6.8(a)**: with positive rewards, every unimprovable strategy is optimal. -/
+theorem proposition_A6_8a (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
+    (r : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (r n)) (hr : RewardAdapted D.history r)
+    {σ : P} (hσ : SignedUnimprovable D (fun ω => (totalReward r ω : EReal)) σ)
+    (t : ℕ) (h : H) :
+    signedPathValue D (fun ω => (totalReward r ω : EReal)) σ t h =
+      signedOptimalValue D (fun ω => (totalReward r ω : EReal)) t h := by
+  have hu : Measurable (fun ω => (totalReward r ω : EReal)) :=
+    continuous_coe_ennreal_ereal.measurable.comp (Measurable.tsum hm)
+  apply unimprovable_optimal_lower_convergent D hh hu 0
+  · intro ω
+    simpa only [NNReal.coe_zero, EReal.coe_zero, neg_zero] using
+      EReal.coe_ennreal_nonneg (totalReward r ω)
+  · exact positive_rewards_ereal_lower_convergence D.history r hr
+  · exact hσ
+
+/-- **Proposition A6.8(b)**: with negative rewards, every conserving strategy is optimal. -/
+theorem proposition_A6_8b (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
+    (c : ℕ → Ω → ℝ≥0∞) (hm : ∀ n, Measurable (c n)) (hc : RewardAdapted D.history c)
+    {σ : P} (hσ : SignedConserving D (fun ω => -(totalReward c ω : EReal)) σ)
+    (t : ℕ) (h : H) :
+    signedPathValue D (fun ω => -(totalReward c ω : EReal)) σ t h =
+      signedOptimalValue D (fun ω => -(totalReward c ω : EReal)) t h := by
+  have hu : Measurable (fun ω => -(totalReward c ω : EReal)) :=
+    (continuous_coe_ennreal_ereal.measurable.comp (Measurable.tsum hm)).neg
+  apply conserving_optimal_upper_convergent D hh hu 0
+  · intro ω
+    simpa only [NNReal.coe_zero, EReal.coe_zero, EReal.neg_le_zero] using
+      EReal.coe_ennreal_nonneg (totalReward c ω)
+  · exact negative_rewards_upper_convergence D.history c hc
+  · exact hσ
+
+/-- **Proposition A6.8(c)**: either verification condition suffices for bounded discounting. -/
+theorem proposition_A6_8c (D : SignedPathProblem Ω H P) (hh : HistoryRefines D.history)
+    (r : ℕ → Ω → ℝ) (hm : ∀ n, Measurable (r n)) (hr : SignedRewardAdapted D.history r)
+    {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (M : ℝ≥0)
+    (hb : ∀ n ω, ‖r n ω‖ ≤ (M : ℝ)) {σ : P}
+    (hσ : SignedConserving D (fun ω => (discountedTotal δ r ω : EReal)) σ ∨
+      SignedUnimprovable D (fun ω => (discountedTotal δ r ω : EReal)) σ)
+    (t : ℕ) (h : H) :
+    signedPathValue D (fun ω => (discountedTotal δ r ω : EReal)) σ t h =
+      signedOptimalValue D (fun ω => (discountedTotal δ r ω : EReal)) t h := by
+  let K : ℝ≥0 := ⟨(M : ℝ) / (1 - δ), div_nonneg M.coe_nonneg (sub_pos.mpr hδ').le⟩
+  have hu : Measurable (fun ω => (discountedTotal δ r ω : EReal)) :=
+    continuous_coe_real_ereal.measurable.comp (discountedTotal_measurable δ hm)
+  have hp ω : (discountedTotal δ r ω : EReal) ≤ ((K : ℝ) : EReal) :=
+    EReal.coe_le_coe (abs_le.mp (discountedTotal_norm_le hδ hδ' r hb ω)).2
+  have hn ω : -((K : ℝ) : EReal) ≤ (discountedTotal δ r ω : EReal) := by
+    rw [← EReal.coe_neg]
+    exact EReal.coe_le_coe (abs_le.mp (discountedTotal_norm_le hδ hδ' r hb ω)).1
+  rcases hσ with hc | hi
+  · exact conserving_optimal_upper_convergent D hh hu K hp
+      (discounted_upper_envelope_converges D.history r hr hδ hδ' hb) hc t h
+  · exact unimprovable_optimal_lower_convergent D hh hu K hn
+      (discounted_lower_envelope_converges D.history r hr hδ hδ' hb) hi t h
+
+end Kreps.DynamicChoice
+
 set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.FullMenus
 #print axioms Kreps.DynamicChoice.ChoiceRule
@@ -4466,3 +5175,59 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.delayedLoss_infinite_optimum
 #print axioms Kreps.DynamicChoice.delayedLoss_optima_converge_zero
 #print axioms Kreps.DynamicChoice.delayedLoss_value_iteration_fails
+#print axioms Kreps.DynamicChoice.extendedExpectation_lower_shift
+#print axioms Kreps.DynamicChoice.extendedExpectation_tendsto_monotone
+#print axioms Kreps.DynamicChoice.quasiIntegrable_of_lower_bound
+#print axioms Kreps.DynamicChoice.extendedExpectation_neg
+#print axioms Kreps.DynamicChoice.quasiIntegrable_of_upper_bound
+#print axioms Kreps.DynamicChoice.extendedExpectation_mono
+#print axioms Kreps.DynamicChoice.extendedExpectation_const
+#print axioms Kreps.DynamicChoice.extendedExpectation_mono_ae
+#print axioms Kreps.DynamicChoice.extendedExpectation_congr_ae
+#print axioms Kreps.DynamicChoice.extendedExpectation_const_ereal
+#print axioms Kreps.DynamicChoice.extendedExpectation_tendsto_antitone
+#print axioms Kreps.DynamicChoice.negative_rewards_upper_envelope_bound
+#print axioms Kreps.DynamicChoice.negative_rewards_upper_convergence
+#print axioms Kreps.DynamicChoice.extendedExpectation_comp_lower
+#print axioms Kreps.DynamicChoice.extendedExpectation_comp_upper
+#print axioms Kreps.DynamicChoice.PartialHistory
+#print axioms Kreps.DynamicChoice.HistoryTransition
+#print axioms Kreps.DynamicChoice.conditionalPathLaw
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_isMarkov
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_marginal
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_past
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_next
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_unique
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_comp
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_lintegral
+#print axioms Kreps.DynamicChoice.conditionalPathLaw_expectation
+#print axioms Kreps.DynamicChoice.SignedPathProblem
+#print axioms Kreps.DynamicChoice.SignedPathProblem.mk
+#print axioms Kreps.DynamicChoice.SignedPathProblem.path
+#print axioms Kreps.DynamicChoice.SignedPathProblem.next
+#print axioms Kreps.DynamicChoice.SignedPathProblem.path_probability
+#print axioms Kreps.DynamicChoice.SignedPathProblem.next_probability
+#print axioms Kreps.DynamicChoice.SignedPathProblem.history
+#print axioms Kreps.DynamicChoice.SignedPathProblem.history_measurable
+#print axioms Kreps.DynamicChoice.SignedPathProblem.support
+#print axioms Kreps.DynamicChoice.SignedPathProblem.tower
+#print axioms Kreps.DynamicChoice.signedPathValue
+#print axioms Kreps.DynamicChoice.signedOptimalValue
+#print axioms Kreps.DynamicChoice.SignedConserving
+#print axioms Kreps.DynamicChoice.SignedUnimprovable
+#print axioms Kreps.DynamicChoice.observed_expectation
+#print axioms Kreps.DynamicChoice.signed_conservation_iterates
+#print axioms Kreps.DynamicChoice.signed_no_improvement_iterates
+#print axioms Kreps.DynamicChoice.signedPathValue_le_upperEnvelope
+#print axioms Kreps.DynamicChoice.lowerEnvelope_le_signedPathValue
+#print axioms Kreps.DynamicChoice.upperEnvelope_measurable
+#print axioms Kreps.DynamicChoice.lowerEnvelope_measurable
+#print axioms Kreps.DynamicChoice.conserving_optimal_upper_convergent
+#print axioms Kreps.DynamicChoice.unimprovable_optimal_lower_convergent
+#print axioms Kreps.DynamicChoice.fullyObservedProblem
+#print axioms Kreps.DynamicChoice.fullyObservedProblem_value
+#print axioms Kreps.DynamicChoice.fullyObservedProblem_optimal
+#print axioms Kreps.DynamicChoice.positive_rewards_ereal_lower_convergence
+#print axioms Kreps.DynamicChoice.proposition_A6_8a
+#print axioms Kreps.DynamicChoice.proposition_A6_8b
+#print axioms Kreps.DynamicChoice.proposition_A6_8c

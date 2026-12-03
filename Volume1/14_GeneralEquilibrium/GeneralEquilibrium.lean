@@ -27,6 +27,9 @@ import GeneralEquilibrium.InteriorExcessDemandExamples
 import GeneralEquilibrium.BoundaryPriceMap
 import GeneralEquilibrium.NormalizedCounterexample
 import GeneralEquilibrium.EquilibriumContinuity
+import GeneralEquilibrium.ResourceBoundedExistence
+import GeneralEquilibrium.ResourceBoundedExamples
+import GeneralEquilibrium.ProductionBounds
 
 /-!
 # General equilibrium

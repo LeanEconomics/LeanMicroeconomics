@@ -25,6 +25,12 @@ import TimeAndUncertainty.FuturesBudgets
 import TimeAndUncertainty.FuturesEquilibria
 import TimeAndUncertainty.CashClaims
 
+import TimeAndUncertainty.RealDividends
+import TimeAndUncertainty.InsatiabilityExamples
+import TimeAndUncertainty.Figure16
+import TimeAndUncertainty.MarketCounts
+import TimeAndUncertainty.ExchangeWelfare
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

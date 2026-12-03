@@ -6,11 +6,10 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
-| §16.1, pp. 386–388 | Proved: tagged contingencies, refinement, unique ancestors and terminal-state identification. | `FuturesBudgets`, `FuturesEquilibria` | Literal contingent wheat-futures budgets, equilibrium correspondence and spot rescaling. |
-| `CashClaims` | Monetary claims, primitive budget equivalence and exact clearing portfolios under weaker insatiability. |
-| `Information` |
+| §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `Information`, `InformationTree`, `Figure16` |
+| Proposition 16.2, p. 391, exchange case | Proved: unrestricted equilibrium prices are nonnegative, wheat prices are positive, budgets bind and allocations are Pareto efficient. The production wrapper remains open. | `ExchangeWelfare` |
 | Definition 16.3; Proposition 16.4, pp. 393–398 | Proved: exact wheat-futures budgets, positive wheat/futures prices, both allocation conversions and market-clearing positions; independent future spot rescaling. | `FuturesBudgets`, `FuturesEquilibria` |
-| Problem 16.2(b,c), p. 432 | Proved: monetary contingent claims give the same allocation correspondence under the weaker Assumption 16.1', with strict claim prices derived. | `CashClaims` |
+| Problem 16.2(a–c), p. 432 | Proved: the assumptions have a strict implication, witnessed by a regular corn-only consumer; monetary claims give the allocation correspondence under the weaker assumption. | `InsatiabilityExamples`, `CashClaims` |
 | Definitions 16.6–16.7, pp. 404–406 | Formalized: ex-dividend cash flows, legitimate portfolios, EPPPE, arbitrage and economic viability. | `FinancialMarkets`, `DynamicEconomy`, `Viability` |
 | Proposition 16.8(a), p. 406 | Proved: attainable transfers form a linear subspace. | `FinancialMarkets` |
 | Proposition 16.8(b), pp. 406–407 | Proved: viability, no arbitrage and strictly positive state prices are equivalent; the supporting economy is constructed. | `StatePrices`, `DynamicEconomy`, `Viability` |
@@ -19,6 +18,8 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Lemma 16.10, p. 411 | Proved: root-to-node unit transfers with negative root cost characterize completeness. | `CompleteMarkets`, `EquilibriumConsequences` |
 | Lemma 16.11; Problem 16.5, pp. 411–412, 433 | Proved: viable prices equal discounted future dividends; the converse price construction is viable; positivity is exactly a positive future payout. | `PresentValue`, `SecurityPricing` |
 | Proposition 16.12, pp. 412–413 | Proved: EPPPE and Walrasian consumption allocations coincide, with prices and market-clearing portfolios constructed from the primitive assumptions. | `ReverseEquilibrium`, `CompleteEquivalence` |
+| §16.5, pp. 418–420 | Proved: normalized wheat-dividend budgets and full complete-market allocation correspondence, using contingent wheat prices as state prices. | `RealDividends` |
+| Table 16.1, p. 415 | Proved: every entry is calculated from the literal tree, with maxima over the sixteen realized state histories. | `MarketCounts` |
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
 | Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
@@ -33,6 +34,12 @@ proofs use Mathlib directly; no earlier chapter source files are copied into thi
 
 | Module | Purpose |
 | --- | --- |
+| `FuturesBudgets`, `FuturesEquilibria` | Literal wheat-futures budgets, positive prices, equilibrium correspondence and spot rescaling. |
+| `CashClaims` | Monetary claims, primitive budget equivalence and exact clearing portfolios under weaker insatiability. |
+| `RealDividends` | Wheat dividend valuation, normalized budgets and complete-market equilibrium correspondence. |
+| `InsatiabilityExamples` | A regular corn-only consumer separating Assumptions 16.1 and 16.1'. |
+| `Figure16`, `MarketCounts` | Exact information partitions, node counts and all computed Table 16.1 entries. |
+| `ExchangeWelfare` | Primitive unrestricted price signs, budget exhaustion and exchange Pareto efficiency. |
 | `Information` | Information partitions as equivalence relations, quotient cells and date tags. |
 | `EventTree`, `InformationTree` | Finite predecessor trees derived from information partitions and ancestral-chain proofs. |
 | `PresentValue`, `SecurityPricing` | Cash-flow telescoping, buy-and-hold plans, exact pricing formula and viable price construction. |
@@ -71,6 +78,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 228 declaration
-axiom audits: **120 theorems across 19 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 271 declaration
+axiom audits: **144 theorems across 24 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

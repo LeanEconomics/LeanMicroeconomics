@@ -51,3 +51,9 @@ the repository root, preserving independent Lake packages.
 `BoundedBudgetContinuity.linearBudget_companion` to independently varying price and
 wealth sequences. This is a local generalization, with no additional external source
 or Lake dependency.
+
+The Chapter 2 `SemiStrictlyQuasiConcaveUtility` and Chapter 9 constant-returns
+definitions were inspected when formalizing 14.10 and the zero-profit observation.
+The local assumptions use Mathlib quasi-concavity plus the same strict-mixture clause
+in ambient coordinates, and explicit ray closure, respectively. These are native
+chapter statements; no additional chapter dependency or full-file copy is introduced.

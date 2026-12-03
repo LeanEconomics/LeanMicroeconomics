@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T14:27:53.736849+00:00",
-  "theorems": 120,
+  "checked_at_utc": "2026-12-03T15:27:33.374769+00:00",
+  "theorems": 144,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -20,9 +20,14 @@
     "TimeAndUncertainty/CompleteEquivalence.lean": 3,
     "TimeAndUncertainty/FuturesBudgets.lean": 5,
     "TimeAndUncertainty/FuturesEquilibria.lean": 13,
-    "TimeAndUncertainty/CashClaims.lean": 10
+    "TimeAndUncertainty/CashClaims.lean": 10,
+    "TimeAndUncertainty/RealDividends.lean": 5,
+    "TimeAndUncertainty/InsatiabilityExamples.lean": 5,
+    "TimeAndUncertainty/Figure16.lean": 3,
+    "TimeAndUncertainty/MarketCounts.lean": 6,
+    "TimeAndUncertainty/ExchangeWelfare.lean": 5
   },
-  "audited_declarations": 228,
+  "audited_declarations": 271,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -1163,6 +1168,221 @@
       "name": "Kreps.TimeAndUncertainty.problem_16_2bc_reverse",
       "kind": "theorem",
       "module": "TimeAndUncertainty/CashClaims.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.realDividendMarket",
+      "kind": "def",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.realDividendMarket_normalized",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.RealEPPPE",
+      "kind": "def",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.realEPPPE_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.real_contingent_wheat_price",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_realEPPPE",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.real_complete_equivalence",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/RealDividends.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cornUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cornUtility_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cornUtility_monotone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cornUtility_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.cornUtility_contingency",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_2a_counterexample",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/InsatiabilityExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16Cell",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16Information",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_decidable",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16Tree",
+      "kind": "def",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_cell_counts",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_node_count",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_omega4_history",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/Figure16.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16PossibleStates",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16Successors",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16StateMarkets",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16RollingMarkets",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_state_markets_max",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_rolling_markets_max",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_rolling_simultaneous_max",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_state_simultaneous_max",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16FullClaims",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16_full_claims_count",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.figure16MarketTable",
+      "kind": "def",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.table_16_1",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/MarketCounts.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.optimal_price_nonnegative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.consumption_nonnegative",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.budget",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.unrestricted_to_walrasian",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.weakly_preferred_expenditure_ge",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_exchange_pareto",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.proposition_16_2_exchange",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExchangeWelfare.lean"
     }
   ],
   "full_build": "passed",
@@ -2222,6 +2442,214 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.realDividendMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.realDividendMarket_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.RealEPPPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.realEPPPE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.real_contingent_wheat_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_realEPPPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.real_complete_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cornUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cornUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cornUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cornUtility_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.cornUtility_contingency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_2a_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16Cell": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.figure16Information": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_decidable": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.figure16Tree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_cell_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_node_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_omega4_history": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16PossibleStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16Successors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16StateMarkets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16RollingMarkets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_state_markets_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_rolling_markets_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_rolling_simultaneous_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_state_simultaneous_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16FullClaims": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16_full_claims_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.figure16MarketTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.table_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.optimal_price_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.consumption_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.unrestricted_to_walrasian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.weakly_preferred_expenditure_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_exchange_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.proposition_16_2_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -2244,16 +2672,21 @@
     "TimeAndUncertainty/FuturesBudgets.lean": "ceb4a7e0ea7372010ab38907b2d89c4c5d9703a8ea04009b631d7c89ffda5e06",
     "TimeAndUncertainty/FuturesEquilibria.lean": "250396abfd0e4bac530abcd97de2179472c6ade091798818521f8cebe5d33122",
     "TimeAndUncertainty/CashClaims.lean": "9c78354d1d95cfcd3970eb0b2a41e4535ce8766400dfd538015494f5d3c50f72",
-    "TimeAndUncertainty.lean": "a6c1259ebbf7a173c6e0cc84ea44e842fd97254d4c300b9cbd7faa162cb2ee18",
+    "TimeAndUncertainty/RealDividends.lean": "76da641e32c52fb6f5c557d1d39e614e4f975fa8facac5dfc51c4c4f25099f58",
+    "TimeAndUncertainty/InsatiabilityExamples.lean": "41d9ef4f09559082a6abdffff2511b3518796105b79bbdf103226e92867f6e65",
+    "TimeAndUncertainty/Figure16.lean": "58d2e32197f26b8fa234514550cc74b7e536b4e4011ada7e8eb871329dc3dabc",
+    "TimeAndUncertainty/MarketCounts.lean": "83f6370eac6ac072d806e3f726600a8b9be19ff04813a8954dbf5867b62cb042",
+    "TimeAndUncertainty/ExchangeWelfare.lean": "b717140bd466f0495f17221e50322eea1ad12eb3cda258bd8fa6cea01fd80bb5",
+    "TimeAndUncertainty.lean": "11307c1f10bf0b9cc74db40466c6b1e6fde2658996d4c459a49f1b8246bd0f0a",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "0766953af5bf9d456bede52553de90fd76db393bc7a9bbb039ef3aa567305c48",
+    "proof-manifest.json": "944b63f3ac16019974c228a7abe3c71ed13bc25eec2bf53cf301c82a30e1f5ae",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "903e936313e83046fed4ac28e05622837f26e027f72af1bf1fd47a1f1d82704c",
+  "fresh_audit_sha256": "cb15a18f2a0af766860c3b704ef205cf7a054fc26aa786acbe4289f8f4d7a302",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: refining information partitions with finite event-tree construction; Definition 16.3, full Proposition 16.4 and financial-claims counterpart under Assumption 16.1'; Definitions 16.6\u201316.7; full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12; Definition 16.14 and Proposition 16.15; Problems 16.2(b,c), 16.4\u201316.5 and exchange part of 16.13. Full remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; unrestricted-price pure-exchange Proposition 16.2; Definition 16.3 and full Proposition 16.4; complete Problem 16.2; Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Proposition 16.12 including normalized real dividends; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5 and exchange part of 16.13. Remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

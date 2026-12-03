@@ -5,6 +5,7 @@ import Mathlib.Tactic
 import Mathlib.Data.Fintype.Quotient
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Data.Setoid.Basic
 set_option autoImplicit false
 
 /-
@@ -2473,6 +2474,481 @@ theorem problem_16_2bc_reverse {u : H → (Option N → K → ℝ) → ℝ}
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Securities paying wheat and normalized complete-market equilibria
+
+Kreps I, §16.5, pp. 418–420. Real dividends are valued at the current wheat price.
+Normalizing that price to one recovers the financial budget exactly. The reverse
+equilibrium construction uses the contingent wheat prices as state prices, as required
+on p. 419; it does not retain the financial proof's arbitrary unit state prices.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S K H : Type*}
+
+/-- Cash value of wheat dividends at the spot prices, keeping all other security data. -/
+def realDividendMarket (A : Securities N S) (r : N → K → ℝ) (w : K) : Securities N S :=
+  { A with dividend := fun n s => r n w * A.dividend n s }
+
+/-- At unit wheat prices the real-dividend budget is exactly the financial budget. -/
+theorem realDividendMarket_normalized (A : Securities N S) {r : N → K → ℝ} {w : K}
+    (hr : ∀ n, r n w = 1) : realDividendMarket A r w = A := by
+  cases A
+  simp only [realDividendMarket, hr, one_mul]
+
+variable [Fintype S] [Fintype K] [Fintype H]
+
+/-- Section 16.5's EPPPE: wheat dividends valued in spot markets, with wheat as numeraire. -/
+def RealEPPPE (A : Securities N S) (w : K) (u : H → (N → K → ℝ) → ℝ)
+    (e : H → N → K → ℝ) (r : N → K → ℝ) (x : H → N → K → ℝ)
+    (y : H → N → S → ℝ) : Prop :=
+  (∀ n, r n w = 1) ∧ EPPPE (realDividendMarket A r w) u e r x y
+
+/-- Normalization preserves every feasibility, optimality and clearing clause. -/
+theorem realEPPPE_iff (A : Securities N S) (w : K) (u : H → (N → K → ℝ) → ℝ)
+    (e : H → N → K → ℝ) (r : N → K → ℝ) (x : H → N → K → ℝ)
+    (y : H → N → S → ℝ) :
+    RealEPPPE A w u e r x y ↔ (∀ n, r n w = 1) ∧ EPPPE A u e r x y := by
+  constructor
+  · rintro ⟨hr, he⟩
+    exact ⟨hr, (realDividendMarket_normalized A hr) ▸ he⟩
+  · rintro ⟨hr, he⟩
+    exact ⟨hr, (realDividendMarket_normalized A hr).symm ▸ he⟩
+
+variable [Fintype N]
+
+omit [Fintype K] [Fintype N] in
+/-- Under normalized spot prices the all-at-once wheat price equals its state price. -/
+theorem real_contingent_wheat_price (π : N → ℝ) {r : N → K → ℝ} {w : K}
+    (hr : ∀ n, r n w = 1) (n : N) : π n * r n w = π n := by
+  rw [hr n, mul_one]
+
+/-- The specific repair of Proposition 16.12 on p. 419: state prices are contingent
+wheat prices, spot prices are their ratios, and security prices are present values. -/
+theorem walrasian_to_realEPPPE [Nonempty H] (T : EventTree (Option N))
+    (A : Securities (Option N) S) (ht : A.predecessor = T.predecessor)
+    (hc : UniversallyComplete A) {w : K} {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} {p : Option N → K → ℝ}
+    (hu : WheatRegularConsumers w u) (he : WalrasianExchange u e p x) :
+    ∃ y, RealEPPPE (reprice A (presentValuePrice T A (fun n => p n w))) w u e
+      (fun n k => p n k / p n w) x y := by
+  have hw : ∀ n, 0 < p n w := walrasian_wheat_positive he hu.2
+  obtain ⟨hv, hπ⟩ := presentValue_market T A ht hw
+  have hp : (fun n k => p n w * (p n k / p n w)) = p := by
+    funext n k
+    field_simp [(hw n).ne']
+  have hwal : WalrasianExchange u e (fun n k => p n w * (p n k / p n w)) x := by
+    rw [hp]
+    exact he
+  obtain ⟨y, hy⟩ := walrasian_to_epppe hπ (hc _ hv)
+    (fun n k => div_nonneg (he.price_nonnegative n k) (hw n).le)
+    hwal (fun h => (hu.1 h).2.2)
+  refine ⟨y, (realEPPPE_iff _ _ _ _ _ _ _).mpr ⟨?_, hy⟩⟩
+  intro n
+  exact div_self (hw n).ne'
+
+/-- Proposition 16.12 remains valid for real dividends under Assumption 16.1,
+including the required unit-wheat normalization of every contingency spot market. -/
+theorem real_complete_equivalence [Nonempty H] (T : EventTree (Option N))
+    (A : Securities (Option N) S) (ht : A.predecessor = T.predecessor)
+    (hc : UniversallyComplete A) {w : K} {u : H → (Option N → K → ℝ) → ℝ}
+    {e x : H → Option N → K → ℝ} (hu : WheatRegularConsumers w u) :
+    (∃ (q : Option N → S → ℝ) (r : Option N → K → ℝ) (y : H → Option N → S → ℝ),
+      RealEPPPE (reprice A q) w u e r x y) ↔
+      ∃ p : Option N → K → ℝ, WalrasianExchange u e p x := by
+  constructor
+  · rintro ⟨q, r, y, he⟩
+    exact (proposition_16_12 T A ht hc (wheatRegularConsumers_regular hu)).mp
+      ⟨q, r, y, ((realEPPPE_iff _ _ _ _ _ _ _).mp he).2⟩
+  · rintro ⟨p, hp⟩
+    obtain ⟨y, hy⟩ := walrasian_to_realEPPPE T A ht hc hu hp
+    exact ⟨_, _, y, hy⟩
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The strict distinction between the two insatiability assumptions
+
+Kreps I, Problem 16.2(a), p. 432. A consumer who values corn at every contingency
+and ignores wheat satisfies Assumption 16.1' but not Assumption 16.1. Continuity,
+monotonicity, local insatiability and all contingency improvements are proved here.
+The converse implication was proved in `wheatRegularConsumers_regular`.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N : Type*} [Fintype N]
+
+/-- Utility counts corn (commodity one) and ignores wheat (commodity zero). -/
+def cornUtility (x : N → Fin 2 → ℝ) : ℝ := ∑ n, x n 1
+
+/-- The corn-only utility is continuous, including at the boundary of the orthant. -/
+theorem cornUtility_continuous : Continuous (cornUtility (N := N)) := by
+  exact continuous_finsetSum _ fun _ _ =>
+    (continuous_apply 1).comp (continuous_apply _)
+
+/-- Ignoring wheat still gives nondecreasing preferences over all commodities. -/
+theorem cornUtility_monotone : Monotone (cornUtility (N := N)) := by
+  intro x z hxz
+  exact Finset.sum_le_sum fun n _ => hxz n 1
+
+/-- Arbitrarily small positive additions of corn strictly improve the bundle. -/
+theorem cornUtility_lns [Nonempty N] : BundleLNS (cornUtility (N := N)) := by
+  intro x hx ε hε
+  let z : N → Fin 2 → ℝ := fun n k => x n k + ε / 2
+  refine ⟨z, fun n k => add_nonneg (hx n k) (half_pos hε).le, ?_, ?_⟩
+  · apply (dist_pi_lt_iff hε).mpr
+    intro n
+    apply (dist_pi_lt_iff hε).mpr
+    intro k
+    simp only [z, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+    linarith
+  · apply Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
+    intro n _
+    dsimp [z]
+    linarith
+
+/-- An extra unit of corn at one contingency witnesses its global insatiability. -/
+theorem cornUtility_contingency (n : N) : ContingencyInsatiable cornUtility n := by
+  classical
+  intro x hx
+  let z : N → Fin 2 → ℝ := fun m k => x m k + if m = n then 1 else 0
+  refine ⟨z, fun m k => ?_, fun m hm => ?_, ?_⟩
+  · dsimp [z]
+    split_ifs <;> linarith [hx m k]
+  · funext k
+    simp [z, hm]
+  · have he : cornUtility z = cornUtility x + 1 := by
+      simp [cornUtility, z, Finset.sum_add_distrib]
+    rw [he]
+    linarith
+
+/-- **Problem 16.2(a), counterexample:** Assumption 16.1' does not imply 16.1,
+even for one consumer and two commodities on any finite contingency set with a root. -/
+theorem problem_16_2a_counterexample :
+    RegularConsumers (fun _ : Fin 1 => cornUtility (N := Option N)) ∧
+      ¬ WheatRegularConsumers 0 (fun _ : Fin 1 => cornUtility (N := Option N)) := by
+  refine ⟨⟨fun _ => ⟨cornUtility_continuous.continuousOn,
+    cornUtility_monotone.monotoneOn _, cornUtility_lns⟩,
+    fun n => ⟨0, cornUtility_contingency n⟩⟩, ?_⟩
+  intro hw
+  obtain ⟨h, hh⟩ := hw.2 none
+  obtain ⟨z, _, hs, hc, hu⟩ := hh 0 (fun _ _ => le_rfl)
+  have hz : cornUtility z = cornUtility (0 : Option N → Fin 2 → ℝ) := by
+    apply Finset.sum_congr rfl
+    intro n _
+    cases n with
+    | none => exact hc 1 (by decide)
+    | some n => exact congrFun (hs (some n) (by simp)) 1
+  exact (ne_of_gt hu) hz
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal information tree of Figure 16.1
+
+Kreps I, Figure 16.1, p. 388. States are indexed from zero here, so index three is
+the printed state ω₄. Every row specifies the least state index in each information
+cell. The five rows retain dates even when the cells do not change.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Figure 16.1's five information partitions, read from the sixteen ordered leaves. -/
+def figure16Cell : Fin 5 → Fin 16 → Fin 16 :=
+  ![fun _ => 0,
+    ![0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 11, 11, 11, 11, 11],
+    ![0, 0, 0, 3, 3, 5, 5, 5, 8, 8, 8, 11, 11, 11, 11, 11],
+    ![0, 0, 0, 3, 3, 5, 6, 6, 8, 8, 8, 11, 12, 13, 13, 13],
+    id]
+
+/-- The literal partitions satisfy initial ignorance, terminal revelation and no forgetting. -/
+def figure16Information : InformationStructure (Fin 16) 4 where
+  information t := Setoid.ker (figure16Cell t)
+  initial := fun _ _ => rfl
+  terminal := fun _ _ => Iff.rfl
+  refines := by
+    change ∀ (s t : Fin 5), s ≤ t → ∀ ω ν,
+      figure16Cell t ω = figure16Cell t ν → figure16Cell s ω = figure16Cell s ν
+    decide
+
+/-- Decidable membership in the literal finite information cells. -/
+@[instance_reducible, instance]
+def figure16_decidable (t : Fin 5) : DecidableRel (figure16Information.information t).r :=
+  fun ω ν => inferInstanceAs (Decidable (figure16Cell t ω = figure16Cell t ν))
+
+/-- The drawing is an instance of the same event-tree primitives as the general pricing proof. -/
+def figure16Tree : EventTree (Contingency figure16Information) :=
+  informationEventTree figure16Information 0
+
+/-- The five dates contain exactly 1, 3, 5, 8 and 16 contingencies. -/
+theorem figure16_cell_counts (t : Fin 5) :
+    Fintype.card (Quotient (figure16Information.information t)) = ![1, 3, 5, 8, 16] t := by
+  trans Fintype.card (Set.range (figure16Cell t))
+  · exact Fintype.card_congr (Setoid.quotientKerEquivRange (figure16Cell t))
+  · fin_cases t <;> decide
+
+/-- The source's total of thirty-three nodes counts the actual date-tagged quotient cells. -/
+theorem figure16_node_count : Fintype.card (Contingency figure16Information) = 33 := by
+  rw [Fintype.card_sigma]
+  simp_rw [figure16_cell_counts]
+  decide
+
+/-- The printed ω₄ history: no new information between dates two and three. -/
+theorem figure16_omega4_history :
+    (fun t => figure16Cell t 3) = ![0, 0, 3, 3, 3] ∧
+      (∀ ω, figure16Cell 2 ω = figure16Cell 2 3 ↔ ω = 3 ∨ ω = 4) ∧
+      (∀ ω, figure16Cell 3 ω = figure16Cell 3 3 ↔ ω = 3 ∨ ω = 4) := by
+  decide
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Literal market counts in Table 16.1
+
+Kreps I, Table 16.1 and its counting conventions, p. 415. Counts are calculated
+from the actual information partitions of Figure 16.1. A state claim trades only
+while its terminal state remains possible; rolling claims trade once for each
+immediate successor. Maxima range over the sixteen realized state histories.
+These counting results do not assert the separate completeness results for the
+three security structures, which remain separate source obligations.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+/-- The still-possible terminal states in a realized contingency of Figure 16.1. -/
+def figure16PossibleStates (t : Fin 5) (ω : Fin 16) : Finset (Fin 16) :=
+  Finset.univ.filter fun ν => figure16Cell t ν = figure16Cell t ω
+
+/-- Immediate successors, represented by the next date's distinct canonical cells. -/
+def figure16Successors (t : Fin 4) (ω : Fin 16) : Finset (Fin 16) :=
+  (figure16PossibleStates t.castSucc ω).image (figure16Cell t.succ)
+
+/-- Total state-claim markets actually opened along one realized history. -/
+def figure16StateMarkets (ω : Fin 16) : ℕ :=
+  ∑ t : Fin 4, (figure16PossibleStates t.castSucc ω).card
+
+/-- Rolling claims are distinct at successive dates, and are counted once at issue. -/
+def figure16RollingMarkets (ω : Fin 16) : ℕ :=
+  ∑ t : Fin 4, (figure16Successors t ω).card
+
+/-- The most state-claim trading venues on any history is twenty-nine. -/
+theorem figure16_state_markets_max :
+    Finset.univ.sup figure16StateMarkets = 29 := by decide
+
+/-- At most ten rolling claims are issued along any history. -/
+theorem figure16_rolling_markets_max :
+    Finset.univ.sup figure16RollingMarkets = 10 := by decide
+
+/-- At most three rolling claims trade simultaneously, calculated from all successor sets. -/
+theorem figure16_rolling_simultaneous_max :
+    Finset.univ.sup (fun t : Fin 4 =>
+      Finset.univ.sup (fun ω : Fin 16 => (figure16Successors t ω).card)) = 3 := by decide
+
+/-- At most sixteen state claims trade simultaneously; none is traded after maturity. -/
+theorem figure16_state_simultaneous_max :
+    Finset.univ.sup (fun t : Fin 4 =>
+      Finset.univ.sup (fun ω : Fin 16 => (figure16PossibleStates t.castSucc ω).card)) =
+      16 := by decide
+
+/-- The full set of future contingent claims has one claim for each noninitial node. -/
+def figure16FullClaims : ℕ :=
+  (∑ t : Fin 5, (Finset.univ.image (figure16Cell t)).card) - 1
+
+/-- There are thirty-two noninitial contingencies in the literal tree. -/
+theorem figure16_full_claims_count : figure16FullClaims = 32 := by decide
+
+/-- Table 16.1, computed from the tree. Rows follow the printed order; columns are
+all-at-once, full contingent claims, state claims and rolling claims, respectively. -/
+def figure16MarketTable : Fin 5 → Fin 4 → ℕ :=
+  let full := figure16FullClaims
+  let stateTotal := Finset.univ.sup figure16StateMarkets
+  let rollingTotal := Finset.univ.sup figure16RollingMarkets
+  let stateNow := Finset.univ.sup fun t : Fin 4 =>
+    Finset.univ.sup fun ω : Fin 16 => (figure16PossibleStates t.castSucc ω).card
+  let rollingNow := Finset.univ.sup fun t : Fin 4 =>
+    Finset.univ.sup fun ω : Fin 16 => (figure16Successors t ω).card
+  ![![10, 5 * 10, 5 * 10, 5 * 10],
+    ![10 * full, full, 16, rollingTotal],
+    ![10 * full, full, stateTotal, rollingTotal],
+    ![10 * full, full, stateNow, rollingNow],
+    ![10 + 10 * full, 10 + full, 10 + stateNow, 10 + rollingNow]]
+
+/-- Every entry of the printed Table 16.1 follows from the literal information tree. -/
+theorem table_16_1 : figure16MarketTable =
+    ![![10, 50, 50, 50], ![320, 32, 16, 10], ![320, 32, 29, 10],
+      ![320, 32, 16, 3], ![330, 42, 26, 13]] := by decide
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Primitive price signs and welfare in the contingent exchange economy
+
+Kreps I, Proposition 16.2 and Problem 16.1(a,b), pp. 391 and 432, pure-exchange case.
+Prices initially have unrestricted sign. Nondecreasing and locally insatiable
+preferences rule out a negative price; welfare follows from local insatiability.
+The production-economy wrapper is a separate remaining source obligation.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N K H : Type*} [Fintype N] [Fintype K]
+
+/-- A negative price would let the consumer finance any improvement by accepting
+enough of that good. Nondecreasing preferences preserve the improvement. -/
+theorem optimal_price_nonnegative {u : (N → K → ℝ) → ℝ} {x p : N → K → ℝ}
+    {W : ℝ} (hx : NonnegativeBundle x)
+    (hm : MonotoneOn u {z | NonnegativeBundle z}) (hl : BundleLNS u)
+    (ho : ∀ z, NonnegativeBundle z → contingentValue p z ≤ W → u z ≤ u x) :
+    ∀ n k, 0 ≤ p n k := by
+  classical
+  intro n k
+  by_contra hneg
+  have hp : p n k < 0 := lt_of_not_ge hneg
+  obtain ⟨z, hz, _, hu⟩ := hl x hx 1 zero_lt_one
+  let a := max 0 ((W - contingentValue p z) / p n k)
+  have ha : 0 ≤ a := le_max_left _ _
+  let v : N → K → ℝ := fun m j => z m j + if m = n ∧ j = k then a else 0
+  have hzv : z ≤ v := by
+    intro m j
+    dsimp [v]
+    split_ifs <;> linarith
+  have hv : NonnegativeBundle v := fun m j => (hz m j).trans (hzv m j)
+  have hval : contingentValue p v = contingentValue p z + p n k * a := by
+    simp [contingentValue, dotProduct, v, mul_add, Finset.sum_add_distrib,
+      ite_and, mul_ite]
+  have hcost : p n k * a ≤ W - contingentValue p z := by
+    have hmul := mul_le_mul_of_nonpos_left (le_max_right 0
+      ((W - contingentValue p z) / p n k)) hp.le
+    simpa [a, mul_div_cancel₀ _ hp.ne] using hmul
+  have hbetter : u x < u v := hu.trans_le (hm hz hv hzv)
+  exact (not_lt_of_ge (ho v hv (by rw [hval]; linarith))) hbetter
+
+variable [Fintype H]
+variable (u : H → (N → K → ℝ) → ℝ) (e : H → N → K → ℝ)
+    (p : N → K → ℝ) (x : H → N → K → ℝ)
+
+/-- Exchange equilibrium before deriving the sign of its announced commodity prices. -/
+structure UnrestrictedWalrasianExchange : Prop where
+  consumption_nonnegative : ∀ h, NonnegativeBundle (x h)
+  budget : ∀ h, contingentValue p (x h) ≤ contingentValue p (e h)
+  optimal : ∀ h z, NonnegativeBundle z →
+    contingentValue p z ≤ contingentValue p (e h) → u h z ≤ u h (x h)
+  clearing : ∀ n k, (∑ h, x h n k) ≤ ∑ h, e h n k
+
+end Kreps.TimeAndUncertainty
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {N K H : Type*} [Fintype N] [Fintype K] [Fintype H]
+
+/-- Nonnegative prices are a consequence, rather than a premise, of unrestricted equilibrium. -/
+theorem unrestricted_to_walrasian [Nonempty H] {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {p : N → K → ℝ}
+    (he : UnrestrictedWalrasianExchange u e p x) (hu : RegularConsumers u) :
+    WalrasianExchange u e p x := by
+  obtain ⟨h⟩ := ‹Nonempty H›
+  exact ⟨optimal_price_nonnegative (he.consumption_nonnegative h) (hu.1 h).2.1
+    (hu.1 h).2.2 (he.optimal h), he.consumption_nonnegative, he.budget,
+    he.optimal, he.clearing⟩
+
+/-- A weakly preferred bundle cannot cost less than the consumer's wealth. -/
+theorem weakly_preferred_expenditure_ge {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {p : N → K → ℝ} (he : WalrasianExchange u e p x)
+    {h : H} (hl : BundleLNS (u h)) {z : N → K → ℝ} (hz : NonnegativeBundle z)
+    (hu : u h (x h) ≤ u h z) : contingentValue p (e h) ≤ contingentValue p z := by
+  by_contra hn
+  have hlt : contingentValue p z < contingentValue p (e h) := lt_of_not_ge hn
+  have hop : IsOpen {v | contingentValue p v < contingentValue p (e h)} :=
+    isOpen_lt (contingentValue_continuous p) continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hop z hlt
+  obtain ⟨v, hv, hd, huv⟩ := hl z hz ε hε
+  exact (not_lt_of_ge (he.optimal h v hv (hb hd).le)) (hu.trans_lt huv)
+
+/-- Pure-exchange Pareto efficiency follows from individual local insatiability. -/
+theorem walrasian_exchange_pareto {u : H → (N → K → ℝ) → ℝ}
+    {e x : H → N → K → ℝ} {p : N → K → ℝ} (he : WalrasianExchange u e p x)
+    (hl : ∀ h, BundleLNS (u h)) :
+    ¬ ∃ z : H → N → K → ℝ, (∀ h, NonnegativeBundle (z h)) ∧
+      (∀ n k, (∑ h, z h n k) ≤ ∑ h, e h n k) ∧
+      (∀ h, u h (x h) ≤ u h (z h)) ∧ ∃ h, u h (x h) < u h (z h) := by
+  rintro ⟨z, hz, hf, hw, h, hh⟩
+  have hge : ∀ i, contingentValue p (e i) ≤ contingentValue p (z i) :=
+    fun i => weakly_preferred_expenditure_ge he (hl i) (hz i) (hw i)
+  have hgt : contingentValue p (e h) < contingentValue p (z h) := by
+    by_contra hn
+    exact (not_lt_of_ge (he.optimal h (z h) (hz h) (le_of_not_gt hn))) hh
+  have hs : (∑ i, contingentValue p (e i)) < ∑ i, contingentValue p (z i) :=
+    Finset.sum_lt_sum (fun i _ => hge i) ⟨h, Finset.mem_univ h, hgt⟩
+  have hv : (∑ i, contingentValue p (z i)) ≤ ∑ i, contingentValue p (e i) := by
+    simp only [contingentValue, dotProduct]
+    rw [Finset.sum_comm, Finset.sum_comm (f := fun i n => ∑ k, p n k * e i n k)]
+    apply Finset.sum_le_sum
+    intro n _
+    rw [Finset.sum_comm, Finset.sum_comm (f := fun i k => p n k * e i n k)]
+    apply Finset.sum_le_sum
+    intro k _
+    simp only [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left (hf n k) (he.price_nonnegative n k)
+  exact (not_lt_of_ge hv) hs
+
+/-- Proposition 16.2 in pure exchange, starting with unrestricted prices: signs,
+strict wheat prices, budget exhaustion and Pareto efficiency all follow. -/
+theorem proposition_16_2_exchange [Nonempty H] {w : K}
+    {u : H → (Option N → K → ℝ) → ℝ} {e x : H → Option N → K → ℝ}
+    {p : Option N → K → ℝ} (he : UnrestrictedWalrasianExchange u e p x)
+    (hu : WheatRegularConsumers w u) :
+    WalrasianExchange u e p x ∧ (∀ n, 0 < p n w) ∧
+      (∀ h, contingentValue p (x h) = contingentValue p (e h)) ∧
+      ¬ ∃ z : H → Option N → K → ℝ, (∀ h, NonnegativeBundle (z h)) ∧
+        (∀ n k, (∑ h, z h n k) ≤ ∑ h, e h n k) ∧
+        (∀ h, u h (x h) ≤ u h (z h)) ∧ ∃ h, u h (x h) < u h (z h) := by
+  have hw := unrestricted_to_walrasian he (wheatRegularConsumers_regular hu)
+  exact ⟨hw, walrasian_wheat_positive hw hu.2,
+    walrasian_budget_equality hw (fun h => (hu.1 h).2.2),
+    walrasian_exchange_pareto hw (fun h => (hu.1 h).2.2)⟩
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -2702,3 +3178,46 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.cashClaims_price_positive
 #print axioms Kreps.TimeAndUncertainty.problem_16_2bc_forward
 #print axioms Kreps.TimeAndUncertainty.problem_16_2bc_reverse
+#print axioms Kreps.TimeAndUncertainty.realDividendMarket
+#print axioms Kreps.TimeAndUncertainty.realDividendMarket_normalized
+#print axioms Kreps.TimeAndUncertainty.RealEPPPE
+#print axioms Kreps.TimeAndUncertainty.realEPPPE_iff
+#print axioms Kreps.TimeAndUncertainty.real_contingent_wheat_price
+#print axioms Kreps.TimeAndUncertainty.walrasian_to_realEPPPE
+#print axioms Kreps.TimeAndUncertainty.real_complete_equivalence
+#print axioms Kreps.TimeAndUncertainty.cornUtility
+#print axioms Kreps.TimeAndUncertainty.cornUtility_continuous
+#print axioms Kreps.TimeAndUncertainty.cornUtility_monotone
+#print axioms Kreps.TimeAndUncertainty.cornUtility_lns
+#print axioms Kreps.TimeAndUncertainty.cornUtility_contingency
+#print axioms Kreps.TimeAndUncertainty.problem_16_2a_counterexample
+#print axioms Kreps.TimeAndUncertainty.figure16Cell
+#print axioms Kreps.TimeAndUncertainty.figure16Information
+#print axioms Kreps.TimeAndUncertainty.figure16_decidable
+#print axioms Kreps.TimeAndUncertainty.figure16Tree
+#print axioms Kreps.TimeAndUncertainty.figure16_cell_counts
+#print axioms Kreps.TimeAndUncertainty.figure16_node_count
+#print axioms Kreps.TimeAndUncertainty.figure16_omega4_history
+#print axioms Kreps.TimeAndUncertainty.figure16PossibleStates
+#print axioms Kreps.TimeAndUncertainty.figure16Successors
+#print axioms Kreps.TimeAndUncertainty.figure16StateMarkets
+#print axioms Kreps.TimeAndUncertainty.figure16RollingMarkets
+#print axioms Kreps.TimeAndUncertainty.figure16_state_markets_max
+#print axioms Kreps.TimeAndUncertainty.figure16_rolling_markets_max
+#print axioms Kreps.TimeAndUncertainty.figure16_rolling_simultaneous_max
+#print axioms Kreps.TimeAndUncertainty.figure16_state_simultaneous_max
+#print axioms Kreps.TimeAndUncertainty.figure16FullClaims
+#print axioms Kreps.TimeAndUncertainty.figure16_full_claims_count
+#print axioms Kreps.TimeAndUncertainty.figure16MarketTable
+#print axioms Kreps.TimeAndUncertainty.table_16_1
+#print axioms Kreps.TimeAndUncertainty.optimal_price_nonnegative
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.mk
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.consumption_nonnegative
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.budget
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.optimal
+#print axioms Kreps.TimeAndUncertainty.UnrestrictedWalrasianExchange.clearing
+#print axioms Kreps.TimeAndUncertainty.unrestricted_to_walrasian
+#print axioms Kreps.TimeAndUncertainty.weakly_preferred_expenditure_ge
+#print axioms Kreps.TimeAndUncertainty.walrasian_exchange_pareto
+#print axioms Kreps.TimeAndUncertainty.proposition_16_2_exchange

@@ -1,7 +1,7 @@
 # Source review and conventions
 
 No textbook correction is claimed by this checkpoint. The source was reviewed through
-printed pp. 386–436, with image checks for Definitions 16.6–16.7, Proposition 16.8 the constrained welfare statement, and the pricing formulas on pp. 411–412. Extracted text is only a navigation aid.
+printed pp. 386–436, with image checks for Definitions 16.6–16.7, Proposition 16.8 the constrained welfare statement, the pricing formulas on pp. 411–412, Figure 16.1 on p. 388, Table 16.1 on p. 415, and the real-dividend construction on p. 419. Extracted text is only a navigation aid.
 
 - Contingencies retain date tags, even when two successive information cells are equal.
 - Securities are held after trading; dividends are paid to inherited holdings, including
@@ -37,3 +37,12 @@ printed pp. 386–436, with image checks for Definitions 16.6–16.7, Propositio
   price. Claim positivity is itself proved from contingency-specific global insatiability.
 
 The remaining construction and example obligations are listed in `source-map.md`.
+
+- The real-dividend version of Proposition 16.12 uses π(n) = p(n,w), not the unit
+  state-price vector of the financial proof. `RealEPPPE` includes the explicit
+  unit-wheat spot-price normalization and values dividends at the spot wheat price.
+- Proposition 16.2's exchange wrapper starts from unrestricted prices and proves
+  their signs. It is not reported as completing the production-economy proposition.
+- Figure 16.1's counts are the cardinalities of its quotient information cells.
+  Table 16.1 is computed from these partitions; the numerical counting theorem
+  does not stand in for the open completeness proofs of the securities constructions.

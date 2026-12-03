@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T15:11:17.968293+00:00",
-  "theorems": 821,
+  "checked_at_utc": "2026-12-03T15:28:07.277987+00:00",
+  "theorems": 837,
   "module_theorems": {
     "CompetitiveFirms/Basic.lean": 24,
     "CompetitiveFirms/Consumer/Prerequisites.lean": 1,
@@ -68,9 +68,11 @@
     "CompetitiveFirms/SqrtProfitExample.lean": 12,
     "CompetitiveFirms/AdditiveProduction.lean": 9,
     "CompetitiveFirms/ProjectedSupply.lean": 2,
-    "CompetitiveFirms/UpperTechnologyRecession.lean": 4
+    "CompetitiveFirms/UpperTechnologyRecession.lean": 4,
+    "CompetitiveFirms/SmoothCriteria.lean": 11,
+    "CompetitiveFirms/InputData.lean": 5
   },
-  "audited_declarations": 1085,
+  "audited_declarations": 1103,
   "declarations": [
     {
       "name": "Kreps.CompetitiveFirms.NoFreeLunch",
@@ -5496,6 +5498,96 @@
       "name": "Kreps.CompetitiveFirms.one_good_upperSet_recession",
       "kind": "theorem",
       "module": "CompetitiveFirms/UpperTechnologyRecession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.convex_of_gradient_derivative_nonnegative",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.homogeneous_zero_derivative",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.symmetric_jacobian_dot",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.candidate_supply_profit_derivative",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_hessian_convex",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_profit_criterion",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_supply_criterion",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_supply_necessary",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_supply_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_profit_necessary",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.smooth_profit_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SmoothCriteria.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RationalizesInputs",
+      "kind": "def",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.InputDataUpperSet",
+      "kind": "def",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.input_data_bounds",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.input_data_rationalization",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.input_cost_bound_comprehensiveHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.finite_input_data_rationalization",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/InputData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.comprehensive_input_data_minimal",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/InputData.lean"
     }
   ],
   "full_build": "passed",
@@ -10738,6 +10830,96 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.convex_of_gradient_derivative_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.homogeneous_zero_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.symmetric_jacobian_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.candidate_supply_profit_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_hessian_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_profit_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_supply_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_supply_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_supply_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_profit_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.smooth_profit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RationalizesInputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.InputDataUpperSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.input_data_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.input_data_rationalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.input_cost_bound_comprehensiveHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.finite_input_data_rationalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.comprehensive_input_data_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10808,16 +10990,18 @@
     "CompetitiveFirms/AdditiveProduction.lean": "4fdae63fda9102e594245419f06184fe8ffdaf15da8035fd5fac64b201a59ba5",
     "CompetitiveFirms/ProjectedSupply.lean": "2cfcdd03366dec5d959f7852de08258037b1d6b1261876cb9b64e9accaf513a8",
     "CompetitiveFirms/UpperTechnologyRecession.lean": "02022f31062691c6eaea2bb8b1748658db64204fa12cbe429089810208360ef6",
-    "CompetitiveFirms.lean": "9f80cc8e53716f2f3c674c7e81e35f7649b200076949dba5b3f7dc6f00f05803",
+    "CompetitiveFirms/SmoothCriteria.lean": "723d501a31ea7e7d5d230a7d8a9ed62d0b50c78ca155eb2ee6c3c5a49034580b",
+    "CompetitiveFirms/InputData.lean": "257e4d1edd76f7013f0a52ce1b2b69e98c978bebd98c7b91bdacc628bc322a1f",
+    "CompetitiveFirms.lean": "dc56d971539ec75d72f2795e35d4cdd078468ade019b733b5ae70782e70e22e5",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "550fdd362fb6ed77a7b54c02a8dfe46077698ab55d0a66029f06c1fed99a2837",
     "lake-manifest.json": "4c878d65d1ef9ee847fd2af4d95d096fab1c1bf32fb07ccf9cb1b029e637790d",
-    "proof-manifest.json": "1d4660f8462326e9dd58401bf84592b32a96551f25d71da88b7fadf401ed67e4",
+    "proof-manifest.json": "3dc2050e899f6d60df237d6b4752205de04d4c3dd17ce077fd4b940967de12d7",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "d14f7fd204dbee63db9adf983b332ce1c2c7d1dc0f81b5ae7a457a01d8cea281",
+  "fresh_audit_sha256": "17df17d96066f7d4b7069c414fa06ddffe72f76b35c0d0ac0d88d63ed0874007",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. All numbered results 9.1-9.26 implemented, including explicit local finite-profit hypotheses for 9.21-9.22, input-requirement geometry and its three negative examples, and joint varying-output costs. Literal netput, three-plan and jumping-cost examples implemented. Remaining integrability narrative, examples, exercises and challenges are recorded in docs/source-map.md. Attributed local prerequisites included. Full profit-dominance dichotomy, finite-domain cone and continuity, conjugate directions, literal whole-space and square-root examples, and finite nonattainment examples implemented. Problems 9.4 and 9.5 and the dimension-qualified upper-identified-set recession claim are implemented.",
+  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. All numbered results 9.1-9.26 implemented, including explicit local finite-profit hypotheses for 9.21-9.22, input-requirement geometry and its three negative examples, and joint varying-output costs. Literal netput, three-plan and jumping-cost examples implemented. Remaining integrability narrative, examples, exercises and challenges are recorded in docs/source-map.md. Attributed local prerequisites included. Full profit-dominance dichotomy, finite-domain cone and continuity, conjugate directions, literal whole-space and square-root examples, and finite nonattainment examples implemented. Problems 9.4 and 9.5 and the dimension-qualified upper-identified-set recession claim are implemented. The exact smooth profit and supply rationalization criteria of Section 9.8 are proved in both directions. The fixed-output Afriat analogue includes exact identified-set bounds and the minimal closed convex comprehensive rationalizer.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 9, pp. 197-232."
 }

@@ -24,7 +24,7 @@ representation remark is still pending and is not included in the completed clai
 
 Appendix 6's unrestricted signed Bellman/strategy theory is not identified with the
 nonnegative discrete interface. The source inventory records each restriction and the
-remaining history/path-measure construction. Signed convergence is developed separately
+remaining strategy-pasting and history-interface integration. Signed convergence is developed separately
 using `EReal`, so nonintegrable values are retained as positive or negative infinity.
 `extendedExpectation` is used under `QuasiIntegrable`; the decomposition and convergence
 theorems require one expected positive/negative component to be finite and do not assign
@@ -47,3 +47,16 @@ The general reward/menu argument in §7.3 uses rational preference over joint ou
 pairs. Strictly more reward is required to improve a fixed outcome, exactly as stated in the
 source. Preferences may otherwise interact arbitrarily across the two coordinates. Restriction
 is ruled out even for a weak menu inclusion, which includes the source's strict-inclusion case.
+
+Appendix 6, pp. 492–494, explicitly limits its fully rigorous discussion to countable
+complete-history spaces and sets aside general measurable selection. `ConditionalPaths`
+uses the pinned Mathlib Ionescu–Tulcea construction on arbitrary measurable coordinate
+spaces, but starts with measurable probability kernels. It does not infer a measurable
+selector merely from pointwise existence. The signed composition and verification
+theorems assume a uniform bound on the represented history domain; restriction to a
+common full-probability subset, when used in the source, must be supplied by an adapter.
+
+`SignedPathProblem` currently uses a common countable history type at every date.
+The general constructor separately uses varying partial-history spaces. Their adapter
+remains pending and is explicitly distinguished from the proved A6.7 verification
+argument. The source's finite-action existence assertion is likewise still pending.

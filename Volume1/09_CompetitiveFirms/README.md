@@ -12,11 +12,11 @@ finiteness is explicit where the printed differentiability proof requires it.
 The [source map](docs/source-map.md) records exact coverage and remaining work,
 including the integrability discussion and remaining examples, exercises and challenges.
 
-The checkpoint passed the full build, fresh source elaboration and all 1,085 declaration
-axiom audits (821 theorems). All 14 verifier regression tests passed.
+The checkpoint passed the full build, fresh source elaboration and all 1,103 declaration
+axiom audits (837 theorems). All 14 verifier regression tests passed.
 
-The library contains 196 chapter-specific theorems and 625 attributed
-prerequisite theorems across 67 modules. These totals describe the implemented
+The library contains 212 chapter-specific theorems and 625 attributed
+prerequisite theorems across 69 modules. These totals describe the implemented
 checkpoint; they do not establish complete coverage of Chapter 9.
 See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 
@@ -89,6 +89,8 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 | [AdditiveProduction](CompetitiveFirms/AdditiveProduction.lean) | 9 | Additive production |
 | [ProjectedSupply](CompetitiveFirms/ProjectedSupply.lean) | 2 | Continuity of projected supply |
 | [UpperTechnologyRecession](CompetitiveFirms/UpperTechnologyRecession.lean) | 4 | The upper identified technology and recession |
+| [SmoothCriteria](CompetitiveFirms/SmoothCriteria.lean) | 11 | Exact smooth profit and supply criteria, p. 222 |
+| [InputData](CompetitiveFirms/InputData.lean) | 5 | Fixed-output input rationalization and identified-set bounds, p. 226 |
 
 From this directory, run the standard build and proof audit.
 

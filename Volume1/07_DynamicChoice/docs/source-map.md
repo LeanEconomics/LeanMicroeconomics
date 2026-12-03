@@ -16,7 +16,7 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 | --- | --- | --- |
 | §7.1, pp. 148–150 | Menus and meal outcomes, menu values and complete contingent plans | Complete for the literal example. `Menu`, `menuValue`, `menuValue_attained`, `CondensedMealPlan`, `CompleteMealPlan`, `seven_menus`, `condensed_plan_card`, `complete_plan_card`, `fish_plan_card` and `strategic_menu_values`. |
 | §7.1, pp. 150–153 | Infinite-horizon consumption and savings, optimal consumption fraction and value | Pending. Requires the exact Appendix 6 Example 2 solution and its probability/optimality proof. |
-| §7.2, pp. 152–153 | Dynamic programming methods | Partial. Nonnegative discrete Bellman and finite-horizon optimality, positive and one-sided signed reward convergence, signed optimal-value liminf bounds, bounded-discounted optimal-value convergence, history envelopes and the delayed-loss example are implemented. The precise restrictions and remaining development are inventoried in [Appendix 6](appendix6-source-map.md). |
+| §7.2, pp. 152–153 | Dynamic programming methods | Partial. Nonnegative discrete Bellman and finite-horizon optimality, positive and one-sided signed reward convergence, signed optimal-value liminf bounds, bounded-discounted optimal-value convergence, history envelopes and the delayed-loss example are implemented. General measurable conditional path laws and signed tower laws are constructed; A6.7/A6.8 verification is proved in a common countable history-type interface, with the varying-history adapter still pending. The precise restrictions and remaining development are inventoried in [Appendix 6](appendix6-source-map.md). |
 | Proposition 7.1, p. 154 | Rational menu preference is represented by maximum outcome utility exactly when the union-indifference condition holds | Complete. `proposition_7_1` proves both directions from `Rational r` and `Finite X`. `menuValue_of_union_max` proves the finite-menu induction. The finite representation is the attributed Chapter 1 result `proposition_1_8`. |
 | §7.3, p. 155 | Singleton menu preferences identify second-stage preferences | Complete. `singleton_ranking`. |
 | §7.3, pp. 155–156 | Paying for flexibility after choosing one menu, and paying to restrict later options, conflict with stable preferences | Complete. `JointMenuPreference` starts from arbitrary rational joint outcome/reward preference and `MoreRewardBetter`; `joint_best_exists` derives attainment on finite menus using the attributed Chapter 1 theorem. `costly_flexibility_inconsistent` and `costly_restriction_joint_inconsistent` prove both arguments without a utility or separability assumption. The `observed_costly_*` wrappers express the exact choices from the printed feasible pairs. |
@@ -34,7 +34,7 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 
 ## Library map
 
-The [chapter README](../README.md) lists all 27 modules and their checked theorem counts.
+The [chapter README](../README.md) lists all 32 modules and their checked theorem counts.
 The consumption problems build on the reusable logarithmic and square-root allocation
 lemmas. Menu representations use the same local `Rational`, `Represents` and finite
 utility definitions as the initial chapter material.

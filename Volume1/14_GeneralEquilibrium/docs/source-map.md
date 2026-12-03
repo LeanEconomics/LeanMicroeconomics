@@ -2,7 +2,7 @@
 
 Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 14, printed pp. 329–357,
 and Appendix 8, pp. 535–542. This is a **partial checkpoint**, not chapter completion.
-The local PDF's page index is printed page plus 20; formulas on pp. 339, 342, 348,
+The local PDF's page index is printed page plus 20; formulas on pp. 339, 342, 345, 348,
 349, 351, 354, 356, 357, 537 and 538 were also inspected as rendered pages.
 
 “Proved” refers to the statement in the named Lean declaration. “Open” means that
@@ -17,7 +17,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | Assumption 14.1 | Explicit hypotheses | Continuity, orthant domains and closed technologies are imposed where required, not on all economy structures; the bounded-domain exception is retained. |
 | Definition 14.2 | Proved definition | `WalrasianEquilibrium`: consumer/firm feasibility and optimality, endogenous wealth, inequality clearing; no nonzero-price assumption. |
 | Budget feasibility discussion, p. 331 | Proved | `equilibrium_profit_nonneg`, `endowment_affordable` derive feasibility when zero production is available. |
-| Constant-returns zero-profit observation, p. 332 | Open | Derive the equilibrium consequence from the technology's ray closure, without assuming zero profits. |
+| Constant-returns zero-profit observation, p. 332 | Proved | `constantReturns_equilibrium_profit_zero` derives zero profits from nonnegative ray closure and firm optimality. `positiveConstantReturns_equilibrium_profit_zero` accepts only positive rescalings and derives zero-production feasibility from the standing closedness assumption. |
 | Definition 14.3 | Proved definition | `SociallyFeasible`; `WalrasianEquilibrium.sociallyFeasible`. |
 | Proposition 14.4(a) | Proved | `proposition_14_4a`, positive price scaling. |
 | Proposition 14.4(b) | Proved | `proposition_14_4b`, local-insatiability budget exhaustion at arbitrary real prices. |
@@ -31,7 +31,9 @@ included in the same source and axiom audits as the chapter-specific theorems.
 | Heads/tails example, pp. 339–340 | Proved | `headsTails_no_feasible_profile` gives the literal equality/opposite-choice constraints; payoffs cannot repair infeasibility. |
 | Proposition 14.8 | Proved parameter form | `proposition_14_8`; heterogeneous finite-dimensional actions, compact convex nonempty sets, nonempty convex constraint values, closed graph and companion sequences, joint `ContinuousOn`, and `QuasiconcaveOn`. Best responses and their product are constructed, not assumed. |
 | Proposition 14.9 | Proved | `BoundedEconomyHyp`, `boundedGame_nash_exists`, `boundedGame_isWalrasian`, `proposition_14_9`; compact convex sets, interior endowments, continuous quasi-concave utilities and zero production imply equilibrium. Profit attainment and continuity, budget continuity, all generalized-game hypotheses and market clearing are derived. Positive commodity dimension is explicit; arbitrary compact convex consumption sets include the book's orthant case. `lossActionEconomy_hyp` supplies a witness. |
-| Proposition 14.10 and pp. 345–347 examples | Open | Closed bounded truncation, nonbinding optimality under semi-strict convexity, pure-exchange specialization, and perpetual-motion technology examples. |
+| Proposition 14.10, pp. 345–346 | Literal domain counterexample; corrected theorem proved | `proposition_14_10_open_consumption_counterexample` and `strictExchange_literal_assumptions` show that convex consumption subsets need not yield existence without closedness. `proposition_14_10_closed_consumption` derives equilibrium from the corrected `ResourceBoundedEconomyHyp`: explicit Euclidean production bound, compact truncated economy, 14.9 and `maximizer_untruncate`. No bounded equilibrium or nonbinding optimum is assumed. The coordinate-norm truncation is bounded using `coordinateNorm_le_euclideanBundleNorm`. `proposition_14_10_pure_exchange` proves the specialization and `oneGood_resourceBoundedHyp` supplies a primitive witness. |
+| Reciprocal-production examples, p. 345 | Proved | `conversionRay` gives closed convex constant-returns technologies containing zero. `perpetualMotion_11_tenths` and `perpetualMotion_one_for_one` prove failure of the bound on individual production plans for the literal 1.1-for-one and one-for-one reciprocal technologies, at every nonnegative aggregate endowment. |
+| Aggregate excess-demand genesis, pp. 346–347 | Partial | Basic aggregate Walras and scaling results are proved; Chapter 13 provides native pure-exchange aggregation. The full correspondence combining household choices and firm netput choices, including its primitive continuity/convexity qualifications, remains to be assembled locally. |
 | Proposition 14.11 (DGKN), pp. 348–349 | Proved | `proposition_14_11`; uniformly bounded, upper-semicontinuous, nonempty convex-valued correspondence on the closed simplex with the weak Walras inequality. The Debreu product correspondence and all Kakutani hypotheses are constructed; the auctioneer argmax is proved equivalent to positive weight only on maximal coordinates. |
 | Proposition 14.12, pp. 349–351 | Proved | `proposition_14_12`; the full nonempty convex upper-semicontinuous correspondence on the open simplex, with exact Walras equality, an arbitrary real uniform coordinate lower bound, and `ExcessDemandBoundaryDivergence` over every selected sequence. Euclidean length is explicit. `trimmed_excessDemand_fixedPoint` derives the truncated Kakutani construction; `trimmed_fixedPoint_bound` gives a common bound for small truncations. Joint compactness, exclusion of boundary limits, upper semicontinuity and the auctioneer's optimality give zero demand. `ratioExcessDemand_existence` and `uniformPrice_mem` supply explicit witnesses in every positive dimension. |
 | Leontief multiplicity example, p. 352 | Proved | `leontief_every_simplex_price`; literal complementary unit endowments and common minimum utility. Includes the closed-simplex endpoints and distinct boundary prices. |
@@ -76,7 +78,7 @@ included in the same source and axiom audits as the chapter-specific theorems.
 
 ## Verification boundary
 
-The manifest lists all 24 Lean modules; the root imports every one. The verifier and
+The manifest lists all 27 Lean modules; the root imports every one. The verifier and
 its 14 tests are unchanged from Chapter 6. The external source fingerprints are in
 `fixed-point-provenance.json`; all declarations and proof terms are identical after
 namespace normalization and removal of imports/comments, with focused imports replacing
