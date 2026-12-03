@@ -5,22 +5,36 @@ Authors: KrepsFoundations contributors
 -/
 import SocialChoiceEfficiency.Basic
 import SocialChoiceEfficiency.StrictPreference
+import SocialChoiceEfficiency.Pareto
+import SocialChoiceEfficiency.ParetoSeparation
+import SocialChoiceEfficiency.UtilityPossibilities
+import SocialChoiceEfficiency.Syndicates
+import SocialChoiceEfficiency.StatewiseSharing
+import SocialChoiceEfficiency.SharingTransfers
+import SocialChoiceEfficiency.SharingEfficiency
+import SocialChoiceEfficiency.SharingResources
+import SocialChoiceEfficiency.SharingCalculus
+import SocialChoiceEfficiency.SharingFirstOrder
+import SocialChoiceEfficiency.CommonBeliefs
+import SocialChoiceEfficiency.SharingOptimality
+import SocialChoiceEfficiency.CARAUtility
+import SocialChoiceEfficiency.AffineSharing
 import SocialChoiceEfficiency.PreferenceRelations
 import SocialChoiceEfficiency.Aggregation
 import SocialChoiceEfficiency.Arrow
 import SocialChoiceEfficiency.Borda
+import SocialChoiceEfficiency.CARASharing
 import SocialChoiceEfficiency.WeakRationality
 import SocialChoiceEfficiency.SinglePeaked
 import SocialChoiceEfficiency.SinglePeakedDomain
+import SocialChoiceEfficiency.CompactPareto
+import SocialChoiceEfficiency.EndowmentInvariance
+import SocialChoiceEfficiency.RiskNeutralDisagreement
+import SocialChoiceEfficiency.InsufficientConcavity
 import SocialChoiceEfficiency.SequentialDictatorship
 import SocialChoiceEfficiency.SocialPreference
 import SocialChoiceEfficiency.LiteralExamples
-import SocialChoiceEfficiency.Pareto
-import SocialChoiceEfficiency.ParetoSeparation
-import SocialChoiceEfficiency.UtilityPossibilities
-
-/-!
-# Kreps I, Chapter 8
-
-Audited partial development. See docs/source-map.md for completed and open obligations.
--/
+import SocialChoiceEfficiency.RiskNeutralSharing
+import SocialChoiceEfficiency.SharingExistence
+import SocialChoiceEfficiency.SharingUniqueness
+import SocialChoiceEfficiency.WelfareConstruction

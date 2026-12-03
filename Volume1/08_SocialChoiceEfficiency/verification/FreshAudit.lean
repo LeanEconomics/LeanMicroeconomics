@@ -1,6 +1,11 @@
 import Mathlib.Data.Set.Card
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
+import Mathlib.Order.Preorder.Finite
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.SetTheory.Cardinal.Order
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Finset.Max
@@ -10,11 +15,15 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.SpecialFunctions.Exp
 set_option autoImplicit false
 
 /-
@@ -249,6 +258,1327 @@ theorem problem_1_9 {s : X → X → Prop}
       Strict (WeakFromStrict s) = s ∧
       Indifferent (WeakFromStrict s) = IndifferenceFromStrict s :=
   proposition_1_10 ha hn
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Pareto dominance and efficient states
+
+Kreps I, Definition 8.6, Propositions 8.7–8.9, pp. 175–178, and Problem 8.4.
+Nonempty feasible sets are explicit in the finite existence theorem.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*}
+
+/-- **Definition 8.6**, all households weakly improve and at least one strictly improves. -/
+def ParetoDominates (p : H → X → X → Prop) (x y : X) : Prop :=
+  (∀ h, p h x y) ∧ ∃ h, Strict (p h) x y
+
+/-- **Definition 8.6**, every household strictly improves. -/
+def StrictlyParetoDominates (p : H → X → X → Prop) (x y : X) : Prop :=
+  ∀ h, Strict (p h) x y
+
+/-- **Definition 8.6**, feasibility and absence of a feasible Pareto improvement. -/
+def ParetoEfficient (p : H → X → X → Prop) (A : Set X) (x : X) : Prop :=
+  x ∈ A ∧ ∀ y ∈ A, ¬ParetoDominates p y x
+
+/-- The Pareto frontier consists of all efficient feasible states. -/
+def ParetoFrontier (p : H → X → X → Prop) (A : Set X) : Set X :=
+  {x | ParetoEfficient p A x}
+
+/-- **Proposition 8.7**, transitivity of Pareto superiority. -/
+theorem paretoDominates_trans {p : H → X → X → Prop} (ht : ∀ h, TransitivePref (p h))
+    {x y z : X} (hxy : ParetoDominates p x y) (hyz : ParetoDominates p y z) :
+    ParetoDominates p x z := by
+  obtain ⟨i, hi⟩ := hxy.2
+  exact ⟨fun h => ht h x y z (hxy.1 h) (hyz.1 h),
+    i, strict_weak_trans (ht i) hi (hyz.1 i)⟩
+
+/-- **Proposition 8.7**, asymmetry of Pareto superiority. -/
+theorem paretoDominates_asymm {p : H → X → X → Prop} {x y : X}
+    (hxy : ParetoDominates p x y) : ¬ParetoDominates p y x := by
+  obtain ⟨i, hi⟩ := hxy.2
+  exact fun hyx => hi.2 (hyx.1 i)
+
+/-- **Proposition 8.7**, transitivity of strict Pareto superiority. -/
+theorem strictlyParetoDominates_trans {p : H → X → X → Prop}
+    (ht : ∀ h, TransitivePref (p h)) {x y z : X}
+    (hxy : StrictlyParetoDominates p x y) (hyz : StrictlyParetoDominates p y z) :
+    StrictlyParetoDominates p x z :=
+  fun h => proposition_1_9h (ht h) x y z (hxy h) (hyz h)
+
+/-- **Proposition 8.7**, strict superiority implies Pareto superiority for a nonempty society. -/
+theorem strictlyParetoDominates_paretoDominates [Nonempty H]
+    {p : H → X → X → Prop} {x y : X} (hxy : StrictlyParetoDominates p x y) :
+    ParetoDominates p x y := ⟨fun h => (hxy h).1, ⟨Classical.arbitrary H, hxy _⟩⟩
+
+/-- **Proposition 8.7**, strict Pareto superiority is asymmetric. -/
+theorem strictlyParetoDominates_asymm [Nonempty H]
+    {p : H → X → X → Prop} {x y : X} (hxy : StrictlyParetoDominates p x y) :
+    ¬StrictlyParetoDominates p y x := fun hyx =>
+  paretoDominates_asymm (strictlyParetoDominates_paretoDominates hxy)
+    (strictlyParetoDominates_paretoDominates hyx)
+
+/-- **Proposition 8.8(a)**, a finite nonempty menu has an efficient point. -/
+theorem proposition_8_8_finite {p : H → X → X → Prop} (hr : ∀ h, Rational (p h))
+    {A : Set X} (hA : A.Finite) (hne : A.Nonempty) : (ParetoFrontier p A).Nonempty := by
+  let : LE X := ⟨fun x y => ∀ h, p h y x⟩
+  let : IsTrans X (· ≤ ·) := ⟨fun x y z hxy hyz h =>
+    (hr h).2 z y x (hyz h) (hxy h)⟩
+  obtain ⟨x, hx, hmax⟩ := hA.exists_maximal hne
+  refine ⟨x, hx, fun y hy hdom => ?_⟩
+  obtain ⟨i, hi⟩ := hdom.2
+  exact hi.2 (hmax hy hdom.1 i)
+
+/-- A utility imputation records each household's utility at the social state. -/
+def UtilityImputation (u : H → X → ℝ) (x : X) : H → ℝ := fun h => u h x
+
+/-- Utility representations translate Pareto dominance to coordinatewise improvement. -/
+theorem paretoDominates_utility_iff (u : H → X → ℝ) (x y : X) :
+    ParetoDominates (fun h => UtilityPref (u h)) x y ↔
+      (∀ h, u h y ≤ u h x) ∧ ∃ h, u h y < u h x := by
+  simp only [ParetoDominates, Strict, UtilityPref, not_le]
+  constructor
+  · rintro ⟨hw, i, -, hi⟩
+    exact ⟨hw, i, hi⟩
+  · rintro ⟨hw, i, hi⟩
+    exact ⟨hw, i, hi.le, hi⟩
+
+/-- **Proposition 8.9**, maximizing any strictly increasing welfare functional is efficient. -/
+theorem proposition_8_9 {u : H → X → ℝ} {W : (H → ℝ) → ℝ} (hW : StrictMono W)
+    {A : Set X} {x : X} (hx : x ∈ A)
+    (hmax : ∀ y ∈ A, W (UtilityImputation u y) ≤ W (UtilityImputation u x)) :
+    ParetoEfficient (fun h => UtilityPref (u h)) A x := by
+  refine ⟨hx, fun y hy hdom => ?_⟩
+  obtain ⟨hle, i, hi⟩ := (paretoDominates_utility_iff u y x).mp hdom
+  have hlt : UtilityImputation u x < UtilityImputation u y := by
+    refine lt_of_le_of_ne hle ?_
+    intro he
+    exact (ne_of_lt hi) (congrFun he i)
+  exact (not_lt_of_ge (hmax y hy)) (hW hlt)
+
+/-- A strictly positive weighted sum of utilities is an increasing welfare functional. -/
+theorem positive_weighted_sum_strictMono [Fintype H] {a : H → ℝ} (ha : ∀ h, 0 < a h) :
+    StrictMono (fun v : H → ℝ => ∑ h, a h * v h) := by
+  intro v w hvw
+  obtain ⟨i, hi⟩ : ∃ i, v i < w i := by
+    by_contra hn
+    push Not at hn
+    exact hvw.not_ge hn
+  exact Finset.sum_lt_sum (fun h _ => mul_le_mul_of_nonneg_left (hvw.le h) (ha h).le)
+    ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left hi (ha i)⟩
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Supporting welfare weights
+
+Selected proofs adapted from MWG Chapter 16 at commit 1d3b13b. The finite-dimensional
+separation argument is used for Kreps Proposition 8.10, pp. 178–180.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {ι : Type*} [Fintype ι]
+
+/-- **Section 16.E** (MWG, p. 559). The Pareto frontier `UP`: the points of `U` not weakly
+dominated, with a strict improvement, by another point of `U`. -/
+def paretoFrontier (U : Set (ι → ℝ)) : Set (ι → ℝ) :=
+  {v | v ∈ U ∧ ¬ ∃ v' ∈ U, (∀ i, v i ≤ v' i) ∧ ∃ i, v i < v' i}
+
+/-- **Proposition 16.E.2** (MWG, p. 560), first part. If `u*` maximizes `λ·u` on `U` for some
+`λ ≫ 0`, then `u* ∈ UP`. -/
+theorem proposition_16_E_2_i {U : Set (ι → ℝ)} {lam us : ι → ℝ} (hlam : ∀ i, 0 < lam i)
+    (hus : us ∈ U) (hmax : ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * us i) :
+    us ∈ paretoFrontier U := by
+  refine ⟨hus, ?_⟩
+  rintro ⟨v, hv, hle, i, hlt⟩
+  have := Finset.sum_lt_sum (fun k _ => mul_le_mul_of_nonneg_left (hle k) (hlam k).le)
+    ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left hlt (hlam i)⟩
+  linarith [hmax v hv]
+
+/-- A continuous linear functional on `ℝ^I` is a weighted sum of the coordinates. -/
+theorem strongDual_apply_eq_sum [DecidableEq ι] (f : StrongDual ℝ (ι → ℝ)) (v : ι → ℝ) :
+    f v = ∑ i, f (Pi.single i 1) * v i := by
+  conv_lhs => rw [show v = ∑ i, v i • (Pi.single i 1 : ι → ℝ) by
+    funext k; simp [Finset.sum_apply, Pi.single_apply]]
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul, smul_eq_mul, mul_comm]
+
+/-- A feasible utility vector with no strict improvement for every household admits
+nonnegative nonzero supporting weights. Adapted from MWG Proposition 16.E.2's proof. -/
+theorem weak_frontier_support {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ U)
+    (hweak : ¬∃ v ∈ U, ∀ i, ub i < v i) :
+    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
+      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+  classical
+  set O : Set (ι → ℝ) := {v | ∀ i, ub i < v i} with hO
+  have hOopen : IsOpen O := by
+    have : O = ⋂ i, {v : ι → ℝ | ub i < v i} := by ext v; simp [hO]
+    rw [this]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
+  have hOconv : Convex ℝ O := by
+    intro x hx y hy a b ha hb hab i
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := hx i; have h2 := hy i
+    have : ub i = a * ub i + b * ub i := by rw [← add_mul, hab, one_mul]
+    rcases ha.lt_or_eq with ha' | ha'
+    · nlinarith [mul_lt_mul_of_pos_left h1 ha', mul_le_mul_of_nonneg_left h2.le hb]
+    · subst ha'
+      have hb1 : b = 1 := by linarith
+      subst hb1
+      simpa using h2
+  have hdisj : Disjoint O U := by
+    rw [Set.disjoint_left]
+    intro v hvO hvU
+    exact hweak ⟨v, hvU, hvO⟩
+  obtain ⟨f, s, hfO, hfU⟩ := geometric_hahn_banach_open hOconv hOopen hU hdisj
+  set lam : ι → ℝ := fun i => -f (Pi.single i 1) with hlam
+  have hf : ∀ v, f v = -∑ i, lam i * v i := fun v => by
+    rw [strongDual_apply_eq_sum]
+    simp [hlam, Finset.sum_neg_distrib]
+  -- `λ·v ≤ -s` on `U` and `λ·ū ≥ -s`
+  have hU' : ∀ v ∈ U, ∑ i, lam i * v i ≤ -s := fun v hv => by
+    have := hfU v hv
+    rw [hf] at this
+    linarith
+  have hub' : -s ≤ ∑ i, lam i * ub i := by
+    by_contra hlt
+    push Not at hlt
+    set S := ∑ i, |lam i| with hS
+    have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => abs_nonneg _
+    set ε := (-s - ∑ i, lam i * ub i) / (S + 1) with hε
+    have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
+    have hmem : (fun i => ub i + ε) ∈ O := fun i => by simp; linarith
+    have h1 := hfO _ hmem
+    rw [hf] at h1
+    have h2 : ∑ i, lam i * (ub i + ε) ≤ ∑ i, lam i * ub i + ε * S := by
+      rw [hS, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_le_sum fun i _ => ?_
+      have := le_abs_self (lam i)
+      nlinarith
+    have h3 : ε * S < -s - ∑ i, lam i * ub i := by
+      rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
+      nlinarith
+    linarith
+  refine ⟨lam, fun i => ?_, ?_, fun v hv => (hU' v hv).trans hub'⟩
+  · by_contra hneg
+    push Not at hneg
+    have hmem := hdown ub hub (ub - (Pi.single i 1 : ι → ℝ)) (fun k => by
+      by_cases hk : k = i
+      · subst hk; simp
+      · simp [hk])
+    have := hU' _ hmem
+    have hcalc : ∑ k, lam k * (ub - (Pi.single i 1 : ι → ℝ)) k = ∑ k, lam k * ub k - lam i := by
+      simp [mul_sub, Finset.sum_sub_distrib, Pi.single_apply]
+    rw [hcalc] at this
+    linarith
+  · intro h0
+    have := hfU ub hub
+    have h2 := hfO (fun i => ub i + 1) (fun i => by simp)
+    rw [hf] at this h2
+    simp [h0] at this h2
+    linarith
+
+/-- **Proposition 16.E.2** (MWG, p. 560), supporting weights for every Pareto frontier point. -/
+theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ paretoFrontier U) :
+    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
+      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+  apply weak_frontier_support hU hdown hub.1
+  rintro ⟨v, hv, hstrict⟩
+  exact hub.2 ⟨v, hv, fun i => (hstrict i).le, Classical.arbitrary ι, hstrict _⟩
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Utility possibilities and Bergsonian welfare functionals
+
+Kreps I, Proposition 8.10, pp. 178–180. The feasible set is arbitrary in the
+supporting-weights theorem. Convex feasible states and concave utilities supply a
+separate sufficient condition for convexity of the downward utility possibility set.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*}
+
+/-- All utility vectors weakly below the utility imputation of some feasible state. -/
+def DownwardUtilities (A : Set X) (u : H → X → ℝ) : Set (H → ℝ) :=
+  {v | ∃ x ∈ A, ∀ h, v h ≤ u h x}
+
+/-- The feasible utility set includes every downward adjustment of a feasible vector. -/
+theorem downwardUtilities_down {A : Set X} {u : H → X → ℝ}
+    {v w : H → ℝ} (hv : v ∈ DownwardUtilities A u) (hw : w ≤ v) :
+    w ∈ DownwardUtilities A u := by
+  obtain ⟨x, hx, hux⟩ := hv
+  exact ⟨x, hx, fun h => (hw h).trans (hux h)⟩
+
+/-- Efficiency of a state is equivalent to efficiency of its utility imputation. -/
+theorem efficient_iff_utility_frontier {A : Set X} {u : H → X → ℝ} {x : X} (hx : x ∈ A) :
+    ParetoEfficient (fun h => UtilityPref (u h)) A x ↔
+      UtilityImputation u x ∈ paretoFrontier (DownwardUtilities A u) := by
+  constructor
+  · intro h
+    refine ⟨⟨x, hx, fun _ => le_rfl⟩, ?_⟩
+    rintro ⟨v, ⟨y, hy, hv⟩, hle, i, hi⟩
+    apply h.2 y hy
+    exact (paretoDominates_utility_iff u y x).mpr
+      ⟨fun j => (hle j).trans (hv j), i, hi.trans_le (hv i)⟩
+  · intro h
+    refine ⟨hx, fun y hy hdom => ?_⟩
+    obtain ⟨hle, i, hi⟩ := (paretoDominates_utility_iff u y x).mp hdom
+    exact h.2 ⟨UtilityImputation u y, ⟨y, hy, fun _ => le_rfl⟩, hle, i, hi⟩
+
+/-- **Proposition 8.10**, each efficient state maximizes a nonzero nonnegative weighted sum. -/
+theorem proposition_8_10_weights [Fintype H] [Nonempty H]
+    {A : Set X} {u : H → X → ℝ} (hc : Convex ℝ (DownwardUtilities A u))
+    {x : X} (hx : ParetoEfficient (fun h => UtilityPref (u h)) A x) :
+    ∃ a : H → ℝ, (∀ h, 0 ≤ a h) ∧ a ≠ 0 ∧
+      ∀ y ∈ A, ∑ h, a h * u h y ≤ ∑ h, a h * u h x := by
+  obtain ⟨a, ha, hne, hmax⟩ := proposition_16_E_2_ii hc
+    (fun _ hv _ hw => downwardUtilities_down hv hw)
+    ((efficient_iff_utility_frontier hx.1).mp hx)
+  exact ⟨a, ha, hne, fun y hy => hmax _ ⟨y, hy, fun _ => le_rfl⟩⟩
+
+/-- **Proposition 8.10**, concave utilities on a convex domain have convex possibilities. -/
+theorem proposition_8_10_convex [AddCommGroup X] [Module ℝ X]
+    {A : Set X} {u : H → X → ℝ} (hA : Convex ℝ A)
+    (hu : ∀ h, ConcaveOn ℝ A (u h)) : Convex ℝ (DownwardUtilities A u) := by
+  rintro v ⟨x, hx, hv⟩ w ⟨y, hy, hw⟩ a b ha hb hab
+  refine ⟨a • x + b • y, hA hx hy ha hb hab, fun i => ?_⟩
+  have hconc := (hu i).2 hx hy ha hb hab
+  change a * v i + b * w i ≤ u i (a • x + b • y)
+  exact (add_le_add (mul_le_mul_of_nonneg_left (hv i) ha)
+    (mul_le_mul_of_nonneg_left (hw i) hb)).trans hconc
+
+/-- Strictly positive weights give efficient maximizers, with no convexity requirement. -/
+theorem positive_weights_efficient [Fintype H] {A : Set X} {u : H → X → ℝ}
+    {a : H → ℝ} (ha : ∀ h, 0 < a h) {x : X} (hx : x ∈ A)
+    (hmax : ∀ y ∈ A, ∑ h, a h * u h y ≤ ∑ h, a h * u h x) :
+    ParetoEfficient (fun h => UtilityPref (u h)) A x :=
+  proposition_8_9 (positive_weighted_sum_strictMono ha) hx hmax
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Syndicate sharing rules and optional constraints
+
+Kreps I, pp. 184–188, Proposition 8.11 and Problem 8.7. Allocations are indexed
+first by state, then by household. They represent net-of-endowment consumption.
+Each of the three optional constraint families is selected by a proposition, so the
+convexity theorem applies to all eight combinations, including empty feasible sets.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S X : Type*} [Fintype H] [Fintype S]
+
+/-- A net-of-endowment allocation, with one consumption amount per household and state. -/
+abbrev SyndicateAllocation (H S : Type*) := S → H → ℝ
+
+/-- Subjective expected utility of a sharing rule. -/
+def SyndicateUtility (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (h : H) (x : SyndicateAllocation H S) : ℝ := ∑ s, π h s * U h (x s h)
+
+/-- Weighted social utility, with welfare weights fixed across states. -/
+def SyndicateWelfare (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (a : H → ℝ) (x : SyndicateAllocation H S) : ℝ :=
+  ∑ h, a h * SyndicateUtility U π h x
+
+/-- Adding-up constraints require consumption to fit within the state's total endowment. -/
+def SyndicateResources (w : S → ℝ) : Set (SyndicateAllocation H S) :=
+  {x | ∀ s, ∑ h, x s h ≤ w s}
+
+/-- All optional constraints in pp. 185–187, expressed using net consumption. -/
+def SyndicateFeasible (w : S → ℝ) (e : SyndicateAllocation H S)
+    (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (privateBounds nonnegativeNet participation : Prop) : Set (SyndicateAllocation H S) :=
+  {x | x ∈ SyndicateResources w ∧
+    (privateBounds → ∀ s h, e s h ≤ x s h) ∧
+    (nonnegativeNet → ∀ s h, 0 ≤ x s h) ∧
+    (participation → ∀ h, SyndicateUtility U π h e ≤ SyndicateUtility U π h x)}
+
+omit [Fintype S] in
+/-- Aggregate resource feasibility after the change from shares to net consumption. -/
+theorem syndicate_change_of_variables (y e : SyndicateAllocation H S) (z : S → ℝ) :
+    (∀ s, ∑ h, y s h ≤ z s) ↔
+      (fun s h => y s h + e s h) ∈ SyndicateResources (fun s => z s + ∑ h, e s h) := by
+  simp [SyndicateResources, Finset.sum_add_distrib]
+
+omit [Fintype H] [Fintype S] in
+/-- Nonnegative shares are exactly net consumption above the private endowment. -/
+theorem syndicate_private_bounds (y e : SyndicateAllocation H S) :
+    (∀ s h, 0 ≤ y s h) ↔ ∀ s h, e s h ≤ y s h + e s h := by
+  simp
+
+omit [Fintype H] in
+/-- Expected utility is concave in the full allocation when each prize utility is concave. -/
+theorem syndicateUtility_concave (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hπ : ∀ h s, 0 ≤ π h s) (h : H) :
+    ConcaveOn ℝ Set.univ (SyndicateUtility U π h) := by
+  refine ⟨convex_univ, ?_⟩
+  intro x _ y _ a b ha hb hab
+  simp only [SyndicateUtility, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro s _
+  have hc := (hU h).2 (Set.mem_univ (x s h)) (Set.mem_univ (y s h)) ha hb hab
+  have := mul_le_mul_of_nonneg_left hc (hπ h s)
+  dsimp only [smul_eq_mul] at this
+  nlinarith
+
+omit [Fintype H] in
+/-- Continuous prize utilities give continuous expected utility over allocations. -/
+theorem syndicateUtility_continuous (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, Continuous (U h)) (h : H) : Continuous (SyndicateUtility U π h) := by
+  unfold SyndicateUtility
+  fun_prop
+
+/-- **Proposition 8.11 / Problem 8.7**, convexity for every subset of optional constraints. -/
+theorem proposition_8_11 (w : S → ℝ) (e : SyndicateAllocation H S)
+    (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hπ : ∀ h s, 0 ≤ π h s)
+    (privateBounds nonnegativeNet participation : Prop) :
+    Convex ℝ (SyndicateFeasible w e U π privateBounds nonnegativeNet participation) ∧
+      ∀ h, ConcaveOn ℝ (SyndicateFeasible w e U π
+        privateBounds nonnegativeNet participation) (SyndicateUtility U π h) := by
+  have hc : Convex ℝ (SyndicateFeasible w e U π
+      privateBounds nonnegativeNet participation) := by
+    intro x hx y hy a b ha hb hab
+    refine ⟨fun s => ?_, fun hp s h => ?_, fun hn s h => ?_, fun hp h => ?_⟩
+    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      calc
+        a * ∑ h, x s h + b * ∑ h, y s h ≤ a * w s + b * w s :=
+          add_le_add (mul_le_mul_of_nonneg_left (hx.1 s) ha)
+            (mul_le_mul_of_nonneg_left (hy.1 s) hb)
+        _ = w s := by rw [← add_mul, hab, one_mul]
+    · change e s h ≤ a * x s h + b * y s h
+      have h1 := mul_le_mul_of_nonneg_left (hx.2.1 hp s h) ha
+      have h2 := mul_le_mul_of_nonneg_left (hy.2.1 hp s h) hb
+      have he : a * e s h + b * e s h = e s h := by rw [← add_mul, hab, one_mul]
+      linarith
+    · exact add_nonneg (mul_nonneg ha (hx.2.2.1 hn s h))
+        (mul_nonneg hb (hy.2.2.1 hn s h))
+    · have hconc := (syndicateUtility_concave U π hU hπ h).2
+        (Set.mem_univ x) (Set.mem_univ y) ha hb hab
+      have h1 := mul_le_mul_of_nonneg_left (hx.2.2.2 hp h) ha
+      have h2 := mul_le_mul_of_nonneg_left (hy.2.2.2 hp h) hb
+      dsimp only [smul_eq_mul] at hconc
+      have he : a * SyndicateUtility U π h e + b * SyndicateUtility U π h e =
+          SyndicateUtility U π h e := by rw [← add_mul, hab, one_mul]
+      linarith
+  exact ⟨hc, fun h => (syndicateUtility_concave U π hU hπ h).subset
+    (Set.subset_univ _) hc⟩
+
+/-- Primitive-assumption support theorem for every efficient constrained sharing rule. -/
+theorem syndicate_efficient_weights [Nonempty H] (w : S → ℝ)
+    (e : SyndicateAllocation H S) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hπ : ∀ h s, 0 ≤ π h s)
+    (privateBounds nonnegativeNet participation : Prop) {x : SyndicateAllocation H S}
+    (hx : ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h))
+      (SyndicateFeasible w e U π privateBounds nonnegativeNet participation) x) :
+    ∃ a : H → ℝ, (∀ h, 0 ≤ a h) ∧ a ≠ 0 ∧
+      ∀ y ∈ SyndicateFeasible w e U π privateBounds nonnegativeNet participation,
+        SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x := by
+  obtain ⟨hc, hu⟩ := proposition_8_11 w e U π hU hπ privateBounds nonnegativeNet participation
+  exact proposition_8_10_weights (proposition_8_10_convex hc hu) hx
+
+omit [Fintype H] [Fintype S] in
+/-- Participation constraints select a subset of the original Pareto frontier exactly. -/
+theorem efficient_participation_iff {A : Set X} {u : H → X → ℝ} (v : H → ℝ) {x : X}
+    (hx : x ∈ A) (hv : ∀ h, v h ≤ u h x) :
+    ParetoEfficient (fun h => UtilityPref (u h)) {y ∈ A | ∀ h, v h ≤ u h y} x ↔
+      ParetoEfficient (fun h => UtilityPref (u h)) A x := by
+  constructor
+  · intro he
+    refine ⟨hx, fun y hy hdom => ?_⟩
+    exact he.2 y ⟨hy, fun h => (hv h).trans (hdom.1 h)⟩ hdom
+  · intro he
+    exact ⟨⟨hx, hv⟩, fun y hy => he.2 y hy.1⟩
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Solving the syndicate problem state by state
+
+Kreps I, Proposition 8.12, p. 190. The proof first treats any finite sum of
+state-separable objectives on a product of feasible sets, then specializes to
+expected utility and the two resource-constraint formulations in the text.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S V : Type*} [Fintype H] [Fintype S]
+
+omit [Fintype H] in
+/-- Replacing one coordinate changes the sum by precisely that coordinate's difference. -/
+theorem state_sum_update [DecidableEq S] (f : S → V → ℝ) (x : S → V) (s : S) (v : V) :
+    (∑ t, f t (Function.update x s v t)) = (∑ t, f t (x t)) - f s (x s) + f s v := by
+  have h1 := Finset.sum_erase_add (Finset.univ) (fun t => f t (x t)) (Finset.mem_univ s)
+  have h2 := Finset.sum_erase_add (Finset.univ)
+    (fun t => f t (Function.update x s v t)) (Finset.mem_univ s)
+  have he : (∑ t ∈ Finset.univ.erase s, f t (Function.update x s v t)) =
+      ∑ t ∈ Finset.univ.erase s, f t (x t) := by
+    apply Finset.sum_congr rfl
+    intro t ht
+    rw [Function.update_of_ne (Finset.mem_erase.mp ht).1]
+  rw [he, Function.update_self] at h2
+  linarith
+
+omit [Fintype H] in
+/-- A separable finite-sum objective is maximal exactly when each coordinate is maximal. -/
+theorem separable_maximum_iff (C : S → Set V) (f : S → V → ℝ) {x : S → V}
+    (hx : ∀ s, x s ∈ C s) :
+    (∀ y : S → V, (∀ s, y s ∈ C s) → (∑ s, f s (y s)) ≤ ∑ s, f s (x s)) ↔
+      ∀ s v, v ∈ C s → f s v ≤ f s (x s) := by
+  classical
+  constructor
+  · intro hm s v hv
+    have hf : ∀ t, Function.update x s v t ∈ C t := by
+      intro t
+      by_cases he : t = s
+      · subst he
+        simpa using hv
+      · simpa [Function.update_of_ne he] using hx t
+    have h := hm (Function.update x s v) hf
+    rw [state_sum_update] at h
+    linarith
+  · intro hm y hy
+    exact Finset.sum_le_sum fun s _ => hm s (y s) (hy s)
+
+/-- Contribution of one state's consumption to social welfare. -/
+def StateWelfare (U : H → ℝ → ℝ) (π : H → S → ℝ) (a : H → ℝ)
+    (s : S) (v : H → ℝ) : ℝ := ∑ h, a h * π h s * U h (v h)
+
+/-- Changing the order of summation yields the statewise welfare decomposition. -/
+theorem syndicateWelfare_sum_states (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (a : H → ℝ) (x : SyndicateAllocation H S) :
+    SyndicateWelfare U π a x = ∑ s, StateWelfare U π a s (x s) := by
+  simp only [SyndicateWelfare, SyndicateUtility, StateWelfare, Finset.mul_sum, ← mul_assoc]
+  exact Finset.sum_comm
+
+omit [Fintype S] in
+/-- The two statewise constraint sets considered in the text. -/
+def StateFeasible (w : ℝ) (nonnegativeNet : Prop) : Set (H → ℝ) :=
+  {v | (∑ h, v h) ≤ w ∧ (nonnegativeNet → ∀ h, 0 ≤ v h)}
+
+/-- **Proposition 8.12**, the global sharing problem is equivalent to all statewise problems. -/
+theorem proposition_8_12 (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (a : H → ℝ) (nonnegativeNet : Prop) {x : SyndicateAllocation H S}
+    (hx : ∀ s, x s ∈ StateFeasible (w s) nonnegativeNet) :
+    (∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) nonnegativeNet) →
+      SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) ↔
+      ∀ s v, v ∈ StateFeasible (w s) nonnegativeNet →
+        StateWelfare U π a s v ≤ StateWelfare U π a s (x s) := by
+  simp_rw [syndicateWelfare_sum_states]
+  exact separable_maximum_iff (fun s => StateFeasible (w s) nonnegativeNet)
+    (StateWelfare U π a) hx
+
+omit [Fintype S] in
+/-- A common probability assessment multiplies each state objective by a positive constant. -/
+theorem stateWelfare_common_probability (U : H → ℝ → ℝ) (π : S → ℝ)
+    (a : H → ℝ) (s : S) (v : H → ℝ) :
+    StateWelfare U (fun _ => π) a s v = π s * ∑ h, a h * U h (v h) := by
+  simp only [StateWelfare, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro h _
+  ring
+
+/-- **Problem 8.10**, fixed-weight optimal allocations are invariant to common positive beliefs. -/
+theorem common_beliefs_optimum_iff (w : S → ℝ) (U : H → ℝ → ℝ) (a : H → ℝ)
+    (π ρ : S → ℝ) (hπ : ∀ s, 0 < π s) (hρ : ∀ s, 0 < ρ s)
+    (nonnegativeNet : Prop) {x : SyndicateAllocation H S}
+    (hx : ∀ s, x s ∈ StateFeasible (w s) nonnegativeNet) :
+    (∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) nonnegativeNet) →
+      SyndicateWelfare U (fun _ => π) a y ≤ SyndicateWelfare U (fun _ => π) a x) ↔
+    (∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) nonnegativeNet) →
+      SyndicateWelfare U (fun _ => ρ) a y ≤ SyndicateWelfare U (fun _ => ρ) a x) := by
+  rw [proposition_8_12 w U (fun _ => π) a nonnegativeNet hx,
+    proposition_8_12 w U (fun _ => ρ) a nonnegativeNet hx]
+  simp_rw [stateWelfare_common_probability, mul_le_mul_iff_right₀ (hπ _),
+    mul_le_mul_iff_right₀ (hρ _)]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Transfers and zero welfare weights
+
+Kreps I, pp. 188–189 and Problem 8.8(a–b). A transfer from a zero-weight household
+to a positive-weight household strictly improves the weighted objective. This proves
+nonexistence in the unrestricted problem and zero shares for zero-weight households
+in the problem with nonnegative consumption.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S]
+
+/-- Move `t` units from household `j` to household `i` in one state. -/
+noncomputable def SharingTransfer (v : H → ℝ) (i j : H) (t : ℝ) : H → ℝ :=
+  by classical exact Function.update (Function.update v i (v i + t)) j (v j - t)
+
+omit [Fintype S] in
+/-- A transfer conserves the total amount available in the state. -/
+theorem sharingTransfer_sum (v : H → ℝ) {i j : H} (hij : i ≠ j) (t : ℝ) :
+    (∑ h, SharingTransfer v i j t h) = ∑ h, v h := by
+  classical
+  unfold SharingTransfer
+  rw [state_sum_update (fun (_ : H) (z : ℝ) => z), state_sum_update (fun (_ : H) (z : ℝ) => z)]
+  simp only [Function.update_of_ne hij.symm]
+  ring
+
+omit [Fintype S] in
+/-- The two coordinate changes give the exact change in a weighted objective. -/
+theorem sharingTransfer_welfare (U : H → ℝ → ℝ) (c : H → ℝ)
+    (v : H → ℝ) {i j : H} (hij : i ≠ j) (t : ℝ) :
+    (∑ h, c h * U h (SharingTransfer v i j t h)) = (∑ h, c h * U h (v h)) +
+      c i * (U i (v i + t) - U i (v i)) + c j * (U j (v j - t) - U j (v j)) := by
+  classical
+  unfold SharingTransfer
+  rw [state_sum_update (fun h z => c h * U h z),
+    state_sum_update (fun h z => c h * U h z)]
+  rw [Function.update_of_ne hij.symm]
+  ring
+
+omit [Fintype H] [Fintype S] in
+/-- A nonnegative transfer no larger than the donor's holding preserves nonnegative shares. -/
+theorem sharingTransfer_nonnegative {v : H → ℝ} (hv : ∀ h, 0 ≤ v h)
+    {i j : H} {t : ℝ} (ht : 0 ≤ t) (htj : t ≤ v j) :
+    ∀ h, 0 ≤ SharingTransfer v i j t h := by
+  classical
+  intro h
+  by_cases hhj : h = j
+  · subst hhj
+    simpa [SharingTransfer] using sub_nonneg.mpr htj
+  · by_cases hhi : h = i
+    · subst hhi
+      simpa [SharingTransfer, hhj] using add_nonneg (hv h) ht
+    · simpa [SharingTransfer, hhj, hhi] using hv h
+
+omit [Fintype S] in
+/-- A positive coefficient receives resources from a zero coefficient at a strict welfare gain. -/
+theorem zero_weight_transfer_improves (U : H → ℝ → ℝ) {c : H → ℝ}
+    {i j : H} (hi : 0 < c i) (hj : c j = 0) (hU : StrictMono (U i))
+    (v : H → ℝ) {t : ℝ} (ht : 0 < t) :
+    (∑ h, c h * U h (v h)) < ∑ h, c h * U h (SharingTransfer v i j t h) := by
+  have hij : i ≠ j := by intro he; subst he; simp [hj] at hi
+  rw [sharingTransfer_welfare U c v hij t, hj, zero_mul, add_zero]
+  exact lt_add_of_pos_right _ (mul_pos hi (sub_pos.mpr (hU (lt_add_of_pos_right _ ht))))
+
+omit [Fintype H] [Fintype S] in
+/-- Nonnegative nonzero welfare weights have at least one strictly positive component. -/
+theorem nonzero_weights_positive {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0) :
+    ∃ i, 0 < a i := by
+  by_contra hn
+  push Not at hn
+  apply hne
+  funext i
+  exact le_antisymm (hn i) (ha i)
+
+/-- **Problem 8.8(a)**, zero weights preclude unrestricted optimal sharing. -/
+theorem problem_8_8a [Nonempty S] (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s)
+    {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0) {j : H} (hj : a j = 0)
+    {x : SyndicateAllocation H S} (hx : ∀ s, x s ∈ StateFeasible (w s) False) :
+    ¬∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) False) →
+      SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x := by
+  classical
+  intro hm
+  obtain ⟨i, hi⟩ := nonzero_weights_positive ha hne
+  have hij : i ≠ j := by intro he; subst he; simp [hj] at hi
+  let s := Classical.arbitrary S
+  have hs := (proposition_8_12 w U π a False hx).mp hm s (SharingTransfer (x s) i j 1)
+    ⟨by rw [sharingTransfer_sum (x s) hij 1]; exact (hx s).1, False.elim⟩
+  exact (not_lt_of_ge hs) (zero_weight_transfer_improves U
+    (mul_pos hi (hπ i s)) (by simp [hj]) (hU i) (x s) zero_lt_one)
+
+/-- At a nonnegative optimum, each zero-weight household receives zero in every state. -/
+theorem zero_weight_zero_consumption (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s)
+    {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0) {j : H} (hj : a j = 0)
+    {x : SyndicateAllocation H S} (hx : ∀ s, x s ∈ StateFeasible (w s) True)
+    (hm : ∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) True) →
+      SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) (s : S) : x s j = 0 := by
+  classical
+  obtain ⟨i, hi⟩ := nonzero_weights_positive ha hne
+  have hij : i ≠ j := by intro he; subst he; simp [hj] at hi
+  have hxj : 0 ≤ x s j := (hx s).2 trivial j
+  by_contra hn
+  have hjpos : 0 < x s j := lt_of_le_of_ne hxj (Ne.symm hn)
+  have hs := (proposition_8_12 w U π a True hx).mp hm s
+    (SharingTransfer (x s) i j (x s j))
+    ⟨by rw [sharingTransfer_sum (x s) hij (x s j)]; exact (hx s).1,
+      fun _ => sharingTransfer_nonnegative ((hx s).2 trivial) hxj le_rfl⟩
+  exact (not_lt_of_ge hs) (zero_weight_transfer_improves U
+    (mul_pos hi (hπ i s)) (by simp [hj]) (hU i) (x s) hjpos)
+
+/-- **Problem 8.8(b)**, nonnegative optimal shares are efficient even with zero welfare weights. -/
+theorem problem_8_8b (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s)
+    {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    {x : SyndicateAllocation H S} (hx : ∀ s, x s ∈ StateFeasible (w s) True)
+    (hm : ∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) True) →
+      SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h))
+      {y | ∀ s, y s ∈ StateFeasible (w s) True} x := by
+  refine ⟨hx, fun y hy hdom => ?_⟩
+  have hle : SyndicateWelfare U π a x ≤ SyndicateWelfare U π a y :=
+    Finset.sum_le_sum fun h _ => mul_le_mul_of_nonneg_left (hdom.1 h) (ha h)
+  have hym : ∀ z : SyndicateAllocation H S,
+      (∀ s, z s ∈ StateFeasible (w s) True) →
+      SyndicateWelfare U π a z ≤ SyndicateWelfare U π a y :=
+    fun z hz => (hm z hz).trans hle
+  obtain ⟨j, hj⟩ := hdom.2
+  by_cases haz : a j = 0
+  · have he : SyndicateUtility U π j x = SyndicateUtility U π j y := by
+      unfold SyndicateUtility
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [zero_weight_zero_consumption w U π hU hπ ha hne haz hx hm s,
+        zero_weight_zero_consumption w U π hU hπ ha hne haz hy hym s]
+    exact hj.2 he.ge
+  · have hpos : 0 < a j := lt_of_le_of_ne (ha j) (Ne.symm haz)
+    have hstrict : SyndicateWelfare U π a x < SyndicateWelfare U π a y :=
+      Finset.sum_lt_sum (fun h _ => mul_le_mul_of_nonneg_left (hdom.1 h) (ha h))
+        ⟨j, Finset.mem_univ _, mul_lt_mul_of_pos_left (lt_of_not_ge hj.2) hpos⟩
+    exact (not_lt_of_ge (hm y hy)) hstrict
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Efficiency and strict improvements in syndicates
+
+Kreps I, pp. 187–191 and Problem 8.8(c). Supporting weights, and the zero-weight
+results, turn any weak Pareto improvement into the existence of a strict improvement
+for every household. Both resource-only and nonnegative-consumption domains are covered.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S]
+
+/-- Feasible net consumption with the text's optional nonnegativity constraint. -/
+def SharingDomain (w : S → ℝ) (nonnegativeNet : Prop) : Set (SyndicateAllocation H S) :=
+  {x | ∀ s, x s ∈ StateFeasible (w s) nonnegativeNet}
+
+/-- The two principal formulations are particular cases of the full optional-constraint model. -/
+theorem sharingDomain_eq (w : S → ℝ) (b : Prop) (U : H → ℝ → ℝ) (π : H → S → ℝ) :
+    SharingDomain w b = SyndicateFeasible w 0 U π False b False := by
+  ext x
+  simp only [SharingDomain, StateFeasible, SyndicateFeasible, SyndicateResources,
+    Set.mem_ofPred_eq, false_implies, and_true, true_and]
+  aesop
+
+/-- Every nonzero nonnegative weighted optimum is Pareto efficient in this sharing problem. -/
+theorem sharing_maximum_efficient [Nonempty S] (w : S → ℝ) (U : H → ℝ → ℝ)
+    (π : H → S → ℝ) (hU : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s)
+    (b : Prop) {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b)
+    (hm : ∀ y ∈ SharingDomain w b, SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h)) (SharingDomain w b) x := by
+  by_cases hb : b
+  · have he : b = True := propext ⟨fun _ => trivial, fun _ => hb⟩
+    subst he
+    exact problem_8_8b w U π hU hπ ha hne hx hm
+  · have he : b = False := propext ⟨hb, False.elim⟩
+    subst he
+    have hpos : ∀ h, 0 < a h := by
+      intro h
+      by_contra hn
+      have hz := le_antisymm (not_lt.mp hn) (ha h)
+      exact problem_8_8a w U π hU hπ ha hne hz hx hm
+    exact positive_weights_efficient hpos hx hm
+
+/-- Convexity and utility concavity hold on either principal sharing domain. -/
+theorem sharingDomain_concavity (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hπ : ∀ h s, 0 ≤ π h s) (b : Prop) :
+    Convex ℝ (SharingDomain (H := H) w b) ∧
+      ∀ h, ConcaveOn ℝ (SharingDomain w b) (SyndicateUtility U π h) := by
+  rw [sharingDomain_eq w b U π]
+  exact proposition_8_11 w 0 U π hU hπ False b False
+
+/-- Absence of a strict improvement for every household already implies full efficiency. -/
+theorem sharing_weak_efficient [Nonempty S] (w : S → ℝ) (U : H → ℝ → ℝ)
+    (π : H → S → ℝ) (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s) (b : Prop)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b)
+    (hweak : ¬∃ y ∈ SharingDomain w b,
+      StrictlyParetoDominates (fun h => UtilityPref (SyndicateUtility U π h)) y x) :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h)) (SharingDomain w b) x := by
+  obtain ⟨hc, hu⟩ := sharingDomain_concavity w U π hUc (fun h s => (hπ h s).le) b
+  have hno : ¬∃ v ∈ DownwardUtilities (SharingDomain w b) (SyndicateUtility U π),
+      ∀ h, SyndicateUtility U π h x < v h := by
+    rintro ⟨v, ⟨y, hy, hv⟩, hstrict⟩
+    apply hweak
+    refine ⟨y, hy, fun h => ?_⟩
+    have hlt := (hstrict h).trans_le (hv h)
+    exact ⟨hlt.le, not_le.mpr hlt⟩
+  obtain ⟨a, ha, hne, hmax⟩ := weak_frontier_support (proposition_8_10_convex hc hu)
+    (fun _ hv _ hw => downwardUtilities_down hv hw)
+    (show UtilityImputation (SyndicateUtility U π) x ∈
+      DownwardUtilities (SharingDomain w b) (SyndicateUtility U π) from
+      ⟨x, hx, fun _ => le_rfl⟩) hno
+  exact sharing_maximum_efficient w U π hUm hπ b ha hne hx
+    (fun y hy => hmax _ ⟨y, hy, fun _ => le_rfl⟩)
+
+/-- **Problem 8.8(c)**, any dominated sharing rule admits an improvement for every household. -/
+theorem problem_8_8c [Nonempty S] (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hUm : ∀ h, StrictMono (U h))
+    (hπ : ∀ h s, 0 < π h s) (b : Prop) {x y : SyndicateAllocation H S}
+    (hx : x ∈ SharingDomain w b) (hy : y ∈ SharingDomain w b)
+    (hdom : ParetoDominates (fun h => UtilityPref (SyndicateUtility U π h)) y x) :
+    ∃ z ∈ SharingDomain w b,
+      StrictlyParetoDominates (fun h => UtilityPref (SyndicateUtility U π h)) z x := by
+  by_contra hn
+  exact (sharing_weak_efficient w U π hUc hUm hπ b hx hn).2 y hy hdom
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Binding resource constraints
+
+Kreps I, pp. 188–191. Strictly increasing utility for a positively weighted
+household rules out waste in each state, with or without nonnegative consumption.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S]
+
+omit [Fintype S] in
+/-- A statewise optimum uses all resources whenever some coefficient is positive. -/
+theorem state_maximum_binding (U : H → ℝ → ℝ) (c : H → ℝ)
+    {i : H} (hi : 0 < c i) (hU : StrictMono (U i)) (w : ℝ) (b : Prop)
+    {v : H → ℝ} (hv : v ∈ StateFeasible w b)
+    (hm : ∀ z ∈ StateFeasible w b, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h)) :
+    ∑ h, v h = w := by
+  classical
+  apply le_antisymm hv.1
+  by_contra hn
+  have hd : 0 < w - ∑ h, v h := sub_pos.mpr (lt_of_not_ge hn)
+  let z := Function.update v i (v i + (w - ∑ h, v h))
+  have hzsum : (∑ h, z h) = w := by
+    dsimp [z]
+    rw [state_sum_update (fun (_ : H) (t : ℝ) => t)]
+    ring
+  have hz : z ∈ StateFeasible w b := by
+    refine ⟨hzsum.le, fun hb h => ?_⟩
+    by_cases he : h = i
+    · subst he
+      simpa [z] using add_nonneg (hv.2 hb h) hd.le
+    · simpa [z, he] using hv.2 hb h
+  have hmax := hm z hz
+  dsimp [z] at hmax
+  rw [state_sum_update (fun h t => c h * U h t)] at hmax
+  have hg := mul_lt_mul_of_pos_left (hU (lt_add_of_pos_right (v i) hd)) hi
+  linarith
+
+/-- Every weighted optimal allocation exhausts state resources. -/
+theorem sharing_maximum_binding (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hU : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s) (b : Prop)
+    {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b)
+    (hm : ∀ y ∈ SharingDomain w b, SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) :
+    ∀ s, ∑ h, x s h = w s := by
+  obtain ⟨i, hi⟩ := nonzero_weights_positive ha hne
+  intro s
+  exact state_maximum_binding U (fun h => a h * π h s) (mul_pos hi (hπ i s))
+    (hU i) (w s) b (hx s) ((proposition_8_12 w U π a b hx).mp hm s)
+
+/-- An efficient sharing rule exhausts resources in every state. -/
+theorem sharing_efficient_binding [Nonempty H] (w : S → ℝ) (U : H → ℝ → ℝ)
+    (π : H → S → ℝ) (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s) (b : Prop)
+    {x : SyndicateAllocation H S}
+    (hx : ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h))
+      (SharingDomain w b) x) : ∀ s, ∑ h, x s h = w s := by
+  obtain ⟨hc, hu⟩ := sharingDomain_concavity w U π hUc (fun h s => (hπ h s).le) b
+  obtain ⟨a, ha, hne, hm⟩ := proposition_8_10_weights (proposition_8_10_convex hc hu) hx
+  exact sharing_maximum_binding w U π hUm hπ b ha hne hx.1 hm
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Calculus for statewise sharing
+
+Kreps I, pp. 190–191. Tangent bounds for concave utility and derivatives of
+budget-preserving transfers provide the first-order optimality arguments.
+The tangent proof is adapted from Chapter 6, `ImperfectInsurance.wealth_concave_tangent`.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H : Type*} [Fintype H]
+
+omit [Fintype H] in
+/-- A differentiable concave utility lies below its tangent at any consumption. -/
+theorem sharing_concave_tangent {U : ℝ → ℝ} (hc : ConcaveOn ℝ Set.univ U)
+    (hd : Differentiable ℝ U) (x y : ℝ) : U y - U x ≤ deriv U x * (y - x) := by
+  rcases lt_trichotomy x y with hh | rfl | hh
+  · have he := hc.slope_le_deriv (Set.mem_univ _) (Set.mem_univ _) hh (hd x)
+    rw [slope_def_field] at he
+    exact (div_le_iff₀ (sub_pos.mpr hh)).mp he
+  · simp
+  · have he := hc.deriv_le_slope (Set.mem_univ _) (Set.mem_univ _) hh (hd x)
+    rw [slope_def_field] at he
+    linarith only [(le_div_iff₀ (sub_pos.mpr hh)).mp he]
+
+omit [Fintype H] in
+/-- A differentiable objective maximal on a right interval has a nonpositive derivative. -/
+theorem right_maximum_derivative_nonpos {f : ℝ → ℝ} {d f' : ℝ} (hd : 0 < d)
+    (hf : HasDerivAt f f' 0) (hm : ∀ t ∈ Set.Icc 0 d, f t ≤ f 0) : f' ≤ 0 := by
+  have hm' : IsMaxOn f (Set.Icc 0 d) 0 := hm
+  have ht : d ∈ posTangentConeAt (Set.Icc 0 d) 0 := by
+    simpa using sub_mem_posTangentConeAt_of_segment_subset
+      ((convex_Icc (0 : ℝ) d).segment_subset (show 0 ∈ Set.Icc 0 d from ⟨le_rfl, hd.le⟩)
+        (show d ∈ Set.Icc 0 d from ⟨hd.le, le_rfl⟩))
+  have he := hm'.isLocalMaxOn.hasFDerivWithinAt_nonpos hf.hasFDerivAt.hasFDerivWithinAt ht
+  have hh : d * f' ≤ 0 := by simpa using he
+  exact nonpos_of_mul_nonpos_right hh hd
+
+omit [Fintype H] in
+/-- The derivative of the transfer objective is the difference of weighted marginal utilities. -/
+theorem sharing_transfer_derivative (U : H → ℝ → ℝ) (c v : H → ℝ)
+    (hd : ∀ h, Differentiable ℝ (U h)) (i j : H) :
+    HasDerivAt (fun t : ℝ => c i * U i (v i + t) + c j * U j (v j - t))
+      (c i * deriv (U i) (v i) - c j * deriv (U j) (v j)) 0 := by
+  have hi : HasDerivAt (fun t : ℝ => v i + t) 1 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).const_add (v i)
+  have hj : HasDerivAt (fun t : ℝ => v j - t) (-1) 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).const_sub (v j)
+  have hdi := ((hd i (v i + 0)).hasDerivAt.comp (0 : ℝ) hi).const_mul (c i)
+  have hdj := ((hd j (v j - 0)).hasDerivAt.comp (0 : ℝ) hj).const_mul (c j)
+  convert hdi.add hdj using 1
+  · rfl
+  · simp only [add_zero, sub_zero, mul_one, mul_neg_one]
+    ring
+
+/-- Tangent inequalities bound the change in weighted utility by weighted marginal changes. -/
+theorem state_welfare_tangent (U : H → ℝ → ℝ) (c v z : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hd : ∀ h, Differentiable ℝ (U h)) :
+    (∑ h, c h * U h (z h)) - (∑ h, c h * U h (v h)) ≤
+      ∑ h, c h * deriv (U h) (v h) * (z h - v h) := by
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_le_sum
+  intro h _
+  have he := mul_le_mul_of_nonneg_left (sharing_concave_tangent (hU h) (hd h) (v h) (z h))
+    (hc h)
+  nlinarith only [he]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Statewise first-order conditions
+
+Kreps I, pp. 190–191. Budget-preserving transfers give equality of weighted
+marginal utilities without lower bounds, and the complementary inequality when
+nonnegative consumption is imposed. Concavity makes the conditions sufficient.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H : Type*} [Fintype H]
+
+/-- At an unrestricted optimum, every pair of weighted marginal utilities agrees. -/
+theorem unrestricted_marginals_equal (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hd : ∀ h, Differentiable ℝ (U h)) (w : ℝ) {v : H → ℝ}
+    (hv : v ∈ StateFeasible w False)
+    (hm : ∀ z ∈ StateFeasible w False, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h))
+    (i j : H) : c i * deriv (U i) (v i) = c j * deriv (U j) (v j) := by
+  by_cases hij : i = j
+  · subst hij; rfl
+  let f := fun t : ℝ => c i * U i (v i + t) + c j * U j (v j - t)
+  have hf : ∀ t, f t ≤ f 0 := by
+    intro t
+    have he := hm (SharingTransfer v i j t)
+      ⟨by simpa [sharingTransfer_sum v hij t] using hv.1, by simp⟩
+    rw [sharingTransfer_welfare U c v hij t] at he
+    dsimp [f]
+    simp only [add_zero, sub_zero]
+    linarith
+  have he := (show IsLocalMax f 0 from Filter.Eventually.of_forall hf).hasDerivAt_eq_zero
+    (sharing_transfer_derivative U c v hd i j)
+  linarith
+
+/-- A household with positive consumption has maximal weighted marginal utility. -/
+theorem nonnegative_marginal_le (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hd : ∀ h, Differentiable ℝ (U h)) (w : ℝ) {v : H → ℝ}
+    (hv : v ∈ StateFeasible w True)
+    (hm : ∀ z ∈ StateFeasible w True, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h))
+    (i j : H) (hj : 0 < v j) : c i * deriv (U i) (v i) ≤ c j * deriv (U j) (v j) := by
+  by_cases hij : i = j
+  · subst hij; rfl
+  let f := fun t : ℝ => c i * U i (v i + t) + c j * U j (v j - t)
+  have hf : ∀ t ∈ Set.Icc 0 (v j), f t ≤ f 0 := by
+    intro t ht
+    have he := hm (SharingTransfer v i j t)
+      ⟨by simpa [sharingTransfer_sum v hij t] using hv.1,
+        fun _ => sharingTransfer_nonnegative (hv.2 trivial) ht.1 ht.2⟩
+    rw [sharingTransfer_welfare U c v hij t] at he
+    dsimp [f]
+    simp only [add_zero, sub_zero]
+    linarith
+  have he := right_maximum_derivative_nonpos hj (sharing_transfer_derivative U c v hd i j) hf
+  linarith
+
+/-- Equal weighted marginal utilities with a nonnegative resource multiplier are sufficient. -/
+theorem unrestricted_foc_sufficient (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hd : ∀ h, Differentiable ℝ (U h)) {w lam : ℝ} (hlam : 0 ≤ lam) {v : H → ℝ}
+    (hv : ∑ h, v h = w) (hmarg : ∀ h, c h * deriv (U h) (v h) = lam) :
+    ∀ z ∈ StateFeasible w False, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h) := by
+  intro z hz
+  have he := state_welfare_tangent U c v z hc hU hd
+  simp_rw [hmarg] at he
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib, hv] at he
+  have hn := mul_nonpos_of_nonneg_of_nonpos hlam (sub_nonpos.mpr hz.1)
+  linarith
+
+/-- The nonnegative complementary first-order conditions are sufficient for optimality. -/
+theorem nonnegative_foc_sufficient (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hd : ∀ h, Differentiable ℝ (U h)) {w lam : ℝ} (hlam : 0 ≤ lam) {v : H → ℝ}
+    (hv : v ∈ StateFeasible w True) (hbind : ∑ h, v h = w)
+    (hmarg : ∀ h, c h * deriv (U h) (v h) ≤ lam)
+    (hcomp : ∀ h, 0 < v h → c h * deriv (U h) (v h) = lam) :
+    ∀ z ∈ StateFeasible w True, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h) := by
+  intro z hz
+  have he := state_welfare_tangent U c v z hc hU hd
+  have hsum : (∑ h, c h * deriv (U h) (v h) * (z h - v h)) ≤
+      ∑ h, lam * (z h - v h) := by
+    apply Finset.sum_le_sum
+    intro h _
+    by_cases hp : 0 < v h
+    · rw [hcomp h hp]
+    · have hzero : v h = 0 := le_antisymm (not_lt.mp hp) (hv.2 trivial h)
+      rw [hzero, sub_zero]
+      simpa [hzero] using mul_le_mul_of_nonneg_right (hmarg h) (hz.2 trivial h)
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib, hbind] at hsum
+  have hn := mul_nonpos_of_nonneg_of_nonpos hlam (sub_nonpos.mpr hz.1)
+  linarith
+
+
+/-- The nonnegative conditions are necessary and sufficient, including zero total wealth. -/
+theorem nonnegative_optimum_iff_foc [Nonempty H] (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hne : c ≠ 0) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hd : ∀ h, Differentiable ℝ (U h))
+    (w : ℝ) {v : H → ℝ} (hv : v ∈ StateFeasible w True) :
+    (∀ z ∈ StateFeasible w True, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h)) ↔
+      (∑ h, v h) = w ∧ ∃ lam : ℝ, 0 ≤ lam ∧
+        (∀ h, c h * deriv (U h) (v h) ≤ lam) ∧
+        (∀ h, 0 < v h → c h * deriv (U h) (v h) = lam) := by
+  classical
+  constructor
+  · intro hm
+    obtain ⟨i, hi⟩ := nonzero_weights_positive hc hne
+    refine ⟨state_maximum_binding U c hi (hUm i) w True hv hm, ?_⟩
+    obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ
+      (fun h => c h * deriv (U h) (v h)) Finset.univ_nonempty
+    refine ⟨c j * deriv (U j) (v j),
+      mul_nonneg (hc j) (hUm j).monotone.deriv_nonneg, fun h => hj h (Finset.mem_univ h), ?_⟩
+    intro h hh
+    exact le_antisymm (hj h (Finset.mem_univ h))
+      (nonnegative_marginal_le U c hd w hv hm j h hh)
+  · rintro ⟨hbind, lam, hlam, hmarg, hcomp⟩
+    exact nonnegative_foc_sufficient U c hc hU hd hlam hv hbind hmarg hcomp
+
+/-- The unrestricted conditions are necessary and sufficient for any nonzero nonnegative weights. -/
+theorem unrestricted_optimum_iff_foc (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hne : c ≠ 0) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hd : ∀ h, Differentiable ℝ (U h))
+    (w : ℝ) {v : H → ℝ} (hv : v ∈ StateFeasible w False) :
+    (∀ z ∈ StateFeasible w False, (∑ h, c h * U h (z h)) ≤ ∑ h, c h * U h (v h)) ↔
+      (∑ h, v h) = w ∧ ∃ lam : ℝ, 0 ≤ lam ∧
+        ∀ h, c h * deriv (U h) (v h) = lam := by
+  constructor
+  · intro hm
+    obtain ⟨i, hi⟩ := nonzero_weights_positive hc hne
+    exact ⟨state_maximum_binding U c hi (hUm i) w False hv hm,
+      c i * deriv (U i) (v i), mul_nonneg (hc i) (hUm i).monotone.deriv_nonneg,
+      fun h => unrestricted_marginals_equal U c hd w hv hm h i⟩
+  · rintro ⟨hbind, lam, hlam, hmarg⟩
+    exact unrestricted_foc_sufficient U c hc hU hd hlam hbind hmarg
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Invariance of efficient sharing under common beliefs
+
+Kreps I, p. 191, third conclusion and Problem 8.10. Concavity supplies supporting
+weights, while the transfer argument makes every weighted maximum efficient,
+including weights with zero entries. Thus the whole frontier, not only a fixed
+weighted maximization problem, is independent of the common positive probabilities.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S] [Nonempty H] [Nonempty S]
+
+/-- Supporting weights characterize efficient sharing on both principal domains. -/
+theorem sharing_efficient_iff_weights (w : S → ℝ) (U : H → ℝ → ℝ)
+    (π : H → S → ℝ) (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s) (b : Prop)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b) :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h)) (SharingDomain w b) x ↔
+      ∃ a : H → ℝ, (∀ h, 0 ≤ a h) ∧ a ≠ 0 ∧
+        ∀ y ∈ SharingDomain w b, SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x := by
+  constructor
+  · intro he
+    obtain ⟨hc, hu⟩ := sharingDomain_concavity w U π hUc (fun h s => (hπ h s).le) b
+    exact proposition_8_10_weights (proposition_8_10_convex hc hu) he
+  · rintro ⟨a, ha, hne, hm⟩
+    exact sharing_maximum_efficient w U π hUm hπ b ha hne hx hm
+
+/-- **Problem 8.10**, the efficient frontier is invariant to common positive beliefs. -/
+theorem common_beliefs_efficient_iff (w : S → ℝ) (U : H → ℝ → ℝ)
+    (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hUm : ∀ h, StrictMono (U h))
+    (π ρ : S → ℝ) (hπ : ∀ s, 0 < π s) (hρ : ∀ s, 0 < ρ s) (b : Prop)
+    {x : SyndicateAllocation H S} :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U (fun _ => π) h))
+      (SharingDomain w b) x ↔
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U (fun _ => ρ) h))
+      (SharingDomain w b) x := by
+  by_cases hx : x ∈ SharingDomain w b
+  · rw [sharing_efficient_iff_weights w U (fun _ => π) hUc hUm (fun _ => hπ) b hx,
+      sharing_efficient_iff_weights w U (fun _ => ρ) hUc hUm (fun _ => hρ) b hx]
+    exact exists_congr fun a => and_congr_right fun _ => and_congr_right fun _ =>
+      common_beliefs_optimum_iff w U a π ρ hπ hρ b hx
+  · exact ⟨fun h => (hx h.1).elim, fun h => (hx h.1).elim⟩
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# First-order characterization of efficient sharing
+
+Kreps I, pp. 190–191. Primitive concavity and increasing utility give supporting
+weights; the statewise calculus then characterizes the entire efficient frontier.
+Zero total resources are allowed in the nonnegative-consumption problem.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S] [Nonempty H] [Nonempty S]
+
+/-- The statewise multiplier and complementary marginal conditions in the text. -/
+def SharingFOC (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (a : H → ℝ) (b : Prop) (x : SyndicateAllocation H S) : Prop :=
+  ∀ s, (∑ h, x s h) = w s ∧ ∃ lam : ℝ, 0 ≤ lam ∧
+    ∀ h, (b → a h * π h s * deriv (U h) (x s h) ≤ lam) ∧
+      ((¬b ∨ 0 < x s h) → a h * π h s * deriv (U h) (x s h) = lam)
+
+omit [Nonempty S] in
+/-- Weighted optimization is equivalent to the printed statewise first-order conditions. -/
+theorem sharing_optimum_iff_foc (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hUm : ∀ h, StrictMono (U h))
+    (hd : ∀ h, Differentiable ℝ (U h)) (hπ : ∀ h s, 0 < π h s)
+    (b : Prop) {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b) :
+    (∀ y ∈ SharingDomain w b, SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) ↔
+      SharingFOC w U π a b x := by
+  change (∀ y : SyndicateAllocation H S, (∀ s, y s ∈ StateFeasible (w s) b) →
+    SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x) ↔ _
+  rw [proposition_8_12 w U π a b hx]
+  unfold SharingFOC
+  apply forall_congr'
+  intro s
+  have hnon : (fun h => a h * π h s) ≠ 0 := by
+    obtain ⟨i, hi⟩ := nonzero_weights_positive ha hne
+    intro he
+    have hz := congrFun he i
+    exact (ne_of_gt (mul_pos hi (hπ i s))) hz
+  have hc : ∀ h, 0 ≤ a h * π h s := fun h => mul_nonneg (ha h) (hπ h s).le
+  change (∀ v ∈ StateFeasible (w s) b,
+    (∑ h, (a h * π h s) * U h (v h)) ≤ ∑ h, (a h * π h s) * U h (x s h)) ↔ _
+  by_cases hb : b
+  · have he : b = True := propext ⟨fun _ => trivial, fun _ => hb⟩
+    subst he
+    rw [nonnegative_optimum_iff_foc U (fun h => a h * π h s) hc hnon hUc hUm hd
+      (w s) (hx s)]
+    simp only [true_implies, not_true_eq_false, false_or, forall_and]
+  · have he : b = False := propext ⟨hb, False.elim⟩
+    subst he
+    rw [unrestricted_optimum_iff_foc U (fun h => a h * π h s) hc hnon hUc hUm hd
+      (w s) (hx s)]
+    simp only [false_implies, not_false_eq_true, true_or, true_implies, true_and]
+
+/-- Primitive utility assumptions give the full first-order characterization of the frontier. -/
+theorem sharing_efficient_iff_foc (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h)) (hUm : ∀ h, StrictMono (U h))
+    (hd : ∀ h, Differentiable ℝ (U h)) (hπ : ∀ h s, 0 < π h s)
+    (b : Prop) {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b) :
+    ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h)) (SharingDomain w b) x ↔
+      ∃ a : H → ℝ, (∀ h, 0 ≤ a h) ∧ a ≠ 0 ∧ SharingFOC w U π a b x := by
+  rw [sharing_efficient_iff_weights w U π hUc hUm hπ b hx]
+  exact exists_congr fun a => and_congr_right fun ha => and_congr_right fun hne =>
+    sharing_optimum_iff_foc w U π hUc hUm hd hπ b ha hne hx
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# CARA utility prerequisites
+
+The exponential utility definition and its three analytic properties are selected
+local copies of Chapter 6, `ConstantAbsoluteRisk.lean`, at commit
+`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`. They support Kreps I, p. 191.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- Negative exponential utility with absolute risk-aversion coefficient `k`. -/
+noncomputable def ExponentialUtility (k x : ℝ) : ℝ := -Real.exp (-k * x)
+
+/-- Derivative of exponential utility at any wealth. -/
+theorem exponentialUtility_hasDerivAt (k x : ℝ) :
+    HasDerivAt (ExponentialUtility k) (k * Real.exp (-k * x)) x := by
+  have h := (((hasDerivAt_id' x).const_mul (-k)).exp).neg
+  convert h using 1
+  · rfl
+  · ring
+
+/-- With positive coefficient, exponential utility is strictly increasing. -/
+theorem exponentialUtility_strictMono {k : ℝ} (hk : 0 < k) : StrictMono (ExponentialUtility k) := by
+  intro x y hxy
+  apply neg_lt_neg
+  exact Real.exp_lt_exp.mpr (mul_lt_mul_of_neg_left hxy (neg_neg_of_pos hk))
+
+/-- Exponential utility is strictly concave at every wealth when the coefficient is positive. -/
+theorem exponentialUtility_strictConcave {k : ℝ} (hk : 0 < k) :
+    StrictConcaveOn ℝ Set.univ (ExponentialUtility k) := by
+  have hd := funext fun x => (exponentialUtility_hasDerivAt k x).deriv
+  apply StrictAnti.strictConcaveOn_univ_of_deriv
+  · exact continuous_iff_continuousAt.mpr fun x => (exponentialUtility_hasDerivAt k x).continuousAt
+  · rw [hd]
+    intro x y hxy
+    exact mul_lt_mul_of_pos_left
+      (Real.exp_lt_exp.mpr (mul_lt_mul_of_neg_left hxy (neg_neg_of_pos hk))) hk
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Affine sharing from a common state index
+
+An algebraic step in Kreps I, p. 191: a common state-dependent term in household
+consumption, with coefficients given by risk tolerance, yields the printed affine
+sharing rule once the state resource constraints bind.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Nonempty H]
+
+/-- A common state index and adding-up give risk-tolerance-proportional affine sharing. -/
+theorem affine_sharing_from_common_index (τ : H → ℝ) (hτ : ∀ h, 0 < τ h)
+    (b : H → ℝ) (r w : S → ℝ) (x : SyndicateAllocation H S)
+    (hx : ∀ s h, x s h = τ h * (b h + r s)) (hsum : ∀ s, ∑ h, x s h = w s) :
+    ∃ k : H → ℝ, (∑ h, k h) = 0 ∧
+      ∀ s h, x s h = τ h / (∑ j, τ j) * w s + k h := by
+  let T := ∑ h, τ h
+  let A := ∑ h, τ h * b h
+  have hT : 0 < T := Finset.sum_pos (fun h _ => hτ h) Finset.univ_nonempty
+  have hw : ∀ s, w s = A + T * r s := by
+    intro s
+    rw [← hsum s]
+    simp_rw [hx, mul_add]
+    rw [Finset.sum_add_distrib, ← Finset.sum_mul]
+  refine ⟨fun h => τ h * b h - τ h / T * A, ?_, ?_⟩
+  · rw [Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_div]
+    change A - (T / T) * A = 0
+    simp [ne_of_gt hT]
+  · intro s h
+    rw [hx, hw]
+    change τ h * (b h + r s) = τ h / T * (A + T * r s) + (τ h * b h - τ h / T * A)
+    field_simp
+    ring
 
 end Kreps.SocialChoiceEfficiency
 
@@ -1383,6 +2713,117 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Efficient CARA sharing
+
+Kreps I, p. 191, fifth conclusion and Problem 8.10. With common positive beliefs
+and unrestricted net consumption, every efficient CARA rule is affine in total
+resources, with slopes proportional to risk tolerances. Every such affine rule
+is efficient, and the intercepts sum to zero.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S] [Nonempty H] [Nonempty S]
+
+/-- **Problem 8.10**, efficient CARA consumption has the printed risk-tolerance slopes. -/
+theorem cara_efficient_affine (μ : H → ℝ) (hμ : ∀ h, 0 < μ h) (w π : S → ℝ)
+    (hπ : ∀ s, 0 < π s) {x : SyndicateAllocation H S}
+    (he : ParetoEfficient
+      (fun h => UtilityPref (SyndicateUtility (fun h => ExponentialUtility (μ h)) (fun _ => π) h))
+      (SharingDomain w False) x) :
+    ∃ k : H → ℝ, (∑ h, k h) = 0 ∧
+      ∀ s h, x s h = (1 / μ h) / (∑ j, 1 / μ j) * w s + k h := by
+  let U := fun h => ExponentialUtility (μ h)
+  have hUc : ∀ h, ConcaveOn ℝ Set.univ (U h) :=
+    fun h => (exponentialUtility_strictConcave (hμ h)).concaveOn
+  have hUm : ∀ h, StrictMono (U h) := fun h => exponentialUtility_strictMono (hμ h)
+  have hd : ∀ h, Differentiable ℝ (U h) :=
+    fun h t => (exponentialUtility_hasDerivAt (μ h) t).differentiableAt
+  obtain ⟨a, ha, hne, hmax⟩ :=
+    (sharing_efficient_iff_weights w U (fun _ => π) hUc hUm (fun _ => hπ) False he.1).mp he
+  have hapos : ∀ h, 0 < a h := by
+    intro h
+    by_contra hn
+    have hz : a h = 0 := le_antisymm (not_lt.mp hn) (ha h)
+    exact problem_8_8a w U (fun _ => π) hUm (fun _ => hπ) ha hne hz he.1 hmax
+  let j := Classical.arbitrary H
+  let L : S → ℝ := fun s => a j * μ j * Real.exp (-μ j * x s j)
+  have hequal : ∀ s h, a h * μ h * Real.exp (-μ h * x s h) = L s := by
+    intro s h
+    have hm := unrestricted_marginals_equal U (fun h => a h * π s) hd (w s) (he.1 s)
+      ((proposition_8_12 w U (fun _ => π) a False he.1).mp hmax s) h j
+    have hder : ∀ h, deriv (U h) (x s h) = μ h * Real.exp (-μ h * x s h) :=
+      fun h => (exponentialUtility_hasDerivAt (μ h) (x s h)).deriv
+    simp_rw [hder] at hm
+    apply (mul_left_cancel₀ (ne_of_gt (hπ s)))
+    change π s * (a h * μ h * Real.exp (-μ h * x s h)) =
+      π s * (a j * μ j * Real.exp (-μ j * x s j))
+    nlinarith only [hm]
+  have hform : ∀ s h, x s h = (1 / μ h) * (Real.log (a h * μ h) + -Real.log (L s)) := by
+    intro s h
+    have hl := congrArg Real.log (hequal s h)
+    rw [Real.log_mul (ne_of_gt (mul_pos (hapos h) (hμ h))) (Real.exp_ne_zero _),
+      Real.log_exp] at hl
+    rw [one_div, inv_mul_eq_div]
+    apply (eq_div_iff (ne_of_gt (hμ h))).mpr
+    linarith
+  exact affine_sharing_from_common_index (fun h => 1 / μ h) (fun h => one_div_pos.mpr (hμ h))
+    (fun h => Real.log (a h * μ h)) (fun s => -Real.log (L s)) w x hform
+    (sharing_maximum_binding w U (fun _ => π) hUm (fun _ => hπ) False ha hne he.1 hmax)
+
+/-- Every CARA affine sharing rule with the printed slopes and zero-sum intercepts is efficient. -/
+theorem cara_affine_efficient (μ : H → ℝ) (hμ : ∀ h, 0 < μ h) (w π : S → ℝ)
+    (hπ : ∀ s, 0 < π s) (k : H → ℝ) (hk : ∑ h, k h = 0)
+    {x : SyndicateAllocation H S}
+    (hx : ∀ s h, x s h = (1 / μ h) / (∑ j, 1 / μ j) * w s + k h) :
+    ParetoEfficient
+      (fun h => UtilityPref (SyndicateUtility (fun h => ExponentialUtility (μ h)) (fun _ => π) h))
+      (SharingDomain w False) x := by
+  let U := fun h => ExponentialUtility (μ h)
+  let T := ∑ h, 1 / μ h
+  have hT : 0 < T := Finset.sum_pos (fun h _ => one_div_pos.mpr (hμ h)) Finset.univ_nonempty
+  have hbind : ∀ s, ∑ h, x s h = w s := by
+    intro s
+    simp_rw [hx]
+    rw [Finset.sum_add_distrib, hk, add_zero, ← Finset.sum_mul, ← Finset.sum_div]
+    change (T / T) * w s = w s
+    rw [div_self (ne_of_gt hT), one_mul]
+  have hf : x ∈ SharingDomain w False := fun s => ⟨(hbind s).le, by simp⟩
+  let a := fun h => Real.exp (μ h * k h) / μ h
+  have ha : ∀ h, 0 < a h := fun h => div_pos (Real.exp_pos _) (hμ h)
+  have hne : a ≠ 0 := by
+    intro hz
+    have he := congrFun hz (Classical.arbitrary H)
+    exact (ne_of_gt (ha _)) he
+  apply (sharing_efficient_iff_foc w U (fun _ => π)
+    (fun h => (exponentialUtility_strictConcave (hμ h)).concaveOn)
+    (fun h => exponentialUtility_strictMono (hμ h))
+    (fun h t => (exponentialUtility_hasDerivAt (μ h) t).differentiableAt)
+    (fun _ => hπ) False hf).mpr
+  refine ⟨a, fun h => (ha h).le, hne, fun s => ⟨hbind s, π s * Real.exp (-w s / T),
+    (mul_pos (hπ s) (Real.exp_pos _)).le, fun h => ⟨by simp, fun _ => ?_⟩⟩⟩
+  rw [(exponentialUtility_hasDerivAt (μ h) (x s h)).deriv]
+  have hexp : μ h * k h + -μ h * x s h = -w s / T := by
+    rw [hx]
+    change μ h * k h + -μ h * ((1 / μ h) / T * w s + k h) = -w s / T
+    field_simp [ne_of_gt (hμ h)]
+    ring
+  calc
+    a h * π s * (μ h * Real.exp (-μ h * x s h)) =
+        π s * (Real.exp (μ h * k h) * Real.exp (-μ h * x s h)) := by
+      dsimp [a]
+      field_simp [ne_of_gt (hμ h)]
+    _ = π s * Real.exp (-w s / T) := by rw [← Real.exp_add, hexp]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 Attributed local copy of MWG Chapter 21 at commit 1d3b13b.
 
 # Less than full social rationality: quasitransitivity and acyclicity
@@ -2401,6 +3842,278 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Efficient states on compact menus
+
+Kreps I, Proposition 8.8(b), pp. 175–176. The proof follows the book's finite
+sequence of compact maximizing menus. The one-preference compactness argument
+adapts Chapter 1's `CompactChoice` proof at commit 1d3b13b.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*} [TopologicalSpace X]
+
+/-- Closed upper contours suffice for attainment on compact nonempty menus. -/
+theorem compact_best_nonempty {r : X → X → Prop} (hr : Rational r)
+    (hc : ∀ y, IsClosed {x | r x y}) {A : Set X}
+    (hA : IsCompact A) (hne : A.Nonempty) : (PrefChoice r A).Nonempty := by
+  classical
+  obtain ⟨a, ha⟩ := hne
+  have hfinite (s : Finset A) : (A ∩ ⋂ i ∈ s, {x | r x i.val}).Nonempty := by
+    let B : Set X := insert a (Subtype.val '' (s : Set A))
+    have hB : B.Finite := (s.finite_toSet.image Subtype.val).insert a
+    obtain ⟨x, hx, hmax⟩ := rational_best_finite hr hB ⟨a, Set.mem_insert a _⟩
+    refine ⟨x, ?_, ?_⟩
+    · rcases hx with rfl | ⟨i, -, rfl⟩
+      · exact ha
+      · exact i.property
+    · simp only [Set.mem_iInter]
+      intro i hi
+      exact hmax i.val (Or.inr ⟨i, hi, rfl⟩)
+  obtain ⟨x, hx, hmax⟩ := hA.inter_iInter_nonempty
+    (fun i : A => {x | r x i.val}) (fun i => hc i.val) hfinite
+  exact ⟨x, hx, fun y hy => Set.mem_iInter.mp hmax ⟨y, hy⟩⟩
+
+/-- The best alternatives form a compact set when upper contours are closed. -/
+theorem compact_best_isCompact {r : X → X → Prop}
+    (hc : ∀ y, IsClosed {x | r x y}) {A : Set X} (hA : IsCompact A) :
+    IsCompact (PrefChoice r A) := by
+  have he : PrefChoice r A = A ∩ ⋂ y ∈ A, {x | r x y} := by
+    ext x
+    simp [PrefChoice]
+  rw [he]
+  exact hA.inter_right (isClosed_iInter fun y => isClosed_iInter fun _ => hc y)
+
+/-- Successively maximize over finitely many households, retaining all ties at each step. -/
+theorem compact_sequential_selection {p : H → X → X → Prop}
+    (hr : ∀ h, Rational (p h)) (hc : ∀ h y, IsClosed {x | p h x y})
+    {A : Set X} (hA : IsCompact A) (hne : A.Nonempty) (s : Finset H) :
+    ∃ B : Set X, IsCompact B ∧ B.Nonempty ∧ B ⊆ A ∧
+      ∀ x ∈ B, ∀ y ∈ A, (∀ h ∈ s, p h y x) → y ∈ B ∧ ∀ h ∈ s, p h x y := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨A, hA, hne, Set.Subset.rfl, fun _ _ _ hy _ => ⟨hy, by simp⟩⟩
+  | @insert h s hnot ih =>
+    obtain ⟨B, hBc, hBn, hBA, hB⟩ := ih
+    refine ⟨PrefChoice (p h) B, compact_best_isCompact (hc h) hBc,
+      compact_best_nonempty (hr h) (hc h) hBc hBn, fun x hx => hBA hx.1, ?_⟩
+    intro x hx y hy hdom
+    obtain ⟨hyB, hreverse⟩ := hB x hx.1 y hy (fun i hi => hdom i (by simp [hi]))
+    have hyh : p h y x := hdom h (by simp)
+    refine ⟨⟨hyB, fun z hz => (hr h).2 y x z hyh (hx.2 z hz)⟩, ?_⟩
+    intro i hi
+    rcases Finset.mem_insert.mp hi with rfl | hi
+    · exact hx.2 y hyB
+    · exact hreverse i hi
+
+/-- **Proposition 8.8(b)**, compact nonempty menus have efficient states under closed contours. -/
+theorem proposition_8_8_compact [Finite H] {p : H → X → X → Prop}
+    (hr : ∀ h, Rational (p h)) (hc : ∀ h y, IsClosed {x | p h x y})
+    {A : Set X} (hA : IsCompact A) (hne : A.Nonempty) : (ParetoFrontier p A).Nonempty := by
+  let := Fintype.ofFinite H
+  obtain ⟨B, -, ⟨x, hx⟩, hBA, hB⟩ := compact_sequential_selection hr hc hA hne Finset.univ
+  refine ⟨x, hBA hx, fun y hy hdom => ?_⟩
+  have hreverse := (hB x hx y hy (fun h _ => hdom.1 h)).2
+  obtain ⟨i, hi⟩ := hdom.2
+  exact hi.2 (hreverse i (Finset.mem_univ _))
+
+omit [TopologicalSpace X] in
+/-- The missing nonemptiness assumption cannot be dropped, even for finite compact menus. -/
+theorem empty_pareto_frontier (p : H → X → X → Prop) : ParetoFrontier p ∅ = ∅ := by
+  ext x
+  simp [ParetoFrontier, ParetoEfficient]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Endowment decomposition and efficient net outcomes
+
+Kreps I, p. 191, second conclusion and Problem 8.10. After subtracting private
+endowments from net consumption, resource feasibility depends only on the sum
+of venture income and private endowments. Private lower bounds and participation
+constraints are intentionally absent in the two principal domains of this result.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H]
+
+/-- The inverse change of variables identifies original shares and net-consumption feasibility. -/
+theorem net_consumption_feasible_iff (z : S → ℝ) (e x : SyndicateAllocation H S) (b : Prop) :
+    x ∈ SharingDomain (fun s => z s + ∑ h, e s h) b ↔
+      (∀ s, ∑ h, (x s h - e s h) ≤ z s) ∧ (b → ∀ s h, 0 ≤ x s h) := by
+  simp only [SharingDomain, StateFeasible, Set.mem_ofPred_eq, Finset.sum_sub_distrib]
+  constructor
+  · intro hx
+    exact ⟨fun s => by linarith [(hx s).1], fun hb s => (hx s).2 hb⟩
+  · rintro ⟨hx, hn⟩ s
+    exact ⟨by linarith [hx s], fun hb => hn hb s⟩
+
+/-- **Problem 8.10**, equal total endowments give exactly the same net-outcome frontier. -/
+theorem endowment_frontier_invariant (z z' : S → ℝ) (e e' : SyndicateAllocation H S)
+    (htotal : ∀ s, z s + ∑ h, e s h = z' s + ∑ h, e' s h) (b : Prop)
+    (p : H → SyndicateAllocation H S → SyndicateAllocation H S → Prop) :
+    ParetoFrontier p (SharingDomain (fun s => z s + ∑ h, e s h) b) =
+      ParetoFrontier p (SharingDomain (fun s => z' s + ∑ h, e' s h) b) := by
+  rw [funext htotal]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Disagreement between risk-neutral members
+
+Kreps I, Problem 8.9, pp. 195–196. At an unrestricted maximum every pair of
+weighted marginal utilities must agree state by state. For affine utilities,
+normalization of subjective probabilities makes this impossible when the
+probability vectors differ and either member has positive weight.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S]
+
+/-- Affine utilities have constant derivatives. -/
+theorem affine_utility_derivative {U : ℝ → ℝ} (a b : ℝ)
+    (hU : ∀ t, U t = a * t + b) (t : ℝ) : deriv U t = a := by
+  have he : U = fun t => a * t + b := funext hU
+  rw [he]
+  simp
+
+/-- **Problem 8.9**, disagreeing risk-neutral members cannot have an unrestricted optimum. -/
+theorem problem_8_9_risk_neutral (w : S → ℝ) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hd : ∀ h, Differentiable ℝ (U h)) (a : H → ℝ) (i j : H)
+    (ai bi aj bj : ℝ) (hai : 0 < ai) (haj : 0 < aj)
+    (hUi : ∀ t, U i t = ai * t + bi) (hUj : ∀ t, U j t = aj * t + bj)
+    (hi : ∑ s, π i s = 1) (hj : ∑ s, π j s = 1)
+    (hweight : 0 < a i ∨ 0 < a j) (hdisagree : ∃ s, π i s ≠ π j s)
+    {x : SyndicateAllocation H S} (hx : x ∈ SharingDomain w False) :
+    ¬∀ y ∈ SharingDomain w False, SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x := by
+  intro hm
+  have he : ∀ s, (a i * ai) * π i s = (a j * aj) * π j s := by
+    intro s
+    have hs := unrestricted_marginals_equal U (fun h => a h * π h s) hd (w s) (hx s)
+      ((proposition_8_12 w U π a False hx).mp hm s) i j
+    rw [affine_utility_derivative ai bi hUi, affine_utility_derivative aj bj hUj] at hs
+    nlinarith only [hs]
+  have heq : a i * ai = a j * aj := by
+    have hs := Finset.sum_congr rfl fun s (_ : s ∈ Finset.univ) => he s
+    simpa only [← Finset.mul_sum, hi, hj, mul_one] using hs
+  have hpos : 0 < a i * ai := by
+    rcases hweight with h | h
+    · exact mul_pos h hai
+    · rw [heq]
+      exact mul_pos h haj
+  obtain ⟨s, hs⟩ := hdisagree
+  apply hs
+  apply mul_left_cancel₀ (ne_of_gt hpos)
+  rw [he s, heq]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Strict concavity without an optimal syndicate rule
+
+Kreps I, Problem 8.9, p. 196. Utility `2x - log(1 + exp x)` is strictly increasing
+and strictly concave, but its marginal utility stays between one and two. Belief
+odds of three to one make the statewise marginal-equality condition impossible.
+The utility and derivative argument adapt Chapter 6's balanced-marginal example.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- A strictly concave utility with positive upper and lower bounds on marginal utility. -/
+noncomputable def MildRiskUtility (x : ℝ) : ℝ := 2 * x - Real.log (1 + Real.exp x)
+
+/-- The marginal utility of the insufficiently concave example. -/
+theorem mildRisk_hasDerivAt (x : ℝ) :
+    HasDerivAt MildRiskUtility (1 + 1 / (1 + Real.exp x)) x := by
+  have h := ((hasDerivAt_id' x).const_mul 2).sub
+    (((Real.hasDerivAt_exp x).const_add 1).log (by positivity))
+  convert h using 1
+  · rfl
+  · field_simp
+    ring
+
+/-- Strict risk aversion and smooth increasing utility hold throughout the real line. -/
+theorem mildRisk_regular : StrictMono MildRiskUtility ∧
+    StrictConcaveOn ℝ Set.univ MildRiskUtility ∧ Differentiable ℝ MildRiskUtility := by
+  have hd : Differentiable ℝ MildRiskUtility := fun x => (mildRisk_hasDerivAt x).differentiableAt
+  refine ⟨strictMono_of_deriv_pos (fun x => ?_),
+    StrictAnti.strictConcaveOn_univ_of_deriv hd.continuous ?_, hd⟩
+  · rw [(mildRisk_hasDerivAt x).deriv]
+    positivity
+  · intro x y hxy
+    rw [(mildRisk_hasDerivAt x).deriv, (mildRisk_hasDerivAt y).deriv]
+    have hh : (1 : ℝ) / (1 + Real.exp y) < 1 / (1 + Real.exp x) :=
+      one_div_lt_one_div_of_lt (by positivity) (by linarith [Real.exp_lt_exp.mpr hxy])
+    linarith
+
+/-- Marginal utilities cannot adjust enough to offset the example's probability disagreement. -/
+theorem mildRisk_marginal_bounds (x : ℝ) : 1 < deriv MildRiskUtility x ∧
+    deriv MildRiskUtility x < 2 := by
+  rw [(mildRisk_hasDerivAt x).deriv]
+  have hpos : 0 < 1 / (1 + Real.exp x) := by positivity
+  have hlt : 1 / (1 + Real.exp x) < 1 :=
+    (div_lt_one (by positivity)).mpr (by linarith [Real.exp_pos x])
+  constructor <;> linarith
+
+/-- Two agents attach opposing three-to-one odds to two states. -/
+noncomputable def MildRiskBeliefs (h s : Fin 2) : ℝ := if h = s then 3 / 4 else 1 / 4
+
+/-- The two subjective probability vectors are strictly positive and normalized. -/
+theorem mildRiskBeliefs_probabilities : (∀ h s, 0 < MildRiskBeliefs h s) ∧
+    ∀ h, (∑ s, MildRiskBeliefs h s) = 1 := by
+  constructor
+  · intro h s
+    unfold MildRiskBeliefs
+    split_ifs <;> norm_num
+  · intro h
+    fin_cases h <;> norm_num [MildRiskBeliefs, Fin.sum_univ_two]
+
+/-- **Problem 8.9**, strict concavity alone does not ensure an unrestricted optimum. -/
+theorem problem_8_9_strict_concavity (w : Fin 2 → ℝ)
+    {x : SyndicateAllocation (Fin 2) (Fin 2)} (hx : x ∈ SharingDomain w False) :
+    ¬∀ y ∈ SharingDomain w False,
+      SyndicateWelfare (fun _ => MildRiskUtility) MildRiskBeliefs (fun _ => 1) y ≤
+      SyndicateWelfare (fun _ => MildRiskUtility) MildRiskBeliefs (fun _ => 1) x := by
+  intro hm
+  have hs := (proposition_8_12 w (fun _ => MildRiskUtility) MildRiskBeliefs
+    (fun _ => 1) False hx).mp hm 0
+  have he := unrestricted_marginals_equal (fun _ => MildRiskUtility)
+    (fun h => (1 : ℝ) * MildRiskBeliefs h 0) (fun _ => mildRisk_regular.2.2)
+    (w 0) (hx 0) hs 0 1
+  norm_num [MildRiskBeliefs] at he
+  have hi := mildRisk_marginal_bounds (x 0 0)
+  have hj := mildRisk_marginal_bounds (x 0 1)
+  linarith
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Sequential dictatorship
 
 Kreps I, Problem 8.1(b), pp. 194–195. Selected proofs adapted from MWG Chapter 21
@@ -2676,234 +4389,130 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Pareto dominance and efficient states
+# Risk-neutral absorption
 
-Kreps I, Definition 8.6, Propositions 8.7–8.9, pp. 175–178, and Problem 8.4.
-Nonempty feasible sets are explicit in the finite existence theorem.
+Kreps I, p. 191, fourth conclusion and Problem 8.10. A risk-neutral household
+without a lower bound can insure any strictly risk-averse household at its mean
+consumption. This preserves expected utility for the insurer and raises that of
+the insured household whenever its original consumption varies across states.
+Household-specific optional nonnegativity constraints preserve the printed scope.
 -/
 
 namespace Kreps.SocialChoiceEfficiency
 
-variable {H X : Type*}
+variable {H S : Type*} [Fintype H] [Fintype S]
 
-/-- **Definition 8.6**, all households weakly improve and at least one strictly improves. -/
-def ParetoDominates (p : H → X → X → Prop) (x y : X) : Prop :=
-  (∀ h, p h x y) ∧ ∃ h, Strict (p h) x y
+/-- The sharing domain when nonnegativity may apply separately to each household. -/
+def MixedSharingDomain (w : S → ℝ) (bounded : H → Prop) : Set (SyndicateAllocation H S) :=
+  {x | (∀ s, ∑ h, x s h ≤ w s) ∧ ∀ h, bounded h → ∀ s, 0 ≤ x s h}
 
-/-- **Definition 8.6**, every household strictly improves. -/
-def StrictlyParetoDominates (p : H → X → X → Prop) (x y : X) : Prop :=
-  ∀ h, Strict (p h) x y
+/-- Insure one household at its mean, with another absorbing its fluctuations. -/
+noncomputable def InsuredSharing (π : S → ℝ) (x : SyndicateAllocation H S) (i j : H) :
+    SyndicateAllocation H S := fun s =>
+  SharingTransfer (x s) i j ((∑ t, π t * x t i) - x s i)
 
-/-- **Definition 8.6**, feasibility and absence of a feasible Pareto improvement. -/
-def ParetoEfficient (p : H → X → X → Prop) (A : Set X) (x : X) : Prop :=
-  x ∈ A ∧ ∀ y ∈ A, ¬ParetoDominates p y x
-
-/-- The Pareto frontier consists of all efficient feasible states. -/
-def ParetoFrontier (p : H → X → X → Prop) (A : Set X) : Set X :=
-  {x | ParetoEfficient p A x}
-
-/-- **Proposition 8.7**, transitivity of Pareto superiority. -/
-theorem paretoDominates_trans {p : H → X → X → Prop} (ht : ∀ h, TransitivePref (p h))
-    {x y z : X} (hxy : ParetoDominates p x y) (hyz : ParetoDominates p y z) :
-    ParetoDominates p x z := by
-  obtain ⟨i, hi⟩ := hxy.2
-  exact ⟨fun h => ht h x y z (hxy.1 h) (hyz.1 h),
-    i, strict_weak_trans (ht i) hi (hyz.1 i)⟩
-
-/-- **Proposition 8.7**, asymmetry of Pareto superiority. -/
-theorem paretoDominates_asymm {p : H → X → X → Prop} {x y : X}
-    (hxy : ParetoDominates p x y) : ¬ParetoDominates p y x := by
-  obtain ⟨i, hi⟩ := hxy.2
-  exact fun hyx => hi.2 (hyx.1 i)
-
-/-- **Proposition 8.7**, transitivity of strict Pareto superiority. -/
-theorem strictlyParetoDominates_trans {p : H → X → X → Prop}
-    (ht : ∀ h, TransitivePref (p h)) {x y z : X}
-    (hxy : StrictlyParetoDominates p x y) (hyz : StrictlyParetoDominates p y z) :
-    StrictlyParetoDominates p x z :=
-  fun h => proposition_1_9h (ht h) x y z (hxy h) (hyz h)
-
-/-- **Proposition 8.7**, strict superiority implies Pareto superiority for a nonempty society. -/
-theorem strictlyParetoDominates_paretoDominates [Nonempty H]
-    {p : H → X → X → Prop} {x y : X} (hxy : StrictlyParetoDominates p x y) :
-    ParetoDominates p x y := ⟨fun h => (hxy h).1, ⟨Classical.arbitrary H, hxy _⟩⟩
-
-/-- **Proposition 8.7**, strict Pareto superiority is asymmetric. -/
-theorem strictlyParetoDominates_asymm [Nonempty H]
-    {p : H → X → X → Prop} {x y : X} (hxy : StrictlyParetoDominates p x y) :
-    ¬StrictlyParetoDominates p y x := fun hyx =>
-  paretoDominates_asymm (strictlyParetoDominates_paretoDominates hxy)
-    (strictlyParetoDominates_paretoDominates hyx)
-
-/-- **Proposition 8.8(a)**, a finite nonempty menu has an efficient point. -/
-theorem proposition_8_8_finite {p : H → X → X → Prop} (hr : ∀ h, Rational (p h))
-    {A : Set X} (hA : A.Finite) (hne : A.Nonempty) : (ParetoFrontier p A).Nonempty := by
-  let : LE X := ⟨fun x y => ∀ h, p h y x⟩
-  let : IsTrans X (· ≤ ·) := ⟨fun x y z hxy hyz h =>
-    (hr h).2 z y x (hyz h) (hxy h)⟩
-  obtain ⟨x, hx, hmax⟩ := hA.exists_maximal hne
-  refine ⟨x, hx, fun y hy hdom => ?_⟩
-  obtain ⟨i, hi⟩ := hdom.2
-  exact hi.2 (hmax hy hdom.1 i)
-
-/-- A utility imputation records each household's utility at the social state. -/
-def UtilityImputation (u : H → X → ℝ) (x : X) : H → ℝ := fun h => u h x
-
-/-- Utility representations translate Pareto dominance to coordinatewise improvement. -/
-theorem paretoDominates_utility_iff (u : H → X → ℝ) (x y : X) :
-    ParetoDominates (fun h => UtilityPref (u h)) x y ↔
-      (∀ h, u h y ≤ u h x) ∧ ∃ h, u h y < u h x := by
-  simp only [ParetoDominates, Strict, UtilityPref, not_le]
-  constructor
-  · rintro ⟨hw, i, -, hi⟩
-    exact ⟨hw, i, hi⟩
-  · rintro ⟨hw, i, hi⟩
-    exact ⟨hw, i, hi.le, hi⟩
-
-/-- **Proposition 8.9**, maximizing any strictly increasing welfare functional is efficient. -/
-theorem proposition_8_9 {u : H → X → ℝ} {W : (H → ℝ) → ℝ} (hW : StrictMono W)
-    {A : Set X} {x : X} (hx : x ∈ A)
-    (hmax : ∀ y ∈ A, W (UtilityImputation u y) ≤ W (UtilityImputation u x)) :
-    ParetoEfficient (fun h => UtilityPref (u h)) A x := by
-  refine ⟨hx, fun y hy hdom => ?_⟩
-  obtain ⟨hle, i, hi⟩ := (paretoDominates_utility_iff u y x).mp hdom
-  have hlt : UtilityImputation u x < UtilityImputation u y := by
-    refine lt_of_le_of_ne hle ?_
-    intro he
-    exact (ne_of_lt hi) (congrFun he i)
-  exact (not_lt_of_ge (hmax y hy)) (hW hlt)
-
-/-- A strictly positive weighted sum of utilities is an increasing welfare functional. -/
-theorem positive_weighted_sum_strictMono [Fintype H] {a : H → ℝ} (ha : ∀ h, 0 < a h) :
-    StrictMono (fun v : H → ℝ => ∑ h, a h * v h) := by
-  intro v w hvw
-  obtain ⟨i, hi⟩ : ∃ i, v i < w i := by
-    by_contra hn
-    push Not at hn
-    exact hvw.not_ge hn
-  exact Finset.sum_lt_sum (fun h _ => mul_le_mul_of_nonneg_left (hvw.le h) (ha h).le)
-    ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left hi (ha i)⟩
-
-end Kreps.SocialChoiceEfficiency
-
-/-
-Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: KrepsFoundations contributors
--/
-
-/-!
-# Supporting welfare weights
-
-Selected proofs adapted from MWG Chapter 16 at commit 1d3b13b. The finite-dimensional
-separation argument is used for Kreps Proposition 8.10, pp. 178–180.
--/
-
-namespace Kreps.SocialChoiceEfficiency
-
-variable {ι : Type*} [Fintype ι]
-
-/-- **Section 16.E** (MWG, p. 559). The Pareto frontier `UP`: the points of `U` not weakly
-dominated, with a strict improvement, by another point of `U`. -/
-def paretoFrontier (U : Set (ι → ℝ)) : Set (ι → ℝ) :=
-  {v | v ∈ U ∧ ¬ ∃ v' ∈ U, (∀ i, v i ≤ v' i) ∧ ∃ i, v i < v' i}
-
-/-- **Proposition 16.E.2** (MWG, p. 560), first part. If `u*` maximizes `λ·u` on `U` for some
-`λ ≫ 0`, then `u* ∈ UP`. -/
-theorem proposition_16_E_2_i {U : Set (ι → ℝ)} {lam us : ι → ℝ} (hlam : ∀ i, 0 < lam i)
-    (hus : us ∈ U) (hmax : ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * us i) :
-    us ∈ paretoFrontier U := by
-  refine ⟨hus, ?_⟩
-  rintro ⟨v, hv, hle, i, hlt⟩
-  have := Finset.sum_lt_sum (fun k _ => mul_le_mul_of_nonneg_left (hle k) (hlam k).le)
-    ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left hlt (hlam i)⟩
-  linarith [hmax v hv]
-
-/-- A continuous linear functional on `ℝ^I` is a weighted sum of the coordinates. -/
-theorem strongDual_apply_eq_sum [DecidableEq ι] (f : StrongDual ℝ (ι → ℝ)) (v : ι → ℝ) :
-    f v = ∑ i, f (Pi.single i 1) * v i := by
-  conv_lhs => rw [show v = ∑ i, v i • (Pi.single i 1 : ι → ℝ) by
-    funext k; simp [Finset.sum_apply, Pi.single_apply]]
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, smul_eq_mul, mul_comm]
-
-/-- **Proposition 16.E.2** (MWG, p. 560), second part. If `U ⊆ ℝ^I` (`I > 0`) is convex and
-comprehensive (`U - ℝ^I₊ ⊆ U`, as is every utility possibility set), then for every `ū ∈ UP`
-there are welfare weights `λ ≥ 0`, `λ ≠ 0` such that `ū` maximizes `λ·u` on `U`. -/
-theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex ℝ U)
-    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ paretoFrontier U) :
-    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
-      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+omit [Fintype H] in
+/-- The insured household receives its mean in every state. -/
+theorem insuredSharing_insured (π : S → ℝ) (x : SyndicateAllocation H S)
+    {i j : H} (hij : i ≠ j) (s : S) :
+    InsuredSharing π x i j s i = ∑ t, π t * x t i := by
   classical
-  set O : Set (ι → ℝ) := {v | ∀ i, ub i < v i} with hO
-  have hOopen : IsOpen O := by
-    have : O = ⋂ i, {v : ι → ℝ | ub i < v i} := by ext v; simp [hO]
-    rw [this]
-    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_apply i)
-  have hOconv : Convex ℝ O := by
-    intro x hx y hy a b ha hb hab i
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    have h1 := hx i; have h2 := hy i
-    have : ub i = a * ub i + b * ub i := by rw [← add_mul, hab, one_mul]
-    rcases ha.lt_or_eq with ha' | ha'
-    · nlinarith [mul_lt_mul_of_pos_left h1 ha', mul_le_mul_of_nonneg_left h2.le hb]
-    · subst ha'
-      have hb1 : b = 1 := by linarith
-      subst hb1
-      simpa using h2
-  have hdisj : Disjoint O U := by
-    rw [Set.disjoint_left]
-    intro v hvO hvU
-    obtain ⟨i₀⟩ := ‹Nonempty ι›
-    exact hub.2 ⟨v, hvU, fun i => (hvO i).le, i₀, hvO i₀⟩
-  obtain ⟨f, s, hfO, hfU⟩ := geometric_hahn_banach_open hOconv hOopen hU hdisj
-  set lam : ι → ℝ := fun i => -f (Pi.single i 1) with hlam
-  have hf : ∀ v, f v = -∑ i, lam i * v i := fun v => by
-    rw [strongDual_apply_eq_sum]
-    simp [hlam, Finset.sum_neg_distrib]
-  -- `λ·v ≤ -s` on `U` and `λ·ū ≥ -s`
-  have hU' : ∀ v ∈ U, ∑ i, lam i * v i ≤ -s := fun v hv => by
-    have := hfU v hv
-    rw [hf] at this
-    linarith
-  have hub' : -s ≤ ∑ i, lam i * ub i := by
-    by_contra hlt
-    push Not at hlt
-    set S := ∑ i, |lam i| with hS
-    have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => abs_nonneg _
-    set ε := (-s - ∑ i, lam i * ub i) / (S + 1) with hε
-    have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
-    have hmem : (fun i => ub i + ε) ∈ O := fun i => by simp; linarith
-    have h1 := hfO _ hmem
-    rw [hf] at h1
-    have h2 : ∑ i, lam i * (ub i + ε) ≤ ∑ i, lam i * ub i + ε * S := by
-      rw [hS, Finset.mul_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_le_sum fun i _ => ?_
-      have := le_abs_self (lam i)
-      nlinarith
-    have h3 : ε * S < -s - ∑ i, lam i * ub i := by
-      rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
-      nlinarith
-    linarith
-  refine ⟨lam, fun i => ?_, ?_, fun v hv => (hU' v hv).trans hub'⟩
-  · by_contra hneg
-    push Not at hneg
-    have hmem := hdown ub hub.1 (ub - (Pi.single i 1 : ι → ℝ)) (fun k => by
-      by_cases hk : k = i
-      · subst hk; simp
-      · simp [hk])
-    have := hU' _ hmem
-    have hcalc : ∑ k, lam k * (ub - (Pi.single i 1 : ι → ℝ)) k = ∑ k, lam k * ub k - lam i := by
-      simp [mul_sub, Finset.sum_sub_distrib, Pi.single_apply]
-    rw [hcalc] at this
-    linarith
-  · intro h0
-    have := hfU ub hub.1
-    have h2 := hfO (fun i => ub i + 1) (fun i => by simp)
-    rw [hf] at this h2
-    simp [h0] at this h2
-    linarith
+  simp [InsuredSharing, SharingTransfer, hij]
+
+omit [Fintype H] in
+/-- The insurer receives the residual risk of the insured household. -/
+theorem insuredSharing_insurer (π : S → ℝ) (x : SyndicateAllocation H S)
+    (i j : H) (s : S) :
+    InsuredSharing π x i j s j = x s j - ((∑ t, π t * x t i) - x s i) := by
+  classical
+  simp [InsuredSharing, SharingTransfer]
+
+omit [Fintype H] in
+/-- Other households' state consumptions remain fixed. -/
+theorem insuredSharing_other (π : S → ℝ) (x : SyndicateAllocation H S)
+    {i j h : H} (hi : h ≠ i) (hj : h ≠ j) (s : S) :
+    InsuredSharing π x i j s h = x s h := by
+  classical
+  simp [InsuredSharing, SharingTransfer, hi, hj]
+
+/-- Insurance preserves all household-specific lower bounds when the insurer is unbounded. -/
+theorem insuredSharing_feasible (π : S → ℝ) (hπ : ∀ s, 0 ≤ π s)
+    {w : S → ℝ} {B : H → Prop} {x : SyndicateAllocation H S}
+    {i j : H} (hij : i ≠ j) (hj : ¬B j) (hx : x ∈ MixedSharingDomain w B) :
+    InsuredSharing π x i j ∈ MixedSharingDomain w B := by
+  classical
+  constructor
+  · intro s
+    simpa [InsuredSharing, sharingTransfer_sum _ hij] using hx.1 s
+  · intro h hh s
+    have hhj : h ≠ j := by intro he; subst h; exact hj hh
+    by_cases hhi : h = i
+    · subst h
+      rw [insuredSharing_insured π x hij s]
+      exact Finset.sum_nonneg fun t _ => mul_nonneg (hπ t) (hx.2 i hh t)
+    · rw [insuredSharing_other π x hhi hhj s]
+      exact hx.2 h hh s
+
+omit [Fintype H] in
+/-- The insurer's expected consumption does not change under full insurance. -/
+theorem insuredSharing_insurer_mean (π : S → ℝ) (hπ : ∑ s, π s = 1)
+    (x : SyndicateAllocation H S) (i j : H) :
+    (∑ s, π s * InsuredSharing π x i j s j) = ∑ s, π s * x s j := by
+  simp_rw [insuredSharing_insurer, mul_sub]
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, hπ, one_mul]
+  ring
+
+omit [Fintype H] in
+/-- Expected affine utility depends only on expected consumption. -/
+theorem expected_affine_utility (π : S → ℝ) (hπ : ∑ s, π s = 1)
+    (v : S → ℝ) (a b : ℝ) :
+    (∑ s, π s * (a * v s + b)) = a * (∑ s, π s * v s) + b := by
+  simp only [mul_add, Finset.sum_add_distrib]
+  rw [← Finset.sum_mul, hπ, one_mul, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro s _
+  ring
+
+/-- **Problem 8.10**, every risk-averse member receives constant consumption at efficiency. -/
+theorem risk_neutral_absorption (w : S → ℝ) (B : H → Prop) (j : H) (hj : ¬B j)
+    (U : H → ℝ → ℝ) (π : S → ℝ) (hπ : ∀ s, 0 < π s) (hπsum : ∑ s, π s = 1)
+    (hU : ∀ i, i ≠ j → StrictConcaveOn ℝ Set.univ (U i))
+    (a b : ℝ) (hneutral : ∀ t, U j t = a * t + b)
+    {x : SyndicateAllocation H S}
+    (he : ParetoEfficient (fun h => UtilityPref (SyndicateUtility U (fun _ => π) h))
+      (MixedSharingDomain w B) x) :
+    ∀ i, i ≠ j → ∀ s t, x s i = x t i := by
+  intro i hij s t
+  by_contra hn
+  let y := InsuredSharing π x i j
+  have hy : y ∈ MixedSharingDomain w B :=
+    insuredSharing_feasible π (fun s => (hπ s).le) hij hj he.1
+  have hmean : SyndicateUtility U (fun _ => π) j y =
+      SyndicateUtility U (fun _ => π) j x := by
+    simp only [SyndicateUtility, hneutral]
+    rw [expected_affine_utility π hπsum, expected_affine_utility π hπsum]
+    rw [show (∑ s, π s * y s j) = ∑ s, π s * x s j from
+      insuredSharing_insurer_mean π hπsum x i j]
+  have hstrict : SyndicateUtility U (fun _ => π) i x <
+      SyndicateUtility U (fun _ => π) i y := by
+    have hjensen := (hU i hij).lt_map_sum (fun s _ => hπ s) hπsum
+      (fun s _ => Set.mem_univ (x s i)) ⟨s, Finset.mem_univ s, t, Finset.mem_univ t, hn⟩
+    have heq : SyndicateUtility U (fun _ => π) i y = U i (∑ t, π t * x t i) := by
+      simp only [SyndicateUtility, y, insuredSharing_insured π x hij]
+      rw [← Finset.sum_mul, hπsum, one_mul]
+    rw [heq]
+    simpa only [smul_eq_mul, SyndicateUtility] using hjensen
+  apply he.2 y hy
+  refine ⟨fun h => ?_, i, hstrict.le, not_le.mpr hstrict⟩
+  by_cases hhj : h = j
+  · subst h
+    exact hmean.ge
+  · by_cases hhi : h = i
+    · subst h
+      exact hstrict.le
+    · exact le_of_eq (Finset.sum_congr rfl fun s _ => by
+        rw [show y s h = x s h from insuredSharing_other π x hhi hhj s])
 
 end Kreps.SocialChoiceEfficiency
 
@@ -2914,72 +4523,335 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Utility possibilities and Bergsonian welfare functionals
+# Existence with nonnegative consumption
 
-Kreps I, Proposition 8.10, pp. 178–180. The feasible set is arbitrary in the
-supporting-weights theorem. Convex feasible states and concave utilities supply a
-separate sufficient condition for convexity of the downward utility possibility set.
+Kreps I, p. 188. Nonnegative total resources give a nonempty compact allocation
+set, so every continuous weighted objective attains a maximum. With increasing
+utilities and nonnegative nonzero weights, all these maxima are Pareto efficient.
 -/
 
 namespace Kreps.SocialChoiceEfficiency
 
-variable {H X : Type*}
+variable {H S : Type*} [Fintype H] [Fintype S]
 
-/-- All utility vectors weakly below the utility imputation of some feasible state. -/
-def DownwardUtilities (A : Set X) (u : H → X → ℝ) : Set (H → ℝ) :=
-  {v | ∃ x ∈ A, ∀ h, v h ≤ u h x}
+omit [Fintype S] in
+/-- Nonnegative consumptions under the resource constraint are bounded by total resources. -/
+theorem sharing_consumption_bound {w : S → ℝ} {x : SyndicateAllocation H S}
+    (hx : x ∈ SharingDomain w True) (s : S) (h : H) : 0 ≤ x s h ∧ x s h ≤ w s :=
+  ⟨(hx s).2 trivial h, (Finset.single_le_sum (fun j _ => (hx s).2 trivial j)
+    (Finset.mem_univ h)).trans (hx s).1⟩
 
-/-- The feasible utility set includes every downward adjustment of a feasible vector. -/
-theorem downwardUtilities_down {A : Set X} {u : H → X → ℝ}
-    {v w : H → ℝ} (hv : v ∈ DownwardUtilities A u) (hw : w ≤ v) :
-    w ∈ DownwardUtilities A u := by
-  obtain ⟨x, hx, hux⟩ := hv
-  exact ⟨x, hx, fun h => (hw h).trans (hux h)⟩
+omit [Fintype S] in
+/-- The sharing constraints define a closed set of allocations. -/
+theorem sharingDomain_isClosed (w : S → ℝ) : IsClosed (SharingDomain (H := H) w True) := by
+  have he : SharingDomain (H := H) w True = ⋂ s,
+      ({x : SyndicateAllocation H S | ∑ h, x s h ≤ w s} ∩ ⋂ h, {x | 0 ≤ x s h}) := by
+    ext x
+    simp [SharingDomain, StateFeasible]
+  rw [he]
+  apply isClosed_iInter
+  intro s
+  refine (isClosed_le (by fun_prop) continuous_const).inter ?_
+  exact isClosed_iInter fun h => isClosed_le continuous_const (by fun_prop)
 
-/-- Efficiency of a state is equivalent to efficiency of its utility imputation. -/
-theorem efficient_iff_utility_frontier {A : Set X} {u : H → X → ℝ} {x : X} (hx : x ∈ A) :
-    ParetoEfficient (fun h => UtilityPref (u h)) A x ↔
-      UtilityImputation u x ∈ paretoFrontier (DownwardUtilities A u) := by
-  constructor
+omit [Fintype S] in
+/-- The nonnegative sharing domain is compact, including when total resources are infeasible. -/
+theorem sharingDomain_isCompact (w : S → ℝ) : IsCompact (SharingDomain (H := H) w True) := by
+  have hbox : IsCompact {x : SyndicateAllocation H S | ∀ s h, x s h ∈ Set.Icc 0 (w s)} :=
+    isCompact_pi_infinite fun s => isCompact_pi_infinite fun _ => isCompact_Icc
+  exact hbox.of_isClosed_subset (sharingDomain_isClosed w)
+    (fun x hx s h => sharing_consumption_bound hx s h)
+
+omit [Fintype S] in
+/-- Nonnegative total resources make zero consumption feasible. -/
+theorem sharingDomain_nonempty {w : S → ℝ} (hw : ∀ s, 0 ≤ w s) :
+    (SharingDomain (H := H) w True).Nonempty := by
+  exact ⟨0, fun s => ⟨by simpa using hw s, by simp⟩⟩
+
+/-- The weighted social objective is continuous when all prize utilities are continuous. -/
+theorem syndicateWelfare_continuous (U : H → ℝ → ℝ) (π : H → S → ℝ) (a : H → ℝ)
+    (hU : ∀ h, Continuous (U h)) : Continuous (SyndicateWelfare U π a) := by
+  unfold SyndicateWelfare
+  exact continuous_finsetSum _ fun h _ =>
+    continuous_const.mul (syndicateUtility_continuous U π hU h)
+
+/-- The nonnegative problem has a solution for every welfare weight vector. -/
+theorem nonnegative_sharing_maximum {w : S → ℝ} (hw : ∀ s, 0 ≤ w s)
+    (U : H → ℝ → ℝ) (π : H → S → ℝ) (a : H → ℝ) (hU : ∀ h, Continuous (U h)) :
+    ∃ x ∈ SharingDomain w True, ∀ y ∈ SharingDomain w True,
+      SyndicateWelfare U π a y ≤ SyndicateWelfare U π a x := by
+  obtain ⟨x, hx, hmax⟩ := (sharingDomain_isCompact (H := H) w).exists_isMaxOn
+    (sharingDomain_nonempty hw) (syndicateWelfare_continuous U π a hU).continuousOn
+  exact ⟨x, hx, hmax⟩
+
+/-- Every chosen nonzero nonnegative weighting supplies an efficient allocation. -/
+theorem nonnegative_sharing_efficient_exists [Nonempty S] {w : S → ℝ}
+    (hw : ∀ s, 0 ≤ w s) (U : H → ℝ → ℝ) (π : H → S → ℝ)
+    (hUc : ∀ h, Continuous (U h)) (hUm : ∀ h, StrictMono (U h))
+    (hπ : ∀ h s, 0 < π h s) {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0) :
+    ∃ x, ParetoEfficient (fun h => UtilityPref (SyndicateUtility U π h))
+      (SharingDomain w True) x := by
+  obtain ⟨x, hx, hmax⟩ := nonnegative_sharing_maximum hw U π a hUc
+  exact ⟨x, sharing_maximum_efficient w U π hUm hπ True ha hne hx hmax⟩
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Uniqueness of optimal sharing
+
+Kreps I, p. 191, first conclusion and Problem 8.10. If all households except
+possibly one have strictly concave utilities, any two optimal sharing rules agree.
+This is an at-most-one theorem: unrestricted feasible sets need not attain maxima.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H S : Type*} [Fintype H] [Fintype S]
+
+omit [Fintype S] in
+/-- Two maxima agree at every positively weighted strictly concave coordinate. -/
+theorem state_maxima_agree_coordinate (U : H → ℝ → ℝ) (c : H → ℝ)
+    (hc : ∀ h, 0 ≤ c h) (hU : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    {i : H} (hi : 0 < c i) (hUi : StrictConcaveOn ℝ Set.univ (U i))
+    (w : ℝ) (b : Prop) {v z : H → ℝ} (hv : v ∈ StateFeasible w b)
+    (hz : z ∈ StateFeasible w b)
+    (hmv : ∀ t ∈ StateFeasible w b, (∑ h, c h * U h (t h)) ≤ ∑ h, c h * U h (v h))
+    (hmz : ∀ t ∈ StateFeasible w b, (∑ h, c h * U h (t h)) ≤ ∑ h, c h * U h (z h)) :
+    v i = z i := by
+  by_contra hn
+  let m : H → ℝ := fun h => (1 / 2 : ℝ) * v h + (1 / 2 : ℝ) * z h
+  have hm : m ∈ StateFeasible w b := by
+    constructor
+    · dsimp [m]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      linarith [hv.1, hz.1]
+    · intro hb h
+      dsimp [m]
+      linarith [hv.2 hb h, hz.2 hb h]
+  have he := le_antisymm (hmv z hz) (hmz v hv)
+  have hlt : (∑ h, ((1 / 2 : ℝ) * (c h * U h (v h)) +
+      (1 / 2 : ℝ) * (c h * U h (z h)))) < (∑ h, c h * U h (m h)) := by
+    apply Finset.sum_lt_sum
+    · intro h _
+      have hh := mul_le_mul_of_nonneg_left ((hU h).2 (Set.mem_univ (v h))
+        (Set.mem_univ (z h)) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+        (by norm_num : (0 : ℝ) ≤ 1 / 2)
+        (by norm_num)) (hc h)
+      dsimp only [smul_eq_mul] at hh
+      dsimp [m]
+      nlinarith only [hh]
+    · refine ⟨i, Finset.mem_univ i, ?_⟩
+      have hh := mul_lt_mul_of_pos_left (hUi.2 (Set.mem_univ _) (Set.mem_univ _)
+        hn (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)) hi
+      dsimp only [smul_eq_mul] at hh
+      dsimp [m]
+      nlinarith only [hh]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, he] at hlt
+  linarith [hmv m hm]
+
+/-- **Problem 8.10**, all but at most one strictly risk-averse member give at most one optimum. -/
+theorem sharing_maximum_unique [Nonempty S] (w : S → ℝ) (U : H → ℝ → ℝ)
+    (π : H → S → ℝ) (hUc : ∀ h, ConcaveOn ℝ Set.univ (U h))
+    (hUm : ∀ h, StrictMono (U h)) (hπ : ∀ h s, 0 < π h s) (b : Prop)
+    (k : H) (hUs : ∀ h, h ≠ k → StrictConcaveOn ℝ Set.univ (U h))
+    {a : H → ℝ} (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    {x y : SyndicateAllocation H S} (hx : x ∈ SharingDomain w b)
+    (hy : y ∈ SharingDomain w b)
+    (hmx : ∀ z ∈ SharingDomain w b, SyndicateWelfare U π a z ≤ SyndicateWelfare U π a x)
+    (hmy : ∀ z ∈ SharingDomain w b, SyndicateWelfare U π a z ≤ SyndicateWelfare U π a y) :
+    x = y := by
+  classical
+  have hsame : ∀ s h, h ≠ k → x s h = y s h := by
+    intro s h hhk
+    by_cases hz : a h = 0
+    · by_cases hb : b
+      · have he : b = True := propext ⟨fun _ => trivial, fun _ => hb⟩
+        subst he
+        rw [zero_weight_zero_consumption w U π hUm hπ ha hne hz hx hmx s,
+          zero_weight_zero_consumption w U π hUm hπ ha hne hz hy hmy s]
+      · have he : b = False := propext ⟨hb, False.elim⟩
+        subst he
+        exact (problem_8_8a w U π hUm hπ ha hne hz hx hmx).elim
+    · exact state_maxima_agree_coordinate U (fun j => a j * π j s)
+        (fun j => mul_nonneg (ha j) (hπ j s).le) hUc
+        (mul_pos (lt_of_le_of_ne (ha h) (Ne.symm hz)) (hπ h s)) (hUs h hhk)
+        (w s) b (hx s) (hy s) ((proposition_8_12 w U π a b hx).mp hmx s)
+        ((proposition_8_12 w U π a b hy).mp hmy s)
+  have hxs := sharing_maximum_binding w U π hUm hπ b ha hne hx hmx
+  have hys := sharing_maximum_binding w U π hUm hπ b ha hne hy hmy
+  funext s h
+  by_cases hh : h = k
+  · subst h
+    have he : (∑ j ∈ Finset.univ.erase k, x s j) = ∑ j ∈ Finset.univ.erase k, y s j :=
+      Finset.sum_congr rfl fun j hj => hsame s j (Finset.ne_of_mem_erase hj)
+    have he1 := Finset.sum_erase_add Finset.univ (fun j => x s j) (Finset.mem_univ k)
+    have he2 := Finset.sum_erase_add Finset.univ (fun j => y s j) (Finset.mem_univ k)
+    linarith [hxs s, hys s]
+  · exact hsame s h hh
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Selecting every efficient imputation by a strictly increasing welfare functional
+
+Kreps I, Problem 8.5, p. 195, and the converse discussion on p. 178. The explicit
+functional is defined on the entire finite-dimensional utility space. A finite feasible
+set also admits a continuous piecewise-linear strictly increasing functional.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*} [Fintype H]
+
+/-- Total shortfall below the distinguished utility imputation. -/
+def WelfareDeficit (a v : H → ℝ) : ℝ := ∑ h, max (a h - v h) 0
+
+/-- Total utility gain relative to the distinguished imputation. -/
+def WelfareGain (a v : H → ℝ) : ℝ := ∑ h, (v h - a h)
+
+/-- Shortfalls are nonnegative. -/
+theorem welfareDeficit_nonneg (a v : H → ℝ) : 0 ≤ WelfareDeficit a v :=
+  Finset.sum_nonneg fun _ _ => le_max_right _ _
+
+/-- Zero shortfall is equivalent to weak improvement for every household. -/
+theorem welfareDeficit_zero_iff (a v : H → ℝ) : WelfareDeficit a v = 0 ↔ a ≤ v := by
+  rw [WelfareDeficit, Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => le_max_right _ _)]
+  simp only [Finset.mem_univ, forall_const, max_eq_right_iff, sub_nonpos]
+  rfl
+
+/-- Increasing all utilities can only decrease the shortfall. -/
+theorem welfareDeficit_antitone (a : H → ℝ) : Antitone (WelfareDeficit a) := by
+  intro v w hvw
+  exact Finset.sum_le_sum fun h _ => max_le_max (sub_le_sub_left (hvw h) _) le_rfl
+
+/-- Total gain strictly increases with a strict coordinatewise improvement. -/
+theorem welfareGain_strictMono (a : H → ℝ) : StrictMono (WelfareGain a) := by
+  intro v w hvw
+  have hs := positive_weighted_sum_strictMono (H := H) (a := fun _ => 1)
+    (fun _ => zero_lt_one) hvw
+  simpa [WelfareGain, Finset.sum_sub_distrib] using sub_lt_sub_right hs (∑ h, a h)
+
+/-- A welfare functional separating the distinguished imputation from every nondominator. -/
+noncomputable def SeparatingWelfare (a v : H → ℝ) : ℝ :=
+  if 0 < WelfareDeficit a v then
+    -WelfareDeficit a v * Real.exp (-WelfareGain a v) else WelfareGain a v
+
+/-- The distinguished imputation has welfare zero. -/
+theorem separatingWelfare_self (a : H → ℝ) : SeparatingWelfare a a = 0 := by
+  simp [SeparatingWelfare, WelfareDeficit, WelfareGain]
+
+/-- The separating welfare functional is strictly increasing on the whole utility space. -/
+theorem separatingWelfare_strictMono (a : H → ℝ) : StrictMono (SeparatingWelfare a) := by
+  intro v w hvw
+  have hd := welfareDeficit_antitone a hvw.le
+  have hg := welfareGain_strictMono a hvw
+  by_cases hw : 0 < WelfareDeficit a w
+  · have hv : 0 < WelfareDeficit a v := hw.trans_le hd
+    simp only [SeparatingWelfare, ite_eq_left hv, ite_eq_left hw]
+    have he : Real.exp (-WelfareGain a w) < Real.exp (-WelfareGain a v) :=
+      Real.exp_lt_exp.mpr (neg_lt_neg hg)
+    have hm := mul_lt_mul_of_pos_left he hw
+    have hm' := mul_le_mul_of_nonneg_right hd (Real.exp_pos (-WelfareGain a v)).le
+    nlinarith
+  · have hwd : WelfareDeficit a w = 0 := le_antisymm (not_lt.mp hw)
+      (welfareDeficit_nonneg a w)
+    have hwa := (welfareDeficit_zero_iff a w).mp hwd
+    have hgw : 0 ≤ WelfareGain a w := Finset.sum_nonneg fun h _ => sub_nonneg.mpr (hwa h)
+    by_cases hv : 0 < WelfareDeficit a v
+    · simp only [SeparatingWelfare, ite_eq_left hv, ite_eq_right hw]
+      exact (mul_neg_of_neg_of_pos (neg_neg_of_pos hv) (Real.exp_pos _)).trans_le hgw
+    · simpa only [SeparatingWelfare, ite_eq_right hv, ite_eq_right hw] using hg
+
+/-- At an efficient point, a feasible vector with zero shortfall equals that point's imputation. -/
+theorem efficient_zero_deficit {A : Set X} {u : H → X → ℝ} {x y : X}
+    (hx : ParetoEfficient (fun h => UtilityPref (u h)) A x) (hy : y ∈ A)
+    (hd : WelfareDeficit (UtilityImputation u x) (UtilityImputation u y) = 0) :
+    UtilityImputation u y = UtilityImputation u x := by
+  have hle := (welfareDeficit_zero_iff _ _).mp hd
+  apply le_antisymm
   · intro h
-    refine ⟨⟨x, hx, fun _ => le_rfl⟩, ?_⟩
-    rintro ⟨v, ⟨y, hy, hv⟩, hle, i, hi⟩
-    apply h.2 y hy
-    exact (paretoDominates_utility_iff u y x).mpr
-      ⟨fun j => (hle j).trans (hv j), i, hi.trans_le (hv i)⟩
-  · intro h
-    refine ⟨hx, fun y hy hdom => ?_⟩
-    obtain ⟨hle, i, hi⟩ := (paretoDominates_utility_iff u y x).mp hdom
-    exact h.2 ⟨UtilityImputation u y, ⟨y, hy, fun _ => le_rfl⟩, hle, i, hi⟩
+    by_contra hn
+    apply hx.2 y hy
+    exact (paretoDominates_utility_iff u y x).mpr ⟨hle, h, lt_of_not_ge hn⟩
+  · exact hle
 
-/-- **Proposition 8.10**, each efficient state maximizes a nonzero nonnegative weighted sum. -/
-theorem proposition_8_10_weights [Fintype H] [Nonempty H]
-    {A : Set X} {u : H → X → ℝ} (hc : Convex ℝ (DownwardUtilities A u))
-    {x : X} (hx : ParetoEfficient (fun h => UtilityPref (u h)) A x) :
-    ∃ a : H → ℝ, (∀ h, 0 ≤ a h) ∧ a ≠ 0 ∧
-      ∀ y ∈ A, ∑ h, a h * u h y ≤ ∑ h, a h * u h x := by
-  obtain ⟨a, ha, hne, hmax⟩ := proposition_16_E_2_ii hc
-    (fun _ hv _ hw => downwardUtilities_down hv hw)
-    ((efficient_iff_utility_frontier hx.1).mp hx)
-  exact ⟨a, ha, hne, fun y hy => hmax _ ⟨y, hy, fun _ => le_rfl⟩⟩
+omit [Fintype H] in
+/-- **Problem 8.5**, every efficient point maximizes an explicit strictly increasing functional. -/
+theorem problem_8_5 [Finite H] {A : Set X} {u : H → X → ℝ} {x : X}
+    (hx : ParetoEfficient (fun h => UtilityPref (u h)) A x) :
+    ∃ W : (H → ℝ) → ℝ, StrictMono W ∧
+      ∀ y ∈ A, W (UtilityImputation u y) ≤ W (UtilityImputation u x) := by
+  let := Fintype.ofFinite H
+  refine ⟨SeparatingWelfare (UtilityImputation u x), separatingWelfare_strictMono _, ?_⟩
+  intro y hy
+  rw [separatingWelfare_self]
+  by_cases hd : 0 < WelfareDeficit (UtilityImputation u x) (UtilityImputation u y)
+  · simp only [SeparatingWelfare, ite_eq_left hd]
+    exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le) (Real.exp_pos _).le
+  · have hz := le_antisymm (not_lt.mp hd) (welfareDeficit_nonneg _ _)
+    rw [efficient_zero_deficit hx hy hz, separatingWelfare_self]
 
-/-- **Proposition 8.10**, concave utilities on a convex domain have convex possibilities. -/
-theorem proposition_8_10_convex [AddCommGroup X] [Module ℝ X]
-    {A : Set X} {u : H → X → ℝ} (hA : Convex ℝ A)
-    (hu : ∀ h, ConcaveOn ℝ A (u h)) : Convex ℝ (DownwardUtilities A u) := by
-  rintro v ⟨x, hx, hv⟩ w ⟨y, hy, hw⟩ a b ha hb hab
-  refine ⟨a • x + b • y, hA hx hy ha hb hab, fun i => ?_⟩
-  have hconc := (hu i).2 hx hy ha hb hab
-  change a * v i + b * w i ≤ u i (a • x + b • y)
-  exact (add_le_add (mul_le_mul_of_nonneg_left (hv i) ha)
-    (mul_le_mul_of_nonneg_left (hw i) hb)).trans hconc
+/-- Continuous penalty functional for finite feasible sets. -/
+def PenaltyWelfare (a : H → ℝ) (M : ℝ) (v : H → ℝ) : ℝ :=
+  WelfareGain a v - M * WelfareDeficit a v
 
-/-- Strictly positive weights give efficient maximizers, with no convexity requirement. -/
-theorem positive_weights_efficient [Fintype H] {A : Set X} {u : H → X → ℝ}
-    {a : H → ℝ} (ha : ∀ h, 0 < a h) {x : X} (hx : x ∈ A)
-    (hmax : ∀ y ∈ A, ∑ h, a h * u h y ≤ ∑ h, a h * u h x) :
-    ParetoEfficient (fun h => UtilityPref (u h)) A x :=
-  proposition_8_9 (positive_weighted_sum_strictMono ha) hx hmax
+/-- Nonnegative shortfall penalties preserve strict monotonicity. -/
+theorem penaltyWelfare_strictMono (a : H → ℝ) {M : ℝ} (hM : 0 ≤ M) :
+    StrictMono (PenaltyWelfare a M) := by
+  intro v w hvw
+  have h1 := welfareGain_strictMono a hvw
+  have h2 := mul_le_mul_of_nonneg_left (welfareDeficit_antitone a hvw.le) hM
+  dsimp [PenaltyWelfare]
+  linarith
+
+/-- The finite-menu welfare construction is continuous on the whole utility space. -/
+theorem penaltyWelfare_continuous (a : H → ℝ) (M : ℝ) : Continuous (PenaltyWelfare a M) := by
+  unfold PenaltyWelfare WelfareGain WelfareDeficit
+  fun_prop
+
+omit [Fintype H] in
+/-- **Discussion following Proposition 8.9**, finite menus admit continuous selectors. -/
+theorem finite_efficient_continuous_welfare [Finite H] {A : Set X} (hA : A.Finite)
+    {u : H → X → ℝ} {x : X} (hx : ParetoEfficient (fun h => UtilityPref (u h)) A x) :
+    ∃ W : (H → ℝ) → ℝ, Continuous W ∧ StrictMono W ∧
+      ∀ y ∈ A, W (UtilityImputation u y) ≤ W (UtilityImputation u x) := by
+  classical
+  let := Fintype.ofFinite H
+  let a := UtilityImputation u x
+  let M := ∑ y ∈ hA.toFinset,
+    max (WelfareGain a (UtilityImputation u y) / WelfareDeficit a (UtilityImputation u y)) 0
+  have hM : 0 ≤ M := Finset.sum_nonneg fun _ _ => le_max_right _ _
+  refine ⟨PenaltyWelfare a M, penaltyWelfare_continuous a M,
+    penaltyWelfare_strictMono a hM, ?_⟩
+  intro y hy
+  have hself : PenaltyWelfare a M (UtilityImputation u x) = 0 := by
+    simp [PenaltyWelfare, WelfareGain, WelfareDeficit, a]
+  rw [hself]
+  by_cases hd : 0 < WelfareDeficit a (UtilityImputation u y)
+  · have hb : WelfareGain a (UtilityImputation u y) / WelfareDeficit a (UtilityImputation u y)
+        ≤ M := by
+      apply (le_max_left _ (0 : ℝ)).trans
+      apply Finset.single_le_sum (f := fun z =>
+        max (WelfareGain a (UtilityImputation u z) / WelfareDeficit a (UtilityImputation u z)) 0)
+      · exact fun _ _ => le_max_right _ _
+      · exact hA.mem_toFinset.mpr hy
+    have hm := (div_le_iff₀ hd).mp hb
+    exact sub_nonpos.mpr hm
+  · have hz := le_antisymm (not_lt.mp hd) (welfareDeficit_nonneg _ _)
+    have he := efficient_zero_deficit hx hy hz
+    rw [he, hself]
 
 end Kreps.SocialChoiceEfficiency
 
@@ -3023,6 +4895,89 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.proposition_1_9h
 #print axioms Kreps.SocialChoiceEfficiency.proposition_1_10
 #print axioms Kreps.SocialChoiceEfficiency.problem_1_9
+#print axioms Kreps.SocialChoiceEfficiency.ParetoDominates
+#print axioms Kreps.SocialChoiceEfficiency.StrictlyParetoDominates
+#print axioms Kreps.SocialChoiceEfficiency.ParetoEfficient
+#print axioms Kreps.SocialChoiceEfficiency.ParetoFrontier
+#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_trans
+#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_asymm
+#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_trans
+#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_paretoDominates
+#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_asymm
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_8_finite
+#print axioms Kreps.SocialChoiceEfficiency.UtilityImputation
+#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_utility_iff
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_9
+#print axioms Kreps.SocialChoiceEfficiency.positive_weighted_sum_strictMono
+#print axioms Kreps.SocialChoiceEfficiency.paretoFrontier
+#print axioms Kreps.SocialChoiceEfficiency.proposition_16_E_2_i
+#print axioms Kreps.SocialChoiceEfficiency.strongDual_apply_eq_sum
+#print axioms Kreps.SocialChoiceEfficiency.weak_frontier_support
+#print axioms Kreps.SocialChoiceEfficiency.proposition_16_E_2_ii
+#print axioms Kreps.SocialChoiceEfficiency.DownwardUtilities
+#print axioms Kreps.SocialChoiceEfficiency.downwardUtilities_down
+#print axioms Kreps.SocialChoiceEfficiency.efficient_iff_utility_frontier
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_10_weights
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_10_convex
+#print axioms Kreps.SocialChoiceEfficiency.positive_weights_efficient
+#print axioms Kreps.SocialChoiceEfficiency.SyndicateAllocation
+#print axioms Kreps.SocialChoiceEfficiency.SyndicateUtility
+#print axioms Kreps.SocialChoiceEfficiency.SyndicateWelfare
+#print axioms Kreps.SocialChoiceEfficiency.SyndicateResources
+#print axioms Kreps.SocialChoiceEfficiency.SyndicateFeasible
+#print axioms Kreps.SocialChoiceEfficiency.syndicate_change_of_variables
+#print axioms Kreps.SocialChoiceEfficiency.syndicate_private_bounds
+#print axioms Kreps.SocialChoiceEfficiency.syndicateUtility_concave
+#print axioms Kreps.SocialChoiceEfficiency.syndicateUtility_continuous
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_11
+#print axioms Kreps.SocialChoiceEfficiency.syndicate_efficient_weights
+#print axioms Kreps.SocialChoiceEfficiency.efficient_participation_iff
+#print axioms Kreps.SocialChoiceEfficiency.state_sum_update
+#print axioms Kreps.SocialChoiceEfficiency.separable_maximum_iff
+#print axioms Kreps.SocialChoiceEfficiency.StateWelfare
+#print axioms Kreps.SocialChoiceEfficiency.syndicateWelfare_sum_states
+#print axioms Kreps.SocialChoiceEfficiency.StateFeasible
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_12
+#print axioms Kreps.SocialChoiceEfficiency.stateWelfare_common_probability
+#print axioms Kreps.SocialChoiceEfficiency.common_beliefs_optimum_iff
+#print axioms Kreps.SocialChoiceEfficiency.SharingTransfer
+#print axioms Kreps.SocialChoiceEfficiency.sharingTransfer_sum
+#print axioms Kreps.SocialChoiceEfficiency.sharingTransfer_welfare
+#print axioms Kreps.SocialChoiceEfficiency.sharingTransfer_nonnegative
+#print axioms Kreps.SocialChoiceEfficiency.zero_weight_transfer_improves
+#print axioms Kreps.SocialChoiceEfficiency.nonzero_weights_positive
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_8a
+#print axioms Kreps.SocialChoiceEfficiency.zero_weight_zero_consumption
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_8b
+#print axioms Kreps.SocialChoiceEfficiency.SharingDomain
+#print axioms Kreps.SocialChoiceEfficiency.sharingDomain_eq
+#print axioms Kreps.SocialChoiceEfficiency.sharing_maximum_efficient
+#print axioms Kreps.SocialChoiceEfficiency.sharingDomain_concavity
+#print axioms Kreps.SocialChoiceEfficiency.sharing_weak_efficient
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_8c
+#print axioms Kreps.SocialChoiceEfficiency.state_maximum_binding
+#print axioms Kreps.SocialChoiceEfficiency.sharing_maximum_binding
+#print axioms Kreps.SocialChoiceEfficiency.sharing_efficient_binding
+#print axioms Kreps.SocialChoiceEfficiency.sharing_concave_tangent
+#print axioms Kreps.SocialChoiceEfficiency.right_maximum_derivative_nonpos
+#print axioms Kreps.SocialChoiceEfficiency.sharing_transfer_derivative
+#print axioms Kreps.SocialChoiceEfficiency.state_welfare_tangent
+#print axioms Kreps.SocialChoiceEfficiency.unrestricted_marginals_equal
+#print axioms Kreps.SocialChoiceEfficiency.nonnegative_marginal_le
+#print axioms Kreps.SocialChoiceEfficiency.unrestricted_foc_sufficient
+#print axioms Kreps.SocialChoiceEfficiency.nonnegative_foc_sufficient
+#print axioms Kreps.SocialChoiceEfficiency.nonnegative_optimum_iff_foc
+#print axioms Kreps.SocialChoiceEfficiency.unrestricted_optimum_iff_foc
+#print axioms Kreps.SocialChoiceEfficiency.sharing_efficient_iff_weights
+#print axioms Kreps.SocialChoiceEfficiency.common_beliefs_efficient_iff
+#print axioms Kreps.SocialChoiceEfficiency.SharingFOC
+#print axioms Kreps.SocialChoiceEfficiency.sharing_optimum_iff_foc
+#print axioms Kreps.SocialChoiceEfficiency.sharing_efficient_iff_foc
+#print axioms Kreps.SocialChoiceEfficiency.ExponentialUtility
+#print axioms Kreps.SocialChoiceEfficiency.exponentialUtility_hasDerivAt
+#print axioms Kreps.SocialChoiceEfficiency.exponentialUtility_strictMono
+#print axioms Kreps.SocialChoiceEfficiency.exponentialUtility_strictConcave
+#print axioms Kreps.SocialChoiceEfficiency.affine_sharing_from_common_index
 #print axioms Kreps.SocialChoiceEfficiency.PreferenceRelations.proposition_1_B_1_i
 #print axioms Kreps.SocialChoiceEfficiency.PreferenceRelations.proposition_1_B_1_ii
 #print axioms Kreps.SocialChoiceEfficiency.PreferenceRelations.condorcetRank
@@ -3113,6 +5068,8 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.pairWinner
 #print axioms Kreps.SocialChoiceEfficiency.agendaWinner
 #print axioms Kreps.SocialChoiceEfficiency.condorcet_agenda
+#print axioms Kreps.SocialChoiceEfficiency.cara_efficient_affine
+#print axioms Kreps.SocialChoiceEfficiency.cara_affine_efficient
 #print axioms Kreps.SocialChoiceEfficiency.Quasitransitive
 #print axioms Kreps.SocialChoiceEfficiency.Acyclic
 #print axioms Kreps.SocialChoiceEfficiency.AcyclicAsPrinted
@@ -3175,6 +5132,22 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.KrepsMajority
 #print axioms Kreps.SocialChoiceEfficiency.krepsMajority_iff
 #print axioms Kreps.SocialChoiceEfficiency.proposition_8_5
+#print axioms Kreps.SocialChoiceEfficiency.compact_best_nonempty
+#print axioms Kreps.SocialChoiceEfficiency.compact_best_isCompact
+#print axioms Kreps.SocialChoiceEfficiency.compact_sequential_selection
+#print axioms Kreps.SocialChoiceEfficiency.proposition_8_8_compact
+#print axioms Kreps.SocialChoiceEfficiency.empty_pareto_frontier
+#print axioms Kreps.SocialChoiceEfficiency.net_consumption_feasible_iff
+#print axioms Kreps.SocialChoiceEfficiency.endowment_frontier_invariant
+#print axioms Kreps.SocialChoiceEfficiency.affine_utility_derivative
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_9_risk_neutral
+#print axioms Kreps.SocialChoiceEfficiency.MildRiskUtility
+#print axioms Kreps.SocialChoiceEfficiency.mildRisk_hasDerivAt
+#print axioms Kreps.SocialChoiceEfficiency.mildRisk_regular
+#print axioms Kreps.SocialChoiceEfficiency.mildRisk_marginal_bounds
+#print axioms Kreps.SocialChoiceEfficiency.MildRiskBeliefs
+#print axioms Kreps.SocialChoiceEfficiency.mildRiskBeliefs_probabilities
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_9_strict_concavity
 #print axioms Kreps.SocialChoiceEfficiency.lexRel
 #print axioms Kreps.SocialChoiceEfficiency.exercise_21_C_3_rational
 #print axioms Kreps.SocialChoiceEfficiency.exercise_21_C_3_arrow
@@ -3199,27 +5172,36 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.pillow_joe_expected_gain
 #print axioms Kreps.SocialChoiceEfficiency.pillow_realized_cost
 #print axioms Kreps.SocialChoiceEfficiency.sequential_not_printedIIA
-#print axioms Kreps.SocialChoiceEfficiency.ParetoDominates
-#print axioms Kreps.SocialChoiceEfficiency.StrictlyParetoDominates
-#print axioms Kreps.SocialChoiceEfficiency.ParetoEfficient
-#print axioms Kreps.SocialChoiceEfficiency.ParetoFrontier
-#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_trans
-#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_asymm
-#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_trans
-#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_paretoDominates
-#print axioms Kreps.SocialChoiceEfficiency.strictlyParetoDominates_asymm
-#print axioms Kreps.SocialChoiceEfficiency.proposition_8_8_finite
-#print axioms Kreps.SocialChoiceEfficiency.UtilityImputation
-#print axioms Kreps.SocialChoiceEfficiency.paretoDominates_utility_iff
-#print axioms Kreps.SocialChoiceEfficiency.proposition_8_9
-#print axioms Kreps.SocialChoiceEfficiency.positive_weighted_sum_strictMono
-#print axioms Kreps.SocialChoiceEfficiency.paretoFrontier
-#print axioms Kreps.SocialChoiceEfficiency.proposition_16_E_2_i
-#print axioms Kreps.SocialChoiceEfficiency.strongDual_apply_eq_sum
-#print axioms Kreps.SocialChoiceEfficiency.proposition_16_E_2_ii
-#print axioms Kreps.SocialChoiceEfficiency.DownwardUtilities
-#print axioms Kreps.SocialChoiceEfficiency.downwardUtilities_down
-#print axioms Kreps.SocialChoiceEfficiency.efficient_iff_utility_frontier
-#print axioms Kreps.SocialChoiceEfficiency.proposition_8_10_weights
-#print axioms Kreps.SocialChoiceEfficiency.proposition_8_10_convex
-#print axioms Kreps.SocialChoiceEfficiency.positive_weights_efficient
+#print axioms Kreps.SocialChoiceEfficiency.MixedSharingDomain
+#print axioms Kreps.SocialChoiceEfficiency.InsuredSharing
+#print axioms Kreps.SocialChoiceEfficiency.insuredSharing_insured
+#print axioms Kreps.SocialChoiceEfficiency.insuredSharing_insurer
+#print axioms Kreps.SocialChoiceEfficiency.insuredSharing_other
+#print axioms Kreps.SocialChoiceEfficiency.insuredSharing_feasible
+#print axioms Kreps.SocialChoiceEfficiency.insuredSharing_insurer_mean
+#print axioms Kreps.SocialChoiceEfficiency.expected_affine_utility
+#print axioms Kreps.SocialChoiceEfficiency.risk_neutral_absorption
+#print axioms Kreps.SocialChoiceEfficiency.sharing_consumption_bound
+#print axioms Kreps.SocialChoiceEfficiency.sharingDomain_isClosed
+#print axioms Kreps.SocialChoiceEfficiency.sharingDomain_isCompact
+#print axioms Kreps.SocialChoiceEfficiency.sharingDomain_nonempty
+#print axioms Kreps.SocialChoiceEfficiency.syndicateWelfare_continuous
+#print axioms Kreps.SocialChoiceEfficiency.nonnegative_sharing_maximum
+#print axioms Kreps.SocialChoiceEfficiency.nonnegative_sharing_efficient_exists
+#print axioms Kreps.SocialChoiceEfficiency.state_maxima_agree_coordinate
+#print axioms Kreps.SocialChoiceEfficiency.sharing_maximum_unique
+#print axioms Kreps.SocialChoiceEfficiency.WelfareDeficit
+#print axioms Kreps.SocialChoiceEfficiency.WelfareGain
+#print axioms Kreps.SocialChoiceEfficiency.welfareDeficit_nonneg
+#print axioms Kreps.SocialChoiceEfficiency.welfareDeficit_zero_iff
+#print axioms Kreps.SocialChoiceEfficiency.welfareDeficit_antitone
+#print axioms Kreps.SocialChoiceEfficiency.welfareGain_strictMono
+#print axioms Kreps.SocialChoiceEfficiency.SeparatingWelfare
+#print axioms Kreps.SocialChoiceEfficiency.separatingWelfare_self
+#print axioms Kreps.SocialChoiceEfficiency.separatingWelfare_strictMono
+#print axioms Kreps.SocialChoiceEfficiency.efficient_zero_deficit
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_5
+#print axioms Kreps.SocialChoiceEfficiency.PenaltyWelfare
+#print axioms Kreps.SocialChoiceEfficiency.penaltyWelfare_strictMono
+#print axioms Kreps.SocialChoiceEfficiency.penaltyWelfare_continuous
+#print axioms Kreps.SocialChoiceEfficiency.finite_efficient_continuous_welfare

@@ -1,9 +1,8 @@
 {
-  "checked_at_utc": "2026-12-03T11:10:55.636540+00:00",
-  "theorems": 640,
+  "checked_at_utc": "2026-12-03T12:34:55.088036+00:00",
+  "theorems": 732,
   "module_theorems": {
     "CompetitiveFirms/Basic.lean": 24,
-    "CompetitiveFirms/ClassicalDemand/AppendixMC.lean": 29,
     "CompetitiveFirms/Consumer/Prerequisites.lean": 1,
     "CompetitiveFirms/Consumer/BudgetSets.lean": 13,
     "CompetitiveFirms/ConsumerChoice/Commodities.lean": 10,
@@ -14,6 +13,7 @@
     "CompetitiveFirms/ConsumerChoice/AppendixMA.lean": 12,
     "CompetitiveFirms/ClassicalDemand/DualitySupport.lean": 35,
     "CompetitiveFirms/ClassicalDemand/PrefProperties.lean": 16,
+    "CompetitiveFirms/ClassicalDemand/AppendixMC.lean": 29,
     "CompetitiveFirms/Preference/StrictPreference.lean": 12,
     "CompetitiveFirms/Preference/CountableUtility.lean": 10,
     "CompetitiveFirms/Preference/ContinuousPreference.lean": 10,
@@ -40,14 +40,26 @@
     "CompetitiveFirms/ConsumerChoice/Slutsky.lean": 16,
     "CompetitiveFirms/ClassicalDemand/RelationsBasic.lean": 23,
     "CompetitiveFirms/Profit.lean": 30,
+    "CompetitiveFirms/ProductionProperties.lean": 14,
+    "CompetitiveFirms/SupplySymmetry.lean": 14,
+    "CompetitiveFirms/Recession.lean": 5,
+    "CompetitiveFirms/FiniteProductionData.lean": 13,
+    "CompetitiveFirms/ProfitExistence.lean": 7,
+    "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean": 5,
+    "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean": 17,
+    "CompetitiveFirms/ProfitContinuity.lean": 7,
+    "CompetitiveFirms/ProductionDuality.lean": 15,
+    "CompetitiveFirms/CandidateProfit.lean": 6,
     "CompetitiveFirms/ProfitFOC.lean": 10,
     "CompetitiveFirms/Cost.lean": 32,
-    "CompetitiveFirms/ProductionProperties.lean": 14,
-    "CompetitiveFirms/FiniteProductionData.lean": 13,
     "CompetitiveFirms/InputCosts.lean": 10,
-    "CompetitiveFirms/SupplySymmetry.lean": 14
+    "CompetitiveFirms/CostDuality.lean": 9,
+    "CompetitiveFirms/ProfitEnvelope.lean": 8,
+    "CompetitiveFirms/CostRegularity.lean": 5,
+    "CompetitiveFirms/GeneralSupport.lean": 5,
+    "CompetitiveFirms/GlobalCandidate.lean": 3
   },
-  "audited_declarations": 869,
+  "audited_declarations": 974,
   "declarations": [
     {
       "name": "Kreps.CompetitiveFirms.NoFreeLunch",
@@ -253,161 +265,6 @@
       "name": "Kreps.CompetitiveFirms.figure_5_B_8",
       "kind": "theorem",
       "module": "CompetitiveFirms/Basic.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt_at",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_le_deriv_of_slope",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1_strict",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_2",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.concaveOn_iff_neg_convexOn",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_necessity",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_sufficiency",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_strict",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_convex",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_3",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconcaveOn",
-      "kind": "def",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconvexOn",
-      "kind": "def",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_min",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_iff_neg_quasiconvexOn",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_neg",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_7",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_of_concaveOn",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcave_not_concave_cube",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_monotone_comp",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.concave_not_preserved",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.neg_pow_four_strictConcave",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_segment_point",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_necessity",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_sufficiency",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_sufficiency",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_necessity",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_cube",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
     },
     {
       "name": "Kreps.CompetitiveFirms.Consumer.Complete",
@@ -1688,6 +1545,161 @@
       "name": "Kreps.CompetitiveFirms.ClassicalDemand.figure_3_B_4",
       "kind": "theorem",
       "module": "CompetitiveFirms/ClassicalDemand/PrefProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt_at",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_le_deriv_of_slope",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1_strict",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_2",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.concaveOn_iff_neg_convexOn",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_necessity",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_sufficiency",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_strict",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_convex",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_3",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconcaveOn",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconvexOn",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_min",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_iff_neg_quasiconvexOn",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_neg",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_7",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_of_concaveOn",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcave_not_concave_cube",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_monotone_comp",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.concave_not_preserved",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.neg_pow_four_strictConcave",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.mc_segment_point",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_necessity",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_sufficiency",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_sufficiency",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_necessity",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_cube",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/AppendixMC.lean"
     },
     {
       "name": "Kreps.CompetitiveFirms.Preference.AsymmetricPref",
@@ -3825,6 +3837,636 @@
       "module": "CompetitiveFirms/Profit.lean"
     },
     {
+      "name": "Kreps.CompetitiveFirms.IncreasingReturns",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.DecreasingReturns",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.PositiveConstantReturns",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.increasingReturns_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.positiveConstantReturns_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_1",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.corollary_9_2",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_3_homogeneity",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_3_convex",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ProfitSubgradient",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_3_subgradient",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_4",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ImprovedCombination",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.dot_pos_of_nonneg_ne_zero",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_5",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_6",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.lemma_9_12",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.corollary_9_13",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionProperties.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.supply_cyclic",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.deriv_cyclic",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.sum_range_cast_id",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.thinCycle",
+      "kind": "def",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.thinCycle_bound",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.cyclic_symm",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.abs_dotProduct_le_norm",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.hotelling_of_continuousAt",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.supply_continuousAt_of_single",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ssY",
+      "kind": "def",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ssSupply",
+      "kind": "def",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ssSupply_mem_supply",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm_instance",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ss_supply_eq",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general_instance",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/SupplySymmetry.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.normalizedPlan",
+      "kind": "def",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RecessionProperty",
+      "kind": "def",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.FinitePositiveProfit",
+      "kind": "def",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.nonpos_of_positive_tests",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recession_of_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.norm_normalizedPlan",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.finitePositiveProfit_of_recession",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recession_iff_finitePositiveProfit",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/Recession.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RationalizesProduction",
+      "kind": "def",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ProductionInequalities",
+      "kind": "def",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ProductionUpperSet",
+      "kind": "def",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_10_bounds",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_10",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.FreeDisposalHull",
+      "kind": "def",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.subset_freeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.freeDisposal_freeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.convex_freeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.freeDisposalHull_min",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.freeDisposalHull_eq_add",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.isClosed_freeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_bound_freeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_11_rationalizes",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_11",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_11_minimal",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_6",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/FiniteProductionData.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.bounded_profit_upper_section",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.compact_profit_upper_section",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.supply_nonempty_of_locally_finite",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.finitePositiveProfit_eventually",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_7",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recession_of_compact_generator",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_11_recession",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitExistence.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.expDomain",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.lt_expenditure_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.expenditure_lt_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.exp_indirectUtility_zero_wealth",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.exp_continuousAt_indirectUtility_prices",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_E_2_iv",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.HD1OnPos",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.MonotoneOnPos",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.posPrices",
+      "kind": "def",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_strictlyPositive_of_le",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_apply_eq_dot",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_concave_le_tangent",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_euler",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_gradient_nonneg",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_supergradient_mem",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_H_1",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.integ_exists_supergradient",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_H_1_general",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.isClosed_recoveredSet",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.convex_recoveredSet",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_subset_orthant",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_upward",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_antitone",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_ssubset",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.subset_recoveredSet",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_generates_expenditure",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_continuousOn_of_finite",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_continuousAt_of_locally_finite",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ProfitUpperSection",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.locally_bounded_profit_upper_sections_of_locally_finite",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.locally_bounded_profit_upper_sections",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profit_upper_sections_sequentialUpper",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.lemma_9_8",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_9",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitContinuity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.ClosedFreeDisposalHull",
+      "kind": "def",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.subset_closedFreeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedFreeDisposalHull_geometry",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.freeDisposal_closure",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedFreeDisposalHull_disposal",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_mono",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedFreeDisposalHull_eq",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_closedFreeDisposalHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_16",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.corollary_9_19",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.closedFreeDisposalHull_eq_of_positive_profit",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_17",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.corollary_9_18_recovery",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_8",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitSubgradient_iff_supply",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.corollary_9_18_subgradient_hull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProductionDuality.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RecoveredTechnology",
+      "kind": "def",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recoveredTechnology_closed",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recoveredTechnology_convex",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recoveredTechnology_disposal",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.homogeneous_subgradient_linear",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.recoveredTechnology_attainment",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_14",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CandidateProfit.lean"
+    },
+    {
       "name": "Kreps.CompetitiveFirms.eventually_lt_of_hasDerivAt_neg",
       "kind": "theorem",
       "module": "CompetitiveFirms/ProfitFOC.lean"
@@ -4060,186 +4702,6 @@
       "module": "CompetitiveFirms/Cost.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.IncreasingReturns",
-      "kind": "def",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.DecreasingReturns",
-      "kind": "def",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.PositiveConstantReturns",
-      "kind": "def",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.increasingReturns_iff",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.positiveConstantReturns_iff",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_1",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.corollary_9_2",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_3_homogeneity",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.profitFn_zero",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_3_convex",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ProfitSubgradient",
-      "kind": "def",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_3_subgradient",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_4",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ImprovedCombination",
-      "kind": "def",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.dot_pos_of_nonneg_ne_zero",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_5",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_6",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.lemma_9_12",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.corollary_9_13",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/ProductionProperties.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.RationalizesProduction",
-      "kind": "def",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ProductionInequalities",
-      "kind": "def",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ProductionUpperSet",
-      "kind": "def",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_10_bounds",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_10",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.FreeDisposalHull",
-      "kind": "def",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.subset_freeDisposalHull",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.freeDisposal_freeDisposalHull",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.convex_freeDisposalHull",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.freeDisposalHull_min",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.freeDisposalHull_eq_add",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.isClosed_freeDisposalHull",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.profit_bound_freeDisposalHull",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_11_rationalizes",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_11",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_9_11_minimal",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.problem_9_6",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/FiniteProductionData.lean"
-    },
-    {
       "name": "Kreps.CompetitiveFirms.NonnegativeInputs",
       "kind": "def",
       "module": "CompetitiveFirms/InputCosts.lean"
@@ -4310,89 +4772,164 @@
       "module": "CompetitiveFirms/InputCosts.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.supply_cyclic",
+      "name": "Kreps.CompetitiveFirms.nonnegative_cost_supergradient",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.deriv_cyclic",
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_i",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.sum_range_cast_id",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.thinCycle",
+      "name": "Kreps.CompetitiveFirms.ComprehensiveHull",
       "kind": "def",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.thinCycle_bound",
+      "name": "Kreps.CompetitiveFirms.comprehensiveHull_eq_neg",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.cyclic_symm",
+      "name": "Kreps.CompetitiveFirms.closed_comprehensiveHull_eq_neg",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm",
+      "name": "Kreps.CompetitiveFirms.nonnegative_closed_comprehensiveHull",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.abs_dotProduct_le_norm",
+      "name": "Kreps.CompetitiveFirms.finitePositiveProfit_neg_inputs",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.hotelling_of_continuousAt",
+      "name": "Kreps.CompetitiveFirms.profit_neg_inputs",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.supply_continuousAt_of_single",
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_h_value",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general",
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_h_identification",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/CostDuality.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.ssY",
+      "name": "Kreps.CompetitiveFirms.continuousAt_selection_of_singleton",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.supply_sequentialUpper",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.supply_upperHemicontinuousAt",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_22",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_21",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_22_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.problem_9_3",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_9_singleton",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/ProfitEnvelope.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_g",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CostRegularity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_j_converse",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CostRegularity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_j_iff",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CostRegularity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_j_neighborhood",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CostRegularity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_24_j_symmetry",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/CostRegularity.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.profitFn_closedConvexHull",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GeneralSupport.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.upper_halfspace_inter_eq_closure",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GeneralSupport.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_20_a",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GeneralSupport.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.bounded_of_all_profits_finite",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GeneralSupport.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.proposition_9_20_b",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GeneralSupport.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.global_exists_supergradient",
+      "kind": "theorem",
+      "module": "CompetitiveFirms/GlobalCandidate.lean"
+    },
+    {
+      "name": "Kreps.CompetitiveFirms.RecoveredSupportSet",
       "kind": "def",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/GlobalCandidate.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.ssSupply",
-      "kind": "def",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ssSupply_mem_supply",
+      "name": "Kreps.CompetitiveFirms.recoveredSupportSet_geometry",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/GlobalCandidate.lean"
     },
     {
-      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm_instance",
+      "name": "Kreps.CompetitiveFirms.proposition_9_20_c",
       "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.ss_supply_eq",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
-    },
-    {
-      "name": "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general_instance",
-      "kind": "theorem",
-      "module": "CompetitiveFirms/SupplySymmetry.lean"
+      "module": "CompetitiveFirms/GlobalCandidate.lean"
     }
   ],
   "full_build": "passed",
@@ -4603,161 +5140,6 @@
       "Quot.sound"
     ],
     "Kreps.CompetitiveFirms.figure_5_B_8": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt_at": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.mc_le_deriv_of_slope": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1_strict": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_2": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.concaveOn_iff_neg_convexOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_necessity": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_sufficiency": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_strict": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_convex": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_3": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconcaveOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconvexOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_min": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_iff_neg_quasiconvexOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_neg": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_7": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_of_concaveOn": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcave_not_concave_cube": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_monotone_comp": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.concave_not_preserved": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.neg_pow_four_strictConcave": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.mc_segment_point": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_necessity": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_sufficiency": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_sufficiency": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_necessity": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_cube": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5941,6 +6323,161 @@
       "Quot.sound"
     ],
     "Kreps.CompetitiveFirms.ClassicalDemand.figure_3_B_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.mc_line_hasDerivAt_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.mc_le_deriv_of_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.concaveOn_iff_neg_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_1_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.definition_M_C_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.StrictlyQuasiconvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_iff_neg_quasiconvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.strictlyQuasiconcaveOn_iff_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.equation_M_C_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_of_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcave_not_concave_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.quasiconcaveOn_monotone_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.concave_not_preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.neg_pow_four_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.mc_segment_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_strict_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.theorem_M_C_3_cube": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -7986,6 +8523,636 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.CompetitiveFirms.IncreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.DecreasingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.PositiveConstantReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.increasingReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.positiveConstantReturns_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.corollary_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_3_homogeneity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_3_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ProfitSubgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_3_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ImprovedCombination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.dot_pos_of_nonneg_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.lemma_9_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.corollary_9_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.supply_cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.deriv_cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.sum_range_cast_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.thinCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.thinCycle_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.cyclic_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.abs_dotProduct_le_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.hotelling_of_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.supply_continuousAt_of_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ssY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ssSupply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ssSupply_mem_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ss_supply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RecessionProperty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.FinitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.nonpos_of_positive_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recession_of_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.norm_normalizedPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.finitePositiveProfit_of_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recession_iff_finitePositiveProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RationalizesProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ProductionInequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ProductionUpperSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_10_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.FreeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.subset_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.freeDisposal_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.convex_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.freeDisposalHull_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.freeDisposalHull_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.isClosed_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_bound_freeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_11_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_11_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.bounded_profit_upper_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.compact_profit_upper_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.supply_nonempty_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.finitePositiveProfit_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recession_of_compact_generator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_11_recession": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.expDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.lt_expenditure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.expenditure_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.exp_indirectUtility_zero_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.exp_continuousAt_indirectUtility_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_E_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.HD1OnPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.MonotoneOnPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.posPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_strictlyPositive_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_apply_eq_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_concave_le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_gradient_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_supergradient_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_H_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.integ_exists_supergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.proposition_3_H_1_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.isClosed_recoveredSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.convex_recoveredSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_subset_orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_upward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_ssubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.subset_recoveredSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClassicalDemand.recoveredSet_generates_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_continuousOn_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_continuousAt_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ProfitUpperSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.locally_bounded_profit_upper_sections_of_locally_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.locally_bounded_profit_upper_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profit_upper_sections_sequentialUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.lemma_9_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.ClosedFreeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.subset_closedFreeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedFreeDisposalHull_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.freeDisposal_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedFreeDisposalHull_disposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedFreeDisposalHull_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_closedFreeDisposalHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.corollary_9_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.closedFreeDisposalHull_eq_of_positive_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.corollary_9_18_recovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.problem_9_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitSubgradient_iff_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.corollary_9_18_subgradient_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RecoveredTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredTechnology_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredTechnology_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredTechnology_disposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.homogeneous_subgradient_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredTechnology_attainment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.CompetitiveFirms.eventually_lt_of_hasDerivAt_neg": [
       "propext",
       "Classical.choice",
@@ -8221,186 +9388,6 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.IncreasingReturns": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.DecreasingReturns": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.PositiveConstantReturns": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.increasingReturns_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.positiveConstantReturns_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_1": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.corollary_9_2": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_3_homogeneity": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.profitFn_zero": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_3_convex": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ProfitSubgradient": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_3_subgradient": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_4": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ImprovedCombination": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.dot_pos_of_nonneg_ne_zero": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_5": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_6": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.lemma_9_12": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.corollary_9_13": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.RationalizesProduction": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ProductionInequalities": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.ProductionUpperSet": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_10_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_10": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.FreeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.subset_freeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.freeDisposal_freeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.convex_freeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.freeDisposalHull_min": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.freeDisposalHull_eq_add": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.isClosed_freeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.profit_bound_freeDisposalHull": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_11_rationalizes": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_11": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.proposition_9_11_minimal": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.CompetitiveFirms.problem_9_6": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
     "Kreps.CompetitiveFirms.NonnegativeInputs": [
       "propext",
       "Classical.choice",
@@ -8471,87 +9458,162 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.supply_cyclic": [
+    "Kreps.CompetitiveFirms.nonnegative_cost_supergradient": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.deriv_cyclic": [
+    "Kreps.CompetitiveFirms.proposition_9_24_i": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.sum_range_cast_id": [
+    "Kreps.CompetitiveFirms.ComprehensiveHull": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.thinCycle": [
+    "Kreps.CompetitiveFirms.comprehensiveHull_eq_neg": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.thinCycle_bound": [
+    "Kreps.CompetitiveFirms.closed_comprehensiveHull_eq_neg": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.cyclic_symm": [
+    "Kreps.CompetitiveFirms.nonnegative_closed_comprehensiveHull": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm": [
+    "Kreps.CompetitiveFirms.finitePositiveProfit_neg_inputs": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.abs_dotProduct_le_norm": [
+    "Kreps.CompetitiveFirms.profit_neg_inputs": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.hotelling_of_continuousAt": [
+    "Kreps.CompetitiveFirms.proposition_9_24_h_value": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.supply_continuousAt_of_single": [
+    "Kreps.CompetitiveFirms.proposition_9_24_h_identification": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general": [
+    "Kreps.CompetitiveFirms.continuousAt_selection_of_singleton": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.ssY": [
+    "Kreps.CompetitiveFirms.supply_sequentialUpper": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.ssSupply": [
+    "Kreps.CompetitiveFirms.supply_upperHemicontinuousAt": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.ssSupply_mem_supply": [
+    "Kreps.CompetitiveFirms.proposition_9_22": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_symm_instance": [
+    "Kreps.CompetitiveFirms.proposition_9_21": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.ss_supply_eq": [
+    "Kreps.CompetitiveFirms.proposition_9_22_iff": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.CompetitiveFirms.proposition_5_C_1_vii_general_instance": [
+    "Kreps.CompetitiveFirms.problem_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_9_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_24_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_24_j_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_24_j_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_24_j_neighborhood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_24_j_symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.profitFn_closedConvexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.upper_halfspace_inter_eq_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_20_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.bounded_of_all_profits_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_20_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.global_exists_supergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.RecoveredSupportSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.recoveredSupportSet_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.CompetitiveFirms.proposition_9_20_c": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -8559,7 +9621,6 @@
   },
   "source_sha256": {
     "CompetitiveFirms/Basic.lean": "6b57a8b5b2816e39b8cf2289410dedb2d910151951af1e503bb22d8a8913788a",
-    "CompetitiveFirms/ClassicalDemand/AppendixMC.lean": "31e02a62804f7327eaddece56cab97f00ec43c245a3d4308605398dfe3e4f4ba",
     "CompetitiveFirms/Consumer/Prerequisites.lean": "a51b6cec64a772c9190132410072189a6316e0be62295b60df4019f6fd26d919",
     "CompetitiveFirms/Consumer/BudgetSets.lean": "04eb1b182288a87e367b9d24ca7b27633e0ab5ae56c0419adcd300eccf9889f3",
     "CompetitiveFirms/ConsumerChoice/Commodities.lean": "74aa680867c64bb699f8d1b3fc7a1f99d5175f17a7c07eb7f0db423ec532c645",
@@ -8570,6 +9631,7 @@
     "CompetitiveFirms/ConsumerChoice/AppendixMA.lean": "38ba18e1bca8796c26ebfc71ddc74ff9f577d1e42e1053420041adb34a521b56",
     "CompetitiveFirms/ClassicalDemand/DualitySupport.lean": "8d2a5c8e2ec395ad0008af5c60c6686cabf5bc80f1cb587360da58f83f99680c",
     "CompetitiveFirms/ClassicalDemand/PrefProperties.lean": "6694db86cbbe7b5b0633a0ba14f8871171a6b43d48c1fcbd4845f211e2525ec3",
+    "CompetitiveFirms/ClassicalDemand/AppendixMC.lean": "31e02a62804f7327eaddece56cab97f00ec43c245a3d4308605398dfe3e4f4ba",
     "CompetitiveFirms/Preference/StrictPreference.lean": "3f948619f80b8913fb99d7a21f97fd218b7df032ecd754f46e95322b2fbc0125",
     "CompetitiveFirms/Preference/CountableUtility.lean": "bf80c5283f29f07c5f20796f85449193302da1f163f24f2ed7fe3a5c3baf2c9d",
     "CompetitiveFirms/Preference/ContinuousPreference.lean": "c9202a7d483391f572f3dc49819889a89a49613a0a5072be0e34ee815ea7e3e6",
@@ -8596,22 +9658,34 @@
     "CompetitiveFirms/ConsumerChoice/Slutsky.lean": "66fd3769acebbdd6b38690a79951befd6150c2f5de3a0dc0cbb9b1b990b789f2",
     "CompetitiveFirms/ClassicalDemand/RelationsBasic.lean": "f1e049f16cc962e80583d5658dcbdf7f3cdae4332d988d3db25ba6c76fb04fad",
     "CompetitiveFirms/Profit.lean": "fe94795cfb44ce2984cd61a5b2b6381d10f0d0c011d4068ffec87400ed35ac57",
+    "CompetitiveFirms/ProductionProperties.lean": "60ea71594f0028d8e1d51ec1fb7d06bde896eb1c3b05e02296cd8ef93615818b",
+    "CompetitiveFirms/SupplySymmetry.lean": "497df7b65dee8599b2cd4b536e98125e92efba1391c866d50059b7fe4955d877",
+    "CompetitiveFirms/Recession.lean": "21fda7c946defe17d52430a1fe663a131fabfc5a91b1a4ce2914424c25e54569",
+    "CompetitiveFirms/FiniteProductionData.lean": "4ef70712283cc94b2c54fd17bbf1b1723b024bff01d21cb56e695992444bbbc6",
+    "CompetitiveFirms/ProfitExistence.lean": "9fb6cbe63bfbdb86ef1dc72ed93336f556790a7a14f22838f027cb539d45270f",
+    "CompetitiveFirms/ClassicalDemand/ExpContinuity.lean": "e6008e08220fcf3606685060535ae3020ea66fbeb33f212bc9731d75f9caa766",
+    "CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean": "f5d01721bde360c9142b30cb841cf4957786de6b166071915364259caf47a9bf",
+    "CompetitiveFirms/ProfitContinuity.lean": "85b877ebfa65665291d88f2ba230cb7a1b17480ca8d0b37ac14289fa758fa5b3",
+    "CompetitiveFirms/ProductionDuality.lean": "e0a26f32795ad4eff53f4b85dc0d66d3f06a38fa5e536ddfa4910e0281f915e9",
+    "CompetitiveFirms/CandidateProfit.lean": "50deccebdefa81e8e9cf49327d3cb5247c6f6be2a97c19f9317959aff75004ac",
     "CompetitiveFirms/ProfitFOC.lean": "ca2dab4c4ce4b71a2dc15d412a8aa4ee69a16c265317adbcd56e1d8c4fdea465",
     "CompetitiveFirms/Cost.lean": "b01182880ec8a56d8e5cca7560f28af9480cabfd9c9442f5b3ff98ad15f96fd0",
-    "CompetitiveFirms/ProductionProperties.lean": "60ea71594f0028d8e1d51ec1fb7d06bde896eb1c3b05e02296cd8ef93615818b",
-    "CompetitiveFirms/FiniteProductionData.lean": "4ef70712283cc94b2c54fd17bbf1b1723b024bff01d21cb56e695992444bbbc6",
     "CompetitiveFirms/InputCosts.lean": "fca17bd139f0d292f21d7777811d42bd432b3824b8244b5d56ea848abf6d5536",
-    "CompetitiveFirms/SupplySymmetry.lean": "497df7b65dee8599b2cd4b536e98125e92efba1391c866d50059b7fe4955d877",
-    "CompetitiveFirms.lean": "b34d6e213953010235dd933d0061ca4fa41ff24110eb2bd8921e9f4d3e09911c",
+    "CompetitiveFirms/CostDuality.lean": "ced645144d79050bbfb4c52c7d346af3c4054efff031427e9c68d40271d2feae",
+    "CompetitiveFirms/ProfitEnvelope.lean": "cc780fd6c00e777223c41c5b3c75b6ed4d176d70a840482679ff7c32edd5b736",
+    "CompetitiveFirms/CostRegularity.lean": "6210f660971173015bae482c1aef69be4d0dd8686478f5be2683e0cd2856662a",
+    "CompetitiveFirms/GeneralSupport.lean": "4956ad392fc51bfea3b2b129a165bed16851fee983c028e60c0bef62c16e8854",
+    "CompetitiveFirms/GlobalCandidate.lean": "314646a4c952a829f9fa2070fa4c876993b3e4f28c16c6c6d2801503a13aea62",
+    "CompetitiveFirms.lean": "bd327522f4d36795b1ca1b5e2be8360089877ee12656faded96f0632a135d099",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "550fdd362fb6ed77a7b54c02a8dfe46077698ab55d0a66029f06c1fed99a2837",
     "lake-manifest.json": "4c878d65d1ef9ee847fd2af4d95d096fab1c1bf32fb07ccf9cb1b029e637790d",
-    "proof-manifest.json": "f317eaef16ce65a0d728837a2e1a55548034da3e4382992e98ac10a5c109f145",
+    "proof-manifest.json": "b542311c14f59f6e5ad0e3b15d7e08ba2398e6c5ac1dc79e606fcfa88a948d9b",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "0202d9d46a8c660311bcd413afe0417af272771f93398005b81bd40daa78bde5",
+  "fresh_audit_sha256": "6f5a47f9b13c7bb1d3160b971f920ade1d08e8f1ef21240b786a000e00585224",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. Production properties 9.1-9.6, finite-data rationalization 9.10 and the convex disposal hull parts of 9.11, law of supply 9.12-9.13, cost properties 9.24a-f and the singleton-to-derivative direction of 9.24j, nesting 9.25, and Problem 9.6. Source inventory records outstanding obligations. Attributed local prerequisites are included.",
+  "scope": "Work in progress for Kreps Chapter 9, pp. 197-232. Results 9.1-9.22 (with locally finite profit in 9.21-9.22), 9.24a-j and 9.25; Problems 9.3, 9.6, 9.9 and 9.12. Technology geometry 9.23, varying-output 9.26, literal examples and further problems/challenges remain in the source inventory. Attributed local prerequisites are included.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 9, pp. 197-232."
 }

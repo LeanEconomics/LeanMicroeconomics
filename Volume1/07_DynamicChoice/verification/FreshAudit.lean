@@ -2,6 +2,19 @@ import Mathlib.Data.Set.Card
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.Topology.Order.LiminfLimsup
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 set_option autoImplicit false
 
 /-
@@ -981,6 +994,2023 @@ theorem flexibility_not_standard :
 
 end Kreps.DynamicChoice
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Subjective states and preference for flexibility
+
+Kreps I, Problem 7.4, p. 165. Monotonicity and irrelevance of extra options generate
+a finite subjective state space. Its binary state utilities record whether adding a
+particular outcome improves a reference menu. The statewise maximum representation
+has an aggregator strictly increasing on its actual range.
+-/
+
+namespace Kreps.DynamicChoice
+
+universe u
+
+variable {X : Type u}
+
+/-- Increasing numerical preference for flexibility and irrelevance of valueless extra options. -/
+def FlexibilityAxioms (U : Menu X → ℝ) : Prop :=
+  (∀ s t, s.1 ⊆ t.1 → U s ≤ U t) ∧
+    (∀ s t, s.1 ⊆ t.1 → U s = U t → ∀ v, U (menuUnion s v) = U (menuUnion t v))
+
+/-- Union of menus is commutative. -/
+theorem menuUnion_comm (s t : Menu X) : menuUnion s t = menuUnion t s := by
+  classical
+  apply Subtype.ext
+  exact Finset.union_comm _ _
+
+/-- Union of menus is associative. -/
+theorem menuUnion_assoc (s t v : Menu X) :
+    menuUnion (menuUnion s t) v = menuUnion s (menuUnion t v) := by
+  classical
+  apply Subtype.ext
+  exact Finset.union_assoc _ _ _
+
+/-- Joining a menu to itself adds no alternatives. -/
+@[simp] theorem menuUnion_self (s : Menu X) : menuUnion s s = s := by
+  classical
+  apply Subtype.ext
+  exact Finset.union_self _
+
+/-- The first constituent is contained in the union. -/
+theorem menu_subset_union_left (s t : Menu X) : s.1 ⊆ (menuUnion s t).1 := by
+  classical
+  exact Finset.subset_union_left
+
+/-- The second constituent is contained in the union. -/
+theorem menu_subset_union_right (s t : Menu X) : t.1 ⊆ (menuUnion s t).1 := by
+  classical
+  exact Finset.subset_union_right
+
+/-- A collection adds no value exactly when none of its members individually adds value. -/
+theorem union_no_gain_iff {U : Menu X → ℝ} (hU : FlexibilityAxioms U) (s t : Menu X) :
+    U (menuUnion s t) = U t ↔
+      ∀ x ∈ s.1, U (menuUnion (singletonMenu x) t) = U t := by
+  classical
+  constructor
+  · intro h x hx
+    apply le_antisymm
+    · calc
+        U (menuUnion (singletonMenu x) t) ≤ U (menuUnion s t) := hU.1 _ _ (by
+          simpa [menuUnion, singletonMenu] using
+            Finset.union_subset_union (Finset.singleton_subset_iff.mpr hx) (Finset.Subset.refl _))
+        _ = U t := h
+    · exact hU.1 _ _ (menu_subset_union_right _ _)
+  · obtain ⟨s, hs⟩ := s
+    induction s using Finset.induction_on with
+    | empty => exact False.elim (Finset.not_nonempty_empty hs)
+    | @insert x s hx ih =>
+        intro h
+        by_cases hn : s.Nonempty
+        · let v : Menu X := ⟨s, hn⟩
+          have hv : U (menuUnion v t) = U t :=
+            ih hn (fun y hy => h y (Finset.mem_insert_of_mem hy))
+          have hxv := h x (Finset.mem_insert_self _ _)
+          have he := hU.2 t (menuUnion v t) (menu_subset_union_right _ _) hv.symm
+            (singletonMenu x)
+          have hs' : (⟨insert x s, hs⟩ : Menu X) = menuUnion (singletonMenu x) v := by
+            apply Subtype.ext
+            simp [menuUnion, singletonMenu, v]
+          rw [hs']
+          calc
+            U (menuUnion (menuUnion (singletonMenu x) v) t) =
+                U (menuUnion (menuUnion v t) (singletonMenu x)) := by
+              congr 1
+              apply Subtype.ext
+              simp [menuUnion, Finset.union_assoc, Finset.union_comm]
+            _ = U (menuUnion t (singletonMenu x)) := he.symm
+            _ = U t := by rw [menuUnion_comm]; exact hxv
+        · have hs' : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+          subst s
+          exact h x (by simp)
+
+/-- At state `t`, an outcome has utility one precisely when it improves reference menu `t`. -/
+noncomputable def flexibilitySignal (U : Menu X → ℝ) (x : X) (t : Menu X) : ℝ :=
+  if U (menuUnion (singletonMenu x) t) = U t then 0 else 1
+
+/-- The vector of statewise best utilities produced by a menu. -/
+noncomputable def flexibilityVector (U : Menu X → ℝ) (s : Menu X) : Menu X → ℝ :=
+  fun t => menuValue (fun x => flexibilitySignal U x t) s
+
+/-- All state coordinates are nonnegative. -/
+theorem flexibilityVector_nonneg (U : Menu X → ℝ) (s t : Menu X) :
+    0 ≤ flexibilityVector U s t := by
+  obtain ⟨x, hx⟩ := s.2
+  exact le_trans (by unfold flexibilitySignal; split_ifs <;> norm_num)
+    (Finset.le_sup' (fun y => flexibilitySignal U y t) hx)
+
+/-- All state coordinates are bounded above by one. -/
+theorem flexibilityVector_le_one (U : Menu X → ℝ) (s t : Menu X) :
+    flexibilityVector U s t ≤ 1 := by
+  apply Finset.sup'_le s.2
+  intro x hx
+  unfold flexibilitySignal
+  split_ifs <;> norm_num
+
+/-- A zero coordinate means that joining the menu to the reference menu adds no value. -/
+theorem flexibilityVector_eq_zero_iff {U : Menu X → ℝ} (hU : FlexibilityAxioms U)
+    (s t : Menu X) : flexibilityVector U s t = 0 ↔ U (menuUnion s t) = U t := by
+  rw [union_no_gain_iff hU]
+  constructor
+  · intro h x hx
+    have hle := Finset.le_sup' (fun y => flexibilitySignal U y t) hx
+    change flexibilitySignal U x t ≤ flexibilityVector U s t at hle
+    rw [h] at hle
+    by_contra hn
+    norm_num [flexibilitySignal, hn] at hle
+  · intro h
+    apply le_antisymm _ (flexibilityVector_nonneg U s t)
+    apply Finset.sup'_le s.2
+    intro x hx
+    simp [flexibilitySignal, h x hx]
+
+/-- The coordinate corresponding to the menu itself is zero. -/
+@[simp] theorem flexibilityVector_self {U : Menu X → ℝ} (hU : FlexibilityAxioms U)
+    (s : Menu X) : flexibilityVector U s s = 0 := by
+  rw [flexibilityVector_eq_zero_iff hU, menuUnion_self]
+
+/-- Coordinatewise vector dominance implies the corresponding menu ranking. -/
+theorem flexibilityVector_order {U : Menu X → ℝ} (hU : FlexibilityAxioms U)
+    {s t : Menu X} (h : flexibilityVector U s ≤ flexibilityVector U t) : U s ≤ U t := by
+  have hz : flexibilityVector U s t = 0 :=
+    le_antisymm ((h t).trans_eq (flexibilityVector_self hU t))
+      (flexibilityVector_nonneg U s t)
+  calc
+    U s ≤ U (menuUnion s t) := hU.1 _ _ (menu_subset_union_left _ _)
+    _ = U t := (flexibilityVector_eq_zero_iff hU s t).mp hz
+
+/-- Tied menus with comparable vectors have identical statewise vectors. -/
+theorem flexibilityVector_eq_of_comparable_tie {U : Menu X → ℝ}
+    (hU : FlexibilityAxioms U) {s t : Menu X}
+    (h : flexibilityVector U s ≤ flexibilityVector U t) (he : U s = U t) :
+    flexibilityVector U s = flexibilityVector U t := by
+  have hz : flexibilityVector U s t = 0 :=
+    le_antisymm ((h t).trans_eq (flexibilityVector_self hU t))
+      (flexibilityVector_nonneg U s t)
+  have hst := (flexibilityVector_eq_zero_iff hU s t).mp hz
+  have hs := hU.2 s (menuUnion s t) (menu_subset_union_left _ _) (he.trans hst.symm)
+  have ht := hU.2 t (menuUnion s t) (menu_subset_union_right _ _) hst.symm
+  funext v
+  have huv : U (menuUnion s v) = U (menuUnion t v) := (hs v).trans (ht v).symm
+  obtain ⟨x, hx, hxs⟩ := menuValue_attained (fun x => flexibilitySignal U x v) s
+  obtain ⟨y, hy, hyt⟩ := menuValue_attained (fun x => flexibilitySignal U x v) t
+  have hs0 := flexibilityVector_eq_zero_iff hU s v
+  have ht0 := flexibilityVector_eq_zero_iff hU t v
+  change flexibilityVector U s v = flexibilitySignal U x v at hxs
+  change flexibilityVector U t v = flexibilitySignal U y v at hyt
+  by_cases hx0 : U (menuUnion (singletonMenu x) v) = U v
+  · have hsval : flexibilityVector U s v = 0 := by simp [hxs, flexibilitySignal, hx0]
+    have htval := ht0.mpr (huv ▸ hs0.mp hsval)
+    exact hsval.trans htval.symm
+  · have hsval : flexibilityVector U s v = 1 := by simp [hxs, flexibilitySignal, hx0]
+    have hy0 : U (menuUnion (singletonMenu y) v) ≠ U v := by
+      intro hy0
+      have htval : flexibilityVector U t v = 0 := by simp [hyt, flexibilitySignal, hy0]
+      have hsval0 := hs0.mpr (huv.symm ▸ ht0.mp htval)
+      linarith
+    simp [hsval, hyt, flexibilitySignal, hy0]
+
+/-- Strict vector dominance forces strict preference for the menu. -/
+theorem flexibilityVector_strict {U : Menu X → ℝ} (hU : FlexibilityAxioms U)
+    {s t : Menu X} (h : flexibilityVector U s < flexibilityVector U t) : U s < U t := by
+  apply lt_of_le_of_ne (flexibilityVector_order hU h.le)
+  intro he
+  exact h.ne (flexibilityVector_eq_of_comparable_tie hU h.le he)
+
+/-- A numerical aggregator on all vectors, selected from representatives on the actual range. -/
+noncomputable def flexibilityAggregator (U : Menu X → ℝ) (v : Menu X → ℝ) : ℝ := by
+  classical
+  exact if h : ∃ s, flexibilityVector U s = v then U h.choose else 0
+
+/-- The aggregator recovers the original menu valuation exactly. -/
+theorem flexibilityAggregator_value {U : Menu X → ℝ} (hU : FlexibilityAxioms U)
+    (s : Menu X) : flexibilityAggregator U (flexibilityVector U s) = U s := by
+  classical
+  unfold flexibilityAggregator
+  split_ifs with h
+  · have he := h.choose_spec
+    exact le_antisymm (flexibilityVector_order hU he.le)
+      (flexibilityVector_order hU he.ge)
+  · exact False.elim (h ⟨s, rfl⟩)
+
+/-- The aggregator is strictly increasing on the attainable vectors of statewise maxima. -/
+theorem flexibilityAggregator_strictMonoOn {U : Menu X → ℝ} (hU : FlexibilityAxioms U) :
+    StrictMonoOn (flexibilityAggregator U) (Set.range (flexibilityVector U)) := by
+  rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ h
+  rw [flexibilityAggregator_value hU, flexibilityAggregator_value hU]
+  exact flexibilityVector_strict hU h
+
+/-- Increasing statewise maximum representations satisfy both preference-for-flexibility axioms. -/
+theorem statewise_representation_flexibility {S : Type*} (w : X → S → ℝ)
+    (a : (S → ℝ) → ℝ)
+    (ha : StrictMonoOn a (Set.range (fun s : Menu X => fun k => menuValue (fun x => w x k) s))) :
+    FlexibilityAxioms (fun s => a (fun k => menuValue (fun x => w x k) s)) := by
+  let v : Menu X → S → ℝ := fun s k => menuValue (fun x => w x k) s
+  have hmono : ∀ s t : Menu X, s.1 ⊆ t.1 → v s ≤ v t := by
+    intro s t hst k
+    exact menuValue_mono _ hst
+  constructor
+  · intro s t hst
+    rcases lt_or_eq_of_le (hmono s t hst) with h | h
+    · exact (ha ⟨s, rfl⟩ ⟨t, rfl⟩ h).le
+    · exact (congrArg a h).le
+  · intro s t hst he q
+    have hveq : v s = v t := by
+      rcases lt_or_eq_of_le (hmono s t hst) with h | h
+      · exact False.elim ((ha ⟨s, rfl⟩ ⟨t, rfl⟩ h).ne he)
+      · exact h
+    apply congrArg a
+    funext k
+    rw [menuValue_union, menuValue_union]
+    exact congrArg (fun z => max z (menuValue (fun x => w x k) q)) (congrFun hveq k)
+
+/-- The numerical version of Problem 7.4, with a finite state space and exact recovery of values. -/
+theorem flexibility_representation [Finite X] (U : Menu X → ℝ) :
+    FlexibilityAxioms U ↔
+      ∃ (S : Type u) (_ : Finite S) (w : X → S → ℝ) (a : (S → ℝ) → ℝ),
+        (∀ s, a (fun k => menuValue (fun x => w x k) s) = U s) ∧
+        StrictMonoOn a (Set.range (fun s : Menu X => fun k => menuValue (fun x => w x k) s)) := by
+  constructor
+  · intro h
+    exact ⟨Menu X, inferInstance, flexibilitySignal U, flexibilityAggregator U,
+      flexibilityAggregator_value h, flexibilityAggregator_strictMonoOn h⟩
+  · rintro ⟨S, _, w, a, hval, ha⟩
+    have he : (fun s => a (fun k => menuValue (fun x => w x k) s)) = U := funext hval
+    exact he ▸ statewise_representation_flexibility w a ha
+
+/-- The two preference axioms printed in Problem 7.4. -/
+def MenuFlexibility (r : Menu X → Menu X → Prop) : Prop :=
+  (∀ s t, s.1 ⊆ t.1 → r t s) ∧
+    (∀ s t, s.1 ⊆ t.1 → Indifferent r t s →
+      ∀ v, Indifferent r (menuUnion s v) (menuUnion t v))
+
+/-- **Problem 7.4**, p. 165. Rational preference has the finite subjective-state representation. -/
+theorem problem_7_4 [Finite X] (r : Menu X → Menu X → Prop) (hr : Rational r) :
+    MenuFlexibility r ↔
+      ∃ (S : Type u) (_ : Finite S) (w : X → S → ℝ) (a : (S → ℝ) → ℝ),
+        Represents (fun s => a (fun k => menuValue (fun x => w x k) s)) r ∧
+        StrictMonoOn a (Set.range (fun s : Menu X => fun k => menuValue (fun x => w x k) s)) := by
+  constructor
+  · intro h
+    let U := FiniteUtility r
+    have hrep : Represents U r := proposition_1_8 hr
+    have hU : FlexibilityAxioms U := by
+      constructor
+      · intro s t hst
+        exact (hrep t s).mp (h.1 s t hst)
+      · intro s t hst he v
+        have hi : Indifferent r t s :=
+          ⟨(hrep t s).mpr he.le, (hrep s t).mpr he.ge⟩
+        have hu := h.2 s t hst hi v
+        exact le_antisymm ((hrep _ _).mp hu.2) ((hrep _ _).mp hu.1)
+    obtain ⟨S, hS, w, a, hval, hmono⟩ := (flexibility_representation U).mp hU
+    refine ⟨S, hS, w, a, ?_, hmono⟩
+    intro s t
+    dsimp only
+    rw [hval, hval]
+    exact hrep s t
+  · rintro ⟨S, _, w, a, hrep, hmono⟩
+    have hU := statewise_representation_flexibility w a hmono
+    constructor
+    · intro s t hst
+      exact (hrep t s).mpr (hU.1 s t hst)
+    · intro s t hst hi v
+      have he := le_antisymm ((hrep t s).mp hi.1) ((hrep s t).mp hi.2)
+      have hv := hU.2 s t hst he v
+      exact ⟨(hrep _ _).mpr hv.ge, (hrep _ _).mpr hv.le⟩
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Logarithmic consumption allocation
+
+Kreps I, Problem 7.1, pp. 162–163. Logarithmic utility is extended by negative infinity
+at the boundary, so the nonnegative consumption constraint retains its endpoints.
+The supporting inequality supplies global rather than merely first-order optimality.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped BigOperators
+
+variable {I : Type*} [Fintype I]
+
+/-- Real-valued weighted logarithmic utility on the positive orthant. -/
+noncomputable def logAllocationUtility (w x : I → ℝ) : ℝ :=
+  ∑ i, w i * Real.log (x i)
+
+/-- Its extended-real version assigns negative infinity to boundary consumption. -/
+noncomputable def extendedLogUtility (w x : I → ℝ) : EReal := by
+  classical
+  exact if ∀ i, 0 < x i then (logAllocationUtility w x : EReal) else ⊥
+
+omit [Fintype I] in
+/-- The tangent line globally bounds the logarithm at any positive reference point. -/
+theorem log_tangent_bound {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    Real.log x - Real.log y ≤ (x - y) / y := by
+  have h := Real.log_le_sub_one_of_pos (div_pos hx hy)
+  rw [Real.log_div hx.ne' hy.ne'] at h
+  convert h using 1
+  field_simp
+
+/-- Utility weights proportional to consumption characterize a global budget optimum. -/
+theorem logAllocation_optimal (w y : I → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hy : ∀ i, 0 < y i) {k : ℝ} (hk : 0 ≤ k) (hscale : ∀ i, w i = k * y i)
+    (x : I → ℝ) (hx : ∀ i, 0 < x i) (hbudget : (∑ i, x i) ≤ ∑ i, y i) :
+    logAllocationUtility w x ≤ logAllocationUtility w y := by
+  have hsum : (∑ i, w i * (Real.log (x i) - Real.log (y i))) ≤
+      ∑ i, k * (x i - y i) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    have h := mul_le_mul_of_nonneg_left (log_tangent_bound (hx i) (hy i)) (hw i)
+    convert h using 1
+    rw [hscale i]
+    field_simp [(hy i).ne']
+  have hb : k * ((∑ i, x i) - ∑ i, y i) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hk (sub_nonpos.mpr hbudget)
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
+  unfold logAllocationUtility
+  linarith
+
+/-- The same optimum dominates all boundary allocations as well. -/
+theorem extendedLogUtility_optimal (w y : I → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hy : ∀ i, 0 < y i) {k : ℝ} (hk : 0 ≤ k) (hscale : ∀ i, w i = k * y i)
+    (x : I → ℝ) (hbudget : (∑ i, x i) ≤ ∑ i, y i) :
+    extendedLogUtility w x ≤ extendedLogUtility w y := by
+  classical
+  by_cases hx : ∀ i, 0 < x i
+  · simpa [extendedLogUtility, hx, hy] using EReal.coe_le_coe
+      (logAllocation_optimal w y hw hy hk hscale x hx hbudget)
+  · simp [extendedLogUtility, hx]
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Stable and changing tastes for vegetables
+
+Kreps I, Problem 7.1, pp. 162–163. Coordinates of a full plan are asparagus today,
+asparagus tomorrow, broccoli today, broccoli tomorrow. Zero consumption receives
+negative-infinite logarithmic utility, preserving the book's nonnegative domain.
+-/
+
+namespace Kreps.DynamicChoice
+
+/-- The stable-taste commitment plan spends 25 on each of the four goods. -/
+def stableVegetables : Fin 4 → ℝ := fun _ => 25
+
+/-- Stable tastes give each of the four log consumptions unit weight. -/
+def stableVegetableWeights : Fin 4 → ℝ := fun _ => 1
+
+/-- The stable commitment plan exhausts the literal 100-dollar budget. -/
+theorem stableVegetables_budget : (∑ i, stableVegetables i) = 100 := by
+  norm_num [stableVegetables, Fin.sum_univ_succ]
+
+/-- Problem 7.1(a): the equal allocation is globally optimal, including the boundary. -/
+theorem problem_7_1a (x : Fin 4 → ℝ) (hbudget : (∑ i, x i) ≤ 100) :
+    extendedLogUtility stableVegetableWeights x ≤
+      extendedLogUtility stableVegetableWeights stableVegetables := by
+  apply extendedLogUtility_optimal _ _ (by intro i; norm_num [stableVegetableWeights])
+    (by intro i; norm_num [stableVegetables]) (k := 1 / 25) (by norm_num)
+    (by intro i; norm_num [stableVegetableWeights, stableVegetables])
+  simpa [stableVegetables_budget] using hbudget
+
+/-- A two-good future allocation with acquired-taste coefficient determined by today's asparagus. -/
+noncomputable def futureVegetables (a s : ℝ) : Fin 2 → ℝ :=
+  ![s * (25 + a) / (50 + a), s * 25 / (50 + a)]
+
+/-- The later self weights asparagus by 1 plus one twenty-fifth of earlier consumption. -/
+noncomputable def futureVegetableWeights (a : ℝ) : Fin 2 → ℝ := ![1 + a / 25, 1]
+
+/-- The acquired-taste future allocation exhausts savings. -/
+theorem futureVegetables_budget {a : ℝ} (ha : 0 ≤ a) (s : ℝ) :
+    (∑ i, futureVegetables a s i) = s := by
+  have hn : 50 + a ≠ 0 := by linarith
+  simp [futureVegetables, Fin.sum_univ_succ]
+  field_simp
+  ring
+
+/-- Every future consumption is positive when savings are positive. -/
+theorem futureVegetables_pos {a s : ℝ} (ha : 0 ≤ a) (hs : 0 < s) :
+    ∀ i, 0 < futureVegetables a s i := by
+  intro i
+  fin_cases i
+  · change 0 < s * (25 + a) / (50 + a)
+    positivity
+  · change 0 < s * 25 / (50 + a)
+    positivity
+
+/-- The optimal future allocation follows from a global logarithmic supporting inequality. -/
+theorem futureVegetables_optimal {a s : ℝ} (ha : 0 ≤ a) (hs : 0 < s)
+    (x : Fin 2 → ℝ) (hbudget : (∑ i, x i) ≤ s) :
+    extendedLogUtility (futureVegetableWeights a) x ≤
+      extendedLogUtility (futureVegetableWeights a) (futureVegetables a s) := by
+  have hd : 50 + a ≠ 0 := by linarith
+  refine extendedLogUtility_optimal _ _ ?_ (futureVegetables_pos ha hs)
+    (k := (50 + a) / (25 * s)) (by positivity) ?_ x ?_
+  · intro i
+    fin_cases i
+    · change 0 ≤ 1 + a / 25
+      positivity
+    · norm_num [futureVegetableWeights]
+  · intro i
+    fin_cases i <;> simp [futureVegetableWeights, futureVegetables] <;>
+      field_simp [hd, hs.ne']
+  · simpa [futureVegetables_budget ha] using hbudget
+
+/-- At zero savings, the only nonnegative feasible future plan is zero consumption. -/
+theorem zero_savings_plan (x : Fin 2 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hb : (∑ i, x i) ≤ 0) : x = futureVegetables 0 0 := by
+  simp [Fin.sum_univ_succ] at hb
+  funext i
+  fin_cases i <;> simp [futureVegetables] <;> linarith [hx 0, hx 1]
+
+/-- Stable future tastes split savings equally. -/
+theorem stable_future_optimal {s : ℝ} (hs : 0 < s) (x : Fin 2 → ℝ)
+    (hbudget : (∑ i, x i) ≤ s) :
+    extendedLogUtility (fun _ : Fin 2 => 1) x ≤
+      extendedLogUtility (fun _ : Fin 2 => 1) (fun _ => s / 2) := by
+  convert futureVegetables_optimal (a := 0) (by norm_num) hs x hbudget using 1 <;>
+    congr 1 <;> funext i <;> fin_cases i <;>
+      norm_num [futureVegetableWeights, futureVegetables] <;> ring
+
+/-- A feasible sequential plan determines a feasible full consumption vector. -/
+theorem sequentialVegetables_budget {a b s a' b' : ℝ}
+    (hfirst : a + b + s ≤ 100) (hlater : a' + b' ≤ s) :
+    (∑ i, (![a, a', b, b'] : Fin 4 → ℝ) i) ≤ 100 := by
+  simp [Fin.sum_univ_succ]
+  linarith
+
+/-- Problem 7.1(b): saving 50, consuming 25 of each good in each period is optimal. -/
+theorem problem_7_1b {a b s a' b' : ℝ}
+    (hfirst : a + b + s ≤ 100) (hlater : a' + b' ≤ s) :
+    extendedLogUtility stableVegetableWeights ![a, a', b, b'] ≤
+      extendedLogUtility stableVegetableWeights stableVegetables ∧
+    (25 : ℝ) + 25 + 50 = 100 ∧ (25 : ℝ) + 25 = 50 := by
+  exact ⟨problem_7_1a _ (sequentialVegetables_budget hfirst hlater), by norm_num⟩
+
+/-- The naive consumer saves 50 as planned, but the later self reallocates it. -/
+noncomputable def naiveVegetables : Fin 4 → ℝ := ![25, 100 / 3, 25, 50 / 3]
+
+/-- Problem 7.1(d): naive behavior and its actual later optimum, with exact budget accounting. -/
+theorem problem_7_1d :
+    naiveVegetables 0 = stableVegetables 0 ∧
+    naiveVegetables 2 = stableVegetables 2 ∧
+    (![naiveVegetables 1, naiveVegetables 3] : Fin 2 → ℝ) = futureVegetables 25 50 ∧
+    (∑ i, naiveVegetables i) = 100 ∧
+    (∀ x : Fin 2 → ℝ, (∑ i, x i) ≤ 50 →
+      extendedLogUtility (futureVegetableWeights 25) x ≤
+      extendedLogUtility (futureVegetableWeights 25)
+        ![naiveVegetables 1, naiveVegetables 3]) := by
+  have he : (![naiveVegetables 1, naiveVegetables 3] : Fin 2 → ℝ) =
+      futureVegetables 25 50 := by
+    funext i
+    fin_cases i <;> norm_num [naiveVegetables, futureVegetables]
+  refine ⟨rfl, rfl, he, by norm_num [naiveVegetables, Fin.sum_univ_succ], ?_⟩
+  intro x hx
+  rw [he]
+  exact futureVegetables_optimal (by norm_num) (by norm_num) x hx
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Sophisticated vegetable consumption
+
+Kreps I, Problem 7.1(e), p. 163. Anticipating acquired future tastes reduces the
+initial problem to maximizing a rational function. Its maximizer is specified exactly
+as a root of a cubic and is certified to lie between 22 and 23.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Set
+
+/-- Cubic determining the sophisticated consumer's first asparagus consumption. -/
+def sophisticatedVegetablePolynomial (a : ℝ) : ℝ :=
+  125000 + 2500 * a - 300 * a ^ 2 - 3 * a ^ 3
+
+/-- The exact cubic has a root in the certified one-dollar interval. -/
+theorem sophisticatedVegetable_root_exists :
+    ∃ a ∈ Icc (22 : ℝ) 23, sophisticatedVegetablePolynomial a = 0 := by
+  have hc : Continuous sophisticatedVegetablePolynomial := by
+    unfold sophisticatedVegetablePolynomial
+    fun_prop
+  exact intermediate_value_Icc' (by norm_num : (22 : ℝ) ≤ 23) hc.continuousOn
+    (by norm_num [sophisticatedVegetablePolynomial])
+
+/-- The exact optimal first-period asparagus amount. -/
+noncomputable def sophisticatedAsparagus : ℝ :=
+  Classical.choose sophisticatedVegetable_root_exists
+
+/-- The selected root satisfies both the equation and its certified bounds. -/
+theorem sophisticatedAsparagus_spec :
+    sophisticatedAsparagus ∈ Icc (22 : ℝ) 23 ∧
+      sophisticatedVegetablePolynomial sophisticatedAsparagus = 0 :=
+  Classical.choose_spec sophisticatedVegetable_root_exists
+
+/-- The reduced product of consumptions, up to a positive constant. -/
+noncomputable def sophisticatedVegetableProduct (a : ℝ) : ℝ :=
+  a * (25 + a) * (100 - a) ^ 3 / (50 + a) ^ 2
+
+/-- An algebraic factorization determines the cubic's sign on both sides of its root. -/
+theorem sophisticatedVegetablePolynomial_difference (x a : ℝ) :
+    sophisticatedVegetablePolynomial x - sophisticatedVegetablePolynomial a =
+      (x - a) * (2500 - 300 * (x + a) - 3 * (x ^ 2 + x * a + a ^ 2)) := by
+  unfold sophisticatedVegetablePolynomial
+  ring
+
+/-- The polynomial's cofactor is strictly negative for all nonnegative alternatives. -/
+theorem sophisticatedVegetable_cofactor_neg {x : ℝ} (hx : 0 ≤ x) :
+    2500 - 300 * (x + sophisticatedAsparagus) -
+      3 * (x ^ 2 + x * sophisticatedAsparagus + sophisticatedAsparagus ^ 2) < 0 := by
+  have ha := sophisticatedAsparagus_spec.1.1
+  have hxa : 0 ≤ x * sophisticatedAsparagus := mul_nonneg hx (by linarith)
+  nlinarith [sq_nonneg x, sq_nonneg sophisticatedAsparagus]
+
+/-- Derivative of the reduced objective with all rational factors explicit. -/
+theorem sophisticatedVegetableProduct_hasDerivAt {a : ℝ} (ha : 0 ≤ a) :
+    HasDerivAt sophisticatedVegetableProduct
+      ((100 - a) ^ 2 * sophisticatedVegetablePolynomial a / (50 + a) ^ 3) a := by
+  have hn : 50 + a ≠ 0 := by linarith
+  convert (((hasDerivAt_id a).mul ((hasDerivAt_id a).const_add 25)).mul
+    (((hasDerivAt_id a).const_sub 100).pow 3)).div
+    (((hasDerivAt_id a).const_add 50).pow 2) (pow_ne_zero 2 hn) using 1
+  · rfl
+  · dsimp [sophisticatedVegetablePolynomial]
+    field_simp
+    ring
+
+/-- The reduced objective has a global maximum at the selected cubic root. -/
+theorem sophisticatedVegetableProduct_optimal {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 100) :
+    sophisticatedVegetableProduct x ≤
+      sophisticatedVegetableProduct sophisticatedAsparagus := by
+  obtain ⟨ha0, ha1⟩ := sophisticatedAsparagus_spec.1
+  have hz := sophisticatedAsparagus_spec.2
+  have hder := @sophisticatedVegetableProduct_hasDerivAt
+  have hc : ContinuousOn sophisticatedVegetableProduct (Icc (0 : ℝ) 100) := by
+    intro a ha
+    exact (hder ha.1).continuousAt.continuousWithinAt
+  rcases le_total x sophisticatedAsparagus with h | h
+  · have hm : MonotoneOn sophisticatedVegetableProduct (Icc (0 : ℝ) sophisticatedAsparagus) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc _ _)
+        (f' := fun a => (100 - a) ^ 2 * sophisticatedVegetablePolynomial a / (50 + a) ^ 3)
+        (hc.mono (by intro a ha'; exact ⟨ha'.1, ha'.2.trans (by linarith)⟩)) ?_ ?_
+      · intro a ha'
+        exact (hder (interior_subset ha').1).hasDerivWithinAt
+      · intro a ha'
+        have ham := interior_subset ha'
+        have hp : 0 ≤ sophisticatedVegetablePolynomial a := by
+          have hf := sophisticatedVegetablePolynomial_difference a sophisticatedAsparagus
+          rw [hz, sub_zero] at hf
+          rw [hf]
+          exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr ham.2)
+            (sophisticatedVegetable_cofactor_neg ham.1).le
+        exact div_nonneg (mul_nonneg (sq_nonneg _) hp)
+          (pow_nonneg (add_nonneg (by norm_num) ham.1) _)
+    exact hm ⟨hx.1, h⟩ ⟨by linarith, le_rfl⟩ h
+  · have hm : AntitoneOn sophisticatedVegetableProduct (Icc sophisticatedAsparagus 100) := by
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
+        (f' := fun a => (100 - a) ^ 2 * sophisticatedVegetablePolynomial a / (50 + a) ^ 3)
+        (hc.mono (by intro a ha'; exact ⟨by linarith [ha'.1], ha'.2⟩)) ?_ ?_
+      · intro a ha'
+        exact (hder (by linarith [(interior_subset ha').1])).hasDerivWithinAt
+      · intro a ha'
+        have ham := interior_subset ha'
+        have han : 0 ≤ a := by linarith [ham.1]
+        have hp : sophisticatedVegetablePolynomial a ≤ 0 := by
+          have hf := sophisticatedVegetablePolynomial_difference a sophisticatedAsparagus
+          rw [hz, sub_zero] at hf
+          rw [hf]
+          exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr ham.1)
+            (sophisticatedVegetable_cofactor_neg han).le
+        exact div_nonpos_of_nonpos_of_nonneg
+          (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) hp) (by positivity)
+    exact hm ⟨le_rfl, by linarith⟩ ⟨h, hx.2⟩ h
+
+/-- The full consumption plan induced by initial choices and the later self's optimum. -/
+noncomputable def sophisticatedSequentialPlan (a b s : ℝ) : Fin 4 → ℝ :=
+  ![a, futureVegetables a s 0, b, futureVegetables a s 1]
+
+/-- The sophisticated optimum, with savings twice initial broccoli consumption. -/
+noncomputable def sophisticatedVegetables : Fin 4 → ℝ :=
+  sophisticatedSequentialPlan sophisticatedAsparagus ((100 - sophisticatedAsparagus) / 3)
+    (2 * (100 - sophisticatedAsparagus) / 3)
+
+/-- The induced plan spends exactly the initial consumption plus savings. -/
+theorem sophisticatedSequentialPlan_budget {a : ℝ} (ha : 0 ≤ a) (b s : ℝ) :
+    (∑ i, sophisticatedSequentialPlan a b s i) = a + b + s := by
+  have hf := futureVegetables_budget ha s
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero] at hf
+  change futureVegetables a s 0 + futureVegetables a s 1 = s at hf
+  simp [sophisticatedSequentialPlan, Fin.sum_univ_succ]
+  linarith
+
+/-- The exact sophisticated plan has positive consumption in all four coordinates. -/
+theorem sophisticatedVegetables_pos : ∀ i, 0 < sophisticatedVegetables i := by
+  obtain ⟨ha0, ha1⟩ := sophisticatedAsparagus_spec.1
+  have hf := futureVegetables_pos (a := sophisticatedAsparagus)
+    (s := 2 * (100 - sophisticatedAsparagus) / 3) (by linarith) (by linarith)
+  intro i
+  fin_cases i
+  · change 0 < sophisticatedAsparagus
+    linarith
+  · exact hf 0
+  · change 0 < (100 - sophisticatedAsparagus) / 3
+    linarith
+  · exact hf 1
+
+/-- The sophisticated plan exhausts the original 100-dollar budget. -/
+theorem sophisticatedVegetables_budget : (∑ i, sophisticatedVegetables i) = 100 := by
+  unfold sophisticatedVegetables
+  rw [sophisticatedSequentialPlan_budget (by linarith [sophisticatedAsparagus_spec.1.1])]
+  ring
+
+/-- A polynomial identity gives the optimal broccoli/savings split for each initial asparagus. -/
+theorem broccoli_savings_product_bound {b s : ℝ} (hb : 0 ≤ b) (hs : 0 ≤ s) :
+    b * s ^ 2 ≤ 4 * (b + s) ^ 3 / 27 := by
+  have h := mul_nonneg (sq_nonneg (s - 2 * b)) (show 0 ≤ 4 * s + b by linarith)
+  nlinarith
+
+/-- Full-plan consumption products reduce to the one-variable objective. -/
+theorem sophisticatedSequentialPlan_product_bound {a b s : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : 0 ≤ s) (hbudget : a + b + s ≤ 100) :
+    (∏ i, sophisticatedSequentialPlan a b s i) ≤
+      (100 / 27) * sophisticatedVegetableProduct a := by
+  have hn : 50 + a ≠ 0 := by linarith
+  have hc : (b + s) ^ 3 ≤ (100 - a) ^ 3 := by
+    gcongr
+    linarith
+  have hbs : b * s ^ 2 ≤ 4 * (100 - a) ^ 3 / 27 :=
+    (broccoli_savings_product_bound hb hs).trans (by linarith)
+  have hf : 0 ≤ 25 * a * (25 + a) / (50 + a) ^ 2 := by positivity
+  have hp := mul_le_mul_of_nonneg_left hbs hf
+  convert hp using 1 <;>
+    simp [sophisticatedSequentialPlan, futureVegetables, Fin.prod_univ_succ,
+      sophisticatedVegetableProduct]
+  all_goals field_simp
+  all_goals ring
+
+/-- The chosen broccoli/savings split attains the reduced product bound. -/
+theorem sophisticatedVegetables_product : (∏ i, sophisticatedVegetables i) =
+    (100 / 27) * sophisticatedVegetableProduct sophisticatedAsparagus := by
+  have hn : 50 + sophisticatedAsparagus ≠ 0 := by
+    linarith [sophisticatedAsparagus_spec.1.1]
+  simp [sophisticatedVegetables, sophisticatedSequentialPlan, futureVegetables,
+    Fin.prod_univ_succ, sophisticatedVegetableProduct]
+  field_simp
+  ring
+
+/-- Under stable logarithmic tastes, comparing products compares total utility. -/
+theorem stableVegetableUtility_product_order (x y : Fin 4 → ℝ)
+    (hy : ∀ i, 0 < y i) (hp : (∏ i, x i) ≤ ∏ i, y i) :
+    extendedLogUtility stableVegetableWeights x ≤
+      extendedLogUtility stableVegetableWeights y := by
+  classical
+  by_cases hx : ∀ i, 0 < x i
+  · have hlog := Real.log_le_log (Finset.prod_pos (fun i _ => hx i)) hp
+    rw [Real.log_prod (fun i _ => (hx i).ne'), Real.log_prod (fun i _ => (hy i).ne')]
+      at hlog
+    simpa [extendedLogUtility, hx, hy, logAllocationUtility, stableVegetableWeights]
+      using EReal.coe_le_coe hlog
+  · simp [extendedLogUtility, hx]
+
+/-- Problem 7.1(e): the exact cubic-root plan is globally optimal for the sophisticated self. -/
+theorem problem_7_1e {a b s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : 0 ≤ s)
+    (hbudget : a + b + s ≤ 100) :
+    extendedLogUtility stableVegetableWeights (sophisticatedSequentialPlan a b s) ≤
+      extendedLogUtility stableVegetableWeights sophisticatedVegetables := by
+  apply stableVegetableUtility_product_order _ _ sophisticatedVegetables_pos
+  rw [sophisticatedVegetables_product]
+  exact (sophisticatedSequentialPlan_product_bound ha hb hs hbudget).trans
+    (mul_le_mul_of_nonneg_left
+      (sophisticatedVegetableProduct_optimal ⟨ha, by linarith⟩) (by norm_num))
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Acquired tastes with stable preferences
+
+Kreps I, Problem 7.1(c), pp. 162–163. The stable acquired-taste objective differs
+from both naive and sophisticated changing tastes. Conditional allocation reduces
+the problem to a strictly concave one-variable objective.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Set
+
+/-- The reduced acquired-taste value, with its constant `2 log 25` omitted. -/
+noncomputable def acquiredTasteValue (a : ℝ) : ℝ :=
+  Real.log a + (75 + a) / 25 * Real.log (100 - a) +
+    (25 + a) / 25 * Real.log (25 + a) - (75 + a) / 25 * Real.log (75 + a)
+
+/-- The marginal value of initial asparagus after optimizing all remaining consumption. -/
+noncomputable def acquiredTasteMarginal (a : ℝ) : ℝ :=
+  1 / a + (Real.log (100 - a) + Real.log (25 + a) - Real.log (75 + a)) / 25 -
+    (75 + a) / (25 * (100 - a))
+
+/-- Derivative of the reduced objective on its entire interior domain. -/
+theorem acquiredTasteValue_hasDerivAt {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    HasDerivAt acquiredTasteValue (acquiredTasteMarginal a) a := by
+  have h0 := ha.1.ne'
+  have h100 : 100 - a ≠ 0 := by linarith [ha.2]
+  have h25 : 25 + a ≠ 0 := by linarith [ha.1]
+  have h75 : 75 + a ≠ 0 := by linarith [ha.1]
+  have hd := ((Real.hasDerivAt_log h0).add
+    ((((hasDerivAt_id a).const_add 75).div_const 25).mul
+      (((hasDerivAt_id a).const_sub 100).log h100))).add
+    ((((hasDerivAt_id a).const_add 25).div_const 25).mul
+      (((hasDerivAt_id a).const_add 25).log h25))
+  convert hd.sub ((((hasDerivAt_id a).const_add 75).div_const 25).mul
+    (((hasDerivAt_id a).const_add 75).log h75)) using 1
+  · rfl
+  · dsimp [acquiredTasteMarginal]
+    field_simp
+    ring
+
+/-- The second derivative is strictly negative even near either consumption boundary. -/
+theorem acquiredTasteMarginal_hasDerivAt {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    HasDerivAt acquiredTasteMarginal
+      (-(1 / a ^ 2) + 2 / ((25 + a) * (75 + a)) -
+        1 / (25 * (100 - a)) - 7 / (100 - a) ^ 2) a := by
+  have h0 := ha.1.ne'
+  have h100 : 100 - a ≠ 0 := by linarith [ha.2]
+  have h25 : 25 + a ≠ 0 := by linarith [ha.1]
+  have h75 : 75 + a ≠ 0 := by linarith [ha.1]
+  have hd := ((hasDerivAt_const a (1 : ℝ)).div (hasDerivAt_id a) h0).add
+    ((((((hasDerivAt_id a).const_sub 100).log h100).add
+      (((hasDerivAt_id a).const_add 25).log h25)).sub
+      (((hasDerivAt_id a).const_add 75).log h75)).div_const 25)
+  convert hd.sub (((hasDerivAt_id a).const_add 75).div
+    (((hasDerivAt_id a).const_sub 100).const_mul 25) (mul_ne_zero (by norm_num) h100))
+    using 1
+  · rfl
+  · dsimp
+    field_simp
+    ring
+
+/-- A useful reciprocal bound controls the sole positive term in the second derivative. -/
+theorem acquiredTaste_reciprocal_bound {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    2 / ((25 + a) * (75 + a)) < 1 / a ^ 2 := by
+  apply (div_lt_div_iff₀ (by nlinarith [ha.1] : 0 < (25 + a) * (75 + a))
+    (sq_pos_of_pos ha.1)).mpr
+  nlinarith [mul_pos ha.1 (sub_pos.mpr ha.2)]
+
+/-- Strictly decreasing marginal value gives a unique interior optimum. -/
+theorem acquiredTasteMarginal_strictAnti :
+    StrictAntiOn acquiredTasteMarginal (Ioo (0 : ℝ) 100) := by
+  refine strictAntiOn_of_hasDerivWithinAt_neg (convex_Ioo _ _)
+    (f' := fun a => -(1 / a ^ 2) + 2 / ((25 + a) * (75 + a)) -
+      1 / (25 * (100 - a)) - 7 / (100 - a) ^ 2) ?_ ?_ ?_
+  · intro a ha
+    exact (acquiredTasteMarginal_hasDerivAt ha).continuousAt.continuousWithinAt
+  · intro a ha
+    exact (acquiredTasteMarginal_hasDerivAt (interior_subset ha)).hasDerivWithinAt
+  · intro a ha
+    have ham := interior_subset ha
+    have h := acquiredTaste_reciprocal_bound ham
+    have h1 : 0 < 1 / (25 * (100 - a)) := by
+      have := ham.2
+      positivity
+    have h2 : 0 ≤ 7 / (100 - a) ^ 2 := by positivity
+    linarith
+
+/-- The logarithmic term can be written as the log of optimal future asparagus. -/
+theorem acquiredTasteMarginal_log_form {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    acquiredTasteMarginal a =
+      1 / a + Real.log ((25 + a) * (100 - a) / (75 + a)) / 25 -
+        (75 + a) / (25 * (100 - a)) := by
+  have h100 : 100 - a ≠ 0 := by linarith [ha.2]
+  have h25 : 25 + a ≠ 0 := by linarith [ha.1]
+  have h75 : 75 + a ≠ 0 := by linarith [ha.1]
+  rw [Real.log_div (mul_ne_zero h25 h100) h75, Real.log_mul h25 h100]
+  unfold acquiredTasteMarginal
+  ring
+
+/-- The marginal value is positive at 25; the proof uses a certified logarithm lower bound. -/
+theorem acquiredTasteMarginal_at_25 : 0 < acquiredTasteMarginal 25 := by
+  rw [acquiredTasteMarginal_log_form (by norm_num)]
+  have h := Real.one_sub_inv_le_log_of_pos (by norm_num : (0 : ℝ) < 75 / 2)
+  norm_num at h ⊢
+  linarith
+
+/-- The marginal value is negative at 90; the proof uses a certified logarithm upper bound. -/
+theorem acquiredTasteMarginal_at_90 : acquiredTasteMarginal 90 < 0 := by
+  rw [acquiredTasteMarginal_log_form (by norm_num)]
+  have h := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 230 / 33)
+  norm_num at h ⊢
+  linarith
+
+/-- An exact interior root exists, without assuming first-order conditions are solvable. -/
+theorem acquiredTaste_root_exists : ∃ a ∈ Icc (25 : ℝ) 90, acquiredTasteMarginal a = 0 := by
+  have hc : ContinuousOn acquiredTasteMarginal (Icc (25 : ℝ) 90) := by
+    intro a ha
+    exact (acquiredTasteMarginal_hasDerivAt
+      ⟨by linarith [ha.1], by linarith [ha.2]⟩).continuousAt.continuousWithinAt
+  exact intermediate_value_Icc' (by norm_num : (25 : ℝ) ≤ 90) hc
+    ⟨acquiredTasteMarginal_at_90.le, acquiredTasteMarginal_at_25.le⟩
+
+/-- Exact initial asparagus in the acquired-taste optimum. -/
+noncomputable def acquiredAsparagus : ℝ := Classical.choose acquiredTaste_root_exists
+
+/-- The optimal initial asparagus satisfies the root equation and certified bounds. -/
+theorem acquiredAsparagus_spec : acquiredAsparagus ∈ Icc (25 : ℝ) 90 ∧
+    acquiredTasteMarginal acquiredAsparagus = 0 :=
+  Classical.choose_spec acquiredTaste_root_exists
+
+/-- The reduced acquired-taste objective is globally maximized by the constructed root. -/
+theorem acquiredTasteValue_optimal {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 100) :
+    acquiredTasteValue x ≤ acquiredTasteValue acquiredAsparagus := by
+  obtain ⟨ha0, ha1⟩ := acquiredAsparagus_spec.1
+  have ha : acquiredAsparagus ∈ Ioo (0 : ℝ) 100 := ⟨by linarith, by linarith⟩
+  have hz := acquiredAsparagus_spec.2
+  have hanti := acquiredTasteMarginal_strictAnti.antitoneOn
+  rcases le_total x acquiredAsparagus with h | h
+  · have hsub : Icc x acquiredAsparagus ⊆ Ioo (0 : ℝ) 100 := by
+      intro a ha'
+      exact ⟨hx.1.trans_le ha'.1, ha'.2.trans_lt ha.2⟩
+    have hm : MonotoneOn acquiredTasteValue (Icc x acquiredAsparagus) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc _ _)
+        (f' := acquiredTasteMarginal) ?_ ?_ ?_
+      · intro a ha'
+        exact (acquiredTasteValue_hasDerivAt (hsub ha')).continuousAt.continuousWithinAt
+      · intro a ha'
+        exact (acquiredTasteValue_hasDerivAt (hsub (interior_subset ha'))).hasDerivWithinAt
+      · intro a ha'
+        have hi := interior_subset ha'
+        simpa [hz] using hanti (hsub hi) ha hi.2
+    exact hm ⟨le_rfl, h⟩ ⟨h, le_rfl⟩ h
+  · have hsub : Icc acquiredAsparagus x ⊆ Ioo (0 : ℝ) 100 := by
+      intro a ha'
+      exact ⟨ha.1.trans_le ha'.1, ha'.2.trans_lt hx.2⟩
+    have hm : AntitoneOn acquiredTasteValue (Icc acquiredAsparagus x) := by
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
+        (f' := acquiredTasteMarginal) ?_ ?_ ?_
+      · intro a ha'
+        exact (acquiredTasteValue_hasDerivAt (hsub ha')).continuousAt.continuousWithinAt
+      · intro a ha'
+        exact (acquiredTasteValue_hasDerivAt (hsub (interior_subset ha'))).hasDerivWithinAt
+      · intro a ha'
+        have hi := interior_subset ha'
+        simpa [hz] using hanti ha (hsub hi) hi.1
+    exact hm ⟨le_rfl, h⟩ ⟨h, le_rfl⟩ h
+
+/-- Conditional taste weights on future asparagus, current broccoli and future broccoli. -/
+noncomputable def acquiredTailWeights (a : ℝ) : Fin 3 → ℝ := ![1 + a / 25, 1, 1]
+
+/-- Optimal remaining purchases after fixing initial asparagus. -/
+noncomputable def acquiredTail (a : ℝ) : Fin 3 → ℝ :=
+  ![(25 + a) * (100 - a) / (75 + a),
+    25 * (100 - a) / (75 + a), 25 * (100 - a) / (75 + a)]
+
+/-- Conditional allocation is strictly positive on the whole economically relevant interior. -/
+theorem acquiredTail_pos {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    ∀ i, 0 < acquiredTail a i := by
+  have h0 := ha.1
+  have h100 : 0 < 100 - a := sub_pos.mpr ha.2
+  intro i
+  fin_cases i
+  · change 0 < (25 + a) * (100 - a) / (75 + a)
+    positivity
+  · change 0 < 25 * (100 - a) / (75 + a)
+    positivity
+  · change 0 < 25 * (100 - a) / (75 + a)
+    positivity
+
+/-- Conditional purchases exhaust the remaining wealth. -/
+theorem acquiredTail_budget {a : ℝ} (ha : 0 ≤ a) :
+    (∑ i, acquiredTail a i) = 100 - a := by
+  have hn : 75 + a ≠ 0 := by linarith
+  simp [acquiredTail, Fin.sum_univ_succ]
+  field_simp
+  ring
+
+/-- The conditional allocation is a global logarithmic optimum. -/
+theorem acquiredTail_optimal {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100)
+    (x : Fin 3 → ℝ) (hx : ∀ i, 0 < x i) (hbudget : (∑ i, x i) ≤ 100 - a) :
+    logAllocationUtility (acquiredTailWeights a) x ≤
+      logAllocationUtility (acquiredTailWeights a) (acquiredTail a) := by
+  have h0 := ha.1
+  have h100 : 0 < 100 - a := sub_pos.mpr ha.2
+  have hn : 75 + a ≠ 0 := by linarith
+  refine logAllocation_optimal _ _ ?_ (acquiredTail_pos ha)
+    (k := (75 + a) / (25 * (100 - a))) (by positivity) ?_ x hx ?_
+  · intro i
+    fin_cases i
+    · change 0 ≤ 1 + a / 25
+      positivity
+    · norm_num [acquiredTailWeights]
+    · norm_num [acquiredTailWeights]
+  · intro i
+    fin_cases i <;> simp [acquiredTailWeights, acquiredTail] <;> field_simp
+  · simpa [acquiredTail_budget ha.1.le] using hbudget
+
+/-- The full plan at a given initial asparagus quantity. -/
+noncomputable def acquiredPlan (a : ℝ) : Fin 4 → ℝ :=
+  ![a, acquiredTail a 0, acquiredTail a 1, acquiredTail a 2]
+
+/-- The acquired-taste utility weights of a full consumption vector. -/
+noncomputable def acquiredWeights (a : ℝ) : Fin 4 → ℝ := ![1, 1 + a / 25, 1, 1]
+
+/-- The acquired-taste utility extends to the boundary by negative infinity. -/
+noncomputable def acquiredVegetableUtility (x : Fin 4 → ℝ) : EReal :=
+  extendedLogUtility (acquiredWeights (x 0)) x
+
+/-- The reduced objective exactly equals optimized full-plan utility, up to its stated constant. -/
+theorem acquiredPlan_value {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 100) :
+    logAllocationUtility (acquiredWeights a) (acquiredPlan a) =
+      acquiredTasteValue a + 2 * Real.log 25 := by
+  have h100 : 100 - a ≠ 0 := by linarith [ha.2]
+  have h25 : 25 + a ≠ 0 := by linarith [ha.1]
+  have h75 : 75 + a ≠ 0 := by linarith [ha.1]
+  simp [logAllocationUtility, acquiredWeights, acquiredPlan, acquiredTail,
+    Fin.sum_univ_succ, Real.log_div (mul_ne_zero h25 h100) h75,
+    Real.log_div (mul_ne_zero (by norm_num : (25 : ℝ) ≠ 0) h100) h75,
+    Real.log_mul h25 h100, Real.log_mul (by norm_num : (25 : ℝ) ≠ 0) h100,
+    acquiredTasteValue]
+  ring
+
+/-- The exact acquired-taste optimum consumes the chosen root initially. -/
+noncomputable def acquiredVegetables : Fin 4 → ℝ := acquiredPlan acquiredAsparagus
+
+/-- The full acquired-taste optimum has no zero-consumption coordinates. -/
+theorem acquiredVegetables_pos : ∀ i, 0 < acquiredVegetables i := by
+  obtain ⟨ha0, ha1⟩ := acquiredAsparagus_spec.1
+  have ha : acquiredAsparagus ∈ Ioo (0 : ℝ) 100 := ⟨by linarith, by linarith⟩
+  have ht := acquiredTail_pos ha
+  intro i
+  fin_cases i
+  · exact ha.1
+  · exact ht 0
+  · exact ht 1
+  · exact ht 2
+
+/-- Commitment and sequential consumption use exactly the original budget. -/
+theorem acquiredVegetables_budget : (∑ i, acquiredVegetables i) = 100 := by
+  have ht := acquiredTail_budget (a := acquiredAsparagus)
+    (by linarith [acquiredAsparagus_spec.1.1])
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero] at ht
+  change acquiredTail acquiredAsparagus 0 +
+    (acquiredTail acquiredAsparagus 1 + acquiredTail acquiredAsparagus 2) =
+      100 - acquiredAsparagus at ht
+  simp [acquiredVegetables, acquiredPlan, Fin.sum_univ_succ]
+  linarith
+
+/-- Global commitment optimality for every feasible full consumption vector. -/
+theorem acquiredVegetables_optimal (x : Fin 4 → ℝ) (hbudget : (∑ i, x i) ≤ 100) :
+    acquiredVegetableUtility x ≤ acquiredVegetableUtility acquiredVegetables := by
+  classical
+  by_cases hx : ∀ i, 0 < x i
+  · have hsum : x 0 + (x 1 + (x 2 + x 3)) ≤ 100 := by
+      simpa [Fin.sum_univ_succ] using hbudget
+    have ha : x 0 ∈ Ioo (0 : ℝ) 100 :=
+      ⟨hx 0, by linarith [hx 1, hx 2, hx 3]⟩
+    have ht := acquiredTail_optimal ha (![x 1, x 2, x 3])
+      (by
+        intro i
+        fin_cases i
+        · exact hx 1
+        · exact hx 2
+        · exact hx 3)
+      (by simpa [Fin.sum_univ_succ] using (show x 1 + (x 2 + x 3) ≤ 100 - x 0 by
+        linarith))
+    have hc : logAllocationUtility (acquiredWeights (x 0)) x ≤
+        logAllocationUtility (acquiredWeights (x 0)) (acquiredPlan (x 0)) := by
+      simp [logAllocationUtility, acquiredTailWeights, Fin.sum_univ_succ] at ht
+      simp [logAllocationUtility, acquiredWeights, acquiredPlan, Fin.sum_univ_succ]
+      linarith
+    have har : acquiredAsparagus ∈ Ioo (0 : ℝ) 100 :=
+      ⟨by linarith [acquiredAsparagus_spec.1.1], by linarith [acquiredAsparagus_spec.1.2]⟩
+    have hv : logAllocationUtility (acquiredWeights (x 0)) (acquiredPlan (x 0)) ≤
+        logAllocationUtility (acquiredWeights acquiredAsparagus)
+          (acquiredPlan acquiredAsparagus) := by
+      rw [acquiredPlan_value ha, acquiredPlan_value har]
+      linarith [acquiredTasteValue_optimal ha]
+    have hpos : ∀ i, 0 < acquiredPlan acquiredAsparagus i := acquiredVegetables_pos
+    change extendedLogUtility (acquiredWeights (x 0)) x ≤
+      extendedLogUtility (acquiredWeights acquiredAsparagus) (acquiredPlan acquiredAsparagus)
+    simpa [extendedLogUtility, hx, hpos] using EReal.coe_le_coe (hc.trans hv)
+  · simp [acquiredVegetableUtility, extendedLogUtility, hx]
+
+/-- The commitment optimum prescribes exactly the later self's optimum from its savings. -/
+theorem acquiredVegetables_sequential :
+    futureVegetables (acquiredVegetables 0)
+      (acquiredVegetables 1 + acquiredVegetables 3) =
+        ![acquiredVegetables 1, acquiredVegetables 3] := by
+  have h50 : 50 + acquiredAsparagus ≠ 0 := by
+    linarith [acquiredAsparagus_spec.1.1]
+  have h75 : 75 + acquiredAsparagus ≠ 0 := by
+    linarith [acquiredAsparagus_spec.1.1]
+  funext i
+  fin_cases i <;>
+    simp [futureVegetables, acquiredVegetables, acquiredPlan, acquiredTail] <;> field_simp
+  all_goals ring
+
+/-- Problem 7.1(c): stable acquired tastes yield a globally optimal, dynamically consistent plan. -/
+theorem problem_7_1c :
+    (∀ x : Fin 4 → ℝ, (∑ i, x i) ≤ 100 →
+      acquiredVegetableUtility x ≤ acquiredVegetableUtility acquiredVegetables) ∧
+    (∑ i, acquiredVegetables i) = 100 ∧
+    futureVegetables (acquiredVegetables 0)
+      (acquiredVegetables 1 + acquiredVegetables 3) =
+        ![acquiredVegetables 1, acquiredVegetables 3] :=
+  ⟨acquiredVegetables_optimal, acquiredVegetables_budget, acquiredVegetables_sequential⟩
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Allocating consumption with square-root utility
+
+Kreps I, Problem 7.2, pp. 163–164. A direct sum-of-squares argument proves global
+optimality, including boundary allocations, for the weighted square-root problems
+that occur in commitment and later-self optimization.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped BigOperators
+
+variable {I : Type*} [Fintype I]
+
+/-- Weighted square-root utility of an intertemporal consumption vector. -/
+noncomputable def sqrtAllocationUtility (w x : I → ℝ) : ℝ := ∑ i, w i * Real.sqrt (x i)
+
+/-- The candidate allocation makes consumption proportional to squared utility weights. -/
+def sqrtAllocation (w : I → ℝ) (k : ℝ) : I → ℝ := fun i => (k * w i) ^ 2
+
+omit [Fintype I] in
+/-- The candidate is feasible on the nonnegative orthant. -/
+theorem sqrtAllocation_nonneg (w : I → ℝ) (k : ℝ) (i : I) :
+    0 ≤ sqrtAllocation w k i := sq_nonneg _
+
+omit [Fintype I] in
+/-- The square-root identity at the candidate. -/
+theorem sqrtAllocation_sqrt (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) {k : ℝ} (hk : 0 ≤ k)
+    (i : I) : Real.sqrt (sqrtAllocation w k i) = k * w i := by
+  rw [sqrtAllocation, Real.sqrt_sq (mul_nonneg hk (hw i))]
+
+/-- Total expenditure at the candidate allocation. -/
+theorem sqrtAllocation_budget (w : I → ℝ) (k : ℝ) :
+    (∑ i, sqrtAllocation w k i) = k ^ 2 * ∑ i, (w i) ^ 2 := by
+  simp [sqrtAllocation, mul_pow, Finset.mul_sum]
+
+/-- Utility at the candidate is the scale times the sum of squared weights. -/
+theorem sqrtAllocation_utility (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) {k : ℝ} (hk : 0 ≤ k) :
+    sqrtAllocationUtility w (sqrtAllocation w k) = k * ∑ i, (w i) ^ 2 := by
+  simp only [sqrtAllocationUtility, sqrtAllocation_sqrt w hw hk, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- A global bound follows from a sum of nonnegative squared deviations. -/
+theorem sqrtAllocation_support (w x : I → ℝ) (hx : ∀ i, 0 ≤ x i) (k : ℝ) :
+    2 * k * sqrtAllocationUtility w x ≤ (∑ i, x i) + k ^ 2 * ∑ i, (w i) ^ 2 := by
+  have hsum : (∑ i, 2 * k * (w i * Real.sqrt (x i))) ≤
+      ∑ i, (x i + k ^ 2 * (w i) ^ 2) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    have hs := sq_nonneg (Real.sqrt (x i) - k * w i)
+    have hr := Real.sq_sqrt (hx i)
+    nlinarith
+  simpa [sqrtAllocationUtility, Finset.sum_add_distrib, Finset.mul_sum] using hsum
+
+/-- Global optimality among every nonnegative allocation within the budget. -/
+theorem sqrtAllocation_optimal (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) {k : ℝ} (hk : 0 < k)
+    (x : I → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hbudget : (∑ i, x i) ≤ ∑ i, sqrtAllocation w k i) :
+    sqrtAllocationUtility w x ≤ sqrtAllocationUtility w (sqrtAllocation w k) := by
+  have hs := sqrtAllocation_support w x hx k
+  rw [sqrtAllocation_budget] at hbudget
+  rw [sqrtAllocation_utility w hw hk.le]
+  nlinarith
+
+/-- Strict optimality when the alternative differs from the candidate in any coordinate. -/
+theorem sqrtAllocation_strict_optimal (w : I → ℝ) (hw : ∀ i, 0 ≤ w i)
+    {k : ℝ} (hk : 0 < k) (x : I → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hbudget : (∑ i, x i) ≤ ∑ i, sqrtAllocation w k i) (hne : x ≠ sqrtAllocation w k) :
+    sqrtAllocationUtility w x < sqrtAllocationUtility w (sqrtAllocation w k) := by
+  classical
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hne
+  have hroot : Real.sqrt (x j) - k * w j ≠ 0 := by
+    intro he
+    have he' : Real.sqrt (x j) = k * w j := sub_eq_zero.mp he
+    have hr := Real.sq_sqrt (hx j)
+    rw [he'] at hr
+    exact hj hr.symm
+  have hsum : (∑ i, 2 * k * (w i * Real.sqrt (x i))) <
+      ∑ i, (x i + k ^ 2 * (w i) ^ 2) := by
+    apply Finset.sum_lt_sum
+    · intro i hi
+      have hs := sq_nonneg (Real.sqrt (x i) - k * w i)
+      have hr := Real.sq_sqrt (hx i)
+      nlinarith
+    · refine ⟨j, Finset.mem_univ _, ?_⟩
+      have hs := sq_pos_of_ne_zero hroot
+      have hr := Real.sq_sqrt (hx j)
+      nlinarith
+  have hs : 2 * k * sqrtAllocationUtility w x <
+      (∑ i, x i) + k ^ 2 * ∑ i, (w i) ^ 2 := by
+    simpa [sqrtAllocationUtility, Finset.sum_add_distrib, Finset.mul_sum] using hsum
+  rw [sqrtAllocation_budget] at hbudget
+  rw [sqrtAllocation_utility w hw hk.le]
+  nlinarith
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Hyperbolic discounting with square-root utility
+
+Kreps I, Problem 7.2, pp. 163–164. The commitment weights are exactly 1, 0.5 and
+0.4. At date one, the relative weights become 1 and 0.5. Global optimization of
+both problems is obtained from the square-root allocation theorem.
+-/
+
+namespace Kreps.DynamicChoice
+
+/-- Time-zero discount weights in the printed example. -/
+noncomputable def initialDiscountWeights : Fin 3 → ℝ := ![1, 1 / 2, 2 / 5]
+
+/-- The exact commitment consumption plan. -/
+noncomputable def commitmentConsumption : Fin 3 → ℝ := ![10000 / 141, 2500 / 141, 1600 / 141]
+
+/-- The square-root scale associated with commitment. -/
+noncomputable def commitmentScale : ℝ := 100 / Real.sqrt 141
+
+/-- The commitment scale is strictly positive. -/
+theorem commitmentScale_pos : 0 < commitmentScale := by
+  unfold commitmentScale
+  positivity
+
+/-- The closed-form plan is the square-root optimizer for the printed weights. -/
+theorem commitmentConsumption_eq_allocation :
+    commitmentConsumption = sqrtAllocation initialDiscountWeights commitmentScale := by
+  funext i
+  have hr : (Real.sqrt 141) ^ 2 = 141 := Real.sq_sqrt (by norm_num)
+  have hn : Real.sqrt 141 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  fin_cases i <;> norm_num [commitmentConsumption, sqrtAllocation, initialDiscountWeights,
+    commitmentScale] <;> field_simp <;> nlinarith
+
+/-- The exact commitment plan exhausts the 100-dollar budget. -/
+theorem commitmentConsumption_budget : (∑ i, commitmentConsumption i) = 100 := by
+  norm_num [commitmentConsumption, Fin.sum_univ_succ]
+
+/-- **Problem 7.2(a)**. The commitment plan is the unique global optimizer. -/
+theorem problem_7_2a (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i) (hb : (∑ i, x i) ≤ 100) :
+    sqrtAllocationUtility initialDiscountWeights x ≤
+      sqrtAllocationUtility initialDiscountWeights commitmentConsumption ∧
+      (x ≠ commitmentConsumption → sqrtAllocationUtility initialDiscountWeights x <
+        sqrtAllocationUtility initialDiscountWeights commitmentConsumption) := by
+  have hw : ∀ i, 0 ≤ initialDiscountWeights i := by
+    intro i
+    fin_cases i <;> norm_num [initialDiscountWeights]
+  have hb' : (∑ i, x i) ≤ ∑ i, sqrtAllocation initialDiscountWeights commitmentScale i := by
+    rw [← commitmentConsumption_eq_allocation, commitmentConsumption_budget]
+    exact hb
+  rw [commitmentConsumption_eq_allocation]
+  exact ⟨sqrtAllocation_optimal _ hw commitmentScale_pos _ hx hb',
+    fun h => sqrtAllocation_strict_optimal _ hw commitmentScale_pos _ hx hb' h⟩
+
+/-- The date-one utility weights after the change in intertemporal tastes. -/
+noncomputable def laterDiscountWeights : Fin 2 → ℝ := ![1, 1 / 2]
+
+/-- Optimal date-one division of savings between dates one and two. -/
+noncomputable def laterConsumption (s : ℝ) : Fin 2 → ℝ := ![4 * s / 5, s / 5]
+
+/-- The future self spends all remaining wealth. -/
+theorem laterConsumption_budget (s : ℝ) : (∑ i, laterConsumption s i) = s := by
+  simp [laterConsumption, Fin.sum_univ_succ]
+  ring
+
+/-- The future self's exact solution at every strictly positive savings level. -/
+theorem laterConsumption_optimal {s : ℝ} (hs : 0 < s) (x : Fin 2 → ℝ)
+    (hx : ∀ i, 0 ≤ x i) (hb : (∑ i, x i) ≤ s) :
+    sqrtAllocationUtility laterDiscountWeights x ≤
+      sqrtAllocationUtility laterDiscountWeights (laterConsumption s) ∧
+      (x ≠ laterConsumption s → sqrtAllocationUtility laterDiscountWeights x <
+        sqrtAllocationUtility laterDiscountWeights (laterConsumption s)) := by
+  let k := 2 * Real.sqrt (s / 5)
+  have hk : 0 < k := by dsimp [k]; positivity
+  have hw : ∀ i, 0 ≤ laterDiscountWeights i := by
+    intro i
+    fin_cases i <;> norm_num [laterDiscountWeights]
+  have he : laterConsumption s = sqrtAllocation laterDiscountWeights k := by
+    funext i
+    have hr := Real.sq_sqrt (show 0 ≤ s / 5 by positivity)
+    fin_cases i
+    · change 4 * s / 5 = (2 * Real.sqrt (s / 5) * 1) ^ 2
+      nlinarith
+    · change s / 5 = (2 * Real.sqrt (s / 5) * (1 / 2)) ^ 2
+      nlinarith
+  have hb' : (∑ i, x i) ≤ ∑ i, sqrtAllocation laterDiscountWeights k i := by
+    rw [← he, laterConsumption_budget]
+    exact hb
+  rw [he]
+  exact ⟨sqrtAllocation_optimal _ hw hk _ hx hb',
+    fun h => sqrtAllocation_strict_optimal _ hw hk _ hx hb' h⟩
+
+/-- The exact realized plan when the decision maker naively anticipates her initial tastes. -/
+noncomputable def naiveConsumption : Fin 3 → ℝ := ![10000 / 141, 3280 / 141, 820 / 141]
+
+/-- **Problem 7.2(b)**. The initial choice follows commitment, and later savings are reallocated. -/
+theorem problem_7_2b :
+    naiveConsumption 0 = commitmentConsumption 0 ∧
+      (fun i : Fin 2 => naiveConsumption i.succ) =
+        laterConsumption (100 - commitmentConsumption 0) ∧
+      (∑ i, naiveConsumption i) = 100 ∧ naiveConsumption ≠ commitmentConsumption := by
+  refine ⟨by norm_num [naiveConsumption, commitmentConsumption], ?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> norm_num [naiveConsumption, commitmentConsumption, laterConsumption]
+  · norm_num [naiveConsumption, Fin.sum_univ_succ]
+  · intro h
+    have he := congrFun h 1
+    norm_num [naiveConsumption, commitmentConsumption] at he
+
+/-- The effective time-zero weight on savings when later behavior is anticipated. -/
+noncomputable def sophisticatedSavingsWeight : ℝ := 7 / (5 * Real.sqrt 5)
+
+/-- Anticipating the later self yields a two-good square-root problem. -/
+noncomputable def sophisticatedWeights : Fin 2 → ℝ := ![1, sophisticatedSavingsWeight]
+
+/-- Time-zero consumption and savings under sophisticated behavior. -/
+noncomputable def sophisticatedInitialPlan : Fin 2 → ℝ := ![6250 / 87, 2450 / 87]
+
+/-- The resulting exact three-date consumption plan. -/
+noncomputable def sophisticatedConsumption : Fin 3 → ℝ := ![6250 / 87, 1960 / 87, 490 / 87]
+
+/-- The squared effective weight is exactly 49/125. -/
+theorem sophisticatedSavingsWeight_sq : sophisticatedSavingsWeight ^ 2 = 49 / 125 := by
+  have hr : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hn : Real.sqrt 5 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  unfold sophisticatedSavingsWeight
+  field_simp
+  nlinarith
+
+/-- The reduced plan is exactly the square-root allocation for the effective weights. -/
+theorem sophisticatedInitialPlan_eq_allocation :
+    sophisticatedInitialPlan = sqrtAllocation sophisticatedWeights (Real.sqrt (6250 / 87)) := by
+  funext i
+  have hr : (Real.sqrt (6250 / 87)) ^ 2 = 6250 / 87 := Real.sq_sqrt (by norm_num)
+  fin_cases i
+  · change 6250 / 87 = (Real.sqrt (6250 / 87) * 1) ^ 2
+    simpa using hr.symm
+  · change 2450 / 87 = (Real.sqrt (6250 / 87) * sophisticatedSavingsWeight) ^ 2
+    rw [mul_pow, hr, sophisticatedSavingsWeight_sq]
+    norm_num
+
+/-- The reduced plan uses exactly the initial 100 dollars. -/
+theorem sophisticatedInitialPlan_budget : (∑ i, sophisticatedInitialPlan i) = 100 := by
+  norm_num [sophisticatedInitialPlan, Fin.sum_univ_succ]
+
+/-- Substituting the later self's optimal allocation gives the reduced time-zero objective. -/
+theorem sophisticated_utility_reduction (c s : ℝ) :
+    sqrtAllocationUtility initialDiscountWeights ![c, 4 * s / 5, s / 5] =
+      sqrtAllocationUtility sophisticatedWeights ![c, s] := by
+  have hn : Real.sqrt 5 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  norm_num [sqrtAllocationUtility, initialDiscountWeights, sophisticatedWeights,
+    sophisticatedSavingsWeight, Fin.sum_univ_succ, Real.sqrt_div, Real.sqrt_mul (by norm_num :
+      (0 : ℝ) ≤ 4)]
+  field_simp
+  ring
+
+/-- The sophisticated date-zero plan is the unique optimizer of the anticipated objective. -/
+theorem sophisticatedInitialPlan_optimal (x : Fin 2 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hb : (∑ i, x i) ≤ 100) :
+    sqrtAllocationUtility sophisticatedWeights x ≤
+      sqrtAllocationUtility sophisticatedWeights sophisticatedInitialPlan ∧
+      (x ≠ sophisticatedInitialPlan → sqrtAllocationUtility sophisticatedWeights x <
+        sqrtAllocationUtility sophisticatedWeights sophisticatedInitialPlan) := by
+  have hw : ∀ i, 0 ≤ sophisticatedWeights i := by
+    intro i
+    fin_cases i
+    · norm_num [sophisticatedWeights]
+    · dsimp [sophisticatedWeights, sophisticatedSavingsWeight]
+      positivity
+  have hk : 0 < Real.sqrt (6250 / 87) := Real.sqrt_pos.mpr (by norm_num)
+  have hb' : (∑ i, x i) ≤
+      ∑ i, sqrtAllocation sophisticatedWeights (Real.sqrt (6250 / 87)) i := by
+    rw [← sophisticatedInitialPlan_eq_allocation, sophisticatedInitialPlan_budget]
+    exact hb
+  rw [sophisticatedInitialPlan_eq_allocation]
+  exact ⟨sqrtAllocation_optimal _ hw hk _ hx hb',
+    fun h => sqrtAllocation_strict_optimal _ hw hk _ hx hb' h⟩
+
+/-- The eventual consumption plan follows the optimal later allocation of anticipated savings. -/
+theorem sophisticated_plan_consistency :
+    sophisticatedConsumption 0 = sophisticatedInitialPlan 0 ∧
+      (fun i : Fin 2 => sophisticatedConsumption i.succ) =
+        laterConsumption (sophisticatedInitialPlan 1) ∧
+      (∑ i, sophisticatedConsumption i) = 100 := by
+  refine ⟨by norm_num [sophisticatedConsumption, sophisticatedInitialPlan], ?_, ?_⟩
+  · funext i
+    fin_cases i <;> norm_num [sophisticatedConsumption, sophisticatedInitialPlan, laterConsumption]
+  · norm_num [sophisticatedConsumption, Fin.sum_univ_succ]
+
+/-- **Problem 7.2(c)**. Anticipating changing tastes gives the optimal sophisticated plan. -/
+theorem problem_7_2c (c s : ℝ) (hc : 0 ≤ c) (hs : 0 ≤ s) (hb : c + s ≤ 100) :
+    sqrtAllocationUtility initialDiscountWeights ![c, 4 * s / 5, s / 5] ≤
+      sqrtAllocationUtility initialDiscountWeights sophisticatedConsumption := by
+  have hx : ∀ i, 0 ≤ (![c, s] : Fin 2 → ℝ) i := by
+    intro i
+    fin_cases i <;> assumption
+  have hbudget : (∑ i, (![c, s] : Fin 2 → ℝ) i) ≤ 100 := by
+    simpa [Fin.sum_univ_succ] using hb
+  have h := (sophisticatedInitialPlan_optimal ![c, s] hx hbudget).1
+  rw [sophisticated_utility_reduction c s]
+  have he : sophisticatedConsumption =
+      ![6250 / 87, 4 * (2450 / 87) / 5, (2450 / 87) / 5] := by
+    funext i
+    fin_cases i <;> norm_num [sophisticatedConsumption]
+  rw [he, sophisticated_utility_reduction]
+  exact h
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Discrete expectations and contingent optimization
+
+Kreps I, Appendix 6, pp. 491–495. The expectation of a nonnegative extended-valued
+continuation is a weighted infinite sum. Pointwise selection of continuations commutes
+with the supremum and this expectation. No boundedness, finite state space, finite
+action space, attainment or discount factor is imposed.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped ENNReal
+
+variable {H I : Type*}
+
+/-- Expectation with discrete masses, including infinite nonnegative expectations. -/
+noncomputable def discreteExpectation (p : H → ℝ≥0∞) (f : H → ℝ≥0∞) : ℝ≥0∞ :=
+  ∑' h, p h * f h
+
+/-- Discrete expectation preserves pointwise inequalities. -/
+theorem discreteExpectation_mono (p : H → ℝ≥0∞) {f g : H → ℝ≥0∞} (h : f ≤ g) :
+    discreteExpectation p f ≤ discreteExpectation p g :=
+  ENNReal.tsum_le_tsum fun i => mul_le_mul' le_rfl (h i)
+
+/-- A probability mass function assigns expectation one to the constant one. -/
+theorem discreteExpectation_one (p : H → ℝ≥0∞) (hp : ∑' h, p h = 1) :
+    discreteExpectation p (fun _ => 1) = 1 := by
+  simpa [discreteExpectation] using hp
+
+/-- A deterministic transition evaluates the continuation at its unique successor. -/
+theorem discreteExpectation_point [DecidableEq H] (h : H) (f : H → ℝ≥0∞) :
+    discreteExpectation (fun k => if k = h then 1 else 0) f = f h := by
+  classical
+  simp [discreteExpectation, ite_mul]
+
+/-- Directed suprema commute with nonnegative infinite sums. -/
+theorem tsum_iSup_directed (f : H → I → ℝ≥0∞)
+    (hf : ∀ i j, ∃ k, ∀ h, f h i ≤ f h k ∧ f h j ≤ f h k) :
+    (∑' h, ⨆ i, f h i) = ⨆ i, ∑' h, f h i := by
+  simp_rw [ENNReal.tsum_eq_iSup_sum, ENNReal.finsetSum_iSup hf]
+  exact iSup_comm
+
+/-- Contingent selection allows a different continuation at each realized next history. -/
+theorem contingent_expectation_sup [Nonempty I] (p : H → ℝ≥0∞)
+    (f : I → H → ℝ≥0∞) :
+    discreteExpectation p (fun h => ⨆ i, f i h) =
+      ⨆ c : H → I, discreteExpectation p (fun h => f (c h) h) := by
+  classical
+  have hpoint : ∀ h, (⨆ c : H → I, f (c h) h) = ⨆ i, f i h := by
+    intro h
+    apply le_antisymm
+    · exact iSup_le fun c => le_iSup (fun i => f i h) (c h)
+    · exact iSup_le fun i => le_iSup_of_le (fun _ => i) le_rfl
+  have hdir : ∀ c d : H → I, ∃ e : H → I, ∀ h,
+      p h * f (c h) h ≤ p h * f (e h) h ∧ p h * f (d h) h ≤ p h * f (e h) h := by
+    intro c d
+    refine ⟨fun h => if f (c h) h ≤ f (d h) h then d h else c h, ?_⟩
+    intro h
+    dsimp
+    split_ifs with hc
+    · exact ⟨mul_le_mul' le_rfl hc, le_rfl⟩
+    · exact ⟨le_rfl, mul_le_mul' le_rfl (le_of_not_ge hc)⟩
+  unfold discreteExpectation
+  rw [← tsum_iSup_directed _ hdir]
+  congr 1
+  funext h
+  rw [← ENNReal.mul_iSup, hpoint]
+
+/-- Increasing sequences commute with discrete nonnegative expectation. -/
+theorem discreteExpectation_iSup (p : H → ℝ≥0∞) (f : ℕ → H → ℝ≥0∞)
+    (hf : Monotone f) :
+    discreteExpectation p (fun h => ⨆ n, f n h) =
+      ⨆ n, discreteExpectation p (f n) := by
+  unfold discreteExpectation
+  simp_rw [ENNReal.mul_iSup]
+  apply tsum_iSup_directed
+  intro i j
+  refine ⟨max i j, fun h => ?_⟩
+  exact ⟨mul_le_mul' le_rfl (hf (le_max_left _ _) h),
+    mul_le_mul' le_rfl (hf (le_max_right _ _) h)⟩
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The principle of optimality for contingent strategies
+
+Kreps I, Appendix 6, pp. 491–497. The interface below isolates the conditional
+expectation recursion and contingent pasting needed in the book's proof of Bellman's
+equation. Histories and strategy spaces can be infinite. Values may be positive infinity.
+The Bellman equation is derived from these primitive consistency and pasting laws.
+
+This module covers discrete transition laws and nonnegative extended utility. Constructing
+these laws from path measures, and the negative-utility case, are separate obligations.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped ENNReal
+
+variable {H P : Type*}
+
+/-- Strategy values, next-history probabilities, the tower law and contingent strategy pasting. -/
+structure DiscreteDecisionProblem (H P : Type*) where
+  value : P → ℕ → H → ℝ≥0∞
+  transition : P → ℕ → H → H → ℝ≥0∞
+  probability : ∀ σ t h, ∑' k, transition σ t h k = 1
+  tower : ∀ σ t h, value σ t h =
+    discreteExpectation (transition σ t h) (value σ (t + 1))
+  paste : ∀ π t h (continuation : H → P), ∃ σ,
+    value σ t h = discreteExpectation (transition π t h)
+      (fun k => value (continuation k) (t + 1) k)
+
+/-- The supremum over all feasible strategies, whether or not it is attained. -/
+noncomputable def optimalValue (D : DiscreteDecisionProblem H P) (t : ℕ) (h : H) : ℝ≥0∞ :=
+  ⨆ σ, D.value σ t h
+
+/-- One round of conditional expectation using a specified strategy's action. -/
+noncomputable def oneStep (D : DiscreteDecisionProblem H P) (σ : P) (t : ℕ)
+    (f : H → ℝ≥0∞) (h : H) : ℝ≥0∞ := discreteExpectation (D.transition σ t h) f
+
+/-- Every strategy's value is bounded by the supremum over strategies. -/
+theorem value_le_optimal (D : DiscreteDecisionProblem H P) (σ : P) (t : ℕ) (h : H) :
+    D.value σ t h ≤ optimalValue D t h := le_iSup (fun π => D.value π t h) σ
+
+/-- **Proposition A6.1**, nonnegative discrete form, allowing unattained suprema. -/
+theorem bellman_nonnegative [Nonempty P] (D : DiscreteDecisionProblem H P) (t : ℕ) (h : H) :
+    optimalValue D t h = ⨆ σ, oneStep D σ t (optimalValue D (t + 1)) h := by
+  apply le_antisymm
+  · apply iSup_le
+    intro σ
+    rw [D.tower σ t h]
+    exact le_iSup_of_le σ (discreteExpectation_mono _ fun k => value_le_optimal D σ _ k)
+  · apply iSup_le
+    intro π
+    unfold oneStep optimalValue
+    rw [contingent_expectation_sup]
+    apply iSup_le
+    intro c
+    obtain ⟨σ, hσ⟩ := D.paste π t h c
+    rw [← hσ]
+    exact le_iSup (fun π => D.value π t h) σ
+
+/-- A strategy is optimal from every history and every date. -/
+def EverywhereOptimal (D : DiscreteDecisionProblem H P) (σ : P) : Prop :=
+  ∀ t h, D.value σ t h = optimalValue D t h
+
+/-- **Definition A6.2**. A conserving strategy preserves the optimal continuation value. -/
+def Conserving (D : DiscreteDecisionProblem H P) (σ : P) : Prop :=
+  ∀ t h, optimalValue D t h = oneStep D σ t (optimalValue D (t + 1)) h
+
+/-- **Definition A6.3**. The strategy's own value solves the Bellman maximization. -/
+def Unimprovable (D : DiscreteDecisionProblem H P) (σ : P) : Prop :=
+  ∀ t h, D.value σ t h = ⨆ π, oneStep D π t (D.value σ (t + 1)) h
+
+/-- **Proposition A6.4**. Everywhere-optimal strategies are conserving and unimprovable. -/
+theorem optimal_conserving_unimprovable [Nonempty P] (D : DiscreteDecisionProblem H P)
+    {σ : P} (hσ : EverywhereOptimal D σ) : Conserving D σ ∧ Unimprovable D σ := by
+  have he : ∀ t, D.value σ t = optimalValue D t := fun t => funext (hσ t)
+  constructor
+  · intro t h
+    rw [← hσ t h, D.tower, he]
+    rfl
+  · intro t h
+    rw [he, he, bellman_nonnegative]
+
+/-- Unimprovability is precisely the absence of a profitable one-period deviation. -/
+theorem unimprovable_iff_oneStep (D : DiscreteDecisionProblem H P) (σ : P) :
+    Unimprovable D σ ↔ ∀ π t h, oneStep D π t (D.value σ (t + 1)) h ≤ D.value σ t h := by
+  constructor
+  · intro h π t hst
+    rw [h t hst]
+    exact le_iSup (fun τ => oneStep D τ t (D.value σ (t + 1)) hst) π
+  · intro h t hst
+    apply le_antisymm
+    · rw [D.tower σ t hst]
+      exact le_iSup (fun τ => oneStep D τ t (D.value σ (t + 1)) hst) σ
+    · exact iSup_le fun π => h π t hst
+
+/-- Iterating the transition law for a finite number of rounds. -/
+noncomputable def transitionIterate (D : DiscreteDecisionProblem H P) (σ : P) :
+    ℕ → ℕ → (H → ℝ≥0∞) → H → ℝ≥0∞
+  | 0, _, f => f
+  | n + 1, t, f => oneStep D σ t (transitionIterate D σ n (t + 1) f)
+
+/-- Finite transition iteration preserves inequalities. -/
+theorem transitionIterate_mono (D : DiscreteDecisionProblem H P) (σ : P) (n t : ℕ)
+    {f g : H → ℝ≥0∞} (h : f ≤ g) :
+    transitionIterate D σ n t f ≤ transitionIterate D σ n t g := by
+  induction n generalizing t with
+  | zero => exact h
+  | succ n ih => exact fun _ => discreteExpectation_mono _ (ih _)
+
+/-- The tower law iterates for any finite horizon. -/
+theorem value_transitionIterate (D : DiscreteDecisionProblem H P) (σ : P) (n t : ℕ) :
+    D.value σ t = transitionIterate D σ n t (D.value σ (t + n)) := by
+  induction n generalizing t with
+  | zero => rfl
+  | succ n ih =>
+      funext h
+      rw [D.tower σ t h, ih (t + 1)]
+      simp [transitionIterate, oneStep, Nat.add_comm, Nat.add_left_comm]
+
+/-- Equation A6.3. Conserving preserves optimal value through every finite number of rounds. -/
+theorem conserving_transitionIterate (D : DiscreteDecisionProblem H P) {σ : P}
+    (hσ : Conserving D σ) (n t : ℕ) :
+    optimalValue D t = transitionIterate D σ n t (optimalValue D (t + n)) := by
+  induction n generalizing t with
+  | zero => rfl
+  | succ n ih =>
+      funext h
+      rw [hσ t h, ih (t + 1)]
+      simp [transitionIterate, Nat.add_comm, Nat.add_left_comm]
+
+/-- Equation A6.4. No finite block of deviations improves an unimprovable strategy. -/
+theorem unimprovable_transitionIterate (D : DiscreteDecisionProblem H P) {σ : P}
+    (hσ : Unimprovable D σ) (π : P) (n t : ℕ) :
+    transitionIterate D π n t (D.value σ (t + n)) ≤ D.value σ t := by
+  induction n generalizing t with
+  | zero => exact le_rfl
+  | succ n ih =>
+      intro h
+      have hnext : transitionIterate D π n (t + 1) (D.value σ (t + (n + 1))) ≤
+          D.value σ (t + 1) := by
+        simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using ih (t + 1)
+      exact (discreteExpectation_mono _ hnext).trans
+        ((unimprovable_iff_oneStep D σ).mp hσ π t h)
+
+/-- **Proposition A6.5**, conserving direction with a common terminal payoff. -/
+theorem conserving_optimal_finite (D : DiscreteDecisionProblem H P) {σ : P}
+    (hσ : Conserving D σ) (T : ℕ) (terminal : H → ℝ≥0∞)
+    (hT : ∀ π, D.value π T = terminal) {t : ℕ} (ht : t ≤ T) :
+    D.value σ t = optimalValue D t := by
+  let : Nonempty P := ⟨σ⟩
+  have hopt : optimalValue D T = terminal := by
+    funext h
+    simp [optimalValue, hT]
+  rw [value_transitionIterate D σ (T - t) t,
+    conserving_transitionIterate D hσ (T - t) t, Nat.add_sub_of_le ht, hT, hopt]
+
+/-- **Proposition A6.5**, unimprovable direction with a common terminal payoff. -/
+theorem unimprovable_optimal_finite (D : DiscreteDecisionProblem H P) {σ : P}
+    (hσ : Unimprovable D σ) (T : ℕ) (terminal : H → ℝ≥0∞)
+    (hT : ∀ π, D.value π T = terminal) {t : ℕ} (ht : t ≤ T) :
+    D.value σ t = optimalValue D t := by
+  funext h
+  apply le_antisymm (value_le_optimal D σ t h)
+  apply iSup_le
+  intro π
+  have he := unimprovable_transitionIterate D hσ π (T - t) t h
+  rw [Nat.add_sub_of_le ht, hT σ] at he
+  have hp := congrFun (value_transitionIterate D π (T - t) t) h
+  rw [Nat.add_sub_of_le ht, hT π] at hp
+  exact hp.trans_le he
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A concrete instance of the contingent-strategy interface
+
+A decision maker chooses an outcome at time zero and then remains in the terminal
+history. This verifies the probability, tower and pasting requirements directly.
+It also connects the abstract Bellman supremum to ordinary maximization over outcomes.
+-/
+
+namespace Kreps.DynamicChoice
+
+open scoped ENNReal
+
+variable {H : Type*}
+
+/-- Choose an outcome at date zero, then receive its fixed terminal utility forever. -/
+noncomputable def onePeriodProblem (u : H → ℝ≥0∞) : DiscreteDecisionProblem H (H → H) := by
+  classical
+  exact {
+    value := fun σ t h => if t = 0 then u (σ h) else u h
+    transition := fun σ t h k => if k = (if t = 0 then σ h else h) then 1 else 0
+    probability := by
+      intro σ t h
+      simp
+    tower := by
+      intro σ t h
+      rw [discreteExpectation_point]
+      simp only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false]
+      split_ifs <;> rfl
+    paste := by
+      intro π t h c
+      refine ⟨π, ?_⟩
+      rw [discreteExpectation_point]
+      simp only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false]
+      split_ifs <;> rfl
+  }
+
+/-- The time-zero Bellman value is precisely the supremum of outcome utilities. -/
+theorem onePeriod_initial_value (u : H → ℝ≥0∞) (h : H) :
+    optimalValue (onePeriodProblem u) 0 h = ⨆ x, u x := by
+  change (⨆ σ : H → H, u (σ h)) = ⨆ x, u x
+  apply le_antisymm
+  · exact iSup_le fun σ => le_iSup u (σ h)
+  · exact iSup_le fun x => le_iSup_of_le (fun _ => x) le_rfl
+
+/-- Every strategy has the same value after the initial decision. -/
+theorem onePeriod_terminal_value (u : H → ℝ≥0∞) {t : ℕ} (ht : t ≠ 0) (h : H) :
+    optimalValue (onePeriodProblem u) t h = u h := by
+  let : Nonempty (H → H) := ⟨id⟩
+  simp [optimalValue, onePeriodProblem, ht]
+
+/-- An outcome maximizing utility induces an everywhere-optimal complete strategy. -/
+theorem onePeriod_optimal (u : H → ℝ≥0∞) (x : H) (hx : ∀ y, u y ≤ u x) :
+    EverywhereOptimal (onePeriodProblem u) (fun _ => x) := by
+  intro t h
+  by_cases ht : t = 0
+  · subst t
+    rw [onePeriod_initial_value]
+    change u x = ⨆ y, u y
+    exact le_antisymm (le_iSup u x) (iSup_le hx)
+  · rw [onePeriod_terminal_value u ht]
+    simp [onePeriodProblem, ht]
+
+/-- The nontrivial two-outcome model realizes optimal, conserving and unimprovable behavior. -/
+theorem binary_onePeriod_example :
+    EverywhereOptimal (onePeriodProblem (fun b : Bool => if b then 1 else 0))
+        (fun _ => true) ∧
+      Conserving (onePeriodProblem (fun b : Bool => if b then 1 else 0)) (fun _ => true) ∧
+      Unimprovable (onePeriodProblem (fun b : Bool => if b then 1 else 0)) (fun _ => true) := by
+  have ho := onePeriod_optimal (fun b : Bool => if b then (1 : ℝ≥0∞) else 0) true
+    (by intro b; cases b <;> simp)
+  exact ⟨ho, optimal_conserving_unimprovable _ ho⟩
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Positive rewards and infinite-horizon value iteration
+
+Kreps I, Appendix 6, Propositions A6.11 and A6.12, pp. 519–521. On arbitrary
+measurable path spaces, nonnegative rewards yield convergence of truncated strategy
+values and optimal values. Infinite expectations are retained. The lower-bound result
+for optimal truncated values needs only convergence for each fixed strategy.
+-/
+
+namespace Kreps.DynamicChoice
+
+open MeasureTheory Filter
+open scoped ENNReal Topology
+
+variable {Ω P : Type*}
+
+/-- Sum of the first `n` nonnegative path rewards, with any discounting included in the rewards. -/
+noncomputable def truncatedReward (r : ℕ → Ω → ℝ≥0∞) (n : ℕ) (ω : Ω) : ℝ≥0∞ :=
+  ∑ k ∈ Finset.range n, r k ω
+
+/-- The infinite-horizon path reward, including positive infinity. -/
+noncomputable def totalReward (r : ℕ → Ω → ℝ≥0∞) (ω : Ω) : ℝ≥0∞ := ∑' n, r n ω
+
+variable [MeasurableSpace Ω]
+
+/-- Expected truncated path reward under the strategy's induced probability law. -/
+noncomputable def truncatedRewardValue (μ : Measure Ω) (r : ℕ → Ω → ℝ≥0∞)
+    (n : ℕ) : ℝ≥0∞ := ∫⁻ ω, truncatedReward r n ω ∂μ
+
+/-- Expected infinite-horizon reward, with no finiteness assumption. -/
+noncomputable def totalRewardValue (μ : Measure Ω) (r : ℕ → Ω → ℝ≥0∞) : ℝ≥0∞ :=
+  ∫⁻ ω, totalReward r ω ∂μ
+
+omit [MeasurableSpace Ω] in
+/-- Extending the horizon weakly increases a nonnegative path reward. -/
+theorem truncatedReward_monotone (r : ℕ → Ω → ℝ≥0∞) : Monotone (truncatedReward r) := by
+  intro m n h ω
+  exact Finset.sum_le_sum_of_subset (Finset.range_mono h)
+
+omit [MeasurableSpace Ω] in
+/-- The infinite path reward is the supremum of its finite truncations. -/
+theorem totalReward_eq_iSup (r : ℕ → Ω → ℝ≥0∞) (ω : Ω) :
+    totalReward r ω = ⨆ n, truncatedReward r n ω := ENNReal.tsum_eq_iSup_nat
+
+/-- Truncated rewards are measurable whenever the individual rewards are measurable. -/
+theorem truncatedReward_measurable {r : ℕ → Ω → ℝ≥0∞}
+    (hr : ∀ n, Measurable (r n)) (n : ℕ) : Measurable (truncatedReward r n) := by
+  apply Finset.measurable_sum
+  intro k hk
+  exact hr k
+
+/-- Truncated expected rewards increase with the horizon. -/
+theorem truncatedRewardValue_monotone (μ : Measure Ω) (r : ℕ → Ω → ℝ≥0∞) :
+    Monotone (truncatedRewardValue μ r) := by
+  intro m n h
+  exact lintegral_mono (truncatedReward_monotone r h)
+
+/-- Monotone convergence identifies the expectation of the infinite reward. -/
+theorem totalRewardValue_eq_iSup (μ : Measure Ω) {r : ℕ → Ω → ℝ≥0∞}
+    (hr : ∀ n, Measurable (r n)) :
+    totalRewardValue μ r = ⨆ n, truncatedRewardValue μ r n := by
+  unfold totalRewardValue
+  simp_rw [totalReward_eq_iSup]
+  exact lintegral_iSup (truncatedReward_measurable hr) (truncatedReward_monotone r)
+
+/-- **Proposition A6.11**, nonnegative-reward case on general measurable path spaces. -/
+theorem positive_strategy_value_converges (μ : Measure Ω) {r : ℕ → Ω → ℝ≥0∞}
+    (hr : ∀ n, Measurable (r n)) :
+    Tendsto (truncatedRewardValue μ r) atTop (𝓝 (totalRewardValue μ r)) := by
+  rw [totalRewardValue_eq_iSup μ hr]
+  exact tendsto_atTop_iSup (truncatedRewardValue_monotone μ r)
+
+/-- **Proposition A6.12a** for nonnegative extended values, without monotonicity of truncations. -/
+theorem optimal_value_le_liminf (v : P → ℕ → ℝ≥0∞) (V : P → ℝ≥0∞)
+    (hv : ∀ σ, Tendsto (v σ) atTop (𝓝 (V σ))) :
+    (⨆ σ, V σ) ≤ liminf (fun n => ⨆ σ, v σ n) atTop := by
+  have he : (fun σ => liminf (v σ) atTop) = V := funext fun σ => (hv σ).liminf_eq
+  rw [← he]
+  exact iSup_liminf_le_liminf_iSup
+
+/-- The infinite positive-reward optimum is the supremum of the finite-horizon optima. -/
+theorem positive_optimal_value_eq_iSup (μ : P → Measure Ω) (r : P → ℕ → Ω → ℝ≥0∞)
+    (hr : ∀ σ n, Measurable (r σ n)) :
+    (⨆ σ, totalRewardValue (μ σ) (r σ)) =
+      ⨆ n, ⨆ σ, truncatedRewardValue (μ σ) (r σ) n := by
+  simp_rw [totalRewardValue_eq_iSup _ (hr _)]
+  exact iSup_comm
+
+/-- **Proposition A6.12b**, the positive-reward case, including infinite optimal values. -/
+theorem positive_optimal_value_converges (μ : P → Measure Ω) (r : P → ℕ → Ω → ℝ≥0∞)
+    (hr : ∀ σ n, Measurable (r σ n)) :
+    Tendsto (fun n => ⨆ σ, truncatedRewardValue (μ σ) (r σ) n) atTop
+      (𝓝 (⨆ σ, totalRewardValue (μ σ) (r σ))) := by
+  rw [positive_optimal_value_eq_iSup μ r hr]
+  apply tendsto_atTop_iSup
+  intro m n h
+  exact iSup_mono fun σ => truncatedRewardValue_monotone (μ σ) (r σ) h
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Upper and lower continuation envelopes
+
+Kreps I, Definition A6.6 and Proposition A6.8(a), pp. 499–502. Envelopes range over
+all complete histories sharing the currently observed partial history. Perfect recall
+makes the upper envelopes decrease and the lower envelopes increase. Nonnegative
+adapted rewards imply lower convergence, even when total utility is infinite.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped ENNReal Topology
+
+variable {Ω H V : Type*} [CompleteLattice V]
+
+/-- Later histories retain all information recorded earlier. -/
+def HistoryRefines (history : ℕ → Ω → H) : Prop :=
+  ∀ s t, s ≤ t → ∀ ω η, history t ω = history t η → history s ω = history s η
+
+/-- Best utility still compatible with the observed partial history. -/
+noncomputable def upperHistoryEnvelope (history : ℕ → Ω → H) (u : Ω → V)
+    (t : ℕ) (ω : Ω) : V := ⨆ η, ⨆ (_ : history t η = history t ω), u η
+
+/-- Worst utility still compatible with the observed partial history. -/
+noncomputable def lowerHistoryEnvelope (history : ℕ → Ω → H) (u : Ω → V)
+    (t : ℕ) (ω : Ω) : V := ⨅ η, ⨅ (_ : history t η = history t ω), u η
+
+/-- Realized utility always lies below its upper continuation envelope. -/
+theorem utility_le_upperHistoryEnvelope (history : ℕ → Ω → H) (u : Ω → V)
+    (t : ℕ) (ω : Ω) : u ω ≤ upperHistoryEnvelope history u t ω :=
+  le_iSup_of_le ω (le_iSup_of_le rfl le_rfl)
+
+/-- Realized utility always lies above its lower continuation envelope. -/
+theorem lowerHistoryEnvelope_le_utility (history : ℕ → Ω → H) (u : Ω → V)
+    (t : ℕ) (ω : Ω) : lowerHistoryEnvelope history u t ω ≤ u ω :=
+  iInf_le_of_le ω (iInf_le_of_le rfl le_rfl)
+
+/-- Information accumulation decreases the upper continuation envelope. -/
+theorem upperHistoryEnvelope_antitone (history : ℕ → Ω → H) (hh : HistoryRefines history)
+    (u : Ω → V) (ω : Ω) : Antitone (fun t => upperHistoryEnvelope history u t ω) := by
+  intro s t hst
+  apply iSup_le
+  intro η
+  apply iSup_le
+  intro he
+  exact le_iSup_of_le η (le_iSup_of_le (hh s t hst η ω he) le_rfl)
+
+/-- Information accumulation increases the lower continuation envelope. -/
+theorem lowerHistoryEnvelope_monotone (history : ℕ → Ω → H) (hh : HistoryRefines history)
+    (u : Ω → V) (ω : Ω) : Monotone (fun t => lowerHistoryEnvelope history u t ω) := by
+  intro s t hst
+  apply le_iInf
+  intro η
+  apply le_iInf
+  intro he
+  exact iInf_le_of_le η (iInf_le_of_le (hh s t hst η ω he) le_rfl)
+
+/-- A bound on all possible histories bounds every upper continuation envelope. -/
+theorem upperHistoryEnvelope_le (history : ℕ → Ω → H) (u : Ω → V) {b : V}
+    (hu : ∀ ω, u ω ≤ b) (t : ℕ) (ω : Ω) : upperHistoryEnvelope history u t ω ≤ b := by
+  exact iSup_le fun η => iSup_le fun _ => hu η
+
+/-- Reward at index `n` is known by every history strictly later than `n`. -/
+def RewardAdapted (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ≥0∞) : Prop :=
+  ∀ n t, n < t → ∀ ω η, history t ω = history t η → r n ω = r n η
+
+/-- Every realized partial reward is a lower bound for all compatible complete histories. -/
+theorem truncatedReward_le_lowerEnvelope (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ≥0∞)
+    (hr : RewardAdapted history r) (t : ℕ) (ω : Ω) :
+    truncatedReward r t ω ≤ lowerHistoryEnvelope history (totalReward r) t ω := by
+  apply le_iInf
+  intro η
+  apply le_iInf
+  intro he
+  have hsum : truncatedReward r t ω = truncatedReward r t η := by
+    apply Finset.sum_congr rfl
+    intro n hn
+    exact hr n t (Finset.mem_range.mp hn) ω η he.symm
+  rw [hsum]
+  exact ENNReal.sum_le_tsum (Finset.range t)
+
+/-- **Proposition A6.8(a)**. Nonnegative adapted rewards have lower-convergent total utility. -/
+theorem positive_rewards_lower_envelope (history : ℕ → Ω → H) (r : ℕ → Ω → ℝ≥0∞)
+    (hr : RewardAdapted history r) (ω : Ω) :
+    (⨆ t, lowerHistoryEnvelope history (totalReward r) t ω) = totalReward r ω := by
+  apply le_antisymm
+  · exact iSup_le fun t => lowerHistoryEnvelope_le_utility history (totalReward r) t ω
+  · rw [totalReward_eq_iSup]
+    exact iSup_mono fun t => truncatedReward_le_lowerEnvelope history r hr t ω
+
+/-- The envelope converges in the extended-real topology, including at positive infinity. -/
+theorem positive_rewards_lower_convergence (history : ℕ → Ω → H)
+    (hh : HistoryRefines history) (r : ℕ → Ω → ℝ≥0∞) (hr : RewardAdapted history r)
+    (ω : Ω) : Tendsto (fun t => lowerHistoryEnvelope history (totalReward r) t ω) atTop
+      (𝓝 (totalReward r ω)) := by
+  rw [← positive_rewards_lower_envelope history r hr ω]
+  exact tendsto_atTop_iSup (lowerHistoryEnvelope_monotone history hh (totalReward r) ω)
+
+end Kreps.DynamicChoice
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Delayed loss and failure of optimal-value iteration
+
+Kreps I, Appendix 6, p. 520. Choosing a positive countdown length delays an unavoidable
+loss of one. Every fixed strategy's finite-horizon value converges to minus one, but
+each finite-horizon optimum is zero. The initial action `n` encodes countdown `n + 1`.
+-/
+
+namespace Kreps.DynamicChoice
+
+open Filter
+open scoped Topology
+
+/-- No payment occurs except the loss when the countdown reaches zero. -/
+def delayedLossReward (n t : ℕ) : ℝ := if t = n + 1 then -1 else 0
+
+/-- Total reward up to the exclusive time bound `T`. -/
+def delayedLossTruncation (n T : ℕ) : ℝ := ∑ t ∈ Finset.range T, delayedLossReward n t
+
+/-- The infinite undiscounted value of a fixed countdown. -/
+noncomputable def delayedLossTotal (n : ℕ) : ℝ := ∑' t, delayedLossReward n t
+
+/-- The truncated value is minus one exactly when the loss falls inside the horizon. -/
+theorem delayedLossTruncation_eq (n T : ℕ) :
+    delayedLossTruncation n T = if n + 1 < T then -1 else 0 := by
+  simp [delayedLossTruncation, delayedLossReward, Finset.mem_range]
+
+/-- Every fixed countdown gives the undiscounted infinite-horizon payoff minus one. -/
+theorem delayedLossTotal_eq (n : ℕ) : delayedLossTotal n = -1 := by
+  simp [delayedLossTotal, delayedLossReward]
+
+/-- Every fixed strategy's truncated payoff converges to its infinite-horizon payoff. -/
+theorem delayedLoss_strategy_converges (n : ℕ) :
+    Tendsto (delayedLossTruncation n) atTop (𝓝 (delayedLossTotal n)) := by
+  rw [delayedLossTotal_eq]
+  apply tendsto_const_nhds.congr'
+  filter_upwards [eventually_ge_atTop (n + 2)] with T hT
+  simp [delayedLossTruncation_eq, show n + 1 < T by omega]
+
+/-- A sufficiently long countdown places the loss after any specified finite horizon. -/
+theorem delayedLoss_avoids_finite_horizon (T : ℕ) : delayedLossTruncation T T = 0 := by
+  simp [delayedLossTruncation_eq]
+
+/-- Every finite-horizon optimum is exactly zero and is attained. -/
+theorem delayedLoss_finite_optimum (T : ℕ) :
+    IsGreatest (Set.range (fun n => delayedLossTruncation n T)) 0 := by
+  refine ⟨⟨T, delayedLoss_avoids_finite_horizon T⟩, ?_⟩
+  rintro _ ⟨n, rfl⟩
+  dsimp only
+  rw [delayedLossTruncation_eq]
+  split_ifs <;> norm_num
+
+/-- The infinite-horizon optimum is minus one, also attained by every strategy. -/
+theorem delayedLoss_infinite_optimum : IsGreatest (Set.range delayedLossTotal) (-1) := by
+  refine ⟨⟨0, delayedLossTotal_eq 0⟩, ?_⟩
+  rintro _ ⟨n, rfl⟩
+  simp [delayedLossTotal_eq]
+
+/-- The suprema of the finite-horizon problems converge to zero. -/
+theorem delayedLoss_optima_converge_zero :
+    Tendsto (fun T => sSup (Set.range (fun n => delayedLossTruncation n T))) atTop (𝓝 0) := by
+  have he : (fun T => sSup (Set.range (fun n => delayedLossTruncation n T))) =
+      (fun _ : ℕ => (0 : ℝ)) := funext fun T => (delayedLoss_finite_optimum T).csSup_eq
+  rw [he]
+  exact tendsto_const_nhds
+
+/-- The limiting finite-horizon optimum differs from the true infinite-horizon optimum. -/
+theorem delayedLoss_value_iteration_fails :
+    ¬ Tendsto (fun T => sSup (Set.range (fun n => delayedLossTruncation n T))) atTop
+      (𝓝 (sSup (Set.range delayedLossTotal))) := by
+  intro h
+  have he := tendsto_nhds_unique delayedLoss_optima_converge_zero h
+  rw [delayedLoss_infinite_optimum.csSup_eq] at he
+  norm_num at he
+
+end Kreps.DynamicChoice
+
 set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.FullMenus
 #print axioms Kreps.DynamicChoice.ChoiceRule
@@ -1097,3 +3127,197 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.changing_tastes_not_standard
 #print axioms Kreps.DynamicChoice.self_control_not_standard
 #print axioms Kreps.DynamicChoice.flexibility_not_standard
+#print axioms Kreps.DynamicChoice.FlexibilityAxioms
+#print axioms Kreps.DynamicChoice.menuUnion_comm
+#print axioms Kreps.DynamicChoice.menuUnion_assoc
+#print axioms Kreps.DynamicChoice.menuUnion_self
+#print axioms Kreps.DynamicChoice.menu_subset_union_left
+#print axioms Kreps.DynamicChoice.menu_subset_union_right
+#print axioms Kreps.DynamicChoice.union_no_gain_iff
+#print axioms Kreps.DynamicChoice.flexibilitySignal
+#print axioms Kreps.DynamicChoice.flexibilityVector
+#print axioms Kreps.DynamicChoice.flexibilityVector_nonneg
+#print axioms Kreps.DynamicChoice.flexibilityVector_le_one
+#print axioms Kreps.DynamicChoice.flexibilityVector_eq_zero_iff
+#print axioms Kreps.DynamicChoice.flexibilityVector_self
+#print axioms Kreps.DynamicChoice.flexibilityVector_order
+#print axioms Kreps.DynamicChoice.flexibilityVector_eq_of_comparable_tie
+#print axioms Kreps.DynamicChoice.flexibilityVector_strict
+#print axioms Kreps.DynamicChoice.flexibilityAggregator
+#print axioms Kreps.DynamicChoice.flexibilityAggregator_value
+#print axioms Kreps.DynamicChoice.flexibilityAggregator_strictMonoOn
+#print axioms Kreps.DynamicChoice.statewise_representation_flexibility
+#print axioms Kreps.DynamicChoice.flexibility_representation
+#print axioms Kreps.DynamicChoice.MenuFlexibility
+#print axioms Kreps.DynamicChoice.problem_7_4
+#print axioms Kreps.DynamicChoice.logAllocationUtility
+#print axioms Kreps.DynamicChoice.extendedLogUtility
+#print axioms Kreps.DynamicChoice.log_tangent_bound
+#print axioms Kreps.DynamicChoice.logAllocation_optimal
+#print axioms Kreps.DynamicChoice.extendedLogUtility_optimal
+#print axioms Kreps.DynamicChoice.stableVegetables
+#print axioms Kreps.DynamicChoice.stableVegetableWeights
+#print axioms Kreps.DynamicChoice.stableVegetables_budget
+#print axioms Kreps.DynamicChoice.problem_7_1a
+#print axioms Kreps.DynamicChoice.futureVegetables
+#print axioms Kreps.DynamicChoice.futureVegetableWeights
+#print axioms Kreps.DynamicChoice.futureVegetables_budget
+#print axioms Kreps.DynamicChoice.futureVegetables_pos
+#print axioms Kreps.DynamicChoice.futureVegetables_optimal
+#print axioms Kreps.DynamicChoice.zero_savings_plan
+#print axioms Kreps.DynamicChoice.stable_future_optimal
+#print axioms Kreps.DynamicChoice.sequentialVegetables_budget
+#print axioms Kreps.DynamicChoice.problem_7_1b
+#print axioms Kreps.DynamicChoice.naiveVegetables
+#print axioms Kreps.DynamicChoice.problem_7_1d
+#print axioms Kreps.DynamicChoice.sophisticatedVegetablePolynomial
+#print axioms Kreps.DynamicChoice.sophisticatedVegetable_root_exists
+#print axioms Kreps.DynamicChoice.sophisticatedAsparagus
+#print axioms Kreps.DynamicChoice.sophisticatedAsparagus_spec
+#print axioms Kreps.DynamicChoice.sophisticatedVegetableProduct
+#print axioms Kreps.DynamicChoice.sophisticatedVegetablePolynomial_difference
+#print axioms Kreps.DynamicChoice.sophisticatedVegetable_cofactor_neg
+#print axioms Kreps.DynamicChoice.sophisticatedVegetableProduct_hasDerivAt
+#print axioms Kreps.DynamicChoice.sophisticatedVegetableProduct_optimal
+#print axioms Kreps.DynamicChoice.sophisticatedSequentialPlan
+#print axioms Kreps.DynamicChoice.sophisticatedVegetables
+#print axioms Kreps.DynamicChoice.sophisticatedSequentialPlan_budget
+#print axioms Kreps.DynamicChoice.sophisticatedVegetables_pos
+#print axioms Kreps.DynamicChoice.sophisticatedVegetables_budget
+#print axioms Kreps.DynamicChoice.broccoli_savings_product_bound
+#print axioms Kreps.DynamicChoice.sophisticatedSequentialPlan_product_bound
+#print axioms Kreps.DynamicChoice.sophisticatedVegetables_product
+#print axioms Kreps.DynamicChoice.stableVegetableUtility_product_order
+#print axioms Kreps.DynamicChoice.problem_7_1e
+#print axioms Kreps.DynamicChoice.acquiredTasteValue
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal
+#print axioms Kreps.DynamicChoice.acquiredTasteValue_hasDerivAt
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal_hasDerivAt
+#print axioms Kreps.DynamicChoice.acquiredTaste_reciprocal_bound
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal_strictAnti
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal_log_form
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal_at_25
+#print axioms Kreps.DynamicChoice.acquiredTasteMarginal_at_90
+#print axioms Kreps.DynamicChoice.acquiredTaste_root_exists
+#print axioms Kreps.DynamicChoice.acquiredAsparagus
+#print axioms Kreps.DynamicChoice.acquiredAsparagus_spec
+#print axioms Kreps.DynamicChoice.acquiredTasteValue_optimal
+#print axioms Kreps.DynamicChoice.acquiredTailWeights
+#print axioms Kreps.DynamicChoice.acquiredTail
+#print axioms Kreps.DynamicChoice.acquiredTail_pos
+#print axioms Kreps.DynamicChoice.acquiredTail_budget
+#print axioms Kreps.DynamicChoice.acquiredTail_optimal
+#print axioms Kreps.DynamicChoice.acquiredPlan
+#print axioms Kreps.DynamicChoice.acquiredWeights
+#print axioms Kreps.DynamicChoice.acquiredVegetableUtility
+#print axioms Kreps.DynamicChoice.acquiredPlan_value
+#print axioms Kreps.DynamicChoice.acquiredVegetables
+#print axioms Kreps.DynamicChoice.acquiredVegetables_pos
+#print axioms Kreps.DynamicChoice.acquiredVegetables_budget
+#print axioms Kreps.DynamicChoice.acquiredVegetables_optimal
+#print axioms Kreps.DynamicChoice.acquiredVegetables_sequential
+#print axioms Kreps.DynamicChoice.problem_7_1c
+#print axioms Kreps.DynamicChoice.sqrtAllocationUtility
+#print axioms Kreps.DynamicChoice.sqrtAllocation
+#print axioms Kreps.DynamicChoice.sqrtAllocation_nonneg
+#print axioms Kreps.DynamicChoice.sqrtAllocation_sqrt
+#print axioms Kreps.DynamicChoice.sqrtAllocation_budget
+#print axioms Kreps.DynamicChoice.sqrtAllocation_utility
+#print axioms Kreps.DynamicChoice.sqrtAllocation_support
+#print axioms Kreps.DynamicChoice.sqrtAllocation_optimal
+#print axioms Kreps.DynamicChoice.sqrtAllocation_strict_optimal
+#print axioms Kreps.DynamicChoice.initialDiscountWeights
+#print axioms Kreps.DynamicChoice.commitmentConsumption
+#print axioms Kreps.DynamicChoice.commitmentScale
+#print axioms Kreps.DynamicChoice.commitmentScale_pos
+#print axioms Kreps.DynamicChoice.commitmentConsumption_eq_allocation
+#print axioms Kreps.DynamicChoice.commitmentConsumption_budget
+#print axioms Kreps.DynamicChoice.problem_7_2a
+#print axioms Kreps.DynamicChoice.laterDiscountWeights
+#print axioms Kreps.DynamicChoice.laterConsumption
+#print axioms Kreps.DynamicChoice.laterConsumption_budget
+#print axioms Kreps.DynamicChoice.laterConsumption_optimal
+#print axioms Kreps.DynamicChoice.naiveConsumption
+#print axioms Kreps.DynamicChoice.problem_7_2b
+#print axioms Kreps.DynamicChoice.sophisticatedSavingsWeight
+#print axioms Kreps.DynamicChoice.sophisticatedWeights
+#print axioms Kreps.DynamicChoice.sophisticatedInitialPlan
+#print axioms Kreps.DynamicChoice.sophisticatedConsumption
+#print axioms Kreps.DynamicChoice.sophisticatedSavingsWeight_sq
+#print axioms Kreps.DynamicChoice.sophisticatedInitialPlan_eq_allocation
+#print axioms Kreps.DynamicChoice.sophisticatedInitialPlan_budget
+#print axioms Kreps.DynamicChoice.sophisticated_utility_reduction
+#print axioms Kreps.DynamicChoice.sophisticatedInitialPlan_optimal
+#print axioms Kreps.DynamicChoice.sophisticated_plan_consistency
+#print axioms Kreps.DynamicChoice.problem_7_2c
+#print axioms Kreps.DynamicChoice.discreteExpectation
+#print axioms Kreps.DynamicChoice.discreteExpectation_mono
+#print axioms Kreps.DynamicChoice.discreteExpectation_one
+#print axioms Kreps.DynamicChoice.discreteExpectation_point
+#print axioms Kreps.DynamicChoice.tsum_iSup_directed
+#print axioms Kreps.DynamicChoice.contingent_expectation_sup
+#print axioms Kreps.DynamicChoice.discreteExpectation_iSup
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.mk
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.value
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.transition
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.probability
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.tower
+#print axioms Kreps.DynamicChoice.DiscreteDecisionProblem.paste
+#print axioms Kreps.DynamicChoice.optimalValue
+#print axioms Kreps.DynamicChoice.oneStep
+#print axioms Kreps.DynamicChoice.value_le_optimal
+#print axioms Kreps.DynamicChoice.bellman_nonnegative
+#print axioms Kreps.DynamicChoice.EverywhereOptimal
+#print axioms Kreps.DynamicChoice.Conserving
+#print axioms Kreps.DynamicChoice.Unimprovable
+#print axioms Kreps.DynamicChoice.optimal_conserving_unimprovable
+#print axioms Kreps.DynamicChoice.unimprovable_iff_oneStep
+#print axioms Kreps.DynamicChoice.transitionIterate
+#print axioms Kreps.DynamicChoice.transitionIterate_mono
+#print axioms Kreps.DynamicChoice.value_transitionIterate
+#print axioms Kreps.DynamicChoice.conserving_transitionIterate
+#print axioms Kreps.DynamicChoice.unimprovable_transitionIterate
+#print axioms Kreps.DynamicChoice.conserving_optimal_finite
+#print axioms Kreps.DynamicChoice.unimprovable_optimal_finite
+#print axioms Kreps.DynamicChoice.onePeriodProblem
+#print axioms Kreps.DynamicChoice.onePeriod_initial_value
+#print axioms Kreps.DynamicChoice.onePeriod_terminal_value
+#print axioms Kreps.DynamicChoice.onePeriod_optimal
+#print axioms Kreps.DynamicChoice.binary_onePeriod_example
+#print axioms Kreps.DynamicChoice.truncatedReward
+#print axioms Kreps.DynamicChoice.totalReward
+#print axioms Kreps.DynamicChoice.truncatedRewardValue
+#print axioms Kreps.DynamicChoice.totalRewardValue
+#print axioms Kreps.DynamicChoice.truncatedReward_monotone
+#print axioms Kreps.DynamicChoice.totalReward_eq_iSup
+#print axioms Kreps.DynamicChoice.truncatedReward_measurable
+#print axioms Kreps.DynamicChoice.truncatedRewardValue_monotone
+#print axioms Kreps.DynamicChoice.totalRewardValue_eq_iSup
+#print axioms Kreps.DynamicChoice.positive_strategy_value_converges
+#print axioms Kreps.DynamicChoice.optimal_value_le_liminf
+#print axioms Kreps.DynamicChoice.positive_optimal_value_eq_iSup
+#print axioms Kreps.DynamicChoice.positive_optimal_value_converges
+#print axioms Kreps.DynamicChoice.HistoryRefines
+#print axioms Kreps.DynamicChoice.upperHistoryEnvelope
+#print axioms Kreps.DynamicChoice.lowerHistoryEnvelope
+#print axioms Kreps.DynamicChoice.utility_le_upperHistoryEnvelope
+#print axioms Kreps.DynamicChoice.lowerHistoryEnvelope_le_utility
+#print axioms Kreps.DynamicChoice.upperHistoryEnvelope_antitone
+#print axioms Kreps.DynamicChoice.lowerHistoryEnvelope_monotone
+#print axioms Kreps.DynamicChoice.upperHistoryEnvelope_le
+#print axioms Kreps.DynamicChoice.RewardAdapted
+#print axioms Kreps.DynamicChoice.truncatedReward_le_lowerEnvelope
+#print axioms Kreps.DynamicChoice.positive_rewards_lower_envelope
+#print axioms Kreps.DynamicChoice.positive_rewards_lower_convergence
+#print axioms Kreps.DynamicChoice.delayedLossReward
+#print axioms Kreps.DynamicChoice.delayedLossTruncation
+#print axioms Kreps.DynamicChoice.delayedLossTotal
+#print axioms Kreps.DynamicChoice.delayedLossTruncation_eq
+#print axioms Kreps.DynamicChoice.delayedLossTotal_eq
+#print axioms Kreps.DynamicChoice.delayedLoss_strategy_converges
+#print axioms Kreps.DynamicChoice.delayedLoss_avoids_finite_horizon
+#print axioms Kreps.DynamicChoice.delayedLoss_finite_optimum
+#print axioms Kreps.DynamicChoice.delayedLoss_infinite_optimum
+#print axioms Kreps.DynamicChoice.delayedLoss_optima_converge_zero
+#print axioms Kreps.DynamicChoice.delayedLoss_value_iteration_fails

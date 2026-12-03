@@ -4,24 +4,24 @@ Work in progress for Kreps, *Microeconomic Foundations I*, Chapter 9,
 “Competitive and Profit-Maximizing Firms”, pp. 197–232.
 
 This independent project uses the pinned Lean and Mathlib `v4.34.0` environment.
-Its chapter-specific modules establish the production properties 9.1–9.6, the law
-of supply 9.12–9.13, the exact production-data criterion 9.10, the closed convex
-free-disposal hull and minimality parts of 9.11, cost properties 9.24a–f, the
-singleton-to-derivative implication in 9.24j, nesting result 9.25 and Problem 9.6.
-The [source map](docs/source-map.md) records the remaining obligations.
+The implemented development covers production, finite-data rationalization,
+recession and profit existence, technology recovery, all-price support duality,
+local profit differentiability, fixed-output costs and cost nesting. Local profit
+finiteness is explicit where the printed differentiability proof requires it.
+The [source map](docs/source-map.md) records exact coverage and remaining work,
+including 9.23, 9.26, literal examples and further exercises and challenges.
 
-The checkpoint passed the full build, fresh source elaboration and all 869 declaration
-axiom audits. All 14 verifier regression tests passed.
+The checkpoint passed the full build, fresh source elaboration and all 974 declaration
+axiom audits (732 theorems). All 14 verifier regression tests passed.
 
-The library currently contains 37 chapter-specific theorems and 603 attributed
-prerequisite theorems across 44 modules. These totals describe the implemented
-checkpoint. They do not establish complete coverage of Chapter 9.
-See [third-party notices](THIRD_PARTY_NOTICES.md) for all 41 copied modules.
+The library contains 107 chapter-specific theorems and 625 attributed
+prerequisite theorems across 56 modules. These totals describe the implemented
+checkpoint; they do not establish complete coverage of Chapter 9.
+See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |
 | [Basic](CompetitiveFirms/Basic.lean) | 24 | Attributed local prerequisite; see third-party notices |
-| [ClassicalDemand/AppendixMC](CompetitiveFirms/ClassicalDemand/AppendixMC.lean) | 29 | Attributed local prerequisite; see third-party notices |
 | [Consumer/Prerequisites](CompetitiveFirms/Consumer/Prerequisites.lean) | 1 | Attributed local prerequisite; see third-party notices |
 | [Consumer/BudgetSets](CompetitiveFirms/Consumer/BudgetSets.lean) | 13 | Attributed local prerequisite; see third-party notices |
 | [ConsumerChoice/Commodities](CompetitiveFirms/ConsumerChoice/Commodities.lean) | 10 | Attributed local prerequisite; see third-party notices |
@@ -32,6 +32,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 41 copied modules.
 | [ConsumerChoice/AppendixMA](CompetitiveFirms/ConsumerChoice/AppendixMA.lean) | 12 | Attributed local prerequisite; see third-party notices |
 | [ClassicalDemand/DualitySupport](CompetitiveFirms/ClassicalDemand/DualitySupport.lean) | 35 | Attributed local prerequisite; see third-party notices |
 | [ClassicalDemand/PrefProperties](CompetitiveFirms/ClassicalDemand/PrefProperties.lean) | 16 | Attributed local prerequisite; see third-party notices |
+| [ClassicalDemand/AppendixMC](CompetitiveFirms/ClassicalDemand/AppendixMC.lean) | 29 | Attributed local prerequisite; see third-party notices |
 | [Preference/StrictPreference](CompetitiveFirms/Preference/StrictPreference.lean) | 12 | Attributed local prerequisite; see third-party notices |
 | [Preference/CountableUtility](CompetitiveFirms/Preference/CountableUtility.lean) | 10 | Attributed local prerequisite; see third-party notices |
 | [Preference/ContinuousPreference](CompetitiveFirms/Preference/ContinuousPreference.lean) | 10 | Attributed local prerequisite; see third-party notices |
@@ -58,12 +59,24 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 41 copied modules.
 | [ConsumerChoice/Slutsky](CompetitiveFirms/ConsumerChoice/Slutsky.lean) | 16 | Attributed local prerequisite; see third-party notices |
 | [ClassicalDemand/RelationsBasic](CompetitiveFirms/ClassicalDemand/RelationsBasic.lean) | 23 | Attributed local prerequisite; see third-party notices |
 | [Profit](CompetitiveFirms/Profit.lean) | 30 | Attributed local prerequisite; see third-party notices |
+| [ProductionProperties](CompetitiveFirms/ProductionProperties.lean) | 14 | Kreps 9.1–9.6, 9.12–9.13; scale conventions and strict combination condition |
+| [SupplySymmetry](CompetitiveFirms/SupplySymmetry.lean) | 14 | Attributed local prerequisite; see third-party notices |
+| [Recession](CompetitiveFirms/Recession.lean) | 5 | Recession condition equivalent to finite positive-price profits |
+| [FiniteProductionData](CompetitiveFirms/FiniteProductionData.lean) | 13 | Kreps 9.10–9.11; disposal hull geometry and minimality; Problem 9.6 |
+| [ProfitExistence](CompetitiveFirms/ProfitExistence.lean) | 7 | Kreps 9.7; local attainment; compact generators; recession part of 9.11 |
+| [ClassicalDemand/ExpContinuity](CompetitiveFirms/ClassicalDemand/ExpContinuity.lean) | 5 | Attributed local prerequisite; see third-party notices |
+| [ClassicalDemand/IntegrabilityBasic](CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean) | 17 | Attributed local prerequisite; see third-party notices |
+| [ProfitContinuity](CompetitiveFirms/ProfitContinuity.lean) | 7 | Kreps 9.8–9.9; local finite profit continuity and bounded upper sections |
+| [ProductionDuality](CompetitiveFirms/ProductionDuality.lean) | 15 | Kreps 9.15–9.19; extended profit and full subgradient-hull recovery |
+| [CandidateProfit](CompetitiveFirms/CandidateProfit.lean) | 6 | Kreps 9.14; primitive convex homogeneous candidate representation |
 | [ProfitFOC](CompetitiveFirms/ProfitFOC.lean) | 10 | Attributed local prerequisite; see third-party notices |
 | [Cost](CompetitiveFirms/Cost.lean) | 32 | Attributed local prerequisite; see third-party notices |
-| [ProductionProperties](CompetitiveFirms/ProductionProperties.lean) | 14 | Kreps 9.1–9.6, 9.12–9.13; scale conventions and strict combination condition |
-| [FiniteProductionData](CompetitiveFirms/FiniteProductionData.lean) | 13 | Kreps 9.10; convex disposal hull parts of 9.11; definition 9.15; Problem 9.6 |
-| [InputCosts](CompetitiveFirms/InputCosts.lean) | 10 | Kreps 9.24a–f, one direction of 9.24j, and 9.25 |
-| [SupplySymmetry](CompetitiveFirms/SupplySymmetry.lean) | 14 | Attributed local prerequisite; see third-party notices |
+| [InputCosts](CompetitiveFirms/InputCosts.lean) | 10 | Kreps 9.24a–f, singleton-to-derivative implication, and 9.25 |
+| [CostDuality](CompetitiveFirms/CostDuality.lean) | 9 | Kreps 9.24h–i; comprehensive hull identification and cost representation |
+| [ProfitEnvelope](CompetitiveFirms/ProfitEnvelope.lean) | 8 | Kreps 9.21–9.22; singleton continuity; local Berge (Problem 9.3) |
+| [CostRegularity](CompetitiveFirms/CostRegularity.lean) | 5 | Kreps 9.24g,j; Berge, gradient, neighborhood equivalence and symmetry |
+| [GeneralSupport](CompetitiveFirms/GeneralSupport.lean) | 5 | Kreps 9.20a–b; ordinary closed convex hull and compactness |
+| [GlobalCandidate](CompetitiveFirms/GlobalCandidate.lean) | 3 | Kreps 9.20c; finite all-price support representation from separation |
 
 From this directory, run the standard build and proof audit.
 

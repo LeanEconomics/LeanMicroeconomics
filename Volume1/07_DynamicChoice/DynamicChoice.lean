@@ -9,10 +9,23 @@ import DynamicChoice.FiniteUtility
 import DynamicChoice.Menus
 import DynamicChoice.ChangingTastes
 import DynamicChoice.MenuExamples
+import DynamicChoice.Flexibility
+import DynamicChoice.LogAllocation
+import DynamicChoice.VegetableConsumption
+import DynamicChoice.SophisticatedVegetables
+import DynamicChoice.AcquiredTastes
+import DynamicChoice.SquareRootAllocation
+import DynamicChoice.HyperbolicDiscounting
+import DynamicChoice.DiscreteExpectation
+import DynamicChoice.PrincipleOfOptimality
+import DynamicChoice.OnePeriodDecision
+import DynamicChoice.PositiveRewards
+import DynamicChoice.HistoryEnvelopes
+import DynamicChoice.DelayedLoss
 
 /-!
 # Dynamic choice
 
-The currently implemented Chapter 7 library. The source map identifies its complete
-results and the outstanding chapter and Appendix 6 obligations.
+The currently implemented Chapter 7 and Appendix 6 library. The source maps identify
+complete results, the precise scope of partial results and outstanding obligations.
 -/

@@ -489,4 +489,38 @@ theorem contingent_value_agrees_dot {N K : Type*} [Fintype N] [Fintype K]
       (fun a : N × K => p a.1 a.2) ⬝ᵥ (fun a : N × K => x a.1 a.2) := by
   simp only [TimeAndUncertainty.contingentValue, dotProduct, Fintype.sum_prod_type]
 
+/-- Chapter 8's CARA risk-sharing utilities retain Chapter 6's strict-concavity theorem. -/
+theorem syndicate_cara_from_money_utility {a : ℝ} (ha : 0 < a) :
+    StrictConcaveOn ℝ Set.univ (SocialChoiceEfficiency.ExponentialUtility a) :=
+  UtilityForMoney.exponentialUtility_strictConcave ha
+
+/-- Chapter 10's closed-hull theorem also applies to the actual input hull in Chapter 9. -/
+theorem input_hull_closed_from_expenditure {k : ℕ} {V : Set (Fin k → ℝ)}
+    (hV : IsClosed V) (hn : V ⊆ ExpenditureMinimization.ConsumerChoice.nonnegOrthant k) :
+    IsClosed (CompetitiveFirms.ComprehensiveHull V) :=
+  ExpenditureMinimization.proposition_10_9 hV hn
+
+/-- Chapter 9's cost reconstruction provides an attained Chapter 10 recovered contour. -/
+theorem candidate_cost_supplies_expenditure_contour {k : ℕ} {C : (Fin k → ℝ) → ℝ}
+    (hn : ∀ p, ExpenditureMinimization.ConsumerChoice.StrictlyPositive p → 0 ≤ C p)
+    (hc : ConcaveOn ℝ (ExpenditureMinimization.ClassicalDemand.posPrices k) C)
+    (hh : ExpenditureMinimization.ClassicalDemand.HD1OnPos C) {p : Fin k → ℝ}
+    (hp : ExpenditureMinimization.ConsumerChoice.StrictlyPositive p) :
+    (ExpenditureMinimization.ClassicalDemand.supportArgmin
+      (ExpenditureMinimization.RecoveredContour C) p).Nonempty ∧
+      ExpenditureMinimization.ClassicalDemand.supportFn
+        (ExpenditureMinimization.RecoveredContour C) p = C p :=
+  (CompetitiveFirms.proposition_9_24_i hn hc hh).2.2.2 p hp
+
+/-- Utility constructed from Chapter 10 candidate expenditures satisfies the primitive
+local-insatiability hypothesis of equilibrium and welfare theory. -/
+theorem candidate_expenditure_supplies_equilibrium_utility {k : ℕ}
+    {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : ExpenditureMinimization.CandidateSystem e I) :
+    GeneralEquilibrium.LocallyInsatiableOn
+      (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k)
+      (ExpenditureMinimization.CandidateUtility e I) :=
+  demand_insatiability_supplies_equilibrium
+    (ExpenditureMinimization.candidateUtility_locallyNonsatiated h)
+
 end Kreps.Compatibility

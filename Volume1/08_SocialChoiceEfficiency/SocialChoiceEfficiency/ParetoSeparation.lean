@@ -42,11 +42,11 @@ theorem strongDual_apply_eq_sum [DecidableEq ι] (f : StrongDual ℝ (ι → ℝ
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, smul_eq_mul, mul_comm]
 
-/-- **Proposition 16.E.2** (MWG, p. 560), second part. If `U ⊆ ℝ^I` (`I > 0`) is convex and
-comprehensive (`U - ℝ^I₊ ⊆ U`, as is every utility possibility set), then for every `ū ∈ UP`
-there are welfare weights `λ ≥ 0`, `λ ≠ 0` such that `ū` maximizes `λ·u` on `U`. -/
-theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex ℝ U)
-    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ paretoFrontier U) :
+/-- A feasible utility vector with no strict improvement for every household admits
+nonnegative nonzero supporting weights. Adapted from MWG Proposition 16.E.2's proof. -/
+theorem weak_frontier_support {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ U)
+    (hweak : ¬∃ v ∈ U, ∀ i, ub i < v i) :
     ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
       ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
   classical
@@ -69,8 +69,7 @@ theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex 
   have hdisj : Disjoint O U := by
     rw [Set.disjoint_left]
     intro v hvO hvU
-    obtain ⟨i₀⟩ := ‹Nonempty ι›
-    exact hub.2 ⟨v, hvU, fun i => (hvO i).le, i₀, hvO i₀⟩
+    exact hweak ⟨v, hvU, hvO⟩
   obtain ⟨f, s, hfO, hfU⟩ := geometric_hahn_banach_open hOconv hOopen hU hdisj
   set lam : ι → ℝ := fun i => -f (Pi.single i 1) with hlam
   have hf : ∀ v, f v = -∑ i, lam i * v i := fun v => by
@@ -103,7 +102,7 @@ theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex 
   refine ⟨lam, fun i => ?_, ?_, fun v hv => (hU' v hv).trans hub'⟩
   · by_contra hneg
     push Not at hneg
-    have hmem := hdown ub hub.1 (ub - (Pi.single i 1 : ι → ℝ)) (fun k => by
+    have hmem := hdown ub hub (ub - (Pi.single i 1 : ι → ℝ)) (fun k => by
       by_cases hk : k = i
       · subst hk; simp
       · simp [hk])
@@ -113,10 +112,19 @@ theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex 
     rw [hcalc] at this
     linarith
   · intro h0
-    have := hfU ub hub.1
+    have := hfU ub hub
     have h2 := hfO (fun i => ub i + 1) (fun i => by simp)
     rw [hf] at this h2
     simp [h0] at this h2
     linarith
+
+/-- **Proposition 16.E.2** (MWG, p. 560), supporting weights for every Pareto frontier point. -/
+theorem proposition_16_E_2_ii [Nonempty ι] {U : Set (ι → ℝ)} (hU : Convex ℝ U)
+    (hdown : ∀ v ∈ U, ∀ w, w ≤ v → w ∈ U) {ub : ι → ℝ} (hub : ub ∈ paretoFrontier U) :
+    ∃ lam : ι → ℝ, (∀ i, 0 ≤ lam i) ∧ lam ≠ 0 ∧
+      ∀ v ∈ U, ∑ i, lam i * v i ≤ ∑ i, lam i * ub i := by
+  apply weak_frontier_support hU hdown hub.1
+  rintro ⟨v, hv, hstrict⟩
+  exact hub.2 ⟨v, hv, fun i => (hstrict i).le, Classical.arbitrary ι, hstrict _⟩
 
 end Kreps.SocialChoiceEfficiency

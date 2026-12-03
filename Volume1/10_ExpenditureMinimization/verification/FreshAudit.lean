@@ -10052,8 +10052,8 @@ Kreps I, Sections 10.5–10.6, pp. 242–248. Comprehensive convexification pres
 expenditure. For continuous, nondecreasing, quasiconcave utility, the full family
 of expenditures recovers every upper contour and the utility itself. Extended-real
 expenditure records infeasible targets as infinity, including targets above a bounded
-utility's supremum. The general construction from nonconvex utility is a separate
-obligation in Proposition 10.13.
+utility's supremum. The general construction from nonconvex utility is completed
+in `HullUtility` and `UtilityRecovery`.
 -/
 
 namespace Kreps.ExpenditureMinimization
@@ -10637,6 +10637,1003 @@ theorem hullUtility_lowerSemicontinuous {u : (Fin k → ℝ) → ℝ}
       exact smul_comm _ _ _
     rw [he]
     exact fun j => (mul_le_mul_of_nonneg_left (hzx j) ha0.le).trans (hy j)
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Closed comprehensive convex hulls and expenditure equivalence
+
+Kreps I, Proposition 10.9 and Propositions 10.11–10.12, pp. 241–244.
+Carathéodory embeds every convex mixture into a fixed family of dimension plus one.
+Weights and weighted bundles have compact bounds. A closed perspective treats vanishing
+weights correctly, yielding closedness and a parameterized closed-graph theorem.
+Positive-price separation then recovers each hull, including empty sets via extended costs.
+-/
+
+namespace Kreps.ExpenditureMinimization
+
+open Filter Topology
+variable {k : ℕ}
+
+/-- The closed perspective permits nonnegative residual vectors at zero weight. -/
+def HullPerspective (X : Set (Fin k → ℝ)) : Set (ℝ × (Fin k → ℝ)) :=
+  {q | 0 ≤ q.1 ∧ 0 ≤ q.2 ∧ (q.1 ≠ 0 → q.1⁻¹ • q.2 ∈ X)}
+
+/-- Closedness of the perspective includes limits where the mixing weight vanishes. -/
+theorem hullPerspective_closed {X : Set (Fin k → ℝ)} (hX : IsClosed X) :
+    IsClosed (HullPerspective X) := by
+  apply isSeqClosed_iff_isClosed.mp
+  intro q q₀ hq ht
+  have ha := continuous_fst.tendsto q₀ |>.comp ht
+  have hv := continuous_snd.tendsto q₀ |>.comp ht
+  refine ⟨le_of_tendsto_of_tendsto tendsto_const_nhds ha
+      (Eventually.of_forall fun n => (hq n).1),
+    le_of_tendsto_of_tendsto tendsto_const_nhds hv
+      (Eventually.of_forall fun n => (hq n).2.1), ?_⟩
+  intro hn
+  have hn' : ∀ᶠ n in atTop, (q n).1 ≠ 0 :=
+    ha.eventually (eventually_ne_nhds hn)
+  apply hX.mem_of_tendsto (ha.inv₀ hn |>.smul hv)
+  exact hn'.mono fun n h => (hq n).2.2 h
+
+/-- Carathéodory embeds every hull witness into a fixed family of dimension plus one terms. -/
+theorem comprehensiveConvexHull_fixed_perspective {X : Set (Fin k → ℝ)}
+    (hX : ∀ z ∈ X, 0 ≤ z) {x : Fin k → ℝ} (hx : x ∈ ComprehensiveConvexHull X) :
+    ∃ (a : Fin (k + 1) → ℝ) (v : Fin (k + 1) → Fin k → ℝ),
+      (∀ i, (a i, v i) ∈ HullPerspective X) ∧ ∑ i, a i = 1 ∧ ∑ i, v i ≤ x := by
+  classical
+  obtain ⟨y, hy, hyx⟩ := hx
+  obtain ⟨ι, _, z, w, hz, hai, hw, hw1, hwz⟩ := eq_pos_convex_span_of_mem_convexHull hy
+  have hc : Fintype.card ι ≤ Fintype.card (Fin (k + 1)) := by
+    have hc := hai.card_le_finrank_succ.trans
+      (Nat.add_le_add_right (Submodule.finrank_le (vectorSpan ℝ (Set.range z))) 1)
+    simpa using hc
+  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hc
+  let a : Fin (k + 1) → ℝ := fun j => ∑ i, if e i = j then w i else 0
+  let v : Fin (k + 1) → Fin k → ℝ := fun j => ∑ i, if e i = j then w i • z i else 0
+  have ha (i : ι) : a (e i) = w i := by simp [a, e.injective.eq_iff]
+  have hv (i : ι) : v (e i) = w i • z i := by simp [v, e.injective.eq_iff]
+  refine ⟨a, v, ?_, ?_, ?_⟩
+  · intro j
+    by_cases hj : ∃ i, e i = j
+    · obtain ⟨i, rfl⟩ := hj
+      rw [ha, hv]
+      refine ⟨(hw i).le, fun l => mul_nonneg (hw i).le (hX (z i) (hz ⟨i, rfl⟩) l), ?_⟩
+      intro hi
+      simpa [smul_smul, hi] using hz ⟨i, rfl⟩
+    · have hnot : ∀ i, e i ≠ j := by simpa using hj
+      have ha0 : a j = 0 := by simp [a, hnot]
+      have hv0 : v j = 0 := by simp [v, hnot]
+      simp only [HullPerspective, Set.mem_ofPred_eq, ha0, hv0, le_refl, ne_eq, not_true_eq_false,
+        false_implies, and_self]
+  · dsimp [a]
+    rw [Finset.sum_comm]
+    simpa using hw1
+  · dsimp [v]
+    rw [Finset.sum_comm]
+    simpa [hwz] using hyx
+
+/-- Conversely, zero-weight residuals only add a comprehensive upward displacement. -/
+theorem comprehensiveConvexHull_of_fixed_perspective {X : Set (Fin k → ℝ)}
+    {x : Fin k → ℝ} (a : Fin (k + 1) → ℝ) (v : Fin (k + 1) → Fin k → ℝ)
+    (hp : ∀ i, (a i, v i) ∈ HullPerspective X)
+    (ha : ∑ i, a i = 1) (hv : ∑ i, v i ≤ x) : x ∈ ComprehensiveConvexHull X := by
+  classical
+  have hi : ∃ i, a i ≠ 0 := by
+    by_contra h
+    push Not at h
+    have hz : ∑ i, a i = 0 := Finset.sum_eq_zero fun i _ => h i
+    linarith
+  obtain ⟨i₀, hi₀⟩ := hi
+  let z₀ := (a i₀)⁻¹ • v i₀
+  have hz₀ : z₀ ∈ X := (hp i₀).2.2 hi₀
+  let z := fun i => if a i = 0 then z₀ else (a i)⁻¹ • v i
+  have hz : ∀ i, z i ∈ X := by
+    intro i
+    dsimp [z]
+    split_ifs with hi
+    · exact hz₀
+    · exact (hp i).2.2 hi
+  have hsum : ∑ i, a i • z i ≤ ∑ i, v i := by
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases hi : a i = 0
+    · simp only [hi, zero_smul]
+      exact (hp i).2.1
+    · simp [z, hi, smul_smul]
+  exact ⟨_, mem_convexHull_of_exists_fintype a z (fun i => (hp i).1) ha hz rfl, hsum.trans hv⟩
+
+/-- **Proposition 10.9:** a closed nonnegative set has a closed comprehensive convex hull. -/
+theorem proposition_10_9 {X : Set (Fin k → ℝ)} (hclosed : IsClosed X)
+    (hX : ∀ z ∈ X, 0 ≤ z) : IsClosed (ComprehensiveConvexHull X) := by
+  classical
+  apply isSeqClosed_iff_isClosed.mp
+  intro x x₀ hx ht
+  choose a v hp ha hv using fun n => comprehensiveConvexHull_fixed_perspective hX (hx n)
+  obtain ⟨M, hM⟩ := ht.bddAbove_range
+  have hxm (n : ℕ) (j : Fin k) : x n j ≤ M j := hM ⟨n, rfl⟩ j
+  let q := fun n => (a n, v n)
+  let K := Set.Icc (0 : (Fin (k + 1) → ℝ) × (Fin (k + 1) → Fin k → ℝ))
+    ((1 : Fin (k + 1) → ℝ), fun _ => M)
+  have hq : ∀ n, q n ∈ K := by
+    intro n
+    refine ⟨⟨fun i => (hp n i).1, fun i => (hp n i).2.1⟩, ?_, ?_⟩
+    · intro i
+      change a n i ≤ 1
+      have h := Finset.single_le_sum (fun j _ => (hp n j).1) (Finset.mem_univ i)
+      simpa only [ha n] using h
+    · intro i j
+      have h : v n i ≤ ∑ t, v n t :=
+        Finset.single_le_sum (fun t _ => (hp n t).2.1) (Finset.mem_univ i)
+      exact (h j).trans ((hv n j).trans (hxm n j))
+  obtain ⟨q₀, _, φ, hφ, hqt⟩ := (isCompact_Icc : IsCompact K).tendsto_subseq hq
+  have hpers : ∀ i, (q₀.1 i, q₀.2 i) ∈ HullPerspective X := by
+    intro i
+    have hc : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+        (Fin (k + 1) → Fin k → ℝ) => (q.1 i, q.2 i)) := by fun_prop
+    exact (hullPerspective_closed hclosed).mem_of_tendsto
+      (hc.continuousAt.tendsto.comp hqt) (Eventually.of_forall fun n => hp (φ n) i)
+  have hac : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+      (Fin (k + 1) → Fin k → ℝ) => ∑ i, q.1 i) := by fun_prop
+  have hvc : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+      (Fin (k + 1) → Fin k → ℝ) => ∑ i, q.2 i) := by fun_prop
+  have ha₀ : ∑ i, q₀.1 i = 1 := by
+    have hlim := hac.continuousAt.tendsto.comp hqt
+    have hconst : Tendsto (fun n => ∑ i, a (φ n) i) atTop (𝓝 (1 : ℝ)) := by
+      simpa only [ha] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1))
+    exact tendsto_nhds_unique hlim hconst
+  have hv₀ : ∑ i, q₀.2 i ≤ x₀ :=
+    le_of_tendsto_of_tendsto (hvc.continuousAt.tendsto.comp hqt)
+      (ht.comp hφ.tendsto_atTop) (Eventually.of_forall fun n => hv (φ n))
+  exact comprehensiveConvexHull_of_fixed_perspective q₀.1 q₀.2 hpers ha₀ hv₀
+
+open ClassicalDemand ConsumerChoice
+
+/-- Positive-price cost inequalities recover the comprehensive convex hull of a closed set. -/
+theorem comprehensiveConvexHull_recovered {X : Set (Fin k → ℝ)} (hclosed : IsClosed X)
+    (hX : ∀ z ∈ X, 0 ≤ z) (x : Fin k → ℝ) :
+    x ∈ ComprehensiveConvexHull X ↔ ∀ p : Fin k → ℝ, StrictlyPositive p →
+      supportFnE X p ≤ ((p ⬝ᵥ x : ℝ) : EReal) := by
+  rw [vcost_iii (proposition_10_9 hclosed hX) (comprehensiveConvexHull_convex X)
+    (fun _ hx _ hxy => comprehensiveConvexHull_upward hx hxy)
+    (comprehensiveConvexHull_nonnegative hX)]
+  apply forall_congr'
+  intro p
+  apply forall_congr'
+  intro hp
+  rw [comprehensiveConvexHull_extendedExpenditure hX hp]
+
+/-- **Proposition 10.11:** equality of expenditure at a target is equivalent to equality
+of its comprehensive convex upper contours. Empty contours use infinite expenditure. -/
+theorem proposition_10_11_iff {u w : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hw : ContinuousOn w (nonnegOrthant k)) (v : ℝ) :
+    ComprehensiveConvexHull (empConstraintSet u v) =
+      ComprehensiveConvexHull (empConstraintSet w v) ↔
+        ∀ p, StrictlyPositive p → ExtendedExpenditure u p v = ExtendedExpenditure w p v := by
+  constructor
+  · exact fun h _ hp => proposition_10_11_forward h hp
+  · intro he
+    ext x
+    rw [comprehensiveConvexHull_recovered (isClosed_empConstraintSet hu v) (fun _ hx => hx.1),
+      comprehensiveConvexHull_recovered (isClosed_empConstraintSet hw v) (fun _ hx => hx.1)]
+    exact forall_congr' fun p => forall_congr' fun hp => by
+      change (ExtendedExpenditure u p v ≤ _) ↔ (ExtendedExpenditure w p v ≤ _)
+      rw [he p hp]
+
+/-- **Corollary 10.12:** the expenditure functions agree exactly when all their hulls agree. -/
+theorem corollary_10_12 {u w : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hw : ContinuousOn w (nonnegOrthant k)) :
+    (∀ p, StrictlyPositive p → ∀ v, ExtendedExpenditure u p v = ExtendedExpenditure w p v) ↔
+      ∀ v, ComprehensiveConvexHull (empConstraintSet u v) =
+        ComprehensiveConvexHull (empConstraintSet w v) :=
+  ⟨fun h v => (proposition_10_11_iff hu hw v).mpr fun p hp => h p hp v,
+    fun h p hp v => (proposition_10_11_iff hu hw v).mp (h v) p hp⟩
+
+/-- A closed parameterized constraint graph has a closed perspective graph. -/
+theorem hullPerspective_closed_graph {X : ℝ → Set (Fin k → ℝ)}
+    (hX : IsClosed {q : ℝ × (Fin k → ℝ) | q.2 ∈ X q.1}) :
+    IsClosed {q : ℝ × (ℝ × (Fin k → ℝ)) | q.2 ∈ HullPerspective (X q.1)} := by
+  apply isSeqClosed_iff_isClosed.mp
+  intro q q₀ hq ht
+  have hr := continuous_fst.tendsto q₀ |>.comp ht
+  have ha := (continuous_fst.comp continuous_snd).tendsto q₀ |>.comp ht
+  have hv := (continuous_snd.comp continuous_snd).tendsto q₀ |>.comp ht
+  refine ⟨le_of_tendsto_of_tendsto tendsto_const_nhds ha
+      (Eventually.of_forall fun n => (hq n).1),
+    le_of_tendsto_of_tendsto tendsto_const_nhds hv
+      (Eventually.of_forall fun n => (hq n).2.1), ?_⟩
+  intro hn
+  have hn' : ∀ᶠ n in atTop, (q n).2.1 ≠ 0 := ha.eventually (eventually_ne_nhds hn)
+  exact hX.mem_of_tendsto (hr.prodMk_nhds (ha.inv₀ hn |>.smul hv))
+    (hn'.mono fun n h => (hq n).2.2 h)
+
+/-- Comprehensive convexification preserves a closed graph of nonnegative constraint sets. -/
+theorem comprehensiveConvexHull_closed_graph {X : ℝ → Set (Fin k → ℝ)}
+    (hclosed : IsClosed {q : ℝ × (Fin k → ℝ) | q.2 ∈ X q.1})
+    (hX : ∀ r z, z ∈ X r → 0 ≤ z) :
+    IsClosed {q : ℝ × (Fin k → ℝ) | q.2 ∈ ComprehensiveConvexHull (X q.1)} := by
+  classical
+  apply isSeqClosed_iff_isClosed.mp
+  intro t t₀ ht hlim
+  have hxt := continuous_snd.tendsto t₀ |>.comp hlim
+  choose a v hp ha hv using fun n => comprehensiveConvexHull_fixed_perspective
+    (hX (t n).1) (ht n)
+  obtain ⟨M, hM⟩ := hxt.bddAbove_range
+  let q := fun n => (a n, v n)
+  let K := Set.Icc (0 : (Fin (k + 1) → ℝ) × (Fin (k + 1) → Fin k → ℝ))
+    ((1 : Fin (k + 1) → ℝ), fun _ => M)
+  have hq : ∀ n, q n ∈ K := by
+    intro n
+    refine ⟨⟨fun i => (hp n i).1, fun i => (hp n i).2.1⟩, ?_, ?_⟩
+    · intro i
+      change a n i ≤ 1
+      have h := Finset.single_le_sum (fun j _ => (hp n j).1) (Finset.mem_univ i)
+      simpa only [ha n] using h
+    · intro i j
+      have h : v n i ≤ ∑ t, v n t :=
+        Finset.single_le_sum (fun t _ => (hp n t).2.1) (Finset.mem_univ i)
+      exact (h j).trans ((hv n j).trans (hM ⟨n, rfl⟩ j))
+  obtain ⟨q₀, _, φ, hφ, hqt⟩ := (isCompact_Icc : IsCompact K).tendsto_subseq hq
+  have hpers : ∀ i, (q₀.1 i, q₀.2 i) ∈ HullPerspective (X t₀.1) := by
+    intro i
+    have hc : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+        (Fin (k + 1) → Fin k → ℝ) => (q.1 i, q.2 i)) := by fun_prop
+    exact (hullPerspective_closed_graph hclosed).mem_of_tendsto
+      (((continuous_fst.tendsto t₀).comp (hlim.comp hφ.tendsto_atTop)).prodMk_nhds
+        (hc.continuousAt.tendsto.comp hqt)) (Eventually.of_forall fun n => hp (φ n) i)
+  have hac : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+      (Fin (k + 1) → Fin k → ℝ) => ∑ i, q.1 i) := by fun_prop
+  have hvc : Continuous (fun q : (Fin (k + 1) → ℝ) ×
+      (Fin (k + 1) → Fin k → ℝ) => ∑ i, q.2 i) := by fun_prop
+  have ha₀ : ∑ i, q₀.1 i = 1 := by
+    have hlim := hac.continuousAt.tendsto.comp hqt
+    have hconst : Tendsto (fun n => ∑ i, a (φ n) i) atTop (𝓝 (1 : ℝ)) := by
+      simpa only [ha] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1))
+    exact tendsto_nhds_unique hlim hconst
+  have hv₀ : ∑ i, q₀.2 i ≤ t₀.2 :=
+    le_of_tendsto_of_tendsto (hvc.continuousAt.tendsto.comp hqt)
+      (hxt.comp hφ.tendsto_atTop) (Eventually.of_forall fun n => hv (φ n))
+  exact comprehensiveConvexHull_of_fixed_perspective q₀.1 q₀.2 hpers ha₀ hv₀
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The complete construction and recovery of equivalent utility
+
+Kreps I, Propositions 10.13–10.14, pp. 245–248. The parameterized closed-graph theorem
+gives supremum attainment and exact upper contours. The constructed utility is continuous,
+monotone and quasiconcave, retains local insatiability, has the original expenditure,
+and is uniquely recovered by all positive-price inequalities. Infeasible targets use
+extended-real expenditure so that all real target levels are included.
+-/
+
+namespace Kreps.ExpenditureMinimization
+
+open ClassicalDemand ConsumerChoice Filter Topology
+variable {k : ℕ}
+
+/-- Continuity of utility makes its joint target/bundle upper-contour graph closed. -/
+theorem utility_contour_graph_closed {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) :
+    IsClosed {q : ℝ × (Fin k → ℝ) | q.2 ∈ empConstraintSet u q.1} := by
+  apply isSeqClosed_iff_isClosed.mp
+  intro q q₀ hq ht
+  have hr := continuous_fst.tendsto q₀ |>.comp ht
+  have hx := continuous_snd.tendsto q₀ |>.comp ht
+  have hx₀ : q₀.2 ∈ nonnegOrthant k := (exp_isClosed_nonnegOrthant k).mem_of_tendsto hx
+    (Eventually.of_forall fun n => (hq n).1)
+  have hulim := (hu q₀.2 hx₀).tendsto.comp (tendsto_nhdsWithin_iff.mpr
+    ⟨hx, Eventually.of_forall fun n => (hq n).1⟩)
+  exact ⟨hx₀, le_of_tendsto_of_tendsto hr hulim (Eventually.of_forall fun n => (hq n).2)⟩
+
+/-- **Proposition 10.13:** the supremum defining hull utility is attained. -/
+theorem hullUtility_attained {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {x : Fin k → ℝ}
+    (hx : x ∈ nonnegOrthant k) : HullUtility u x ∈ HullUtilityValues u x := by
+  have hclosed := comprehensiveConvexHull_closed_graph (utility_contour_graph_closed hu)
+    (fun _ _ hz => hz.1)
+  have hc : IsClosed (HullUtilityValues u x) :=
+    hclosed.preimage (by fun_prop : Continuous (fun v : ℝ => (v, x)))
+  exact hc.csSup_mem (hullUtilityValues_nonempty u hx) (hullUtilityValues_bddAbove hu hx)
+
+/-- **Equation (10.2):** the hull's upper contours are exactly the convexified original contours. -/
+theorem hullUtility_upperContour {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (v : ℝ) :
+    ComprehensiveConvexHull (empConstraintSet u v) = empConstraintSet (HullUtility u) v := by
+  ext x
+  constructor
+  · intro hx
+    have hx₀ := comprehensiveConvexHull_nonnegative (fun _ hz => hz.1) hx
+    exact ⟨hx₀, le_csSup (hullUtilityValues_bddAbove hu hx₀) hx⟩
+  · intro hx
+    exact comprehensiveConvexHull_mono (X := empConstraintSet u (HullUtility u x))
+      (Y := empConstraintSet u v) (fun _ hz => ⟨hz.1, hx.2.trans hz.2⟩)
+      (hullUtility_attained hu hx.1)
+
+/-- Hull utility is upper semicontinuous on the whole consumption domain. -/
+theorem hullUtility_upperSemicontinuous {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) :
+    UpperSemicontinuous (fun x : nonnegOrthant k => HullUtility u x.val) := by
+  intro x r hr
+  have hclosed : IsClosed {y : nonnegOrthant k | r ≤ HullUtility u y.val} := by
+    have hc := (proposition_10_9 (isClosed_empConstraintSet hu r) (fun _ hz => hz.1)).preimage
+      (continuous_subtype_val : Continuous (fun y : nonnegOrthant k => y.val))
+    rw [hullUtility_upperContour hu r] at hc
+    simpa only [empConstraintSet, Set.preimage_ofPred_eq,
+      Subtype.coe_prop, true_and] using hc
+  have hn := hclosed.isOpen_compl.mem_nhds (not_le_of_gt hr)
+  filter_upwards [hn] with y hy
+  exact lt_of_not_ge hy
+
+/-- **Proposition 10.13, continuity:** convexification preserves continuous utility,
+including boundary consumption bundles. -/
+theorem hullUtility_continuous {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) : ContinuousOn (HullUtility u) (nonnegOrthant k) :=
+  continuousOn_iff_continuous_domRestrict.mpr
+    (continuous_iff_lower_upperSemicontinuous.mpr
+      ⟨hullUtility_lowerSemicontinuous hu, hullUtility_upperSemicontinuous hu⟩)
+
+/-- **Proposition 10.13:** the constructed utility has exactly the original expenditure. -/
+theorem hullUtility_expenditure {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p) (v : ℝ) :
+    ExtendedExpenditure (HullUtility u) p v = ExtendedExpenditure u p v := by
+  unfold ExtendedExpenditure
+  rw [← hullUtility_upperContour hu v]
+  exact comprehensiveConvexHull_extendedExpenditure (fun _ hz => hz.1) hp
+
+/-- **Proposition 10.14, equation (10.3):** all positive prices recover the constructed contours. -/
+theorem proposition_10_14_contours {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (v : ℝ) (x : Fin k → ℝ) :
+    x ∈ empConstraintSet (HullUtility u) v ↔
+      ∀ p, StrictlyPositive p → ExtendedExpenditure u p v ≤ ((p ⬝ᵥ x : ℝ) : EReal) := by
+  rw [← hullUtility_upperContour hu v]
+  exact comprehensiveConvexHull_recovered (isClosed_empConstraintSet hu v) (fun _ hz => hz.1) x
+
+/-- **Proposition 10.14, equation (10.4):** the recovered utility is an attained maximum. -/
+theorem proposition_10_14_maximum {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    IsGreatest {v | ∀ p, StrictlyPositive p →
+      ExtendedExpenditure u p v ≤ ((p ⬝ᵥ x : ℝ) : EReal)} (HullUtility u x) := by
+  refine ⟨(proposition_10_14_contours hu _ x).mp ⟨hx, le_rfl⟩, ?_⟩
+  intro v hv
+  exact ((proposition_10_14_contours hu v x).mpr hv).2
+
+/-- **Proposition 10.13:** comprehensive convexification preserves local insatiability. -/
+theorem hullUtility_locallyNonsatiated {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) :
+    LocallyNonsatiated (nonnegOrthant k) (utilityPref (HullUtility u)) := by
+  classical
+  intro x hx ε hε
+  obtain ⟨ι, _, w, z, hw, hw1, hz, hzx⟩ := proposition_10_8.mp (hullUtility_attained hu hx)
+  have hne : Nonempty ι := by
+    by_contra hn
+    have : IsEmpty ι := not_nonempty_iff.mp hn
+    simp at hw1
+  let := hne
+  let F : (ι → Fin k → ℝ) → Fin k → ℝ :=
+    fun y => x + ((∑ i, w i • y i) - ∑ i, w i • z i)
+  have hF : Continuous (fun y => euclidDist (F y) x) := by
+    unfold euclidDist F
+    fun_prop
+  have hFx : euclidDist (F z) x < ε := by simpa [F, euclidDist] using hε
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (isOpen_lt hF continuous_const) z hFx
+  choose y hy hd hyu using fun i => hl (z i) (hz i).1 (δ / 2) (half_pos hδ)
+  have hyd : dist y z < δ := by
+    apply (dist_pi_lt_iff hδ).mpr
+    intro i
+    exact (dist_le_euclidDist (y i) (z i)).trans_lt ((hd i).trans_lt (half_lt_self hδ))
+  have hbetter (i : ι) : HullUtility u x < u (y i) :=
+    (hz i).2.trans_lt (lt_of_not_ge (hyu i).2)
+  obtain ⟨i₀, _, hmin⟩ := Finset.exists_min_image Finset.univ (fun i => u (y i))
+    Finset.univ_nonempty
+  have hsum : ∑ i, w i • y i ≤ F y := by
+    intro j
+    have h := hzx j
+    change (∑ i, w i • y i) j ≤ x j + ((∑ i, w i • y i) j - (∑ i, w i • z i) j)
+    linarith
+  have hFy : F y ∈ nonnegOrthant k := by
+    intro j
+    apply le_trans ?_ (hsum j)
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (hy i j)
+  have hval : u (y i₀) ≤ HullUtility u (F y) := by
+    apply le_csSup (hullUtilityValues_bddAbove hu hFy)
+    exact proposition_10_8.mpr ⟨ι, inferInstance, w, y, hw, hw1,
+      fun i => ⟨hy i, hmin i (Finset.mem_univ i)⟩, hsum⟩
+  have hstrict := (hbetter i₀).trans_le hval
+  exact ⟨F y, hFy, (hball hyd).le, hstrict.le, not_le_of_gt hstrict⟩
+
+/-- **Proposition 10.13:** the recovered utility is unique among continuous monotone
+quasiconcave utilities with the original expenditures. -/
+theorem hullUtility_unique {u w : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hw : ContinuousOn w (nonnegOrthant k))
+    (hqw : QuasiconcaveOn ℝ (nonnegOrthant k) w) (hmw : MonotoneOn w (nonnegOrthant k))
+    (he : ∀ p, StrictlyPositive p → ∀ v, ExtendedExpenditure u p v = ExtendedExpenditure w p v)
+    {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) : HullUtility u x = w x :=
+  regular_utility_unique (hullUtility_continuous hu) hw (hullUtility_quasiconcave hu) hqw
+    (hullUtility_monotone hu) hmw
+    (fun p hp v => (hullUtility_expenditure hu hp v).trans (he p hp v)) hx
+
+/-- **Proposition 10.13:** the explicit construction has all stated regularity properties,
+the exact upper contours, and preserves local insatiability when present. -/
+theorem proposition_10_13 {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) :
+    ContinuousOn (HullUtility u) (nonnegOrthant k) ∧
+      QuasiconcaveOn ℝ (nonnegOrthant k) (HullUtility u) ∧
+      MonotoneOn (HullUtility u) (nonnegOrthant k) ∧
+      (∀ v, ComprehensiveConvexHull (empConstraintSet u v) = empConstraintSet (HullUtility u) v) ∧
+      (LocallyNonsatiated (nonnegOrthant k) (utilityPref u) →
+        LocallyNonsatiated (nonnegOrthant k) (utilityPref (HullUtility u))) :=
+  ⟨hullUtility_continuous hu, hullUtility_quasiconcave hu, hullUtility_monotone hu,
+    hullUtility_upperContour hu, hullUtility_locallyNonsatiated hu⟩
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Utility from a candidate expenditure function
+
+Kreps I, Proposition 10.16, pp. 250–251. The target domain is a nonnegative interval
+containing zero and having no maximum. This allows both a finite open upper endpoint
+and an unbounded interval. Compact feasible target sets give an attained maximum.
+Exact upper contours imply upper semicontinuity, monotonicity and quasiconcavity.
+Separation and continuity of expenditure from above give local insatiability without
+assuming continuity of the constructed utility. The primitive hypotheses are slightly
+weaker than the book's joint-continuity assumption: target continuity suffices here.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+variable {k : ℕ}
+
+/-- Primitive candidate-expenditure assumptions on a possibly bounded target interval. -/
+structure CandidateSystem (e : (Fin k → ℝ) → ℝ → ℝ) (I : Set ℝ) : Prop where
+  /-- The lower endpoint is included. -/
+  zero_mem : 0 ∈ I
+  /-- Every permitted target is nonnegative. -/
+  nonnegative : ∀ v ∈ I, 0 ≤ v
+  /-- Every level between zero and a permitted target is permitted. -/
+  downward : ∀ v ∈ I, Set.Icc 0 v ⊆ I
+  /-- The upper endpoint is excluded, or the interval is unbounded. -/
+  no_max : ∀ v ∈ I, ∃ w ∈ I, v < w
+  /-- Each target has a regular price section. -/
+  price : ∀ v ∈ I, RegularPriceSection (fun p => e p v)
+  /-- Expenditure is continuous in the target on its full interval. -/
+  target_continuous : ∀ p, StrictlyPositive p → ContinuousOn (e p) I
+  /-- Expenditure increases strictly with the target. -/
+  target_strictMono : ∀ p, StrictlyPositive p → StrictMonoOn (e p) I
+  /-- Zero utility has zero expenditure. -/
+  zero : ∀ p, StrictlyPositive p → e p 0 = 0
+  /-- Expenditure is unbounded as the target approaches its upper endpoint. -/
+  unbounded : ∀ p, StrictlyPositive p → ∀ K : ℝ, ∃ v ∈ I, K < e p v
+
+/-- Feasible target levels in equation (10.6). -/
+def CandidateValues (e : (Fin k → ℝ) → ℝ → ℝ) (I : Set ℝ) (x : Fin k → ℝ) : Set ℝ :=
+  {v | v ∈ I ∧ x ∈ RecoveredContour (fun p => e p v)}
+
+/-- Equation (10.6), before attainment is established. -/
+noncomputable def CandidateUtility (e : (Fin k → ℝ) → ℝ → ℝ) (I : Set ℝ)
+    (x : Fin k → ℝ) : ℝ := sSup (CandidateValues e I x)
+
+/-- Zero is a feasible target at each consumption bundle. -/
+theorem candidateValues_zero {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    0 ∈ CandidateValues e I x := by
+  refine ⟨h.zero_mem, hx, fun p hp => ?_⟩
+  change e p 0 ≤ p ⬝ᵥ x
+  rw [h.zero p hp]
+  exact Finset.sum_nonneg fun i _ => mul_nonneg (hp i).le (hx i)
+
+/-- Unbounded expenditure bounds all feasible target levels strictly below an excluded target. -/
+theorem candidateValues_bounded {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) (x : Fin k → ℝ) :
+    ∃ b ∈ I, ∀ v ∈ CandidateValues e I x, v < b := by
+  obtain ⟨b, hb, hcost⟩ := h.unbounded 1 (fun _ => one_pos) ((1 : Fin k → ℝ) ⬝ᵥ x)
+  refine ⟨b, hb, fun v hv => ?_⟩
+  by_contra hvb
+  have hmono := (h.target_strictMono 1 (fun _ => one_pos)).monotoneOn hb hv.1
+    (le_of_not_gt hvb)
+  exact (not_le_of_gt hcost) (hmono.trans (hv.2.2 1 (fun _ => one_pos)))
+
+/-- The feasible targets form a compact set even when the allowed target interval has
+a finite open upper endpoint. -/
+theorem candidateValues_compact {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    IsCompact (CandidateValues e I x) := by
+  obtain ⟨b, hb, hbound⟩ := candidateValues_bounded h x
+  have hclosed : IsClosed (CandidateValues e I x) := by
+    apply isSeqClosed_iff_isClosed.mp
+    intro v v₀ hv ht
+    have hv₀ : v₀ ∈ Set.Icc 0 b := isClosed_Icc.mem_of_tendsto ht
+      (Eventually.of_forall fun n => ⟨h.nonnegative _ (hv n).1, (hbound _ (hv n)).le⟩)
+    have hvI := h.downward b hb hv₀
+    refine ⟨hvI, hx, fun p hp => ?_⟩
+    have hlim := (h.target_continuous p hp v₀ hvI).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨ht, Eventually.of_forall fun n => (hv n).1⟩)
+    exact le_of_tendsto hlim (Eventually.of_forall fun n => (hv n).2.2 p hp)
+  exact isCompact_Icc.of_isClosed_subset hclosed
+    (fun v hv => ⟨h.nonnegative v hv.1, (hbound v hv).le⟩)
+
+/-- **Proposition 10.16:** the supremum in equation (10.6) is an attained maximum. -/
+theorem candidateUtility_greatest {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    IsGreatest (CandidateValues e I x) (CandidateUtility e I x) := by
+  obtain ⟨v, hv⟩ := (candidateValues_compact h hx).exists_isGreatest
+    ⟨0, candidateValues_zero h hx⟩
+  simpa only [CandidateUtility, hv.csSup_eq] using hv
+
+/-- The recovered utility has precisely the candidate upper contours on its target domain. -/
+theorem candidateUtility_contour {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {v : ℝ} (hv : v ∈ I) :
+    empConstraintSet (CandidateUtility e I) v = RecoveredContour (fun p => e p v) := by
+  ext x
+  constructor
+  · intro hx
+    have hu := (candidateUtility_greatest h hx.1).1
+    exact ⟨hx.1, fun p hp => ((h.target_strictMono p hp).monotoneOn hv hu.1 hx.2).trans
+      (hu.2.2 p hp)⟩
+  · intro hx
+    exact ⟨hx.1, (candidateUtility_greatest h hx.1).2 ⟨hv, hx⟩⟩
+
+/-- **Proposition 10.16:** recovered utility is nondecreasing. -/
+theorem candidateUtility_monotone {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) : MonotoneOn (CandidateUtility e I) (nonnegOrthant k) := by
+  intro x hx y hy hxy
+  have hu := (candidateUtility_greatest h hx).1
+  exact (candidateUtility_greatest h hy).2 ⟨hu.1, recoveredSet_upward hu.2 hxy⟩
+
+/-- Upper contours at arbitrary real targets are closed, including targets outside the
+candidate's interval. -/
+theorem candidateUtility_closed_contour {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) (r : ℝ) :
+    IsClosed (empConstraintSet (CandidateUtility e I) r) := by
+  by_cases hr : r ≤ 0
+  · have heq : empConstraintSet (CandidateUtility e I) r = nonnegOrthant k := by
+      ext x
+      exact ⟨fun hx => hx.1, fun hx => ⟨hx, hr.trans
+        ((candidateUtility_greatest h hx).2 (candidateValues_zero h hx))⟩⟩
+    rw [heq]
+    exact exp_isClosed_nonnegOrthant k
+  · by_cases hrI : r ∈ I
+    · rw [candidateUtility_contour h hrI]
+      exact isClosed_recoveredSet _
+    · have heq : empConstraintSet (CandidateUtility e I) r = ∅ := by
+        apply Set.eq_empty_iff_forall_notMem.mpr
+        intro x hx
+        exact hrI (h.downward _ (candidateUtility_greatest h hx.1).1.1
+          ⟨(lt_of_not_ge hr).le, hx.2⟩)
+      rw [heq]
+      exact isClosed_empty
+
+/-- **Proposition 10.16:** recovered utility is upper semicontinuous. -/
+theorem candidateUtility_upperSemicontinuous {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) :
+    UpperSemicontinuous (fun x : nonnegOrthant k => CandidateUtility e I x.val) := by
+  intro x r hr
+  have hc : IsClosed {y : nonnegOrthant k | r ≤ CandidateUtility e I y.val} := by
+    simpa only [empConstraintSet, Set.preimage_ofPred_eq, Subtype.coe_prop, true_and] using
+      (candidateUtility_closed_contour h r).preimage
+        (continuous_subtype_val : Continuous (fun y : nonnegOrthant k => y.val))
+  filter_upwards [hc.isOpen_compl.mem_nhds (not_le_of_gt hr)] with y hy
+  exact lt_of_not_ge hy
+
+/-- **Proposition 10.16:** recovered utility is quasiconcave. -/
+theorem candidateUtility_quasiconcave {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) : QuasiconcaveOn ℝ (nonnegOrthant k) (CandidateUtility e I) := by
+  intro r x hx y hy a b ha hb hab
+  have hz := convex_nonnegOrthant k hx.1 hy.1 ha hb hab
+  by_cases hr : r ≤ 0
+  · exact ⟨hz, hr.trans ((candidateUtility_greatest h hz).2 (candidateValues_zero h hz))⟩
+  · have hrI := h.downward _ (candidateUtility_greatest h hx.1).1.1
+      ⟨(lt_of_not_ge hr).le, hx.2⟩
+    have hcx : x ∈ RecoveredContour (fun p => e p r) := by
+      rw [← candidateUtility_contour h hrI]; exact hx
+    have hcy : y ∈ RecoveredContour (fun p => e p r) := by
+      rw [← candidateUtility_contour h hrI]; exact hy
+    have hcz := convex_recoveredSet (fun p => e p r) hcx hcy ha hb hab
+    change a • x + b • y ∈ RecoveredContour (fun p => e p r) at hcz
+    rwa [← candidateUtility_contour h hrI] at hcz
+
+/-- The candidate function is exactly the constructed utility's expenditure. -/
+theorem candidateUtility_expenditure {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {v : ℝ} (hv : v ∈ I) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) : expenditure (CandidateUtility e I) p v = e p v := by
+  obtain ⟨x, hx, heq, hmin⟩ := proposition_10_15_attainment (h.price v hv) hp
+  change supportFn (empConstraintSet (CandidateUtility e I) v) p = e p v
+  rw [candidateUtility_contour h hv]
+  exact (supportFn_eq_of_mem_argmin ⟨hx, hmin⟩).trans heq
+
+/-- Continuity of candidate expenditure from above puts each contour in the closure
+of its strictly better contours. -/
+theorem candidateUtility_mem_closure_better {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    x ∈ closure {y | y ∈ nonnegOrthant k ∧ CandidateUtility e I x < CandidateUtility e I y} := by
+  let u := CandidateUtility e I
+  let Z : Set (Fin k → ℝ) := {y | y ∈ nonnegOrthant k ∧ u x < u y}
+  have hux := (candidateUtility_greatest h hx).1
+  have hZc : Convex ℝ Z := by
+    intro y hy z hz a b ha hb hab
+    have hc := candidateUtility_quasiconcave h (min (u y) (u z))
+      ⟨hy.1, min_le_left _ _⟩ ⟨hz.1, min_le_right _ _⟩ ha hb hab
+    exact ⟨hc.1, (lt_min hy.2 hz.2).trans_le hc.2⟩
+  have hZu : ∀ y ∈ Z, ∀ z, y ≤ z → z ∈ Z := by
+    intro y hy z hyz
+    have hz : z ∈ nonnegOrthant k := fun i => (hy.1 i).trans (hyz i)
+    exact ⟨hz, hy.2.trans_le (candidateUtility_monotone h hy.1 hz hyz)⟩
+  have hZclu : ∀ y ∈ closure Z, ∀ z, y ≤ z → z ∈ closure Z := by
+    intro y hy z hyz
+    have hm : Set.MapsTo (fun t => t + (z - y)) Z Z := by
+      intro t ht
+      exact hZu t ht _ (le_add_of_nonneg_right (sub_nonneg.mpr hyz))
+    have hc := map_mem_closure (by fun_prop : Continuous (fun t => t + (z - y))) hy hm
+    have he : y + (z - y) = z := by abel
+    rwa [he] at hc
+  have hZn : closure Z ⊆ nonnegOrthant k :=
+    closure_minimal (fun _ hz => hz.1) (exp_isClosed_nonnegOrthant k)
+  obtain ⟨w, hw, huw⟩ := h.no_max _ hux.1
+  have hne : (closure Z).Nonempty := by
+    obtain ⟨z, hz, _, _⟩ := proposition_10_15_attainment (h.price w hw)
+      (p := 1) (fun _ => one_pos)
+    exact ⟨z, subset_closure ⟨hz.1, huw.trans_le
+      ((candidateUtility_greatest h hz.1).2 ⟨hw, hz⟩)⟩⟩
+  apply (vcost_iii isClosed_closure hZc.closure hZclu hZn x).mpr
+  intro p hp
+  have hb := bddBelow_of_subset_nonneg hZn (fun i => (hp i).le)
+  rw [supportFnE_eq_coe hne hb]
+  apply EReal.coe_le_coe_iff.mpr
+  apply le_trans ?_ (hux.2.2 p hp)
+  have hI : ∀ᶠ v : ℝ in 𝓝[>] (u x), v ∈ I ∧ u x < v := by
+    filter_upwards [Ioo_mem_nhdsGT huw] with v hv
+    exact ⟨h.downward w hw ⟨(h.nonnegative _ hux.1).trans hv.1.le, hv.2.le⟩, hv.1⟩
+  have hlim : Tendsto (e p) (𝓝[>] (u x)) (𝓝 (e p (u x))) :=
+    (h.target_continuous p hp _ hux.1).tendsto.mono_left
+      (le_inf nhdsWithin_le_nhds (Filter.le_principal_iff.mpr (hI.mono fun _ hv => hv.1)))
+  apply ge_of_tendsto hlim
+  filter_upwards [hI] with v hv
+  obtain ⟨z, hz, heq, _⟩ := proposition_10_15_attainment (h.price v hv.1) hp
+  rw [← heq]
+  apply supportFn_le hb
+  exact subset_closure ⟨hz.1, hv.2.trans_le
+    ((candidateUtility_greatest h hz.1).2 ⟨hv.1, hz⟩)⟩
+
+/-- **Proposition 10.16:** recovered utility is locally insatiable, including at the boundary. -/
+theorem candidateUtility_locallyNonsatiated {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) :
+    LocallyNonsatiated (nonnegOrthant k) (utilityPref (CandidateUtility e I)) := by
+  intro x hx ε hε
+  have hc : Continuous (fun y : Fin k → ℝ => euclidDist y x) := by
+    unfold euclidDist
+    fun_prop
+  have hn : {y : Fin k → ℝ | euclidDist y x < ε} ∈ 𝓝 x :=
+    (isOpen_lt hc continuous_const).mem_nhds (by simpa [euclidDist] using hε)
+  obtain ⟨y, hy, hyu⟩ := (mem_closure_iff_nhds.mp
+    (candidateUtility_mem_closure_better h hx)) _ hn
+  exact ⟨y, hyu.1, hy.le, hyu.2.le, not_le_of_gt hyu.2⟩
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Jackson's expenditure–utility correspondence
+
+Kreps I, Proposition 10.17 and condition (10.7), pp. 253–254. Jackson's condition is
+equivalent to continuity of the utility constructed in equation (10.6). The contraction
+argument treats zero coordinates explicitly. Primitive normalized utility assumptions
+generate the candidate expenditure system and Jackson's condition; the two constructions
+are inverse. Existence, normalization, exact target range, expenditure equivalence and
+uniqueness hold for finite and infinite upper utility bounds alike.
+-/
+
+namespace Kreps.ExpenditureMinimization
+
+open ClassicalDemand ConsumerChoice Filter Topology
+variable {k : ℕ}
+
+/-- Jackson's condition (10.7), writing the higher target as `w = v + ε`. -/
+def JacksonCondition (e : (Fin k → ℝ) → ℝ → ℝ) (I : Set ℝ) : Prop :=
+  ∀ x ∈ nonnegOrthant k, ∀ v ∈ I, 0 < v → ∀ w ∈ I, v < w →
+    x ∈ RecoveredContour (fun p => e p w) →
+    ∃ a : ℝ, 0 < a ∧ a < 1 ∧ a • x ∈ RecoveredContour (fun p => e p v)
+
+/-- **Proposition 10.17, sufficiency:** Jackson's condition gives lower semicontinuity,
+including consumption bundles with zero coordinates. -/
+theorem candidateUtility_lowerSemicontinuous {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) (hJ : JacksonCondition e I) :
+    LowerSemicontinuous (fun x : nonnegOrthant k => CandidateUtility e I x.val) := by
+  intro x r hr
+  by_cases hr0 : r < 0
+  · exact Eventually.of_forall fun y => hr0.trans_le
+      ((candidateUtility_greatest h y.property).2 (candidateValues_zero h y.property))
+  obtain ⟨v, hrv, hvu⟩ := exists_between hr
+  obtain ⟨w, hvw, hwu⟩ := exists_between hvu
+  have hv0 : 0 < v := (le_of_not_gt hr0).trans_lt hrv
+  have hux := (candidateUtility_greatest h x.property).1
+  have hvI := h.downward _ hux.1 ⟨hv0.le, hvu.le⟩
+  have hwI := h.downward _ hux.1 ⟨(hv0.trans hvw).le, hwu.le⟩
+  have hxw : x.val ∈ RecoveredContour (fun p => e p w) := by
+    rw [← candidateUtility_contour h hwI]
+    exact ⟨x.property, hwu.le⟩
+  obtain ⟨a, ha0, ha1, ha⟩ := hJ x.val x.property v hvI hv0 w hwI hvw hxw
+  have hnear : ∀ᶠ y : nonnegOrthant k in 𝓝 x, a • x.val ≤ y.val := by
+    change ∀ᶠ y : nonnegOrthant k in 𝓝 x, ∀ i, a * x.val i ≤ y.val i
+    rw [eventually_all]
+    intro i
+    by_cases hz : x.val i = 0
+    · exact Eventually.of_forall fun y => by simpa [hz] using y.property i
+    · have hxi : 0 < x.val i := lt_of_le_of_ne (x.property i) (Ne.symm hz)
+      have hax : a * x.val i < x.val i := by nlinarith
+      have hc : Continuous (fun y : nonnegOrthant k => y.val i) :=
+        (continuous_apply i).comp continuous_subtype_val
+      exact (hc.continuousAt.eventually (eventually_gt_nhds hax)).mono fun _ hy => hy.le
+  filter_upwards [hnear] with y hy
+  exact hrv.trans_le ((candidateUtility_greatest h y.property).2
+    ⟨hvI, recoveredSet_upward ha hy⟩)
+
+/-- **Proposition 10.17, necessity:** continuity supplies the common contraction required
+by all strictly positive prices simultaneously. -/
+theorem candidateUtility_jackson {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I)
+    (hu : ContinuousOn (CandidateUtility e I) (nonnegOrthant k)) : JacksonCondition e I := by
+  intro x hx v hv _ w hw hvw hxw
+  have hxu : w ≤ CandidateUtility e I x :=
+    (candidateUtility_greatest h hx).2 ⟨hw, hxw⟩
+  obtain ⟨a, ha0, ha1, ha⟩ := finite_scale_down hu (fun _ : Unit => x)
+    (fun _ => hx) (fun _ => hvw.trans_le hxu)
+  refine ⟨a, ha0, ha1, ?_⟩
+  rw [← candidateUtility_contour h hv]
+  exact ⟨fun i => mul_nonneg ha0.le (hx i), (ha ()).le⟩
+
+/-- **Proposition 10.17:** the additional condition is equivalent to continuity of the
+utility recovered from a regular candidate expenditure function. -/
+theorem candidateUtility_continuous_iff_jackson {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) :
+    ContinuousOn (CandidateUtility e I) (nonnegOrthant k) ↔ JacksonCondition e I := by
+  refine ⟨candidateUtility_jackson h, fun hJ => ?_⟩
+  exact continuousOn_iff_continuous_domRestrict.mpr
+    (continuous_iff_lower_upperSemicontinuous.mpr
+      ⟨candidateUtility_lowerSemicontinuous h hJ, candidateUtility_upperSemicontinuous h⟩)
+
+/-- Normalization at zero follows from strict increase in target utility. -/
+theorem candidateUtility_zero {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) : CandidateUtility e I 0 = 0 := by
+  have hz : (0 : Fin k → ℝ) ∈ nonnegOrthant k := fun _ => le_rfl
+  have hu := (candidateUtility_greatest h hz).1
+  apply le_antisymm ?_ ((candidateUtility_greatest h hz).2 (candidateValues_zero h hz))
+  by_contra hn
+  have hs := h.target_strictMono 1 (fun _ => one_pos) h.zero_mem hu.1 (lt_of_not_ge hn)
+  have hb := hu.2.2 1 (fun _ => one_pos)
+  simp only [h.zero 1 (fun _ => one_pos), dotProduct_zero] at hs hb
+  exact (not_le_of_gt hs) hb
+
+/-- Every target is attained by the recovered utility, so its range is exactly the
+candidate's interval, including a finite open upper endpoint when applicable. -/
+theorem candidateUtility_range {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) :
+    (CandidateUtility e I) '' nonnegOrthant k = I := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨x, hx, rfl⟩
+    exact (candidateUtility_greatest h hx).1.1
+  · intro v hv
+    obtain ⟨x, hx, heq, _⟩ := proposition_10_15_attainment (h.price v hv)
+      (p := 1) (fun _ => one_pos)
+    refine ⟨x, hx.1, le_antisymm ?_ ((candidateUtility_greatest h hx.1).2 ⟨hv, hx⟩)⟩
+    by_contra hn
+    have hu := (candidateUtility_greatest h hx.1).1
+    have hs := h.target_strictMono 1 (fun _ => one_pos) hv hu.1 (lt_of_not_ge hn)
+    have hb := hu.2.2 1 (fun _ => one_pos)
+    rw [heq] at hb
+    exact (not_le_of_gt hs) hb
+
+/-- Uniqueness of recovery on the whole target range follows from the exact contour identity. -/
+theorem candidateUtility_unique {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {u : (Fin k → ℝ) → ℝ}
+    (hrange : ∀ x ∈ nonnegOrthant k, u x ∈ I)
+    (hcontour : ∀ v ∈ I, empConstraintSet u v = RecoveredContour (fun p => e p v))
+    {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) : u x = CandidateUtility e I x := by
+  have hu := (candidateUtility_greatest h hx).1
+  apply le_antisymm
+  · apply (candidateUtility_greatest h hx).2
+    refine ⟨hrange x hx, ?_⟩
+    rw [← hcontour _ (hrange x hx)]
+    exact ⟨hx, le_rfl⟩
+  · have hm := hu.2
+    rw [← hcontour _ hu.1] at hm
+    exact hm.2
+
+/-- A locally insatiable utility has no globally best consumption bundle. -/
+theorem locallyNonsatiated_globallyInsatiable {u : (Fin k → ℝ) → ℝ}
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) : GloballyInsatiable u := by
+  intro x hx
+  obtain ⟨y, hy, _, hyu⟩ := hl x hx 1 zero_lt_one
+  exact ⟨y, hy, lt_of_not_ge hyu.2⟩
+
+/-- **Proposition 10.17, utility to expenditure:** primitive normalized utility hypotheses
+give every candidate-system assumption on the full admissible target interval. -/
+theorem expenditure_candidateSystem {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (hu0 : u 0 = 0) :
+    CandidateSystem (expenditure u) {v | AdmissibleTarget u v} := by
+  have hg := locallyNonsatiated_globallyInsatiable hl
+  have hz : (0 : Fin k → ℝ) ∈ nonnegOrthant k := fun _ => le_rfl
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨hu0.le, ?_⟩
+    simpa only [hu0] using hg 0 hz
+  · intro v hv
+    simpa only [hu0] using hv.1
+  · intro v hv w hw
+    exact ⟨hu0.symm ▸ hw.1, by
+      obtain ⟨x, hx, hvx⟩ := hv.2
+      exact ⟨x, hx, hw.2.trans_lt hvx⟩⟩
+  · intro v hv
+    obtain ⟨x, hx, hvx⟩ := hv.2
+    obtain ⟨y, hy, hxy⟩ := hg x hx
+    exact ⟨u x, ⟨hv.1.trans hvx.le, y, hy, hxy⟩, hvx⟩
+  · intro v _
+    exact ⟨proposition_10_3a_value u v, proposition_10_4d u v,
+      fun p _ a ha => proposition_10_4a u p v ha,
+      fun _ _ hp hpq => proposition_10_4c_prices u hp hpq v⟩
+  · intro p hp
+    have hc := (proposition_10_3b_value hu hl).comp
+      (s := {v | AdmissibleTarget u v})
+      (f := fun v : ℝ => (p, v))
+      (continuous_const.prodMk continuous_id).continuousOn
+      (fun v hv => ⟨hp, hv⟩)
+    exact hc
+  · intro p hp v hv w hw hvw
+    exact proposition_10_4c_utility hu hp hv.1 hw hvw
+  · intro p hp
+    simpa only [hu0] using proposition_10_4b_zero u hp
+  · intro p hp K
+    exact proposition_10_4e hu hg hp K
+
+/-- At an admissible target, all positive-price inequalities recover the original regular
+utility's upper contour using real-valued expenditure. -/
+theorem regular_utility_real_contour {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    {v : ℝ} (hv : AdmissibleTarget u v) :
+    empConstraintSet u v = RecoveredContour (fun p => expenditure u p v) := by
+  obtain ⟨z, hz, hvz⟩ := hv.2
+  have hne : (empConstraintSet u v).Nonempty := ⟨z, hz, hvz.le⟩
+  have he : ∀ p, StrictlyPositive p → ExtendedExpenditure u p v = (expenditure u p v : EReal) :=
+    fun p hp => supportFnE_eq_coe hne
+      (bddBelow_of_subset_nonneg (fun _ hx => hx.1) (fun i => (hp i).le))
+  ext x
+  constructor
+  · intro hx
+    refine ⟨hx.1, fun p hp => ?_⟩
+    have hc := (regular_utility_contour_recovery hu hq hm v x).mp hx p hp
+    rw [he p hp] at hc
+    exact EReal.coe_le_coe_iff.mp hc
+  · intro hx
+    apply (regular_utility_contour_recovery hu hq hm v x).mpr
+    intro p hp
+    rw [he p hp]
+    exact EReal.coe_le_coe_iff.mpr (hx.2 p hp)
+
+/-- **Proposition 10.17, inverse identity:** constructing utility from its expenditure
+recovers the original normalized regular utility at every consumption bundle. -/
+theorem candidateUtility_of_expenditure {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (hu0 : u 0 = 0)
+    {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    CandidateUtility (expenditure u) {v | AdmissibleTarget u v} x = u x := by
+  apply Eq.symm
+  apply candidateUtility_unique (expenditure_candidateSystem hu hl hu0) ?_
+    (fun _ hv => regular_utility_real_contour hu hq hm hv) hx
+  intro y hy
+  exact ⟨hm (fun _ => le_rfl) hy hy, locallyNonsatiated_globallyInsatiable hl y hy⟩
+
+/-- **Proposition 10.17, necessity:** every normalized continuous regular utility generates
+an expenditure function satisfying Jackson's condition. -/
+theorem expenditure_jackson {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (hu0 : u 0 = 0) :
+    JacksonCondition (expenditure u) {v | AdmissibleTarget u v} := by
+  apply candidateUtility_jackson (expenditure_candidateSystem hu hl hu0)
+  exact hu.congr fun x hx => candidateUtility_of_expenditure hu hq hm hl hu0 hx
+
+/-- The constructed utility's admissible targets are exactly the original target interval. -/
+theorem candidateUtility_admissible {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) (v : ℝ) :
+    AdmissibleTarget (CandidateUtility e I) v ↔ v ∈ I := by
+  constructor
+  · intro hv
+    obtain ⟨x, hx, hvx⟩ := hv.2
+    have hv0 : 0 ≤ v := by simpa only [candidateUtility_zero h] using hv.1
+    exact h.downward _ (candidateUtility_greatest h hx).1.1 ⟨hv0, hvx.le⟩
+  · intro hv
+    refine ⟨?_, ?_⟩
+    · rw [candidateUtility_zero h]
+      exact h.nonnegative v hv
+    · obtain ⟨w, hw, hvw⟩ := h.no_max v hv
+      rw [← candidateUtility_range h] at hw
+      obtain ⟨x, hx, heq⟩ := hw
+      exact ⟨x, hx, heq.symm ▸ hvw⟩
+
+/-- **Proposition 10.16:** all stated properties of equation (10.6), under primitive
+candidate-expenditure assumptions and without Jackson's additional condition. -/
+theorem proposition_10_16 {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) :
+    (∀ x ∈ nonnegOrthant k,
+      IsGreatest (CandidateValues e I x) (CandidateUtility e I x)) ∧
+      UpperSemicontinuous (fun x : nonnegOrthant k => CandidateUtility e I x.val) ∧
+      QuasiconcaveOn ℝ (nonnegOrthant k) (CandidateUtility e I) ∧
+      MonotoneOn (CandidateUtility e I) (nonnegOrthant k) ∧
+      LocallyNonsatiated (nonnegOrthant k) (utilityPref (CandidateUtility e I)) :=
+  ⟨fun _ hx => candidateUtility_greatest h hx, candidateUtility_upperSemicontinuous h,
+    candidateUtility_quasiconcave h, candidateUtility_monotone h,
+    candidateUtility_locallyNonsatiated h⟩
+
+/-- **Proposition 10.17, uniqueness:** a continuous monotone quasiconcave utility with
+the required range and expenditure must equal the explicit candidate construction. -/
+theorem candidateUtility_unique_of_expenditure {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    (hrange : u '' nonnegOrthant k = I)
+    (he : ∀ p, StrictlyPositive p → ∀ v ∈ I, expenditure u p v = e p v)
+    {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) : u x = CandidateUtility e I x := by
+  apply candidateUtility_unique h (fun y hy => hrange ▸ ⟨y, hy, rfl⟩) ?_ hx
+  intro v hv
+  obtain ⟨z, hz, rfl⟩ := hrange.symm ▸ hv
+  have hvA : AdmissibleTarget u (u z) :=
+    ⟨hm (fun _ => le_rfl) hz hz, locallyNonsatiated_globallyInsatiable hl z hz⟩
+  rw [regular_utility_real_contour hu hq hm hvA]
+  ext y
+  change (y ∈ nonnegOrthant k ∧ ∀ p, StrictlyPositive p → expenditure u p (u z) ≤ p ⬝ᵥ y) ↔ _
+  constructor
+  · rintro ⟨hy, hcost⟩
+    refine ⟨hy, fun p hp => ?_⟩
+    change e p (u z) ≤ p ⬝ᵥ y
+    rw [← he p hp _ hv]
+    exact hcost p hp
+  · rintro ⟨hy, hcost⟩
+    refine ⟨hy, fun p hp => ?_⟩
+    rw [he p hp _ hv]
+    exact hcost p hp
+
+/-- **Proposition 10.17, existence:** every candidate satisfying Jackson's condition generates
+a normalized continuous regular utility with exactly its target range and expenditure. -/
+theorem proposition_10_17_existence {e : (Fin k → ℝ) → ℝ → ℝ} {I : Set ℝ}
+    (h : CandidateSystem e I) (hJ : JacksonCondition e I) :
+    ∃ u : (Fin k → ℝ) → ℝ,
+      ContinuousOn u (nonnegOrthant k) ∧ QuasiconcaveOn ℝ (nonnegOrthant k) u ∧
+      MonotoneOn u (nonnegOrthant k) ∧
+      LocallyNonsatiated (nonnegOrthant k) (utilityPref u) ∧ u 0 = 0 ∧
+      u '' nonnegOrthant k = I ∧
+      ∀ p, StrictlyPositive p → ∀ v ∈ I, expenditure u p v = e p v :=
+  ⟨CandidateUtility e I, (candidateUtility_continuous_iff_jackson h).mpr hJ,
+    candidateUtility_quasiconcave h, candidateUtility_monotone h,
+    candidateUtility_locallyNonsatiated h, candidateUtility_zero h,
+    candidateUtility_range h, fun _ hp _ hv => candidateUtility_expenditure h hv hp⟩
 
 end Kreps.ExpenditureMinimization
 
@@ -11446,3 +12443,65 @@ set_option linter.style.longLine false
 #print axioms Kreps.ExpenditureMinimization.hullUtility_quasiconcave
 #print axioms Kreps.ExpenditureMinimization.finite_scale_down
 #print axioms Kreps.ExpenditureMinimization.hullUtility_lowerSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.HullPerspective
+#print axioms Kreps.ExpenditureMinimization.hullPerspective_closed
+#print axioms Kreps.ExpenditureMinimization.comprehensiveConvexHull_fixed_perspective
+#print axioms Kreps.ExpenditureMinimization.comprehensiveConvexHull_of_fixed_perspective
+#print axioms Kreps.ExpenditureMinimization.proposition_10_9
+#print axioms Kreps.ExpenditureMinimization.comprehensiveConvexHull_recovered
+#print axioms Kreps.ExpenditureMinimization.proposition_10_11_iff
+#print axioms Kreps.ExpenditureMinimization.corollary_10_12
+#print axioms Kreps.ExpenditureMinimization.hullPerspective_closed_graph
+#print axioms Kreps.ExpenditureMinimization.comprehensiveConvexHull_closed_graph
+#print axioms Kreps.ExpenditureMinimization.utility_contour_graph_closed
+#print axioms Kreps.ExpenditureMinimization.hullUtility_attained
+#print axioms Kreps.ExpenditureMinimization.hullUtility_upperContour
+#print axioms Kreps.ExpenditureMinimization.hullUtility_upperSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.hullUtility_continuous
+#print axioms Kreps.ExpenditureMinimization.hullUtility_expenditure
+#print axioms Kreps.ExpenditureMinimization.proposition_10_14_contours
+#print axioms Kreps.ExpenditureMinimization.proposition_10_14_maximum
+#print axioms Kreps.ExpenditureMinimization.hullUtility_locallyNonsatiated
+#print axioms Kreps.ExpenditureMinimization.hullUtility_unique
+#print axioms Kreps.ExpenditureMinimization.proposition_10_13
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.mk
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.zero_mem
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.nonnegative
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.downward
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.no_max
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.price
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.target_continuous
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.target_strictMono
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.zero
+#print axioms Kreps.ExpenditureMinimization.CandidateSystem.unbounded
+#print axioms Kreps.ExpenditureMinimization.CandidateValues
+#print axioms Kreps.ExpenditureMinimization.CandidateUtility
+#print axioms Kreps.ExpenditureMinimization.candidateValues_zero
+#print axioms Kreps.ExpenditureMinimization.candidateValues_bounded
+#print axioms Kreps.ExpenditureMinimization.candidateValues_compact
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_greatest
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_contour
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_monotone
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_closed_contour
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_upperSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_quasiconcave
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_expenditure
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_mem_closure_better
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_locallyNonsatiated
+#print axioms Kreps.ExpenditureMinimization.JacksonCondition
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_lowerSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_jackson
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_continuous_iff_jackson
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_zero
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_range
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_unique
+#print axioms Kreps.ExpenditureMinimization.locallyNonsatiated_globallyInsatiable
+#print axioms Kreps.ExpenditureMinimization.expenditure_candidateSystem
+#print axioms Kreps.ExpenditureMinimization.regular_utility_real_contour
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_of_expenditure
+#print axioms Kreps.ExpenditureMinimization.expenditure_jackson
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_admissible
+#print axioms Kreps.ExpenditureMinimization.proposition_10_16
+#print axioms Kreps.ExpenditureMinimization.candidateUtility_unique_of_expenditure
+#print axioms Kreps.ExpenditureMinimization.proposition_10_17_existence

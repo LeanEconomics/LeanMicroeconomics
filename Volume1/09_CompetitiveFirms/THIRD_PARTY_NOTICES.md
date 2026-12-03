@@ -57,3 +57,15 @@ source citations. Chapter-specific wrappers explicitly identify the Kreps result
 | `MicroeconomicTheory/05_Production/MWGProduction/Cost.lean` | [CompetitiveFirms/Cost.lean](CompetitiveFirms/Cost.lean) |
 | `MicroeconomicTheory/05_Production/MWGProduction/ProfitFOC.lean` | [CompetitiveFirms/ProfitFOC.lean](CompetitiveFirms/ProfitFOC.lean) |
 | `MicroeconomicTheory/05_Production/MWGProduction/SupplySymmetry.lean` | [CompetitiveFirms/SupplySymmetry.lean](CompetitiveFirms/SupplySymmetry.lean) |
+
+The following additional local copies are from commit
+`c87ef8f1db292e9e2295d8f92c11634e2256bf31`, under the same substitutions.
+
+| Original module | Local module |
+| --- | --- |
+| `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/ExpContinuity.lean` | [ClassicalDemand/ExpContinuity](CompetitiveFirms/ClassicalDemand/ExpContinuity.lean) |
+| `MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/IntegrabilityBasic.lean` | [ClassicalDemand/IntegrabilityBasic](CompetitiveFirms/ClassicalDemand/IntegrabilityBasic.lean) |
+
+`GlobalCandidate.global_exists_supergradient` adapts the supporting-functional
+proof in `IntegrabilityBasic.integ_exists_supergradient` from the positive orthant
+to the whole price space. This adaptation is not counted as an unchanged copy.

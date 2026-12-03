@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 261 complete-copy checks, 52 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 8,578 named declarations passed
+The 2026-12-03 audit passed 263 complete-copy checks, 56 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 9,053 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -25,13 +25,15 @@ and the additional bridge theorems; see the generated [record](verification.json
 | Chapter 3 budgets → Chapter 4 observations | Lean proves equality of the budgets after packaging Chapter 4's sign proofs, and equivalence of rationalization with observed membership in Marshallian demand. |
 | Chapter 4 → Chapter 3 consumer theory | The actual Afriat construction supplies utility that rationalizes observations and gives nonempty convex demand on every budget, upper semicontinuity, local compact bounds and continuous indirect utility. |
 | Chapter 1 → Chapters 7–8 | Rationality has the same definition. The original rationality hypothesis supplies Chapter 7's menu representation and Chapter 8's finite efficient-frontier theorem. |
-| Chapter 9 → Chapter 10 | Firm input costs and consumer expenditure use identical minimization definitions. Chapter 9's actual nonconvex Shephard theorem supplies the Chapter 10 gradient. |
+| Chapter 6 → Chapter 8 | The original exponential utility and strict-concavity theorem supply the CARA risk-sharing utility. |
+| Chapters 9 ↔ 10 | Firm costs and consumer expenditure use identical minimization definitions. Chapter 9 supplies nonconvex Shephard differentiation and attained candidate-cost contours. Chapter 10 proves closedness of Chapter 9's actual nonnegative input hull. |
 | Chapter 3 → Chapter 10 | The indirect utility in the expenditure chapter equals Chapter 3's original value function. Spending to attain that utility recovers the original income, including zero income. |
 | Chapter 10 → Chapter 11 | The actual nonconvex expenditure theorem provides the derivative used in classical demand theory. |
 | Chapters 10–11 → Chapter 12 | Expenditure duality proves both surplus variation identities using the same indirect utility, including zero income. |
 | Chapter 9 → Chapter 13 | Industry profit aggregation and simultaneous attainment apply directly to the original firm profit and supply definitions. |
 | Chapter 14 → Chapter 15 | An explicit transport between the independent economy structures applies the actual first welfare theorem to a Chapter 14 equilibrium. |
 | Chapter 8 → Chapter 15 | Pareto efficiency uses the same all-weak/some-strict convention. |
+| Chapter 10 → equilibrium | Utility constructed from primitive candidate expenditures supplies the equilibrium local-insatiability hypothesis. |
 | Demand → equilibrium → contingent consumption | The Euclidean and ambient local-insatiability conventions are proved equivalent; contingent bundle values equal the finite product-space dot product. |
 | Environment and proof policy | All sixteen projects have identical Lean/Mathlib pins, transitive dependency revisions, Lean options and unchanged verifier scripts. All chapter sources and bridge proofs are freshly elaborated together and every named declaration's axioms are checked. |
 
@@ -41,7 +43,7 @@ coverage. Their inclusion here checks the implemented interfaces and copied foun
 Five additional fixed-point proof files from the pinned external LeanEconomics repository
 have separately verified original/adapted hashes and normalized proof bodies, documented
 in Chapter 14's provenance ledger. They are included in the fresh declaration audit but
-not counted among the 261 in-repository copies.
+not counted among the 263 in-repository copies.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in

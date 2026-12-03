@@ -144,7 +144,11 @@ intervals and uses Mathlib's second-countability theorem. See
 A possible upstream API should be checked against the existing monotone-function and
 ordered-correspondence results before proposing a generalization.
 
-Chapter 10's comprehensive convex hull and closedness counterexamples separate the
-roles of upward comprehensiveness and a nonnegative domain. Its cost-envelope and
+Chapter 10 proves that comprehensive convexification preserves closed sets in the
+nonnegative orthant and preserves closed graphs for parameterized families. Its proof
+uses fixed-size Carathéodory representations and compact weighted coordinates, retaining
+nonnegative residuals from weights tending to zero. The explicit counterexamples separate
+the roles of upward comprehensiveness and a nonnegative domain. See
+[ClosedHull](Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClosedHull.lean). Its cost-envelope and
 separation support reuse the existing MWG formalization; those proofs are attributed
 prerequisites, not new upstream candidates. No submission has been made.

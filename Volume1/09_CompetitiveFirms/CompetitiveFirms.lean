@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: KrepsFoundations contributors
 -/
 import CompetitiveFirms.Basic
-import CompetitiveFirms.ClassicalDemand.AppendixMC
 import CompetitiveFirms.Consumer.Prerequisites
 import CompetitiveFirms.Consumer.BudgetSets
 import CompetitiveFirms.ConsumerChoice.Commodities
@@ -15,6 +14,7 @@ import CompetitiveFirms.ClassicalDemand.Basic
 import CompetitiveFirms.ConsumerChoice.AppendixMA
 import CompetitiveFirms.ClassicalDemand.DualitySupport
 import CompetitiveFirms.ClassicalDemand.PrefProperties
+import CompetitiveFirms.ClassicalDemand.AppendixMC
 import CompetitiveFirms.Preference.StrictPreference
 import CompetitiveFirms.Preference.CountableUtility
 import CompetitiveFirms.Preference.ContinuousPreference
@@ -41,13 +41,28 @@ import CompetitiveFirms.ConsumerChoice.MatrixDefiniteness
 import CompetitiveFirms.ConsumerChoice.Slutsky
 import CompetitiveFirms.ClassicalDemand.RelationsBasic
 import CompetitiveFirms.Profit
+import CompetitiveFirms.ProductionProperties
+import CompetitiveFirms.SupplySymmetry
+import CompetitiveFirms.Recession
+import CompetitiveFirms.FiniteProductionData
+import CompetitiveFirms.ProfitExistence
+import CompetitiveFirms.ClassicalDemand.ExpContinuity
+import CompetitiveFirms.ClassicalDemand.IntegrabilityBasic
+import CompetitiveFirms.ProfitContinuity
+import CompetitiveFirms.ProductionDuality
+import CompetitiveFirms.CandidateProfit
 import CompetitiveFirms.ProfitFOC
 import CompetitiveFirms.Cost
-import CompetitiveFirms.ProductionProperties
-import CompetitiveFirms.FiniteProductionData
 import CompetitiveFirms.InputCosts
-import CompetitiveFirms.SupplySymmetry
+import CompetitiveFirms.CostDuality
+import CompetitiveFirms.ProfitEnvelope
+import CompetitiveFirms.CostRegularity
+import CompetitiveFirms.GeneralSupport
+import CompetitiveFirms.GlobalCandidate
 
 /-!
-# Kreps Chapter 9: competitive firms (work in progress)
+# Competitive firms
+
+Audited partial formalization of Kreps, Chapter 9. See `docs/source-map.md`
+for exact coverage, local-finiteness qualifications and remaining obligations.
 -/

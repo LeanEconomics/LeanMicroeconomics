@@ -24,8 +24,8 @@ condition. Both readings are recorded explicitly.
 
 The printed statement says a finite or compact feasible set has a nonempty frontier,
 without stating nonemptiness of that set. An efficient point must be feasible, so the
-empty set has no efficient points. `proposition_8_8_finite` includes `A.Nonempty`.
-The compact version remains open and must also include this condition.
+empty set has no efficient points. Both `proposition_8_8_finite` and `proposition_8_8_compact` include `A.Nonempty`.
+`empty_pareto_frontier` formally proves the counterexample.
 
 ## Single-peaked preferences
 
@@ -35,3 +35,14 @@ only on finite restrictions. An infinite ordered domain therefore needs no attai
 The printed majority rule counts weak preferences, including each indifferent voter in both
 counts. `KrepsMajority` retains this rule. `krepsMajority_iff` proves its equivalence to the
 reused strict-vote rule on the antisymmetric profiles required by Proposition 8.5.
+
+## Existence and uniqueness in the first conclusion on p. 191
+
+The printed first conclusion says there is a unique solution for every weighting vector
+when all but possibly one utility is strictly concave. Unrestricted sharing may fail to
+attain a maximum, as the preceding discussion explains. A zero welfare weight alone
+precludes an unrestricted maximum (`problem_8_8a`), even under strictly concave utilities.
+`sharing_maximum_unique` proves the appropriate at-most-one conclusion under strict
+concavity for all but possibly one household. For nonnegative consumption and nonnegative
+resources, `nonnegative_sharing_maximum` independently proves existence under continuity.
+The two theorems together give existence and uniqueness in that compact setting.

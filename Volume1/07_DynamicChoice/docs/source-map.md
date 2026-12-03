@@ -1,8 +1,11 @@
 # Chapter 7 source map
 
-This chapter is in progress. The implemented results below cover the standard menu
-representation, the changing-tastes characterization with singleton antisymmetry and
-the literal menu examples. Problems 7.1, 7.2 and 7.4 and Appendix 6 remain open.
+This chapter is in progress. The implemented results cover the standard menu
+representation, changing-tastes characterization with singleton antisymmetry, literal
+menu examples, Problems 7.1–7.3 and the main representation in Problem 7.4. The additional
+additive representation, general joint reward/menu argument and substantial Appendix 6
+obligations remain open. The appendix inventory distinguishes the new partial foundations
+from the unrestricted source results.
 
 Printed pages refer to Kreps, *Microeconomic Foundations I*. A finite nonempty menu
 is represented by `Menu X`, a subtype of `Finset X`. Under `Finite X` this represents
@@ -13,24 +16,28 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 | --- | --- | --- |
 | §7.1, pp. 148–150 | Menus and meal outcomes, menu values and complete contingent plans | Complete for the literal example. `Menu`, `menuValue`, `menuValue_attained`, `CondensedMealPlan`, `CompleteMealPlan`, `seven_menus`, `condensed_plan_card`, `complete_plan_card`, `fish_plan_card` and `strategic_menu_values`. |
 | §7.1, pp. 150–153 | Infinite-horizon consumption and savings, optimal consumption fraction and value | Pending. Requires the exact Appendix 6 Example 2 solution and its probability/optimality proof. |
-| §7.2, pp. 152–153 | Dynamic programming methods | Pending. Full development is inventoried in [Appendix 6](appendix6-source-map.md). |
+| §7.2, pp. 152–153 | Dynamic programming methods | Partial. Nonnegative discrete Bellman and finite-horizon optimality, positive-reward convergence, history envelopes and the delayed-loss example are implemented. The precise restrictions and remaining development are inventoried in [Appendix 6](appendix6-source-map.md). |
 | Proposition 7.1, p. 154 | Rational menu preference is represented by maximum outcome utility exactly when the union-indifference condition holds | Complete. `proposition_7_1` proves both directions from `Rational r` and `Finite X`. `menuValue_of_union_max` proves the finite-menu induction. The finite representation is the attributed Chapter 1 result `proposition_1_8`. |
 | §7.3, p. 155 | Singleton menu preferences identify second-stage preferences | Complete. `singleton_ranking`. |
 | §7.3, pp. 155–156 | Paying for flexibility after choosing one menu, and paying to restrict later options, conflict with stable preferences | Partial. `costly_restriction` proves the strict loss from restricting a menu and lowering a strictly valued immediate reward. The two-observation flexibility argument with a general joint outcome/reward preference remains pending. |
 | §7.4, p. 156 | Anticipated changing tastes, fish/chicken/steak ranking | Complete literal construction. `temptedMeal_mem`, `temptedMeal_maximizes`, `changing_tastes_literal_values` and `changing_tastes_not_standard`. |
 | §7.4, pp. 157–158 | Resisting temptation has a cost, producing the second displayed ranking | Complete literal valuation. `selfControlValue`, `self_control_literal_values`, `self_control_not_standard`. The literature's general self-control representation theorem is mentioned by the book without a formal statement. |
-| §7.4, pp. 158–159 | Two possible taste states generate the displayed preference for flexibility | Complete literal valuation. `flexibilityStateUtility`, `flexibility_literal_values` and `flexibility_not_standard`. The general finite-state representation is Problem 7.4 and remains pending. |
+| §7.4, pp. 158–159 | Two possible taste states generate the displayed preference for flexibility | Complete literal valuation. `flexibilityStateUtility`, `flexibility_literal_values` and `flexibility_not_standard`. The main general finite-state representation is completed as `problem_7_4`. |
 | §7.4, pp. 159–161 | Complexity, heuristics and the standard model's behavioral assumptions | Expository discussion. It states no universal quantitative claim that a heuristic approximates an optimum. |
-| Problem 7.1(a–e), pp. 162–163 | Asparagus/broccoli commitment, stable tastes, acquired tastes, naive and sophisticated changing tastes | Pending all parts, including the global optimization argument for the numerical acquired-taste solution. |
-| Problem 7.2(a–c), pp. 163–164 | Hyperbolic discounting with square-root utility, commitment, naive and sophisticated plans | Pending all parts. |
+| Problem 7.1(a,b), p. 162 | Equal-allocation commitment and stable sequential choice | Complete. `problem_7_1a`, `problem_7_1b` and `stable_future_optimal` prove global optimality of 25 for each consumption and savings 50. Boundary utility is explicitly negative infinity. |
+| Problem 7.1(c), pp. 162–163 | Stable acquired-taste optimization and sequential implementation | Complete exact solution. `acquiredTaste_root_exists` constructs a root of the derived marginal value in `[25,90]`; `acquiredTasteMarginal_strictAnti` and `acquiredTasteValue_optimal` prove global reduced optimality. `acquiredTail_optimal` supplies the conditional allocation. `problem_7_1c` proves global full-plan optimality, budget and sequential consistency. The exact implicit solution is used instead of an uncertified decimal approximation. |
+| Problem 7.1(d), p. 163 | Naive changing tastes | Complete. `problem_7_1d` proves initial consumption 25 of each vegetable and future consumption `100/3` asparagus and `50/3` broccoli, including later-self global optimality. |
+| Problem 7.1(e), p. 163 | Sophisticated changing tastes | Complete exact solution. `sophisticatedVegetable_root_exists` constructs a root in `[22,23]` of `125000 + 2500a - 300a² - 3a³`. `sophisticatedVegetableProduct_optimal`, the optimal broccoli/savings split and `problem_7_1e` prove global optimality for every nonnegative feasible sequential plan. |
+| Problem 7.2(a–c), pp. 163–164 | Hyperbolic discounting with square-root utility, commitment, naive and sophisticated plans | Complete. `problem_7_2a`, `problem_7_2b`, `problem_7_2c`, `laterConsumption_optimal` and the square-root allocation bounds prove global optima and exact plans. Commitment is `(10000,2500,1600)/141`, naive behavior is `(10000,3280,820)/141`, and sophisticated behavior is `(6250,1960,490)/87`. |
 | Problem 7.3, pp. 164–165 | Two complete, transitive, antisymmetric orders, unique later choices and the first-stage composition | Complete. `problem_7_3` takes rational menu preferences, union indifference to a constituent and singleton antisymmetry. `CommitmentPreference` and `RevealedLaterPreference` are exactly the two relations constructed in the book. `selectedOutcome_contraction` and `laterPreference_transitive` supply the key steps. |
-| Problem 7.4, p. 165 | Flexibility and irrelevance characterize a finite subjective-state maximum representation with increasing aggregator | Pending both directions and the additional additive representation discussed in the final paragraph. |
+| Problem 7.4, p. 165 | Flexibility and irrelevance characterize a finite subjective-state maximum representation with increasing aggregator | Main statement complete in both directions. `problem_7_4` uses `Rational r` and `Finite X`; the constructed finite state space is `Menu X`, and the aggregator is strictly increasing on exactly the range required in the source. `union_no_gain_iff` supplies the key finite union argument. The additional additive representation discussed in the final paragraph remains pending. |
 
 ## Library map
 
-The implemented statements are in [Menus](../DynamicChoice/Menus.lean),
-[ChangingTastes](../DynamicChoice/ChangingTastes.lean) and
-[MenuExamples](../DynamicChoice/MenuExamples.lean).
+The [chapter README](../README.md) lists all 19 modules and their checked theorem counts.
+The consumption problems build on the reusable logarithmic and square-root allocation
+lemmas. Menu representations use the same local `Rational`, `Represents` and finite
+utility definitions as the initial chapter material.
 
 The three prerequisite files are full attributed copies from Chapter 1. Their complete
 copy mappings are recorded for integration into the repository's consistency inventory.

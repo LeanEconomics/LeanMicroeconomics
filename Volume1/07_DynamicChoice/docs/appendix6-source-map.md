@@ -1,29 +1,31 @@
 # Appendix 6 source inventory
 
-Appendix 6, printed pp. 485–533, belongs to Chapter 7. Its full formalization is
-pending at this checkpoint. The entries distinguish its general, potentially unbounded
-theory from the stationary discounted applications.
+Appendix 6, printed pp. 485–533, belongs to Chapter 7. Its full formalization remains
+pending. This checkpoint develops nonnegative discrete Bellman theory, general measurable
+positive-reward convergence, history envelopes and the delayed-loss counterexample.
+The entries distinguish these partial results from the general signed, potentially
+unbounded theory and from the stationary discounted applications.
 
 | Source | Required development | Status |
 | --- | --- | --- |
 | A6.1, pp. 485–489 | Examples 1–7, listed below | Pending |
-| A6.2, pp. 489–494 | Finite and infinite horizons, histories, feasible contingent strategies, transition laws, induced path probabilities and conditional expected values, including quasi-integrable extended values | Pending |
-| Proposition A6.1, pp. 494–495 | Bellman's equation for the optimal value and the contingent epsilon-optimal strategy construction | Pending |
-| Definitions A6.2–A6.3, p. 496 | Conserving and unimprovable strategies | Pending |
-| Equations A6.3–A6.4, pp. 496–497 | Iterated preservation and iterated no-improvement inequalities | Pending |
-| Proposition A6.4, p. 497 | Every everywhere-optimal strategy is conserving and unimprovable | Pending |
-| Proposition A6.5, p. 497 | Both converse implications in finite-horizon problems | Pending |
+| A6.2, pp. 489–494 | Finite and infinite horizons, histories, feasible contingent strategies, transition laws, induced path probabilities and conditional expected values, including quasi-integrable extended values | Partial interface. `DiscreteDecisionProblem` isolates nonnegative extended values, discrete transition probabilities, the tower law and contingent pasting. `onePeriodProblem` constructs these laws directly on an arbitrary outcome space, with a binary witness. General history-based strategies, induced infinite path measures and signed quasi-integrability remain pending. |
+| Proposition A6.1, pp. 494–495 | Bellman's equation for the optimal value and the contingent epsilon-optimal strategy construction | Partial. `bellman_nonnegative` derives the equation from tower/pasting laws. `contingent_expectation_sup` proves interchange of discrete expectation and contingent selection without finite-state, boundedness or attainment assumptions. General signed path-measure implementation remains pending. |
+| Definitions A6.2–A6.3, p. 496 | Conserving and unimprovable strategies | Defined as `Conserving` and `Unimprovable` for `DiscreteDecisionProblem`. The general signed-domain definitions remain pending. |
+| Equations A6.3–A6.4, pp. 496–497 | Iterated preservation and iterated no-improvement inequalities | Partial. `conserving_transitionIterate` and `unimprovable_transitionIterate` prove the finite iteration identities/inequalities for the nonnegative discrete interface. General signed histories remain pending. |
+| Proposition A6.4, p. 497 | Every everywhere-optimal strategy is conserving and unimprovable | Partial. `optimal_conserving_unimprovable` proves both implications in the nonnegative discrete interface. General signed path-measure form remains pending. |
+| Proposition A6.5, p. 497 | Both converse implications in finite-horizon problems | Partial. `conserving_optimal_finite` and `unimprovable_optimal_finite` prove both converse implications when terminal-history utility is common to strategies. General signed histories remain pending. |
 | Counterexamples, pp. 497–499 | Waiting for reward `(t+1)/(t+2)` versus never taking, and taking reward `-1` versus waiting forever | Pending |
-| Definition A6.6 and Proposition A6.7, pp. 499–501 | Upper/lower history envelopes and convergence, conserving optimality under upper convergence and unimprovable optimality under lower convergence | Pending |
-| Proposition A6.8, pp. 501–504 | Positive, negative and bounded discounted rewards, extended values, geometric envelope bounds and continuation-value bookkeeping | Pending |
+| Definition A6.6 and Proposition A6.7, pp. 499–501 | Upper/lower history envelopes and convergence, conserving optimality under upper convergence and unimprovable optimality under lower convergence | Partial foundations. `upperHistoryEnvelope`, `lowerHistoryEnvelope`, their monotonicity and own-utility bounds are defined over arbitrary complete lattices and history spaces with perfect recall. Proposition A6.7's optimality implications remain pending. |
+| Proposition A6.8, pp. 501–504 | Positive, negative and bounded discounted rewards, extended values, geometric envelope bounds and continuation-value bookkeeping | Partial. `positive_rewards_lower_envelope` and `positive_rewards_lower_convergence` prove lower convergence for nonnegative adapted rewards, including infinite values. Negative rewards, bounded discounted geometric bounds and signed continuation accounting remain pending. |
 | A6.6, pp. 504–506 | State reduction and laws of motion conditional on the current state and action | Pending |
 | A6.7, pp. 506–509 | Finite-horizon backward induction and the literal consumption/parking examples | Pending |
 | A6.8, pp. 509–512 | Stationary environments and strategies, stationary Bellman equation, bounded fixed-point uniqueness | Pending |
 | A6.9, pp. 512–516 | Unimprovability method for infinite-horizon solutions, job search, consumption and the button machine | Pending |
 | Definition A6.9 and Proposition A6.10(a–d), pp. 516–518 | Upper/lower transience, policy improvement, comparison against lower-transient alternatives and optimality of conserving upper-transient strategies | Pending |
-| Proposition A6.11, pp. 519–520 | Convergence of truncated strategy values under the one-sided uniform bound on the positive or negative total reward | Pending |
-| Counterexample, p. 520 | Delayed unavoidable loss, failure of interchange of optimization and horizon limits | Pending |
-| Proposition A6.12(a–b), pp. 520–521 | Lower bound on limiting optimal truncated values and convergence under positive or bounded discounted rewards | Pending |
+| Proposition A6.11, pp. 519–520 | Convergence of truncated strategy values under the one-sided uniform bound on the positive or negative total reward | Partial. `positive_strategy_value_converges` proves the nonnegative case on arbitrary measurable path spaces by monotone convergence, without boundedness or finite-state assumptions. Mixed-sign rewards with either one-sided uniform bound remain pending. |
+| Counterexample, p. 520 | Delayed unavoidable loss, failure of interchange of optimization and horizon limits | Complete literal construction in `DelayedLoss`. Every fixed countdown plan has total value `-1`, each finite-horizon optimum is `0`, and their limit differs from the infinite-horizon optimum. |
+| Proposition A6.12(a–b), pp. 520–521 | Lower bound on limiting optimal truncated values and convergence under positive or bounded discounted rewards | Partial. `optimal_value_le_liminf` proves part (a) for nonnegative extended values; `positive_optimal_value_converges` proves the positive-reward case of part (b), allowing infinite optima. The signed and bounded-discounted cases remain pending. |
 | A6.12, pp. 521–527 | Literal applications, especially television purchase and Bayesian bandit | Pending |
 | A6.13, pp. 527–528 | Other optimality criteria, nonstandard preference and continuous-time extensions | Expository scope discussion. No assertion that the preceding theorems establish these extensions. |
 | A6.14, pp. 528–530 | Multi-armed bandits, index comparison claims, applicability restrictions and complexity | Pending mathematical claims. Expository comparisons need explicit source qualifications. |

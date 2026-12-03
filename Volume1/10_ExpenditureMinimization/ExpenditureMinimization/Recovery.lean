@@ -13,8 +13,8 @@ Kreps I, Sections 10.5–10.6, pp. 242–248. Comprehensive convexification pres
 expenditure. For continuous, nondecreasing, quasiconcave utility, the full family
 of expenditures recovers every upper contour and the utility itself. Extended-real
 expenditure records infeasible targets as infinity, including targets above a bounded
-utility's supremum. The general construction from nonconvex utility is a separate
-obligation in Proposition 10.13.
+utility's supremum. The general construction from nonconvex utility is completed
+in `HullUtility` and `UtilityRecovery`.
 -/
 
 namespace Kreps.ExpenditureMinimization

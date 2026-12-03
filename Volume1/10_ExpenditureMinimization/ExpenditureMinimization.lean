@@ -59,6 +59,12 @@ import ExpenditureMinimization.ClosedHullCounterexamples
 
 import ExpenditureMinimization.HullUtility
 
+import ExpenditureMinimization.ClosedHull
+import ExpenditureMinimization.UtilityRecovery
+
+import ExpenditureMinimization.CandidateUtility
+import ExpenditureMinimization.JacksonRecovery
+
 /-!
 # Chapter 10 expenditure minimization and its prerequisites
 

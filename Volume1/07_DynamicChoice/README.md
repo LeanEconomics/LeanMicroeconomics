@@ -3,17 +3,20 @@
 This is the independent `Volume1/07_DynamicChoice` proof project in Kreps Foundations.
 Its Lake package and Lean library are `DynamicChoice`, with namespace `Kreps.DynamicChoice`.
 
-Chapter 7 is in progress. This checkpoint implements Proposition 7.1, Problem 7.3,
-the literal menu examples and supporting menu-choice mathematics. The
-[source map](docs/source-map.md) records the remaining work, including Problems 7.1,
-7.2 and 7.4 and the [complete Appendix 6 inventory](docs/appendix6-source-map.md).
+Chapter 7 is in progress. This checkpoint implements Proposition 7.1, all parts of
+Problems 7.1–7.3, the main representation in Problem 7.4, and the literal menu examples.
+It also develops nonnegative discrete Bellman theory and positive-reward convergence
+on general measurable path spaces. The [source map](docs/source-map.md) records the
+remaining general reward/menu argument, the additional additive representation in
+Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 65 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 38 new Chapter 7 theorems. Completion of a source item is stated separately
-from checking the current library's proofs.
+The library contains 195 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 168 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 115 named declarations.
+compilation and the transitive-axiom audit of all 309 named declarations across 19 modules.
+The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |
@@ -23,6 +26,25 @@ compilation and the transitive-axiom audit of all 115 named declarations.
 | [Menus](DynamicChoice/Menus.lean) | 9 | Nonempty finite menus, union maxima, Proposition 7.1 and costly restriction. |
 | [ChangingTastes](DynamicChoice/ChangingTastes.lean) | 13 | Union selection, contraction, pair-revealed preference and complete Problem 7.3. |
 | [MenuExamples](DynamicChoice/MenuExamples.lean) | 16 | Eight condensed and 48 contingent plans, three fish plans, and the literal changing-taste, self-control and flexibility examples. |
+| [Flexibility](DynamicChoice/Flexibility.lean) | 18 | Both directions of Problem 7.4's finite subjective-state representation, including strict increase on the range. |
+| [LogAllocation](DynamicChoice/LogAllocation.lean) | 3 | Global weighted-log allocation and negative-infinite boundary utility. |
+| [VegetableConsumption](DynamicChoice/VegetableConsumption.lean) | 10 | Exact stable and naive vegetable plans, global future allocation and Problems 7.1(a,b,d). |
+| [SophisticatedVegetables](DynamicChoice/SophisticatedVegetables.lean) | 14 | Constructed cubic root, global product optimization and Problem 7.1(e). |
+| [AcquiredTastes](DynamicChoice/AcquiredTastes.lean) | 19 | Constructed marginal-value root, global acquired-taste optimization and sequential consistency in Problem 7.1(c). |
+| [SquareRootAllocation](DynamicChoice/SquareRootAllocation.lean) | 7 | Global and strict weighted square-root allocation, including zero consumption. |
+| [HyperbolicDiscounting](DynamicChoice/HyperbolicDiscounting.lean) | 14 | Exact commitment, naive and sophisticated plans in Problem 7.2(a–c). |
+| [DiscreteExpectation](DynamicChoice/DiscreteExpectation.lean) | 6 | Extended nonnegative discrete expectation, directed suprema and contingent selections. |
+| [PrincipleOfOptimality](DynamicChoice/PrincipleOfOptimality.lean) | 10 | Bellman equation from tower/pasting laws, conserving/unimprovable strategies and finite-horizon converse implications. |
+| [OnePeriodDecision](DynamicChoice/OnePeriodDecision.lean) | 4 | Concrete arbitrary-outcome decision model satisfying the tower/pasting interface, with a binary example. |
+| [PositiveRewards](DynamicChoice/PositiveRewards.lean) | 9 | Truncation, general measurable positive-reward convergence and convergence of optimal values. |
+| [HistoryEnvelopes](DynamicChoice/HistoryEnvelopes.lean) | 8 | Upper/lower envelopes, perfect recall and lower convergence for positive adapted rewards. |
+| [DelayedLoss](DynamicChoice/DelayedLoss.lean) | 8 | Literal delayed-loss counterexample to interchanging horizon limits and optimization. |
+
+The Bellman interface permits infinite history and strategy spaces and infinite nonnegative
+values. Its tower and pasting laws are explicit assumptions, with concrete witnesses in
+`OnePeriodDecision`; deriving these laws from general history-based path measures and
+handling signed quasi-integrable utility remain pending. A theorem proved for that interface
+does not complete the unrestricted Appendix 6 statement.
 
 ## Build and verification
 

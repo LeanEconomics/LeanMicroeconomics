@@ -21,10 +21,10 @@ underscore, for example `import ChoicePreferenceUtility` for Chapter 1.
 | [Volume1/04_RevealedPreference](Volume1/04_RevealedPreference/README.md) | 4. Revealed Preference and Afriat’s Theorem | 137 theorems / 192 declarations; fresh audit passed | [Chapter overview](Volume1/04_RevealedPreference/README.md) |
 | [Volume1/05_ChoiceUnderUncertainty](Volume1/05_ChoiceUnderUncertainty/README.md) | 5. Choice under Uncertainty | 276 theorems / 415 declarations; fresh audit passed | [Chapter overview](Volume1/05_ChoiceUnderUncertainty/README.md) |
 | [Volume1/06_UtilityForMoney](Volume1/06_UtilityForMoney/README.md) | 6. Utility for Money | 458 theorems / 629 declarations; fresh audit passed | [Chapter overview](Volume1/06_UtilityForMoney/README.md) |
-| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 65 theorems / 115 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
-| [Volume1/08_SocialChoiceEfficiency](Volume1/08_SocialChoiceEfficiency/README.md) | 8. Social Choice and Efficiency (in progress) | 149 theorems / 239 declarations; fresh audit passed | [Chapter overview](Volume1/08_SocialChoiceEfficiency/README.md) |
-| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms (in progress) | 640 theorems / 869 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
-| [Volume1/10_ExpenditureMinimization](Volume1/10_ExpenditureMinimization/README.md) | 10. The Expenditure-Minimization Problem (in progress) | 593 theorems / 805 declarations; fresh audit passed | [Chapter overview](Volume1/10_ExpenditureMinimization/README.md) |
+| [Volume1/07_DynamicChoice](Volume1/07_DynamicChoice/README.md) | 7. Dynamic Choice (in progress) | 195 theorems / 309 declarations; fresh audit passed | [Chapter overview](Volume1/07_DynamicChoice/README.md) |
+| [Volume1/08_SocialChoiceEfficiency](Volume1/08_SocialChoiceEfficiency/README.md) | 8. Social Choice and Efficiency (in progress) | 240 theorems / 349 declarations; fresh audit passed | [Chapter overview](Volume1/08_SocialChoiceEfficiency/README.md) |
+| [Volume1/09_CompetitiveFirms](Volume1/09_CompetitiveFirms/README.md) | 9. Competitive and Profit-Maximizing Firms (in progress) | 732 theorems / 974 declarations; fresh audit passed | [Chapter overview](Volume1/09_CompetitiveFirms/README.md) |
+| [Volume1/10_ExpenditureMinimization](Volume1/10_ExpenditureMinimization/README.md) | 10. The Expenditure-Minimization Problem (in progress) | 640 theorems / 867 declarations; fresh audit passed | [Chapter overview](Volume1/10_ExpenditureMinimization/README.md) |
 | [Volume1/11_ClassicDemandTheory](Volume1/11_ClassicDemandTheory/README.md) | 11. Classic Demand Theory (in progress) | 523 theorems / 715 declarations; fresh audit passed | [Chapter overview](Volume1/11_ClassicDemandTheory/README.md) |
 | [Volume1/12_ProducerConsumerSurplus](Volume1/12_ProducerConsumerSurplus/README.md) | 12. Producer and Consumer Surplus (in progress) | 576 theorems / 781 declarations; fresh audit passed | [Chapter overview](Volume1/12_ProducerConsumerSurplus/README.md) |
 | [Volume1/13_Aggregation](Volume1/13_Aggregation/README.md) | 13. Aggregation (in progress) | 593 theorems / 815 declarations; fresh audit passed | [Chapter overview](Volume1/13_Aggregation/README.md) |
@@ -55,7 +55,9 @@ Chapter 3's original indirect utility. Further bridges connect Chapter 10 to the
 local derivatives in Chapter 11, duality to the Chapter 12 surplus identities, and
 Chapter 9 profit/supply to Chapter 13 industry aggregation. Chapter 14 equilibria
 feed Chapter 15's welfare theorem, while Chapter 16's contingent valuation and
-local insatiability agree with earlier foundations. CI runs these checks
+local insatiability agree with earlier foundations. Additional proofs connect Chapter 6's
+CARA utility to Chapter 8 risk sharing, firm input hulls to Chapter 10 closedness, and
+candidate-expenditure utility to equilibrium assumptions. CI runs these checks
 alongside the individual chapter audits.
 
 ## Mas-Colell, Whinston and Green, *Microeconomic Theory*

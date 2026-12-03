@@ -13,7 +13,10 @@ This inventory is provisional while Chapter 9 remains in progress.
   strictly positive enlargement definition to `NondecreasingReturns`.
 - Propositions 9.21–9.22 require a careful local finiteness/attainment formulation.
   The text on p. 220 explicitly assumes solutions near the reference price in
-  its proof. The copied MWG counterexamples and nonconvex envelope lemmas
-  are available, but a full corrected Kreps statement is still open.
+  its proof. `proposition_9_21`, `proposition_9_22` and `proposition_9_22_iff`
+  now prove the exact local-finiteness versions for arbitrary closed technologies.
+  Attainment, local boundedness and continuity are derived; convexity and global
+  recession are not assumed. This proviso matters because the real-valued
+  `sSup` alone does not distinguish an unbounded objective from a finite one.
 - The p. 212 text layer reads homogeneity degree 2. The page image correctly
-  prints degree 1. This is an OCR error, and the formalization will use degree 1.
+  prints degree 1. This is an OCR error, and `proposition_9_14` uses degree 1.
