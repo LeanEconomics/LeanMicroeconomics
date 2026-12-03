@@ -23,6 +23,13 @@ same `1d3b13b` revision. `scale_down_improvement` in `QuasiEquilibrium.lean` is 
 `QuasiExample.lean` at that revision to Kreps's inequality feasibility and arbitrary
 redistributions. These are selected adaptations, not normalized whole-file copies.
 
+`ReplicaRounding.lean` contains two selected proofs, `exists_rounding` and
+`sum_replica_filter`, from MWG Chapter 18 `DebreuScarf.lean` at the same
+`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83` revision. The elementary sign estimates in
+`CoreConvergence.lean` adapt part of that file's separation argument. The resulting Kreps
+core-convergence theorems are separate proofs: arbitrary repeated trade occurrences handle
+nonconvex preferences, and only aggregate endowment positivity is required for 15.11.
+
 The copied verification scripts retain the unchanged DynamicProgramming baseline identified
 in the root `PROVENANCE.md`. The mathematical source is cited by result and printed page;
 textbook prose and figures are not redistributed. Human direction and AI assistance follow

@@ -1,10 +1,10 @@
 # The Expenditure-Minimization Problem
 
-This independent package develops Chapter 10 of Kreps I, pp. 233–257. Work is in progress.
-The checkpoint has 662 theorems and 892 audited declarations across 56 modules.
-Of these, 141 theorems are new Chapter 10 results and 521 are attributed prerequisites.
+This independent package develops Chapter 10 of Kreps I, pp. 233–257. The source inventory is complete.
+The checkpoint has 746 theorems and 988 audited declarations across 63 modules.
+Of these, 225 theorems are new Chapter 10 results and 521 are attributed prerequisites.
 The full build, fresh compilation, axiom audit and all 14 verifier tests passed on
-2026-12-03. The [source map](docs/source-map.md) lists implemented statements and remaining obligations.
+2026-12-03. The [source map](docs/source-map.md) lists the exact statement coverage and regularity dependencies.
 
 The Lake package and Lean library are `ExpenditureMinimization`. Run the following
 commands from this directory using the pinned Lean toolchain.
@@ -38,6 +38,13 @@ Chapters 2–3 and 5. All copied material is compiled and audited in this packag
 | `JacksonRecovery` | 15 | Jackson's condition, continuity equivalence, inverse identities, exact range and uniqueness |
 | `Semicontinuity` | 12 | Attainment, expenditure semicontinuity and duality under weaker utility assumptions |
 | `DiscontinuousUtility` | 10 | Normalized unbounded jump utility, exact demand and failures of binding and strictness |
+| `WeakenedDuality` | 8 | Weak demand inclusions and explicit failures under relaxed duality assumptions |
+| `ModifiedExpenditure` | 13 | Reference-bundle expenditure, ordinal representation, continuity and exact recovery |
+| `ParabolicContours` | 5 | Explicit quadratic minimizers and costs for the figure construction |
+| `FigureExpenditure` | 16 | Continuous, strictly target-increasing candidate expenditure in Figure 10.2 |
+| `FigureUtility` | 25 | Exact parabolic contours, discontinuity, strict monotonicity and exceptional-point invariance |
+| `RegularityDependencies` | 9 | Separate semicontinuity assumptions for attainment, uniqueness, binding and demand |
+| `RegularityExamples` | 8 | Unattained zero expenditure and loss of expenditure continuity without local insatiability |
 | `ClassicalDemand/` | 236 | Attributed prerequisite modules |
 | `ConsumerChoice/` | 111 | Attributed prerequisite modules |
 | `ConsumerDemand/` | 60 | Attributed prerequisite modules |

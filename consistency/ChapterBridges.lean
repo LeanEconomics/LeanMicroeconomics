@@ -568,4 +568,30 @@ theorem classic_demand_upperSemicontinuous_duality {k : ℕ} {u : (Fin k → ℝ
         (ClassicDemandTheory.ClassicalDemand.indirectUtility u p y) = y :=
   ExpenditureMinimization.problem_10_6_upper_locallyNonsatiated hu hl hp hy
 
+/-- Chapter 11's indirect-utility reconstruction applies to the actual original
+Chapter 10 hull utility, including budgets with zero income. -/
+theorem original_hullUtility_preserves_classic_indirect {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (ExpenditureMinimization.ConsumerChoice.nonnegOrthant k))
+    {p : Fin k → ℝ} (hp : ClassicDemandTheory.ConsumerChoice.StrictlyPositive p)
+    {y : ℝ} (hy : 0 ≤ y) :
+    ClassicDemandTheory.ClassicalDemand.indirectUtility
+        (ExpenditureMinimization.HullUtility u) p y =
+      ClassicDemandTheory.ClassicalDemand.indirectUtility u p y :=
+  (ClassicDemandTheory.corollary_11_6 hu).2.2.2.1 p hp y hy
+
+/-- The fully specified Figure 10.2 utility witnesses the convex-preference and
+local-insatiability interfaces of welfare theory even though it is discontinuous. -/
+theorem figure_utility_supplies_welfare_preferences :
+    GeneralEquilibrium.LocallyInsatiableOn
+        (EfficiencyAndCore.ConsumerChoice.nonnegOrthant 2)
+        ExpenditureMinimization.FigureUtility ∧
+      EfficiencyAndCore.ClassicalDemand.PrefConvex
+        (EfficiencyAndCore.ConsumerChoice.nonnegOrthant 2)
+        (EfficiencyAndCore.ClassicalDemand.utilityPref ExpenditureMinimization.FigureUtility) := by
+  constructor
+  · exact demand_insatiability_supplies_equilibrium
+      ExpenditureMinimization.figure_utility_properties.2.2.2.1
+  · exact fun x _ => ExpenditureMinimization.figure_utility_properties.2.2.1
+      (ExpenditureMinimization.FigureUtility x)
+
 end Kreps.Compatibility

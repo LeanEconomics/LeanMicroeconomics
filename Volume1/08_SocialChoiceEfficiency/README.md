@@ -3,13 +3,13 @@
 This is the independent `Volume1/08_SocialChoiceEfficiency` proof project in Kreps Foundations.
 It develops Chapter 8, “Social Choice and Efficiency”, pp. 166–196.
 
-**Status — partial development.** The current library covers Arrow’s theorem, the exact
-single-peaked majority result, finite and compact Pareto-frontier existence, constructive
-welfare selection, supporting
-weights, and syndicate convexity, optimization, efficiency and uniqueness.
-First-order conditions, all five risk-sharing conclusions and Problem 8.9 are proved.
-The [source map](docs/source-map.md) lists remaining voting and welfare examples and
-exercises. Chapter 8 is not complete.
+**Status — source coverage complete.** The library covers all numbered results, Problems
+8.1–8.11, literal examples and mathematical remarks inventoried in the
+[source map](docs/source-map.md). It includes Arrow, restricted-domain voting, finite and
+compact Pareto existence, welfare selection and supporting weights, full syndicate theory,
+all five risk-sharing conclusions and the exact logarithmic resource-division solution.
+The [corrections](docs/corrections.md) make the printed IIA convention, nonempty-set condition
+and uniqueness qualification explicit.
 
 The library uses the pinned Lean and Mathlib `v4.34.0` environment. Earlier Kreps and MWG
 proofs are attributed local copies in `Kreps.SocialChoiceEfficiency`. The
@@ -45,19 +45,29 @@ proofs are attributed local copies in `Kreps.SocialChoiceEfficiency`. The
 | [SinglePeaked](SocialChoiceEfficiency/SinglePeaked.lean) | 21 | Attributed finite-menu and median-voter proof infrastructure. |
 | [SinglePeakedDomain](SocialChoiceEfficiency/SinglePeakedDomain.lean) | 6 | Kreps no-valley definition and Proposition 8.5 on arbitrary ordered domains. |
 | [CompactPareto](SocialChoiceEfficiency/CompactPareto.lean) | 5 | Compact nonempty Pareto-frontier existence by sequential maximization. |
+| [DiscontinuousWelfare](SocialChoiceEfficiency/DiscontinuousWelfare.lean) | 3 | An infinite-domain efficient point requiring a discontinuous selector. |
 | [EndowmentInvariance](SocialChoiceEfficiency/EndowmentInvariance.lean) | 2 | Inverse change of variables and total-endowment frontier invariance. |
+| [Figure81](SocialChoiceEfficiency/Figure81.lean) | 7 | All dominance pairs, frontier, both selection orders and policy comparison. |
 | [RiskNeutralDisagreement](SocialChoiceEfficiency/RiskNeutralDisagreement.lean) | 2 | General nonexistence with disagreeing risk-neutral members. |
 | [InsufficientConcavity](SocialChoiceEfficiency/InsufficientConcavity.lean) | 5 | Smooth strictly concave nonexistence example with positive normalized beliefs. |
 | [SequentialDictatorship](SocialChoiceEfficiency/SequentialDictatorship.lean) | 3 | Selected MWG proofs of sequential dictatorship properties. |
 | [SocialPreference](SocialChoiceEfficiency/SocialPreference.lean) | 5 | Literal Definition 8.2, Proposition 8.3, Problems 8.1(a) and 8.1(b). |
+| [KrepsBorda](SocialChoiceEfficiency/KrepsBorda.lean) | 5 | Exact score convention, six-state tie example, anonymity and nondictatorship. |
 | [LiteralExamples](SocialChoiceEfficiency/LiteralExamples.lean) | 8 | Printed Condorcet and Borda profiles, pillow bet and IIA counterexample. |
+| [LogDivision](SocialChoiceEfficiency/LogDivision.lean) | 5 | Exact global solution of the literal log-utility Problem 8.11. |
+| [MajorityProperties](SocialChoiceEfficiency/MajorityProperties.lean) | 7 | Full printed majority properties, two alternatives and weighted dictatorship. |
+| [PillowBet](SocialChoiceEfficiency/PillowBet.lean) | 3 | Literal subjective probabilities, strict ex ante Pareto gain and realized cost. |
 | [RiskNeutralSharing](SocialChoiceEfficiency/RiskNeutralSharing.lean) | 7 | Risk-neutral absorption with household-specific optional bounds. |
 | [SharingExistence](SocialChoiceEfficiency/SharingExistence.lean) | 7 | Compact nonnegative domains and existence of weighted optimal sharing. |
 | [SharingUniqueness](SocialChoiceEfficiency/SharingUniqueness.lean) | 2 | At most one optimum when all but possibly one utility is strictly concave. |
+| [VotingExercises](SocialChoiceEfficiency/VotingExercises.lean) | 9 | Full-sequence counterexample and exact plurality-versus-majority exercise. |
+| [WeightNormalization](SocialChoiceEfficiency/WeightNormalization.lean) | 2 | Positive scaling and normalization of welfare weights. |
 | [WelfareConstruction](SocialChoiceEfficiency/WelfareConstruction.lean) | 11 | Explicit strictly increasing welfare selectors and finite continuous refinement. |
+| [WelfareGeometry](SocialChoiceEfficiency/WelfareGeometry.lean) | 6 | Nonconvex utility images and unsupported efficient points. |
+| [ZeroWeightExample](SocialChoiceEfficiency/ZeroWeightExample.lean) | 5 | Necessary zero weight and inefficient tied maxima at a flat frontier. |
 
 The current checkpoint passes the full build, fresh source elaboration and axiom audit
-for **240 theorems and 349 declarations across 35 modules**, together with all 14 verifier
+for **292 theorems and 417 declarations across 45 modules**, together with all 14 verifier
 regression tests. Counts include supporting results copied from earlier chapters. The generated
 [verification record](verification/verification.json) identifies the checked source snapshot.
 

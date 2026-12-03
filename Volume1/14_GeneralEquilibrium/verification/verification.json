@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:01:31.717470+00:00",
-  "theorems": 127,
+  "checked_at_utc": "2026-12-03T13:42:57.225816+00:00",
+  "theorems": 144,
   "module_theorems": {
     "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean": 4,
     "GeneralEquilibrium/FixedPoint/BrouwerBall.lean": 4,
@@ -20,9 +20,11 @@
     "GeneralEquilibrium/BoundedBudgetContinuity.lean": 4,
     "GeneralEquilibrium/BoundedEconomy.lean": 8,
     "GeneralEquilibrium/BoundedEquilibriumExistence.lean": 4,
-    "GeneralEquilibrium/BoundedEconomyExample.lean": 7
+    "GeneralEquilibrium/BoundedEconomyExample.lean": 7,
+    "GeneralEquilibrium/InteriorExcessDemand.lean": 8,
+    "GeneralEquilibrium/InteriorExcessDemandExamples.lean": 9
   },
-  "audited_declarations": 193,
+  "audited_declarations": 215,
   "declarations": [
     {
       "name": "Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul",
@@ -988,6 +990,116 @@
       "name": "Kreps.GeneralEquilibrium.problem_14_7_current_profit_budget_empty",
       "kind": "theorem",
       "module": "GeneralEquilibrium/BoundedEconomyExample.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmedPrice",
+      "kind": "def",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmedPrice_mem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmedPrice_value",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.excessDemand_upper_of_price_floor",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmedProductMap",
+      "kind": "def",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmed_excessDemand_fixedPoint",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.trimmed_fixedPoint_bound",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.euclideanBundleNorm",
+      "kind": "def",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.euclideanBundleNorm_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.coordinate_abs_le_euclideanBundleNorm",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ExcessDemandBoundaryDivergence",
+      "kind": "def",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.proposition_14_12",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemand.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.continuousOn_singleton_upper",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.interior_excessDemand_function_exists",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand",
+      "kind": "def",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.uniformPrice_mem",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_continuous",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_walras",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_lower",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_boundary",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_zero_iff",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
+    },
+    {
+      "name": "Kreps.GeneralEquilibrium.ratioExcessDemand_existence",
+      "kind": "theorem",
+      "module": "GeneralEquilibrium/InteriorExcessDemandExamples.lean"
     }
   ],
   "full_build": "passed",
@@ -1945,6 +2057,116 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmedPrice_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmedPrice_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.excessDemand_upper_of_price_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmedProductMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmed_excessDemand_fixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.trimmed_fixedPoint_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.euclideanBundleNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.euclideanBundleNorm_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.coordinate_abs_le_euclideanBundleNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ExcessDemandBoundaryDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.proposition_14_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.continuousOn_singleton_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.interior_excessDemand_function_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.uniformPrice_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.GeneralEquilibrium.ratioExcessDemand_existence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -1967,16 +2189,18 @@
     "GeneralEquilibrium/BoundedEconomy.lean": "dd9b40521343cb8f0d4fcf9e7691b0b1f5fab9940712b324337f4177f7d90299",
     "GeneralEquilibrium/BoundedEquilibriumExistence.lean": "689d0cb8ac5ba3fb0c3f925b40c5a179bd755dc912ff6ed09d7a9d0b7096b04b",
     "GeneralEquilibrium/BoundedEconomyExample.lean": "398dc9fb481338f048a8d6a571807de040347e2faf0b42d2524b3223d4417818",
-    "GeneralEquilibrium.lean": "0b8174e8eeb000654ef685c37a5cd7868f52bae38c17e0f71fbd25faefe8cad5",
+    "GeneralEquilibrium/InteriorExcessDemand.lean": "44bb832edadd0f1ffedfa3f873d46fa02ef5662df2fb9dd4d0f14fbca6167518",
+    "GeneralEquilibrium/InteriorExcessDemandExamples.lean": "ec706e4fda1a61829b833c39450e226bb478667b78e4a01805b474b67561a400",
+    "GeneralEquilibrium.lean": "803eedc6cbb74f73b24c295288e49a0cdfcc5aa72408a1be1b09278f5ee2bb31",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "14b63b297ab5d40b490e3442726183307fff274118d3e8d552e8b8ad96f93bd9",
     "lake-manifest.json": "7699d4603da8e2905714fcadc004ebe33980a099027d6101951e3aebc2bb619e",
-    "proof-manifest.json": "fda6160f5031a051710a3491127e42b4d573cdc4b0af850347f9cbd1f99d8817",
+    "proof-manifest.json": "ddb936ff4ba02041898352e85da5b4b78f3fbb8bdfcf46fb9caafc167890b440",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "9340925e3293524ee925555aa487ed1c1f0a1225d797a6137a272e0eb76a96ac",
+  "fresh_audit_sha256": "f1a942cb2c95b84d2fc02093da8bcc38b3acff3174b1f6887e2e34851804311c",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties, generalized-game existence, bounded primitive-economy existence 14.9, correspondence-valued DGKN 14.11, Leontief example, Problems 14.6\u201314.8 and 14.10, and the unnormalized-price counterexample to 14.14; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Existence/realization results 14.10, 14.12 and 14.13, several examples/problems, the corrected correspondence theorem, and the rational-interval Tarski example remain open; see docs/source-map.md.",
+  "scope": "Audited partial checkpoint: Chapter 14 definitions, all basic price properties, generalized-game existence, bounded primitive-economy existence 14.9, correspondence-valued DGKN 14.11 and boundary-divergence existence 14.12 with explicit Euclidean length and ratio-function witnesses, Leontief example, Problems 14.6\u201314.8 and 14.10, and the unnormalized-price counterexample to 14.14; Appendix 8 interval, Brouwer, Kakutani, homeomorphic transport, Banach, compact-valued Nadler, Tarski and Zhou. Existence/realization results 14.10 and 14.13, several examples/problems including the literal alternative map of 14.9, the corrected correspondence theorem, and the rational-interval Tarski example remain open; see docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 14, pp. 329\u2013357; Appendix 8, pp. 535\u2013542."
 }

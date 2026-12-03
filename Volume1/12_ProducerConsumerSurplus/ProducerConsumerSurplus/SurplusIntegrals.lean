@@ -56,6 +56,16 @@ theorem consumerSurplusChange_sum {H : Type*} [Fintype H] (d : H → ℝ → ℝ
       ∑ h, ConsumerSurplusChange (d h) a b := by
   exact intervalIntegral.integral_finsetSum (fun h _ => hi h)
 
+/-- Values at countably many exceptional prices may be arbitrary, even outside the
+correspondence, without changing the integral (Kreps I, pp. 294–295 and 298). -/
+theorem integral_congr_off_countable {E : Set ℝ} (hc : E.Countable)
+    (f g : ℝ → ℝ) (a b : ℝ)
+    (heq : ∀ t ∈ Set.uIoc a b, t ∉ E → f t = g t) :
+    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [hc.ae_notMem volume] with t ht
+  exact fun hi => heq t hi ht
+
 /-- Choices at countably many multivalued prices cannot change the integral. -/
 theorem integral_selections_eq (S : ℝ → Set ℝ)
     (hc : {t | ∃ x ∈ S t, ∃ y ∈ S t, x < y}.Countable)

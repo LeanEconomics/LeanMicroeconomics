@@ -32,7 +32,11 @@ convexity; it does not inherit stronger monotonicity assumptions from an MWG the
 
 ## Aggregate versus individual endowment in Debreu–Scarf
 
-The pending Kreps Proposition 15.11 assumes a strictly positive **social endowment**.
+Kreps Proposition 15.11 assumes a strictly positive **social endowment**.
 The existing MWG Chapter 18 theorem in this repository has an individual-positive-endowment
 hypothesis. Substituting that theorem without deriving the weaker Kreps version would not
-complete this chapter. The source map therefore keeps 15.11–15.12 open.
+complete this chapter. The present `proposition_15_11` proves Kreps's exact version instead:
+positive aggregate wealth supplies one consumer who rules out zero prices, and strictly
+positive prices then support every consumer, including those with zero endowment or wealth.
+Proposition 15.12 is proved separately without convexity or positive endowment. The source
+statements were visually checked on pp. 373 and 377; neither requires a source correction.

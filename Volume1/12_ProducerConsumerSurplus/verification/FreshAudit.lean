@@ -49,6 +49,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Topology.Bases
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Topology.Order.Monotone
 set_option autoImplicit false
 
 /-
@@ -9659,177 +9661,6 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# A whole price interval with multivalued Marshallian demand
-
-Kreps I, Problem 12.4, p. 305. With income four, second-good price one and first-good
-price `p ∈ [1,2]`, the first-good demand set is exactly `[1,4/p]`. The utility below
-is continuous and strictly increasing in the second coordinate, hence locally
-insatiable. The flat demand segments therefore occur under the chapter's primitive
-consumer assumptions.
--/
-
-namespace Kreps.ProducerConsumerSurplus
-
-open ClassicalDemand ConsumerChoice
-
-/-- **Problem 12.4:** a continuous utility with a fan of flat budget-line segments. -/
-noncomputable def multivaluedUtility (x : Fin 2 → ℝ) : ℝ :=
-  (x 1 - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0)
-
-/-- The denominator of the counterexample utility is uniformly positive. -/
-theorem multivalued_denominator_pos (x : Fin 2 → ℝ) : 0 < max 1 (x 0) :=
-  zero_lt_one.trans_le (le_max_left _ _)
-
-/-- **Problem 12.4:** the example utility is continuous on the whole ambient space. -/
-theorem multivaluedUtility_continuous : Continuous multivaluedUtility := by
-  apply Continuous.div (by fun_prop) (by fun_prop)
-  intro x
-  exact (multivalued_denominator_pos x).ne'
-
-/-- **Problem 12.4:** strictly increasing the second good raises utility locally. -/
-theorem multivaluedUtility_local_insatiability :
-    LocallyNonsatiated (nonnegOrthant 2) (utilityPref multivaluedUtility) := by
-  intro x hx ε hε
-  let y : Fin 2 → ℝ := ![x 0, x 1 + ε]
-  have hy : y ∈ nonnegOrthant 2 := by
-    intro i
-    fin_cases i
-    · exact hx 0
-    · exact add_nonneg (hx 1) hε.le
-  refine ⟨y, hy, ?_, ?_⟩
-  · have hd : euclidDist y x = ε := by
-      simp [euclidDist, y, Fin.sum_univ_two, Real.sqrt_sq_eq_abs, abs_of_pos hε]
-    exact hd.le
-  · apply (representsOn_utilityPref _ multivaluedUtility).strict_iff hy hx |>.mpr
-    change (x 1 - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0) <
-      (x 1 + ε - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0)
-    exact (div_lt_div_iff_of_pos_right (multivalued_denominator_pos x)).mpr (by linarith)
-
-/-- The two-good budget inequality written in coordinates. -/
-theorem multivalued_budget_iff (p : ℝ) (x : Fin 2 → ℝ) :
-    x ∈ budgetSet ![p, 1] 4 ↔ x ∈ nonnegOrthant 2 ∧ p * x 0 + x 1 ≤ 4 := by
-  simp [budgetSet, dotProduct, Fin.sum_univ_two]
-
-/-- Every affordable bundle has utility at most `-p`. -/
-theorem multivalued_utility_bound {p : ℝ} (hp : p < 3) {x : Fin 2 → ℝ}
-    (hx : x ∈ budgetSet ![p, 1] 4) : multivaluedUtility x ≤ -p := by
-  have hb := (multivalued_budget_iff p x).mp hx
-  by_cases hx1 : x 0 ≤ 1
-  · simp only [multivaluedUtility, max_eq_left hx1, max_eq_left (sub_nonneg.mpr hx1),
-      div_one]
-    nlinarith [mul_nonneg (sub_nonneg.mpr hp.le) (sub_nonneg.mpr hx1)]
-  · have hx1' : 1 ≤ x 0 := (lt_of_not_ge hx1).le
-    simp only [multivaluedUtility, max_eq_right hx1', max_eq_right (sub_nonpos.mpr hx1'),
-      mul_zero, sub_zero]
-    apply (div_le_iff₀ (zero_lt_one.trans_le hx1')).mpr
-    linarith [hb.2]
-
-/-- Equality in the utility bound means that the flat segment is reached and income is spent. -/
-theorem multivalued_utility_eq_iff {p : ℝ} (hp : p < 3) {x : Fin 2 → ℝ}
-    (hx : x ∈ budgetSet ![p, 1] 4) :
-    multivaluedUtility x = -p ↔ 1 ≤ x 0 ∧ p * x 0 + x 1 = 4 := by
-  have hb := (multivalued_budget_iff p x).mp hx
-  have hformula (h : 1 ≤ x 0) : multivaluedUtility x = (x 1 - 4) / x 0 := by
-    simp [multivaluedUtility, max_eq_right h, max_eq_right (sub_nonpos.mpr h)]
-  constructor
-  · intro heq
-    have hge : 1 ≤ x 0 := by
-      by_contra hn
-      have hlt : x 0 < 1 := lt_of_not_ge hn
-      simp only [multivaluedUtility, max_eq_left hlt.le,
-        max_eq_left (sub_nonneg.mpr hlt.le), div_one] at heq
-      nlinarith [mul_pos (sub_pos.mpr hp) (sub_pos.mpr hlt)]
-    refine ⟨hge, ?_⟩
-    rw [hformula hge, div_eq_iff (zero_lt_one.trans_le hge).ne'] at heq
-    linarith
-  · rintro ⟨hge, heq⟩
-    rw [hformula hge, div_eq_iff (zero_lt_one.trans_le hge).ne']
-    linarith
-
-/-- An affordable point on every flat optimal segment. -/
-theorem multivalued_reference_optimal {p : ℝ} (hp : p ∈ Set.Icc 1 2) :
-    (![1, 4 - p] : Fin 2 → ℝ) ∈ walrasianDemand multivaluedUtility ![p, 1] 4 := by
-  have hx : (![1, 4 - p] : Fin 2 → ℝ) ∈ budgetSet ![p, 1] 4 := by
-    apply (multivalued_budget_iff _ _).mpr
-    constructor
-    · intro i
-      fin_cases i
-      · exact zero_le_one
-      · change 0 ≤ 4 - p
-        linarith [hp.2]
-    · simp
-  have hu : multivaluedUtility (![1, 4 - p] : Fin 2 → ℝ) = -p := by
-    simp [multivaluedUtility]
-  refine ⟨hx, fun y hy => ?_⟩
-  rw [hu]
-  exact multivalued_utility_bound (by linarith [hp.2]) hy
-
-/-- Exact demand bundles in the counterexample. -/
-theorem multivalued_demand_iff {p : ℝ} (hp : p ∈ Set.Icc 1 2) (x : Fin 2 → ℝ) :
-    x ∈ walrasianDemand multivaluedUtility ![p, 1] 4 ↔
-      x ∈ nonnegOrthant 2 ∧ 1 ≤ x 0 ∧ p * x 0 + x 1 = 4 := by
-  have hp3 : p < 3 := by linarith [hp.2]
-  constructor
-  · intro hx
-    have hlow := hx.2 _ (multivalued_reference_optimal hp).1
-    have hval : multivaluedUtility x = -p := by
-      have href : multivaluedUtility (![1, 4 - p] : Fin 2 → ℝ) = -p := by
-        simp [multivaluedUtility]
-      rw [href] at hlow
-      exact le_antisymm (multivalued_utility_bound hp3 hx.1) hlow
-    exact ⟨hx.1.1, (multivalued_utility_eq_iff hp3 hx.1).mp hval⟩
-  · rintro ⟨hx, hx1, hbudget⟩
-    have hb := (multivalued_budget_iff p x).mpr ⟨hx, hbudget.le⟩
-    refine ⟨hb, fun y hy => ?_⟩
-    rw [(multivalued_utility_eq_iff hp3 hb).mpr ⟨hx1, hbudget⟩]
-    exact multivalued_utility_bound hp3 hy
-
-/-- **Problem 12.4:** demand for good one is a nontrivial interval for every `p ∈ [1,2]`. -/
-theorem problem_12_4 {p : ℝ} (hp : p ∈ Set.Icc 1 2) :
-    (fun x : Fin 2 → ℝ => x 0) '' walrasianDemand multivaluedUtility ![p, 1] 4 =
-      Set.Icc 1 (4 / p) := by
-  have hp0 : 0 < p := zero_lt_one.trans_le hp.1
-  ext t
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    obtain ⟨hx0, hx1, heq⟩ := (multivalued_demand_iff hp x).mp hx
-    refine ⟨hx1, (le_div_iff₀ hp0).mpr ?_⟩
-    nlinarith [hx0 1]
-  · rintro ⟨ht1, ht2⟩
-    have hpt : p * t ≤ 4 := by nlinarith [(le_div_iff₀ hp0).mp ht2]
-    refine ⟨![t, 4 - p * t], (multivalued_demand_iff hp _).mpr ?_, by simp⟩
-    refine ⟨?_, by simpa using ht1, by simp⟩
-    intro i
-    fin_cases i
-    · change 0 ≤ t
-      linarith
-    · change 0 ≤ 4 - p * t
-      linarith
-
-/-- The interval in Problem 12.4 has distinct endpoints throughout the chosen price interval. -/
-theorem problem_12_4_nontrivial {p : ℝ} (hp : p ∈ Set.Icc 1 2) : 1 < 4 / p := by
-  rw [lt_div_iff₀ (zero_lt_one.trans_le hp.1)]
-  linarith [hp.2]
-
-/-- **Problem 12.4:** the example has rational, continuous, locally insatiable preferences. -/
-theorem problem_12_4_preferences :
-    RationalOn (nonnegOrthant 2) (utilityPref multivaluedUtility) ∧
-      PrefContinuous (nonnegOrthant 2) (utilityPref multivaluedUtility) ∧
-      LocallyNonsatiated (nonnegOrthant 2) (utilityPref multivaluedUtility) :=
-  ⟨(representsOn_utilityPref _ multivaluedUtility).rationalOn,
-    exercise_3_C_2 (representsOn_utilityPref _ multivaluedUtility)
-      multivaluedUtility_continuous.continuousOn,
-    multivaluedUtility_local_insatiability⟩
-
-end Kreps.ProducerConsumerSurplus
-
-/-
-Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: KrepsFoundations contributors
--/
-
-/-!
 # Signed surplus changes and aggregation
 
 Kreps I, Definition 12.5, equation (12.2), and the aggregation discussions on pp. 295
@@ -9877,6 +9708,16 @@ theorem consumerSurplusChange_sum {H : Type*} [Fintype H] (d : H → ℝ → ℝ
     ConsumerSurplusChange (fun t => ∑ h, d h t) a b =
       ∑ h, ConsumerSurplusChange (d h) a b := by
   exact intervalIntegral.integral_finsetSum (fun h _ => hi h)
+
+/-- Values at countably many exceptional prices may be arbitrary, even outside the
+correspondence, without changing the integral (Kreps I, pp. 294–295 and 298). -/
+theorem integral_congr_off_countable {E : Set ℝ} (hc : E.Countable)
+    (f g : ℝ → ℝ) (a b : ℝ)
+    (heq : ∀ t ∈ Set.uIoc a b, t ∉ E → f t = g t) :
+    (∫ t in a..b, f t) = ∫ t in a..b, g t := by
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [hc.ae_notMem volume] with t ht
+  exact fun hi => heq t hi ht
 
 /-- Choices at countably many multivalued prices cannot change the integral. -/
 theorem integral_selections_eq (S : ℝ → Set ℝ)
@@ -10051,6 +9892,703 @@ theorem variations_nonpos_of_price_rise {u : (Fin k → ℝ) → ℝ}
   rw [he, hc]
   exact ⟨sub_nonpos.mpr (proposition_3_E_2_ii_prices u hp₀ hprices _),
     sub_nonpos.mpr (proposition_3_E_2_ii_prices u hp₀ hprices _)⟩
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Hicksian integrals under primitive consumer assumptions
+
+Kreps I, Proposition 12.10(d) and Corollary 12.11, pp. 298–299. A Hicksian selection
+is antitone in its own price, so it is continuous except at countably many prices.
+At every continuity point, the two expenditure-minimization inequalities give the
+derivative by a sandwich argument. This proves the integral identity without
+requiring uniqueness of the whole demand bundle or differentiability everywhere.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory Filter Topology
+
+variable {k : ℕ}
+
+/-- Varying one coordinate through positive prices preserves strict positivity. -/
+theorem priceLine_positive {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k)
+    {t : ℝ} (ht : 0 < t) : StrictlyPositive (PriceLine p i t) := by
+  intro j
+  by_cases hj : j = i
+  · simpa [PriceLine, hj] using ht
+  · simpa [PriceLine, hj] using hp j
+
+/-- The expenditure function is continuous along a positive own-price line. -/
+theorem expenditure_priceLine_continuousOn (u : (Fin k → ℝ) → ℝ)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (i : Fin k) (v : ℝ) :
+    ContinuousOn (fun t => expenditure u (PriceLine p i t) v) (Set.Ioi 0) := by
+  apply (ConcaveOn.continuousOn (relations_isOpen_strictlyPositive k)
+    (proposition_3_E_2_iii u v)).comp
+  · unfold PriceLine
+    fun_prop
+  · intro t ht
+    exact priceLine_positive hp i ht
+
+/-- Continuous supporting slopes differentiate a scalar value function. Only local
+supporting inequalities are required; no differentiability premise is imposed on the value. -/
+theorem hasDerivAt_of_continuous_support {E q : ℝ → ℝ} {S : Set ℝ} {x : ℝ}
+    (hS : S ∈ 𝓝 x) (hq : ContinuousAt q x)
+    (hs : ∀ s ∈ S, ∀ t ∈ S, E t ≤ E s + (t - s) * q s) : HasDerivAt E (q x) x := by
+  rw [hasDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
+  intro c hc
+  have hx : x ∈ S := mem_of_mem_nhds hS
+  have hshift : Tendsto (fun h : ℝ => x + h) (𝓝 0) (𝓝 x) := by
+    simpa using tendsto_const_nhds.add (tendsto_id (x := 𝓝 (0 : ℝ)))
+  have hq' := Metric.tendsto_nhds.mp (hq.tendsto.comp hshift) c hc
+  filter_upwards [hshift.eventually hS, hq'] with h hh hqh
+  rw [Real.dist_eq] at hqh
+  change |q (x + h) - q x| < c at hqh
+  have hu := hs x hx (x + h) hh
+  have hl := hs (x + h) hh x hx
+  have hab := neg_abs_le (h * (q (x + h) - q x))
+  rw [abs_mul] at hab
+  have hm := mul_le_mul_of_nonneg_left hqh.le (abs_nonneg h)
+  simp only [Real.norm_eq_abs, smul_eq_mul]
+  rw [abs_le]
+  constructor <;> nlinarith [abs_nonneg h]
+
+/-- An arbitrary Hicksian quantity provides the supporting slope of expenditure. -/
+theorem hicksian_quantity_support (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) (v : ℝ) {s t q : ℝ} (ht : 0 < t)
+    (hq : q ∈ HicksianGood u p i v s) :
+    expenditure u (PriceLine p i t) v ≤
+      expenditure u (PriceLine p i s) v + (t - s) * q := by
+  obtain ⟨x, hx, rfl⟩ := hq
+  obtain ⟨hle, heq⟩ := expenditure_le_linear hx (priceLine_positive hp i ht)
+  have hd := priceLine_dot_sub p i t s x
+  linarith
+
+/-- Every Hicksian quantity selection is antitone on positive own-prices. -/
+theorem hicksian_selection_antitone (u : (Fin k → ℝ) → ℝ) (p : Fin k → ℝ)
+    (i : Fin k) (v : ℝ) (h : ℝ → ℝ)
+    (hh : ∀ t, 0 < t → h t ∈ HicksianGood u p i v t) :
+    AntitoneOn h (Set.Ioi 0) := by
+  intro a ha b hb hab
+  rcases hab.eq_or_lt with rfl | hlt
+  · exact le_rfl
+  · obtain ⟨x, hx, hxeq⟩ := hh a ha
+    obtain ⟨y, hy, hyeq⟩ := hh b hb
+    rw [← hxeq, ← hyeq]
+    exact proposition_12_10a u p i v hlt hx hy
+
+/-- Supporting slopes on a compact real interval integrate to the change in a continuous
+value function. The supporting inequalities imply antitonicity and hence integrability. -/
+theorem integral_of_support_on_interval (E q : ℝ → ℝ) (a b : ℝ)
+    (hc : ContinuousOn E (Set.uIcc a b))
+    (hs : ∀ s ∈ Set.uIcc a b, ∀ t ∈ Set.uIcc a b, E t ≤ E s + (t - s) * q s) :
+    IntervalIntegrable q volume a b ∧ (∫ t in a..b, q t) = E b - E a := by
+  have hm : AntitoneOn q (Set.uIcc a b) := by
+    intro s hsa t hta hst
+    rcases hst.eq_or_lt with rfl | hlt
+    · exact le_rfl
+    · have h₁ := hs s hsa t hta
+      have h₂ := hs t hta s hsa
+      nlinarith
+  have hi : IntervalIntegrable q volume a b := hm.intervalIntegrable
+  refine ⟨hi, surplus_integral_of_countable_exceptions _ q a b
+    hm.countable_not_continuousWithinAt hc ?_ hi⟩
+  intro t ht
+  have hn : Set.uIcc a b ∈ 𝓝 t := Icc_mem_nhds ht.1.1 ht.1.2
+  have hq : ContinuousWithinAt q (Set.uIcc a b) t := by
+    by_contra hq
+    exact ht.2 ⟨⟨ht.1.1.le, ht.1.2.le⟩, hq⟩
+  exact hasDerivAt_of_continuous_support hn (hq.continuousAt hn) hs
+
+/-- **Proposition 12.10(d), interval form:** selections are needed only on the price interval.
+No existence, smoothness or integrability conclusion is assumed. -/
+theorem hicksian_integral_on_interval (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) (v : ℝ) (h : ℝ → ℝ)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hh : ∀ t ∈ Set.uIcc a b, h t ∈ HicksianGood u p i v t) :
+    IntervalIntegrable h volume a b ∧
+      (∫ t in a..b, h t) = expenditure u (PriceLine p i b) v -
+        expenditure u (PriceLine p i a) v := by
+  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) := by
+    intro t ht
+    exact (lt_min ha hb).trans_le ht.1
+  apply integral_of_support_on_interval _ h a b
+    ((expenditure_priceLine_continuousOn u hp i v).mono hsub)
+  intro s hs t ht
+  exact hicksian_quantity_support u hp i v (hsub ht) (hh s hs)
+
+/-- **Proposition 12.10(d):** every Hicksian selection integrates to the expenditure change.
+Existence is provided separately from primitive consumer assumptions below. -/
+theorem proposition_12_10d_selection (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) (v : ℝ) (h : ℝ → ℝ)
+    (hh : ∀ t, 0 < t → h t ∈ HicksianGood u p i v t)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    IntervalIntegrable h volume a b ∧
+      (∫ t in a..b, h t) = expenditure u (PriceLine p i b) v -
+        expenditure u (PriceLine p i a) v := by
+  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) := by
+    intro t ht
+    exact (lt_min ha hb).trans_le ht.1
+  have hm := hicksian_selection_antitone u p i v h hh
+  have hi : IntervalIntegrable h volume a b := (hm.mono hsub).intervalIntegrable
+  refine ⟨hi, surplus_integral_of_countable_exceptions _ h a b
+    hm.countable_not_continuousWithinAt
+    ((expenditure_priceLine_continuousOn u hp i v).mono hsub) ?_ hi⟩
+  intro t ht
+  have ht0 : 0 < t := (lt_min ha hb).trans ht.1.1
+  have hc : ContinuousWithinAt h (Set.Ioi 0) t := by
+    by_contra hn
+    exact ht.2 ⟨ht0, hn⟩
+  apply hasDerivAt_of_continuous_support (Ioi_mem_nhds ht0)
+    (hc.continuousAt (Ioi_mem_nhds ht0))
+  intro s hs r hr
+  exact hicksian_quantity_support u hp i v hr (hh s hs)
+
+/-- **Proposition 12.10(d), primitive-assumption existence:** continuous utility and an
+attainable target yield a selection and the expenditure integral at any positive endpoints. -/
+theorem proposition_12_10d {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) (v : ℝ) (hv : ∃ x ∈ nonnegOrthant k, v ≤ u x) :
+    ∃ h : ℝ → ℝ, (∀ t, 0 < t → h t ∈ HicksianGood u p i v t) ∧
+      ∀ a b, 0 < a → 0 < b → IntervalIntegrable h volume a b ∧
+        (∫ t in a..b, h t) = expenditure u (PriceLine p i b) v -
+          expenditure u (PriceLine p i a) v := by
+  classical
+  have he : ∀ t : ℝ, 0 < t → ∃ q, q ∈ HicksianGood u p i v t := by
+    intro t ht
+    obtain ⟨x, hx⟩ := exercise_3_E_3 hu (priceLine_positive hp i ht) hv
+    exact ⟨x i, x, hx, rfl⟩
+  let h : ℝ → ℝ := fun t => if ht : 0 < t then (he t ht).choose else 0
+  have hh : ∀ t, 0 < t → h t ∈ HicksianGood u p i v t := by
+    intro t ht
+    simpa [h, ht] using (he t ht).choose_spec
+  exact ⟨h, hh, fun _ _ ha hb => proposition_12_10d_selection u hp i v h hh ha hb⟩
+
+/-- **Corollary 12.11 / equations (12.1a,b):** EV integrates Hicksian demand at new
+utility, whereas CV uses old utility; both integrals run from new to old price. -/
+theorem corollary_12_11 {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y) (hnew hold : ℝ → ℝ)
+    (hn : ∀ t ∈ Set.uIcc b a,
+      hnew t ∈ HicksianGood u p i (indirectUtility u (PriceLine p i b) y) t)
+    (ho : ∀ t ∈ Set.uIcc b a,
+      hold t ∈ HicksianGood u p i (indirectUtility u (PriceLine p i a) y) t) :
+    EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y = ∫ t in b..a, hnew t ∧
+      CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y = ∫ t in b..a, hold t := by
+  obtain ⟨he, hc⟩ := proposition_12_9 hu hl
+    (priceLine_positive hp i ha) (priceLine_positive hp i hb) hy
+  rw [he, hc, (hicksian_integral_on_interval u hp i _ hnew hb ha hn).2,
+    (hicksian_integral_on_interval u hp i _ hold hb ha ho).2]
+  exact ⟨rfl, rfl⟩
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A whole price interval with multivalued Marshallian demand
+
+Kreps I, Problem 12.4, p. 305. With income four, second-good price one and first-good
+price `p ∈ [1,2]`, the first-good demand set is exactly `[1,4/p]`. The utility below
+is continuous and strictly increasing in the second coordinate, hence locally
+insatiable. The flat demand segments therefore occur under the chapter's primitive
+consumer assumptions.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice
+
+/-- **Problem 12.4:** a continuous utility with a fan of flat budget-line segments. -/
+noncomputable def multivaluedUtility (x : Fin 2 → ℝ) : ℝ :=
+  (x 1 - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0)
+
+/-- The denominator of the counterexample utility is uniformly positive. -/
+theorem multivalued_denominator_pos (x : Fin 2 → ℝ) : 0 < max 1 (x 0) :=
+  zero_lt_one.trans_le (le_max_left _ _)
+
+/-- **Problem 12.4:** the example utility is continuous on the whole ambient space. -/
+theorem multivaluedUtility_continuous : Continuous multivaluedUtility := by
+  apply Continuous.div (by fun_prop) (by fun_prop)
+  intro x
+  exact (multivalued_denominator_pos x).ne'
+
+/-- **Problem 12.4:** strictly increasing the second good raises utility locally. -/
+theorem multivaluedUtility_local_insatiability :
+    LocallyNonsatiated (nonnegOrthant 2) (utilityPref multivaluedUtility) := by
+  intro x hx ε hε
+  let y : Fin 2 → ℝ := ![x 0, x 1 + ε]
+  have hy : y ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · exact hx 0
+    · exact add_nonneg (hx 1) hε.le
+  refine ⟨y, hy, ?_, ?_⟩
+  · have hd : euclidDist y x = ε := by
+      simp [euclidDist, y, Fin.sum_univ_two, Real.sqrt_sq_eq_abs, abs_of_pos hε]
+    exact hd.le
+  · apply (representsOn_utilityPref _ multivaluedUtility).strict_iff hy hx |>.mpr
+    change (x 1 - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0) <
+      (x 1 + ε - 4 - 3 * max (1 - x 0) 0) / max 1 (x 0)
+    exact (div_lt_div_iff_of_pos_right (multivalued_denominator_pos x)).mpr (by linarith)
+
+/-- The two-good budget inequality written in coordinates. -/
+theorem multivalued_budget_iff (p : ℝ) (x : Fin 2 → ℝ) :
+    x ∈ budgetSet ![p, 1] 4 ↔ x ∈ nonnegOrthant 2 ∧ p * x 0 + x 1 ≤ 4 := by
+  simp [budgetSet, dotProduct, Fin.sum_univ_two]
+
+/-- Every affordable bundle has utility at most `-p`. -/
+theorem multivalued_utility_bound {p : ℝ} (hp : p < 3) {x : Fin 2 → ℝ}
+    (hx : x ∈ budgetSet ![p, 1] 4) : multivaluedUtility x ≤ -p := by
+  have hb := (multivalued_budget_iff p x).mp hx
+  by_cases hx1 : x 0 ≤ 1
+  · simp only [multivaluedUtility, max_eq_left hx1, max_eq_left (sub_nonneg.mpr hx1),
+      div_one]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hp.le) (sub_nonneg.mpr hx1)]
+  · have hx1' : 1 ≤ x 0 := (lt_of_not_ge hx1).le
+    simp only [multivaluedUtility, max_eq_right hx1', max_eq_right (sub_nonpos.mpr hx1'),
+      mul_zero, sub_zero]
+    apply (div_le_iff₀ (zero_lt_one.trans_le hx1')).mpr
+    linarith [hb.2]
+
+/-- Equality in the utility bound means that the flat segment is reached and income is spent. -/
+theorem multivalued_utility_eq_iff {p : ℝ} (hp : p < 3) {x : Fin 2 → ℝ}
+    (hx : x ∈ budgetSet ![p, 1] 4) :
+    multivaluedUtility x = -p ↔ 1 ≤ x 0 ∧ p * x 0 + x 1 = 4 := by
+  have hb := (multivalued_budget_iff p x).mp hx
+  have hformula (h : 1 ≤ x 0) : multivaluedUtility x = (x 1 - 4) / x 0 := by
+    simp [multivaluedUtility, max_eq_right h, max_eq_right (sub_nonpos.mpr h)]
+  constructor
+  · intro heq
+    have hge : 1 ≤ x 0 := by
+      by_contra hn
+      have hlt : x 0 < 1 := lt_of_not_ge hn
+      simp only [multivaluedUtility, max_eq_left hlt.le,
+        max_eq_left (sub_nonneg.mpr hlt.le), div_one] at heq
+      nlinarith [mul_pos (sub_pos.mpr hp) (sub_pos.mpr hlt)]
+    refine ⟨hge, ?_⟩
+    rw [hformula hge, div_eq_iff (zero_lt_one.trans_le hge).ne'] at heq
+    linarith
+  · rintro ⟨hge, heq⟩
+    rw [hformula hge, div_eq_iff (zero_lt_one.trans_le hge).ne']
+    linarith
+
+/-- An affordable point on every flat optimal segment. -/
+theorem multivalued_reference_optimal {p : ℝ} (hp : p ∈ Set.Icc 1 2) :
+    (![1, 4 - p] : Fin 2 → ℝ) ∈ walrasianDemand multivaluedUtility ![p, 1] 4 := by
+  have hx : (![1, 4 - p] : Fin 2 → ℝ) ∈ budgetSet ![p, 1] 4 := by
+    apply (multivalued_budget_iff _ _).mpr
+    constructor
+    · intro i
+      fin_cases i
+      · exact zero_le_one
+      · change 0 ≤ 4 - p
+        linarith [hp.2]
+    · simp
+  have hu : multivaluedUtility (![1, 4 - p] : Fin 2 → ℝ) = -p := by
+    simp [multivaluedUtility]
+  refine ⟨hx, fun y hy => ?_⟩
+  rw [hu]
+  exact multivalued_utility_bound (by linarith [hp.2]) hy
+
+/-- Exact demand bundles in the counterexample. -/
+theorem multivalued_demand_iff {p : ℝ} (hp : p ∈ Set.Icc 1 2) (x : Fin 2 → ℝ) :
+    x ∈ walrasianDemand multivaluedUtility ![p, 1] 4 ↔
+      x ∈ nonnegOrthant 2 ∧ 1 ≤ x 0 ∧ p * x 0 + x 1 = 4 := by
+  have hp3 : p < 3 := by linarith [hp.2]
+  constructor
+  · intro hx
+    have hlow := hx.2 _ (multivalued_reference_optimal hp).1
+    have hval : multivaluedUtility x = -p := by
+      have href : multivaluedUtility (![1, 4 - p] : Fin 2 → ℝ) = -p := by
+        simp [multivaluedUtility]
+      rw [href] at hlow
+      exact le_antisymm (multivalued_utility_bound hp3 hx.1) hlow
+    exact ⟨hx.1.1, (multivalued_utility_eq_iff hp3 hx.1).mp hval⟩
+  · rintro ⟨hx, hx1, hbudget⟩
+    have hb := (multivalued_budget_iff p x).mpr ⟨hx, hbudget.le⟩
+    refine ⟨hb, fun y hy => ?_⟩
+    rw [(multivalued_utility_eq_iff hp3 hb).mpr ⟨hx1, hbudget⟩]
+    exact multivalued_utility_bound hp3 hy
+
+/-- **Problem 12.4:** demand for good one is a nontrivial interval for every `p ∈ [1,2]`. -/
+theorem problem_12_4 {p : ℝ} (hp : p ∈ Set.Icc 1 2) :
+    (fun x : Fin 2 → ℝ => x 0) '' walrasianDemand multivaluedUtility ![p, 1] 4 =
+      Set.Icc 1 (4 / p) := by
+  have hp0 : 0 < p := zero_lt_one.trans_le hp.1
+  ext t
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    obtain ⟨hx0, hx1, heq⟩ := (multivalued_demand_iff hp x).mp hx
+    refine ⟨hx1, (le_div_iff₀ hp0).mpr ?_⟩
+    nlinarith [hx0 1]
+  · rintro ⟨ht1, ht2⟩
+    have hpt : p * t ≤ 4 := by nlinarith [(le_div_iff₀ hp0).mp ht2]
+    refine ⟨![t, 4 - p * t], (multivalued_demand_iff hp _).mpr ?_, by simp⟩
+    refine ⟨?_, by simpa using ht1, by simp⟩
+    intro i
+    fin_cases i
+    · change 0 ≤ t
+      linarith
+    · change 0 ≤ 4 - p * t
+      linarith
+
+/-- The interval in Problem 12.4 has distinct endpoints throughout the chosen price interval. -/
+theorem problem_12_4_nontrivial {p : ℝ} (hp : p ∈ Set.Icc 1 2) : 1 < 4 / p := by
+  rw [lt_div_iff₀ (zero_lt_one.trans_le hp.1)]
+  linarith [hp.2]
+
+/-- **Problem 12.4:** the example has rational, continuous, locally insatiable preferences. -/
+theorem problem_12_4_preferences :
+    RationalOn (nonnegOrthant 2) (utilityPref multivaluedUtility) ∧
+      PrefContinuous (nonnegOrthant 2) (utilityPref multivaluedUtility) ∧
+      LocallyNonsatiated (nonnegOrthant 2) (utilityPref multivaluedUtility) :=
+  ⟨(representsOn_utilityPref _ multivaluedUtility).rationalOn,
+    exercise_3_C_2 (representsOn_utilityPref _ multivaluedUtility)
+      multivaluedUtility_continuous.continuousOn,
+    multivaluedUtility_local_insatiability⟩
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Regional normal and inferior demand
+
+Kreps I, Assumption 12.12, Definition 12.13 and Lemma 12.14, pp. 301–302.
+The utility region corresponding to an income region is its image under indirect
+utility, separately at each price. Thus the theorem includes income zero and never
+requires utility targets below the zero-income utility to have an inverse income.
+
+The definitions compare all projected quantities at strictly ordered parameters.
+Under Assumption 12.12 these are exactly the book's function definitions. The main
+equivalence also holds for this explicit extension to multivalued correspondences.
+Only the selected good, not the entire bundle, must be unique in the singleton bridge.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice
+
+variable {k : ℕ}
+
+/-- Marshallian demand projected onto a single good. -/
+def MarshallianGood (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
+    (y : ℝ) : Set ℝ := (fun x => x i) '' walrasianDemand u p y
+
+/-- Hicksian demand projected onto a single good, with the full price vector explicit. -/
+def HicksianQuantity (u : (Fin k → ℝ) → ℝ) (i : Fin k) (p : Fin k → ℝ)
+    (v : ℝ) : Set ℝ := (fun x => x i) '' hicksianDemand u p v
+
+/-- **Assumption 12.12:** only the relevant projected quantities must be singleton-valued. -/
+def SingleQuantityOn {Price : Type*} (D : Price → ℝ → Set ℝ)
+    (P : Set Price) (W : Price → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ y ∈ W p, ∃ q, D p y = {q}
+
+/-- Compare all quantities at two strictly ordered income or utility arguments in a region. -/
+def QuantityOrderedOn {Price : Type*} (R : ℝ → ℝ → Prop) (D : Price → ℝ → Set ℝ)
+    (P : Set Price) (W : Price → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ y ∈ W p, ∀ y' ∈ W p, y < y' →
+    ∀ x ∈ D p y, ∀ x' ∈ D p y', R x x'
+
+/-- **Definition 12.13:** regional normal demand, with an explicit correspondence extension. -/
+def NormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (· ≤ ·) (MarshallianGood u i) P W
+
+/-- **Definition 12.13:** regional inferior demand. -/
+def InferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (fun x x' => x' ≤ x) (MarshallianGood u i) P W
+
+/-- **Definition 12.13:** regional Hicks-normal demand. -/
+def HicksNormalGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (· ≤ ·) (HicksianQuantity u i) P V
+
+/-- **Definition 12.13:** regional Hicks-inferior demand. -/
+def HicksInferiorGoodOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  QuantityOrderedOn (fun x x' => x' ≤ x) (HicksianQuantity u i) P V
+
+/-- The precise corresponding utility region in Lemma 12.14, allowing a different income
+region at each price. In particular, every included utility is achievable at nonnegative income. -/
+def CorrespondingUtilities (u : (Fin k → ℝ) → ℝ)
+    (W : (Fin k → ℝ) → Set ℝ) (p : Fin k → ℝ) : Set ℝ :=
+  indirectUtility u p '' W p
+
+/-- At matched income and utility, the full projected demand sets agree, including income zero. -/
+theorem marshallianGood_eq_hicksianQuantity {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
+    MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
+  unfold MarshallianGood HicksianQuantity
+  rw [equation_3_E_4_right (representsOn_utilityPref _ u) hu hl hp hy]
+
+/-- Projected uniqueness transfers exactly between corresponding income and utility regions. -/
+theorem singleQuantityOn_corresponding_iff {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
+    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
+    SingleQuantityOn (MarshallianGood u i) P W ↔
+      SingleQuantityOn (HicksianQuantity u i) P (CorrespondingUtilities u W) := by
+  constructor
+  · intro hs p hpP v hv
+    obtain ⟨y, hy, rfl⟩ := hv
+    rw [← marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
+    exact hs p hpP y hy
+  · intro hs p hpP y hy
+    rw [marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)]
+    exact hs p hpP _ ⟨y, hy, rfl⟩
+
+/-- A strictly increasing reparameterization transports any pairwise quantity comparison. -/
+theorem quantityOrderedOn_image_iff {Price : Type*} (R : ℝ → ℝ → Prop)
+    (D H : Price → ℝ → Set ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (f : Price → ℝ → ℝ) (hf : ∀ p ∈ P, StrictMonoOn (f p) (W p))
+    (hmatch : ∀ p ∈ P, ∀ y ∈ W p, D p y = H p (f p y)) :
+    QuantityOrderedOn R D P W ↔ QuantityOrderedOn R H P (fun p => f p '' W p) := by
+  constructor
+  · intro hd p hp v hv v' hv' hvv x hx x' hx'
+    obtain ⟨y, hy, rfl⟩ := hv
+    obtain ⟨y', hy', rfl⟩ := hv'
+    have hyy : y < y' := (hf p hp).lt_iff_lt hy hy' |>.mp hvv
+    rw [← hmatch p hp y hy] at hx
+    rw [← hmatch p hp y' hy'] at hx'
+    exact hd p hp y hy y' hy' hyy x hx x' hx'
+  · intro hh p hp y hy y' hy' hyy x hx x' hx'
+    rw [hmatch p hp y hy] at hx
+    rw [hmatch p hp y' hy'] at hx'
+    exact hh p hp _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ (hf p hp hy hy' hyy) x hx x' hx'
+
+/-- **Lemma 12.14:** both normality and inferiority transfer to the corresponding utility
+region under continuous, locally insatiable preferences. Income zero is included. -/
+theorem lemma_12_14 {u : (Fin k → ℝ) → ℝ} (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (W : (Fin k → ℝ) → Set ℝ)
+    (hp : ∀ p ∈ P, StrictlyPositive p) (hw : ∀ p ∈ P, W p ⊆ Set.Ici 0) :
+    (NormalGoodOn u i P W ↔ HicksNormalGoodOn u i P (CorrespondingUtilities u W)) ∧
+      (InferiorGoodOn u i P W ↔ HicksInferiorGoodOn u i P (CorrespondingUtilities u W)) := by
+  have hf : ∀ p ∈ P, StrictMonoOn (indirectUtility u p) (W p) := by
+    intro p hpP y hy y' _ hyy
+    exact proposition_3_D_3_ii_wealth (representsOn_utilityPref _ u) hu hl
+      (hp p hpP) (hw p hpP hy) hyy
+  have hm : ∀ p ∈ P, ∀ y ∈ W p,
+      MarshallianGood u i p y = HicksianQuantity u i p (indirectUtility u p y) := by
+    intro p hpP y hy
+    exact marshallianGood_eq_hicksianQuantity hu hl i (hp p hpP) (hw p hpP hy)
+  exact ⟨quantityOrderedOn_image_iff _ _ _ P W _ hf hm,
+    quantityOrderedOn_image_iff _ _ _ P W _ hf hm⟩
+
+/-- Under singleton demand, the correspondence definition is precisely ordinary monotonicity
+of the demand function on each income or utility region. -/
+theorem quantityOrderedOn_singleton_iff_monotoneOn {Price : Type*}
+    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
+    QuantityOrderedOn (· ≤ ·) D P W ↔ ∀ p ∈ P, MonotoneOn (d p) (W p) := by
+  constructor
+  · intro ho p hp y hy y' hy' hyy
+    rcases hyy.eq_or_lt with rfl | hlt
+    · exact le_rfl
+    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
+        _ (by rw [hs p hp y' hy']; rfl)
+  · intro hm p hp y hy y' hy' hyy x hx x' hx'
+    rw [hs p hp y hy] at hx
+    rw [hs p hp y' hy'] at hx'
+    rcases hx with rfl
+    rcases hx' with rfl
+    exact hm p hp hy hy' hyy.le
+
+/-- Under singleton demand, regional inferiority is ordinary antitonicity. -/
+theorem quantityOrderedOn_singleton_iff_antitoneOn {Price : Type*}
+    (D : Price → ℝ → Set ℝ) (d : Price → ℝ → ℝ) (P : Set Price) (W : Price → Set ℝ)
+    (hs : ∀ p ∈ P, ∀ y ∈ W p, D p y = {d p y}) :
+    QuantityOrderedOn (fun x x' => x' ≤ x) D P W ↔ ∀ p ∈ P, AntitoneOn (d p) (W p) := by
+  constructor
+  · intro ho p hp y hy y' hy' hyy
+    rcases hyy.eq_or_lt with rfl | hlt
+    · exact le_rfl
+    · exact ho p hp y hy y' hy' hlt _ (by rw [hs p hp y hy]; rfl)
+        _ (by rw [hs p hp y' hy']; rfl)
+  · intro hm p hp y hy y' hy' hyy x hx x' hx'
+    rw [hs p hp y hy] at hx
+    rw [hs p hp y' hy'] at hx'
+    rcases hx with rfl
+    rcases hx' with rfl
+    exact hm p hp hy hy' hyy.le
+
+end Kreps.ProducerConsumerSurplus
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# No income effects and equality of the three welfare measures
+
+Kreps I, pp. 301–302 and Problem 12.5, p. 305. No income effects means that the
+projected Hicksian quantity correspondence is constant in the utility target over
+the relevant region. Under the book's singleton convention this is precisely
+constancy of Hicksian demand for the good. The proof also covers the explicitly
+stated correspondence version, arbitrary price-change direction and zero income.
+-/
+
+namespace Kreps.ProducerConsumerSurplus
+
+open ClassicalDemand ConsumerChoice MeasureTheory
+
+variable {k : ℕ}
+
+/-- **Problem 12.5:** projected Hicksian demand is independent of utility on the region. -/
+def NoIncomeEffectsOn (u : (Fin k → ℝ) → ℝ) (i : Fin k)
+    (P : Set (Fin k → ℝ)) (V : (Fin k → ℝ) → Set ℝ) : Prop :=
+  ∀ p ∈ P, ∀ v ∈ V p, ∀ v' ∈ V p,
+    HicksianQuantity u i p v = HicksianQuantity u i p v'
+
+/-- Under no income effects, Marshallian demand equals Hicksian demand at every target
+in the region containing the achieved utility. This includes income zero. -/
+theorem noIncomeEffects_marshallian_eq {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) (i : Fin k)
+    {P : Set (Fin k → ℝ)} {V : (Fin k → ℝ) → Set ℝ} (hn : NoIncomeEffectsOn u i P V)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (hpP : p ∈ P) {y v : ℝ} (hy : 0 ≤ y)
+    (hv : v ∈ V p) (hyV : indirectUtility u p y ∈ V p) :
+    MarshallianGood u i p y = HicksianQuantity u i p v :=
+  (marshallianGood_eq_hicksianQuantity hu hl i hp hy).trans (hn p hpP _ hyV v hv)
+
+/-- Increasing the own-price coordinate increases the full vector in product order. -/
+theorem priceLine_mono (p : Fin k → ℝ) (i : Fin k) : Monotone (PriceLine p i) := by
+  intro a b hab j
+  by_cases hj : j = i
+  · simpa [PriceLine, hj] using hab
+  · simp [PriceLine, hj]
+
+/-- At fixed nonnegative income, indirect utility is antitone in a positive own-price. -/
+theorem indirectUtility_priceLine_antitone {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
+    AntitoneOn (fun t => indirectUtility u (PriceLine p i t) y) (Set.Ioi 0) := by
+  intro a ha b hb hab
+  exact proposition_3_D_3_ii_prices hu (priceLine_positive hp i ha)
+    (priceLine_positive hp i hb) (priceLine_mono p i hab) hy
+
+/-- Intermediate own-prices give utility between the old and new levels, regardless
+of the direction of the price change. -/
+theorem indirectUtility_between_endpoint_utilities {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y a b t : ℝ} (hy : 0 ≤ y) (ha : 0 < a) (hb : 0 < b)
+    (ht : t ∈ Set.uIcc a b) :
+    indirectUtility u (PriceLine p i t) y ∈
+      Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y) := by
+  have hsub : Set.uIcc a b ⊆ Set.Ioi (0 : ℝ) :=
+    fun _ h => (lt_min ha hb).trans_le h.1
+  exact ((indirectUtility_priceLine_antitone hu hp i hy).mono hsub).mapsTo_uIcc ht
+
+/-- **Problem 12.5:** on precisely the traversed price and utility region, no income
+effects imply `ΔCS = EV = CV`. Integrability is derived, not assumed. The demand
+selection may be arbitrary; single-valued demand is a special case. -/
+theorem problem_12_5 {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
+    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
+      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y)))
+    (d : ℝ → ℝ) (hd : ∀ t ∈ Set.uIcc a b, d t ∈ MarshallianGood u i (PriceLine p i t) y) :
+    IntervalIntegrable d volume b a ∧
+      ConsumerSurplusChange d a b =
+        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
+      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
+        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
+  have hmatch : ∀ v ∈ Set.uIcc (indirectUtility u (PriceLine p i a) y)
+      (indirectUtility u (PriceLine p i b) y), ∀ t ∈ Set.uIcc b a,
+      d t ∈ HicksianGood u p i v t := by
+    intro v hv t ht
+    have ht' : t ∈ Set.uIcc a b := by rwa [Set.uIcc_comm]
+    have ht0 : 0 < t := (lt_min ha hb).trans_le ht'.1
+    have he := noIncomeEffects_marshallian_eq hu hl i hn
+      (priceLine_positive hp i ht0) ⟨t, ht', rfl⟩ hy hv
+      (indirectUtility_between_endpoint_utilities hu hp i hy ha hb ht')
+    change d t ∈ HicksianQuantity u i (PriceLine p i t) v
+    rw [← he]
+    exact hd t ht'
+  have hn' := hmatch _ Set.right_mem_uIcc
+  have ho' := hmatch _ Set.left_mem_uIcc
+  obtain ⟨he, hc⟩ := corollary_12_11 hu hl hp i ha hb hy d d hn' ho'
+  exact ⟨(hicksian_integral_on_interval u hp i _ d hb ha ho').1, he.symm, he.trans hc.symm⟩
+
+/-- Continuous utility supplies an actual Marshallian quantity selection at every positive
+own-price, including income zero; no singleton hypothesis is required for existence. -/
+theorem exists_marshallianGood_selection {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ} (hp : StrictlyPositive p)
+    (i : Fin k) {y : ℝ} (hy : 0 ≤ y) :
+    ∃ d : ℝ → ℝ, ∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y := by
+  classical
+  have he : ∀ t : ℝ, 0 < t → ∃ q, q ∈ MarshallianGood u i (PriceLine p i t) y := by
+    intro t ht
+    obtain ⟨x, hx⟩ := proposition_3_D_1 hu (priceLine_positive hp i ht) hy
+    exact ⟨x i, x, hx, rfl⟩
+  let d : ℝ → ℝ := fun t => if ht : 0 < t then (he t ht).choose else 0
+  refine ⟨d, ?_⟩
+  intro t ht
+  simpa [d, ht] using (he t ht).choose_spec
+
+/-- **Problem 12.5, primitive-assumption existence:** a demand selection and all three
+coincident welfare measures exist under the regional no-income-effect condition. -/
+theorem problem_12_5_exists {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (i : Fin k) {a b y : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hy : 0 ≤ y)
+    (hn : NoIncomeEffectsOn u i (PriceLine p i '' Set.uIcc a b)
+      (fun _ => Set.uIcc (indirectUtility u (PriceLine p i a) y)
+        (indirectUtility u (PriceLine p i b) y))) :
+    ∃ d : ℝ → ℝ, (∀ t, 0 < t → d t ∈ MarshallianGood u i (PriceLine p i t) y) ∧
+      IntervalIntegrable d volume b a ∧
+      ConsumerSurplusChange d a b =
+        EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y ∧
+      EquivalentVariation u (PriceLine p i a) (PriceLine p i b) y =
+        CompensatingVariation u (PriceLine p i a) (PriceLine p i b) y := by
+  obtain ⟨d, hd⟩ := exists_marshallianGood_selection hu hp i hy
+  exact ⟨d, hd, problem_12_5 hu hl hp i ha hb hy hn d
+    (fun t ht => hd t ((lt_min ha hb).trans_le ht.1))⟩
+
+/-- A singleton quantity function is constant exactly when it is both monotone and
+antitone on the region, as described immediately after Definition 12.13. -/
+theorem normal_and_inferior_iff_constant (d : ℝ → ℝ) (W : Set ℝ) :
+    MonotoneOn d W ∧ AntitoneOn d W ↔ ∀ x ∈ W, ∀ y ∈ W, d x = d y := by
+  constructor
+  · rintro ⟨hm, ha⟩ x hx y hy
+    rcases le_total x y with h | h
+    · exact le_antisymm (hm hx hy h) (ha hx hy h)
+    · exact le_antisymm (ha hy hx h) (hm hy hx h)
+  · intro hc
+    constructor
+    · intro x hx y hy _
+      exact (hc x hx y hy).le
+    · intro x hx y hy _
+      exact (hc y hy x hx).le
 
 end Kreps.ProducerConsumerSurplus
 
@@ -10803,24 +11341,13 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.HicksianGood
 #print axioms Kreps.ProducerConsumerSurplus.proposition_12_10b
 #print axioms Kreps.ProducerConsumerSurplus.proposition_12_10b_singleton
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_denominator_pos
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous
-#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_budget_iff
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_bound
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_reference_optimal
-#print axioms Kreps.ProducerConsumerSurplus.multivalued_demand_iff
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial
-#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_preferences
 #print axioms Kreps.ProducerConsumerSurplus.ProducerSurplusChange
 #print axioms Kreps.ProducerConsumerSurplus.ConsumerSurplusChange
 #print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_reverse
 #print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_reverse
 #print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_sum
 #print axioms Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum
+#print axioms Kreps.ProducerConsumerSurplus.integral_congr_off_countable
 #print axioms Kreps.ProducerConsumerSurplus.integral_selections_eq
 #print axioms Kreps.ProducerConsumerSurplus.producerSurplusChange_selection_independent
 #print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_selection_independent
@@ -10836,3 +11363,49 @@ set_option linter.style.longLine false
 #print axioms Kreps.ProducerConsumerSurplus.compensatingVariation_unique
 #print axioms Kreps.ProducerConsumerSurplus.variations_nonneg_of_price_fall
 #print axioms Kreps.ProducerConsumerSurplus.variations_nonpos_of_price_rise
+#print axioms Kreps.ProducerConsumerSurplus.priceLine_positive
+#print axioms Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn
+#print axioms Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_quantity_support
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_selection_antitone
+#print axioms Kreps.ProducerConsumerSurplus.integral_of_support_on_interval
+#print axioms Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d_selection
+#print axioms Kreps.ProducerConsumerSurplus.proposition_12_10d
+#print axioms Kreps.ProducerConsumerSurplus.corollary_12_11
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_denominator_pos
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous
+#print axioms Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_budget_iff
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_bound
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_reference_optimal
+#print axioms Kreps.ProducerConsumerSurplus.multivalued_demand_iff
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_4_preferences
+#print axioms Kreps.ProducerConsumerSurplus.MarshallianGood
+#print axioms Kreps.ProducerConsumerSurplus.HicksianQuantity
+#print axioms Kreps.ProducerConsumerSurplus.SingleQuantityOn
+#print axioms Kreps.ProducerConsumerSurplus.QuantityOrderedOn
+#print axioms Kreps.ProducerConsumerSurplus.NormalGoodOn
+#print axioms Kreps.ProducerConsumerSurplus.InferiorGoodOn
+#print axioms Kreps.ProducerConsumerSurplus.HicksNormalGoodOn
+#print axioms Kreps.ProducerConsumerSurplus.HicksInferiorGoodOn
+#print axioms Kreps.ProducerConsumerSurplus.CorrespondingUtilities
+#print axioms Kreps.ProducerConsumerSurplus.marshallianGood_eq_hicksianQuantity
+#print axioms Kreps.ProducerConsumerSurplus.singleQuantityOn_corresponding_iff
+#print axioms Kreps.ProducerConsumerSurplus.quantityOrderedOn_image_iff
+#print axioms Kreps.ProducerConsumerSurplus.lemma_12_14
+#print axioms Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_monotoneOn
+#print axioms Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_antitoneOn
+#print axioms Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn
+#print axioms Kreps.ProducerConsumerSurplus.noIncomeEffects_marshallian_eq
+#print axioms Kreps.ProducerConsumerSurplus.priceLine_mono
+#print axioms Kreps.ProducerConsumerSurplus.indirectUtility_priceLine_antitone
+#print axioms Kreps.ProducerConsumerSurplus.indirectUtility_between_endpoint_utilities
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_5
+#print axioms Kreps.ProducerConsumerSurplus.exists_marshallianGood_selection
+#print axioms Kreps.ProducerConsumerSurplus.problem_12_5_exists
+#print axioms Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant

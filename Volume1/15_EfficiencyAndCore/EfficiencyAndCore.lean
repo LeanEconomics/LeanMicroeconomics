@@ -15,12 +15,16 @@ import EfficiencyAndCore.GeneralEquilibrium.Basic
 import EfficiencyAndCore.Welfare
 import EfficiencyAndCore.QuasiEquilibrium
 import EfficiencyAndCore.Core
-import EfficiencyAndCore.Lindahl
+import EfficiencyAndCore.Replicas
 import EfficiencyAndCore.SeparationSupport
+import EfficiencyAndCore.ReplicaRounding
 import EfficiencyAndCore.WelfareSupport
+import EfficiencyAndCore.CoreSeparation
+import EfficiencyAndCore.CoreConvergence
+import EfficiencyAndCore.DebreuScarf
+import EfficiencyAndCore.Lindahl
 import EfficiencyAndCore.Redistribution
 import EfficiencyAndCore.QuasiOnlyExample
-import EfficiencyAndCore.Replicas
 import EfficiencyAndCore.SatiationExample
 
 /-!

@@ -55,6 +55,10 @@ import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Data.EReal.Inv
+import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import Mathlib.Data.Finset.Sort
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Basic
 set_option autoImplicit false
 
 /-
@@ -10714,6 +10718,727 @@ theorem no_representative_utility {u : (Fin 2 → ℝ) → ℝ}
 
 end Kreps.Aggregation.FixedShareExample
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Identical homothetic preferences without convexity
+
+Problem 13.1, p. 326. Two consumers maximize the same continuous locally nonsatiated
+degree-one homogeneous utility `max x₁ x₂`. At prices `(1,1)` and individual income one,
+they may choose opposite endpoints. Their aggregate `(1,1)` does not maximize that
+utility at total income two, so the equality in Proposition 13.2 fails without convexity.
+-/
+
+namespace Kreps.Aggregation.HomotheticCounterexample
+
+open ClassicalDemand ConsumerChoice Preference
+open scoped Pointwise
+
+/-- The common utility in the counterexample to dropping convexity in Proposition 13.2. -/
+def utility (x : Fin 2 → ℝ) : ℝ := max (x 0) (x 1)
+
+/-- The common utility is continuous. -/
+theorem utility_continuous : Continuous utility := by
+  unfold utility
+  fun_prop
+
+/-- The common utility is homogeneous of degree one, including scaling by zero. -/
+theorem utility_homogeneous (x : Fin 2 → ℝ) {a : ℝ} (ha : 0 ≤ a) :
+    utility (a • x) = a * utility x := by
+  simpa [utility] using (mul_max_of_nonneg (x 0) (x 1) ha).symm
+
+/-- The represented preferences are homothetic in the chapter's preference vocabulary. -/
+theorem preference_homothetic : Homothetic (nonnegOrthant 2) (utilityPref utility) := by
+  intro x _ y _ hxy a ha
+  constructor
+  · change utility (a • y) ≤ utility (a • x)
+    rw [utility_homogeneous _ ha, utility_homogeneous _ ha]
+    exact mul_le_mul_of_nonneg_left hxy.1 ha
+  · change utility (a • x) ≤ utility (a • y)
+    rw [utility_homogeneous _ ha, utility_homogeneous _ ha]
+    exact mul_le_mul_of_nonneg_left hxy.2 ha
+
+/-- Strict increases of both goods give local nonsatiation, as required in Section 13.2. -/
+theorem utility_locallyNonsatiated :
+    LocallyNonsatiated (nonnegOrthant 2) (utilityPref utility) := by
+  apply exercise_3_B_1b_orthant (by norm_num)
+  intro x _ y _ hxy
+  have h : utility x < utility y := max_lt_max (hxy 0) (hxy 1)
+  exact ⟨h.le, not_le.mpr h⟩
+
+/-- Both endpoint choices maximize the common utility at the same prices and income. -/
+theorem endpoint_choices :
+    ![1, 0] ∈ walrasianDemand utility ![1, 1] 1 ∧
+      ![0, 1] ∈ walrasianDemand utility ![1, 1] 1 := by
+  have hopt : ∀ x ∈ budgetSetOn (nonnegOrthant 2) ![1, 1] 1, utility x ≤ 1 := by
+    intro x hx
+    have hsum : x 0 + x 1 ≤ 1 := by
+      simpa [dotProduct, Fin.sum_univ_two] using hx.2
+    exact max_le (by linarith [hx.1 1]) (by linarith [hx.1 0])
+  constructor
+  · refine ⟨⟨?_, by norm_num [dotProduct, Fin.sum_univ_two]⟩, ?_⟩
+    · intro i
+      fin_cases i <;> norm_num
+    · intro x hx
+      simpa [utility] using hopt x hx
+  · refine ⟨⟨?_, by norm_num [dotProduct, Fin.sum_univ_two]⟩, ?_⟩
+    · intro i
+      fin_cases i <;> norm_num
+    · intro x hx
+      simpa [utility] using hopt x hx
+
+/-- Aggregate consumption `(1,1)` is not optimal for the common preferences at income two. -/
+theorem aggregate_not_optimal : ![1, 1] ∉ walrasianDemand utility ![1, 1] 2 := by
+  intro h
+  have h20 : ![(2 : ℝ), 0] ∈ budgetSetOn (nonnegOrthant 2) ![1, 1] 2 := by
+    refine ⟨?_, by norm_num [dotProduct, Fin.sum_univ_two]⟩
+    intro i
+    fin_cases i <;> norm_num
+  have hh := h.2 _ h20
+  norm_num [utility] at hh
+
+/-- **Problem 13.1** (Kreps, p. 326): the identity in Proposition 13.2 fails for
+identical continuous locally nonsatiated homothetic preferences without convexity. -/
+theorem exercise_13_1 :
+    walrasianDemand utility ![1, 1] 1 + walrasianDemand utility ![1, 1] 1 ≠
+      walrasianDemand utility ![1, 1] 2 := by
+  intro heq
+  have hmem : ![(1 : ℝ), 1] ∈
+      walrasianDemand utility ![1, 1] 1 + walrasianDemand utility ![1, 1] 1 := by
+    refine ⟨![1, 0], endpoint_choices.1, ![0, 1], endpoint_choices.2, ?_⟩
+    ext i
+    fin_cases i <;> norm_num
+  rw [heq] at hmem
+  exact aggregate_not_optimal hmem
+
+end Kreps.Aggregation.HomotheticCounterexample
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Scalar inner radius
+
+Kreps, Definition 13.9 and Proposition 13.10(c), p. 320. The scalar is the infimum
+of nonnegative radius certificates, in the extended nonnegative reals. An empty set
+of finite certificates has infimum infinity. No attainment is built into this definition.
+-/
+
+namespace Kreps.Aggregation
+
+open scoped Pointwise NNReal ENNReal
+
+/-- **Definition 13.9** (Kreps, p. 320), with an infimum convention that is meaningful
+for arbitrary sets. Finite certificates retain exactly the book's convex-combination
+condition; a set without any finite certificate has infinite inner radius. -/
+noncomputable def innerRadius {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (X : Set E) : ℝ≥0∞ := ⨅ r : ℝ≥0, ⨅ (_ : InnerRadiusBound X r), (r : ℝ≥0∞)
+
+/-- Increasing the allowed radius preserves a radius certificate. -/
+theorem InnerRadiusBound.mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : Set E} {r s : ℝ} (h : InnerRadiusBound X r) (hrs : r ≤ s) :
+    InnerRadiusBound X s := by
+  intro x hx
+  exact convexHull_mono (Set.inter_subset_inter_right _
+    (Metric.closedBall_subset_closedBall hrs)) (h x hx)
+
+/-- Every nonnegative certificate bounds the scalar inner radius. -/
+theorem innerRadius_le_of_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : Set E} {r : ℝ} (hr : 0 ≤ r) (h : InnerRadiusBound X r) :
+    innerRadius X ≤ ENNReal.ofReal r := by
+  unfold innerRadius
+  refine iInf_le_of_le (⟨r, hr⟩ : ℝ≥0) (iInf_le_of_le h ?_)
+  exact le_of_eq (ENNReal.ofReal_eq_coe_nnreal hr).symm
+
+/-- Every finite radius strictly above the scalar inner radius is a certificate.
+This assertion does not assume the infimum is attained. -/
+theorem innerRadiusBound_of_lt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : Set E} {r : ℝ≥0} (hr : innerRadius X < r) : InnerRadiusBound X r := by
+  simp only [innerRadius, iInf_lt_iff] at hr
+  obtain ⟨s, hs, hsr⟩ := hr
+  exact hs.mono (by exact_mod_cast hsr.le)
+
+/-- A positive enlargement of a finite scalar inner radius is a radius certificate. -/
+theorem innerRadiusBound_toReal_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : Set E} (hX : innerRadius X ≠ ∞) {ε : ℝ} (hε : 0 < ε) :
+    InnerRadiusBound X ((innerRadius X).toReal + ε) := by
+  let r : ℝ≥0 := ⟨(innerRadius X).toReal + ε, add_nonneg ENNReal.toReal_nonneg hε.le⟩
+  have hr : innerRadius X < (r : ℝ≥0∞) := by
+    apply (ENNReal.toReal_lt_toReal hX ENNReal.coe_ne_top).mp
+    change (innerRadius X).toReal < (innerRadius X).toReal + ε
+    linarith
+  exact innerRadiusBound_of_lt hr
+
+/-- Convex sets have scalar inner radius zero, as stated after Definition 13.9. -/
+theorem innerRadius_eq_zero_of_convex {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {X : Set E} (hX : Convex ℝ X) : innerRadius X = 0 := by
+  apply le_antisymm _ bot_le
+  simpa using innerRadius_le_of_bound (le_refl 0) (innerRadiusBound_zero_of_convex hX)
+
+/-- A bounded set has its diameter as a finite radius certificate. -/
+theorem innerRadiusBound_diam {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : Set E} (hX : Bornology.IsBounded X) : InnerRadiusBound X (Metric.diam X) := by
+  intro x hx
+  apply convexHull_mono (s := X) ?_ hx
+  intro y hy
+  refine ⟨hy, ?_⟩
+  obtain ⟨z, hz, hdist⟩ := convexHull_exists_dist_ge hx y
+  exact (Metric.mem_closedBall).mpr (by
+    rw [dist_comm]
+    exact hdist.trans (Metric.dist_le_diam_of_mem hX hz hy))
+
+/-- Bounded sets have finite inner radius (Kreps, p. 320). -/
+theorem innerRadius_lt_top_of_isBounded {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {X : Set E} (hX : Bornology.IsBounded X) : innerRadius X < ∞ :=
+  lt_of_le_of_lt (innerRadius_le_of_bound Metric.diam_nonneg (innerRadiusBound_diam hX))
+    ENNReal.ofReal_lt_top
+
+/-- For a finite set the infimum is attained: every nonnegative scalar upper bound
+for its inner radius is already a radius certificate. -/
+theorem innerRadiusBound_iff_of_finite {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {X : Set E} (hX : X.Finite) {r : ℝ} (hr : 0 ≤ r) :
+    InnerRadiusBound X r ↔ innerRadius X ≤ ENNReal.ofReal r := by
+  refine ⟨innerRadius_le_of_bound hr, ?_⟩
+  intro h x hx
+  have hfinite : innerRadius X ≠ ∞ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top h
+  have hreal : (innerRadius X).toReal ≤ r := by
+    simpa [ENNReal.toReal_ofReal hr] using ENNReal.toReal_mono ENNReal.ofReal_ne_top h
+  let S : Set E := {y | y ∈ X ∧ r < dist y x}
+  by_cases hS : S.Nonempty
+  · obtain ⟨z, hz, hmin⟩ := Set.exists_min_image S (fun y => dist y x)
+      (hX.subset fun _ hy => hy.1) hS
+    let ε : ℝ := (dist z x - r) / 2
+    have hε : 0 < ε := by dsimp [ε]; linarith [hz.2]
+    have hcert : InnerRadiusBound X (r + ε) :=
+      (innerRadiusBound_toReal_add hfinite hε).mono (by linarith)
+    apply convexHull_mono (s := X ∩ Metric.closedBall x (r + ε)) ?_ (hcert x hx)
+    rintro y ⟨hy, hyr⟩
+    refine ⟨hy, ?_⟩
+    rw [Metric.mem_closedBall] at hyr ⊢
+    by_contra hybad
+    have hzy := hmin y ⟨hy, lt_of_not_ge hybad⟩
+    dsimp [ε] at hyr
+    linarith [hz.2]
+  · apply convexHull_mono (s := X) ?_ hx
+    intro y hy
+    refine ⟨hy, ?_⟩
+    rw [Metric.mem_closedBall]
+    by_contra hbad
+    exact hS ⟨y, hy, lt_of_not_ge hbad⟩
+
+/-- Finite sets attain their scalar inner radius in Definition 13.9's original sense. -/
+theorem innerRadius_attained_of_finite {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {X : Set E} (hX : X.Finite) :
+    InnerRadiusBound X (innerRadius X).toReal := by
+  apply (innerRadiusBound_iff_of_finite hX ENNReal.toReal_nonneg).mpr
+  rw [ENNReal.ofReal_toReal (innerRadius_lt_top_of_isBounded hX.isBounded).ne]
+
+/-- The sum of the `k` largest entries of a finite nonnegative family, with all entries
+taken if fewer than `k` exist. The finite maximum formulation handles ties and infinity. -/
+noncomputable def largestRadiusSum {ι : Type*} [Fintype ι] (k : ℕ) (r : ι → ℝ≥0∞) :
+    ℝ≥0∞ := (Finset.univ.powerset.filter fun t => t.card ≤ k).sup fun t => ∑ i ∈ t, r i
+
+/-- Every subfamily of size at most `k` has sum at most the sum of the `k` largest entries. -/
+theorem sum_le_largestRadiusSum {ι : Type*} [Fintype ι] (k : ℕ) (r : ι → ℝ≥0∞)
+    (t : Finset ι) (ht : t.card ≤ k) : ∑ i ∈ t, r i ≤ largestRadiusSum k r := by
+  classical
+  exact Finset.le_sup (f := fun t : Finset ι => ∑ i ∈ t, r i)
+    (by simp [ht])
+
+/-- The finite maximum defining the largest-radii sum is attained by a subfamily. -/
+theorem largestRadiusSum_attained {ι : Type*} [Fintype ι] (k : ℕ) (r : ι → ℝ≥0∞) :
+    ∃ t : Finset ι, t.card ≤ k ∧ largestRadiusSum k r = ∑ i ∈ t, r i := by
+  classical
+  have hne : (Finset.univ.powerset.filter fun t : Finset ι => t.card ≤ k).Nonempty :=
+    ⟨∅, by simp⟩
+  obtain ⟨t, ht, he⟩ := Finset.exists_mem_eq_sup _ hne (fun t : Finset ι => ∑ i ∈ t, r i)
+  exact ⟨t, (Finset.mem_filter.mp ht).2, he⟩
+
+/-- Scalar Shapley–Folkman bound: bounding the sums of individual inner radii over
+all subfamilies of size at most dimension bounds the aggregate inner radius. No
+individual radius is assumed attained, finite, or to bound the diameter. -/
+theorem innerRadius_minkowski_le {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [Fintype ι] (X : ι → Set E) (R : ℝ≥0∞)
+    (hR : ∀ t : Finset ι, t.card ≤ Module.finrank ℝ E → ∑ i ∈ t, innerRadius (X i) ≤ R) :
+    innerRadius (∑ i, X i) ≤ R := by
+  classical
+  by_cases hdim : Module.finrank ℝ E = 0
+  · have : Subsingleton E := Module.finrank_zero_iff.mp hdim
+    have hconv : Convex ℝ (∑ i, X i) := by
+      intro x hx y _ a b _ _ _
+      simpa only [Subsingleton.elim (a • x + b • y) x] using hx
+    rw [innerRadius_eq_zero_of_convex hconv]
+    exact bot_le
+  refine ENNReal.le_of_forall_pos_le_add fun ε hε hRfin => ?_
+  have hfinite : ∀ i, innerRadius (X i) ≠ ∞ := by
+    intro i
+    have hi : innerRadius (X i) ≤ R := by
+      simpa using hR {i} (by simp; omega)
+    exact ne_top_of_le_ne_top hRfin.ne hi
+  let N := Fintype.card ι
+  let δ : ℝ := (ε : ℝ) / (N + 1)
+  have hεr : 0 < (ε : ℝ) := by exact_mod_cast hε
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hδbound : (N : ℝ) * δ ≤ ε := by
+    have heq : δ * (N + 1) = ε := div_mul_cancel₀ _ (by positivity)
+    nlinarith
+  have hcert : InnerRadiusBound (∑ i, X i) (R.toReal + N * δ) := by
+    apply proposition_13_10_c X (fun i => (innerRadius (X i)).toReal + δ)
+    · exact fun i => innerRadiusBound_toReal_add (hfinite i) hδ
+    · intro t ht
+      have hsum : ∑ i ∈ t, (innerRadius (X i)).toReal ≤ R.toReal := by
+        rw [← ENNReal.toReal_sum (fun i _ => hfinite i)]
+        exact ENNReal.toReal_mono hRfin.ne (hR t ht)
+      have hcard : (t.card : ℝ) ≤ N := by exact_mod_cast t.card_le_univ
+      simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
+      exact add_le_add hsum (mul_le_mul_of_nonneg_right hcard hδ.le)
+  calc
+    innerRadius (∑ i, X i) ≤ ENNReal.ofReal (R.toReal + N * δ) :=
+      innerRadius_le_of_bound (by positivity) hcert
+    _ ≤ ENNReal.ofReal (R.toReal + ε) := ENNReal.ofReal_le_ofReal (by linarith)
+    _ = R + ε := by
+      rw [ENNReal.ofReal_add ENNReal.toReal_nonneg ε.coe_nonneg,
+        ENNReal.ofReal_toReal hRfin.ne, ENNReal.ofReal_coe_nnreal]
+
+/-- **Proposition 13.10(c)** (Kreps, p. 320), for the scalar inner radius with the
+infimum convention. The right side is the sum of the dimension-many largest radii,
+including infinite radii and the case of fewer sets than dimensions. -/
+theorem proposition_13_10_c_scalar {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [Fintype ι] (X : ι → Set E) :
+    innerRadius (∑ i, X i) ≤
+      largestRadiusSum (Module.finrank ℝ E) (fun i => innerRadius (X i)) :=
+  innerRadius_minkowski_le X _ (sum_le_largestRadiusSum _ _)
+
+/-- Positive scaling gives the corresponding scalar inner-radius upper bound,
+including sets with infinite inner radius. -/
+theorem innerRadius_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (X : Set E) {c : ℝ} (hc : 0 < c) :
+    innerRadius (c • X) ≤ ENNReal.ofReal c * innerRadius X := by
+  have hc0 : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
+  change innerRadius (c • X) ≤
+    ENNReal.ofReal c * ⨅ r : ℝ≥0, ⨅ (_ : InnerRadiusBound X r), (r : ℝ≥0∞)
+  simp_rw [ENNReal.mul_iInf_of_ne hc0 ENNReal.ofReal_ne_top]
+  refine le_iInf fun r => le_iInf fun hr => ?_
+  have h := innerRadius_le_of_bound (mul_nonneg hc.le r.coe_nonneg)
+    (innerRadiusBound_smul hc.le hr)
+  simpa [ENNReal.ofReal_mul hc.le] using h
+
+/-- Positive scaling multiplies the scalar inner radius exactly (Kreps, p. 320).
+The result includes nonattained and infinite radii. -/
+theorem innerRadius_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (X : Set E) {c : ℝ} (hc : 0 < c) :
+    innerRadius (c • X) = ENNReal.ofReal c * innerRadius X := by
+  apply le_antisymm (innerRadius_smul_le X hc)
+  have h := innerRadius_smul_le (c • X) (inv_pos.mpr hc)
+  rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul] at h
+  have hm : ENNReal.ofReal c * innerRadius X ≤
+      ENNReal.ofReal c * (ENNReal.ofReal c⁻¹ * innerRadius (c • X)) := by gcongr
+  simpa [← mul_assoc, ← ENNReal.ofReal_mul hc.le, mul_inv_cancel₀ hc.ne'] using hm
+
+/-- **Corollary 13.11**, scalar finite-sum form (Kreps, p. 320). A common scalar
+inner-radius bound gives a bound independent of the number of heterogeneous summands. -/
+theorem corollary_13_11_sum_scalar {E ι : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Fintype ι] (X : ι → Set E)
+    (B : ℝ≥0∞) (hX : ∀ i, innerRadius (X i) ≤ B) :
+    innerRadius (∑ i, X i) ≤ Module.finrank ℝ E * B := by
+  apply innerRadius_minkowski_le
+  intro t ht
+  calc
+    ∑ i ∈ t, innerRadius (X i) ≤ ∑ _i ∈ t, B := Finset.sum_le_sum fun i _ => hX i
+    _ = t.card * B := by simp
+    _ ≤ Module.finrank ℝ E * B := by gcongr
+
+/-- **Corollary 13.11**, scalar per-capita form (Kreps, p. 320). -/
+theorem corollary_13_11_average_scalar {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {n : ℕ} (hn : 0 < n) (X : Fin n → Set E)
+    (B : ℝ≥0∞) (hX : ∀ i, innerRadius (X i) ≤ B) :
+    innerRadius ((n : ℝ)⁻¹ • ∑ i, X i) ≤ (Module.finrank ℝ E * B) / n := by
+  have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
+  rw [innerRadius_smul _ (inv_pos.mpr hnR)]
+  calc
+    ENNReal.ofReal (n : ℝ)⁻¹ * innerRadius (∑ i, X i) ≤
+        ENNReal.ofReal (n : ℝ)⁻¹ * (Module.finrank ℝ E * B) := by
+      gcongr
+      exact corollary_13_11_sum_scalar X B hX
+    _ = (Module.finrank ℝ E * B) / n := by
+      rw [ENNReal.ofReal_inv_of_pos hnR]
+      simp [div_eq_mul_inv, mul_comm]
+
+/-- **Corollary 13.11** for a sequence and every positive partial-sum length, exactly
+the quantification used in Kreps, p. 320. No radius certificate is assumed at `B`. -/
+theorem corollary_13_11 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (X : ℕ → Set E) (B : ℝ≥0∞)
+    (hX : ∀ i, innerRadius (X i) ≤ B) (n : ℕ) (hn : 0 < n) :
+    innerRadius (∑ i : Fin n, X i) ≤ Module.finrank ℝ E * B ∧
+      innerRadius ((n : ℝ)⁻¹ • ∑ i : Fin n, X i) ≤ (Module.finrank ℝ E * B) / n :=
+  ⟨corollary_13_11_sum_scalar (fun i : Fin n => X i) B (fun i => hX i),
+    corollary_13_11_average_scalar hn (fun i : Fin n => X i) B (fun i => hX i)⟩
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The largest-radii interface
+
+The finite-maximum formulation of Proposition 13.10(c) equals the sum of the first
+`k` entries of any descending ordering of the individual radii. Ties and infinity
+are allowed. This connects the scalar bound to the book's order-statistic wording.
+-/
+
+namespace Kreps.Aggregation
+
+open scoped Pointwise ENNReal
+
+/-- An increasing enumeration of a subset of `Fin n` places its `j`th element at
+an index no smaller than `j`. -/
+theorem orderEmbOfFin_index_le {n : ℕ} (s : Finset (Fin n)) (j : Fin s.card) :
+    (j : ℕ) ≤ (s.orderEmbOfFin rfl j : ℕ) := by
+  have h : ∀ m : ℕ, ∀ j : Fin s.card, (j : ℕ) = m →
+      (j : ℕ) ≤ (s.orderEmbOfFin rfl j : ℕ) := by
+    intro m
+    induction m with
+    | zero => intro j hj; simp [hj]
+    | succ m ih =>
+      intro j hj
+      have hm : m < s.card := by omega
+      have hprev := ih ⟨m, hm⟩ rfl
+      change m ≤ (s.orderEmbOfFin rfl ⟨m, hm⟩).val at hprev
+      have hlt := (s.orderEmbOfFin rfl).strictMono (show (⟨m, hm⟩ : Fin s.card) < j by
+        change m < j.val; omega)
+      change (s.orderEmbOfFin rfl ⟨m, hm⟩).val < (s.orderEmbOfFin rfl j).val at hlt
+      omega
+  exact h j.val j rfl
+
+/-- A subfamily of a descending nonnegative list has sum no greater than the equally
+long initial segment, and hence no greater than any longer initial segment. -/
+theorem sum_antitone_le_initial {n k : ℕ} (hk : k ≤ n) (r : Fin n → ℝ≥0∞)
+    (hr : Antitone r) (s : Finset (Fin n)) (hs : s.card ≤ k) :
+    ∑ i ∈ s, r i ≤ ∑ j : Fin k, r (j.castLE hk) := by
+  classical
+  let e := s.orderEmbOfFin rfl
+  have heq : ∑ j : Fin s.card, r (e j) = ∑ i ∈ s, r i := by
+    calc
+      ∑ j : Fin s.card, r (e j) = ∑ i ∈ Finset.univ.image e, r i :=
+        (Finset.sum_image (fun _ _ _ _ h => e.injective h)).symm
+      _ = ∑ i ∈ s, r i := by rw [Finset.image_orderEmbOfFin_univ]
+  rw [← heq]
+  apply Finset.sum_le_sum_of_injOn (Fin.castLE hs)
+  · intro i _ j _ hij
+    exact Fin.castLE_injective hs hij
+  · exact Finset.subset_univ _
+  · intro j _
+    apply hr
+    exact orderEmbOfFin_index_le s j
+  · intro _ _ _
+    exact bot_le
+
+/-- For a descending list, `largestRadiusSum` is literally the sum of its first `k`
+entries. Thus the finite maximum used in Proposition 13.10(c) is an order statistic. -/
+theorem largestRadiusSum_eq_initial {n k : ℕ} (hk : k ≤ n) (r : Fin n → ℝ≥0∞)
+    (hr : Antitone r) :
+    largestRadiusSum k r = ∑ j : Fin k, r (j.castLE hk) := by
+  classical
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro s hs
+    exact sum_antitone_le_initial hk r hr s (Finset.mem_filter.mp hs).2
+  · let t : Finset (Fin n) := Finset.univ.image (Fin.castLE hk)
+    have ht : t.card ≤ k := by
+      simp [t, Finset.card_image_of_injective _ (Fin.castLE_injective hk)]
+    have h := sum_le_largestRadiusSum k r t ht
+    simpa [t, Finset.sum_image, Fin.castLE_injective] using h
+
+/-- Proposition 13.10(c) for sets indexed in descending order of inner radius. -/
+theorem proposition_13_10_c_sorted {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {n : ℕ} (X : Fin n → Set E)
+    (hX : Antitone fun i => innerRadius (X i)) (hdim : Module.finrank ℝ E ≤ n) :
+    innerRadius (∑ i, X i) ≤
+      ∑ j : Fin (Module.finrank ℝ E), innerRadius (X (j.castLE hdim)) := by
+  simpa only [largestRadiusSum_eq_initial hdim _ hX] using proposition_13_10_c_scalar X
+
+/-- **Proposition 13.10(c)** in exactly `k` Euclidean dimensions. -/
+theorem proposition_13_10_c_euclidean {k n : ℕ}
+    (X : Fin n → Set (EuclideanSpace ℝ (Fin k))) :
+    innerRadius (∑ i, X i) ≤ largestRadiusSum k (fun i => innerRadius (X i)) := by
+  simpa using proposition_13_10_c_scalar X
+
+/-- **Corollary 13.11** with a scalar bound and the book's Euclidean metric.
+The estimates hold for every positive partial-sum length of the heterogeneous sequence. -/
+theorem corollary_13_11_euclidean {k : ℕ} (X : ℕ → Set (EuclideanSpace ℝ (Fin k)))
+    (B : ℝ≥0∞) (hX : ∀ i, innerRadius (X i) ≤ B) (n : ℕ) (hn : 0 < n) :
+    innerRadius (∑ i : Fin n, X i) ≤ k * B ∧
+      innerRadius ((n : ℝ)⁻¹ • ∑ i : Fin n, X i) ≤ (k * B) / n := by
+  simpa using corollary_13_11 X B hX n hn
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Why the scalar inner radius needs an infimum convention
+
+Definition 13.9, p. 320, calls the radius a smallest scalar for arbitrary subsets.
+In the Euclidean plane, the strict exterior of the unit disk has radius one, but
+one is not a radius certificate. The complex plane here carries its usual Euclidean norm.
+-/
+
+namespace Kreps.Aggregation
+
+open scoped RealInnerProductSpace NNReal ENNReal
+
+/-- The strict exterior of the Euclidean unit disk, used to test attainment in
+Definition 13.9. This example is not an additional hypothesis on the book's sets. -/
+def unitDiskExterior : Set ℂ := {z | 1 < ‖z‖}
+
+/-- Every planar vector has a perpendicular vector of any prescribed nonnegative length. -/
+theorem exists_perpendicular_norm (x : ℂ) {r : ℝ} (hr : 0 ≤ r) :
+    ∃ v : ℂ, inner ℝ x v = 0 ∧ ‖v‖ = r := by
+  by_cases hx : x = 0
+  · subst x
+    exact ⟨(r : ℂ), by simp, by simp [abs_of_nonneg hr]⟩
+  refine ⟨(r / ‖x‖) • (Complex.I * x), ?_, ?_⟩
+  · rw [real_inner_smul_right, Complex.inner]
+    simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
+      Complex.conj_re, Complex.conj_im]
+    ring
+  · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg hr (norm_nonneg x)),
+      norm_mul, Complex.norm_I, one_mul, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hx)]
+
+/-- Every planar point is a midpoint of two points outside the unit disk at distance
+exactly `r`, for every `r > 1`. -/
+theorem mem_convexHull_exterior_closedBall (x : ℂ) {r : ℝ} (hr : 1 < r) :
+    x ∈ convexHull ℝ (unitDiskExterior ∩ Metric.closedBall x r) := by
+  obtain ⟨v, hinner, hv⟩ := exists_perpendicular_norm x (by linarith : 0 ≤ r)
+  have hp : x + v ∈ unitDiskExterior := by
+    have h := norm_add_sq_real x v
+    rw [hinner, hv] at h
+    change 1 < ‖x + v‖
+    nlinarith [sq_nonneg ‖x‖, norm_nonneg (x + v)]
+  have hm : x - v ∈ unitDiskExterior := by
+    have h := norm_sub_sq_real x v
+    rw [hinner, hv] at h
+    change 1 < ‖x - v‖
+    nlinarith [sq_nonneg ‖x‖, norm_nonneg (x - v)]
+  have hpc : x + v ∈ Metric.closedBall x r := by
+    simp [Metric.mem_closedBall, dist_eq_norm, hv]
+  have hmc : x - v ∈ Metric.closedBall x r := by
+    simp [Metric.mem_closedBall, hv]
+  have heq : (1 / 2 : ℝ) • (x + v) + (1 / 2 : ℝ) • (x - v) = x := by module
+  have hpp : x + v ∈ convexHull ℝ (unitDiskExterior ∩ Metric.closedBall x r) :=
+    subset_convexHull ℝ _ ⟨hp, hpc⟩
+  have hmm : x - v ∈ convexHull ℝ (unitDiskExterior ∩ Metric.closedBall x r) :=
+    subset_convexHull ℝ _ ⟨hm, hmc⟩
+  have hmid := (convex_convexHull ℝ (unitDiskExterior ∩ Metric.closedBall x r))
+    hpp hmm (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  simpa only [heq] using hmid
+
+/-- The convex hull of the strict exterior of the unit disk is the whole plane. -/
+theorem convexHull_unitDiskExterior : convexHull ℝ unitDiskExterior = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro x
+  exact convexHull_mono Set.inter_subset_left
+    (mem_convexHull_exterior_closedBall x (by norm_num : (1 : ℝ) < 2))
+
+/-- Exactly the radii strictly greater than one certify the strict disk exterior.
+Consequently the word "smallest" in Definition 13.9 needs qualification. -/
+theorem innerRadiusBound_unitDiskExterior_iff (r : ℝ) :
+    InnerRadiusBound unitDiskExterior r ↔ 1 < r := by
+  constructor
+  · intro h
+    by_contra hr
+    have hr' : r ≤ 1 := le_of_not_gt hr
+    have hempty : unitDiskExterior ∩ Metric.closedBall (0 : ℂ) r = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro x ⟨hx, hxr⟩
+      have hnorm : ‖x‖ ≤ r := by simpa [Metric.mem_closedBall, dist_zero_right] using hxr
+      exact (not_lt_of_ge (hnorm.trans hr')) hx
+    have hz := h 0 (by rw [convexHull_unitDiskExterior]; trivial)
+    simp [hempty] at hz
+  · intro hr x _
+    exact mem_convexHull_exterior_closedBall x hr
+
+/-- The strict disk exterior has scalar inner radius one, although that radius is
+not attained by any convex-combination certificate. -/
+theorem innerRadius_unitDiskExterior : innerRadius unitDiskExterior = 1 := by
+  apply le_antisymm
+  · refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+    have hεr : 0 < (ε : ℝ) := by exact_mod_cast hε
+    have h := innerRadius_le_of_bound (by positivity : 0 ≤ (1 : ℝ) + ε)
+      ((innerRadiusBound_unitDiskExterior_iff _).mpr (by linarith : 1 < (1 : ℝ) + ε))
+    simpa [ENNReal.ofReal_add, ε.coe_nonneg] using h
+  · unfold innerRadius
+    refine le_iInf fun r => le_iInf fun hr => ?_
+    have h := ((innerRadiusBound_unitDiskExterior_iff r).mp hr).le
+    exact_mod_cast h
+
+/-- A concrete Euclidean counterexample to unconditional attainment in Definition 13.9. -/
+theorem innerRadius_not_always_attained :
+    innerRadius unitDiskExterior = 1 ∧ ¬ InnerRadiusBound unitDiskExterior 1 :=
+  ⟨innerRadius_unitDiskExterior, by rw [innerRadiusBound_unitDiskExterior_iff]; exact lt_irrefl 1⟩
+
+end Kreps.Aggregation
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The 100-consumer example
+
+Kreps, pp. 318–319. Repeating the two-point demand set of Figure 13.1 a hundred
+times gives exactly 101 aggregate bundles. The per-capita set is the hundredth-step
+grid between the two distinct individual bundles, and is still nonconvex.
+-/
+
+namespace Kreps.Aggregation
+
+open scoped Pointwise
+
+/-- Total consumption when `a` of the `n` consumers select `x` and the others select
+`y`; real coefficients also describe the intervening segment. -/
+def twoPointTotal {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (n : ℕ) (x y : E) (a : ℝ) : E := a • x + ((n : ℝ) - a) • y
+
+/-- Distinct endpoint bundles give an injective aggregate coefficient parameter. -/
+theorem twoPointTotal_injective {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (n : ℕ) {x y : E} (hxy : x ≠ y) : Function.Injective (twoPointTotal n x y) := by
+  intro a b hab
+  have hid : (a - b) • (x - y) = twoPointTotal n x y a - twoPointTotal n x y b := by
+    unfold twoPointTotal
+    module
+  rw [hab, sub_self] at hid
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hid).resolve_right (sub_ne_zero.mpr hxy))
+
+/-- A finite sum of identical two-point sets is exactly the integer coefficient grid. -/
+theorem twoPoint_minkowski_eq_range {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (n : ℕ) (x y : E) :
+    (∑ _i : Fin n, ({x, y} : Set E)) =
+      Set.range (fun a : Fin (n + 1) => twoPointTotal n x y a) := by
+  classical
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨w, hw, rfl⟩ := (Set.mem_finsetSum _ _ _).mp hz
+    let s : Finset (Fin n) := Finset.univ.filter fun i => w i = x
+    have hs : s.card ≤ n := by simpa using s.card_le_univ
+    refine ⟨⟨s.card, by omega⟩, ?_⟩
+    have hrep : ∀ i, w i = if w i = x then x else y := by
+      intro i
+      have hwi : w i = x ∨ w i = y := by simpa using hw (Finset.mem_univ i)
+      rcases hwi with h | h <;> simp [h]
+    have hcard : (Finset.univ.filter fun i : Fin n => ¬ w i = x).card = n - s.card := by
+      have h := Finset.card_filter_add_card_filter_not (s := Finset.univ) (fun i : Fin n => w i = x)
+      simp only [Finset.card_univ, Fintype.card_fin] at h
+      dsimp [s]
+      omega
+    rw [Finset.sum_congr rfl (fun i _ => hrep i), Finset.sum_ite,
+      Finset.sum_const, Finset.sum_const, hcard]
+    change twoPointTotal n x y (s.card : ℝ) = s.card • x + (n - s.card) • y
+    rw [twoPointTotal, ← Nat.cast_smul_eq_nsmul ℝ, ← Nat.cast_smul_eq_nsmul ℝ,
+      Nat.cast_sub hs]
+  · rintro ⟨a, rfl⟩
+    have ha : a.val ≤ n := by omega
+    apply (Set.mem_finsetSum _ _ _).mpr
+    refine ⟨fun i : Fin n => if i.val < a.val then x else y, ?_, ?_⟩
+    · intro i _
+      dsimp
+      split <;> simp
+    · rw [Convexification.sum_fin_ite_lt ha, ← Nat.cast_smul_eq_nsmul ℝ,
+        ← Nat.cast_smul_eq_nsmul ℝ, Nat.cast_sub ha]
+      rfl
+
+/-- Distinct endpoint bundles give exactly `n + 1` aggregate bundles. -/
+theorem twoPoint_minkowski_ncard {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (n : ℕ) {x y : E} (hxy : x ≠ y) :
+    (∑ _i : Fin n, ({x, y} : Set E)).ncard = n + 1 := by
+  rw [twoPoint_minkowski_eq_range]
+  have hinj : Function.Injective (fun a : Fin (n + 1) => twoPointTotal n x y (a : ℝ)) := by
+    intro a b hab
+    apply Fin.ext
+    exact_mod_cast twoPointTotal_injective n hxy hab
+  simpa using Set.ncard_range_of_injective hinj
+
+/-- The literal count on p. 319: one hundred two-point demand sets yield 101 points. -/
+theorem example_100_consumers_101_points {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {x y : E} (hxy : x ≠ y) :
+    (∑ _i : Fin 100, ({x, y} : Set E)).ncard = 101 :=
+  twoPoint_minkowski_ncard 100 hxy
+
+/-- The literal per-capita demand grid on p. 319, including both endpoint bundles. -/
+theorem example_100_consumers_perCapita {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (x y : E) :
+    (100 : ℝ)⁻¹ • (∑ _i : Fin 100, ({x, y} : Set E)) =
+      Set.range (fun a : Fin 101 => ((a : ℝ) / 100) • x + (1 - (a : ℝ) / 100) • y) := by
+  rw [twoPoint_minkowski_eq_range]
+  ext z
+  constructor
+  · rintro ⟨w, ⟨a, rfl⟩, rfl⟩
+    refine ⟨a, ?_⟩
+    unfold twoPointTotal
+    norm_num
+    module
+  · rintro ⟨a, rfl⟩
+    refine ⟨twoPointTotal 100 x y a, ⟨a, rfl⟩, ?_⟩
+    unfold twoPointTotal
+    norm_num
+    module
+
+/-- The integer coefficient gap persists in every finite nontrivial replication. -/
+theorem twoPoint_minkowski_not_convex {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {n : ℕ} (hn : 0 < n) {x y : E} (hxy : x ≠ y) :
+    ¬ Convex ℝ (∑ _i : Fin n, ({x, y} : Set E)) := by
+  rw [twoPoint_minkowski_eq_range]
+  intro hconv
+  have h0 : twoPointTotal n x y 0 ∈
+      Set.range (fun a : Fin (n + 1) => twoPointTotal n x y a) :=
+    ⟨⟨0, by omega⟩, by simp⟩
+  have h1 : twoPointTotal n x y 1 ∈
+      Set.range (fun a : Fin (n + 1) => twoPointTotal n x y a) :=
+    ⟨⟨1, by omega⟩, by simp⟩
+  have hh := hconv h0 h1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  have heq : (1 / 2 : ℝ) • twoPointTotal n x y 0 +
+      (1 / 2 : ℝ) • twoPointTotal n x y 1 = twoPointTotal n x y (1 / 2) := by
+    unfold twoPointTotal
+    module
+  rw [heq] at hh
+  obtain ⟨a, ha⟩ := hh
+  have ha' : (a : ℝ) = 1 / 2 := twoPointTotal_injective n hxy ha
+  have hcase : a.val = 0 ∨ 1 ≤ a.val := by omega
+  rcases hcase with h | h
+  · simp [h] at ha'
+  · have hh : (1 : ℝ) ≤ a.val := by exact_mod_cast h
+    linarith
+
+/-- The per-capita set in the literal hundred-consumer example is still nonconvex. -/
+theorem example_100_consumers_perCapita_not_convex {E : Type*} [AddCommGroup E]
+    [Module ℝ E] {x y : E} (hxy : x ≠ y) :
+    ¬ Convex ℝ ((100 : ℝ)⁻¹ • (∑ _i : Fin 100, ({x, y} : Set E))) := by
+  intro h
+  have hscaled := h.smul (100 : ℝ)
+  rw [smul_smul, show (100 : ℝ) * (100 : ℝ)⁻¹ = 1 by norm_num, one_smul] at hscaled
+  exact twoPoint_minkowski_not_convex (n := 100) (by norm_num) hxy hscaled
+
+end Kreps.Aggregation
+
 set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt
 #print axioms Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt_at
@@ -11530,3 +12255,52 @@ set_option linter.style.longLine false
 #print axioms Kreps.Aggregation.FixedShareExample.firstUtility_rationalizes
 #print axioms Kreps.Aggregation.FixedShareExample.secondUtility_rationalizes
 #print axioms Kreps.Aggregation.FixedShareExample.no_representative_utility
+#print axioms Kreps.Aggregation.HomotheticCounterexample.utility
+#print axioms Kreps.Aggregation.HomotheticCounterexample.utility_continuous
+#print axioms Kreps.Aggregation.HomotheticCounterexample.utility_homogeneous
+#print axioms Kreps.Aggregation.HomotheticCounterexample.preference_homothetic
+#print axioms Kreps.Aggregation.HomotheticCounterexample.utility_locallyNonsatiated
+#print axioms Kreps.Aggregation.HomotheticCounterexample.endpoint_choices
+#print axioms Kreps.Aggregation.HomotheticCounterexample.aggregate_not_optimal
+#print axioms Kreps.Aggregation.HomotheticCounterexample.exercise_13_1
+#print axioms Kreps.Aggregation.innerRadius
+#print axioms Kreps.Aggregation.InnerRadiusBound.mono
+#print axioms Kreps.Aggregation.innerRadius_le_of_bound
+#print axioms Kreps.Aggregation.innerRadiusBound_of_lt
+#print axioms Kreps.Aggregation.innerRadiusBound_toReal_add
+#print axioms Kreps.Aggregation.innerRadius_eq_zero_of_convex
+#print axioms Kreps.Aggregation.innerRadiusBound_diam
+#print axioms Kreps.Aggregation.innerRadius_lt_top_of_isBounded
+#print axioms Kreps.Aggregation.innerRadiusBound_iff_of_finite
+#print axioms Kreps.Aggregation.innerRadius_attained_of_finite
+#print axioms Kreps.Aggregation.largestRadiusSum
+#print axioms Kreps.Aggregation.sum_le_largestRadiusSum
+#print axioms Kreps.Aggregation.largestRadiusSum_attained
+#print axioms Kreps.Aggregation.innerRadius_minkowski_le
+#print axioms Kreps.Aggregation.proposition_13_10_c_scalar
+#print axioms Kreps.Aggregation.innerRadius_smul_le
+#print axioms Kreps.Aggregation.innerRadius_smul
+#print axioms Kreps.Aggregation.corollary_13_11_sum_scalar
+#print axioms Kreps.Aggregation.corollary_13_11_average_scalar
+#print axioms Kreps.Aggregation.corollary_13_11
+#print axioms Kreps.Aggregation.orderEmbOfFin_index_le
+#print axioms Kreps.Aggregation.sum_antitone_le_initial
+#print axioms Kreps.Aggregation.largestRadiusSum_eq_initial
+#print axioms Kreps.Aggregation.proposition_13_10_c_sorted
+#print axioms Kreps.Aggregation.proposition_13_10_c_euclidean
+#print axioms Kreps.Aggregation.corollary_13_11_euclidean
+#print axioms Kreps.Aggregation.unitDiskExterior
+#print axioms Kreps.Aggregation.exists_perpendicular_norm
+#print axioms Kreps.Aggregation.mem_convexHull_exterior_closedBall
+#print axioms Kreps.Aggregation.convexHull_unitDiskExterior
+#print axioms Kreps.Aggregation.innerRadiusBound_unitDiskExterior_iff
+#print axioms Kreps.Aggregation.innerRadius_unitDiskExterior
+#print axioms Kreps.Aggregation.innerRadius_not_always_attained
+#print axioms Kreps.Aggregation.twoPointTotal
+#print axioms Kreps.Aggregation.twoPointTotal_injective
+#print axioms Kreps.Aggregation.twoPoint_minkowski_eq_range
+#print axioms Kreps.Aggregation.twoPoint_minkowski_ncard
+#print axioms Kreps.Aggregation.example_100_consumers_101_points
+#print axioms Kreps.Aggregation.example_100_consumers_perCapita
+#print axioms Kreps.Aggregation.twoPoint_minkowski_not_convex
+#print axioms Kreps.Aggregation.example_100_consumers_perCapita_not_convex

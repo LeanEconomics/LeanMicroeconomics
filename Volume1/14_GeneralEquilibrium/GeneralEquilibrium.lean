@@ -22,6 +22,8 @@ import GeneralEquilibrium.BoundedBudgetContinuity
 import GeneralEquilibrium.BoundedEconomy
 import GeneralEquilibrium.BoundedEquilibriumExistence
 import GeneralEquilibrium.BoundedEconomyExample
+import GeneralEquilibrium.InteriorExcessDemand
+import GeneralEquilibrium.InteriorExcessDemandExamples
 
 /-!
 # General equilibrium

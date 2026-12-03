@@ -60,3 +60,8 @@ The source book is cited by result and printed page. Its text and figures are no
 included. The user set the project scope and conventions; AI assistance was used for
 the Lean implementations and documentation. No endorsement or review by the book's
 author, reference-repository maintainers or Mathlib contributors is implied.
+
+The regional-normality and Hicksian-integral additions reuse these same local
+prerequisites. They add no copied module or new Lake dependency. Their supporting
+FTC and parameter-order lemmas are chapter-specific implementations using the pinned
+Mathlib APIs named in the appendix inventory.

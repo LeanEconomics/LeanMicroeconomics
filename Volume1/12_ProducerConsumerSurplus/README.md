@@ -6,20 +6,22 @@ Work in progress for Kreps, *Microeconomic Foundations I*, Chapter 12,
 This independent project uses the pinned Lean and Mathlib `v4.34.0` environment.
 It establishes supply monotonicity and countable multivalued prices, equivalent and
 compensating variation identities (including zero income), Hicksian monotonicity and
-countability, surplus aggregation and selection independence, and the complete
-multivalued-demand construction in Problem 12.4.
+countability, the Hicksian integral identity and its EV/CV corollary, regional
+normality/inferiority equivalence, and the complete constructions and proofs for
+Problems 12.4 and 12.5. Integrability and the demand selections used in Problem 12.5
+are derived from the primitive assumptions; income zero is included.
 
 The [source map](docs/source-map.md) records each numbered result, example and problem.
-The envelope and integral theorems under the book's primitive assumptions, the
-normal/inferior-good comparison and Problems 12.1, 12.3 and 12.5 remain open.
+The projected-singleton envelope results, producer-profit integral wrappers,
+normal/inferior-good surplus bounds and Problems 12.1 and 12.3 remain open.
 This checkpoint does not complete Chapter 12.
 
-The frozen checkpoint passed the full build, fresh source elaboration and all 781
+The frozen checkpoint passed the full build, fresh source elaboration and all 816
 declaration axiom audits. All 14 verifier regression tests passed. The working Lean
 sources and configuration matched the audited snapshot before these records were copied.
 
-The library contains 39 chapter-specific theorems and 537 attributed
-prerequisite theorems across 44 modules. See the
+The library contains 64 chapter-specific theorems and 537 attributed
+prerequisite theorems across 47 modules. See the
 [third-party notices](THIRD_PARTY_NOTICES.md) for all 39 copied modules.
 Counts describe the implemented library, not the extent of source coverage.
 
@@ -66,9 +68,12 @@ Counts describe the implemented library, not the extent of source coverage.
 | [ClassicalDemand/WelfareBasic](ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean) | 22 | Attributed local prerequisite; see third-party notices |
 | [Supply](ProducerConsumerSurplus/Supply.lean) | 5 | Proposition 12.2, intermediate supply, and Proposition 12.10(a) |
 | [CountableExceptions](ProducerConsumerSurplus/CountableExceptions.lean) | 6 | Countable exceptional supply and Hicksian quantity fibers |
-| [MultivaluedDemand](ProducerConsumerSurplus/MultivaluedDemand.lean) | 11 | Complete explicit construction for Problem 12.4 |
-| [SurplusIntegrals](ProducerConsumerSurplus/SurplusIntegrals.lean) | 8 | Signed integrals, finite aggregation, selection independence and analytic FTC |
+| [SurplusIntegrals](ProducerConsumerSurplus/SurplusIntegrals.lean) | 9 | Signed integrals, finite aggregation, selection independence and analytic FTC |
 | [Variations](ProducerConsumerSurplus/Variations.lean) | 9 | Definition 12.8, Proposition 12.9, zero income, uniqueness and signs |
+| [HicksianIntegrals](ProducerConsumerSurplus/HicksianIntegrals.lean) | 10 | Primitive-assumption Proposition 12.10(d) and Corollary 12.11 |
+| [MultivaluedDemand](ProducerConsumerSurplus/MultivaluedDemand.lean) | 11 | Complete explicit construction for Problem 12.4 |
+| [RegionalNormality](ProducerConsumerSurplus/RegionalNormality.lean) | 6 | Regional demand definitions, singleton bridges and full Lemma 12.14 |
+| [NoIncomeEffects](ProducerConsumerSurplus/NoIncomeEffects.lean) | 8 | Problem 12.5, primitive selection existence and no-income-effect equality |
 
 From this directory, run the standard build and proof audit.
 

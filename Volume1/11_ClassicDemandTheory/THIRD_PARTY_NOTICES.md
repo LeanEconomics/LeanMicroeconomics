@@ -75,3 +75,31 @@ chain-rule and directional-derivative arguments in
 They replace the global uniqueness/strict-convexity assumptions by the actual local
 singleton hypotheses and use the nonconvex envelope theorem. Their conclusions and
 hypotheses are documented in the chapter source map.
+
+
+## Chapter 10 recovery foundations
+
+The following additional whole-module copies originate at commit `5fcb2da`.
+The namespace `Kreps.ExpenditureMinimization` becomes
+`Kreps.ClassicDemandTheory.Expenditure`, with matching local module imports.
+Its existing `ClassicalDemand`, `ConsumerChoice`, `ConsumerDemand` and
+`PreferenceProperties` subnamespaces map directly to this package's established
+subnamespaces, preserving one set of underlying consumption and demand definitions.
+Copyright, proof bodies and original module documentation are retained; added
+attribution and line wrapping do not alter the proofs.
+
+| Local module | Original repository path |
+| --- | --- |
+| [ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean](ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClassicalDemand/ExpContinuity.lean` |
+| [ClassicDemandTheory/Expenditure/Basic.lean](ClassicDemandTheory/Expenditure/Basic.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/Basic.lean` |
+| [ClassicDemandTheory/Expenditure/ComprehensiveHull.lean](ClassicDemandTheory/Expenditure/ComprehensiveHull.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ComprehensiveHull.lean` |
+| [ClassicDemandTheory/Expenditure/CostSupport.lean](ClassicDemandTheory/Expenditure/CostSupport.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/CostSupport.lean` |
+| [ClassicDemandTheory/Expenditure/Recovery.lean](ClassicDemandTheory/Expenditure/Recovery.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/Recovery.lean` |
+| [ClassicDemandTheory/Expenditure/HullUtility.lean](ClassicDemandTheory/Expenditure/HullUtility.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/HullUtility.lean` |
+| [ClassicDemandTheory/Expenditure/ClosedHull.lean](ClassicDemandTheory/Expenditure/ClosedHull.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClosedHull.lean` |
+| [ClassicDemandTheory/Expenditure/UtilityRecovery.lean](ClassicDemandTheory/Expenditure/UtilityRecovery.lean) | `Volume1/10_ExpenditureMinimization/ExpenditureMinimization/UtilityRecovery.lean` |
+
+The new boundary-continuity and quasiconvexity arguments in `IndirectProperties`
+adapt the corresponding `ClassicalDemand.UMPBasic` proofs, extending their strictly
+positive income domain to include zero. `IndirectRecovery` applies the actual
+Chapter 10 closed-hull and attained-utility construction rather than postulating it.

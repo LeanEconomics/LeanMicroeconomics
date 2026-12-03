@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T12:53:00.323674+00:00",
-  "theorems": 240,
+  "checked_at_utc": "2026-12-03T13:51:35.212283+00:00",
+  "theorems": 292,
   "module_theorems": {
     "SocialChoiceEfficiency/Basic.lean": 5,
     "SocialChoiceEfficiency/StrictPreference.lean": 12,
@@ -27,18 +27,28 @@
     "SocialChoiceEfficiency/SinglePeaked.lean": 21,
     "SocialChoiceEfficiency/SinglePeakedDomain.lean": 6,
     "SocialChoiceEfficiency/CompactPareto.lean": 5,
+    "SocialChoiceEfficiency/DiscontinuousWelfare.lean": 3,
     "SocialChoiceEfficiency/EndowmentInvariance.lean": 2,
+    "SocialChoiceEfficiency/Figure81.lean": 7,
     "SocialChoiceEfficiency/RiskNeutralDisagreement.lean": 2,
     "SocialChoiceEfficiency/InsufficientConcavity.lean": 5,
     "SocialChoiceEfficiency/SequentialDictatorship.lean": 3,
     "SocialChoiceEfficiency/SocialPreference.lean": 5,
+    "SocialChoiceEfficiency/KrepsBorda.lean": 5,
     "SocialChoiceEfficiency/LiteralExamples.lean": 8,
+    "SocialChoiceEfficiency/LogDivision.lean": 5,
+    "SocialChoiceEfficiency/MajorityProperties.lean": 7,
+    "SocialChoiceEfficiency/PillowBet.lean": 3,
     "SocialChoiceEfficiency/RiskNeutralSharing.lean": 7,
     "SocialChoiceEfficiency/SharingExistence.lean": 7,
     "SocialChoiceEfficiency/SharingUniqueness.lean": 2,
-    "SocialChoiceEfficiency/WelfareConstruction.lean": 11
+    "SocialChoiceEfficiency/VotingExercises.lean": 9,
+    "SocialChoiceEfficiency/WeightNormalization.lean": 2,
+    "SocialChoiceEfficiency/WelfareConstruction.lean": 11,
+    "SocialChoiceEfficiency/WelfareGeometry.lean": 6,
+    "SocialChoiceEfficiency/ZeroWeightExample.lean": 5
   },
-  "audited_declarations": 349,
+  "audited_declarations": 417,
   "declarations": [
     {
       "name": "Kreps.SocialChoiceEfficiency.FullMenus",
@@ -1446,6 +1456,26 @@
       "module": "SocialChoiceEfficiency/CompactPareto.lean"
     },
     {
+      "name": "Kreps.SocialChoiceEfficiency.DiscontinuousSelectionDomain",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/DiscontinuousWelfare.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.discontinuous_selection_infinite",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/DiscontinuousWelfare.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.discontinuous_selection_efficient",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/DiscontinuousWelfare.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.no_continuous_welfare_selector",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/DiscontinuousWelfare.lean"
+    },
+    {
       "name": "Kreps.SocialChoiceEfficiency.net_consumption_feasible_iff",
       "kind": "theorem",
       "module": "SocialChoiceEfficiency/EndowmentInvariance.lean"
@@ -1454,6 +1484,51 @@
       "name": "Kreps.SocialChoiceEfficiency.endowment_frontier_invariant",
       "kind": "theorem",
       "module": "SocialChoiceEfficiency/EndowmentInvariance.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.Figure81Utility",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.Figure81Pref",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.figure_8_1_dominance",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.figure_8_1_frontier",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.figure_8_1_order12",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.figure_8_1_order21",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.figure_8_1_selection_misses",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.efficiency_does_not_rank_policies",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.pareto_not_complete_example",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/Figure81.lean"
     },
     {
       "name": "Kreps.SocialChoiceEfficiency.affine_utility_derivative",
@@ -1566,6 +1641,36 @@
       "module": "SocialChoiceEfficiency/SocialPreference.lean"
     },
     {
+      "name": "Kreps.SocialChoiceEfficiency.KrepsBordaScore",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.kreps_borda_score_bridge",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.kreps_borda_tie_example",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.borda_permute",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.kreps_borda_nondictatorial",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.borda_cardinalization_matters",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/KrepsBorda.lean"
+    },
+    {
       "name": "Kreps.SocialChoiceEfficiency.KrepsCondorcet",
       "kind": "def",
       "module": "SocialChoiceEfficiency/LiteralExamples.lean"
@@ -1619,6 +1724,111 @@
       "name": "Kreps.SocialChoiceEfficiency.sequential_not_printedIIA",
       "kind": "theorem",
       "module": "SocialChoiceEfficiency/LiteralExamples.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.LogDivisionUtility1",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.LogDivisionUtility2",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.TwiceMinimumWelfare",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.log_division_tangent",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.twiceMinimum_le_weighted",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.log_division_candidate_order",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.log_division_weighted_maximum",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.problem_8_11",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/LogDivision.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.krepsMajority_complete",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.krepsMajority_printedIIA",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.krepsMajority_unanimity",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.krepsMajority_not_dictatorial",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.complete_two_rational",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.problem_8_2",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.WeightedKrepsMajority",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.weighted_majority_dictator",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/MajorityProperties.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.PillowBet",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/PillowBet.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.PillowBeliefs",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/PillowBet.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.pillow_probabilities",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/PillowBet.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.pillow_ex_ante_pareto",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/PillowBet.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.pillow_feasible_and_cost",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/PillowBet.lean"
     },
     {
       "name": "Kreps.SocialChoiceEfficiency.MixedSharingDomain",
@@ -1711,6 +1921,71 @@
       "module": "SocialChoiceEfficiency/SharingUniqueness.lean"
     },
     {
+      "name": "Kreps.SocialChoiceEfficiency.pure_dictator_not_full_sequence",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.problem_8_1c",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.PluralityExample",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.plurality_example_domain",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.PluralityVotes",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.pluralityVotes_nat",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.krepsMajority_nat",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.plurality_example_counts",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.plurality_example_majority",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.plurality_example_second",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.problem_8_3b",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/VotingExercises.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.weighted_sum_positive_scale",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WeightNormalization.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.welfare_weights_normalize",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WeightNormalization.lean"
+    },
+    {
       "name": "Kreps.SocialChoiceEfficiency.WelfareDeficit",
       "kind": "def",
       "module": "SocialChoiceEfficiency/WelfareConstruction.lean"
@@ -1784,6 +2059,81 @@
       "name": "Kreps.SocialChoiceEfficiency.finite_efficient_continuous_welfare",
       "kind": "theorem",
       "module": "SocialChoiceEfficiency/WelfareConstruction.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.ParabolaUtilities",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.parabola_utilities_concave",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.problem_8_6",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.parabola_downward_convex",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.UnsupportedUtilities",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.UnsupportedExample",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.unsupported_middle_efficient",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.unsupported_middle_no_weights",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.unsupported_downward_not_convex",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/WelfareGeometry.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.FlatFrontierUtility",
+      "kind": "def",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.flat_frontier_concave",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.flat_frontier_downward_convex",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.flat_frontier_zero_efficient",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.flat_frontier_requires_zero_weight",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
+    },
+    {
+      "name": "Kreps.SocialChoiceEfficiency.flat_frontier_inefficient_tied_maximum",
+      "kind": "theorem",
+      "module": "SocialChoiceEfficiency/ZeroWeightExample.lean"
     }
   ],
   "full_build": "passed",
@@ -2817,12 +3167,77 @@
       "propext",
       "Quot.sound"
     ],
+    "Kreps.SocialChoiceEfficiency.DiscontinuousSelectionDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.discontinuous_selection_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.discontinuous_selection_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.no_continuous_welfare_selector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.SocialChoiceEfficiency.net_consumption_feasible_iff": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "Kreps.SocialChoiceEfficiency.endowment_frontier_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.Figure81Utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.Figure81Pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.figure_8_1_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.figure_8_1_frontier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.figure_8_1_order12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.figure_8_1_order21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.figure_8_1_selection_misses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.efficiency_does_not_rank_policies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.pareto_not_complete_example": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -2907,6 +3322,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.SocialChoiceEfficiency.KrepsBordaScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.kreps_borda_score_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.kreps_borda_tie_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.borda_permute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.kreps_borda_nondictatorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.borda_cardinalization_matters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.SocialChoiceEfficiency.KrepsCondorcet": [
       "propext"
     ],
@@ -2952,6 +3397,111 @@
       "Quot.sound"
     ],
     "Kreps.SocialChoiceEfficiency.sequential_not_printedIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.LogDivisionUtility1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.LogDivisionUtility2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.TwiceMinimumWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.log_division_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.twiceMinimum_le_weighted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.log_division_candidate_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.log_division_weighted_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.problem_8_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.krepsMajority_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.krepsMajority_printedIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.krepsMajority_unanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.krepsMajority_not_dictatorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.complete_two_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.problem_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.WeightedKrepsMajority": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.weighted_majority_dictator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.PillowBet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.PillowBeliefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.pillow_probabilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.pillow_ex_ante_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.pillow_feasible_and_cost": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3046,6 +3596,67 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.SocialChoiceEfficiency.pure_dictator_not_full_sequence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.problem_8_1c": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.PluralityExample": [
+      "propext"
+    ],
+    "Kreps.SocialChoiceEfficiency.plurality_example_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.PluralityVotes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.pluralityVotes_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.krepsMajority_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.plurality_example_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.plurality_example_majority": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.plurality_example_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.problem_8_3b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.weighted_sum_positive_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.welfare_weights_normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.SocialChoiceEfficiency.WelfareDeficit": [
       "propext",
       "Classical.choice",
@@ -3120,6 +3731,81 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.ParabolaUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.parabola_utilities_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.problem_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.parabola_downward_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.UnsupportedUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.UnsupportedExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.unsupported_middle_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.unsupported_middle_no_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.unsupported_downward_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.FlatFrontierUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.flat_frontier_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.flat_frontier_downward_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.flat_frontier_zero_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.flat_frontier_requires_zero_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.SocialChoiceEfficiency.flat_frontier_inefficient_tied_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -3148,26 +3834,36 @@
     "SocialChoiceEfficiency/SinglePeaked.lean": "793bae7551516ca0688b53e91d290c24b5d4cd3865fd956528b1ae2679eea28d",
     "SocialChoiceEfficiency/SinglePeakedDomain.lean": "42692aa5e3e099c45c1b7798d34cf937a6d176698bff91f321db4d1786c34745",
     "SocialChoiceEfficiency/CompactPareto.lean": "514065011a5c83f67ab8a6ca4616e3c383974de3b3715b64a41a3b8d7a30a653",
+    "SocialChoiceEfficiency/DiscontinuousWelfare.lean": "284ee2d6f9ee00b5e1ae5ac8f67579e75dc29ffa1a7085979ca72b050e373099",
     "SocialChoiceEfficiency/EndowmentInvariance.lean": "385d38d95e7ffc8ef4bbe03a457daf0e61a0d4b962b356fbfff6b1478678c20c",
+    "SocialChoiceEfficiency/Figure81.lean": "2411659c93672035495140109fc606af0250e3a5b7a75272e0a1c380628f3372",
     "SocialChoiceEfficiency/RiskNeutralDisagreement.lean": "d11d4e531afbd265183517742c6181bc2f3d9e96114ee5effdc66ddff0ad0561",
     "SocialChoiceEfficiency/InsufficientConcavity.lean": "d2b4e5093f0833fba49c97412d48d3d9d50463c3f1d3dce9d5e36ab8908b342d",
     "SocialChoiceEfficiency/SequentialDictatorship.lean": "20426a111d9c57f1b71bc69e58862db6331b378fddbda195d79d739ef3a604e9",
     "SocialChoiceEfficiency/SocialPreference.lean": "236073597df6189938d1bd6db306f2c61ab183a807f4eb955a575504c3fab405",
+    "SocialChoiceEfficiency/KrepsBorda.lean": "093dee7f05a14c6f2c953b66b64b3ea04c457745903fc9e1072ac748bf66449a",
     "SocialChoiceEfficiency/LiteralExamples.lean": "68fd7dfa6692af56e4830045985a01b7f80f9526b9696bea9a367d8fe60de12a",
+    "SocialChoiceEfficiency/LogDivision.lean": "de74fb2e0de929a2bac33249faa8f22370f6ed09d3ff16f955fe4f497ba1eb32",
+    "SocialChoiceEfficiency/MajorityProperties.lean": "37c202e6c7cec2d4106077544cee2e4a73feb788f397928c9bee0b16e4575f67",
+    "SocialChoiceEfficiency/PillowBet.lean": "ab39c799d69393e8a6aa13c282e05d678753bce2f5706f6ff31fe122cc51060d",
     "SocialChoiceEfficiency/RiskNeutralSharing.lean": "a96e572fd8fce1bcd3656037554403934fe6544231ffad8becb6b183994ef297",
     "SocialChoiceEfficiency/SharingExistence.lean": "bbf696df0b42005d4e9ab6043bac9640e4657d2dd2a37d4a5a4ca8f80cfdbc47",
     "SocialChoiceEfficiency/SharingUniqueness.lean": "fc44e8381a34ef32ea34cea34adc71d9d86b908418088ae68d84a2ab4005e338",
+    "SocialChoiceEfficiency/VotingExercises.lean": "84adbacff9e7d736968294102d7fe0cefdef8d4e6972b0ca6f6a016214a5b4f0",
+    "SocialChoiceEfficiency/WeightNormalization.lean": "957539fb3ce623c1f8728ca6e0aa7b71be532e2c174e10706fbcb33eec8ab791",
     "SocialChoiceEfficiency/WelfareConstruction.lean": "dd81e1c801618b8a91dc6a8eba1b499a4274b66132952037a6f6b3f53a1ab7a0",
-    "SocialChoiceEfficiency.lean": "18df1cf3f3f1442f70ac95fbc060b97819d93ebdaa1e562e70e000c5fc674898",
+    "SocialChoiceEfficiency/WelfareGeometry.lean": "8668f812c820dd9729cd64f27d80b822b4df834c1ce16bc012dfe499a61e3558",
+    "SocialChoiceEfficiency/ZeroWeightExample.lean": "efa126ff922c20c9049ccd081d6116d37ec51d8ffc8892cee141202fbb007bef",
+    "SocialChoiceEfficiency.lean": "f32c820a0d761f183daee9e1239338473a42a70063defe67cc299fce092d7342",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "61595c8c3f23ab2637107e892709d04cbd5fe13022254058e67dde484df66d33",
     "lake-manifest.json": "9d213eb5a282f16936bcdbfd5bc2c2d11547d0bf741a481c17cafb8fb24febd0",
-    "proof-manifest.json": "55d2c5becba8df8937f0cce96a18c037131b755805352e97e7abe87ec4c4c75c",
+    "proof-manifest.json": "9063e0b99c60b2f24aec54b14d0c0e0c35c98caa06ced619fc44e63c505f2223",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "db3aac1a709e01c7df8e217c288b457bfe9da7c04fcb9088532c78f441a18fcc",
+  "fresh_audit_sha256": "b05172021c2e4819cbc99407d883e0fc1ad69e1fbc1aed8aad3f1f8a2687f3b8",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "PARTIAL Chapter 8, pp. 166\u2013196. Arrow and single-peaked majority; finite and compact Pareto existence; constructive welfare selection; supporting weights; syndicate convexity, statewise optimization, existence, zero weights, efficiency, uniqueness and endowment/belief invariance. Listed voting and welfare examples and exercises remain open. See docs/source-map.md.",
+  "scope": "Chapter 8, pp. 166\u2013196: all numbered results, Problems 8.1\u20138.11, literal examples, schematic-figure mechanisms and mathematical remarks inventoried in docs/source-map.md. Printed IIA, nonempty feasible sets and uniqueness existence qualifications are documented. Source coverage complete; verification record identifies the checked snapshot.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 8, pp. 166\u2013196."
 }

@@ -5,17 +5,18 @@ Its Lake package and Lean library are `DynamicChoice`, with namespace `Kreps.Dyn
 
 Chapter 7 is in progress. This checkpoint implements Proposition 7.1, all parts of
 Problems 7.1–7.3, the main representation in Problem 7.4, and the literal menu examples.
-It also develops nonnegative discrete Bellman theory and positive-reward convergence
-on general measurable path spaces. The [source map](docs/source-map.md) records the
+It also develops nonnegative discrete Bellman theory, positive-reward convergence and
+signed quasi-integrable convergence on general measurable path spaces. The
+[source map](docs/source-map.md) records the
 remaining general reward/menu argument, the additional additive representation in
 Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 195 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 168 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 228 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 201 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 309 named declarations across 19 modules.
+compilation and the transitive-axiom audit of all 349 named declarations across 22 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -37,14 +38,25 @@ The generated verification record identifies the checked source snapshot.
 | [PrincipleOfOptimality](DynamicChoice/PrincipleOfOptimality.lean) | 10 | Bellman equation from tower/pasting laws, conserving/unimprovable strategies and finite-horizon converse implications. |
 | [OnePeriodDecision](DynamicChoice/OnePeriodDecision.lean) | 4 | Concrete arbitrary-outcome decision model satisfying the tower/pasting interface, with a binary example. |
 | [PositiveRewards](DynamicChoice/PositiveRewards.lean) | 9 | Truncation, general measurable positive-reward convergence and convergence of optimal values. |
+| [ExtendedExpectation](DynamicChoice/ExtendedExpectation.lean) | 5 | Canonical signed extended expectation, quasi-integrability and decomposition with either expected component finite. |
+| [SignedRewards](DynamicChoice/SignedRewards.lean) | 20 | A6.11's one-sided signed convergence, every starting date and discount normalization, plus A6.12(a) with both infinite endpoints. |
+| [SignedRewardExamples](DynamicChoice/SignedRewardExamples.lean) | 8 | Mixed positive/negative reward witness whose finite-horizon expected values converge to negative infinity. |
 | [HistoryEnvelopes](DynamicChoice/HistoryEnvelopes.lean) | 8 | Upper/lower envelopes, perfect recall and lower convergence for positive adapted rewards. |
 | [DelayedLoss](DynamicChoice/DelayedLoss.lean) | 8 | Literal delayed-loss counterexample to interchanging horizon limits and optimization. |
 
 The Bellman interface permits infinite history and strategy spaces and infinite nonnegative
 values. Its tower and pasting laws are explicit assumptions, with concrete witnesses in
 `OnePeriodDecision`; deriving these laws from general history-based path measures and
-handling signed quasi-integrable utility remain pending. A theorem proved for that interface
-does not complete the unrestricted Appendix 6 statement.
+extending Bellman/strategy optimality to signed quasi-integrable utility remain pending.
+A theorem proved for that interface does not complete the unrestricted Appendix 6 statement.
+
+Separately, `SignedRewards` proves the general expectation-convergence argument in A6.11
+under the book's one-sided uniform path bound. The proof permits mixed-sign rewards,
+arbitrary measurable path spaces and either infinite endpoint. `ExtendedExpectation`
+uses positive and negative Lebesgue integrals and proves the required decomposition;
+`signed_reward_path_converges` identifies infinite utility with the actual limit of finite
+real sums. These results apply to any conditional probability law once that law is supplied;
+the outstanding general construction of the laws is recorded separately in the source map.
 
 ## Build and verification
 

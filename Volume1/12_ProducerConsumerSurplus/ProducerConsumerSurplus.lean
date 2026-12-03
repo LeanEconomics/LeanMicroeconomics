@@ -44,9 +44,12 @@ import ProducerConsumerSurplus.ClassicalDemand.IntegrabilityBasic
 import ProducerConsumerSurplus.ClassicalDemand.WelfareBasic
 import ProducerConsumerSurplus.Supply
 import ProducerConsumerSurplus.CountableExceptions
-import ProducerConsumerSurplus.MultivaluedDemand
 import ProducerConsumerSurplus.SurplusIntegrals
 import ProducerConsumerSurplus.Variations
+import ProducerConsumerSurplus.HicksianIntegrals
+import ProducerConsumerSurplus.MultivaluedDemand
+import ProducerConsumerSurplus.RegionalNormality
+import ProducerConsumerSurplus.NoIncomeEffects
 
 /-!
 # Producer and consumer surplus

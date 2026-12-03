@@ -5,7 +5,7 @@ Source: David M. Kreps, *Microeconomic Foundations I*, Chapter 15,
 This is a partial checkpoint. A checked supporting result does not close an entire section.
 The audit verifies the statements listed here; it does not certify the pending source obligations.
 
-The source text was read in full. Rendered pages 360, 362–363, 365, 372, 382–384 were used to
+The source text was read in full. Rendered pages 360, 362–363, 365, 372–373, 377, 382–384 were used to
 check price inequalities, the quasi-equilibrium definition, redistribution, averaging,
 transfer budgets and the example exercises. In particular, `p ≥ 0` is not replaced by
 strict positivity.
@@ -24,8 +24,8 @@ strict positivity.
 | Proposition 15.8, p. 368 | Proved | `proposition_15_8`, using weak improvement for every coalition member and strict improvement for at least one; no convexity assumed |
 | Proposition 15.9(a–b), p. 370 | Proved | All five production-rights rules are explicit. Rules 1, 3 and 5 give core membership; zero-profit CRS technologies cover all five. `proposition_15_9b_all` requires no assumed coalition-value inequality |
 | Proposition 15.10, p. 372 | Proved | `proposition_15_10`; exact worst-treated representative coalition and type averages. Only strict convexity and the orthant domain are assumed; no continuity or monotonicity is added |
-| Proposition 15.11, pp. 373–377 | Pending | Debreu–Scarf with strictly positive **aggregate**, not individual, endowment; continuous, nondecreasing strictly convex preferences; all replica cores imply strictly positive-price Walrasian equilibrium |
-| Proposition 15.12, p. 377 | Pending | Full nonconvex locally insatiable version, nonnegative nonzero quasi-equilibrium prices, and strict exclusion for consumers whose assigned bundle is strictly positive |
+| Proposition 15.11, pp. 373–377 | Proved | `proposition_15_11`: strictly positive **aggregate** endowment and continuous, nondecreasing strictly convex preferences; all replica cores imply strictly positive-price Walrasian equilibrium. Individual endowments and wealth may be zero; feasibility is derived from the one-replica core |
+| Proposition 15.12, p. 377 | Proved | `proposition_15_12`: finite nonempty consumer population, orthant consumption and the standing continuity assumptions; local insatiability and all replica cores give nonnegative nonzero quasi-equilibrium prices, with strict exclusion for consumers whose assigned bundle is strictly positive. No convexity, monotonicity or positive-endowment assumption |
 | Proposition 15.13, pp. 382–383 | Proved | `proposition_15_13`; explicit full-plan choice, exact signed bilateral/firm transfer budgets, affine budget continuity, transfer cancellation, and nonnegative-price resource contradiction |
 
 `LindahlEquilibrium` records all firms' profit maximization conditions. The welfare proof
@@ -46,7 +46,7 @@ depend on every consumer's consumption and every firm's production.
 | p. 371, replica economy and equal-treatment allocation | Defined | `replica`, `EqualTreatment`, `typeAllocation` |
 | p. 372, nesting of replica cores | Pending | Embed blocking coalitions from `N` copies into every larger replica |
 | p. 372, equilibrium remains in every replica core | Proved | `replica_equilibrium` and `equilibrium_in_all_replica_cores`, using Chapter 15's exact weak core |
-| pp. 373–377, improving net trades and rational approximation | Pending | Exact constructions (15.3)–(15.4), convex-hull/negative-orthant separation, rational-weight perturbation, and finite replica coalition. Do not assume the separating price or coalition conclusion |
+| pp. 373–377, improving net trades and rational approximation | Proved | `ImprovingTrades`, `ImprovingHull` give (15.3)–(15.4). `exists_rounding` constructs integer multiplicities by scaling and floors; strict negativity survives bounded rounding errors. `replica_core_disjoint` builds the actual blocking coalition in a sufficiently large replica, retaining repeated trade occurrences of one type. Separation derives nonzero prices |
 | pp. 378–379, differential alternative proof | Pending | Interior efficient allocations, marginal-utility price ratios, removal of one overcompensated type, and explicit large-replica blocking allocation |
 | pp. 379–380, continuum economies | Pending formal extension | The source sketches Aumann/core equivalence and sends technical hypotheses to external references; no complete nonatomic theorem is claimed here |
 | pp. 380–383, consumption externalities and Lindahl transfers | Proved definitions and theorem | Full activity domain and literal transfers formalized; the historical/political discussion and Coase statement are explanatory, not formal theorem claims |
@@ -64,7 +64,7 @@ depend on every consumer's consumption and every firm's production.
 | 15.7, p. 384 | Proved | Proposition 15.9 proof for all stated cases, including zero-profit CRS and explicit five-rule instantiation |
 | 15.8, pp. 384–385 | Proved | `identical_budget_unique` and `problem_15_8` use only the two identical consumers' budgets and strict convexity; no coalition argument |
 | 15.9, p. 385 | Proved | `problem_15_9` derives strict product-order monotonicity from nondecreasing strictly quasiconcave utility |
-| 15.10, p. 385 | Pending | Complete details of the nonconvex Debreu–Scarf variation 15.12 |
+| 15.10, p. 385 | Proved | `replica_core_disjoint` labels arbitrary finite convex-combination occurrences separately instead of averaging trades by type; `all_replica_cores_quasi` uses local insatiability for the supporting limit. `proposition_15_12` adds the full interior-consumer exclusion clause |
 | 15.11(a–c), p. 385 | Pending | Literal logarithmic externality economy: entire efficient set, all ordinary Walrasian equilibria and the unique Lindahl equilibrium |
 | 15.12, p. 385 | Pending source interpretation | Identify and explain the front-cover design from the source image |
 
@@ -84,6 +84,20 @@ step on p. 365 without choosing an explicit sequence. Downward comprehensive agg
 feasibility gives nonnegative prices. The resulting `proportionalEconomy` preserves each
 commodity's total endowment, all utility and consumption sets, and all production sets;
 its ownership shares and individual wealth are proved, not assumed.
+
+For core convergence, `ReplicaRounding` retains two selected MWG Chapter 18 prerequisites.
+The core theorem itself is proved for Kreps's weak-blocking core and inequality feasibility.
+A finite convex combination is represented by a finite occurrence type `K`; occurrence `j`
+receives `floor(N * a j)` consumers in its own block of a `card K * N` replica. This works
+even when different occurrences belong to the same consumer type, so no convexity of
+individual improving sets is needed. It replaces normalized rational perturbations with
+explicit integer multiplicities and a bounded-error proof of the same strict resource slack.
+
+The nonzero separating price and positive social endowment imply positive aggregate wealth,
+so at least one consumer has positive wealth. That consumer's monotonicity and continuity
+exclude every zero price via Proposition 15.4. Strictly positive prices then upgrade all
+consumers' quasi-equilibrium choices, including consumers with zero wealth. This proves
+the exact aggregate-endowment version of 15.11 without importing the stronger MWG theorem.
 
 `locallyInsatiable_of_demand` and `demand_locallyNonsatiated` prove equivalence of the
 Chapter 14 metric formulation with the earlier Euclidean demand-theory convention.

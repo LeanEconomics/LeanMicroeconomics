@@ -24,7 +24,8 @@ condition. Both readings are recorded explicitly.
 
 The printed statement says a finite or compact feasible set has a nonempty frontier,
 without stating nonemptiness of that set. An efficient point must be feasible, so the
-empty set has no efficient points. Both `proposition_8_8_finite` and `proposition_8_8_compact` include `A.Nonempty`.
+empty set has no efficient points. Both `proposition_8_8_finite` and
+`proposition_8_8_compact` include `A.Nonempty`.
 `empty_pareto_frontier` formally proves the counterexample.
 
 ## Single-peaked preferences
@@ -46,3 +47,13 @@ precludes an unrestricted maximum (`problem_8_8a`), even under strictly concave 
 concavity for all but possibly one household. For nonnegative consumption and nonnegative
 resources, `nonnegative_sharing_maximum` independently proves existence under continuity.
 The two theorems together give existence and uniqueness in that compact setting.
+
+## Full sequential dictatorship in Problem 8.1(c)
+
+The sequence in part (b) consults every household until strict preference is found, leaving
+society indifferent only when everyone is indifferent. `problem_8_1c` uses precisely that
+full-sequence convention. A pure dictator who retains her own ties satisfies the printed
+axioms but differs from every ordering of the full two-person sequence. The witness has
+four alternatives, as required. If the phrase “sequential dictatorship” is broadened to
+allow a sequence that omits households, a pure dictator is a one-element sequence; that is
+not the full-household procedure specified in part (b).

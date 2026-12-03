@@ -46,6 +46,11 @@ import Aggregation.Production.Profit
 import Aggregation.Production.Aggregation
 import Aggregation.FirmAggregation
 import Aggregation.FixedShareExample
+import Aggregation.HomotheticCounterexample
+import Aggregation.InnerRadius
+import Aggregation.LargestRadii
+import Aggregation.RadiusNonattainment
+import Aggregation.TwoPointReplication
 
 /-!
 # Chapter 13: Aggregation

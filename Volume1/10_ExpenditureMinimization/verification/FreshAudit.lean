@@ -12024,6 +12024,1490 @@ theorem jumpUtility_not_continuous : ¬ContinuousOn JumpUtility (nonnegOrthant 1
 
 end Kreps.ExpenditureMinimization
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Sharp duality under weaker regularity
+
+Kreps I, Problem 10.6, p. 256. Upper semicontinuity gives both demand inclusions.
+Continuity and local insatiability restore different pairs of equalities, as proved
+in ConsumerDuality and Semicontinuity. A two-good locally insatiable upper semicontinuous
+utility disproves the reverse demand equality; continuous constant utility disproves
+the consumer-side equalities without local insatiability. Together with the one-good
+jump example, these give explicit failures for each relaxed regularity combination.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- A two-good upper semicontinuous utility that rewards reaching one unit of good zero. -/
+noncomputable def TwoGoodJump (x : Fin 2 → ℝ) : ℝ := JumpScalar (x 0) + x 1
+
+/-- The two-good jump utility is upper semicontinuous on the consumption domain. -/
+theorem twoGoodJump_upperSemicontinuous : UpperSemicontinuousOn TwoGoodJump (nonnegOrthant 2) := by
+  let F : (Fin 2 → ℝ) → (Fin 1 → ℝ) := fun x _ => x 0
+  have hF : Continuous F := by fun_prop
+  have hJ := jumpUtility_upperSemicontinuous.comp (g := F) (t := nonnegOrthant 2) hF.continuousOn
+    (fun x hx _ => hx 0)
+  exact hJ.add (continuous_apply 1).continuousOn.upperSemicontinuousOn
+
+/-- Increasing the second good slightly establishes local insatiability everywhere. -/
+theorem twoGoodJump_locallyNonsatiated :
+    LocallyNonsatiated (nonnegOrthant 2) (utilityPref TwoGoodJump) := by
+  intro x hx ε hε
+  let y : Fin 2 → ℝ := ![x 0, x 1 + ε / 2]
+  have hy : y ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · exact hx 0
+    · exact add_nonneg (hx 1) (half_pos hε).le
+  have hd : euclidDist y x = ε / 2 := by
+    simp [euclidDist, y, Fin.sum_univ_two, Real.sqrt_sq_eq_abs, abs_of_pos (half_pos hε)]
+  have hu : TwoGoodJump x < TwoGoodJump y := by
+    simp only [TwoGoodJump, y, Matrix.cons_val_zero, Matrix.cons_val_one]
+    linarith
+  exact ⟨y, hy, hd ▸ (half_le_self hε.le), hu.le, not_le_of_gt hu⟩
+
+/-- The bundle using only good one minimizes expenditure for target utility one. -/
+theorem twoGoodJump_minimizer :
+    (![0, 1] : Fin 2 → ℝ) ∈ HicksianDemand TwoGoodJump (fun _ => 1) 1 := by
+  refine ⟨⟨?_, ?_⟩, fun y hy => ?_⟩
+  · intro i
+    fin_cases i <;> norm_num
+  · norm_num [TwoGoodJump, JumpScalar]
+  · have hyu := hy.2
+    simp only [TwoGoodJump, JumpScalar] at hyu
+    simp only [dotProduct, Fin.sum_univ_two, one_mul]
+    norm_num only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, zero_add]
+    by_cases h : 1 ≤ y 0
+    · linarith [hy.1 1]
+    · simpa only [ite_eq_right h, add_zero] using hyu
+
+/-- The same bundle fails the consumer problem because the other good triggers the bonus. -/
+theorem twoGoodJump_not_consumer :
+    (![0, 1] : Fin 2 → ℝ) ∉ walrasianDemand TwoGoodJump (fun _ => 1) 1 := by
+  intro hx
+  have hz : (![1, 0] : Fin 2 → ℝ) ∈ budgetSet (fun _ => 1) 1 := by
+    constructor
+    · intro i
+      fin_cases i <;> norm_num
+    · norm_num [dotProduct, Fin.sum_univ_two]
+  have h := hx.2 (![1, 0] : Fin 2 → ℝ) hz
+  norm_num [TwoGoodJump, JumpScalar] at h
+
+/-- **Problem 10.6:** upper semicontinuity plus local insatiability does not preserve
+the expenditure-to-consumer demand identity. -/
+theorem problem_10_6_upper_demand_failure :
+    HicksianDemand TwoGoodJump (fun _ => 1) 1 ≠
+      walrasianDemand TwoGoodJump (fun _ => 1) (expenditure TwoGoodJump (fun _ => 1) 1) := by
+  have he : expenditure TwoGoodJump (fun _ => 1) 1 = 1 := by
+    simpa [dotProduct, Fin.sum_univ_two] using expenditure_eq_of_mem twoGoodJump_minimizer
+  rw [he]
+  intro h
+  exact twoGoodJump_not_consumer (h ▸ twoGoodJump_minimizer)
+
+/-- **Problem 10.6:** continuous constant utility shows why the consumer-to-expenditure
+identities require local insatiability. -/
+theorem problem_10_6_continuous_consumer_failure :
+    expenditure (fun _ : Fin 1 → ℝ => (0 : ℝ)) (fun _ => 1)
+        (indirectUtility (fun _ : Fin 1 → ℝ => (0 : ℝ)) (fun _ => 1) 1) < 1 ∧
+      HicksianDemand (fun _ : Fin 1 → ℝ => (0 : ℝ)) (fun _ => 1) 0 ≠
+        walrasianDemand (fun _ => 0) (fun _ => 1) 1 := by
+  have hx := modified_consumer_not_expenditure.2.1
+  have hv := indirectUtility_eq_of_mem hx
+  refine ⟨?_, ?_⟩
+  · rw [hv]
+    have he := proposition_10_4b_zero (fun _ : Fin 1 → ℝ => (0 : ℝ))
+      (p := fun _ => 1) (fun _ => one_pos)
+    change expenditure (fun _ => 0) (fun _ => 1) 0 = 0 at he
+    rw [he]
+    norm_num
+  · intro h
+    exact modified_consumer_not_expenditure.2.2 (h.symm ▸ hx)
+
+/-- **Problem 10.6:** with upper semicontinuity alone, Hicksian demand at achieved
+indirect utility is contained in the original consumer demand correspondence. -/
+theorem problem_10_6_upper_consumer_subset {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {y : ℝ} (hy : 0 ≤ y) :
+    HicksianDemand u p (indirectUtility u p y) ⊆ walrasianDemand u p y := by
+  obtain ⟨x, hx⟩ := upperSemicontinuous_consumer_attained hu hp hy
+  have hv := indirectUtility_eq_of_mem hx
+  intro z hz
+  have hzx : u x ≤ u z := by simpa only [hv] using hz.1.2
+  have hcx : x ∈ empConstraintSet u (indirectUtility u p y) := ⟨hx.1.1, hv.le⟩
+  exact ⟨⟨hz.1.1, (hz.2 x hcx).trans hx.1.2⟩, fun w hw => (hx.2 w hw).trans hzx⟩
+
+/-- **Problem 10.6:** with upper semicontinuity alone, consumer demand at the expenditure
+budget is contained in Hicksian demand at the original feasible target. -/
+theorem problem_10_6_upper_expenditure_subset {k : ℕ} {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {v : ℝ} (hv : (empConstraintSet u v).Nonempty) :
+    walrasianDemand u p (expenditure u p v) ⊆ HicksianDemand u p v := by
+  obtain ⟨x, hx⟩ := upperSemicontinuous_expenditure_attained hu hp hv
+  intro z hz
+  have hxb : x ∈ budgetSet p (expenditure u p v) :=
+    ⟨hx.1.1, (expenditure_eq_of_mem hx).ge⟩
+  refine ⟨⟨hz.1.1, hx.1.2.trans (hz.2 x hxb)⟩, fun w hw => ?_⟩
+  exact hz.1.2.trans (supportFn_le (exp_bddBelow hp _) hw)
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Expenditure using a reference consumption bundle
+
+Kreps I, Problem 10.9, p. 257. The reference-bundle function is attained, jointly
+continuous, homogeneous and concave in prices, and nondecreasing in prices and the
+reference bundle. At every positive price it represents the original preferences,
+so it is ordinally invariant and quasiconcave in the reference bundle. Positive-price
+inequalities recover the exact weak preference contour. Equality with reference cost
+characterizes consumer optimality, and the unique minimizing bundle is the price
+gradient. Every theorem states the regularity assumptions it actually uses.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+variable {k : ℕ}
+
+/-- **Problem 10.9:** expenditure with a reference bundle rather than a utility target. -/
+noncomputable def ModifiedExpenditure (u : (Fin k → ℝ) → ℝ) (p x : Fin k → ℝ) : ℝ :=
+  expenditure u p (u x)
+
+/-- Every reference bundle supplies an admissible target for monotone locally insatiable utility. -/
+theorem reference_target_admissible {u : (Fin k → ℝ) → ℝ}
+    (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u))
+    {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) : AdmissibleTarget u (u x) :=
+  ⟨hm (fun _ => le_rfl) hx hx, locallyNonsatiated_globallyInsatiable hl x hx⟩
+
+/-- **Problem 10.9:** expenditure is attained at every reference bundle. -/
+theorem modifiedExpenditure_attained {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p x : Fin k → ℝ}
+    (hp : StrictlyPositive p) (hx : x ∈ nonnegOrthant k) :
+    ∃ z ∈ HicksianDemand u p (u x), p ⬝ᵥ z = ModifiedExpenditure u p x := by
+  obtain ⟨z, hz⟩ := exercise_3_E_3 hu hp ⟨x, hx, le_rfl⟩
+  exact ⟨z, hz, (expenditure_eq_of_mem hz).symm⟩
+
+/-- **Problem 10.9:** reference expenditure is homogeneous of degree one and concave in prices. -/
+theorem modifiedExpenditure_price_shape (u : (Fin k → ℝ) → ℝ) (x : Fin k → ℝ) :
+    HD1OnPos (fun p => ModifiedExpenditure u p x) ∧
+      ConcaveOn ℝ (posPrices k) (fun p => ModifiedExpenditure u p x) ∧
+      MonotoneOnPos (fun p => ModifiedExpenditure u p x) :=
+  ⟨fun p _ _ ha => proposition_10_4a u p (u x) ha, proposition_10_4d u (u x),
+    fun _ _ hp hpq => proposition_10_4c_prices u hp hpq (u x)⟩
+
+/-- **Problem 10.9:** the modified expenditure function is jointly continuous in prices
+and reference consumption, including zero-coordinate reference bundles. -/
+theorem modifiedExpenditure_continuous {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) :
+    ContinuousOn (fun z : (Fin k → ℝ) × (Fin k → ℝ) => ModifiedExpenditure u z.1 z.2)
+      {z | StrictlyPositive z.1 ∧ z.2 ∈ nonnegOrthant k} := by
+  have hmap : ContinuousOn (fun z : (Fin k → ℝ) × (Fin k → ℝ) => (z.1, u z.2))
+      {z | StrictlyPositive z.1 ∧ z.2 ∈ nonnegOrthant k} :=
+    continuous_fst.continuousOn.prodMk
+      (hu.comp continuous_snd.continuousOn (fun _ hz => hz.2))
+  have hc := (proposition_10_3b_value hu hl).comp
+    (f := fun z : (Fin k → ℝ) × (Fin k → ℝ) => (z.1, u z.2)) hmap
+    (fun z hz => ⟨hz.1, reference_target_admissible hm hl hz.2⟩)
+  exact hc
+
+/-- **Problem 10.9:** at each fixed positive price, modified expenditure represents
+exactly the original weak preference over reference bundles. -/
+theorem modifiedExpenditure_order {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p x y : Fin k → ℝ}
+    (hp : StrictlyPositive p) (hx : x ∈ nonnegOrthant k) (hy : y ∈ nonnegOrthant k) :
+    ModifiedExpenditure u p x ≤ ModifiedExpenditure u p y ↔ u x ≤ u y := by
+  constructor
+  · intro h
+    by_contra hn
+    have hs := proposition_10_4c_utility hu hp (reference_target_admissible hm hl hy).1
+      (reference_target_admissible hm hl hx) (lt_of_not_ge hn)
+    exact (not_le_of_gt hs) h
+  · intro h
+    rcases h.eq_or_lt with he | hlt
+    · simp only [ModifiedExpenditure, he, le_refl]
+    · exact (proposition_10_4c_utility hu hp (reference_target_admissible hm hl hx).1
+        (reference_target_admissible hm hl hy) hlt).le
+
+/-- **Problem 10.9:** actual utility magnitudes disappear under an increasing relabeling
+or any other utility representation of the same reference comparisons. -/
+theorem modifiedExpenditure_ordinal_invariance {u w : (Fin k → ℝ) → ℝ}
+    (huw : ∀ x ∈ nonnegOrthant k, ∀ y ∈ nonnegOrthant k, u x ≤ u y ↔ w x ≤ w y)
+    (p : Fin k → ℝ) {x : Fin k → ℝ} (hx : x ∈ nonnegOrthant k) :
+    ModifiedExpenditure u p x = ModifiedExpenditure w p x := by
+  have heq : empConstraintSet u (u x) = empConstraintSet w (w x) := by
+    ext y
+    constructor
+    · intro hy
+      exact ⟨hy.1, (huw x hx y hy.1).mp hy.2⟩
+    · intro hy
+      exact ⟨hy.1, (huw x hx y hy.1).mpr hy.2⟩
+  unfold ModifiedExpenditure expenditure
+  rw [heq]
+
+/-- **Problem 10.9:** modified expenditure never exceeds the cost of the reference bundle. -/
+theorem modifiedExpenditure_le_cost (u : (Fin k → ℝ) → ℝ) {p x : Fin k → ℝ}
+    (hp : StrictlyPositive p) (hx : x ∈ nonnegOrthant k) :
+    ModifiedExpenditure u p x ≤ p ⬝ᵥ x := supportFn_le (exp_bddBelow hp _) ⟨hx, le_rfl⟩
+
+/-- **Problem 10.9:** equality with reference cost characterizes an optimal consumer bundle. -/
+theorem modifiedExpenditure_eq_cost_iff {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p x : Fin k → ℝ}
+    (hp : StrictlyPositive p) (hx : x ∈ nonnegOrthant k) :
+    ModifiedExpenditure u p x = p ⬝ᵥ x ↔ x ∈ walrasianDemand u p (p ⬝ᵥ x) := by
+  rw [← problem_10_8 hu hl hp hx]
+  constructor
+  · intro he
+    refine ⟨⟨hx, le_rfl⟩, fun y hy => ?_⟩
+    rw [← he]
+    exact supportFn_le (exp_bddBelow hp _) hy
+  · intro hm
+    exact expenditure_eq_of_mem hm
+
+/-- **Problem 10.9:** all positive-price inequalities recover the exact weak preference
+contour of a continuous monotone quasiconcave reference utility. -/
+theorem modifiedExpenditure_contour_recovery {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {x y : Fin k → ℝ}
+    (hx : x ∈ nonnegOrthant k) (hy : y ∈ nonnegOrthant k) :
+    u x ≤ u y ↔ ∀ p, StrictlyPositive p → ModifiedExpenditure u p x ≤ p ⬝ᵥ y := by
+  have heq := regular_utility_real_contour hu hq hm (reference_target_admissible hm hl hx)
+  have hmem := Set.ext_iff.mp heq y
+  simpa only [empConstraintSet, RecoveredContour, recoveredSet, Set.mem_ofPred_eq,
+    hy, true_and, ModifiedExpenditure] using hmem
+
+/-- **Problem 10.9:** the zero reference bundle has zero modified expenditure. -/
+theorem modifiedExpenditure_zero (u : (Fin k → ℝ) → ℝ) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) : ModifiedExpenditure u p 0 = 0 := proposition_10_4b_zero u hp
+
+/-- **Problem 10.9:** modified expenditure is nondecreasing in the reference bundle. -/
+theorem modifiedExpenditure_reference_monotone {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) : MonotoneOn (ModifiedExpenditure u p) (nonnegOrthant k) :=
+  fun _ hx _ hy hxy => (modifiedExpenditure_order hu hm hl hp hx hy).mpr (hm hx hy hxy)
+
+/-- **Problem 10.9:** fixed-price modified expenditure is a quasiconcave representation
+of the same preferences over reference bundles. -/
+theorem modifiedExpenditure_reference_quasiconcave {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k))
+    (hq : QuasiconcaveOn ℝ (nonnegOrthant k) u) (hm : MonotoneOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) : QuasiconcaveOn ℝ (nonnegOrthant k) (ModifiedExpenditure u p) := by
+  intro r x hx y hy a b ha hb hab
+  have hz := convex_nonnegOrthant k hx.1 hy.1 ha hb hab
+  refine ⟨hz, ?_⟩
+  rcases le_total (u x) (u y) with hxy | hyx
+  · have hc := hq (u x) ⟨hx.1, le_rfl⟩ ⟨hy.1, hxy⟩ ha hb hab
+    exact hx.2.trans ((modifiedExpenditure_order hu hm hl hp hx.1 hz).mpr hc.2)
+  · have hc := hq (u y) ⟨hx.1, hyx⟩ ⟨hy.1, le_rfl⟩ ha hb hab
+    exact hy.2.trans ((modifiedExpenditure_order hu hm hl hp hy.1 hz).mpr hc.2)
+
+/-- **Problem 10.9:** a unique modified minimizer is the gradient in prices. -/
+theorem modifiedExpenditure_shephard {u : (Fin k → ℝ) → ℝ}
+    (hu : ContinuousOn u (nonnegOrthant k)) {p x z : Fin k → ℝ}
+    (hp : StrictlyPositive p) (hz : HicksianDemand u p (u x) = {z}) :
+    HasFDerivAt (fun q => ModifiedExpenditure u q x) (dualityDotCLM z) p :=
+  proposition_10_6 hu hp hz
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Global minimization on parabolic contours
+
+Supporting mathematics for the literal Figure 10.2 construction (Kreps I, pp. 251–252).
+Square completion gives the constrained minimizer and its exact expenditure, including
+corner solutions. The minimum stays strictly left of a positive horizontal intercept.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- Nonnegative minimizer of a strictly convex quadratic cost. -/
+noncomputable def QuadraticInput (a p d : ℝ) : ℝ := max 0 (a - p / (2 * d))
+
+/-- Completing the square gives the global constrained quadratic minimum. -/
+theorem quadraticInput_minimizes {a p d t : ℝ} (hd : 0 < d) (ht : 0 ≤ t) :
+    p * QuadraticInput a p d + d * (a - QuadraticInput a p d) ^ 2 ≤
+      p * t + d * (a - t) ^ 2 := by
+  let b := a - p / (2 * d)
+  have hb : 2 * d * b = 2 * d * a - p := by
+    dsimp [b]
+    field_simp
+  by_cases hb0 : b ≤ 0
+  · have hz : QuadraticInput a p d = 0 := max_eq_left hb0
+    rw [hz]
+    have hlin : 0 ≤ p - 2 * d * a := by nlinarith
+    nlinarith [mul_nonneg hd.le (sq_nonneg t), mul_nonneg hlin ht]
+  · have hz : QuadraticInput a p d = b := max_eq_right (le_of_not_ge hb0)
+    rw [hz]
+    have he := congrArg (fun r : ℝ => r * (t - b)) hb
+    nlinarith [mul_nonneg hd.le (sq_nonneg (t - b))]
+
+/-- The quadratic minimizer is between zero and the contour's horizontal intercept. -/
+theorem quadraticInput_bounds {a p d : ℝ} (ha : 0 ≤ a) (hp : 0 < p) (hd : 0 < d) :
+    0 ≤ QuadraticInput a p d ∧ QuadraticInput a p d ≤ a := by
+  refine ⟨le_max_left _ _, max_le ha ?_⟩
+  exact sub_le_self _ (div_pos hp (mul_pos (by norm_num) hd)).le
+
+/-- At a positive intercept every optimum has strictly positive vertical consumption. -/
+theorem quadraticInput_lt_intercept {a p d : ℝ} (ha : 0 < a) (hp : 0 < p) (hd : 0 < d) :
+    QuadraticInput a p d < a :=
+  max_lt_iff.mpr ⟨ha, sub_lt_self _ (div_pos hp (mul_pos (by norm_num) hd))⟩
+
+/-- The parabolic upper contour used to realize Figure 10.2. -/
+noncomputable def QuadraticContourUtility (a c : ℝ) (x : Fin 2 → ℝ) : ℝ :=
+  x 1 - c * (max (a - x 0) 0) ^ 2
+
+/-- The parabolic contour has an explicitly attained minimizing bundle. -/
+noncomputable def QuadraticBundle (a c : ℝ) (p : Fin 2 → ℝ) : Fin 2 → ℝ :=
+  let z := QuadraticInput a (p 0) (c * p 1)
+  ![z, c * (a - z) ^ 2]
+
+/-- Global cost minimization on each parabolic contour. -/
+theorem quadraticBundle_minimizes {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    QuadraticBundle a c p ∈ HicksianDemand (QuadraticContourUtility a c) p 0 := by
+  let z := QuadraticInput a (p 0) (c * p 1)
+  have hd : 0 < c * p 1 := mul_pos hc (hp 1)
+  obtain ⟨hz0, hza⟩ := quadraticInput_bounds ha (hp 0) hd
+  have hfeas : QuadraticBundle a c p ∈ empConstraintSet (QuadraticContourUtility a c) 0 := by
+    constructor
+    · intro i
+      fin_cases i
+      · exact hz0
+      · exact mul_nonneg hc.le (sq_nonneg _)
+    · simp only [QuadraticContourUtility, QuadraticBundle, Matrix.cons_val_zero,
+        Matrix.cons_val_one, max_eq_left (sub_nonneg.mpr hza), sub_self, le_refl]
+  refine ⟨hfeas, fun x hx => ?_⟩
+  let t := min (x 0) a
+  have ht0 : 0 ≤ t := le_min (hx.1 0) ha
+  have hta : t ≤ a := min_le_right _ _
+  have htx : t ≤ x 0 := min_le_left _ _
+  have hm : max (a - x 0) 0 = a - t := by
+    dsimp [t]
+    by_cases h : x 0 ≤ a
+    · rw [min_eq_left h, max_eq_left (sub_nonneg.mpr h)]
+    · rw [min_eq_right (le_of_not_ge h), sub_self,
+        max_eq_right (sub_nonpos.mpr (le_of_not_ge h))]
+  have hxy : c * (a - t) ^ 2 ≤ x 1 := by
+    have h := hx.2
+    change 0 ≤ x 1 - c * (max (a - x 0) 0) ^ 2 at h
+    rw [hm] at h
+    linarith
+  have hmin := quadraticInput_minimizes (a := a) (p := p 0) hd ht0
+  have hcost : p 0 * t + (c * p 1) * (a - t) ^ 2 ≤ p 0 * x 0 + p 1 * x 1 := by
+    have h₀ := mul_le_mul_of_nonneg_left htx (hp 0).le
+    have h₁ := mul_le_mul_of_nonneg_left hxy (hp 1).le
+    nlinarith
+  change p ⬝ᵥ ![z, c * (a - z) ^ 2] ≤ p ⬝ᵥ x
+  simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+  dsimp [z]
+  nlinarith
+
+/-- The explicit continuous value formula for parabolic expenditure. -/
+theorem quadratic_expenditure_formula {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    expenditure (QuadraticContourUtility a c) p 0 =
+      p 0 * QuadraticInput a (p 0) (c * p 1) +
+        p 1 * c * (a - QuadraticInput a (p 0) (c * p 1)) ^ 2 := by
+  have h := expenditure_eq_of_mem (quadraticBundle_minimizes ha hc hp)
+  simpa only [QuadraticBundle, dotProduct, Fin.sum_univ_two,
+    Matrix.cons_val_zero, Matrix.cons_val_one, mul_assoc] using h
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# An explicit regular expenditure function for Figure 10.2
+
+Kreps I, pp. 251–252. Parabolic contours have a common horizontal intercept at one for
+utility levels two through four, with curvature changing continuously between them.
+Outside this band the curves are horizontal translates. Exact minimization proves
+joint continuity, strict target increase, unboundedness and all price-section properties.
+Thus this is a concrete realization of the figure satisfying all Proposition 10.15 hypotheses.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- The horizontal intercept is constant for utility levels two through four. -/
+noncomputable def FigureIntercept (v : ℝ) : ℝ := min (v / 2) 1 + max (v / 2 - 2) 0
+
+/-- Curvature increases from one to two between the two heavy curves in Figure 10.2. -/
+noncomputable def FigureCurvature (v : ℝ) : ℝ := max 1 (min (v / 2) 2)
+
+/-- Intercept plus curvature encodes the target level exactly. -/
+theorem figure_parameter_sum (v : ℝ) : FigureIntercept v + FigureCurvature v = v / 2 + 1 := by
+  unfold FigureIntercept FigureCurvature
+  simp only [min_def, max_def]
+  split_ifs <;> linarith
+
+/-- Both parabolic parameters are nondecreasing. -/
+theorem figure_parameters_monotone : Monotone FigureIntercept ∧ Monotone FigureCurvature := by
+  constructor
+  · intro v w hvw
+    have hd : v / 2 ≤ w / 2 := by linarith
+    exact add_le_add (min_le_min hd le_rfl) (max_le_max (by linarith) le_rfl)
+  · intro v w hvw
+    exact max_le_max le_rfl (min_le_min (by linarith) le_rfl)
+
+/-- The intercept is nonnegative on the target domain. -/
+theorem figure_intercept_nonneg {v : ℝ} (hv : 0 ≤ v) : 0 ≤ FigureIntercept v :=
+  add_nonneg (le_min (by linarith) zero_le_one) (le_max_right _ _)
+
+/-- The intercept is strictly positive above the zero target. -/
+theorem figure_intercept_pos {v : ℝ} (hv : 0 < v) : 0 < FigureIntercept v :=
+  add_pos_of_pos_of_nonneg (lt_min (by linarith) zero_lt_one) (le_max_right _ _)
+
+/-- Curvature stays strictly positive. -/
+theorem figure_curvature_ge_one (v : ℝ) : 1 ≤ FigureCurvature v := le_max_left _ _
+
+/-- Above level four the curves are horizontal translates of one fixed parabola. -/
+theorem figure_intercept_high {v : ℝ} (hv : 4 ≤ v) : FigureIntercept v = v / 2 - 1 := by
+  unfold FigureIntercept
+  rw [min_eq_right (by linarith), max_eq_left (by linarith)]
+  ring
+
+/-- Expenditure on the explicit parabolic family. -/
+noncomputable def FigureExpenditure (p : Fin 2 → ℝ) (v : ℝ) : ℝ :=
+  expenditure (QuadraticContourUtility (FigureIntercept v) (FigureCurvature v)) p 0
+
+/-- Any nonnegative horizontal coordinate gives a feasible point on the parabolic graph. -/
+theorem quadratic_expenditure_le_graph {a c t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    expenditure (QuadraticContourUtility a c) p 0 ≤
+      p 0 * t + p 1 * c * (max (a - t) 0) ^ 2 := by
+  have hx : (![t, c * (max (a - t) 0) ^ 2] : Fin 2 → ℝ) ∈
+      empConstraintSet (QuadraticContourUtility a c) 0 := by
+    constructor
+    · intro i
+      fin_cases i
+      · exact ht
+      · exact mul_nonneg hc (sq_nonneg _)
+    · simp [QuadraticContourUtility]
+  have h := supportFn_le (exp_bddBelow (u := QuadraticContourUtility a c) hp 0) hx
+  simpa only [expenditure, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, mul_assoc] using h
+
+/-- Increasing intercept and curvature weakly raises expenditure. -/
+theorem quadratic_expenditure_monotone {a b c d : ℝ}
+    (hab : a ≤ b) (hb : 0 ≤ b) (hc : 0 ≤ c) (hcd : c ≤ d) (hd : 0 < d)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    expenditure (QuadraticContourUtility a c) p 0 ≤
+      expenditure (QuadraticContourUtility b d) p 0 := by
+  let z := QuadraticInput b (p 0) (d * p 1)
+  obtain ⟨hz0, hzb⟩ := quadraticInput_bounds hb (hp 0) (mul_pos hd (hp 1))
+  have ht : max (a - z) 0 ≤ b - z := max_le (by linarith) (sub_nonneg.mpr hzb)
+  have hsq : (max (a - z) 0) ^ 2 ≤ (b - z) ^ 2 :=
+    sq_le_sq₀ (le_max_right _ _) (sub_nonneg.mpr hzb) |>.mpr ht
+  have hmul := (mul_le_mul_of_nonneg_left hsq hc).trans
+    (mul_le_mul_of_nonneg_right hcd (sq_nonneg _))
+  have h := quadratic_expenditure_le_graph (a := a) hc hz0 hp
+  rw [quadratic_expenditure_formula hb hd hp]
+  exact h.trans (by dsimp [z] at hmul ⊢; nlinarith [mul_le_mul_of_nonneg_left hmul (hp 1).le])
+
+/-- Strict increase in the intercept strictly raises expenditure at positive prices. -/
+theorem quadratic_expenditure_strict_intercept {a b c : ℝ}
+    (hab : a < b) (hb : 0 < b) (hc : 0 < c) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) :
+    expenditure (QuadraticContourUtility a c) p 0 <
+      expenditure (QuadraticContourUtility b c) p 0 := by
+  let z := QuadraticInput b (p 0) (c * p 1)
+  have hz0 : 0 ≤ z := le_max_left _ _
+  have hzb := quadraticInput_lt_intercept hb (hp 0) (mul_pos hc (hp 1))
+  have ht : max (a - z) 0 < b - z := max_lt_iff.mpr ⟨by linarith, by linarith⟩
+  have hsq : (max (a - z) 0) ^ 2 < (b - z) ^ 2 :=
+    sq_lt_sq₀ (le_max_right _ _) (by linarith) |>.mpr ht
+  have hmul := mul_lt_mul_of_pos_left hsq (mul_pos (hp 1) hc)
+  have h := quadratic_expenditure_le_graph (a := a) hc.le hz0 hp
+  rw [quadratic_expenditure_formula hb.le hc hp]
+  exact h.trans_lt (by dsimp [z] at hmul ⊢; linarith)
+
+/-- Strict increase in curvature strictly raises expenditure when the intercept is positive. -/
+theorem quadratic_expenditure_strict_curvature {a c d : ℝ}
+    (ha : 0 < a) (hc : 0 ≤ c) (hcd : c < d) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) :
+    expenditure (QuadraticContourUtility a c) p 0 <
+      expenditure (QuadraticContourUtility a d) p 0 := by
+  have hd : 0 < d := hc.trans_lt hcd
+  let z := QuadraticInput a (p 0) (d * p 1)
+  have hz0 : 0 ≤ z := le_max_left _ _
+  have hza := quadraticInput_lt_intercept ha (hp 0) (mul_pos hd (hp 1))
+  have hsq : 0 < (a - z) ^ 2 := sq_pos_of_pos (by linarith)
+  have hmul := mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_right hcd hsq) (hp 1)
+  have h := quadratic_expenditure_le_graph (a := a) hc hz0 hp
+  rw [max_eq_left (show 0 ≤ a - z by linarith)] at h
+  rw [quadratic_expenditure_formula ha.le hd hp]
+  exact h.trans_lt (by dsimp [z] at hmul ⊢; nlinarith)
+
+/-- The Figure 10.2 expenditure is strictly increasing at every positive price. -/
+theorem figure_expenditure_strictMono {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    StrictMonoOn (FigureExpenditure p) (Set.Ici 0) := by
+  intro v hv w hw hvw
+  have ha := figure_parameters_monotone.1 hvw.le
+  have hc := figure_parameters_monotone.2 hvw.le
+  have hc₀ : 0 < FigureCurvature v := zero_lt_one.trans_le (figure_curvature_ge_one v)
+  have hc₁ : 0 < FigureCurvature w := zero_lt_one.trans_le (figure_curvature_ge_one w)
+  have haw := figure_intercept_pos (lt_of_le_of_lt hv hvw)
+  change expenditure (QuadraticContourUtility _ _) p 0 < expenditure _ p 0
+  rcases ha.eq_or_lt with he | hlt
+  · have hcw : FigureCurvature v < FigureCurvature w := by
+      have hsumv := figure_parameter_sum v
+      have hsumw := figure_parameter_sum w
+      linarith
+    rw [he]
+    exact quadratic_expenditure_strict_curvature haw hc₀.le hcw hp
+  · exact (quadratic_expenditure_strict_intercept hlt haw hc₀ hp).trans_le
+      (quadratic_expenditure_monotone le_rfl haw.le hc₀.le hc hc₁ hp)
+
+/-- Expenditure on the parabolic family is jointly continuous in positive prices and targets. -/
+theorem figure_expenditure_continuous :
+    ContinuousOn (fun z : (Fin 2 → ℝ) × ℝ => FigureExpenditure z.1 z.2)
+      {z | StrictlyPositive z.1 ∧ 0 ≤ z.2} := by
+  let F : ((Fin 2 → ℝ) × ℝ) → ℝ := fun q =>
+    q.1 0 * QuadraticInput (FigureIntercept q.2) (q.1 0) (FigureCurvature q.2 * q.1 1) +
+      q.1 1 * FigureCurvature q.2 *
+        (FigureIntercept q.2 -
+          QuadraticInput (FigureIntercept q.2) (q.1 0) (FigureCurvature q.2 * q.1 1)) ^ 2
+  have hF : ContinuousOn F {z | StrictlyPositive z.1 ∧ 0 ≤ z.2} := by
+    intro q hq
+    have hc : 0 < FigureCurvature q.2 := zero_lt_one.trans_le (figure_curvature_ge_one q.2)
+    have hp : 0 < q.1 1 := hq.1 1
+    have hd : 2 * (FigureCurvature q.2 * q.1 1) ≠ 0 := by positivity
+    have ha : Continuous FigureIntercept := by unfold FigureIntercept; fun_prop
+    have hb : Continuous FigureCurvature := by unfold FigureCurvature; fun_prop
+    apply ContinuousAt.continuousWithinAt
+    unfold F QuadraticInput
+    fun_prop
+  apply hF.congr
+  intro q hq
+  exact quadratic_expenditure_formula (figure_intercept_nonneg hq.2)
+    (zero_lt_one.trans_le (figure_curvature_ge_one q.2)) hq.1
+
+/-- The zero target costs zero at every positive price. -/
+theorem figure_expenditure_zero {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    FigureExpenditure p 0 = 0 := by
+  have ha : FigureIntercept 0 = 0 := by norm_num [FigureIntercept]
+  have hc : FigureCurvature 0 = 1 := by norm_num [FigureCurvature]
+  have hu : QuadraticContourUtility 0 1 0 = 0 := by norm_num [QuadraticContourUtility]
+  unfold FigureExpenditure
+  rw [ha, hc]
+  simpa only [hu] using proposition_10_4b_zero (QuadraticContourUtility 0 1) hp
+
+/-- A lower bound for parabolic cost obtained by unconstrained square completion. -/
+theorem quadratic_expenditure_lower_bound {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    p 0 * a - (p 0) ^ 2 / (4 * (c * p 1)) ≤
+      expenditure (QuadraticContourUtility a c) p 0 := by
+  rw [quadratic_expenditure_formula ha hc hp]
+  let z := QuadraticInput a (p 0) (c * p 1)
+  let d := c * p 1
+  have hd : 0 < d := mul_pos hc (hp 1)
+  have h : p 0 * a - (p 0 * z + d * (a - z) ^ 2) ≤ (p 0) ^ 2 / (4 * d) := by
+    apply (le_div_iff₀ (by positivity : 0 < 4 * d)).mpr
+    nlinarith [sq_nonneg (2 * d * (a - z) - p 0)]
+  dsimp [d, z] at h
+  nlinarith
+
+/-- The candidate expenditure is unbounded on its nonnegative target interval. -/
+theorem figure_expenditure_unbounded {p : Fin 2 → ℝ} (hp : StrictlyPositive p) (K : ℝ) :
+    ∃ v ∈ Set.Ici 0, K < FigureExpenditure p v := by
+  let C := (p 0) ^ 2 / (4 * p 1)
+  let a := max ((K + C) / p 0 + 1) 2
+  let v := 2 * (a + 1)
+  have ha : 2 ≤ a := le_max_right _ _
+  have hv : 4 ≤ v := by dsimp [v]; linarith
+  have hav : FigureIntercept v = a := by rw [figure_intercept_high hv]; dsimp [v]; ring
+  have hC : p 0 * a - C ≤ FigureExpenditure p v := by
+    have hc := figure_curvature_ge_one v
+    have h₀ := quadratic_expenditure_lower_bound (a := a) (c := 1) (by linarith)
+      zero_lt_one hp
+    have h₁ := quadratic_expenditure_monotone (a := a) (b := a) (c := 1)
+      le_rfl (by linarith) zero_le_one hc (zero_lt_one.trans_le hc) hp
+    change p 0 * a - C ≤ expenditure (QuadraticContourUtility _ _) p 0
+    rw [hav]
+    have h₀' : p 0 * a - C ≤ expenditure (QuadraticContourUtility a 1) p 0 := by
+      simpa only [one_mul, C] using h₀
+    exact h₀'.trans h₁
+  refine ⟨v, show 0 ≤ v by dsimp [v]; linarith, lt_of_lt_of_le ?_ hC⟩
+  have hl := le_max_left ((K + C) / p 0 + 1) 2
+  have he : (K + C) / p 0 * p 0 = K + C := div_mul_cancel₀ _ (hp 0).ne'
+  have hm := mul_le_mul_of_nonneg_left hl (hp 0).le
+  dsimp [a]
+  nlinarith [hp 0]
+
+/-- Figure 10.2 satisfies every primitive candidate-expenditure assumption. -/
+theorem figure_candidateSystem : CandidateSystem FigureExpenditure (Set.Ici 0) := by
+  refine ⟨by simp, fun _ hv => hv, fun _ _ _ hv => hv.1, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro v hv
+    exact ⟨v + 1, show 0 ≤ v + 1 by have h : 0 ≤ v := hv; linarith, by linarith⟩
+  · intro v _
+    exact ⟨proposition_10_3a_value _ 0, proposition_10_4d _ 0,
+      fun p _ _ ha => proposition_10_4a _ p 0 ha,
+      fun _ _ hp hpq => proposition_10_4c_prices _ hp hpq 0⟩
+  · intro p hp
+    have hc := figure_expenditure_continuous.comp (s := Set.Ici 0)
+      (f := fun v : ℝ => (p, v)) (continuous_const.prodMk continuous_id).continuousOn
+      (fun v hv => ⟨hp, hv⟩)
+    exact hc
+  · exact fun _ hp => figure_expenditure_strictMono hp
+  · exact fun _ hp => figure_expenditure_zero hp
+  · exact fun _ hp => figure_expenditure_unbounded hp
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The exact discontinuous-utility mechanism in Figure 10.2
+
+Kreps I, pp. 251–252, Figure 10.2. Positive prices recover the exact parabolic contours.
+The utility is upper semicontinuous, strictly increasing and quasiconcave, yet jumps
+from the left-hand axis limit two to value four at (1,0). Every expenditure minimizer
+avoids this point; assigning it any value in [2,4] preserves expenditure. Reconstruction
+restores four. Horizontal tangents and the translated outer curve families are explicit.
+The book specifies a qualitative curve family, not a formula; these parabolas realize
+all of its mathematical features with the same marked utility levels.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- Positive prices recover each parabolic contour exactly; an explicit tangent price
+strictly separates every nonnegative point lying below the parabola. -/
+theorem quadratic_recovered_contour {a c : ℝ} (ha : 0 ≤ a) (hc : 0 < c) :
+    RecoveredContour (fun p => expenditure (QuadraticContourUtility a c) p 0) =
+      empConstraintSet (QuadraticContourUtility a c) 0 := by
+  ext x
+  constructor
+  · intro hx
+    refine ⟨hx.1, ?_⟩
+    by_contra hn
+    have hbelow : x 1 < c * (max (a - x 0) 0) ^ 2 := by
+      change ¬0 ≤ x 1 - c * (max (a - x 0) 0) ^ 2 at hn
+      linarith
+    have hxa : x 0 < a := by
+      by_contra h
+      rw [max_eq_right (sub_nonpos.mpr (le_of_not_gt h))] at hbelow
+      nlinarith [hx.1 1]
+    let p : Fin 2 → ℝ := ![2 * c * (a - x 0), 1]
+    have hp : StrictlyPositive p := by
+      intro i
+      fin_cases i
+      · change 0 < 2 * c * (a - x 0)
+        positivity
+      · exact one_pos
+    have hz : QuadraticInput a (p 0) (c * p 1) = x 0 := by
+      have he : a - p 0 / (2 * (c * p 1)) = x 0 := by
+        dsimp [p]
+        field_simp
+        ring
+      simp only [QuadraticInput, he, max_eq_right (hx.1 0)]
+    have he := quadratic_expenditure_formula ha hc hp
+    rw [hz] at he
+    have hcost := hx.2 p hp
+    change expenditure (QuadraticContourUtility a c) p 0 ≤ p ⬝ᵥ x at hcost
+    rw [he] at hcost
+    simp only [dotProduct, Fin.sum_univ_two, p, Matrix.cons_val_zero,
+      Matrix.cons_val_one, one_mul] at hcost
+    rw [max_eq_left (sub_pos.mpr hxa).le] at hbelow
+    linarith
+  · intro hx
+    exact ⟨hx.1, fun p hp => supportFn_le (exp_bddBelow hp 0) hx⟩
+
+/-- The upper-semicontinuous utility reconstructed from Figure 10.2 expenditure. -/
+noncomputable def FigureUtility : (Fin 2 → ℝ) → ℝ :=
+  CandidateUtility FigureExpenditure (Set.Ici 0)
+
+/-- The reconstructed utility has the exact parabolic upper contours in the figure. -/
+theorem figure_utility_contour {v : ℝ} (hv : 0 ≤ v) :
+    empConstraintSet FigureUtility v =
+      empConstraintSet (QuadraticContourUtility (FigureIntercept v) (FigureCurvature v)) 0 := by
+  rw [FigureUtility, candidateUtility_contour figure_candidateSystem hv]
+  exact quadratic_recovered_contour (figure_intercept_nonneg hv)
+    (zero_lt_one.trans_le (figure_curvature_ge_one v))
+
+/-- Along the horizontal axis, the intercept is the exact upper-contour threshold. -/
+theorem figure_axis_contour {t v : ℝ} (ht : 0 ≤ t) (hv : 0 ≤ v) :
+    v ≤ FigureUtility ![t, 0] ↔ FigureIntercept v ≤ t := by
+  have hx : (![t, 0] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · exact ht
+    · exact le_rfl
+  have hm := Set.ext_iff.mp (figure_utility_contour hv) (![t, 0] : Fin 2 → ℝ)
+  simp only [empConstraintSet, Set.mem_ofPred_eq, hx, true_and, QuadraticContourUtility,
+    Matrix.cons_val_zero, Matrix.cons_val_one, zero_sub, neg_nonneg] at hm
+  rw [hm]
+  constructor
+  · intro h
+    by_contra hn
+    have hpos : 0 < FigureIntercept v - t := sub_pos.mpr (lt_of_not_ge hn)
+    rw [max_eq_left hpos.le] at h
+    exact (not_le_of_gt (mul_pos (zero_lt_one.trans_le (figure_curvature_ge_one v))
+      (sq_pos_of_pos hpos))) h
+  · intro h
+    rw [max_eq_right (sub_nonpos.mpr h)]
+    simp
+
+/-- The upper-semicontinuous reconstruction assigns utility four to the meeting point. -/
+theorem figure_utility_meeting_point : FigureUtility ![1, 0] = 4 := by
+  have hx : (![1, 0] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i <;> norm_num
+  have hu := (candidateUtility_greatest figure_candidateSystem hx).1
+  have hu0 : 0 ≤ FigureUtility ![1, 0] := hu.1
+  have ha := (figure_axis_contour zero_le_one hu0).mp le_rfl
+  apply le_antisymm
+  · by_contra hn
+    have h := figure_intercept_high (le_of_not_ge hn)
+    rw [h] at ha
+    linarith
+  · apply (figure_axis_contour zero_le_one (by norm_num)).mpr
+    norm_num [FigureIntercept]
+
+/-- Immediately to the left of the meeting point the horizontal-axis utility approaches two. -/
+theorem figure_utility_axis_left {t : ℝ} (ht : 0 ≤ t) (ht1 : t < 1) :
+    FigureUtility ![t, 0] = 2 * t := by
+  have hx : (![t, 0] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · exact ht
+    · exact le_rfl
+  have hu := (candidateUtility_greatest figure_candidateSystem hx).1
+  have hu0 : 0 ≤ FigureUtility ![t, 0] := hu.1
+  have ha := (figure_axis_contour ht hu0).mp le_rfl
+  have hmin : min (FigureUtility ![t, 0] / 2) 1 ≤ t :=
+    (le_add_of_nonneg_right (le_max_right _ _)).trans ha
+  apply le_antisymm
+  · rcases le_total (FigureUtility ![t, 0] / 2) 1 with h | h
+    · rw [min_eq_left h] at hmin
+      linarith
+    · rw [min_eq_right h] at hmin
+      linarith
+  · apply (figure_axis_contour ht (by linarith)).mpr
+    unfold FigureIntercept
+    rw [show 2 * t / 2 = t by ring, min_eq_left ht1.le,
+      max_eq_right (by linarith : t - 2 ≤ 0)]
+    simp
+
+/-- Figure 10.2 fails Jackson's condition exactly at the meeting of levels two through four. -/
+theorem figure_not_jackson : ¬JacksonCondition FigureExpenditure (Set.Ici 0) := by
+  intro hJ
+  have hx : (![1, 0] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i <;> norm_num
+  have h4 : (![1, 0] : Fin 2 → ℝ) ∈ RecoveredContour (fun p => FigureExpenditure p 4) := by
+    rw [← candidateUtility_contour figure_candidateSystem (show 4 ∈ Set.Ici (0 : ℝ) by simp)]
+    exact ⟨hx, figure_utility_meeting_point.ge⟩
+  obtain ⟨a, ha0, ha1, ha⟩ := hJ _ hx 3 (by simp) (by norm_num) 4 (by simp) (by norm_num) h4
+  rw [← candidateUtility_contour figure_candidateSystem (show 3 ∈ Set.Ici (0 : ℝ) by simp)] at ha
+  have he : a • (![1, 0] : Fin 2 → ℝ) = ![a, 0] := by ext i; fin_cases i <;> simp
+  rw [he] at ha
+  have hval : CandidateUtility FigureExpenditure (Set.Ici 0) ![a, 0] = 2 * a :=
+    figure_utility_axis_left ha0.le ha1
+  have hle := ha.2
+  rw [hval] at hle
+  linarith
+
+/-- The figure's expenditure is fully regular but its reconstructed utility is discontinuous. -/
+theorem figure_utility_not_continuous : ¬ContinuousOn FigureUtility (nonnegOrthant 2) := by
+  intro h
+  exact figure_not_jackson ((candidateUtility_continuous_iff_jackson figure_candidateSystem).mp h)
+
+/-- The literal counterexample has all the utility properties asserted in Figure 10.2. -/
+theorem figure_utility_properties :
+    UpperSemicontinuous (fun x : nonnegOrthant 2 => FigureUtility x.val) ∧
+      MonotoneOn FigureUtility (nonnegOrthant 2) ∧
+      QuasiconcaveOn ℝ (nonnegOrthant 2) FigureUtility ∧
+      LocallyNonsatiated (nonnegOrthant 2) (utilityPref FigureUtility) ∧
+      FigureUtility 0 = 0 ∧ FigureUtility '' nonnegOrthant 2 = Set.Ici 0 :=
+  ⟨candidateUtility_upperSemicontinuous figure_candidateSystem,
+    candidateUtility_monotone figure_candidateSystem,
+    candidateUtility_quasiconcave figure_candidateSystem,
+    candidateUtility_locallyNonsatiated figure_candidateSystem,
+    candidateUtility_zero figure_candidateSystem, candidateUtility_range figure_candidateSystem⟩
+
+/-- Positive increases in every coordinate strictly increase the figure's utility. -/
+theorem figure_utility_strict_increase {x y : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    (hxy : ∀ i, x i < y i) : FigureUtility x < FigureUtility y := by
+  have ho : IsOpen {z : Fin 2 → ℝ | ∀ i, z i < y i} := by
+    have he : {z : Fin 2 → ℝ | ∀ i, z i < y i} = ⋂ i, {z | z i < y i} := by ext z; simp
+    rw [he]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt (continuous_apply i) continuous_const
+  obtain ⟨z, hz, hzu⟩ := (mem_closure_iff_nhds.mp
+    (candidateUtility_mem_closure_better figure_candidateSystem hx)) _ (ho.mem_nhds hxy)
+  have hy : y ∈ nonnegOrthant 2 := fun i => (hx i).trans (hxy i).le
+  exact hzu.2.trans_le (candidateUtility_monotone figure_candidateSystem hzu.1 hy
+    (fun i => (hz i).le))
+
+/-- The discontinuity occurs at exactly the meeting point highlighted in the figure. -/
+theorem figure_not_continuousAt_meeting :
+    ¬ContinuousWithinAt FigureUtility (nonnegOrthant 2) ![1, 0] := by
+  intro hu
+  have hpath : Tendsto (fun t : ℝ => (![t, 0] : Fin 2 → ℝ)) (𝓝[<] 1)
+      (𝓝[nonnegOrthant 2] ![1, 0]) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · have hcont : Continuous (fun t : ℝ => (![t, 0] : Fin 2 → ℝ)) := by fun_prop
+      exact hcont.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    · filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with t ht i
+      fin_cases i
+      · exact ht.1.le
+      · exact le_rfl
+  have hlim := hu.tendsto.comp hpath
+  rw [figure_utility_meeting_point] at hlim
+  have hev := hlim.eventually (eventually_gt_nhds (show (3 : ℝ) < 4 by norm_num))
+  have hI : ∀ᶠ t : ℝ in 𝓝[<] 1, t ∈ Set.Ioo 0 1 := Ioo_mem_nhdsLT zero_lt_one
+  obtain ⟨t, ht, htu⟩ := (hI.and hev).exists
+  change 3 < FigureUtility ![t, 0] at htu
+  rw [figure_utility_axis_left ht.1.le ht.2] at htu
+  linarith [ht.2]
+
+/-- All parabolic indifference curves have horizontal tangent at their horizontal intercept. -/
+theorem figure_horizontal_tangent (a c : ℝ) :
+    HasDerivAt (fun t : ℝ => c * (a - t) ^ 2) 0 a := by
+  have h := (((hasDerivAt_const a a).sub (hasDerivAt_id a)).pow 2).const_mul c
+  simpa using h
+
+/-- An explicit expenditure minimizer for the figure's reconstructed utility. -/
+theorem figure_hicksian_minimizer {v : ℝ} (hv : 0 ≤ v) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) :
+    QuadraticBundle (FigureIntercept v) (FigureCurvature v) p ∈
+      HicksianDemand FigureUtility p v := by
+  change _ ∈ supportArgmin (empConstraintSet FigureUtility v) p
+  rw [figure_utility_contour hv]
+  exact quadraticBundle_minimizes (figure_intercept_nonneg hv)
+    (zero_lt_one.trans_le (figure_curvature_ge_one v)) hp
+
+/-- The explicit minimizer avoids the meeting point at every positive price and target. -/
+theorem figure_minimizer_avoids_meeting {v : ℝ} (hv : 0 ≤ v) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) :
+    QuadraticBundle (FigureIntercept v) (FigureCurvature v) p ≠ (![1, 0] : Fin 2 → ℝ) := by
+  have hc : 0 < FigureCurvature v := zero_lt_one.trans_le (figure_curvature_ge_one v)
+  rcases hv.eq_or_lt with he | hpos
+  · subst v
+    have ha : FigureIntercept 0 = 0 := by norm_num [FigureIntercept]
+    have hzero := (quadraticInput_bounds (a := 0) le_rfl (hp 0)
+      (mul_pos hc (hp 1))).2
+    intro h
+    have h0 := congrFun h 0
+    simp only [QuadraticBundle, Matrix.cons_val_zero, ha] at h0
+    rw [h0] at hzero
+    norm_num at hzero
+  · have hb := quadraticInput_lt_intercept (figure_intercept_pos hpos) (hp 0)
+      (mul_pos hc (hp 1))
+    have hy : 0 < (QuadraticBundle (FigureIntercept v) (FigureCurvature v) p) 1 :=
+      mul_pos hc (sq_pos_of_pos (sub_pos.mpr hb))
+    intro h
+    rw [h] at hy
+    norm_num at hy
+
+/-- Any value from two to four may be assigned at the meeting point without changing expense. -/
+noncomputable def FigureUtilityWithValue (r : ℝ) (x : Fin 2 → ℝ) : ℝ :=
+  if x = ![1, 0] then r else FigureUtility x
+
+/-- Lowering utility at the meeting point preserves all nonnegative-target expenditures,
+because a minimizing bundle avoiding that point is available at every positive price. -/
+theorem figure_override_expenditure {r v : ℝ} (hr : r ≤ 4) (hv : 0 ≤ v)
+    {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    expenditure (FigureUtilityWithValue r) p v = FigureExpenditure p v := by
+  let z := QuadraticBundle (FigureIntercept v) (FigureCurvature v) p
+  have hz := figure_hicksian_minimizer hv hp
+  have hne := figure_minimizer_avoids_meeting hv hp
+  have hlu : ∀ x, FigureUtilityWithValue r x ≤ FigureUtility x := by
+    intro x
+    unfold FigureUtilityWithValue
+    split_ifs with h
+    · simpa only [h, figure_utility_meeting_point] using hr
+    · exact le_rfl
+  have hz' : z ∈ HicksianDemand (FigureUtilityWithValue r) p v := by
+    refine ⟨⟨hz.1.1, ?_⟩, fun x hx => hz.2 x ⟨hx.1, hx.2.trans (hlu x)⟩⟩
+    simpa only [z, FigureUtilityWithValue, ite_eq_right hne] using hz.1.2
+  rw [expenditure_eq_of_mem hz', ← expenditure_eq_of_mem hz]
+  exact candidateUtility_expenditure figure_candidateSystem hv hp
+
+/-- Reconstructing the unchanged expenditure always restores the upper-semicontinuous value four. -/
+theorem figure_override_reconstruction {r : ℝ} (hr : r ≤ 4) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) (v : ℝ) (hv : 0 ≤ v) :
+    expenditure (FigureUtilityWithValue r) p v = expenditure FigureUtility p v ∧
+      FigureUtility ![1, 0] = 4 :=
+  ⟨(figure_override_expenditure hr hv hp).trans
+      (candidateUtility_expenditure figure_candidateSystem hv hp).symm,
+    figure_utility_meeting_point⟩
+
+/-- Above the meeting point the horizontal-axis utility is again affine, shifted by two. -/
+theorem figure_utility_axis_right {t : ℝ} (ht : 1 ≤ t) :
+    FigureUtility ![t, 0] = 2 * (t + 1) := by
+  have ht0 : 0 ≤ t := zero_le_one.trans ht
+  have hx : (![t, 0] : Fin 2 → ℝ) ∈ nonnegOrthant 2 := by
+    intro i
+    fin_cases i
+    · exact ht0
+    · exact le_rfl
+  have hu0 : 0 ≤ FigureUtility ![t, 0] := (candidateUtility_greatest figure_candidateSystem hx).1.1
+  have ha := (figure_axis_contour ht0 hu0).mp le_rfl
+  apply le_antisymm
+  · by_cases h : FigureUtility ![t, 0] ≤ 4
+    · linarith
+    · rw [figure_intercept_high (le_of_not_ge h)] at ha
+      linarith
+  · apply (figure_axis_contour ht0 (by linarith)).mpr
+    rw [figure_intercept_high (by linarith)]
+    linarith
+
+/-- Horizontal-axis utility is strictly increasing across the discontinuity as well. -/
+theorem figure_axis_strict {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) :
+    FigureUtility ![s, 0] < FigureUtility ![t, 0] := by
+  by_cases hs1 : s < 1
+  · rw [figure_utility_axis_left hs hs1]
+    by_cases ht1 : t < 1
+    · rw [figure_utility_axis_left (hs.trans hst.le) ht1]
+      linarith
+    · rw [figure_utility_axis_right (le_of_not_gt ht1)]
+      linarith
+  · rw [figure_utility_axis_right (le_of_not_gt hs1),
+      figure_utility_axis_right ((le_of_not_gt hs1).trans hst.le)]
+    linarith
+
+/-- Strict feasibility for one parabolic contour permits a strictly higher nearby target. -/
+theorem figure_slack_improvement {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2)
+    {v : ℝ} (hv : 0 ≤ v)
+    (hslack : 0 < QuadraticContourUtility (FigureIntercept v) (FigureCurvature v) x) :
+    v < FigureUtility x := by
+  have hc : Continuous (fun w : ℝ =>
+      QuadraticContourUtility (FigureIntercept w) (FigureCurvature w) x) := by
+    unfold QuadraticContourUtility FigureIntercept FigureCurvature
+    fun_prop
+  have he : ∀ᶠ w : ℝ in 𝓝[>] v,
+      0 < QuadraticContourUtility (FigureIntercept w) (FigureCurvature w) x :=
+    (hc.continuousAt.eventually (eventually_gt_nhds hslack)).filter_mono nhdsWithin_le_nhds
+  have hI : ∀ᶠ w : ℝ in 𝓝[>] v, v < w := self_mem_nhdsWithin
+  obtain ⟨w, hw, hwu⟩ := (hI.and he).exists
+  have hxw : x ∈ empConstraintSet FigureUtility w := by
+    rw [figure_utility_contour (hv.trans hw.le)]
+    exact ⟨hx, hwu.le⟩
+  exact hw.trans_le hxw.2
+
+/-- The parabolic constraint binds at every bundle's recovered utility. -/
+theorem figure_constraint_binding {x : Fin 2 → ℝ} (hx : x ∈ nonnegOrthant 2) :
+    QuadraticContourUtility (FigureIntercept (FigureUtility x))
+      (FigureCurvature (FigureUtility x)) x = 0 := by
+  have hv : 0 ≤ FigureUtility x := (candidateUtility_greatest figure_candidateSystem hx).1.1
+  have hmem : x ∈ empConstraintSet FigureUtility (FigureUtility x) := ⟨hx, le_rfl⟩
+  rw [figure_utility_contour hv] at hmem
+  apply le_antisymm ?_ hmem.2
+  by_contra hn
+  exact (lt_irrefl _) (figure_slack_improvement hx hv (lt_of_not_ge hn))
+
+/-- The figure's utility is strictly increasing for every nonzero nonnegative bundle increase. -/
+theorem figure_utility_strictlyMonotone {x y : Fin 2 → ℝ}
+    (hx : x ∈ nonnegOrthant 2) (hxy : x ≤ y) (hne : x ≠ y) :
+    FigureUtility x < FigureUtility y := by
+  have hy : y ∈ nonnegOrthant 2 := fun i => (hx i).trans (hxy i)
+  let v := FigureUtility x
+  let a := FigureIntercept v
+  let c := FigureCurvature v
+  have hv : 0 ≤ v := (candidateUtility_greatest figure_candidateSystem hx).1.1
+  have hc : 0 < c := zero_lt_one.trans_le (figure_curvature_ge_one v)
+  have hbind := figure_constraint_binding hx
+  change x 1 - c * (max (a - x 0) 0) ^ 2 = 0 at hbind
+  have hm : max (a - y 0) 0 ≤ max (a - x 0) 0 :=
+    max_le_max (by linarith [hxy 0]) le_rfl
+  have hs : (max (a - y 0) 0) ^ 2 ≤ (max (a - x 0) 0) ^ 2 :=
+    (sq_le_sq₀ (le_max_right _ _) (le_max_right _ _)).mpr hm
+  rcases (hxy 1).eq_or_lt with he | hlt
+  · by_cases hx1 : x 1 = 0
+    · have hxe : x = ![x 0, 0] := by ext i; fin_cases i <;> simp [hx1]
+      have hye : y = ![y 0, 0] := by ext i; fin_cases i <;> simp [← he, hx1]
+      have h0 : x 0 < y 0 := lt_of_le_of_ne (hxy 0) (by
+        intro he0
+        apply hne
+        ext i
+        fin_cases i
+        · exact he0
+        · exact he)
+      rw [hxe, hye]
+      exact figure_axis_strict (hx 0) h0
+    · have hxpos : 0 < x 1 := lt_of_le_of_ne (hx 1) (Ne.symm hx1)
+      have ham : 0 < max (a - x 0) 0 := by
+        by_contra hn
+        have hz : max (a - x 0) 0 = 0 := le_antisymm (le_of_not_gt hn) (le_max_right _ _)
+        rw [hz] at hbind
+        nlinarith
+      have hax : x 0 < a := by
+        rcases lt_max_iff.mp ham with h | h
+        · linarith
+        · exact False.elim (lt_irrefl _ h)
+      have h0 : x 0 < y 0 := lt_of_le_of_ne (hxy 0) (by
+        intro he0
+        apply hne
+        ext i
+        fin_cases i
+        · exact he0
+        · exact he)
+      have hm' : max (a - y 0) 0 < max (a - x 0) 0 := by
+        rw [max_eq_left (sub_pos.mpr hax).le]
+        exact max_lt_iff.mpr ⟨by linarith, by linarith⟩
+      have hs' := (sq_lt_sq₀ (le_max_right (a - y 0) 0)
+        (le_max_right (a - x 0) 0)).mpr hm'
+      apply figure_slack_improvement hy hv
+      change 0 < y 1 - c * (max (a - y 0) 0) ^ 2
+      nlinarith [mul_lt_mul_of_pos_left hs' hc]
+  · apply figure_slack_improvement hy hv
+    change 0 < y 1 - c * (max (a - y 0) 0) ^ 2
+    nlinarith [mul_le_mul_of_nonneg_left hs hc.le]
+
+/-- Below level two the contours are horizontal translates of the lower heavy curve. -/
+theorem figure_parameters_low {v : ℝ} (hv : v ≤ 2) :
+    FigureIntercept v = v / 2 ∧ FigureCurvature v = 1 := by
+  constructor
+  · unfold FigureIntercept
+    rw [min_eq_left (by linarith), max_eq_right (by linarith), add_zero]
+  · unfold FigureCurvature
+    rw [min_eq_left (by linarith), max_eq_left (by linarith)]
+
+/-- Between levels two and four the contours meet at the same horizontal intercept. -/
+theorem figure_parameters_middle {v : ℝ} (hv : 2 ≤ v) (hv4 : v ≤ 4) :
+    FigureIntercept v = 1 ∧ FigureCurvature v = v / 2 := by
+  constructor
+  · unfold FigureIntercept
+    rw [min_eq_right (by linarith), max_eq_right (by linarith), add_zero]
+  · unfold FigureCurvature
+    rw [min_eq_left (by linarith), max_eq_right (by linarith)]
+
+/-- Above level four the contours are horizontal translates of the upper heavy curve. -/
+theorem figure_parameters_high {v : ℝ} (hv : 4 ≤ v) :
+    FigureIntercept v = v / 2 - 1 ∧ FigureCurvature v = 2 := by
+  refine ⟨figure_intercept_high hv, ?_⟩
+  unfold FigureCurvature
+  rw [min_eq_right (by linarith)]
+  norm_num
+
+/-- At utility four, the horizontal tangent makes the meeting point strictly more
+expensive than an available bundle at every strictly positive price. -/
+theorem figure_cost_below_meeting {p : Fin 2 → ℝ} (hp : StrictlyPositive p) :
+    FigureExpenditure p 4 < p 0 := by
+  have hp₁ : 0 < p 1 := hp 1
+  let ε := min (1 / 2 : ℝ) (p 0 / (4 * p 1))
+  have hε : 0 < ε := lt_min (by norm_num) (div_pos (hp 0) (by positivity))
+  have hεh : ε ≤ 1 / 2 := min_le_left _ _
+  have hεp : ε ≤ p 0 / (4 * p 1) := min_le_right _ _
+  have hprod : ε * (4 * p 1) ≤ p 0 :=
+    (le_div_iff₀ (by positivity : 0 < 4 * p 1)).mp hεp
+  have hstrict : 2 * p 1 * ε < p 0 := by nlinarith [hp 0]
+  have hquad := mul_lt_mul_of_pos_right hstrict hε
+  have h := quadratic_expenditure_le_graph (a := 1) (c := 2) (t := 1 - ε)
+    (by norm_num) (by linarith) hp
+  rw [show 1 - (1 - ε) = ε by ring, max_eq_left hε.le] at h
+  have ha : FigureIntercept 4 = 1 := by norm_num [FigureIntercept]
+  have hc : FigureCurvature 4 = 2 := by norm_num [FigureCurvature]
+  unfold FigureExpenditure
+  rw [ha, hc]
+  exact h.trans_lt (by nlinarith)
+
+/-- Every expenditure minimizer stays away from the discontinuity, not only the explicit one. -/
+theorem figure_meeting_not_minimizer {v : ℝ} (hv : 0 ≤ v) {p : Fin 2 → ℝ}
+    (hp : StrictlyPositive p) :
+    (![1, 0] : Fin 2 → ℝ) ∉ HicksianDemand FigureUtility p v := by
+  intro hx
+  have hv4 : v ≤ 4 := by simpa only [figure_utility_meeting_point] using hx.1.2
+  have hmono := (figure_expenditure_strictMono hp).monotoneOn hv
+    (show (4 : ℝ) ∈ Set.Ici 0 by simp) hv4
+  have hlt : FigureExpenditure p v < p 0 := hmono.trans_lt (figure_cost_below_meeting hp)
+  have he := expenditure_eq_of_mem hx
+  have he' : FigureExpenditure p v = p 0 := by
+    rw [← candidateUtility_expenditure figure_candidateSystem hv hp]
+    simpa [FigureUtility, dotProduct, Fin.sum_univ_two] using he
+  rw [he'] at hlt
+  exact lt_irrefl _ hlt
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Continuity and insatiability dependencies
+
+Kreps I, Problem 10.4, p. 256. Lower semicontinuity supplies binding utility and
+strict-quasiconcavity uniqueness; upper semicontinuity supplies attainment, positive
+cost, unbounded cost and closed demand graphs. Local insatiability supplies the other
+half of joint value continuity. The hypotheses are separated statement by statement.
+The uniqueness argument adapts ClassicalDemand.ExpBasic.exercise_3_E_4_unique,
+attributed to MWG Chapter 3 at repository commit 1d3b13b.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+variable {k : ℕ}
+
+/-- Problem 10.4: lower semicontinuity alone supplies the contraction step. -/
+theorem lowerSemicontinuous_scale_down {u : (Fin k → ℝ) → ℝ}
+    (hu : LowerSemicontinuousOn u (nonnegOrthant k)) {x : Fin k → ℝ}
+    (hx : x ∈ nonnegOrthant k) {v : ℝ} (hv : v < u x) :
+    ∃ a : ℝ, 0 < a ∧ a < 1 ∧ v < u (a • x) := by
+  have hpath : Tendsto (fun a : ℝ => a • x) (𝓝[<] 1) (𝓝[nonnegOrthant k] x) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · have h : Tendsto (fun a : ℝ => a • x) (𝓝 1) (𝓝 ((1 : ℝ) • x)) :=
+        (continuous_id.smul continuous_const).tendsto 1
+      rw [one_smul] at h
+      exact h.mono_left nhdsWithin_le_nhds
+    · filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with a ha i
+      exact mul_nonneg ha.1.le (hx i)
+  have he : ∀ᶠ a : ℝ in 𝓝[<] 1, v < u (a • x) := hpath.eventually (hu x hx v hv)
+  have hI : ∀ᶠ a : ℝ in 𝓝[<] 1, a ∈ Set.Ioo 0 1 := Ioo_mem_nhdsLT zero_lt_one
+  obtain ⟨a, ha, hau⟩ := (hI.and he).exists
+  exact ⟨a, ha.1, ha.2, hau⟩
+
+/-- Problem 10.4, Proposition 10.2d: lower semicontinuity gives binding utility. -/
+theorem lowerSemicontinuous_binding {u : (Fin k → ℝ) → ℝ}
+    (hu : LowerSemicontinuousOn u (nonnegOrthant k)) {p x : Fin k → ℝ}
+    (hp : StrictlyPositive p) {v : ℝ} (hv : u 0 ≤ v) (hx : x ∈ HicksianDemand u p v) :
+    u x = v := by
+  apply le_antisymm ?_ hx.1.2
+  by_contra hn
+  have hxu : v < u x := lt_of_not_ge hn
+  have hne : x ≠ 0 := by intro h; rw [h] at hxu; exact (not_lt_of_ge hv) hxu
+  obtain ⟨a, ha0, ha1, hau⟩ := lowerSemicontinuous_scale_down hu hx.1.1 hxu
+  have hcost := hx.2 (a • x) ⟨fun i => mul_nonneg ha0.le (hx.1.1 i), hau.le⟩
+  rw [dotProduct_smul, smul_eq_mul] at hcost
+  nlinarith [exp_dotProduct_pos hp hx.1.1 hne]
+
+/-- Problem 10.4, Proposition 10.2c: lower semicontinuity suffices for uniqueness under
+strict quasiconcavity. This adapts the attributed ExpBasic.exercise_3_E_4_unique proof. -/
+theorem lowerSemicontinuous_strictlyQuasiconcave_unique {u : (Fin k → ℝ) → ℝ}
+    (hu : LowerSemicontinuousOn u (nonnegOrthant k))
+    (hq : StrictlyQuasiconcaveOn (nonnegOrthant k) u) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) (v : ℝ) : (HicksianDemand u p v).Subsingleton := by
+  intro x hx y hy
+  by_contra hne
+  have hxy : p ⬝ᵥ x = p ⬝ᵥ y := le_antisymm (hx.2 y hy.1) (hy.2 x hx.1)
+  let z : Fin k → ℝ := (1 / 2 : ℝ) • x + (1 - 1 / 2 : ℝ) • y
+  have hz : z ∈ nonnegOrthant k := convex_nonnegOrthant k hx.1.1 hy.1.1
+    (by norm_num) (by norm_num) (by norm_num)
+  have hzu : v < u z := hq.2 x hx.1.1 y hy.1.1 hne (1 / 2)
+    (by norm_num) (by norm_num) v hx.1.2 hy.1.2
+  have hpz : p ⬝ᵥ z = p ⬝ᵥ x := by
+    dsimp [z]
+    rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← hxy]
+    ring
+  have hz0 : z ≠ 0 := by
+    intro he
+    have hx0 : p ⬝ᵥ x = 0 := by rw [← hpz, he, dotProduct_zero]
+    have hxx : x = 0 := by
+      by_contra h
+      exact (exp_dotProduct_pos hp hx.1.1 h).ne' hx0
+    have hyy : y = 0 := by
+      by_contra h
+      exact (exp_dotProduct_pos hp hy.1.1 h).ne' (hxy ▸ hx0)
+    exact hne (hxx.trans hyy.symm)
+  obtain ⟨a, ha0, ha1, hau⟩ := lowerSemicontinuous_scale_down hu hz hzu
+  have hmin := hx.2 (a • z) ⟨fun i => mul_nonneg ha0.le (hz i), hau.le⟩
+  rw [dotProduct_smul, smul_eq_mul, hpz] at hmin
+  have hpos := exp_dotProduct_pos hp hz hz0
+  rw [hpz] at hpos
+  nlinarith
+
+/-- Problem 10.4, Proposition 10.4b: upper semicontinuity gives strictly positive cost
+above zero-bundle utility whenever the target is feasible. -/
+theorem upperSemicontinuous_expenditure_pos {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {v : ℝ} (hv : u 0 < v)
+    (hne : (empConstraintSet u v).Nonempty) : 0 < expenditure u p v := by
+  obtain ⟨x, hx⟩ := upperSemicontinuous_expenditure_attained hu hp hne
+  rw [expenditure_eq_of_mem hx]
+  apply exp_dotProduct_pos hp hx.1.1
+  intro he
+  subst x
+  exact (not_le_of_gt hv) hx.1.2
+
+/-- Problem 10.4, Proposition 10.4c: lower semicontinuity gives strict target increase
+as soon as the higher target has a minimizing bundle; no local insatiability is needed. -/
+theorem lowerSemicontinuous_expenditure_strict {u : (Fin k → ℝ) → ℝ}
+    (hu : LowerSemicontinuousOn u (nonnegOrthant k)) {p : Fin k → ℝ}
+    (hp : StrictlyPositive p) {v w : ℝ} (hv : u 0 ≤ v) (hvw : v < w)
+    (hne : (HicksianDemand u p w).Nonempty) : expenditure u p v < expenditure u p w := by
+  obtain ⟨x, hx⟩ := hne
+  have hxu : v < u x := hvw.trans_le hx.1.2
+  have hx0 : x ≠ 0 := by intro he; rw [he] at hxu; exact (not_lt_of_ge hv) hxu
+  obtain ⟨a, ha0, ha1, hau⟩ := lowerSemicontinuous_scale_down hu hx.1.1 hxu
+  have hle := supportFn_le (exp_bddBelow (u := u) hp v)
+    (show a • x ∈ empConstraintSet u v from ⟨fun i => mul_nonneg ha0.le (hx.1.1 i), hau.le⟩)
+  change expenditure u p v ≤ p ⬝ᵥ (a • x) at hle
+  rw [dotProduct_smul, smul_eq_mul] at hle
+  rw [expenditure_eq_of_mem hx]
+  exact hle.trans_lt (by nlinarith [exp_dotProduct_pos hp hx.1.1 hx0])
+
+/-- Problem 10.4, Proposition 10.4e: upper semicontinuity and global insatiability
+already force expenditure to become unbounded. -/
+theorem upperSemicontinuous_expenditure_unbounded {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k)) (hg : GloballyInsatiable u)
+    {p : Fin k → ℝ} (hp : StrictlyPositive p) (K : ℝ) :
+    ∃ v, AdmissibleTarget u v ∧ K < expenditure u p v := by
+  obtain ⟨x, hx⟩ := upperSemicontinuous_consumer_attained hu hp (le_max_right K 0)
+  obtain ⟨y, hy, hxy⟩ := hg x hx.1.1
+  obtain ⟨z, hz, hyz⟩ := hg y hy
+  have hv : AdmissibleTarget u (u y) :=
+    ⟨(hx.2 0 (zero_mem_budgetSet p (le_max_right K 0))).trans hxy.le, z, hz, hyz⟩
+  refine ⟨u y, hv, ?_⟩
+  obtain ⟨w, hw⟩ := upperSemicontinuous_expenditure_attained hu hp ⟨y, hy, le_rfl⟩
+  rw [expenditure_eq_of_mem hw]
+  by_contra hn
+  have hb : w ∈ budgetSet p (max K 0) :=
+    ⟨hw.1.1, (le_of_not_gt hn).trans (le_max_left K 0)⟩
+  exact (not_le_of_gt hxy) (hw.1.2.trans (hx.2 w hb))
+
+/-- Upper semicontinuous utility and continuous expenditure suffice for the complete
+closed-graph conclusion, on any continuously parameterized family. -/
+theorem upperSemicontinuous_hicksian_sequential {P : Type*} [TopologicalSpace P]
+    {u : (Fin k → ℝ) → ℝ} (hu : UpperSemicontinuousOn u (nonnegOrthant k))
+    (p : P → Fin k → ℝ) (v : P → ℝ) (hp : Continuous p) (hv : Continuous v)
+    (hpos : ∀ q, StrictlyPositive (p q))
+    (he : Continuous (fun q => expenditure u (p q) (v q))) :
+    ConsumerDemand.SequentialUpper (fun q => HicksianDemand u (p q) (v q)) := by
+  intro q x q₀ x₀ hq hx hmem
+  have hfeas : x₀ ∈ empConstraintSet u (v q₀) :=
+    (upperSemicontinuous_constraint_graph hu).mem_of_tendsto
+      (hx.prodMk_nhds (hv.continuousAt.tendsto.comp hq))
+      (Eventually.of_forall fun n => (hmem n).1)
+  have hc : Continuous (fun z : P × (Fin k → ℝ) => p z.1 ⬝ᵥ z.2) := by
+    unfold dotProduct
+    fun_prop
+  have hval : p q₀ ⬝ᵥ x₀ = expenditure u (p q₀) (v q₀) :=
+    tendsto_nhds_unique (hc.continuousAt.tendsto.comp (hq.prodMk_nhds hx))
+      ((he.continuousAt.tendsto.comp hq).congr fun n => expenditure_eq_of_mem (hmem n))
+  refine ⟨hfeas, fun y hy => ?_⟩
+  rw [hval]
+  exact supportFn_le (exp_bddBelow (hpos q₀) _) hy
+
+/-- Problem 10.4, Proposition 10.3a: upper semicontinuity suffices for fixed-target
+attainment, the upper correspondence condition and local compact boundedness. -/
+theorem upperSemicontinuous_fixed_target_demand {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k)) {v : ℝ} (hv : AdmissibleTarget u v) :
+    (∀ p : posPrices k, (HicksianDemand u p.val v).Nonempty) ∧
+      ConsumerDemand.SequentialUpper (fun p : posPrices k => HicksianDemand u p.val v) ∧
+      ConsumerDemand.LocalCompactBound (fun p : posPrices k => HicksianDemand u p.val v) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro p
+    obtain ⟨x, hx, hvx⟩ := hv.2
+    exact upperSemicontinuous_expenditure_attained hu p.property ⟨x, hx, hvx.le⟩
+  · exact upperSemicontinuous_hicksian_sequential hu Subtype.val (fun _ => v)
+      continuous_subtype_val continuous_const (fun p => p.property)
+      (continuousOn_iff_continuous_domRestrict.mp (proposition_10_3a_value u v))
+  · let f : posPrices k → ExpenditureDomain u := fun p => ⟨(p.val, v), p.property, hv⟩
+    have hf : Continuous f := by fun_prop
+    intro p
+    obtain ⟨K, hK, hb⟩ := hicksian_localCompactBound u (f p)
+    exact ⟨K, hK, hf.continuousAt.tendsto.eventually hb⟩
+
+/-- Problem 10.4, Proposition 10.3b: upper semicontinuity plus local insatiability gives
+the joint correspondence conclusions as well as joint value continuity. -/
+theorem upperSemicontinuous_joint_demand {u : (Fin k → ℝ) → ℝ}
+    (hu : UpperSemicontinuousOn u (nonnegOrthant k))
+    (hl : LocallyNonsatiated (nonnegOrthant k) (utilityPref u)) :
+    (∀ q, (HicksianCorrespondence u q).Nonempty) ∧
+      ConsumerDemand.SequentialUpper (HicksianCorrespondence u) ∧
+      ConsumerDemand.LocalCompactBound (HicksianCorrespondence u) := by
+  let F : ExpenditureDomain u → FeasibleExpenditureDomain u := fun q => ⟨q.val, q.property.1, by
+    obtain ⟨x, hx, hvx⟩ := q.property.2.2
+    exact ⟨x, hx, hvx.le⟩⟩
+  have hF : Continuous F := continuous_subtype_val.subtype_mk _
+  have he := (upperSemicontinuous_locallyNonsatiated_expenditure_continuous hu hl).comp hF
+  refine ⟨?_, ?_, hicksian_localCompactBound u⟩
+  · intro q
+    exact upperSemicontinuous_expenditure_attained hu q.property.1 (F q).property.2
+  · exact upperSemicontinuous_hicksian_sequential hu (fun q : ExpenditureDomain u => q.val.1)
+      (fun q => q.val.2) (by fun_prop) (by fun_prop) (fun q => q.property.1) he
+
+end Kreps.ExpenditureMinimization
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Failures when regularity hypotheses are removed
+
+Kreps I, Problem 10.4, p. 256. A lower semicontinuous normalized unbounded utility
+has zero unattained expenditure for a positive target. A continuous normalized
+unbounded utility with a flat initial region has discontinuous expenditure at zero.
+Together with DiscontinuousUtility, these examples distinguish the roles of upper
+semicontinuity, lower semicontinuity and local insatiability.
+-/
+
+namespace Kreps.ExpenditureMinimization
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- A lower semicontinuous normalized utility with a downward exceptional value at zero. -/
+noncomputable def LowerJumpUtility (x : Fin 1 → ℝ) : ℝ := x 0 + if 0 < x 0 then 1 else 0
+
+/-- The lower-jump example is lower semicontinuous on the whole consumption domain. -/
+theorem lowerJump_lowerSemicontinuous :
+    LowerSemicontinuousOn LowerJumpUtility (nonnegOrthant 1) := by
+  apply (lowerSemicontinuousOn_iff_isClosed_epigraph (exp_isClosed_nonnegOrthant 1)).mpr
+  have heq : {z : (Fin 1 → ℝ) × ℝ | z.1 ∈ nonnegOrthant 1 ∧ LowerJumpUtility z.1 ≤ z.2} =
+      {z | z.1 0 = 0 ∧ 0 ≤ z.2} ∪ {z | 0 ≤ z.1 0 ∧ z.1 0 + 1 ≤ z.2} := by
+    ext z
+    simp only [Set.mem_ofPred_eq, Set.mem_union, nonnegOrthant, Fin.forall_fin_one,
+      LowerJumpUtility]
+    split_ifs with h
+    · constructor
+      · intro hz
+        exact Or.inr hz
+      · intro hz
+        rcases hz with hz | hz
+        · exact False.elim (by linarith [hz.1])
+        · exact hz
+    · constructor
+      · intro hz
+        exact Or.inl ⟨by linarith [hz.1], by linarith [hz.2]⟩
+      · intro hz
+        rcases hz with hz | hz
+        · constructor <;> linarith [hz.1, hz.2]
+        · constructor <;> linarith [hz.1, hz.2]
+  rw [heq]
+  have hc : Continuous (fun z : (Fin 1 → ℝ) × ℝ => z.1 0) := by fun_prop
+  exact ((isClosed_eq hc continuous_const).inter
+    (isClosed_le continuous_const continuous_snd)).union
+    ((isClosed_le continuous_const hc).inter (isClosed_le (hc.add_const 1) continuous_snd))
+
+/-- The lower-jump utility is normalized and unbounded. -/
+theorem lowerJump_normalized_unbounded : LowerJumpUtility 0 = 0 ∧
+    ∀ v : ℝ, ∃ x ∈ nonnegOrthant 1, v < LowerJumpUtility x := by
+  refine ⟨by norm_num [LowerJumpUtility], fun v => ?_⟩
+  let t := max v 0 + 1
+  have ht : 0 < t := by dsimp [t]; linarith [le_max_right v 0]
+  refine ⟨fun _ => t, fun _ => ht.le, ?_⟩
+  simp only [LowerJumpUtility, ite_eq_left ht]
+  dsimp [t]
+  linarith [le_max_left v 0]
+
+/-- Target one-half has zero expenditure, despite being strictly above zero-bundle utility. -/
+theorem lowerJump_expenditure_zero : expenditure LowerJumpUtility (fun _ => 1) (1 / 2) = 0 := by
+  have hp : StrictlyPositive (fun _ : Fin 1 => (1 : ℝ)) := fun _ => one_pos
+  apply le_antisymm ?_ (expenditure_nonneg _ hp _)
+  by_contra hn
+  let e := expenditure LowerJumpUtility (fun _ => 1) (1 / 2)
+  have he : 0 < e := lt_of_not_ge hn
+  have hx : (fun _ : Fin 1 => e / 2) ∈ empConstraintSet LowerJumpUtility (1 / 2) := by
+    refine ⟨fun _ => (half_pos he).le, ?_⟩
+    simp only [LowerJumpUtility, ite_eq_left (half_pos he)]
+    linarith
+  have h := supportFn_le (exp_bddBelow (u := LowerJumpUtility) hp (1 / 2)) hx
+  change e ≤ (fun _ => (1 : ℝ)) ⬝ᵥ (fun _ : Fin 1 => e / 2) at h
+  simp only [dotProduct, Fin.sum_univ_one, one_mul] at h
+  linarith
+
+/-- **Problem 10.4:** lower semicontinuity alone does not give expenditure attainment. -/
+theorem lowerJump_no_minimizer : HicksianDemand LowerJumpUtility (fun _ => 1) (1 / 2) = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  have he := expenditure_eq_of_mem hx
+  rw [lowerJump_expenditure_zero] at he
+  have hx0 : x 0 = 0 := by simpa [dotProduct] using he.symm
+  have hu := hx.1.2
+  norm_num [LowerJumpUtility, hx0] at hu
+
+/-- A continuous utility with an initial flat region, used to isolate local insatiability. -/
+noncomputable def FlatUtility (x : Fin 1 → ℝ) : ℝ := max (x 0 - 1) 0
+
+/-- The flat-region example is continuous, normalized and globally unbounded. -/
+theorem flatUtility_regular : Continuous FlatUtility ∧ FlatUtility 0 = 0 ∧
+    ∀ v : ℝ, ∃ x ∈ nonnegOrthant 1, v < FlatUtility x := by
+  refine ⟨by unfold FlatUtility; fun_prop, by norm_num [FlatUtility], fun v => ?_⟩
+  let t := max v 0 + 2
+  refine ⟨fun _ => t, fun _ => by dsimp [t]; linarith [le_max_right v 0], ?_⟩
+  apply lt_of_lt_of_le ?_ (le_max_left _ _)
+  dsimp [t]
+  linarith [le_max_left v 0]
+
+/-- The initial flat region violates local insatiability. -/
+theorem flatUtility_not_locallyNonsatiated :
+    ¬LocallyNonsatiated (nonnegOrthant 1) (utilityPref FlatUtility) := by
+  intro h
+  obtain ⟨y, hy, hd, hu⟩ := h 0 (fun _ => le_rfl) (1 / 2) (by norm_num)
+  have hy0 := hy 0
+  have hsmall : y 0 ≤ 1 / 2 := by
+    simpa [euclidDist, Real.sqrt_sq_eq_abs, abs_of_nonneg hy0] using hd
+  have hpos : 0 < FlatUtility y := by
+    have hlt : FlatUtility 0 < FlatUtility y := lt_of_not_ge hu.2
+    simpa only [flatUtility_regular.2.1] using hlt
+  unfold FlatUtility at hpos
+  rw [max_eq_right (by linarith)] at hpos
+  exact lt_irrefl _ hpos
+
+/-- Every strictly positive target costs one plus that target in the flat-region example. -/
+theorem flatUtility_expenditure {v : ℝ} (hv : 0 < v) :
+    expenditure FlatUtility (fun _ => 1) v = 1 + v := by
+  have hx : (fun _ : Fin 1 => 1 + v) ∈ HicksianDemand FlatUtility (fun _ => 1) v := by
+    refine ⟨⟨fun _ => by linarith, ?_⟩, fun y hy => ?_⟩
+    · simp [FlatUtility, hv.le]
+    · have h := hy.2
+      change v ≤ max (y 0 - 1) 0 at h
+      rcases le_max_iff.mp h with h | h
+      · simp only [dotProduct, Fin.sum_univ_one, one_mul]
+        linarith
+      · exact False.elim ((not_le_of_gt hv) h)
+  simpa [dotProduct] using expenditure_eq_of_mem hx
+
+/-- **Problem 10.4:** continuity of utility alone does not imply joint expenditure
+continuity at the lower target endpoint when local insatiability is absent. -/
+theorem flatUtility_expenditure_not_continuous :
+    ¬ContinuousWithinAt (fun v => expenditure FlatUtility (fun _ => 1) v) (Set.Ici 0) 0 := by
+  intro h
+  have he0 : expenditure FlatUtility (fun _ => 1) 0 = 0 := by
+    simpa only [flatUtility_regular.2.1] using
+      proposition_10_4b_zero FlatUtility (p := fun _ => 1) (fun _ => one_pos)
+  have ht : Tendsto (fun v : ℝ => v) (𝓝[>] 0) (𝓝[Set.Ici 0] 0) :=
+    tendsto_id.mono_left (nhdsWithin_mono _ Set.Ioi_subset_Ici_self)
+  have hv := h.tendsto.comp ht
+  rw [he0] at hv
+  have he := hv.eventually (eventually_lt_nhds (show (0 : ℝ) < 1 / 2 by norm_num))
+  have hI : ∀ᶠ v : ℝ in 𝓝[>] 0, 0 < v := self_mem_nhdsWithin
+  obtain ⟨v, hv, hcost⟩ := (hI.and he).exists
+  change expenditure FlatUtility (fun _ => 1) v < 1 / 2 at hcost
+  rw [flatUtility_expenditure hv] at hcost
+  linarith
+
+end Kreps.ExpenditureMinimization
+
 set_option linter.style.longLine false
 #print axioms Kreps.ExpenditureMinimization.ConsumerDemand.Complete
 #print axioms Kreps.ExpenditureMinimization.ConsumerDemand.TransitivePref
@@ -12917,3 +14401,99 @@ set_option linter.style.longLine false
 #print axioms Kreps.ExpenditureMinimization.jumpUtility_failures
 #print axioms Kreps.ExpenditureMinimization.jumpUtility_zero
 #print axioms Kreps.ExpenditureMinimization.jumpUtility_not_continuous
+#print axioms Kreps.ExpenditureMinimization.TwoGoodJump
+#print axioms Kreps.ExpenditureMinimization.twoGoodJump_upperSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.twoGoodJump_locallyNonsatiated
+#print axioms Kreps.ExpenditureMinimization.twoGoodJump_minimizer
+#print axioms Kreps.ExpenditureMinimization.twoGoodJump_not_consumer
+#print axioms Kreps.ExpenditureMinimization.problem_10_6_upper_demand_failure
+#print axioms Kreps.ExpenditureMinimization.problem_10_6_continuous_consumer_failure
+#print axioms Kreps.ExpenditureMinimization.problem_10_6_upper_consumer_subset
+#print axioms Kreps.ExpenditureMinimization.problem_10_6_upper_expenditure_subset
+#print axioms Kreps.ExpenditureMinimization.ModifiedExpenditure
+#print axioms Kreps.ExpenditureMinimization.reference_target_admissible
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_attained
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_price_shape
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_continuous
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_order
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_ordinal_invariance
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_le_cost
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_eq_cost_iff
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_contour_recovery
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_zero
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_reference_monotone
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_reference_quasiconcave
+#print axioms Kreps.ExpenditureMinimization.modifiedExpenditure_shephard
+#print axioms Kreps.ExpenditureMinimization.QuadraticInput
+#print axioms Kreps.ExpenditureMinimization.quadraticInput_minimizes
+#print axioms Kreps.ExpenditureMinimization.quadraticInput_bounds
+#print axioms Kreps.ExpenditureMinimization.quadraticInput_lt_intercept
+#print axioms Kreps.ExpenditureMinimization.QuadraticContourUtility
+#print axioms Kreps.ExpenditureMinimization.QuadraticBundle
+#print axioms Kreps.ExpenditureMinimization.quadraticBundle_minimizes
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_formula
+#print axioms Kreps.ExpenditureMinimization.FigureIntercept
+#print axioms Kreps.ExpenditureMinimization.FigureCurvature
+#print axioms Kreps.ExpenditureMinimization.figure_parameter_sum
+#print axioms Kreps.ExpenditureMinimization.figure_parameters_monotone
+#print axioms Kreps.ExpenditureMinimization.figure_intercept_nonneg
+#print axioms Kreps.ExpenditureMinimization.figure_intercept_pos
+#print axioms Kreps.ExpenditureMinimization.figure_curvature_ge_one
+#print axioms Kreps.ExpenditureMinimization.figure_intercept_high
+#print axioms Kreps.ExpenditureMinimization.FigureExpenditure
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_le_graph
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_monotone
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_strict_intercept
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_strict_curvature
+#print axioms Kreps.ExpenditureMinimization.figure_expenditure_strictMono
+#print axioms Kreps.ExpenditureMinimization.figure_expenditure_continuous
+#print axioms Kreps.ExpenditureMinimization.figure_expenditure_zero
+#print axioms Kreps.ExpenditureMinimization.quadratic_expenditure_lower_bound
+#print axioms Kreps.ExpenditureMinimization.figure_expenditure_unbounded
+#print axioms Kreps.ExpenditureMinimization.figure_candidateSystem
+#print axioms Kreps.ExpenditureMinimization.quadratic_recovered_contour
+#print axioms Kreps.ExpenditureMinimization.FigureUtility
+#print axioms Kreps.ExpenditureMinimization.figure_utility_contour
+#print axioms Kreps.ExpenditureMinimization.figure_axis_contour
+#print axioms Kreps.ExpenditureMinimization.figure_utility_meeting_point
+#print axioms Kreps.ExpenditureMinimization.figure_utility_axis_left
+#print axioms Kreps.ExpenditureMinimization.figure_not_jackson
+#print axioms Kreps.ExpenditureMinimization.figure_utility_not_continuous
+#print axioms Kreps.ExpenditureMinimization.figure_utility_properties
+#print axioms Kreps.ExpenditureMinimization.figure_utility_strict_increase
+#print axioms Kreps.ExpenditureMinimization.figure_not_continuousAt_meeting
+#print axioms Kreps.ExpenditureMinimization.figure_horizontal_tangent
+#print axioms Kreps.ExpenditureMinimization.figure_hicksian_minimizer
+#print axioms Kreps.ExpenditureMinimization.figure_minimizer_avoids_meeting
+#print axioms Kreps.ExpenditureMinimization.FigureUtilityWithValue
+#print axioms Kreps.ExpenditureMinimization.figure_override_expenditure
+#print axioms Kreps.ExpenditureMinimization.figure_override_reconstruction
+#print axioms Kreps.ExpenditureMinimization.figure_utility_axis_right
+#print axioms Kreps.ExpenditureMinimization.figure_axis_strict
+#print axioms Kreps.ExpenditureMinimization.figure_slack_improvement
+#print axioms Kreps.ExpenditureMinimization.figure_constraint_binding
+#print axioms Kreps.ExpenditureMinimization.figure_utility_strictlyMonotone
+#print axioms Kreps.ExpenditureMinimization.figure_parameters_low
+#print axioms Kreps.ExpenditureMinimization.figure_parameters_middle
+#print axioms Kreps.ExpenditureMinimization.figure_parameters_high
+#print axioms Kreps.ExpenditureMinimization.figure_cost_below_meeting
+#print axioms Kreps.ExpenditureMinimization.figure_meeting_not_minimizer
+#print axioms Kreps.ExpenditureMinimization.lowerSemicontinuous_scale_down
+#print axioms Kreps.ExpenditureMinimization.lowerSemicontinuous_binding
+#print axioms Kreps.ExpenditureMinimization.lowerSemicontinuous_strictlyQuasiconcave_unique
+#print axioms Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_pos
+#print axioms Kreps.ExpenditureMinimization.lowerSemicontinuous_expenditure_strict
+#print axioms Kreps.ExpenditureMinimization.upperSemicontinuous_expenditure_unbounded
+#print axioms Kreps.ExpenditureMinimization.upperSemicontinuous_hicksian_sequential
+#print axioms Kreps.ExpenditureMinimization.upperSemicontinuous_fixed_target_demand
+#print axioms Kreps.ExpenditureMinimization.upperSemicontinuous_joint_demand
+#print axioms Kreps.ExpenditureMinimization.LowerJumpUtility
+#print axioms Kreps.ExpenditureMinimization.lowerJump_lowerSemicontinuous
+#print axioms Kreps.ExpenditureMinimization.lowerJump_normalized_unbounded
+#print axioms Kreps.ExpenditureMinimization.lowerJump_expenditure_zero
+#print axioms Kreps.ExpenditureMinimization.lowerJump_no_minimizer
+#print axioms Kreps.ExpenditureMinimization.FlatUtility
+#print axioms Kreps.ExpenditureMinimization.flatUtility_regular
+#print axioms Kreps.ExpenditureMinimization.flatUtility_not_locallyNonsatiated
+#print axioms Kreps.ExpenditureMinimization.flatUtility_expenditure
+#print axioms Kreps.ExpenditureMinimization.flatUtility_expenditure_not_continuous

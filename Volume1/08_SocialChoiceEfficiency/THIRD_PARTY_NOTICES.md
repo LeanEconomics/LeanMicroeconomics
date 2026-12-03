@@ -42,3 +42,8 @@ copies the concave tangent proof from Chapter 6's `ImperfectInsurance.lean` with
 names. `InsufficientConcavity.lean` adapts its balanced-marginal utility construction,
 adding a linear term to keep marginal utility bounded away from zero. These selected
 adaptations introduce no new whole-file copy mappings.
+
+The final voting, Figure 8.1, pillow, welfare-geometry, normalization, discontinuous-selector
+and logarithmic-division modules are chapter-specific proofs. `KrepsBorda.lean` uses the
+attributed Borda infrastructure to prove the exact Kreps score conversion, footnote example
+and additional aggregation properties. No additional whole-file copies were introduced.

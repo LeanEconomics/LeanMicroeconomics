@@ -9721,8 +9721,9 @@ Authors: KrepsFoundations contributors
 /-!
 # Production possibilities and profit maximization
 
-Kreps, Chapter 9, pp. 198–204. The returns definitions use the book's strictly positive
-scale factors. Profit and supply are the attributed local definitions in `Profit`.
+Kreps, Chapter 9, pp. 198–204. The book permits zero-scale contractions and constant
+returns. Strictly positive scaling is separately named as an auxiliary convention.
+Profit and supply are the attributed local definitions in `Profit`.
 -/
 
 namespace Kreps.CompetitiveFirms
@@ -9735,13 +9736,28 @@ variable {k : ℕ}
 def IncreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 1 < a → a • z ∈ Z
 
-/-- Kreps p. 198: every strictly positive contraction of a feasible plan is feasible. -/
-def DecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+/-- Auxiliary convention: every strictly positive contraction of a feasible plan is feasible. -/
+def PositiveDecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a < 1 → a • z ∈ Z
 
-/-- Kreps p. 198: scaling by any strictly positive number preserves feasibility. -/
+/-- Auxiliary convention: scaling by any strictly positive number preserves feasibility. -/
 def PositiveConstantReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a • z ∈ Z
+
+/-- Kreps p. 198: every contraction, including scale zero, of a feasible plan is feasible. -/
+def DecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 0 ≤ a → a < 1 → a • z ∈ Z
+
+/-- The book's contraction convention agrees with the weak-endpoint MWG convention. -/
+theorem decreasingReturns_iff (Z : Set (Fin k → ℝ)) :
+    DecreasingReturns Z ↔ NonincreasingReturns Z := by
+  constructor
+  · intro h z hz a ha ha1
+    rcases ha1.eq_or_lt with he | he
+    · simpa only [he, one_smul] using hz
+    · exact h z hz a ha he
+  · intro h z hz a ha ha1
+    exact h z hz a ha ha1.le
 
 /-- The strict enlargement convention agrees with the weak enlargement convention. -/
 theorem increasingReturns_iff (Z : Set (Fin k → ℝ)) :
@@ -9756,7 +9772,7 @@ theorem increasingReturns_iff (Z : Set (Fin k → ℝ)) :
 
 /-- Constant returns combine the two scale properties, including the scale-one case. -/
 theorem positiveConstantReturns_iff (Z : Set (Fin k → ℝ)) :
-    PositiveConstantReturns Z ↔ IncreasingReturns Z ∧ DecreasingReturns Z := by
+    PositiveConstantReturns Z ↔ IncreasingReturns Z ∧ PositiveDecreasingReturns Z := by
   constructor
   · intro h
     exact ⟨fun z hz a ha => h z hz a (lt_trans zero_lt_one ha),
@@ -9766,6 +9782,25 @@ theorem positiveConstantReturns_iff (Z : Set (Fin k → ℝ)) :
     · exact hd z hz a ha h
     · simpa [h] using hz
     · exact hi z hz a h
+
+/-- The book's zero-scale constant returns are equivalent to increasing and decreasing returns. -/
+theorem constantReturns_iff_book (Z : Set (Fin k → ℝ)) :
+    ConstantReturns Z ↔ IncreasingReturns Z ∧ DecreasingReturns Z := by
+  rw [constantReturns_iff, increasingReturns_iff, decreasingReturns_iff]
+  exact and_comm
+
+/-- Zero-scale feasibility distinguishes constant returns from the positive-scale auxiliary. -/
+theorem constantReturns_iff_positive_and_zero {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ConstantReturns Z ↔ PositiveConstantReturns Z ∧ (0 : Fin k → ℝ) ∈ Z := by
+  constructor
+  · intro h
+    obtain ⟨z, hz⟩ := hne
+    exact ⟨fun z hz a ha => h z hz a ha.le, by simpa using h z hz 0 le_rfl⟩
+  · rintro ⟨h, hzero⟩ z hz a ha
+    rcases ha.eq_or_lt with he | he
+    · simp only [← he, zero_smul]
+      exact hzero
+    · exact h z hz a he
 
 /-- Proposition 9.1: strictly positive profit under increasing returns is infinite. -/
 theorem proposition_9_1 {Z : Set (Fin k → ℝ)} (hZ : IncreasingReturns Z)
@@ -13611,6 +13646,659 @@ theorem proposition_9_20_c {π : (Fin k → ℝ) → ℝ} (hc : ConvexOn ℝ Set
 
 end Kreps.CompetitiveFirms
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Geometry of input requirements
+
+Kreps, Proposition 9.23, p. 224. Output and input coordinates are represented as
+an ordered pair. Negating the input coordinate gives the book's signed netput vector;
+unused coordinates are omitted. Requirements are defined on the entire output space,
+with empty fibers at infeasible outputs, as permitted on p. 224. This ambient-domain
+convention is necessary for the closed-graph equivalence in part e.
+-/
+
+namespace Kreps.CompetitiveFirms
+
+open ClassicalDemand ConsumerChoice Consumer Filter Topology
+
+variable {m n : ℕ}
+
+/-- The nonnegative output-input graph, before signing inputs as negative netputs. -/
+def InputGraph (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    Set ((Fin m → ℝ) × (Fin n → ℝ)) := {yx | yx.2 ∈ V yx.1}
+
+/-- The same production possibilities with inputs signed as negative netputs. -/
+def SignedInputGraph (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    Set ((Fin m → ℝ) × (Fin n → ℝ)) := {yz | -yz.2 ∈ V yz.1}
+
+/-- The feasible output set is the domain of the input-requirement correspondence. -/
+def FeasibleOutputs (V : (Fin m → ℝ) → Set (Fin n → ℝ)) : Set (Fin m → ℝ) :=
+  {y | (V y).Nonempty}
+
+/-- The book's nonnegative output domain, including empty fibers outside it. -/
+def NonnegativeOutputs (V : (Fin m → ℝ) → Set (Fin n → ℝ)) : Prop :=
+  ∀ y, (V y).Nonempty → 0 ≤ y
+
+/-- Restricted disposal means that feasible outputs may decrease and required inputs increase. -/
+def InputDisposal (V : (Fin m → ℝ) → Set (Fin n → ℝ)) : Prop :=
+  ∀ y x, x ∈ V y → ∀ y' x', 0 ≤ y' → y' ≤ y → x ≤ x' → x' ∈ V y'
+
+/-- Proposition 9.23a: no nonzero nonnegative signed netput is feasible exactly when
+no positive output vector can be produced using zero inputs. -/
+theorem proposition_9_23_a {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) :
+    (∀ z ∈ SignedInputGraph V, 0 ≤ z → z = 0) ↔
+      ∀ y : Fin m → ℝ, 0 ≤ y → y ≠ 0 → (0 : Fin n → ℝ) ∉ V y := by
+  constructor
+  · intro h y hy hne hzero
+    have hz : (y, (0 : Fin n → ℝ)) ∈ SignedInputGraph V := by
+      simpa only [SignedInputGraph, Set.mem_ofPred_eq, neg_zero] using hzero
+    have heq := congrArg Prod.fst (h _ hz ⟨hy, le_rfl⟩)
+    exact hne heq
+  · intro h z hz hz0
+    have hin : 0 ≤ -z.2 := hV z.1 hz
+    have hz2 : z.2 = 0 := le_antisymm (neg_nonneg.mp hin) hz0.2
+    have hz1 : z.1 = 0 := by
+      by_contra hn
+      exact h z.1 hz0.1 hn (by simpa only [SignedInputGraph, Set.mem_ofPred_eq, hz2,
+        neg_zero] using hz)
+    exact Prod.ext hz1 hz2
+
+/-- Proposition 9.23b: the zero netput is feasible exactly when shutdown uses zero inputs. -/
+theorem proposition_9_23_b (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    (0 : (Fin m → ℝ) × (Fin n → ℝ)) ∈ SignedInputGraph V ↔
+      0 ∈ FeasibleOutputs V ∧ (0 : Fin n → ℝ) ∈ V 0 := by
+  change -(0 : Fin n → ℝ) ∈ V 0 ↔ _
+  rw [neg_zero]
+  exact ⟨fun h => ⟨⟨0, h⟩, h⟩, And.right⟩
+
+/-- Proposition 9.23c: disposal is equivalent to downward feasible outputs,
+comprehensive input fibers, and nesting on the feasible output domain. -/
+theorem proposition_9_23_c {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hY : NonnegativeOutputs V) : InputDisposal V ↔
+      (∀ y ∈ FeasibleOutputs V, ∀ y', 0 ≤ y' → y' ≤ y → y' ∈ FeasibleOutputs V) ∧
+      (∀ y, ∀ x ∈ V y, ∀ x', x ≤ x' → x' ∈ V y) ∧
+      (∀ y ∈ FeasibleOutputs V, ∀ y' ∈ FeasibleOutputs V, y' ≤ y → V y ⊆ V y') := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_⟩
+    · rintro y ⟨x, hx⟩ y' hy' hyy
+      exact ⟨x, h y x hx y' x hy' hyy le_rfl⟩
+    · intro y x hx x' hxx
+      exact h y x hx y x' (hY y ⟨x, hx⟩) le_rfl hxx
+    · intro y _ y' hy' hyy x hx
+      exact h y x hx y' x (hY y' hy') hyy le_rfl
+  · rintro ⟨hdown, hup, hnest⟩ y x hx y' x' hy' hyy hxx
+    have hy : y ∈ FeasibleOutputs V := ⟨x, hx⟩
+    exact hup y' x (hnest y hy y' (hdown y hy y' hy' hyy) hyy hx) x' hxx
+
+/-- Proposition 9.23d: convexity of the joint graph includes the way fibers fit together. -/
+theorem proposition_9_23_d (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    Convex ℝ (InputGraph V) ↔ Convex ℝ (FeasibleOutputs V) ∧
+      ∀ y y' x x', x ∈ V y → x' ∈ V y' → ∀ a b : ℝ,
+        0 ≤ a → 0 ≤ b → a + b = 1 → a • x + b • x' ∈ V (a • y + b • y') := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_⟩
+    · rintro y ⟨x, hx⟩ y' ⟨x', hx'⟩ a b ha hb hab
+      exact ⟨a • x + b • x', h (x := (y, x)) (y := (y', x')) hx hx' ha hb hab⟩
+    · intro y y' x x' hx hx' a b ha hb hab
+      exact h (x := (y, x)) (y := (y', x')) hx hx' ha hb hab
+  · rintro ⟨_, h⟩ z hz w hw a b ha hb hab
+    exact h z.1 w.1 z.2 w.2 hz hw a b ha hb hab
+
+/-- A convex production graph has convex input-requirement fibers. -/
+theorem proposition_9_23_d_fibers {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hc : Convex ℝ (InputGraph V)) (y : Fin m → ℝ) : Convex ℝ (V y) := by
+  intro x hx x' hx' a b ha hb hab
+  have h := (proposition_9_23_d V).mp hc |>.2 y y x x' hx hx' a b ha hb hab
+  simpa only [← add_smul, hab, one_smul] using h
+
+/-- Signing the input coordinates preserves convexity. -/
+theorem inputGraph_convex_iff_signed (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    Convex ℝ (InputGraph V) ↔ Convex ℝ (SignedInputGraph V) := by
+  constructor
+  · intro h z hz w hw a b ha hb hab
+    have hh := h (x := (z.1, -z.2)) (y := (w.1, -w.2)) hz hw ha hb hab
+    simpa only [InputGraph, SignedInputGraph, Set.mem_ofPred_eq, Prod.fst_add,
+      Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_neg, neg_add_rev, add_comm] using hh
+  · intro h z hz w hw a b ha hb hab
+    have hz' : (z.1, -z.2) ∈ SignedInputGraph V := by simpa [SignedInputGraph, InputGraph] using hz
+    have hw' : (w.1, -w.2) ∈ SignedInputGraph V := by simpa [SignedInputGraph, InputGraph] using hw
+    have hh := h hz' hw' ha hb hab
+    simpa only [InputGraph, SignedInputGraph, Set.mem_ofPred_eq, Prod.fst_add,
+      Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_neg, neg_add_rev, neg_neg,
+      add_comm] using hh
+
+/-- Proposition 9.23e: the sequential upper condition is exactly ambient graph closedness. -/
+theorem proposition_9_23_e (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    SequentialUpper V ↔ IsClosed (InputGraph V) := by
+  constructor
+  · intro h
+    apply isSeqClosed_iff_isClosed.mp
+    intro z z₀ hz ht
+    exact h (fun j => (z j).1) (fun j => (z j).2) z₀.1 z₀.2
+      (continuous_fst.continuousAt.tendsto.comp ht)
+      (continuous_snd.continuousAt.tendsto.comp ht) hz
+  · intro h y x y₀ x₀ hy hx hm
+    exact h.mem_of_tendsto (hy.prodMk_nhds hx) (Eventually.of_forall hm)
+
+/-- Signing the input coordinates preserves closedness. -/
+theorem inputGraph_closed_iff_signed (V : (Fin m → ℝ) → Set (Fin n → ℝ)) :
+    IsClosed (InputGraph V) ↔ IsClosed (SignedInputGraph V) := by
+  have hc : Continuous (fun z : (Fin m → ℝ) × (Fin n → ℝ) => (z.1, -z.2)) := by fun_prop
+  constructor
+  · intro h
+    exact h.preimage hc
+  · intro h
+    simpa only [SignedInputGraph, InputGraph, Set.preimage_ofPred_eq, neg_neg] using h.preimage hc
+
+/-- Proposition 9.23e's corollary: closed production possibilities give closed fibers. -/
+theorem proposition_9_23_e_fibers {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hc : IsClosed (SignedInputGraph V)) (y : Fin m → ℝ) : IsClosed (V y) :=
+  ((proposition_9_23_e V).mpr ((inputGraph_closed_iff_signed V).mpr hc)).isClosed y
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The negative claims in Proposition 9.23
+
+Kreps, Proposition 9.23c–e and Problem 9.11, pp. 224, 232. Comprehensive or
+convex fibers do not suffice for disposal or joint convexity. A closed technology
+can have a nonclosed feasible output domain.
+-/
+
+namespace Kreps.CompetitiveFirms
+
+open ClassicalDemand ConsumerChoice Consumer Filter Topology
+
+/-- Only outputs zero and two are feasible, each with any nonnegative input. -/
+def DisconnectedRequirements (y : Fin 1 → ℝ) : Set (Fin 1 → ℝ) :=
+  {x | (y = 0 ∨ y = 2) ∧ 0 ≤ x}
+
+/-- Comprehensive input fibers alone do not ensure disposal of outputs. -/
+theorem proposition_9_23_c_counterexample :
+    (∀ y, ∀ x ∈ DisconnectedRequirements y, ∀ x', x ≤ x' →
+      x' ∈ DisconnectedRequirements y) ∧ ¬ InputDisposal DisconnectedRequirements := by
+  refine ⟨fun _ _ hx _ hxx => ⟨hx.1, hx.2.trans hxx⟩, ?_⟩
+  intro h
+  have hbad := h 2 0 (by exact ⟨Or.inr rfl, le_rfl⟩) 1 0
+    (by norm_num) (by norm_num) le_rfl
+  have hone : (1 : Fin 1 → ℝ) = 0 ∨ (1 : Fin 1 → ℝ) = 2 := hbad.1
+  rcases hone with h0 | h2
+  · have := congrFun h0 0
+    norm_num at this
+  · have := congrFun h2 0
+    norm_num at this
+
+/-- Convex input fibers alone do not ensure joint convexity of production possibilities. -/
+theorem proposition_9_23_d_counterexample :
+    (∀ y, Convex ℝ (DisconnectedRequirements y)) ∧
+      ¬ Convex ℝ (SignedInputGraph DisconnectedRequirements) := by
+  refine ⟨?_, ?_⟩
+  · intro y x hx x' hx' a b ha hb _
+    exact ⟨hx.1, add_nonneg (smul_nonneg ha hx.2) (smul_nonneg hb hx'.2)⟩
+  · intro h
+    have hc := (inputGraph_convex_iff_signed DisconnectedRequirements).mpr h
+    have h0 : ((0 : Fin 1 → ℝ), (0 : Fin 1 → ℝ)) ∈
+        InputGraph DisconnectedRequirements := ⟨Or.inl rfl, le_rfl⟩
+    have h2 : ((2 : Fin 1 → ℝ), (0 : Fin 1 → ℝ)) ∈
+        InputGraph DisconnectedRequirements := ⟨Or.inr rfl, le_rfl⟩
+    have hm := hc h0 h2 (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num)
+    have heq : (1 / 2 : ℝ) • (0 : Fin 1 → ℝ) + (1 / 2 : ℝ) • 2 = 1 := by
+      ext i
+      norm_num
+    have hh : (1 : Fin 1 → ℝ) = 0 ∨ (1 : Fin 1 → ℝ) = 2 := by
+      have hh := hm.1
+      change ((1 / 2 : ℝ) • (0 : Fin 1 → ℝ) + (1 / 2 : ℝ) • 2 = 0 ∨
+        (1 / 2 : ℝ) • (0 : Fin 1 → ℝ) + (1 / 2 : ℝ) • 2 = 2) at hh
+      rwa [heq] at hh
+    rcases hh with hh | hh <;> have he := congrFun hh 0 <;> norm_num at he
+
+/-- A unit product requires arbitrarily large inputs as positive output tends to zero. -/
+def HyperbolicRequirements (y : Fin 1 → ℝ) : Set (Fin 1 → ℝ) :=
+  {x | 0 ≤ y ∧ 0 ≤ x ∧ 1 ≤ y 0 * x 0}
+
+/-- The hyperbolic technology is closed. -/
+theorem hyperbolicRequirements_closed : IsClosed (InputGraph HyperbolicRequirements) := by
+  change IsClosed ({z : (Fin 1 → ℝ) × (Fin 1 → ℝ) | 0 ≤ z.1} ∩
+    ({z | 0 ≤ z.2} ∩ {z | 1 ≤ z.1 0 * z.2 0}))
+  exact (isClosed_le continuous_const continuous_fst).inter
+    ((isClosed_le continuous_const continuous_snd).inter
+      (isClosed_le continuous_const (by fun_prop)))
+
+/-- Its feasible output domain is the strictly positive ray. -/
+theorem hyperbolicRequirements_domain :
+    FeasibleOutputs HyperbolicRequirements = {y | 0 < y 0} := by
+  ext y
+  constructor
+  · rintro ⟨x, hy, hx, hprod⟩
+    have hy0 := hy 0
+    have hx0 := hx 0
+    by_contra hn
+    have : y 0 = 0 := le_antisymm (not_lt.mp hn) hy0
+    rw [this, zero_mul] at hprod
+    norm_num at hprod
+  · intro hy
+    change 0 < y 0 at hy
+    refine ⟨fun _ => (y 0)⁻¹, ?_, ?_, ?_⟩
+    · intro i
+      fin_cases i
+      exact hy.le
+    · intro _
+      exact inv_nonneg.mpr hy.le
+    · simp [mul_inv_cancel₀ hy.ne']
+
+/-- Proposition 9.23e: closed joint possibilities need not have closed feasible outputs. -/
+theorem proposition_9_23_e_counterexample :
+    IsClosed (SignedInputGraph HyperbolicRequirements) ∧
+      ¬ IsClosed (FeasibleOutputs HyperbolicRequirements) := by
+  refine ⟨(inputGraph_closed_iff_signed HyperbolicRequirements).mp
+    hyperbolicRequirements_closed, ?_⟩
+  intro hcl
+  rw [hyperbolicRequirements_domain] at hcl
+  have ht : Tendsto (fun j : ℕ => fun _ : Fin 1 => (1 : ℝ) / (j + 1)) atTop
+      (𝓝 (0 : Fin 1 → ℝ)) := tendsto_pi_nhds.mpr fun _ =>
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have hzero := hcl.mem_of_tendsto ht (Eventually.of_forall fun j => by
+    change (0 : ℝ) < 1 / (j + 1)
+    positivity)
+  exact (lt_irrefl (0 : ℝ)) hzero
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Costs with varying output requirements
+
+Kreps, Proposition 9.26 and Problem 9.13, pp. 228, 232. The compact-budget
+subsequence proof adapts Chapter 10's `upperSemicontinuous_expenditure_lower`
+(at commit `ff573ad`) to arbitrary output parameters and input correspondences.
+It proves a stronger result: nesting and the restriction to outputs dominated by
+another feasible output are unnecessary when the stated sequential continuity
+conditions hold. Nonnegative inputs and strictly positive prices supply compactness.
+-/
+
+namespace Kreps.CompetitiveFirms
+
+open ClassicalDemand ConsumerChoice Consumer Filter Topology
+
+variable {n : ℕ} {P : Type*} [TopologicalSpace P] [FirstCountableTopology P]
+
+/-- Joint parameter-price cost on an arbitrary feasible output-parameter domain. -/
+noncomputable def ParametricCost (V : P → Set (Fin n → ℝ)) (z : P × posPrices n) : ℝ :=
+  supportFn (V z.1) z.2.val
+
+/-- Upper sequential continuity of input requirements gives lower semicontinuous cost. -/
+theorem parametricCost_lowerSemicontinuous {V : P → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) (hne : ∀ y, (V y).Nonempty)
+    (hu : SequentialUpper V) : LowerSemicontinuous (ParametricCost V) := by
+  classical
+  apply lowerSemicontinuous_iff_isClosed_preimage.mpr
+  intro r
+  apply isSeqClosed_iff_isClosed.mp
+  intro z z₀ hz ht
+  have hp := z₀.2.property
+  have hp_lim : Tendsto (fun j => (z j).2.val) atTop (𝓝 z₀.2.val) :=
+    (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp ht
+  have hy_lim : Tendsto (fun j => (z j).1) atTop (𝓝 z₀.1) :=
+    continuous_fst.continuousAt.tendsto.comp ht
+  have hp_event : ∀ᶠ j in atTop, ∀ i, z₀.2.val i / 2 ≤ (z j).2.val i := by
+    rw [eventually_all]
+    intro i
+    exact ((continuous_apply i).continuousAt.tendsto.comp hp_lim).eventually
+      (eventually_ge_nhds (half_lt_self (hp i)))
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hp_event
+  choose x hx using fun j => proposition_9_24_b (hu.isClosed (z j).1)
+    (hV (z j).1) (hne (z j).1) (z j).2.property
+  have hcost : ∀ j, (z j).2.val ⬝ᵥ x j ≤ r := by
+    intro j
+    rw [← supportFn_eq_of_mem_argmin (hx j)]
+    exact hz j
+  have hbound : ∀ j, x (j + N) ∈ budgetSet z₀.2.val (2 * r) := by
+    intro j
+    refine ⟨hV _ (hx _).1, ?_⟩
+    have hcomp : z₀.2.val ⬝ᵥ x (j + N) ≤ 2 * ((z (j + N)).2.val ⬝ᵥ x (j + N)) := by
+      rw [dotProduct, dotProduct, Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i _
+      have hpi := hN (j + N) (Nat.le_add_left N j) i
+      have hxi := hV _ (hx (j + N)).1 i
+      change 0 ≤ x (j + N) i at hxi
+      nlinarith
+    exact hcomp.trans (mul_le_mul_of_nonneg_left (hcost _) (by norm_num))
+  obtain ⟨x₀, _, φ, hφ, hxt⟩ := (isCompact_budgetSet hp (2 * r)).tendsto_subseq hbound
+  have htN : Tendsto (fun j : ℕ => φ j + N) atTop atTop :=
+    Filter.tendsto_add_atTop_nat N |>.comp hφ.tendsto_atTop
+  have hfeas : x₀ ∈ V z₀.1 := hu (fun j => (z (φ j + N)).1)
+    (fun j => x (φ j + N)) z₀.1 x₀ (hy_lim.comp htN) hxt (fun j => (hx _).1)
+  have hdot : Tendsto (fun j => (z (φ j + N)).2.val ⬝ᵥ x (φ j + N))
+      atTop (𝓝 (z₀.2.val ⬝ᵥ x₀)) := by
+    have hc : Continuous (fun q : (Fin n → ℝ) × (Fin n → ℝ) => q.1 ⬝ᵥ q.2) := by fun_prop
+    exact hc.continuousAt.tendsto.comp ((hp_lim.comp htN).prodMk_nhds hxt)
+  have hr : z₀.2.val ⬝ᵥ x₀ ≤ r := le_of_tendsto hdot
+    (Eventually.of_forall fun j => hcost (φ j + N))
+  exact (supportFn_le (bddBelow_of_subset_nonneg (hV _) (fun i => (hp i).le)) hfeas).trans hr
+
+/-- Lower sequential continuity gives upper semicontinuous cost when minimizers exist. -/
+theorem parametricCost_upperSemicontinuous {V : P → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) (hne : ∀ y, (V y).Nonempty)
+    (hcl : ∀ y, IsClosed (V y)) (hl : SequentialLower V) :
+    UpperSemicontinuous (ParametricCost V) := by
+  apply upperSemicontinuous_iff_isClosed_preimage.mpr
+  intro r
+  apply isSeqClosed_iff_isClosed.mp
+  intro z z₀ hz ht
+  have hp_lim : Tendsto (fun j => (z j).2.val) atTop (𝓝 z₀.2.val) :=
+    (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp ht
+  have hy_lim : Tendsto (fun j => (z j).1) atTop (𝓝 z₀.1) :=
+    continuous_fst.continuousAt.tendsto.comp ht
+  obtain ⟨x₀, hx₀⟩ := proposition_9_24_b (hcl z₀.1) (hV z₀.1) (hne z₀.1) z₀.2.property
+  obtain ⟨x, hx, hxt⟩ := hl (fun j => (z j).1) z₀.1 hy_lim x₀ hx₀.1
+  have hdot : Tendsto (fun j => (z j).2.val ⬝ᵥ x j) atTop (𝓝 (z₀.2.val ⬝ᵥ x₀)) := by
+    have hc : Continuous (fun q : (Fin n → ℝ) × (Fin n → ℝ) => q.1 ⬝ᵥ q.2) := by fun_prop
+    exact hc.continuousAt.tendsto.comp (hp_lim.prodMk_nhds hxt)
+  have hr : r ≤ z₀.2.val ⬝ᵥ x₀ := le_of_tendsto_of_tendsto tendsto_const_nhds hdot
+    (hx.mono fun j hj => (hz j).trans (supportFn_le
+      (bddBelow_of_subset_nonneg (hV _) (fun i => ((z j).2.property i).le)) hj))
+  change r ≤ supportFn (V z₀.1) z₀.2.val
+  rwa [supportFn_eq_of_mem_argmin hx₀]
+
+omit [FirstCountableTopology P] in
+/-- Joint parameter-price minimizers have a sequentially closed graph. -/
+theorem parametricCost_argmin_sequentialUpper {V : P → Set (Fin n → ℝ)}
+    (hu : SequentialUpper V) (hl : SequentialLower V) :
+    SequentialUpper (fun z : P × posPrices n => supportArgmin (V z.1) z.2.val) := by
+  intro z x z₀ x₀ hz hx hm
+  have hy := continuous_fst.continuousAt.tendsto.comp hz
+  have hp := (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp hz
+  refine ⟨hu (fun j => (z j).1) x z₀.1 x₀ hy hx (fun j => (hm j).1), ?_⟩
+  intro w hw
+  obtain ⟨wseq, hwseq, hwt⟩ := hl (fun j => (z j).1) z₀.1 hy w hw
+  have hc : Continuous (fun q : (Fin n → ℝ) × (Fin n → ℝ) => q.1 ⬝ᵥ q.2) := by fun_prop
+  exact le_of_tendsto_of_tendsto (hc.continuousAt.tendsto.comp (hp.prodMk_nhds hx))
+    (hc.continuousAt.tendsto.comp (hp.prodMk_nhds hwt))
+    (hwseq.mono fun j hj => (hm j).2 (wseq j) hj)
+
+/-- Proposition 9.26's first conclusion, on any feasible parameter domain. -/
+theorem proposition_9_26_lower {V : P → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) (hne : ∀ y, (V y).Nonempty)
+    (hu : SequentialUpper V) : LowerSemicontinuous (ParametricCost V) :=
+  parametricCost_lowerSemicontinuous hV hne hu
+
+/-- Proposition 9.26's continuous-cost and upper-semicontinuous-minimizer conclusions. -/
+theorem proposition_9_26_continuous {V : P → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) (hne : ∀ y, (V y).Nonempty)
+    (hu : SequentialUpper V) (hl : SequentialLower V) :
+    Continuous (ParametricCost V) ∧
+      SequentialUpper (fun z : P × posPrices n => supportArgmin (V z.1) z.2.val) :=
+  ⟨continuous_iff_lower_upperSemicontinuous.mpr
+    ⟨parametricCost_lowerSemicontinuous hV hne hu,
+      parametricCost_upperSemicontinuous hV hne hu.isClosed hl⟩,
+    parametricCost_argmin_sequentialUpper hu hl⟩
+
+omit [TopologicalSpace P] [FirstCountableTopology P] in
+/-- Problem 9.14: closed convex joint production possibilities give convex cost in output. -/
+theorem problem_9_14 {m : ℕ} {V : (Fin m → ℝ) → Set (Fin n → ℝ)}
+    (hV : ∀ y, NonnegativeInputs (V y)) (hcl : IsClosed (InputGraph V))
+    (hc : Convex ℝ (InputGraph V)) {p : Fin n → ℝ} (hp : StrictlyPositive p) :
+    ConvexOn ℝ (FeasibleOutputs V) (fun y => supportFn (V y) p) := by
+  obtain ⟨hY, hmix⟩ := (proposition_9_23_d V).mp hc
+  refine ⟨hY, ?_⟩
+  intro y hy y' hy' a b ha hb hab
+  have hclosed := ((proposition_9_23_e V).mpr hcl).isClosed
+  obtain ⟨x, hx⟩ := proposition_9_24_b (hclosed y) (hV y) hy hp
+  obtain ⟨x', hx'⟩ := proposition_9_24_b (hclosed y') (hV y') hy' hp
+  have hm := hmix y y' x x' hx.1 hx'.1 a b ha hb hab
+  have hbnd := supportFn_le
+    (bddBelow_of_subset_nonneg (hV _) (fun i => (hp i).le)) hm
+  dsimp only
+  rw [supportFn_eq_of_mem_argmin hx, supportFn_eq_of_mem_argmin hx']
+  simpa only [dotProduct_add, dotProduct_smul, smul_eq_mul] using hbnd
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal jumping-cost example
+
+Kreps, p. 227: `V(y) = [y,∞)` for `0 ≤ y ≤ 1` and `[y+1,∞)` for `y > 1`.
+The graph is closed, requirements nest, and cost jumps at output one.
+The second branch condition is `y > 1`, correcting the printed `r > 1` typo.
+-/
+
+namespace Kreps.CompetitiveFirms
+
+open ClassicalDemand ConsumerChoice Consumer Filter Topology
+
+/-- The input threshold in the literal p. 227 example. -/
+noncomputable def JumpThreshold (y : ℝ) : ℝ := if y ≤ 1 then y else y + 1
+
+/-- One output and one input, with no feasible negative output target. -/
+def JumpRequirements (y : Fin 1 → ℝ) : Set (Fin 1 → ℝ) :=
+  {x | 0 ≤ y 0 ∧ JumpThreshold (y 0) ≤ x 0}
+
+/-- Both branches meet in a closed graph despite the upward jump in the threshold. -/
+theorem jumpRequirements_closed : IsClosed (InputGraph JumpRequirements) := by
+  have heq : InputGraph JumpRequirements =
+      {z : (Fin 1 → ℝ) × (Fin 1 → ℝ) | 0 ≤ z.1 0 ∧ z.1 0 ≤ 1 ∧ z.1 0 ≤ z.2 0} ∪
+      {z | 1 ≤ z.1 0 ∧ z.1 0 + 1 ≤ z.2 0} := by
+    ext z
+    simp only [InputGraph, JumpRequirements, Set.mem_ofPred_eq, Set.mem_union, JumpThreshold]
+    by_cases h : z.1 0 ≤ 1
+    · rw [ite_eq_left h]
+      constructor
+      · intro hz
+        exact Or.inl ⟨hz.1, h, hz.2⟩
+      · rintro (hz | hz)
+        · exact ⟨hz.1, hz.2.2⟩
+        · exact ⟨by linarith [hz.1], by linarith [hz.2]⟩
+    · rw [ite_eq_right h]
+      constructor
+      · intro hz
+        exact Or.inr ⟨(not_le.mp h).le, hz.2⟩
+      · rintro (hz | hz)
+        · exact (h hz.2.1).elim
+        · exact ⟨by linarith [hz.1], hz.2⟩
+  rw [heq]
+  have hy : Continuous (fun z : (Fin 1 → ℝ) × (Fin 1 → ℝ) => z.1 0) := by fun_prop
+  have hx : Continuous (fun z : (Fin 1 → ℝ) × (Fin 1 → ℝ) => z.2 0) := by fun_prop
+  exact ((isClosed_le continuous_const hy).inter
+    ((isClosed_le hy continuous_const).inter (isClosed_le hy hx))).union
+    ((isClosed_le continuous_const hy).inter (isClosed_le (hy.add_const 1) hx))
+
+/-- The example satisfies weak nesting on the nonnegative output domain. -/
+theorem jumpRequirements_nesting {y y' : Fin 1 → ℝ} (hy' : 0 ≤ y' 0) (hle : y' ≤ y) :
+    JumpRequirements y ⊆ JumpRequirements y' := by
+  intro x hx
+  refine ⟨hy', ?_⟩
+  have hy : y' 0 ≤ y 0 := hle 0
+  have hthreshold : JumpThreshold (y' 0) ≤ JumpThreshold (y 0) := by
+    unfold JumpThreshold
+    split_ifs with h1 h2 h2
+    · exact hy
+    · linarith
+    · exact (h1 (hy.trans h2)).elim
+    · linarith
+  exact hthreshold.trans hx.2
+
+/-- The literal cost formula at every nonnegative output and positive input price. -/
+theorem jumpRequirements_cost {y : Fin 1 → ℝ} (hy : 0 ≤ y 0) {r : Fin 1 → ℝ}
+    (hr : StrictlyPositive r) :
+    supportFn (JumpRequirements y) r = r 0 * JumpThreshold (y 0) := by
+  let x : Fin 1 → ℝ := fun _ => JumpThreshold (y 0)
+  have hx : x ∈ supportArgmin (JumpRequirements y) r := by
+    refine ⟨⟨hy, le_rfl⟩, fun z hz => ?_⟩
+    simp only [dotProduct, Fin.sum_univ_one]
+    exact mul_le_mul_of_nonneg_left hz.2 (hr 0).le
+  rw [supportFn_eq_of_mem_argmin hx]
+  simp [dotProduct, x]
+
+/-- Closed input-requirement graphs do not imply continuous cost in output. -/
+theorem jumpRequirements_cost_discontinuous {r : Fin 1 → ℝ} (hr : StrictlyPositive r) :
+    ¬ ContinuousAt (fun y : ℝ => supportFn (JumpRequirements (fun _ => y)) r) 1 := by
+  intro hc
+  let y : ℕ → ℝ := fun j => 1 + 1 / ((j : ℝ) + 1)
+  have hy : Tendsto y atTop (𝓝 1) := by
+    simpa [y] using (tendsto_const_nhds.add
+      (tendsto_one_div_add_atTop_nhds_zero_nat :
+        Tendsto (fun j : ℕ => (1 : ℝ) / (j + 1)) atTop (𝓝 0)))
+  have ht := hc.tendsto.comp hy
+  have hval : ∀ j, supportFn (JumpRequirements (fun _ => y j)) r =
+      r 0 * (2 + 1 / ((j : ℝ) + 1)) := by
+    intro j
+    have hj : 0 < (1 : ℝ) / (j + 1) := by positivity
+    rw [jumpRequirements_cost (by dsimp [y]; positivity) hr]
+    simp only [JumpThreshold, y, ite_eq_right (by linarith : ¬ 1 + 1 / ((j : ℝ) + 1) ≤ 1)]
+    ring
+  have ht2 : Tendsto (fun j => supportFn (JumpRequirements (fun _ => y j)) r)
+      atTop (𝓝 (r 0 * 2)) := by
+    simp_rw [hval]
+    simpa using (tendsto_const_nhds.mul (tendsto_const_nhds.add
+      (tendsto_one_div_add_atTop_nhds_zero_nat :
+        Tendsto (fun j : ℕ => (1 : ℝ) / (j + 1)) atTop (𝓝 0))))
+  have heq := tendsto_nhds_unique ht ht2
+  rw [jumpRequirements_cost (by norm_num) hr] at heq
+  norm_num [JumpThreshold] at heq
+  linarith [hr 0]
+
+end Kreps.CompetitiveFirms
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Literal netput and three-plan examples
+
+Kreps, pp. 198, 203 and Problem 9.1, pp. 229–230. The three-plan example shows
+that subgradients may be absent from the original technology while belonging to
+its closed convex free-disposal hull.
+-/
+
+namespace Kreps.CompetitiveFirms
+
+open ClassicalDemand ConsumerChoice
+
+/-- The five-coordinate netput of p. 198, with its net and gross input interpretations. -/
+theorem five_commodity_netput :
+    (![0, 0, 3, 0, 2] : Fin 5 → ℝ) - ![2, 0, 0, 1, 0] = ![-2, 0, 3, -1, 2] ∧
+      (![1, 0, 3, 0, 2] : Fin 5 → ℝ) - ![3, 0, 0, 1, 0] = ![-2, 0, 3, -1, 2] := by
+  constructor <;> ext i <;> fin_cases i <;> norm_num
+
+/-- The exact three feasible netputs in the p. 203 example. -/
+def ThreePlanTechnology : Set (Fin 2 → ℝ) := {![-1, 1], ![-3, 2], 0}
+
+/-- Problem 9.1a: the exact profit formula, valid even for prices of either sign. -/
+theorem threePlan_profit (p : Fin 2 → ℝ) :
+    profitFn ThreePlanTechnology p = (max 0 (max (-p 0 + p 1) (-3 * p 0 + 2 * p 1)) : ℝ) := by
+  let a := -p 0 + p 1
+  let b := -3 * p 0 + 2 * p 1
+  have ha : p ⬝ᵥ ![-1, 1] = a := by simp [a, dotProduct, Fin.sum_univ_two]
+  have hb : p ⬝ᵥ ![-3, 2] = b := by simp [b, dotProduct, Fin.sum_univ_two]; ring
+  have h0 : ((0 : ℝ) : EReal) ≤ profitFn ThreePlanTechnology p := by
+    simpa using le_profitFn (p := p) (show (0 : Fin 2 → ℝ) ∈ ThreePlanTechnology by simp
+      [ThreePlanTechnology])
+  have ha' : (a : EReal) ≤ profitFn ThreePlanTechnology p := by
+    rw [← ha]
+    exact le_profitFn (by simp [ThreePlanTechnology])
+  have hb' : (b : EReal) ≤ profitFn ThreePlanTechnology p := by
+    rw [← hb]
+    exact le_profitFn (by simp [ThreePlanTechnology])
+  apply le_antisymm
+  · apply profitFn_le
+    intro z hz
+    simp only [ThreePlanTechnology, Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    rcases hz with rfl | rfl | rfl
+    · rw [ha]
+      exact EReal.coe_le_coe_iff.mpr ((le_max_left a b).trans (le_max_right 0 (max a b)))
+    · rw [hb]
+      exact EReal.coe_le_coe_iff.mpr ((le_max_right a b).trans (le_max_right 0 (max a b)))
+    · simpa only [dotProduct_zero] using EReal.coe_le_coe_iff.mpr (le_max_left 0 (max a b))
+  · change ((max 0 (max a b) : ℝ) : EReal) ≤ _
+    rcases le_total a b with hab | hba
+    · rw [max_eq_right hab]
+      rcases le_total 0 b with h | h
+      · rwa [max_eq_right h]
+      · rwa [max_eq_left h]
+    · rw [max_eq_left hba]
+      rcases le_total 0 a with h | h
+      · rwa [max_eq_right h]
+      · rwa [max_eq_left h]
+
+/-- All ties and all price regions in the three-plan example are captured by this formula. -/
+theorem threePlan_supply (p z : Fin 2 → ℝ) :
+    z ∈ supply ThreePlanTechnology p ↔ z ∈ ThreePlanTechnology ∧
+      p ⬝ᵥ z = max 0 (max (-p 0 + p 1) (-3 * p 0 + 2 * p 1)) := by
+  rw [mem_supply_iff, threePlan_profit]
+  simp only [EReal.coe_eq_coe_iff]
+
+/-- At equal positive prices, a midpoint is a subgradient but is not a feasible netput. -/
+theorem threePlan_extra_subgradient :
+    (![-(1 / 2), 1 / 2] : Fin 2 → ℝ) ∉ ThreePlanTechnology ∧
+      ProfitSubgradient ThreePlanTechnology ![1, 1] ![-(1 / 2), 1 / 2] := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [ThreePlanTechnology, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+    refine ⟨?_, ?_, ?_⟩ <;> intro h <;> have he := congrFun h 0 <;> norm_num at he
+  · rw [threePlan_profit]
+    norm_num [dotProduct, Fin.sum_univ_two]
+  · intro q _
+    rw [threePlan_profit]
+    apply EReal.coe_le_coe_iff.mpr
+    have h0 := le_max_left 0 (max (-q 0 + q 1) (-3 * q 0 + 2 * q 1))
+    have h1 := (le_max_left (-q 0 + q 1) (-3 * q 0 + 2 * q 1)).trans
+      (le_max_right 0 (max (-q 0 + q 1) (-3 * q 0 + 2 * q 1)))
+    simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    linarith
+
+/-- The missing midpoint is in the convex hull, hence in the recovered disposal hull. -/
+theorem threePlan_extra_in_hull :
+    (![-(1 / 2), 1 / 2] : Fin 2 → ℝ) ∈ ClosedFreeDisposalHull ThreePlanTechnology := by
+  apply subset_closure
+  refine ⟨![-(1 / 2), 1 / 2], ?_, le_rfl⟩
+  have ha : (![-1, 1] : Fin 2 → ℝ) ∈ convexHull ℝ ThreePlanTechnology :=
+    subset_convexHull ℝ _ (by simp [ThreePlanTechnology])
+  have h0 : (0 : Fin 2 → ℝ) ∈ convexHull ℝ ThreePlanTechnology :=
+    subset_convexHull ℝ _ (by simp [ThreePlanTechnology])
+  have h := (convex_convexHull ℝ ThreePlanTechnology) ha h0
+    (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+  convert h using 1
+  ext i
+  fin_cases i <;> norm_num
+
+/-- Problem 9.2: for closed convex disposal technology, nonnegative profits identify shutdown. -/
+theorem shutdown_iff_nonnegative_profit {k : ℕ} {Z : Set (Fin k → ℝ)} (hcl : IsClosed Z)
+    (hc : Convex ℝ Z) (hfd : FreeDisposal Z) (hfin : FinitePositiveProfit Z) :
+    (0 : Fin k → ℝ) ∈ Z ↔ ∀ p : Fin k → ℝ, StrictlyPositive p → 0 ≤ profitFn Z p := by
+  conv_lhs => rw [corollary_9_18_recovery hcl hc hfd hfin]
+  simp only [Set.mem_ofPred_eq, dotProduct_zero, EReal.coe_zero]
+
+end Kreps.CompetitiveFirms
+
 set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.NoFreeLunch
 #print axioms Kreps.CompetitiveFirms.InactionPossible
@@ -14368,10 +15056,14 @@ set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.proposition_5_C_1_vii_euler
 #print axioms Kreps.CompetitiveFirms.proposition_5_C_1_vii
 #print axioms Kreps.CompetitiveFirms.IncreasingReturns
-#print axioms Kreps.CompetitiveFirms.DecreasingReturns
+#print axioms Kreps.CompetitiveFirms.PositiveDecreasingReturns
 #print axioms Kreps.CompetitiveFirms.PositiveConstantReturns
+#print axioms Kreps.CompetitiveFirms.DecreasingReturns
+#print axioms Kreps.CompetitiveFirms.decreasingReturns_iff
 #print axioms Kreps.CompetitiveFirms.increasingReturns_iff
 #print axioms Kreps.CompetitiveFirms.positiveConstantReturns_iff
+#print axioms Kreps.CompetitiveFirms.constantReturns_iff_book
+#print axioms Kreps.CompetitiveFirms.constantReturns_iff_positive_and_zero
 #print axioms Kreps.CompetitiveFirms.proposition_9_1
 #print axioms Kreps.CompetitiveFirms.corollary_9_2
 #print axioms Kreps.CompetitiveFirms.proposition_9_3_homogeneity
@@ -14586,3 +15278,44 @@ set_option linter.style.longLine false
 #print axioms Kreps.CompetitiveFirms.RecoveredSupportSet
 #print axioms Kreps.CompetitiveFirms.recoveredSupportSet_geometry
 #print axioms Kreps.CompetitiveFirms.proposition_9_20_c
+#print axioms Kreps.CompetitiveFirms.InputGraph
+#print axioms Kreps.CompetitiveFirms.SignedInputGraph
+#print axioms Kreps.CompetitiveFirms.FeasibleOutputs
+#print axioms Kreps.CompetitiveFirms.NonnegativeOutputs
+#print axioms Kreps.CompetitiveFirms.InputDisposal
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_a
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_b
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_c
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_d
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_d_fibers
+#print axioms Kreps.CompetitiveFirms.inputGraph_convex_iff_signed
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_e
+#print axioms Kreps.CompetitiveFirms.inputGraph_closed_iff_signed
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_e_fibers
+#print axioms Kreps.CompetitiveFirms.DisconnectedRequirements
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_c_counterexample
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_d_counterexample
+#print axioms Kreps.CompetitiveFirms.HyperbolicRequirements
+#print axioms Kreps.CompetitiveFirms.hyperbolicRequirements_closed
+#print axioms Kreps.CompetitiveFirms.hyperbolicRequirements_domain
+#print axioms Kreps.CompetitiveFirms.proposition_9_23_e_counterexample
+#print axioms Kreps.CompetitiveFirms.ParametricCost
+#print axioms Kreps.CompetitiveFirms.parametricCost_lowerSemicontinuous
+#print axioms Kreps.CompetitiveFirms.parametricCost_upperSemicontinuous
+#print axioms Kreps.CompetitiveFirms.parametricCost_argmin_sequentialUpper
+#print axioms Kreps.CompetitiveFirms.proposition_9_26_lower
+#print axioms Kreps.CompetitiveFirms.proposition_9_26_continuous
+#print axioms Kreps.CompetitiveFirms.problem_9_14
+#print axioms Kreps.CompetitiveFirms.JumpThreshold
+#print axioms Kreps.CompetitiveFirms.JumpRequirements
+#print axioms Kreps.CompetitiveFirms.jumpRequirements_closed
+#print axioms Kreps.CompetitiveFirms.jumpRequirements_nesting
+#print axioms Kreps.CompetitiveFirms.jumpRequirements_cost
+#print axioms Kreps.CompetitiveFirms.jumpRequirements_cost_discontinuous
+#print axioms Kreps.CompetitiveFirms.five_commodity_netput
+#print axioms Kreps.CompetitiveFirms.ThreePlanTechnology
+#print axioms Kreps.CompetitiveFirms.threePlan_profit
+#print axioms Kreps.CompetitiveFirms.threePlan_supply
+#print axioms Kreps.CompetitiveFirms.threePlan_extra_subgradient
+#print axioms Kreps.CompetitiveFirms.threePlan_extra_in_hull
+#print axioms Kreps.CompetitiveFirms.shutdown_iff_nonnegative_profit

@@ -5,18 +5,18 @@ Appendix 7, p. 534. This is an independent Lean/Mathlib `v4.34.0` project.
 [Return to the library index](../../README.md).
 
 **This is a partial checkpoint.** The current proofs establish local Roy and Slutsky
-identities, Proposition 11.12, the symmetry of compensated complements and substitutes,
+identities, full Propositions 11.4–11.7, Proposition 11.12, the symmetry of compensated complements and substitutes,
 the literal demand and nonidentification in Problem 11.7, and the open-domain
 implicit-function theorem in Proposition A7.1. The
 [source map](docs/source-map.md) lists every numbered result and problem and separates
 these proofs from outstanding chapter obligations. Copied results from other books
 are prerequisites, not evidence that an unproved Kreps proposition is complete.
 
-The manifest contains **523 theorems in 42 modules**,
-including **499 theorems in 37 attributed whole-module copies**
+The manifest contains **606 theorems in 52 modules**,
+including **568 theorems in 45 attributed whole-module copies**
 and five selected existing envelope proofs in `NonconvexEnvelope`.
 All 14 verifier tests, the complete build, fresh source elaboration and the
-**715 declaration axiom audits passed**. The
+**809 declaration axiom audits passed**. The
 [verification record](verification/verification.json) records the checked source hashes.
 See [conventions and qualifications](docs/corrections.md).
 
@@ -55,13 +55,23 @@ See [conventions and qualifications](docs/corrections.md).
 | [ConsumerDemand/IndirectUtility](ClassicDemandTheory/ConsumerDemand/IndirectUtility.lean) | 10 | Attributed prerequisite; original source recorded in third-party notices |
 | [ClassicalDemand/UMPBasic](ClassicDemandTheory/ClassicalDemand/UMPBasic.lean) | 34 | Attributed prerequisite; original source recorded in third-party notices |
 | [ClassicalDemand/ExpBasic](ClassicDemandTheory/ClassicalDemand/ExpBasic.lean) | 34 | Attributed prerequisite; original source recorded in third-party notices |
+| [ClassicalDemand/ExpContinuity](ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean) | 5 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
 | [ConsumerChoice/DemandCalculus](ClassicDemandTheory/ConsumerChoice/DemandCalculus.lean) | 7 | Attributed prerequisite; original source recorded in third-party notices |
 | [ConsumerChoice/Aggregation](ClassicDemandTheory/ConsumerChoice/Aggregation.lean) | 14 | Attributed prerequisite; original source recorded in third-party notices |
 | [ConsumerChoice/WeakAxiom](ClassicDemandTheory/ConsumerChoice/WeakAxiom.lean) | 12 | Attributed prerequisite; original source recorded in third-party notices |
 | [ConsumerChoice/MatrixDefiniteness](ClassicDemandTheory/ConsumerChoice/MatrixDefiniteness.lean) | 5 | Attributed prerequisite; original source recorded in third-party notices |
 | [ConsumerChoice/Slutsky](ClassicDemandTheory/ConsumerChoice/Slutsky.lean) | 16 | Attributed prerequisite; original source recorded in third-party notices |
 | [ClassicalDemand/RelationsBasic](ClassicDemandTheory/ClassicalDemand/RelationsBasic.lean) | 23 | Attributed prerequisite; original source recorded in third-party notices |
+| [Expenditure/Basic](ClassicDemandTheory/Expenditure/Basic.lean) | 15 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/ComprehensiveHull](ClassicDemandTheory/Expenditure/ComprehensiveHull.lean) | 7 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/CostSupport](ClassicDemandTheory/Expenditure/CostSupport.lean) | 6 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/Recovery](ClassicDemandTheory/Expenditure/Recovery.lean) | 7 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/HullUtility](ClassicDemandTheory/Expenditure/HullUtility.lean) | 9 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/ClosedHull](ClassicDemandTheory/Expenditure/ClosedHull.lean) | 9 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
+| [Expenditure/UtilityRecovery](ClassicDemandTheory/Expenditure/UtilityRecovery.lean) | 11 | Attributed Chapter 10 prerequisite; original source recorded in third-party notices |
 | [ImplicitFunction](ClassicDemandTheory/ImplicitFunction.lean) | 1 | Proposition A7.1 on the original open parameter and unknown domains |
+| [IndirectProperties](ClassicDemandTheory/IndirectProperties.lean) | 8 | Proposition 11.4, including zero-income continuity and the extended-real large-income limit |
+| [IndirectRecovery](ClassicDemandTheory/IndirectRecovery.lean) | 6 | Propositions 11.5–11.7: indirect-utility equivalence, hull construction and attained recovery |
 | [LiteralDemand](ClassicDemandTheory/LiteralDemand.lean) | 10 | Problem 11.7: exact two-good demand, two rationalizations and nonidentification |
 | [NonconvexEnvelope](ClassicDemandTheory/NonconvexEnvelope.lean) | 5 | Attributed nonconvex cost-envelope proofs used for Hicksian demand |
 | [LocalDemand](ClassicDemandTheory/LocalDemand.lean) | 3 | Local Roy and Slutsky identities with singleton demand and no convexity requirement |

@@ -20,6 +20,9 @@ import DynamicChoice.DiscreteExpectation
 import DynamicChoice.PrincipleOfOptimality
 import DynamicChoice.OnePeriodDecision
 import DynamicChoice.PositiveRewards
+import DynamicChoice.ExtendedExpectation
+import DynamicChoice.SignedRewards
+import DynamicChoice.SignedRewardExamples
 import DynamicChoice.HistoryEnvelopes
 import DynamicChoice.DelayedLoss
 

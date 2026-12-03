@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T11:36:14.475705+00:00",
-  "theorems": 576,
+  "checked_at_utc": "2026-12-03T13:27:11.659686+00:00",
+  "theorems": 601,
   "module_theorems": {
     "ProducerConsumerSurplus/ClassicalDemand/AppendixMC.lean": 29,
     "ProducerConsumerSurplus/ConsumerDemand/Prerequisites.lean": 1,
@@ -43,11 +43,14 @@
     "ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean": 22,
     "ProducerConsumerSurplus/Supply.lean": 5,
     "ProducerConsumerSurplus/CountableExceptions.lean": 6,
+    "ProducerConsumerSurplus/SurplusIntegrals.lean": 9,
+    "ProducerConsumerSurplus/Variations.lean": 9,
+    "ProducerConsumerSurplus/HicksianIntegrals.lean": 10,
     "ProducerConsumerSurplus/MultivaluedDemand.lean": 11,
-    "ProducerConsumerSurplus/SurplusIntegrals.lean": 8,
-    "ProducerConsumerSurplus/Variations.lean": 9
+    "ProducerConsumerSurplus/RegionalNormality.lean": 6,
+    "ProducerConsumerSurplus/NoIncomeEffects.lean": 8
   },
-  "audited_declarations": 781,
+  "audited_declarations": 816,
   "declarations": [
     {
       "name": "Kreps.ProducerConsumerSurplus.ClassicalDemand.mc_line_hasDerivAt",
@@ -3790,66 +3793,6 @@
       "module": "ProducerConsumerSurplus/CountableExceptions.lean"
     },
     {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility",
-      "kind": "def",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_budget_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_bound",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.multivalued_demand_iff",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
-      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_preferences",
-      "kind": "theorem",
-      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
-    },
-    {
       "name": "Kreps.ProducerConsumerSurplus.ProducerSurplusChange",
       "kind": "def",
       "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
@@ -3876,6 +3819,11 @@
     },
     {
       "name": "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_congr_off_countable",
       "kind": "theorem",
       "module": "ProducerConsumerSurplus/SurplusIntegrals.lean"
     },
@@ -3953,6 +3901,236 @@
       "name": "Kreps.ProducerConsumerSurplus.variations_nonpos_of_price_rise",
       "kind": "theorem",
       "module": "ProducerConsumerSurplus/Variations.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.priceLine_positive",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_quantity_support",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.proposition_12_10d",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.corollary_12_11",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/HicksianIntegrals.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_budget_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_bound",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.multivalued_demand_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_4_preferences",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/MultivaluedDemand.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.MarshallianGood",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.HicksianQuantity",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.SingleQuantityOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.QuantityOrderedOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.NormalGoodOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.InferiorGoodOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.HicksNormalGoodOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.HicksInferiorGoodOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.CorrespondingUtilities",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.marshallianGood_eq_hicksianQuantity",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.singleQuantityOn_corresponding_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.quantityOrderedOn_image_iff",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.lemma_12_14",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_monotoneOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_antitoneOn",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/RegionalNormality.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn",
+      "kind": "def",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.noIncomeEffects_marshallian_eq",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.priceLine_mono",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.indirectUtility_priceLine_antitone",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.indirectUtility_between_endpoint_utilities",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_5",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.exists_marshallianGood_selection",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.problem_12_5_exists",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
+    },
+    {
+      "name": "Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant",
+      "kind": "theorem",
+      "module": "ProducerConsumerSurplus/NoIncomeEffects.lean"
     }
   ],
   "full_build": "passed",
@@ -7511,66 +7689,6 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_budget_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_utility_bound": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.multivalued_demand_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.ProducerConsumerSurplus.problem_12_4_preferences": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
     "Kreps.ProducerConsumerSurplus.ProducerSurplusChange": [
       "propext",
       "Classical.choice",
@@ -7597,6 +7715,11 @@
       "Quot.sound"
     ],
     "Kreps.ProducerConsumerSurplus.consumerSurplusChange_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_congr_off_countable": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -7675,6 +7798,236 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.priceLine_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.expenditure_priceLine_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hasDerivAt_of_continuous_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_quantity_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_selection_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.integral_of_support_on_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.hicksian_integral_on_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_10d_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.proposition_12_10d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.corollary_12_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_denominator_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivaluedUtility_local_insatiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_budget_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_utility_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_utility_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_reference_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.multivalued_demand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4_nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_4_preferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.MarshallianGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.HicksianQuantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.SingleQuantityOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.QuantityOrderedOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.NormalGoodOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.InferiorGoodOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.HicksNormalGoodOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.HicksInferiorGoodOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.CorrespondingUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.marshallianGood_eq_hicksianQuantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.singleQuantityOn_corresponding_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.quantityOrderedOn_image_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.lemma_12_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.quantityOrderedOn_singleton_iff_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.NoIncomeEffectsOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.noIncomeEffects_marshallian_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.priceLine_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.indirectUtility_priceLine_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.indirectUtility_between_endpoint_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.exists_marshallianGood_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.problem_12_5_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ProducerConsumerSurplus.normal_and_inferior_iff_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -7719,19 +8072,22 @@
     "ProducerConsumerSurplus/ClassicalDemand/WelfareBasic.lean": "70fa17372bc662e5bc2fc12a9143819fbf42e0cb77143224acf43a19336c81ba",
     "ProducerConsumerSurplus/Supply.lean": "88af41ddcf06c60816a5a4191832fe39d4495dd96f71558ff88667c5c0e6c3a5",
     "ProducerConsumerSurplus/CountableExceptions.lean": "6b7421b2f4ca45d03bd582ac8766a835b2a526a0259f03056ebd6a5817cabec5",
-    "ProducerConsumerSurplus/MultivaluedDemand.lean": "5305631720027c07d4a7527881d6790d523ad0bd0c9f66b0651e19dd5b465e12",
-    "ProducerConsumerSurplus/SurplusIntegrals.lean": "dd9fa106500fe37c3bb1f5bac9826e5e6c0a6e942537b10d379deb6a1ad0ebff",
+    "ProducerConsumerSurplus/SurplusIntegrals.lean": "e9d8ef33878012356506d5d976ed0750f6748f7a38562b20fb668e3ec82fb2eb",
     "ProducerConsumerSurplus/Variations.lean": "5fcb042746408c2af2c1d9ec9e8e7e6cff155a02ec3a0232e401b8adfa928547",
-    "ProducerConsumerSurplus.lean": "e1f8f80831f7cc472a4d7b2af2e65c431e3a2c15978865d124ab13c147a256cd",
+    "ProducerConsumerSurplus/HicksianIntegrals.lean": "bf1467ff42fe2d8af4562bead9740d56da7130cc5e3dc42ee68427eed475fb4e",
+    "ProducerConsumerSurplus/MultivaluedDemand.lean": "5305631720027c07d4a7527881d6790d523ad0bd0c9f66b0651e19dd5b465e12",
+    "ProducerConsumerSurplus/RegionalNormality.lean": "b444b6d8a5955e1c6d9949fd6158a43a7493afcb8119550da2e4cca466eb0888",
+    "ProducerConsumerSurplus/NoIncomeEffects.lean": "40dee8aa9cb7843a040e439f347ee31b195eab15dc69abd2c9c1f670a12b8821",
+    "ProducerConsumerSurplus.lean": "0d4a0965906302b0d2f39a2d1b39bba6ace3c35fd54b1619201d4aa2f6758300",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "16399f5ec520c50bb719b195714674bc5058b0903f7d2fecdb0e32f215c4c192",
     "lake-manifest.json": "bab1e746da904d3d7e7c3c980e660cf6fde61d643809023b5496cd959152f4ac",
-    "proof-manifest.json": "1b1b44305420915ceec6fb5aced2f9f68bd075a72a7fa995e9a80d9bebaa6910",
+    "proof-manifest.json": "a0c2aff8ae584b5b62562063d630822132eadd89012a0c1a8f979363b2db439b",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "a7aeac50d5afba5c1f77743f35e595389963619eacd3d6d0f34a7686e3b2cf24",
+  "fresh_audit_sha256": "0735a8da707f3f4bf0f7e809832845d87bcee117c2d9654b4cc2596e477d76f6",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 12 checkpoint, pp. 289\u2013305: Proposition 12.2, Definition 12.5, Definition 12.8 and Proposition 12.9 including zero income, Proposition 12.10(a,b), the p. 293 countability result, finite surplus aggregation and selection independence, and the full constructed example for Problem 12.4. The source map distinguishes these from all remaining Chapter 12 obligations. Attributed prerequisite modules are re-audited locally; their source claims are not Chapter 12 coverage.",
+  "scope": "Partial Chapter 12 checkpoint, pp. 289\u2013305: Proposition 12.2, Definition 12.5, Definition 12.8 and Proposition 12.9 including zero income, Proposition 12.10(a,b,d), Corollary 12.11, Assumption 12.12/Definition 12.13 interfaces, full regional Lemma 12.14, and Problem 12.5 with integrability and selection existence derived, the p. 293 countability result, finite surplus aggregation and selection independence, and the full constructed example for Problem 12.4. The source map distinguishes these from all remaining Chapter 12 obligations. Attributed prerequisite modules are re-audited locally; their source claims are not Chapter 12 coverage.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 12, pp. 289\u2013305."
 }

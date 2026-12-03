@@ -17,10 +17,10 @@ related theorem does not change that status. The section statements are paraphra
 | Corollary 11.2, p. 262 | — | Open: identify the budget multiplier with the income derivative under the primitive hypotheses of Proposition 11.1. |
 | Corollary 11.3, pp. 262–263 | `LocalDemand` | Partial: the local Roy identity and its nondegenerate ratio are checked. Deriving its differentiability premise from Proposition 11.1 remains open. |
 | Degenerate marginal utility and utility transforms, pp. 263–264 | — | Open: literal degeneracy examples, representation changes, and the zero-income discussion. `roys_identity_local` remains valid in cross-multiplied form when the income derivative vanishes. |
-| Proposition 11.4, pp. 269–270 | — | Open: assemble all seven properties and the large-income supremum limit under the printed hypotheses. Copied demand theory supplies related continuity, monotonicity and homogeneity prerequisites, but no complete Chapter 11 statement is asserted. |
-| Proposition 11.5, p. 270 | — | Open: equality of indirect utilities iff equality of the corresponding closed convex comprehensive upper-contour hulls. |
-| Corollary 11.6, p. 270 | — | Open: a continuous nondecreasing quasiconcave utility with the same indirect utility. Requires the Chapter 10 upper-contour hull construction. |
-| Proposition 11.7, p. 271 | — | Open: recover a continuous nondecreasing quasiconcave utility from all inequalities `v(p,p·x) ≥ target`. |
+| Proposition 11.4, pp. 269–270 | `IndirectProperties` | Checked: `proposition_11_4` assembles continuity and quasiconvexity on the full nonnegative-income domain, strict increase in income, weak and strict price effects, degree-zero homogeneity, equality with origin utility iff zero income, and convergence to the extended-real supremum of primitive utility as income tends to infinity. |
+| Proposition 11.5, p. 270 | `IndirectRecovery` | Checked: `proposition_11_5` proves both directions of equality of all indirect utilities iff equality of all comprehensive convex upper contours. Only continuity is assumed; empty contours and zero income are included. |
+| Corollary 11.6, p. 270 | `IndirectRecovery` | Checked: `corollary_11_6` applies the actual Chapter 10 `HullUtility` construction, proving continuity, monotonicity, quasiconcavity, identical indirect utility and conditional preservation of local nonsatiation. |
+| Proposition 11.7, p. 271 | `IndirectRecovery` | Checked: `proposition_11_7` proves that a continuous, monotone, quasiconcave utility is the attained maximum of targets satisfying all positive-price indirect-utility inequalities. |
 | Proposition 11.8, pp. 272–274 | — | Open: construct utility from a candidate indirect utility, prove upper semicontinuity, monotonicity and quasiconcavity, and recover the original indirect utility. The normalization, range and unboundedness conditions must be explicit. |
 | Continuity failure recalled from Chapter 10, p. 274 | — | Open: transport the literal contour-set counterexample to the indirect-utility construction. |
 | Proposition 11.9, p. 274 | — | Open: the additional condition (11.7), including necessity and its sufficiency for continuity of reconstructed utility; also Problem 11.4. |
@@ -54,9 +54,9 @@ related theorem does not change that status. The section statements are paraphra
 | --- | --- | --- |
 | Proposition A7.1, p. 534 | `ImplicitFunction` | Checked: `proposition_A7_1` constructs open subsets of the original parameter and unknown domains, a continuously differentiable implicit function, the original base-point value, its defining equation and uniqueness throughout the smaller product neighborhood. Invertibility of the partial continuous linear map is the basis-independent nonsingularity condition. |
 | Nonconvex envelope argument | `NonconvexEnvelope`, `LocalDemand` | Checked prerequisite: uniqueness of Hicksian demand gives differentiability of expenditure without convexity. The five general envelope proofs are attributed selected copies from MWG Production; the expenditure specialization is new. |
-| Earlier demand, preferences, duality and calculus | 37 attributed local modules | Checked prerequisites, not new Chapter 11 coverage. See the [complete provenance table](../THIRD_PARTY_NOTICES.md) and [library map](../README.md). |
+| Earlier demand, preferences, duality and calculus | 45 attributed local modules | Checked prerequisites, including the Chapter 10 closed-hull and recovery construction. See the [complete provenance table](../THIRD_PARTY_NOTICES.md) and [library map](../README.md). |
 
 The chapter text was inventoried from printed pp. 258–288. The displayed statements
-of Proposition 11.12, Problem 11.7 and Proposition A7.1 were also checked against
+of Propositions 11.4–11.7 and 11.12, Problem 11.7 and Proposition A7.1 were checked against
 rendered book pages. Open rows record prospective source obligations rather than
 claims that their complete formal statements have already been independently checked.

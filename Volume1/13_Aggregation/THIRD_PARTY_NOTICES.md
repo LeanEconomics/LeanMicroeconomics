@@ -27,6 +27,7 @@ Shapley–Folkman file is replaced by Mathlib tactics. The root consistency mapp
 the exact source and substitutions for every copied module.
 
 The lifted Carathéodory argument and the replication bounds were already formalized in that
-MWG source. New Kreps wrappers, radius-certificate proofs and fixed-share utility witnesses
+MWG source. New Kreps wrappers, scalar and certificate radius proofs, the Euclidean
+nonattainment counterexample, exact replication grids, and utility witnesses
 are distinguished from these copies in the source map. The MWG book is Mas-Colell, Whinston
 and Green, *Microeconomic Theory*, Oxford University Press (1995).

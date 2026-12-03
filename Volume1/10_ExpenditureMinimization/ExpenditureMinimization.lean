@@ -48,29 +48,28 @@ import ExpenditureMinimization.ConsumerDuality
 import ExpenditureMinimization.CostSupport
 import ExpenditureMinimization.Shephard
 import ExpenditureMinimization.DemandContinuity
-
 import ExpenditureMinimization.Recovery
-
 import ExpenditureMinimization.MonotonicityConvention
-
 import ExpenditureMinimization.Normality
-
 import ExpenditureMinimization.ClosedHullCounterexamples
-
 import ExpenditureMinimization.HullUtility
-
 import ExpenditureMinimization.ClosedHull
 import ExpenditureMinimization.UtilityRecovery
-
 import ExpenditureMinimization.CandidateUtility
 import ExpenditureMinimization.JacksonRecovery
-
 import ExpenditureMinimization.Semicontinuity
-
 import ExpenditureMinimization.DiscontinuousUtility
+import ExpenditureMinimization.WeakenedDuality
+import ExpenditureMinimization.ModifiedExpenditure
+import ExpenditureMinimization.ParabolicContours
+import ExpenditureMinimization.FigureExpenditure
+import ExpenditureMinimization.FigureUtility
+import ExpenditureMinimization.RegularityDependencies
+import ExpenditureMinimization.RegularityExamples
 
 /-!
 # Chapter 10 expenditure minimization and its prerequisites
 
-Partial development. See docs/source-map.md for completed and outstanding obligations.
+All numbered results, mathematical examples and exercises are implemented.
+See docs/source-map.md for exact coverage, conventions and regularity dependencies.
 -/

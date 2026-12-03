@@ -20,10 +20,14 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.FunProp
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
 set_option autoImplicit false
 
 /-
@@ -3932,6 +3936,82 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Why a welfare selector may have to be discontinuous
+
+Kreps I, p. 178. The origin is efficient in the utility set containing the origin
+and the vertical half-line `(1,t)` for `t < 0`. Its closure contains `(1,0)`,
+which strictly dominates the origin. Consequently no continuous strictly
+increasing welfare functional can attain its maximum at the origin on this set.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+open Filter
+open scoped Topology
+
+/-- An efficient origin with a strictly dominating point in the closure of the domain. -/
+def DiscontinuousSelectionDomain : Set (Fin 2 → ℝ) :=
+  {v | v = 0 ∨ (v 0 = 1 ∧ v 1 < 0)}
+
+/-- The example is an infinite domain, so it does not contradict the finite-menu result. -/
+theorem discontinuous_selection_infinite : DiscontinuousSelectionDomain.Infinite := by
+  apply Set.infinite_of_injective_forall_mem
+    (f := fun n : ℕ => (![1, -((n : ℝ) + 1)] : Fin 2 → ℝ))
+  · intro n m he
+    have he₁ := congrFun he 1
+    have hreal : (n : ℝ) = m := by simpa using he₁
+    exact_mod_cast hreal
+  · intro n
+    exact Or.inr ⟨by simp, by
+      change -((n : ℝ) + 1) < 0
+      linarith [Nat.cast_nonneg (α := ℝ) n]⟩
+
+/-- The origin is efficient: every other feasible point has a negative coordinate. -/
+theorem discontinuous_selection_efficient :
+    ParetoEfficient (fun h => UtilityPref (fun v : Fin 2 → ℝ => v h))
+      DiscontinuousSelectionDomain 0 := by
+  refine ⟨Or.inl rfl, ?_⟩
+  intro v hv hdom
+  rcases hv with rfl | hv
+  · obtain ⟨h, hh⟩ := hdom.2
+    exact hh.2 hh.1
+  · exact (not_le.mpr hv.2) (hdom.1 1)
+
+/-- No continuous strictly increasing welfare functional selects this efficient origin. -/
+theorem no_continuous_welfare_selector (W : (Fin 2 → ℝ) → ℝ)
+    (hc : Continuous W) (hm : StrictMono W) :
+    ¬∀ v ∈ DiscontinuousSelectionDomain, W v ≤ W 0 := by
+  intro hmax
+  have hcurve : Continuous (fun t : ℝ => W (![1, -t] : Fin 2 → ℝ)) :=
+    hc.comp (by fun_prop)
+  have hc₀ : ContinuousAt (fun t : ℝ => W (![1, -t] : Fin 2 → ℝ)) 0 :=
+    hcurve.continuousAt
+  have hlim : Tendsto (fun t : ℝ => W (![1, -t] : Fin 2 → ℝ))
+      (𝓝[>] (0 : ℝ)) (𝓝 (W (![1, 0] : Fin 2 → ℝ))) := by
+    simpa using hc₀.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  have hle : W (![1, 0] : Fin 2 → ℝ) ≤ W 0 := by
+    apply le_of_tendsto hlim
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have htpos : (0 : ℝ) < t := ht
+    exact hmax ![1, -t] (Or.inr ⟨by simp, by simpa using neg_neg_of_pos htpos⟩)
+  have hlt : (0 : Fin 2 → ℝ) < ![1, 0] := by
+    apply lt_of_le_not_ge
+    · intro h
+      fin_cases h <;> norm_num
+    · intro h
+      have he := h 0
+      norm_num at he
+  exact (not_le.mpr (hm hlt)) hle
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Endowment decomposition and efficient net outcomes
 
 Kreps I, p. 191, second conclusion and Problem 8.10. After subtracting private
@@ -3962,6 +4042,83 @@ theorem endowment_frontier_invariant (z z' : S → ℝ) (e e' : SyndicateAllocat
     ParetoFrontier p (SharingDomain (fun s => z s + ∑ h, e s h) b) =
       ParetoFrontier p (SharingDomain (fun s => z' s + ∑ h, e' s h) b) := by
   rw [funext htotal]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Figure 8.1 and sequential selection
+
+Kreps I, pp. 176–177. The figure supplies ordinal comparisons rather than numerical
+coordinates. The coordinates here preserve every comparison and equality in the
+six-state picture; indices `0,...,5` represent printed states `x₁,...,x₆`.
+The whole dominance relation, frontier and both sequential orders are checked.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- An ordinally faithful numerical realization of all six plotted utility imputations. -/
+def Figure81Utility (x : Fin 6) (h : Fin 2) : ℝ :=
+  ![![1, 2], ![2, 4], ![4, 4], ![3, 0], ![5, 3], ![6, 1]] x h
+
+/-- The two represented household rankings in Figure 8.1. -/
+def Figure81Pref (h : Fin 2) : Fin 6 → Fin 6 → Prop :=
+  UtilityPref (fun x => Figure81Utility x h)
+
+/-- The exact seven dominance pairs described by the plotted six-state configuration. -/
+theorem figure_8_1_dominance (x y : Fin 6) : ParetoDominates Figure81Pref x y ↔
+    (y = 0 ∧ (x = 1 ∨ x = 2 ∨ x = 4)) ∨ (y = 1 ∧ x = 2) ∨
+      (y = 3 ∧ (x = 2 ∨ x = 4 ∨ x = 5)) := by
+  fin_cases x <;> fin_cases y <;>
+    norm_num [ParetoDominates, Figure81Pref, Figure81Utility, UtilityPref, Strict,
+      Fin.forall_fin_succ, Fin.exists_fin_succ]
+
+/-- Exactly printed states `x₃`, `x₅` and `x₆` form the frontier. -/
+theorem figure_8_1_frontier (x : Fin 6) : ParetoEfficient Figure81Pref Set.univ x ↔
+    x = 2 ∨ x = 4 ∨ x = 5 := by
+  simp only [ParetoEfficient, Set.mem_univ, true_and, figure_8_1_dominance]
+  fin_cases x <;> simp [Fin.forall_fin_succ]
+
+/-- Prioritizing household 1 then 2 selects printed `x₆`. -/
+theorem figure_8_1_order12 :
+    PrefChoice (Figure81Pref 1) (PrefChoice (Figure81Pref 0) Set.univ) = {5} := by
+  ext x
+  fin_cases x <;> norm_num [PrefChoice, Figure81Pref, Figure81Utility, UtilityPref,
+    Fin.forall_fin_succ]
+
+/-- Prioritizing household 2 then 1 selects printed `x₃`. -/
+theorem figure_8_1_order21 :
+    PrefChoice (Figure81Pref 0) (PrefChoice (Figure81Pref 1) Set.univ) = {2} := by
+  ext x
+  fin_cases x <;> norm_num [PrefChoice, Figure81Pref, Figure81Utility, UtilityPref,
+    Fin.forall_fin_succ]
+
+/-- The two possible priority orders both miss the efficient printed state `x₅`. -/
+theorem figure_8_1_selection_misses : ParetoEfficient Figure81Pref Set.univ 4 ∧
+    (4 : Fin 6) ∉ PrefChoice (Figure81Pref 1) (PrefChoice (Figure81Pref 0) Set.univ) ∪
+      PrefChoice (Figure81Pref 0) (PrefChoice (Figure81Pref 1) Set.univ) := by
+  rw [figure_8_1_frontier, figure_8_1_order12, figure_8_1_order21]
+  norm_num
+
+/-- Efficiency alone does not make an outcome preferable to an inefficient one for everyone. -/
+theorem efficiency_does_not_rank_policies :
+    ParetoEfficient Figure81Pref Set.univ 5 ∧ ¬ParetoEfficient Figure81Pref Set.univ 0 ∧
+      Strict (Figure81Pref 0) 5 0 ∧ Strict (Figure81Pref 1) 0 5 := by
+  rw [figure_8_1_frontier, figure_8_1_frontier]
+  norm_num [Strict, Figure81Pref, Figure81Utility, UtilityPref]
+
+/-- Pareto dominance and strict Pareto dominance are generally incomplete. -/
+theorem pareto_not_complete_example :
+    ¬ParetoDominates Figure81Pref 2 4 ∧ ¬ParetoDominates Figure81Pref 4 2 ∧
+      ¬StrictlyParetoDominates Figure81Pref 2 4 ∧
+      ¬StrictlyParetoDominates Figure81Pref 4 2 := by
+  norm_num [figure_8_1_dominance, StrictlyParetoDominates, Strict, Figure81Pref,
+    Figure81Utility, UtilityPref, Fin.forall_fin_succ]
 
 end Kreps.SocialChoiceEfficiency
 
@@ -4291,6 +4448,80 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# The exact Kreps Borda convention and tie example
+
+Kreps I, p. 172 and its footnote. The printed descending scores equal the number
+of alternatives plus one minus the reused ascending average ranks. This affine
+conversion preserves the social ranking and handles tied ranks exactly.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*}
+
+/-- Kreps's descending average Borda score, with the highest rank receiving `N`. -/
+noncomputable def KrepsBordaScore [Fintype X] (r : X → X → Prop) (x : X) : ℚ :=
+  Fintype.card X + 1 - bordaPoints r x
+
+/-- The book's score-sum comparison agrees exactly with the imported average-rank convention. -/
+theorem kreps_borda_score_bridge [Fintype H] [Fintype X] (p : Profile H X) (x y : X) :
+    (∑ h, KrepsBordaScore (p h) y) ≤ (∑ h, KrepsBordaScore (p h) x) ↔ bordaSWF p x y := by
+  simp only [KrepsBordaScore, Finset.sum_sub_distrib, bordaSWF]
+  exact sub_le_sub_iff_left _
+
+/-- The literal six-alternative footnote assigns scores 6, 4, 4, 4, 1.5, 1.5. -/
+theorem kreps_borda_tie_example : ∀ x : Fin 6,
+    KrepsBordaScore (natPref (![5, 4, 4, 4, 1, 1] : Fin 6 → ℕ)) x =
+      (![6, 4, 4, 4, 3 / 2, 3 / 2] : Fin 6 → ℚ) x := by
+  intro x
+  fin_cases x <;>
+    simp only [KrepsBordaScore, bordaPoints_natPref, Finset.card_filter, Fin.sum_univ_succ] <;>
+    norm_num
+
+/-- Reordering people preserves all Borda comparisons. -/
+theorem borda_permute [Fintype H] [Fintype X] (p : Profile H X) (e : Equiv.Perm H) :
+    bordaSWF (fun h => p (e h)) = bordaSWF p := by
+  funext x y
+  unfold bordaSWF
+  rw [Equiv.sum_comp e (fun h => bordaPoints (p h) x),
+    Equiv.sum_comp e (fun h => bordaPoints (p h) y)]
+
+/-- Borda has no dictator whenever society and the alternative set each contain two members. -/
+theorem kreps_borda_nondictatorial [Fintype H] [Nontrivial H] [Fintype X]
+    {x y : X} (hxy : x ≠ y) : ¬Dictatorship (bordaSWF (ι := H) (X := X)) := by
+  classical
+  rintro ⟨i, hi⟩
+  obtain ⟨j, hji⟩ := exists_ne i
+  let p : Profile H X := fun h => natPref (fun z =>
+    if h = i then (if z = x then 1 else 0) else if h = j then (if z = y then 1 else 0) else 0)
+  have hp : p ∈ RationalProfiles H X := fun _ => natPref_rational _
+  have hiStrict : Strict (p i) x y := by simp [p, Strict, natPref, hxy.symm]
+  have hjStrict : Strict (p j) y x := by simp [p, Strict, natPref, hji, hxy]
+  have hs₁ := hi p hp x y hiStrict
+  have hs₂ := hi (fun h => p (Equiv.swap i j h)) (fun h => hp _) y x
+    (by simpa using hjStrict)
+  rw [borda_permute p (Equiv.swap i j)] at hs₂
+  exact hs₁.2 hs₂.1
+
+/-- Changing the cardinal scores to their squares can change the social comparison (p. 174). -/
+theorem borda_cardinalization_matters :
+    let p : Profile (Fin 2) (Fin 4) := fun h => natPref (![![4, 3, 2, 1], ![1, 2, 4, 3]] h)
+    (∑ h, KrepsBordaScore (p h) 0) = (∑ h, KrepsBordaScore (p h) 1) ∧
+      (∑ h, (KrepsBordaScore (p h) 1) ^ 2) < (∑ h, (KrepsBordaScore (p h) 0) ^ 2) := by
+  intro p
+  simp only [p, KrepsBordaScore, bordaPoints_natPref,
+    Finset.card_filter, Fin.sum_univ_succ]
+  norm_num
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Literal voting and betting examples
 
 Kreps I, pp. 171–172 and 193. The four alternatives in the Borda example are
@@ -4379,6 +4610,270 @@ theorem sequential_not_printedIIA :
     subst this
     norm_num [p, natPref, Indifferent])
   norm_num [p, natPref] at hbad
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal logarithmic resource-division problem
+
+Kreps I, Problem 8.11 and Figure 8.4, p. 196. The maximizing allocation gives
+person 1 `(20/3, 120/11)` and person 2 `(25/3, 100/11)`. A global logarithm bound
+proves optimality over every positive allocation satisfying the two resource
+inequalities. No numerical approximation to logarithms is used.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- Person 1's utility in the printed example. -/
+noncomputable def LogDivisionUtility1 (x₁ x₂ : ℝ) : ℝ :=
+  6 + (2 / 5) * Real.log x₁ + (3 / 5) * Real.log x₂
+
+/-- Person 2's utility in the printed example. -/
+noncomputable def LogDivisionUtility2 (y₁ y₂ : ℝ) : ℝ :=
+  8 + Real.log y₁ + Real.log y₂
+
+/-- The printed welfare functional gives twice the worse utility plus the better one. -/
+noncomputable def TwiceMinimumWelfare (u v : ℝ) : ℝ := 2 * min u v + max u v
+
+/-- A global logarithm tangent inequality on strictly positive consumption. -/
+theorem log_division_tangent {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    Real.log y - Real.log x ≤ y / x - 1 := by
+  rw [← Real.log_div (ne_of_gt hy) (ne_of_gt hx)]
+  exact Real.log_le_sub_one_of_pos (div_pos hy hx)
+
+/-- The printed functional never exceeds the weighted utility with weights `(2,1)`. -/
+theorem twiceMinimum_le_weighted (u v : ℝ) : TwiceMinimumWelfare u v ≤ 2 * u + v := by
+  unfold TwiceMinimumWelfare
+  rcases le_total u v with h | h
+  · rw [min_eq_left h, max_eq_right h]
+  · rw [min_eq_right h, max_eq_left h]
+    linarith
+
+/-- Person 1 is the worse-off person at the proposed division, by exact logarithm bounds. -/
+theorem log_division_candidate_order :
+    LogDivisionUtility1 (20 / 3) (120 / 11) ≤ LogDivisionUtility2 (25 / 3) (100 / 11) := by
+  have h₁ : Real.log (20 / 3 : ℝ) ≤ Real.log (120 / 11 : ℝ) :=
+    Real.log_le_log (by norm_num) (by norm_num)
+  have h₂ : 0 ≤ Real.log (25 / 3 : ℝ) := Real.log_nonneg (by norm_num)
+  have h₃ := log_division_tangent (x := (100 / 11 : ℝ)) (y := 120 / 11)
+    (by norm_num) (by norm_num)
+  norm_num at h₃
+  unfold LogDivisionUtility1 LogDivisionUtility2
+  linarith
+
+/-- The proposed allocation globally maximizes the supporting weighted utility. -/
+theorem log_division_weighted_maximum {x₁ x₂ y₁ y₂ : ℝ}
+    (hx₁ : 0 < x₁) (hx₂ : 0 < x₂) (hy₁ : 0 < y₁) (hy₂ : 0 < y₂)
+    (h₁ : x₁ + y₁ ≤ 15) (h₂ : x₂ + y₂ ≤ 20) :
+    2 * LogDivisionUtility1 x₁ x₂ + LogDivisionUtility2 y₁ y₂ ≤
+      2 * LogDivisionUtility1 (20 / 3) (120 / 11) +
+        LogDivisionUtility2 (25 / 3) (100 / 11) := by
+  have ha := log_division_tangent (x := (20 / 3 : ℝ)) (by norm_num) hx₁
+  have hb := log_division_tangent (x := (120 / 11 : ℝ)) (by norm_num) hx₂
+  have hc := log_division_tangent (x := (25 / 3 : ℝ)) (by norm_num) hy₁
+  have hd := log_division_tangent (x := (100 / 11 : ℝ)) (by norm_num) hy₂
+  norm_num at ha hb hc hd
+  unfold LogDivisionUtility1 LogDivisionUtility2
+  linarith
+
+/-- **Problem 8.11**, the explicit feasible division maximizes the printed social functional. -/
+theorem problem_8_11 :
+    (0 : ℝ) < 20 / 3 ∧ (0 : ℝ) < 120 / 11 ∧
+      (0 : ℝ) < 25 / 3 ∧ (0 : ℝ) < 100 / 11 ∧
+      (20 / 3 : ℝ) + 25 / 3 = 15 ∧ (120 / 11 : ℝ) + 100 / 11 = 20 ∧
+      ∀ x₁ x₂ y₁ y₂ : ℝ, 0 < x₁ → 0 < x₂ → 0 < y₁ → 0 < y₂ →
+        x₁ + y₁ ≤ 15 → x₂ + y₂ ≤ 20 →
+        TwiceMinimumWelfare (LogDivisionUtility1 x₁ x₂) (LogDivisionUtility2 y₁ y₂) ≤
+          TwiceMinimumWelfare (LogDivisionUtility1 (20 / 3) (120 / 11))
+            (LogDivisionUtility2 (25 / 3) (100 / 11)) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, ?_⟩
+  intro x₁ x₂ y₁ y₂ hx₁ hx₂ hy₁ hy₂ h₁ h₂
+  have he : TwiceMinimumWelfare (LogDivisionUtility1 (20 / 3) (120 / 11))
+      (LogDivisionUtility2 (25 / 3) (100 / 11)) =
+      2 * LogDivisionUtility1 (20 / 3) (120 / 11) +
+        LogDivisionUtility2 (25 / 3) (100 / 11) := by
+    rw [TwiceMinimumWelfare, min_eq_left log_division_candidate_order,
+      max_eq_right log_division_candidate_order]
+  rw [he]
+  exact (twiceMinimum_le_weighted _ _).trans
+    (log_division_weighted_maximum hx₁ hx₂ hy₁ hy₂ h₁ h₂)
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The printed majority rule and two alternatives
+
+Kreps I, p. 171 and Problem 8.2. The rule counts weak votes and compares twice
+that count with society's size. Its literal independence, completeness, unanimity
+and lack of a dictator are proved on the full rational domain. With only two
+alternatives, completeness and reflexivity also give transitivity.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*} [Fintype H]
+
+/-- The printed majority relation is complete for every rational profile. -/
+theorem krepsMajority_complete {p : Profile H X} (hr : ∀ h, Rational (p h)) :
+    Complete (KrepsMajority p) := by
+  classical
+  intro x y
+  have hcount := Finset.card_filter_add_card_filter_not (s := Finset.univ)
+    (fun h => p h x y)
+  have hle : (Finset.univ.filter fun h => ¬p h x y).card ≤
+      (Finset.univ.filter fun h => p h y x).card := by
+    apply Finset.card_le_card
+    intro h hh
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hr h).1 y x |>.resolve_right
+      (Finset.mem_filter.mp hh).2⟩
+  simp only [Finset.card_univ] at hcount
+  unfold KrepsMajority
+  omega
+
+/-- The weak-vote rule satisfies exactly the one-direction independence printed in the book. -/
+theorem krepsMajority_printedIIA : PrintedIIA (KrepsMajority (H := H) (X := X)) := by
+  classical
+  intro p _ q _ x y hs
+  have he : (Finset.univ.filter fun h => p h x y) =
+      Finset.univ.filter fun h => q h x y := by ext h; simp [hs h]
+  simp only [KrepsMajority, he]
+
+/-- Unanimous strict preferences become strict social preferences in a nonempty society. -/
+theorem krepsMajority_unanimity [Nonempty H] :
+    Unanimity (KrepsMajority (H := H) (X := X)) := by
+  classical
+  intro p _ x y hp
+  have hf : (Finset.univ.filter fun h => p h x y) = Finset.univ := by
+    ext h; simp [(hp h).1]
+  have hg : (Finset.univ.filter fun h => p h y x) = ∅ := by
+    ext h; simp [(hp h).2]
+  have hn := Fintype.card_pos (α := H)
+  simp only [Strict, KrepsMajority, hf, hg, Finset.card_univ, Finset.card_empty]
+  omega
+
+/-- With at least two people and two alternatives, the printed rule has no dictator. -/
+theorem krepsMajority_not_dictatorial (hn : 2 ≤ Fintype.card H) {x y : X} (hxy : x ≠ y) :
+    ¬Dictatorship (KrepsMajority (H := H) (X := X)) := by
+  classical
+  rintro ⟨i, hi⟩
+  let p : Profile H X := fun h => natPref
+    (fun z => if z = x then (if h = i then 1 else 0) else (if h = i then 0 else 1))
+  have hp : p ∈ RationalProfiles H X := fun _ => natPref_rational _
+  have hstrict : Strict (p i) x y := by simp [p, natPref, Strict, hxy.symm]
+  have hs := hi p hp x y hstrict
+  have he : (Finset.univ.filter fun h => p h y x) = Finset.univ.erase i := by
+    ext h
+    by_cases hh : h = i
+    · subst h
+      simp [p, natPref, hxy.symm]
+    · simp [p, natPref, hxy.symm, hh]
+  have hcard : (Finset.univ.erase i).card = Fintype.card H - 1 := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ]
+  apply hs.2
+  simp only [KrepsMajority, he, hcard]
+  omega
+
+/-- Two alternatives leave no room for a transitivity cycle. -/
+theorem complete_two_rational (r : Fin 2 → Fin 2 → Prop) (hc : Complete r) : Rational r := by
+  refine ⟨hc, fun x y z hxy hyz => ?_⟩
+  have hr := complete_refl hc
+  fin_cases x <;> fin_cases y <;> fin_cases z <;> simp_all
+
+/-- **Problem 8.2**, two-alternative majority satisfies the axioms without a dictator. -/
+theorem problem_8_2 :
+    SocialPreference (KrepsMajority (H := Fin 3) (X := Fin 2)) ∧
+      Unanimity (KrepsMajority (H := Fin 3) (X := Fin 2)) ∧
+      PrintedIIA (KrepsMajority (H := Fin 3) (X := Fin 2)) ∧
+      ¬Dictatorship (KrepsMajority (H := Fin 3) (X := Fin 2)) :=
+  ⟨fun _ hp => complete_two_rational _ (krepsMajority_complete hp),
+    krepsMajority_unanimity, krepsMajority_printedIIA,
+    krepsMajority_not_dictatorial (by decide) (x := (0 : Fin 2)) (y := 1) (by decide)⟩
+
+/-- The weighted version of the book's weak-vote comparison. -/
+noncomputable def WeightedKrepsMajority (a : H → ℝ) (p : Profile H X) (x y : X) : Prop :=
+  by classical exact (∑ h, a h) ≤ 2 * ∑ h ∈ Finset.univ.filter (fun h => p h x y), a h
+
+/-- The p. 172 footnote: a person holding over half the weight is a dictator. -/
+theorem weighted_majority_dictator (a : H → ℝ) (ha : ∀ h, 0 ≤ a h)
+    (i : H) (hi : (∑ h, a h) < 2 * a i) :
+    IsDictator (RationalProfiles H X) (WeightedKrepsMajority a) i := by
+  classical
+  intro p _ x y hs
+  have hxy : a i ≤ ∑ h ∈ Finset.univ.filter (fun h => p h x y), a h :=
+    Finset.single_le_sum (fun h _ => ha h) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hs.1⟩)
+  have hnot : a i ≤ ∑ h ∈ Finset.univ.filter (fun h => ¬p h y x), a h :=
+    Finset.single_le_sum (fun h _ => ha h) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hs.2⟩)
+  have htotal := Finset.sum_filter_add_sum_filter_not Finset.univ (fun h => p h y x) a
+  change (∑ h, a h) ≤ 2 * (∑ h ∈ Finset.univ.filter (fun h => p h x y), a h) ∧
+    ¬(∑ h, a h) ≤ 2 * (∑ h ∈ Finset.univ.filter (fun h => p h y x), a h)
+  constructor <;> linarith
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal pillow bet as an ex ante Pareto improvement
+
+Kreps I, pp. 193–194. State 0 is natural down and state 1 artificial filler;
+household 0 is Bob and household 1 Joe. The two subjective assessments make
+both people strictly prefer the bet, while each realized state destroys 50 dollars.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- The state-contingent net monetary gains after paying for the destroyed pillow. -/
+def PillowBet : SyndicateAllocation (Fin 2) (Fin 2) := ![![-100, 50], ![150, -200]]
+
+/-- Bob assigns probability 1/5 to natural down, whereas Joe assigns 9/10. -/
+noncomputable def PillowBeliefs (h s : Fin 2) : ℝ := ![![1 / 5, 4 / 5], ![9 / 10, 1 / 10]] h s
+
+/-- The literal subjective assessments are strictly positive probability distributions. -/
+theorem pillow_probabilities : (∀ h s, 0 < PillowBeliefs h s) ∧
+    ∀ h, (∑ s, PillowBeliefs h s) = 1 := by
+  constructor
+  · intro h s
+    fin_cases h <;> fin_cases s <;> norm_num [PillowBeliefs]
+  · intro h
+    fin_cases h <;> norm_num [PillowBeliefs, Fin.sum_univ_two]
+
+/-- Under risk-neutral subjective utility, the bet strictly Pareto dominates doing nothing. -/
+theorem pillow_ex_ante_pareto :
+    StrictlyParetoDominates
+      (fun h => UtilityPref (SyndicateUtility (fun _ x => x) PillowBeliefs h)) PillowBet 0 := by
+  intro h
+  fin_cases h <;> norm_num [Strict, UtilityPref, SyndicateUtility, Fin.sum_univ_two,
+    PillowBet, PillowBeliefs]
+
+/-- Both available actions satisfy the zero-resource bound; the bet wastes resources. -/
+theorem pillow_feasible_and_cost :
+    PillowBet ∈ SyndicateResources (fun _ => 0) ∧
+      (0 : SyndicateAllocation (Fin 2) (Fin 2)) ∈ SyndicateResources (fun _ => 0) ∧
+      ∀ s, (∑ h, PillowBet s h) = -50 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro s
+    fin_cases s <;> norm_num [PillowBet, Fin.sum_univ_two]
+  · intro s
+    simp
+  · intro s
+    fin_cases s <;> norm_num [PillowBet, Fin.sum_univ_two]
 
 end Kreps.SocialChoiceEfficiency
 
@@ -4704,6 +5199,160 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# Remaining voting exercises
+
+Kreps I, Problems 8.1(c) and 8.3(b), p. 195. A pure dictator who preserves ties
+is not a full sequential dictatorship in any ordering. A nine-person single-peaked
+profile has a different plurality winner and pairwise-majority winner.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- A pure dictator need not coincide with any ordering of the full two-person sequence. -/
+theorem pure_dictator_not_full_sequence (e : Equiv.Perm (Fin 2)) :
+    ∃ p ∈ RationalProfiles (Fin 2) (Fin 4),
+      dictatorSWF 0 p ≠ lexRel (fun h => p (e h)) := by
+  let p : Profile (Fin 2) (Fin 4) := fun h => natPref (fun z => if h = 0 then 0 else z.val)
+  refine ⟨p, fun _ => natPref_rational _, ?_⟩
+  intro he
+  have hd : dictatorSWF 0 p 0 1 := by simp [dictatorSWF, p, natPref]
+  rw [he] at hd
+  have hbad := hd (e.symm 1) (fun l hl => by
+    have hlne : e l ≠ 1 := by
+      intro h
+      have heq : l = e.symm 1 := by simpa using congrArg e.symm h
+      exact (ne_of_lt hl) heq
+    have hlzero : e l = 0 := by omega
+    simp [p, hlzero, natPref, Indifferent])
+  simp [p, natPref] at hbad
+
+/-- **Problem 8.1(c)**, the printed axioms do not force a full sequential dictatorship. -/
+theorem problem_8_1c :
+    ∃ F : Profile (Fin 2) (Fin 4) → Fin 4 → Fin 4 → Prop,
+      SocialPreference F ∧ Unanimity F ∧ PrintedIIA F ∧
+        ∀ e : Equiv.Perm (Fin 2), ∃ p ∈ RationalProfiles (Fin 2) (Fin 4),
+          F p ≠ lexRel (fun h => p (e h)) :=
+  ⟨dictatorSWF 0, (problem_8_1a 0).1, (problem_8_1a 0).2.1,
+    (problem_8_1a 0).2.2, pure_dictator_not_full_sequence⟩
+
+/-- Four voters peak at 0, three at 1, and two at 2; all rankings are single-peaked. -/
+def PluralityExample : Profile (Fin 9) (Fin 3) := fun h =>
+  natPref (if h.val < 4 then ![3, 2, 1] else if h.val < 7 then ![2, 3, 1] else ![1, 2, 3])
+
+/-- Every ranking in the plurality example is rational, strict and single-peaked. -/
+theorem plurality_example_domain : ∀ h,
+    Rational (PluralityExample h) ∧ NoIndifference (PluralityExample h) ∧
+      NoValley (PluralityExample h) := by
+  intro h
+  refine ⟨natPref_rational _, ?_, ?_⟩
+  · unfold NoIndifference PluralityExample natPref
+    fin_cases h <;> decide
+  · unfold NoValley PluralityExample natPref Strict
+    fin_cases h <;> decide
+
+/-- Count voters who rank a given alternative weakly above every alternative. -/
+noncomputable def PluralityVotes {H X : Type*} [Fintype H] (p : Profile H X) (x : X) : ℕ :=
+  by classical exact (Finset.univ.filter fun h => ∀ y, p h x y).card
+
+/-- Numerical rankings allow finite plurality counts to be computed by ordinary decidability. -/
+theorem pluralityVotes_nat {H X : Type*} [Fintype H] [Fintype X]
+    (u : H → X → ℕ) (x : X) :
+    PluralityVotes (fun h => natPref (u h)) x =
+      (Finset.univ.filter fun h => ∀ y, u h y ≤ u h x).card := by
+  unfold PluralityVotes natPref
+  exact congrArg Finset.card (Finset.filter_congr_decidable Finset.univ _ _)
+
+/-- Numerical rankings also give a computable expression for the printed majority rule. -/
+theorem krepsMajority_nat {H X : Type*} [Fintype H] (u : H → X → ℕ) (x y : X) :
+    KrepsMajority (fun h => natPref (u h)) x y ↔
+      Fintype.card H ≤ 2 * (Finset.univ.filter fun h => u h y ≤ u h x).card := by
+  unfold KrepsMajority natPref
+  rw [Finset.filter_congr_decidable]
+
+/-- The vote totals are four, three and two, so alternative 0 wins plurality uniquely. -/
+theorem plurality_example_counts : PluralityVotes PluralityExample 0 = 4 ∧
+    PluralityVotes PluralityExample 1 = 3 ∧ PluralityVotes PluralityExample 2 = 2 := by
+  unfold PluralityExample
+  simp only [pluralityVotes_nat]
+  decide
+
+/-- Alternative 1 strictly defeats each other alternative in a pairwise vote. -/
+theorem plurality_example_majority : Strict (KrepsMajority PluralityExample) 1 0 ∧
+    Strict (KrepsMajority PluralityExample) 1 2 := by
+  unfold Strict PluralityExample
+  simp only [krepsMajority_nat]
+  decide
+
+/-- The plurality winner ranks second, exactly as requested in the paragraph on p. 173. -/
+theorem plurality_example_second : Strict (KrepsMajority PluralityExample) 0 2 := by
+  unfold Strict PluralityExample
+  simp only [krepsMajority_nat]
+  decide
+
+/-- **Problem 8.3(b)**, unique plurality and pairwise-majority winners differ. -/
+theorem problem_8_3b :
+    (∀ y : Fin 3, y ≠ 0 → PluralityVotes PluralityExample y <
+      PluralityVotes PluralityExample 0) ∧
+      (∀ y : Fin 3, y ≠ 1 → Strict (KrepsMajority PluralityExample) 1 y) := by
+  constructor
+  · intro y hy
+    fin_cases y <;> simp_all [plurality_example_counts.1, plurality_example_counts.2.1,
+      plurality_example_counts.2.2]
+  · intro y hy
+    fin_cases y
+    · exact plurality_example_majority.1
+    · exact (hy rfl).elim
+    · exact plurality_example_majority.2
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Normalizing welfare weights
+
+Kreps I, p. 179. Positive rescaling preserves all weighted maximizers, and any
+nonzero nonnegative finite weight vector can therefore be normalized to sum to one.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+variable {H X : Type*} [Fintype H]
+
+/-- Positive scaling leaves every pairwise comparison of weighted utility unchanged. -/
+theorem weighted_sum_positive_scale (a : H → ℝ) (u : H → X → ℝ)
+    {t : ℝ} (ht : 0 < t) (x y : X) :
+    (∑ h, (t * a h) * u h x) ≤ (∑ h, (t * a h) * u h y) ↔
+      (∑ h, a h * u h x) ≤ (∑ h, a h * u h y) := by
+  simp only [mul_assoc, ← Finset.mul_sum, mul_le_mul_iff_right₀ ht]
+
+/-- Nonnegative nonzero weights can be normalized without changing any maximizing comparisons. -/
+theorem welfare_weights_normalize (a : H → ℝ) (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0)
+    (u : H → X → ℝ) :
+    ∃ b : H → ℝ, (∀ h, 0 ≤ b h) ∧ (∑ h, b h) = 1 ∧
+      ∀ x y, (∑ h, b h * u h x) ≤ (∑ h, b h * u h y) ↔
+        (∑ h, a h * u h x) ≤ (∑ h, a h * u h y) := by
+  obtain ⟨i, hi⟩ := nonzero_weights_positive ha hne
+  have hsum : 0 < ∑ h, a h :=
+    lt_of_lt_of_le hi (Finset.single_le_sum (fun h _ => ha h) (Finset.mem_univ i))
+  refine ⟨fun h => (1 / (∑ j, a j)) * a h,
+    fun h => mul_nonneg (one_div_nonneg.mpr hsum.le) (ha h), ?_, ?_⟩
+  · rw [← Finset.mul_sum, one_div_mul_cancel (ne_of_gt hsum)]
+  · exact weighted_sum_positive_scale a u (one_div_pos.mpr hsum)
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Selecting every efficient imputation by a strictly increasing welfare functional
 
 Kreps I, Problem 8.5, p. 195, and the converse discussion on p. 178. The explicit
@@ -4852,6 +5501,176 @@ theorem finite_efficient_continuous_welfare [Finite H] {A : Set X} (hA : A.Finit
   · have hz := le_antisymm (not_lt.mp hd) (welfareDeficit_nonneg _ _)
     have he := efficient_zero_deficit hx hy hz
     rw [he, hself]
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Nonconvex utility images and unsupported efficient points
+
+Kreps I, Figure 8.2, pp. 180–182, and Problem 8.6, p. 195. Concave utilities
+on a convex feasible domain need not have a convex image. Separately, a finite
+nonconvex utility set can have an efficient point selected by no nonzero
+nonnegative linear weighting.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- A linear utility and a concave quadratic utility on the real line. -/
+def ParabolaUtilities (h : Fin 2) (x : ℝ) : ℝ := ![x, -(x ^ 2)] h
+
+/-- Both utilities are concave on the convex real-line domain. -/
+theorem parabola_utilities_concave : ∀ h, ConcaveOn ℝ Set.univ (ParabolaUtilities h) := by
+  intro h
+  fin_cases h
+  · exact concaveOn_id convex_univ
+  · exact (Even.convexOn_pow (𝕜 := ℝ) (by decide : Even 2)).neg
+
+/-- **Problem 8.6**, the feasible utility image fails convexity. -/
+theorem problem_8_6 :
+    ¬Convex ℝ (Set.range (fun x : ℝ => UtilityImputation ParabolaUtilities x)) := by
+  intro hc
+  have hmid := hc (show UtilityImputation ParabolaUtilities (-1) ∈
+      Set.range (fun x : ℝ => UtilityImputation ParabolaUtilities x) from ⟨-1, rfl⟩)
+    (show UtilityImputation ParabolaUtilities 1 ∈
+      Set.range (fun x : ℝ => UtilityImputation ParabolaUtilities x) from ⟨1, rfl⟩)
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+  obtain ⟨z, hz⟩ := hmid
+  have h₀ := congrFun hz 0
+  have h₁ := congrFun hz 1
+  norm_num [UtilityImputation, ParabolaUtilities] at h₀ h₁
+  rcases h₁ with h₁ | h₁ <;> linarith
+
+/-- Adding all lower utility vectors restores convexity in this example. -/
+theorem parabola_downward_convex :
+    Convex ℝ (DownwardUtilities Set.univ ParabolaUtilities) :=
+  proposition_8_10_convex convex_univ parabola_utilities_concave
+
+/-- A three-point feasible utility image with an unsupported middle frontier point. -/
+def UnsupportedUtilities (h : Fin 2) (x : Fin 3) : ℝ :=
+  ![![2, 0], ![0, 2], ![1, 1]] x h
+
+/-- Shrink the middle point to expose the failure of supporting positive linear functionals. -/
+noncomputable def UnsupportedExample (h : Fin 2) (x : Fin 3) : ℝ :=
+  if x = 2 then 1 / 2 else UnsupportedUtilities h x
+
+/-- The middle point is Pareto efficient despite its position below the chord. -/
+theorem unsupported_middle_efficient :
+    ParetoEfficient (fun h => UtilityPref (UnsupportedExample h)) Set.univ 2 := by
+  refine ⟨Set.mem_univ _, ?_⟩
+  intro y _ hdom
+  rw [paretoDominates_utility_iff] at hdom
+  fin_cases y <;>
+    norm_num [UnsupportedExample, UnsupportedUtilities, Fin.forall_fin_succ,
+      Fin.exists_fin_succ] at hdom
+
+/-- No nonzero nonnegative weighting selects the efficient middle point. -/
+theorem unsupported_middle_no_weights (a : Fin 2 → ℝ) (ha : ∀ h, 0 ≤ a h) (hne : a ≠ 0) :
+    ¬∀ y : Fin 3, (∑ h, a h * UnsupportedExample h y) ≤
+      ∑ h, a h * UnsupportedExample h 2 := by
+  intro hm
+  have h₀ := hm 0
+  have h₁ := hm 1
+  norm_num [UnsupportedExample, UnsupportedUtilities, Fin.sum_univ_two] at h₀ h₁
+  have hz₀ : a 0 = 0 := by linarith [ha 0, ha 1]
+  have hz₁ : a 1 = 0 := by linarith [ha 0, ha 1]
+  apply hne
+  funext h
+  fin_cases h <;> assumption
+
+/-- The example violates the convexity hypothesis of Proposition 8.10. -/
+theorem unsupported_downward_not_convex :
+    ¬Convex ℝ (DownwardUtilities Set.univ UnsupportedExample) := by
+  intro hc
+  obtain ⟨a, ha, hne, hm⟩ := proposition_8_10_weights hc unsupported_middle_efficient
+  exact unsupported_middle_no_weights a ha hne (fun y => hm y (Set.mem_univ _))
+
+end Kreps.SocialChoiceEfficiency
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Necessary zero weights and inefficient tied maxima
+
+Kreps I, Figure 8.3, pp. 182–183. The flat-left, curved-right utility frontier
+`(t, -(max t 0)^2)` realizes the geometric mechanism in the figure. Selecting
+the efficient junction requires zero weight on the first person's utility;
+that weighting also selects inefficient points to the left.
+-/
+
+namespace Kreps.SocialChoiceEfficiency
+
+/-- The horizontal-left and smoothly descending-right utility curve of Figure 8.3. -/
+def FlatFrontierUtility (h : Fin 2) (t : ℝ) : ℝ := ![t, -(max t 0) ^ 2] h
+
+/-- The curve arises from concave utilities on a convex domain. -/
+theorem flat_frontier_concave : ∀ h, ConcaveOn ℝ Set.univ (FlatFrontierUtility h) := by
+  intro h
+  fin_cases h
+  · exact concaveOn_id convex_univ
+  · have hc : ConvexOn ℝ Set.univ (fun t : ℝ => max t 0) :=
+      (convexOn_id convex_univ).sup (convexOn_const 0 convex_univ)
+    exact (hc.pow (fun t _ => le_max_right t 0) 2).neg
+
+/-- Its downward utility possibility set has exactly the convexity required by Proposition 8.10. -/
+theorem flat_frontier_downward_convex :
+    Convex ℝ (DownwardUtilities Set.univ FlatFrontierUtility) :=
+  proposition_8_10_convex convex_univ flat_frontier_concave
+
+/-- The junction at zero is efficient. -/
+theorem flat_frontier_zero_efficient :
+    ParetoEfficient (fun h => UtilityPref (FlatFrontierUtility h)) Set.univ 0 := by
+  refine ⟨Set.mem_univ _, ?_⟩
+  intro t _ hdom
+  rw [paretoDominates_utility_iff] at hdom
+  have ht := hdom.1 0
+  have hv := hdom.1 1
+  norm_num [FlatFrontierUtility] at ht hv
+  have hz : t = 0 := le_antisymm hv ht
+  subst t
+  obtain ⟨i, hi⟩ := hdom.2
+  exact lt_irrefl _ hi
+
+/-- A weighting selecting the efficient junction must give household 1 zero weight. -/
+theorem flat_frontier_requires_zero_weight (a : Fin 2 → ℝ) (ha : ∀ h, 0 ≤ a h)
+    (hm : ∀ t : ℝ, (∑ h, a h * FlatFrontierUtility h t) ≤
+      ∑ h, a h * FlatFrontierUtility h 0) : a 0 = 0 := by
+  have hd : HasDerivAt (fun t : ℝ => a 0 * t - a 1 * t ^ 2) (a 0) 0 := by
+    convert ((hasDerivAt_id' (0 : ℝ)).const_mul (a 0)).sub
+      (((hasDerivAt_id' (0 : ℝ)).pow 2).const_mul (a 1)) using 1
+    simp
+  have he := right_maximum_derivative_nonpos (by norm_num : (0 : ℝ) < 1) hd
+    (fun t ht => by
+      have hh := hm t
+      norm_num [FlatFrontierUtility, Fin.sum_univ_two, max_eq_left ht.1] at hh ⊢
+      linarith)
+  exact le_antisymm he (ha 0)
+
+/-- Giving only household 2 weight selects both the efficient junction and the inefficient left. -/
+theorem flat_frontier_inefficient_tied_maximum :
+    (∀ t : ℝ, (∑ h : Fin 2, (![0, 1] h) * FlatFrontierUtility h t) ≤ 0) ∧
+      (∑ h : Fin 2, (![0, 1] h) * FlatFrontierUtility h 0) = 0 ∧
+      (∑ h : Fin 2, (![0, 1] h) * FlatFrontierUtility h (-1)) = 0 ∧
+      ¬ParetoEfficient (fun h => UtilityPref (FlatFrontierUtility h)) Set.univ (-1) := by
+  refine ⟨?_, by norm_num [Fin.sum_univ_two, FlatFrontierUtility],
+    by norm_num [Fin.sum_univ_two, FlatFrontierUtility], ?_⟩
+  · intro t
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one, zero_mul, one_mul, zero_add, FlatFrontierUtility]
+    nlinarith [sq_nonneg (max t 0)]
+  · intro he
+    apply he.2 0 (Set.mem_univ _)
+    rw [paretoDominates_utility_iff]
+    norm_num [FlatFrontierUtility, Fin.forall_fin_succ, Fin.exists_fin_succ]
 
 end Kreps.SocialChoiceEfficiency
 
@@ -5137,8 +5956,21 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.compact_sequential_selection
 #print axioms Kreps.SocialChoiceEfficiency.proposition_8_8_compact
 #print axioms Kreps.SocialChoiceEfficiency.empty_pareto_frontier
+#print axioms Kreps.SocialChoiceEfficiency.DiscontinuousSelectionDomain
+#print axioms Kreps.SocialChoiceEfficiency.discontinuous_selection_infinite
+#print axioms Kreps.SocialChoiceEfficiency.discontinuous_selection_efficient
+#print axioms Kreps.SocialChoiceEfficiency.no_continuous_welfare_selector
 #print axioms Kreps.SocialChoiceEfficiency.net_consumption_feasible_iff
 #print axioms Kreps.SocialChoiceEfficiency.endowment_frontier_invariant
+#print axioms Kreps.SocialChoiceEfficiency.Figure81Utility
+#print axioms Kreps.SocialChoiceEfficiency.Figure81Pref
+#print axioms Kreps.SocialChoiceEfficiency.figure_8_1_dominance
+#print axioms Kreps.SocialChoiceEfficiency.figure_8_1_frontier
+#print axioms Kreps.SocialChoiceEfficiency.figure_8_1_order12
+#print axioms Kreps.SocialChoiceEfficiency.figure_8_1_order21
+#print axioms Kreps.SocialChoiceEfficiency.figure_8_1_selection_misses
+#print axioms Kreps.SocialChoiceEfficiency.efficiency_does_not_rank_policies
+#print axioms Kreps.SocialChoiceEfficiency.pareto_not_complete_example
 #print axioms Kreps.SocialChoiceEfficiency.affine_utility_derivative
 #print axioms Kreps.SocialChoiceEfficiency.problem_8_9_risk_neutral
 #print axioms Kreps.SocialChoiceEfficiency.MildRiskUtility
@@ -5161,6 +5993,12 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.proposition_8_3_pairwise
 #print axioms Kreps.SocialChoiceEfficiency.problem_8_1a
 #print axioms Kreps.SocialChoiceEfficiency.problem_8_1b
+#print axioms Kreps.SocialChoiceEfficiency.KrepsBordaScore
+#print axioms Kreps.SocialChoiceEfficiency.kreps_borda_score_bridge
+#print axioms Kreps.SocialChoiceEfficiency.kreps_borda_tie_example
+#print axioms Kreps.SocialChoiceEfficiency.borda_permute
+#print axioms Kreps.SocialChoiceEfficiency.kreps_borda_nondictatorial
+#print axioms Kreps.SocialChoiceEfficiency.borda_cardinalization_matters
 #print axioms Kreps.SocialChoiceEfficiency.KrepsCondorcet
 #print axioms Kreps.SocialChoiceEfficiency.kreps_condorcet_cycle
 #print axioms Kreps.SocialChoiceEfficiency.KrepsBordaFirst
@@ -5172,6 +6010,27 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.pillow_joe_expected_gain
 #print axioms Kreps.SocialChoiceEfficiency.pillow_realized_cost
 #print axioms Kreps.SocialChoiceEfficiency.sequential_not_printedIIA
+#print axioms Kreps.SocialChoiceEfficiency.LogDivisionUtility1
+#print axioms Kreps.SocialChoiceEfficiency.LogDivisionUtility2
+#print axioms Kreps.SocialChoiceEfficiency.TwiceMinimumWelfare
+#print axioms Kreps.SocialChoiceEfficiency.log_division_tangent
+#print axioms Kreps.SocialChoiceEfficiency.twiceMinimum_le_weighted
+#print axioms Kreps.SocialChoiceEfficiency.log_division_candidate_order
+#print axioms Kreps.SocialChoiceEfficiency.log_division_weighted_maximum
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_11
+#print axioms Kreps.SocialChoiceEfficiency.krepsMajority_complete
+#print axioms Kreps.SocialChoiceEfficiency.krepsMajority_printedIIA
+#print axioms Kreps.SocialChoiceEfficiency.krepsMajority_unanimity
+#print axioms Kreps.SocialChoiceEfficiency.krepsMajority_not_dictatorial
+#print axioms Kreps.SocialChoiceEfficiency.complete_two_rational
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_2
+#print axioms Kreps.SocialChoiceEfficiency.WeightedKrepsMajority
+#print axioms Kreps.SocialChoiceEfficiency.weighted_majority_dictator
+#print axioms Kreps.SocialChoiceEfficiency.PillowBet
+#print axioms Kreps.SocialChoiceEfficiency.PillowBeliefs
+#print axioms Kreps.SocialChoiceEfficiency.pillow_probabilities
+#print axioms Kreps.SocialChoiceEfficiency.pillow_ex_ante_pareto
+#print axioms Kreps.SocialChoiceEfficiency.pillow_feasible_and_cost
 #print axioms Kreps.SocialChoiceEfficiency.MixedSharingDomain
 #print axioms Kreps.SocialChoiceEfficiency.InsuredSharing
 #print axioms Kreps.SocialChoiceEfficiency.insuredSharing_insured
@@ -5190,6 +6049,19 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.nonnegative_sharing_efficient_exists
 #print axioms Kreps.SocialChoiceEfficiency.state_maxima_agree_coordinate
 #print axioms Kreps.SocialChoiceEfficiency.sharing_maximum_unique
+#print axioms Kreps.SocialChoiceEfficiency.pure_dictator_not_full_sequence
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_1c
+#print axioms Kreps.SocialChoiceEfficiency.PluralityExample
+#print axioms Kreps.SocialChoiceEfficiency.plurality_example_domain
+#print axioms Kreps.SocialChoiceEfficiency.PluralityVotes
+#print axioms Kreps.SocialChoiceEfficiency.pluralityVotes_nat
+#print axioms Kreps.SocialChoiceEfficiency.krepsMajority_nat
+#print axioms Kreps.SocialChoiceEfficiency.plurality_example_counts
+#print axioms Kreps.SocialChoiceEfficiency.plurality_example_majority
+#print axioms Kreps.SocialChoiceEfficiency.plurality_example_second
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_3b
+#print axioms Kreps.SocialChoiceEfficiency.weighted_sum_positive_scale
+#print axioms Kreps.SocialChoiceEfficiency.welfare_weights_normalize
 #print axioms Kreps.SocialChoiceEfficiency.WelfareDeficit
 #print axioms Kreps.SocialChoiceEfficiency.WelfareGain
 #print axioms Kreps.SocialChoiceEfficiency.welfareDeficit_nonneg
@@ -5205,3 +6077,18 @@ set_option linter.style.longLine false
 #print axioms Kreps.SocialChoiceEfficiency.penaltyWelfare_strictMono
 #print axioms Kreps.SocialChoiceEfficiency.penaltyWelfare_continuous
 #print axioms Kreps.SocialChoiceEfficiency.finite_efficient_continuous_welfare
+#print axioms Kreps.SocialChoiceEfficiency.ParabolaUtilities
+#print axioms Kreps.SocialChoiceEfficiency.parabola_utilities_concave
+#print axioms Kreps.SocialChoiceEfficiency.problem_8_6
+#print axioms Kreps.SocialChoiceEfficiency.parabola_downward_convex
+#print axioms Kreps.SocialChoiceEfficiency.UnsupportedUtilities
+#print axioms Kreps.SocialChoiceEfficiency.UnsupportedExample
+#print axioms Kreps.SocialChoiceEfficiency.unsupported_middle_efficient
+#print axioms Kreps.SocialChoiceEfficiency.unsupported_middle_no_weights
+#print axioms Kreps.SocialChoiceEfficiency.unsupported_downward_not_convex
+#print axioms Kreps.SocialChoiceEfficiency.FlatFrontierUtility
+#print axioms Kreps.SocialChoiceEfficiency.flat_frontier_concave
+#print axioms Kreps.SocialChoiceEfficiency.flat_frontier_downward_convex
+#print axioms Kreps.SocialChoiceEfficiency.flat_frontier_zero_efficient
+#print axioms Kreps.SocialChoiceEfficiency.flat_frontier_requires_zero_weight
+#print axioms Kreps.SocialChoiceEfficiency.flat_frontier_inefficient_tied_maximum

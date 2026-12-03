@@ -7,10 +7,10 @@ Names below are in `Kreps.CompetitiveFirms`.
 
 | Source | Claim | Lean or remaining obligation |
 | --- | --- | --- |
-| Section 9.1, pp. 198–199 | Netputs, no free production, shutdown, disposal, returns, recession | `NoFreeLunch`, `InactionPossible`, `FreeDisposal`, `IncreasingReturns`, `DecreasingReturns`, `PositiveConstantReturns`, `RecessionProperty`. `recession_iff_finitePositiveProfit` proves the sequence condition equivalent to finiteness at all positive prices. The vector space uses its standard sup norm; the sequence and compactness arguments are finite-dimensional. MWG’s zero-scale convention remains separately named `ConstantReturns`. |
+| Section 9.1, pp. 198–199 | Netputs, no free production, shutdown, disposal, returns, recession | `NoFreeLunch`, `InactionPossible`, `FreeDisposal`, `IncreasingReturns`, `DecreasingReturns`, `ConstantReturns`, `RecessionProperty`. The exact book scale endpoints include zero for contractions and constant returns; `decreasingReturns_iff`, `increasingReturns_iff` and `constantReturns_iff_book` give the bridges. Strict-scale notions are explicitly auxiliary. `recession_iff_finitePositiveProfit` proves the recession/finite-profit equivalence. |
 | Sections 9.2–9.3, pp. 199–201 | Competitive profit, optimum and extended supremum | `profitFn`, `profit`, `supply`, `mem_supply_iff`. `profit` is used with finiteness or attainment hypotheses. |
 | Proposition 9.1, p. 201 | Increasing returns and positive profit imply infinite profit | Complete, `proposition_9_1`. |
-| Corollary 9.2, p. 201 | Shutdown yields zero or infinite profit | Complete, `corollary_9_2`. The parenthetical constant-returns remark is subject to the zero-scale convention below. |
+| Corollary 9.2, p. 201 | Shutdown yields zero or infinite profit | Complete, `corollary_9_2`. `constantReturns_iff_positive_and_zero` makes the shutdown implication of zero-scale constant returns explicit for nonempty technologies. |
 | Proposition 9.3, pp. 202–203 | Homogeneity, convexity, feasible subgradients | Complete in the book's linear supporting-functional convention, `proposition_9_3_homogeneity`, `profitFn_zero`, `proposition_9_3_convex`, `proposition_9_3_subgradient`. The zero-price case assumes nonempty technology. |
 | Proposition 9.4, p. 203 | Convex supply correspondence | Complete, `proposition_9_4`. |
 | Proposition 9.5, p. 204 | Uniqueness under one improved combination | Complete, `ImprovedCombination`, `proposition_9_5`. |
@@ -32,12 +32,13 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Corollary 9.21, p. 219 | Hotelling derivative and unique optimum | Complete with explicit local finiteness, `proposition_9_21`. Closedness and nonemptiness plus local finite differentiability yield a unique optimum and its derivative. |
 | Proposition 9.22, pp. 220–221 | Singleton supply iff differentiability | Complete with the local-finiteness proviso used in the printed proof, `proposition_9_22`, `proposition_9_22_iff`. Neither convexity nor global recession nor uniqueness away from the reference price is assumed. |
 | Section 9.8, pp. 219–222 | Symmetry, curvature and integrability criteria | Partial prerequisite coverage in `SupplySymmetry`; Kreps-specific statements and exact primitive hypotheses remain open. |
-| Proposition 9.23, p. 224 | Input-requirement geometry and counterexamples | Open, all five parts and three negative-claim examples. |
+| Proposition 9.23, p. 224 | Input-requirement geometry and counterexamples | Complete, `proposition_9_23_a` through `proposition_9_23_e`, fiber corollaries, and all three counterexamples in `InputGeometryExamples`. `InputGraph` uses positive input quantities; signing the input coordinate preserves closedness and convexity. Empty fibers outside the feasible-output domain make the ambient closed-graph convention explicit. |
 | Proposition 9.24a–f, p. 225 | Nonnegative cost, attainment, convex demand, concavity, homogeneity, feasible supergradients | Complete, `proposition_9_24_a` through `proposition_9_24_f`. `compact_cost_sublevel` supplies actual attainment from closedness and positive prices. |
 | Proposition 9.24g–i, pp. 225–226 | Berge, comprehensive hull identification, cost representation | Complete, `proposition_9_24_g`, `proposition_9_24_h_value`, `proposition_9_24_h_identification`, `proposition_9_24_i`. The candidate cost’s nonnegativity yields nonnegative supporting inputs. |
 | Proposition 9.24j, pp. 225–226 | Differentiability iff uniqueness and factor-demand symmetry | Complete, `proposition_9_24_j`, `proposition_9_24_j_converse`, `proposition_9_24_j_iff`, `proposition_9_24_j_neighborhood`, `proposition_9_24_j_symmetry`; includes the gradient, symmetric negative semidefinite Hessian and degree-zero derivative identity. |
 | Proposition 9.25, p. 227 | Weak and strict cost monotonicity from nesting | Complete, `proposition_9_25_weak`, `proposition_9_25_strong`. |
-| Proposition 9.26, p. 228 | Joint lower semicontinuity and continuity in output and prices | Open. |
+| Proposition 9.26, p. 228 | Joint lower semicontinuity and continuity in output and prices | Complete, `proposition_9_26_lower`, `proposition_9_26_continuous`. These general parameter-space theorems specialize to the book’s `Y°` and in fact do not require nesting: nonnegative inputs and positive prices bound the relevant minimizing sequences. Both semicontinuity directions and the argmin closed graph are proved separately. |
+| p. 226, unnumbered exercise | Afriat analogue for fixed-output input requirements | Open. |
 | p. 228, challenge 1 | Nesting and an equivalent local input/output improvement condition | Open. |
 | p. 228, challenge 2 | Continuity of input requirements reconstructed from cost | Open. |
 
@@ -45,14 +46,14 @@ Names below are in `Kreps.CompetitiveFirms`.
 
 | Source | Claim | Lean or remaining obligation |
 | --- | --- | --- |
-| pp. 198–199 | Literal five-coordinate netput example and technology conventions | Definitions above; literal example remains open. |
-| pp. 201–203 | Nonattainment mechanisms, three-plan technology and extra subgradients | Open. |
+| pp. 198–199 | Literal five-coordinate netput example and technology conventions | Complete, `five_commodity_netput`, including the net-input and gross-input/returned-output interpretations of the literal vector. |
+| pp. 201–203 | Nonattainment mechanisms, three-plan technology and extra subgradients | Partial: `threePlan_profit`, `threePlan_supply`, `threePlan_extra_subgradient`, `threePlan_extra_in_hull` complete the literal three-plan and extra-subgradient example. Explicit nonattainment examples remain open. |
 | pp. 206–207 | Compact generators up to free disposal imply recession and attainment | Complete, `recession_of_compact_generator`, combined with `proposition_9_7` for closed nonempty technologies. |
 | p. 210 | Upper identified technology can violate recession | Open. |
 | pp. 217–218 | Finite support domain is a cone and conjugate recession directions | Open. |
-| p. 227 | Jumping input requirements and discontinuous cost | Open. Printed cost formula typo recorded in corrections. |
-| Problem 9.1, p. 229 | Three-plan profit formula, subgradients, Corollary 9.18 | Open. |
-| Problem 9.2, p. 230 | Identification of the shutdown option from profit | Open. |
+| p. 227 | Jumping input requirements and discontinuous cost | Complete, `jumpRequirements_closed`, `jumpRequirements_nesting`, `jumpRequirements_cost`, `jumpRequirements_cost_discontinuous`; second-branch typo corrected as documented. |
+| Problem 9.1, p. 229 | Three-plan profit formula, subgradients, Corollary 9.18 | Complete, literal profit and supply formulas, extra subgradient and hull membership in `LiteralTechnologyExamples`; the general Corollary 9.18 recovery proof is `corollary_9_18_subgradient_hull`. |
+| Problem 9.2, p. 230 | Identification of the shutdown option from profit | Partial: `shutdown_iff_nonnegative_profit` identifies shutdown for closed convex disposal technology with finite profit. Nonidentification counterexamples for unrestricted original technology remain open. |
 | Problem 9.3, p. 230 | Local Berge under locally finite profits | Complete, `problem_9_3`; local profit finiteness gives nonempty supply, upper hemicontinuity and continuous profit throughout a neighborhood. |
 | Problem 9.4, p. 230 | Continuity of a singleton coordinate supply | Open. |
 | Problem 9.5, p. 230 | Additivity versus increasing returns; profit implications | Open. |
@@ -62,10 +63,10 @@ Names below are in `Kreps.CompetitiveFirms`.
 | Problem 9.9, p. 231 | Proposition 9.20 | Complete via `proposition_9_20_a`, `proposition_9_20_b`, `proposition_9_20_c`. |
 | Problem 9.10a, p. 231 | Extended-real support convexity and homogeneity | `proposition_9_3_homogeneity`, `profitFn_zero`, `proposition_9_3_convex`. |
 | Problem 9.10b–c, pp. 231–232 | Finite domain cone, continuity, two literal examples | Open. |
-| Problem 9.11, p. 232 | Proposition 9.23 and its negative-claim examples | Open. |
+| Problem 9.11, p. 232 | Proposition 9.23 and its negative-claim examples | Complete, all parts of `InputGeometry` and the three explicit negative-claim examples in `InputGeometryExamples`. |
 | Problem 9.12, p. 232 | Proposition 9.24a–i | Complete, the statements and proofs of `proposition_9_24_a` through `proposition_9_24_i`. |
-| Problem 9.13, p. 232 | Proposition 9.26 | Open. |
-| Problem 9.14, p. 232 | Convexity of cost in output | Open. |
+| Problem 9.13, p. 232 | Proposition 9.26 | Complete via `proposition_9_26_lower`, `proposition_9_26_continuous`. |
+| Problem 9.14, p. 232 | Convexity of cost in output | Complete, `problem_9_14`: closed convex joint input-output possibilities yield a convex output-cost function at positive prices, on the full feasible output domain. |
 | Problem 9.15, p. 232 | Production-function formulation of technology and optimization | Partial prerequisites in `Basic`, `ProfitFOC`, `Cost`; exact Kreps formulation remains open. |
 
 ## Foundations and source review
@@ -75,6 +76,6 @@ are listed in the [notices](../THIRD_PARTY_NOTICES.md). Their inclusion does not
 complete coverage of Appendix 3, Appendix 4 or Appendix 5. All current copies retain
 their source statements and proof bodies under namespace/import substitutions.
 
-Printed pages 204, 206, 208, 212–216, 218–220 and 225–227 were checked visually.
+Printed pages 198, 203–204, 206, 208, 212–216, 218–220 and 224–228 were checked visually.
 The full chapter text was read to establish this inventory. Remaining mathematical
 constructions require page-image review before their formalization is marked complete.

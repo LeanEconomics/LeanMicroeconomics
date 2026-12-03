@@ -4,9 +4,9 @@ This independent Lean project formalizes Kreps, *Microeconomic Foundations I*,
 Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 
 **Status: audited partial checkpoint.** Bounded-economy existence from primitives
-(Proposition 14.9) and the correspondence-valued DGKN lemma (14.11) are proved.
-Unbounded-economy existence (14.10), boundary-divergence existence (14.12),
-Mas-Colell's realization theorem (14.13), and several examples and exercises remain
+(Proposition 14.9), the correspondence-valued DGKN lemma (14.11), and interior
+existence under boundary divergence (14.12) are proved. Unbounded-economy existence
+(14.10), Mas-Colell's realization theorem (14.13), and several examples and exercises remain
 open. The complete [source map](docs/source-map.md) separates these obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
 unnormalized-price issue in Proposition 14.14.
@@ -19,6 +19,8 @@ unnormalized-price issue in Proposition 14.14.
 | `PriceProperties` | Proves nonnegative and strictly positive price conditions and complementary slackness. |
 | `GeneralizedGames` | Proves generalized-game existence, the product-correspondence construction, and the heads/tails pathology. |
 | `ExcessDemandExistence` | Proves correspondence-valued DGKN existence on the closed simplex under the weak Walras inequality. |
+| `InteriorExcessDemand` | Proves correspondence-valued interior existence from Walras' law, a uniform lower bound, and Euclidean boundary divergence. |
+| `InteriorExcessDemandExamples` | Proves the function specialization and ratio-function witnesses with a prescribed unique interior equilibrium. |
 | `BrouwerPriceUpdate` | Proves the literal maximum-and-normalization price construction and Brouwer argument in Problem 14.8. |
 | `BoundedBudgetContinuity` | Proves closed budget graphs and companion sequences from strict feasibility, including binding budgets. |
 | `BoundedEconomy` | Proves profit attainment, continuous maximized-profit wealth, and strict budget feasibility for the bounded game. |
@@ -57,6 +59,12 @@ the generalized game's hypotheses, and market clearing. A positive number of goo
 is explicit in the simplex existence results. The bounded-economy theorem also permits
 consumption sets beyond the nonnegative orthant; the book's case is included.
 
+For Proposition 14.12, excess demand may be set-valued and unbounded near the
+boundary. The proof constructs fixed points on truncated price simplices, derives
+a common bound on their demands, and passes to an interior limit. Its divergence
+condition uses explicit Euclidean length. The ratio-function examples verify every
+hypothesis in arbitrary positive dimension; they do not claim economic realization.
+
 The local fixed-point foundation is attributed in [THIRD_PARTY.md](THIRD_PARTY.md).
 There is no dependency on another chapter or on the external LeanEconomics package.
 The external proofs have the same Lean and Mathlib pins as this project.
@@ -72,7 +80,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 19 modules, and transitive-axiom audits of all 193 declarations (127 theorems).
+of all 21 modules, and transitive-axiom audits of all 215 declarations (144 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

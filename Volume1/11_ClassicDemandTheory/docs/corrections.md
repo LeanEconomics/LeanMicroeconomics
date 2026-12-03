@@ -61,8 +61,24 @@ The nearby reference printed as “A6.1” on p. 534 is read as A7.1.
 
 ## Reuse and audit totals
 
-The total theorem count includes 499 theorems in 37 whole-module prerequisite copies
-and five selected existing envelope proofs. The other 19 theorems are this checkpoint's
-new local-demand, Slutsky, implicit-function and literal-example proofs. These counts
+The total theorem count includes 568 theorems in 45 whole-module prerequisite copies
+and five selected existing envelope proofs. The other 33 theorems are the chapter's
+indirect-utility, local-demand, Slutsky, implicit-function and literal-example proofs. These counts
 measure Lean declarations rather than textbook propositions. Complete copy provenance
 and the exact source revision are recorded in the third-party notices.
+
+
+## Indirect utility and the zero-income boundary
+
+Proposition 11.4 uses strictly positive prices and nonnegative income. Its continuity
+and quasiconvexity are proved on that entire domain, including zero income, rather
+than merely on the strictly positive price-income domain used by the related MWG
+prerequisite. The limiting utility is an extended-real supremum: this handles bounded
+utility and unbounded utility uniformly. Income tends to infinity within `ℝ≥0`, the
+economic income domain. No boundedness assumption is imposed on primitive utility.
+
+Propositions 11.5–11.7 require continuity, but not local nonsatiation. Their proofs
+include all real target levels and empty upper contours through extended expenditure.
+Corollary 11.6 constructs the actual supremum-based `HullUtility` of Chapter 10 and
+separately proves preservation of local nonsatiation when present. Proposition 11.7
+states an attained maximum (`IsGreatest`), not just an equality of formal suprema.

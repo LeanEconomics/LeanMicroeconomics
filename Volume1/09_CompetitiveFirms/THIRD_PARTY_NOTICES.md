@@ -69,3 +69,9 @@ The following additional local copies are from commit
 `GlobalCandidate.global_exists_supergradient` adapts the supporting-functional
 proof in `IntegrabilityBasic.integ_exists_supergradient` from the positive orthant
 to the whole price space. This adaptation is not counted as an unchanged copy.
+
+`VaryingOutputCosts.parametricCost_lowerSemicontinuous` adapts
+`Volume1/10_ExpenditureMinimization/ExpenditureMinimization/Semicontinuity.lean`'s
+`upperSemicontinuous_expenditure_lower` at commit `ff573ad` to arbitrary feasible
+parameter spaces. The upper semicontinuity and generic argmin statements are new
+extensions. This adaptation is not counted as an unchanged module copy.

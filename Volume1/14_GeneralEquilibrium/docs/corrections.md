@@ -37,6 +37,9 @@ continuity and the existence results are invariant under equivalence with the
 Euclidean norm. Problem 14.10 uses `euclideanDistanceTo`, which transports coordinate
 vectors to the canonical ℓ² space before taking distance to the closed set. Its
 literal Euclidean distance-times-ratio formula is retained.
+Proposition 14.12 similarly uses `euclideanBundleNorm` for its boundary-divergence
+condition. The truncated-simplex proof uses compactness in the coordinate topology;
+the canonical homeomorphism transports convergent vectors to their Euclidean realization.
 Banach and Nadler are stated on arbitrary complete metric spaces, not just finite
 dimensional spaces. Real contraction constants below one are accepted; the proofs
 replace negative constants by zero when constructing the nonnegative estimates.

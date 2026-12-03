@@ -2,14 +2,15 @@
 
 Appendix 6, printed pp. 485–533, belongs to Chapter 7. Its full formalization remains
 pending. This checkpoint develops nonnegative discrete Bellman theory, general measurable
-positive-reward convergence, history envelopes and the delayed-loss counterexample.
+positive-reward and one-sided signed convergence, the signed optimal-value liminf bound,
+history envelopes and the delayed-loss counterexample.
 The entries distinguish these partial results from the general signed, potentially
 unbounded theory and from the stationary discounted applications.
 
 | Source | Required development | Status |
 | --- | --- | --- |
 | A6.1, pp. 485–489 | Examples 1–7, listed below | Pending |
-| A6.2, pp. 489–494 | Finite and infinite horizons, histories, feasible contingent strategies, transition laws, induced path probabilities and conditional expected values, including quasi-integrable extended values | Partial interface. `DiscreteDecisionProblem` isolates nonnegative extended values, discrete transition probabilities, the tower law and contingent pasting. `onePeriodProblem` constructs these laws directly on an arbitrary outcome space, with a binary witness. General history-based strategies, induced infinite path measures and signed quasi-integrability remain pending. |
+| A6.2, pp. 489–494 | Finite and infinite horizons, histories, feasible contingent strategies, transition laws, induced path probabilities and conditional expected values, including quasi-integrable extended values | Partial foundations. `DiscreteDecisionProblem` isolates nonnegative extended values, discrete transition probabilities, the tower law and contingent pasting. `onePeriodProblem` constructs these laws directly on an arbitrary outcome space, with a binary witness. `extendedExpectation`, `QuasiIntegrable`, `extendedExpectation_difference` and `quasiIntegrable_difference` now supply general signed expectation and decomposition when either expected component is finite. General history-based strategies, induced infinite path measures and their signed tower/pasting laws remain pending. |
 | Proposition A6.1, pp. 494–495 | Bellman's equation for the optimal value and the contingent epsilon-optimal strategy construction | Partial. `bellman_nonnegative` derives the equation from tower/pasting laws. `contingent_expectation_sup` proves interchange of discrete expectation and contingent selection without finite-state, boundedness or attainment assumptions. General signed path-measure implementation remains pending. |
 | Definitions A6.2–A6.3, p. 496 | Conserving and unimprovable strategies | Defined as `Conserving` and `Unimprovable` for `DiscreteDecisionProblem`. The general signed-domain definitions remain pending. |
 | Equations A6.3–A6.4, pp. 496–497 | Iterated preservation and iterated no-improvement inequalities | Partial. `conserving_transitionIterate` and `unimprovable_transitionIterate` prove the finite iteration identities/inequalities for the nonnegative discrete interface. General signed histories remain pending. |
@@ -23,9 +24,9 @@ unbounded theory and from the stationary discounted applications.
 | A6.8, pp. 509–512 | Stationary environments and strategies, stationary Bellman equation, bounded fixed-point uniqueness | Pending |
 | A6.9, pp. 512–516 | Unimprovability method for infinite-horizon solutions, job search, consumption and the button machine | Pending |
 | Definition A6.9 and Proposition A6.10(a–d), pp. 516–518 | Upper/lower transience, policy improvement, comparison against lower-transient alternatives and optimality of conserving upper-transient strategies | Pending |
-| Proposition A6.11, pp. 519–520 | Convergence of truncated strategy values under the one-sided uniform bound on the positive or negative total reward | Partial. `positive_strategy_value_converges` proves the nonnegative case on arbitrary measurable path spaces by monotone convergence, without boundedness or finite-state assumptions. Mixed-sign rewards with either one-sided uniform bound remain pending. |
+| Proposition A6.11, pp. 519–520 | Convergence of truncated strategy values under the one-sided uniform bound on the positive or negative total reward | General analytic convergence complete. `proposition_A6_11` proves the book's one-sided uniform-bound result on arbitrary measurable path spaces and probability laws, permitting mixed signs and either infinite endpoint. `signed_strategy_value_converges` proves the stronger sufficient condition of one finite expected cumulative component. `signedTruncatedReward_decomposition`, `signedTotalValue_decomposition` and `signed_reward_path_converges` connect the literal finite real sums, canonical extended expectations and infinite utility. `signed_strategy_value_converges_scaled_from_date` covers every date and positive discount normalization. Integration with the pending construction of all conditional strategy/path laws remains open under A6.2. |
 | Counterexample, p. 520 | Delayed unavoidable loss, failure of interchange of optimization and horizon limits | Complete literal construction in `DelayedLoss`. Every fixed countdown plan has total value `-1`, each finite-horizon optimum is `0`, and their limit differs from the infinite-horizon optimum. |
-| Proposition A6.12(a–b), pp. 520–521 | Lower bound on limiting optimal truncated values and convergence under positive or bounded discounted rewards | Partial. `optimal_value_le_liminf` proves part (a) for nonnegative extended values; `positive_optimal_value_converges` proves the positive-reward case of part (b), allowing infinite optima. The signed and bounded-discounted cases remain pending. |
+| Proposition A6.12(a–b), pp. 520–521 | Lower bound on limiting optimal truncated values and convergence under positive or bounded discounted rewards | Part (a)'s general order/limit argument is complete as `proposition_A6_12a` for arbitrary signed extended strategy values, including both infinite endpoints. `positive_optimal_value_converges` proves the positive-reward case of part (b), allowing infinite optima. The bounded-discounted case of part (b) and integration with constructed conditional strategy laws remain pending. |
 | A6.12, pp. 521–527 | Literal applications, especially television purchase and Bayesian bandit | Pending |
 | A6.13, pp. 527–528 | Other optimality criteria, nonstandard preference and continuous-time extensions | Expository scope discussion. No assertion that the preceding theorems establish these extensions. |
 | A6.14, pp. 528–530 | Multi-armed bandits, index comparison claims, applicability restrictions and complexity | Pending mathematical claims. Expository comparisons need explicit source qualifications. |
@@ -49,3 +50,8 @@ unbounded theory and from the stationary discounted applications.
 
 The reference and existing repository offer useful bounded deterministic and finite-state
 Markov infrastructure. Each use requires checking the actual scope against this inventory.
+
+`SignedRewardExamples` is a supplementary nonvacuity check for A6.11: an initial reward
+of one followed by an unending sequence of losses of one has positive total one and
+negative total magnitude infinity. Its expected truncated values converge to negative
+infinity. It does not discharge any of the literal applications in the table above.

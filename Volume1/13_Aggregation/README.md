@@ -9,8 +9,11 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
 | Example p. 313; Problem 13.3, p. 327 | Proved: the literal individual choices maximize explicit continuous concave locally nonsatiated utilities; their aggregates have no locally nonsatiated representative utility. | `FixedShareExample` |
 | Proposition 13.10(a,b), p. 320 | Proved: convex hull commutes with finite sums, and only dimension-many summands need convexification. | `Convexification` |
-| Definition 13.9; Proposition 13.10(c), p. 320 | Proved in certificate form: radii bounding every exceptional subfamily bound the aggregate; the scalar-radius and largest-radii interface remains open. | `Convexification` |
-| Corollary 13.11, p. 320 | Proved in certificate form: heterogeneous finite sums have radius bound `dim × B`, and averages have bound `dim × B / n`. | `Convexification` |
+| Definition 13.9, p. 320 | Corrected and proved: scalar radius is an extended nonnegative infimum; bounded sets have finite radius, convex sets have zero radius, and finite sets attain it. A Euclidean counterexample disproves unconditional attainment. | `InnerRadius`, `RadiusNonattainment` |
+| Proposition 13.10(c), p. 320 | Proved with the corrected infimum convention: aggregate scalar radius is bounded by the sum of the largest individual radii, with an explicit descending-order bridge. | `InnerRadius`, `LargestRadii` |
+| Corollary 13.11, p. 320 | Proved with the corrected infimum convention: every positive partial sum of a heterogeneous sequence has scalar radius at most `k × B`, and its average has radius at most `k × B / n`, in the Euclidean metric. | `InnerRadius`, `LargestRadii` |
+| 100-consumer example, pp. 318–319 | Proved: exactly 101 aggregate bundles, the exact per-capita grid, and its nonconvexity. | `TwoPointReplication` |
+| Problem 13.1, p. 326 | Proved: identical continuous locally nonsatiated homothetic preferences can fail the demand-aggregation identity without convexity. | `HomotheticCounterexample` |
 
 The package uses the same pinned Lean 4.34.0 / Mathlib 4.34.0 environment as Chapters 1–12.
 Its Lake package and library are `Aggregation`, and its namespace is `Kreps.Aggregation`.
@@ -24,6 +27,11 @@ The radius certificate uses the norm supplied by its ambient space. Specializing
 default supremum norm on `Fin k → ℝ`. The dimension-sensitive proof works for arbitrary
 finite-dimensional real normed spaces.
 
+The change from “smallest radius” to infimum is necessary for arbitrary subsets. The strict
+exterior of the unit disk in the Euclidean plane has inner radius 1, but its radius certificates
+are exactly the numbers greater than 1. This counterexample and the corrected scalar bounds
+are formalized; see [corrections](docs/corrections.md). The proofs never assume attainment.
+
 ## Library map
 
 | Module or directory | Purpose |
@@ -31,6 +39,11 @@ finite-dimensional real normed spaces.
 | `FirmAggregation` | Chapter-numbered profit, supply and attainment statements. |
 | `FixedShareExample` | All four literal observations, spending identities, explicit utility witnesses and aggregate impossibility. |
 | `Convexification` | Minkowski sums, Shapley–Folkman, radius certificates and heterogeneous per-capita bounds. |
+| `InnerRadius` | Scalar inner radius, finite-set attainment, scalar Shapley–Folkman bounds, exact scaling and sequence bounds. |
+| `LargestRadii` | Descending-order sums and explicit Euclidean specializations. |
+| `RadiusNonattainment` | Euclidean counterexample to unconditional existence of a smallest radius. |
+| `TwoPointReplication` | Exact integer grids, their cardinality, per-capita scaling and nonconvexity. |
+| `HomotheticCounterexample` | Primitive utility witness disproving aggregation without convexity in Problem 13.1. |
 | `ConvexificationSupport` | Attributed general Shapley–Folkman proof, replication geometry, Hausdorff approximation and two-point approximation. |
 | `Production/` | Attributed production sets, extended-real profit, supply and aggregation proofs. |
 | `ClassicalDemand/` | Attributed demand, preference representation, local nonsatiation and duality foundations. |

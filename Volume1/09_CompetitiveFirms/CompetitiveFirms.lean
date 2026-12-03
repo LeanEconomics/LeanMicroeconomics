@@ -59,6 +59,11 @@ import CompetitiveFirms.ProfitEnvelope
 import CompetitiveFirms.CostRegularity
 import CompetitiveFirms.GeneralSupport
 import CompetitiveFirms.GlobalCandidate
+import CompetitiveFirms.InputGeometry
+import CompetitiveFirms.InputGeometryExamples
+import CompetitiveFirms.VaryingOutputCosts
+import CompetitiveFirms.JumpingInputCosts
+import CompetitiveFirms.LiteralTechnologyExamples
 
 /-!
 # Competitive firms

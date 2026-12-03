@@ -3,14 +3,26 @@
 This inventory is provisional while Chapter 9 remains in progress.
 
 - On p. 227, the second branch of the displayed cost formula says `r > 1`.
-  The input requirement formula and the surrounding text require `y > 1`.
-  The page image confirms the printed typo. Its literal discontinuity example
-  remains an open formalization obligation.
-- The p. 198 scale definitions use strictly positive scales. The local names
-  `IncreasingReturns`, `DecreasingReturns` and `PositiveConstantReturns`
-  preserve these endpoints. Copied MWG definitions `NonincreasingReturns`
-  and `ConstantReturns` include the zero scale. A bridge theorem relates the
-  strictly positive enlargement definition to `NondecreasingReturns`.
+  The input requirement formula and surrounding text require `y > 1`.
+  The page image confirms the typo. `JumpingInputCosts` now formalizes the
+  corrected literal formula, closed graph, nesting and discontinuity.
+- Visual review of p. 198 corrects an earlier inventory error: decreasing
+  returns allow `0 ≤ α < 1` and constant returns allow `α ≥ 0`.
+  `DecreasingReturns` now preserves the printed zero endpoint, and the bridges
+  `decreasingReturns_iff` and `constantReturns_iff_book` connect the book's
+  conventions to the attributed MWG definitions. `PositiveDecreasingReturns`
+  and `PositiveConstantReturns` are explicitly auxiliary strict-scale notions.
+  Increasing returns can equivalently use `α > 1` or `α ≥ 1`, because scale
+  one changes nothing; `increasingReturns_iff` proves this equivalence.
+- Proposition 9.23e is stated for the ambient output domain with empty input
+  sets at infeasible outputs, an alternative explicitly permitted on p. 224.
+  A closed graph relative only to a nonclosed feasible-output domain need not
+  be closed in the ambient space; the domain convention is therefore explicit.
+- Proposition 9.26 is proved more generally on any feasible parameter domain.
+  Positive input prices and nonnegative inputs bound sequences with bounded
+  cost. Together with the stated sequential continuity assumptions, these
+  bounds prove the conclusions without nesting or the restriction to `Y°`.
+  Taking the parameter space to be the book's `Y°` gives its stated domain.
 - Propositions 9.21–9.22 require a careful local finiteness/attainment formulation.
   The text on p. 220 explicitly assumes solutions near the reference price in
   its proof. `proposition_9_21`, `proposition_9_22` and `proposition_9_22_iff`

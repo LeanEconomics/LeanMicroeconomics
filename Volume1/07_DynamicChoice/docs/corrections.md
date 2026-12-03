@@ -22,6 +22,16 @@ Problem 7.4 asks for an aggregator strictly increasing on the range of the state
 maximum map. `StrictMonoOn` records precisely this qualification. The separate additive
 representation remark is still pending and is not included in the completed claim.
 
-Appendix 6's unrestricted signed/quasi-integrable theory is not identified with the
+Appendix 6's unrestricted signed Bellman/strategy theory is not identified with the
 nonnegative discrete interface. The source inventory records each restriction and the
-remaining history/path-measure construction. Its broader source statements remain under review.
+remaining history/path-measure construction. Signed convergence is developed separately
+using `EReal`, so nonintegrable values are retained as positive or negative infinity.
+`extendedExpectation` is used under `QuasiIntegrable`; the decomposition and convergence
+theorems require one expected positive/negative component to be finite and do not assign
+economic meaning to an indeterminate infinity-minus-infinity case.
+
+The source writes its cumulative negative part as a nonpositive quantity. `negativeReward`
+records its nonnegative magnitude. Thus the source's uniform lower bound on that negative
+part is exactly the uniform upper bound used for the magnitude here. Discounting is
+absorbed into period rewards; the shift-and-scale theorem allows every starting date's
+relative discount normalization. No bounded-state or bounded-period-reward assumption is added.

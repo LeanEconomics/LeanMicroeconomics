@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T13:04:53.204787+00:00",
-  "theorems": 186,
+  "checked_at_utc": "2026-12-03T13:53:12.822845+00:00",
+  "theorems": 200,
   "module_theorems": {
     "EfficiencyAndCore/ConsumerDemand/Prerequisites.lean": 1,
     "EfficiencyAndCore/ConsumerDemand/BudgetSets.lean": 13,
@@ -14,15 +14,19 @@
     "EfficiencyAndCore/Welfare.lean": 10,
     "EfficiencyAndCore/QuasiEquilibrium.lean": 12,
     "EfficiencyAndCore/Core.lean": 16,
-    "EfficiencyAndCore/Lindahl.lean": 6,
+    "EfficiencyAndCore/Replicas.lean": 7,
     "EfficiencyAndCore/SeparationSupport.lean": 4,
+    "EfficiencyAndCore/ReplicaRounding.lean": 2,
     "EfficiencyAndCore/WelfareSupport.lean": 7,
+    "EfficiencyAndCore/CoreSeparation.lean": 1,
+    "EfficiencyAndCore/CoreConvergence.lean": 5,
+    "EfficiencyAndCore/DebreuScarf.lean": 6,
+    "EfficiencyAndCore/Lindahl.lean": 6,
     "EfficiencyAndCore/Redistribution.lean": 4,
     "EfficiencyAndCore/QuasiOnlyExample.lean": 11,
-    "EfficiencyAndCore/Replicas.lean": 7,
     "EfficiencyAndCore/SatiationExample.lean": 13
   },
-  "audited_declarations": 355,
+  "audited_declarations": 371,
   "declarations": [
     {
       "name": "Kreps.EfficiencyAndCore.ConsumerDemand.Complete",
@@ -1420,6 +1424,196 @@
       "module": "EfficiencyAndCore/Core.lean"
     },
     {
+      "name": "Kreps.EfficiencyAndCore.replica",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.EqualTreatment",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.typeAllocation",
+      "kind": "def",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_10",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.identical_budget_unique",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_8",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.problem_15_9",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.replica_equilibrium",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/Replicas.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.SeparationSupport.duality_exists_dot_of_clm",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SeparationSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.SeparationSupport.appendixMG_exists_ne_zero_vec",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SeparationSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_3",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SeparationSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_2_ii",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/SeparationSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exists_rounding",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ReplicaRounding.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.sum_replica_filter",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/ReplicaRounding.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.StrictlyPreferredAggregates",
+      "kind": "def",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.convex_strict_contour",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.convex_strictlyPreferredAggregates",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.convex_aggregateFeasible",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.aggregateFeasible_downward",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.efficient_disjoint_strictAggregates",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.support_on_weak_improvements",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.efficient_supporting_prices",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/WelfareSupport.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ImprovingTrades",
+      "kind": "def",
+      "module": "EfficiencyAndCore/CoreSeparation.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.ImprovingHull",
+      "kind": "def",
+      "module": "EfficiencyAndCore/CoreSeparation.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.replica_core_disjoint",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreSeparation.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.convex_strictNegative",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreConvergence.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.negative_orthant_bound",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreConvergence.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.all_replica_cores_quasi",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreConvergence.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.positive_bundle_value",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreConvergence.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_12",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/CoreConvergence.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.feasible_of_replica_one",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.product_increase_locally_insatiable",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.exists_positive_exchange_wealth",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.quasi_prices_positive",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.quasi_positive_prices_equilibrium",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
+      "name": "Kreps.EfficiencyAndCore.proposition_15_11",
+      "kind": "theorem",
+      "module": "EfficiencyAndCore/DebreuScarf.lean"
+    },
+    {
       "name": "Kreps.EfficiencyAndCore.ActivityPlan",
       "kind": "abbrev",
       "module": "EfficiencyAndCore/Lindahl.lean"
@@ -1508,66 +1702,6 @@
       "name": "Kreps.EfficiencyAndCore.proposition_15_13",
       "kind": "theorem",
       "module": "EfficiencyAndCore/Lindahl.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.SeparationSupport.duality_exists_dot_of_clm",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/SeparationSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.SeparationSupport.appendixMG_exists_ne_zero_vec",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/SeparationSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_3",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/SeparationSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_2_ii",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/SeparationSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.StrictlyPreferredAggregates",
-      "kind": "def",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.convex_strict_contour",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.convex_strictlyPreferredAggregates",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.convex_aggregateFeasible",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.aggregateFeasible_downward",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.efficient_disjoint_strictAggregates",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.support_on_weak_improvements",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.efficient_supporting_prices",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/WelfareSupport.lean"
     },
     {
       "name": "Kreps.EfficiencyAndCore.exists_balancing_weights",
@@ -1663,56 +1797,6 @@
       "name": "Kreps.EfficiencyAndCore.problem_15_4_no_redistribution",
       "kind": "theorem",
       "module": "EfficiencyAndCore/QuasiOnlyExample.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.replica",
-      "kind": "def",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.EqualTreatment",
-      "kind": "def",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.typeAllocation",
-      "kind": "def",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.proposition_15_10",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.identical_budget_unique",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.problem_15_8",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.problem_15_9",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.replica_equilibrium",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
-    },
-    {
-      "name": "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores",
-      "kind": "theorem",
-      "module": "EfficiencyAndCore/Replicas.lean"
     },
     {
       "name": "Kreps.EfficiencyAndCore.aliceUtility",
@@ -3105,6 +3189,196 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.EfficiencyAndCore.replica": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.EqualTreatment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.typeAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.identical_budget_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.problem_15_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.replica_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.SeparationSupport.duality_exists_dot_of_clm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.SeparationSupport.appendixMG_exists_ne_zero_vec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exists_rounding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.sum_replica_filter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.StrictlyPreferredAggregates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.convex_strict_contour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.convex_strictlyPreferredAggregates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.convex_aggregateFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.aggregateFeasible_downward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.efficient_disjoint_strictAggregates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.support_on_weak_improvements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.efficient_supporting_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ImprovingTrades": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.ImprovingHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.replica_core_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.convex_strictNegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.negative_orthant_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.all_replica_cores_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.positive_bundle_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.feasible_of_replica_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.product_increase_locally_insatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.exists_positive_exchange_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.quasi_prices_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.quasi_positive_prices_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.EfficiencyAndCore.proposition_15_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.EfficiencyAndCore.ActivityPlan": [
       "propext",
       "Classical.choice",
@@ -3191,66 +3465,6 @@
       "Quot.sound"
     ],
     "Kreps.EfficiencyAndCore.proposition_15_13": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.SeparationSupport.duality_exists_dot_of_clm": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.SeparationSupport.appendixMG_exists_ne_zero_vec": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_3": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.SeparationSupport.theorem_M_G_2_ii": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.StrictlyPreferredAggregates": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.convex_strict_contour": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.convex_strictlyPreferredAggregates": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.convex_aggregateFeasible": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.aggregateFeasible_downward": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.efficient_disjoint_strictAggregates": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.support_on_weak_improvements": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.efficient_supporting_prices": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3346,56 +3560,6 @@
       "Quot.sound"
     ],
     "Kreps.EfficiencyAndCore.problem_15_4_no_redistribution": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.replica": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.EqualTreatment": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.typeAllocation": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.typeAllocation_equalTreatment": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.proposition_15_10": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.identical_budget_unique": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.problem_15_8": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.problem_15_9": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.replica_equilibrium": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "Kreps.EfficiencyAndCore.equilibrium_in_all_replica_cores": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -3499,23 +3663,27 @@
     "EfficiencyAndCore/Welfare.lean": "e1eeb1599c20df97787c126cf35ab72aafde16bab06aff3d6cedaf5e620ebbb5",
     "EfficiencyAndCore/QuasiEquilibrium.lean": "46297fbaa6f206ad64d465f56fa80c0d7ede7c01433a782b0f91a3e2d83dfd82",
     "EfficiencyAndCore/Core.lean": "632e6c1ac0c20a550c28523354f30b4a75042afc5597145eccaf43bb89561d4b",
-    "EfficiencyAndCore/Lindahl.lean": "1b0c2dbc809260c22dab01e6c7d2dbc5e978a375520542f8c1be31a42eb697ac",
+    "EfficiencyAndCore/Replicas.lean": "3a8dbb69d0eb009d0ca9006d2cc5891be03303f34854175eefedfdc259e2d45f",
     "EfficiencyAndCore/SeparationSupport.lean": "253ef29ed92496ab6d7df233be1e906da72449be6f8684ea2eee7a9f679b207c",
+    "EfficiencyAndCore/ReplicaRounding.lean": "7d9889c9b8d52a1b7c5bdc7482c23cabbe61c3b56dd3a81ce97ea30b4f8d88f4",
     "EfficiencyAndCore/WelfareSupport.lean": "dadb6e8f9e16efc3eb7d080d39baf5e2b38360faf34c0019e0153f8ec0b71d01",
+    "EfficiencyAndCore/CoreSeparation.lean": "51bce6e5ed24947b7ff7a2b3582a8b320200b5c124bdaf0e597263637f87120a",
+    "EfficiencyAndCore/CoreConvergence.lean": "aa6a53848f84ea269e381282660c458e8c41d23518f6d572bc5164ddc997ed7a",
+    "EfficiencyAndCore/DebreuScarf.lean": "f45e1e7b6871b5dba275dc7d9b093c05d9bbe0e15d8d684f45129a64a161aeb3",
+    "EfficiencyAndCore/Lindahl.lean": "1b0c2dbc809260c22dab01e6c7d2dbc5e978a375520542f8c1be31a42eb697ac",
     "EfficiencyAndCore/Redistribution.lean": "04e6fe714a242672372763453fe97133a232686c338394b4656cb9487b6d108b",
     "EfficiencyAndCore/QuasiOnlyExample.lean": "a94cc06be97889e52368f0000b3463ee9f788d65be988398782c9c66a5c75118",
-    "EfficiencyAndCore/Replicas.lean": "3a8dbb69d0eb009d0ca9006d2cc5891be03303f34854175eefedfdc259e2d45f",
     "EfficiencyAndCore/SatiationExample.lean": "26f4743f30d2d6e4b657d34efd2cc08ec9971aaeb0bfc7295cedc0ddaf7265ee",
-    "EfficiencyAndCore.lean": "808d45d2d3ce570f8aa5c3c16d1c0dfc67461afbdbc751493da7c102b481c992",
+    "EfficiencyAndCore.lean": "066291bd2e628524f520340397740ed7391362e081beea159bf14b8f76b16202",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "8a9604b6028bdb3d0712ed4cef926d0f14ec5dbb882eb1fff828ef36c913c5e6",
     "lake-manifest.json": "c3b1c71ed29db49144da75d503746f0dcf6fe40a671e916a29e3d788abcec9d1",
-    "proof-manifest.json": "1cdea177388754cb27ae8605f77b050faf4acaa04ee5c4bd239788143a7a3fc3",
+    "proof-manifest.json": "6aa69eadf538c3ca01aa6212339d3936dc1b69fc6d42b907ec69d5727e6469fd",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "a36ec1d5686fd6786d4c2225f49c7868f22a704338c8f40a2747054b38e273bc",
+  "fresh_audit_sha256": "d20a3e418c0a924fc0b3498369b20cbf027a0e296c1298920b6a99603ef2d77b",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 15 checkpoint: both welfare theorems including actual redistribution, quasi-equilibrium qualifications, weak-blocking core, all five production rights, strict-convex equal treatment, Lindahl efficiency, literal Problem15.2, and the constructed Problem15.4 boundary example. Debreu-Scarf15.11-12 and remaining exercises/examples are pending in docs/source-map.md.",
+  "scope": "Partial Chapter 15 checkpoint: both welfare theorems including actual redistribution, quasi-equilibrium qualifications, weak-blocking core, all five production rights, strict-convex equal treatment, exact Debreu-Scarf15.11 with aggregate endowment positivity, nonconvex15.12 and Problem15.10, Lindahl efficiency, literal Problem15.2, and constructed Problem15.4. Remaining exercises and subsidiary examples are inventoried in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter15, pp.358\u2013385."
 }

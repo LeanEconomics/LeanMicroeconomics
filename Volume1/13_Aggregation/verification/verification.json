@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T11:32:38.111969+00:00",
-  "theorems": 593,
+  "checked_at_utc": "2026-12-03T13:30:51.032220+00:00",
+  "theorems": 637,
   "module_theorems": {
     "Aggregation/ClassicalDemand/AppendixMC.lean": 29,
     "Aggregation/Consumer/Prerequisites.lean": 1,
@@ -44,9 +44,14 @@
     "Aggregation/Production/Profit.lean": 30,
     "Aggregation/Production/Aggregation.lean": 16,
     "Aggregation/FirmAggregation.lean": 3,
-    "Aggregation/FixedShareExample.lean": 12
+    "Aggregation/FixedShareExample.lean": 12,
+    "Aggregation/HomotheticCounterexample.lean": 7,
+    "Aggregation/InnerRadius.lean": 18,
+    "Aggregation/LargestRadii.lean": 6,
+    "Aggregation/RadiusNonattainment.lean": 6,
+    "Aggregation/TwoPointReplication.lean": 7
   },
-  "audited_declarations": 815,
+  "audited_declarations": 864,
   "declarations": [
     {
       "name": "Kreps.Aggregation.ClassicalDemand.mc_line_hasDerivAt",
@@ -4122,6 +4127,251 @@
       "name": "Kreps.Aggregation.FixedShareExample.no_representative_utility",
       "kind": "theorem",
       "module": "Aggregation/FixedShareExample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.utility",
+      "kind": "def",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.utility_continuous",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.utility_homogeneous",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.preference_homothetic",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.utility_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.endpoint_choices",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.aggregate_not_optimal",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.HomotheticCounterexample.exercise_13_1",
+      "kind": "theorem",
+      "module": "Aggregation/HomotheticCounterexample.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius",
+      "kind": "def",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.InnerRadiusBound.mono",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_le_of_bound",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadiusBound_of_lt",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadiusBound_toReal_add",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_eq_zero_of_convex",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadiusBound_diam",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_lt_top_of_isBounded",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadiusBound_iff_of_finite",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_attained_of_finite",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.largestRadiusSum",
+      "kind": "def",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sum_le_largestRadiusSum",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.largestRadiusSum_attained",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_minkowski_le",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_10_c_scalar",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_smul_le",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_smul",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_11_sum_scalar",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_11_average_scalar",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_11",
+      "kind": "theorem",
+      "module": "Aggregation/InnerRadius.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.orderEmbOfFin_index_le",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.sum_antitone_le_initial",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.largestRadiusSum_eq_initial",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_10_c_sorted",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.proposition_13_10_c_euclidean",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.corollary_13_11_euclidean",
+      "kind": "theorem",
+      "module": "Aggregation/LargestRadii.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.unitDiskExterior",
+      "kind": "def",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.exists_perpendicular_norm",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.mem_convexHull_exterior_closedBall",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.convexHull_unitDiskExterior",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadiusBound_unitDiskExterior_iff",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_unitDiskExterior",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.innerRadius_not_always_attained",
+      "kind": "theorem",
+      "module": "Aggregation/RadiusNonattainment.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.twoPointTotal",
+      "kind": "def",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.twoPointTotal_injective",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.twoPoint_minkowski_eq_range",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.twoPoint_minkowski_ncard",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.example_100_consumers_101_points",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.example_100_consumers_perCapita",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.twoPoint_minkowski_not_convex",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
+    },
+    {
+      "name": "Kreps.Aggregation.example_100_consumers_perCapita_not_convex",
+      "kind": "theorem",
+      "module": "Aggregation/TwoPointReplication.lean"
     }
   ],
   "full_build": "passed",
@@ -8014,6 +8264,251 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.utility_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.preference_homothetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.utility_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.endpoint_choices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.aggregate_not_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.HomotheticCounterexample.exercise_13_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.InnerRadiusBound.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_le_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadiusBound_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadiusBound_toReal_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_eq_zero_of_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadiusBound_diam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_lt_top_of_isBounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadiusBound_iff_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_attained_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.largestRadiusSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sum_le_largestRadiusSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.largestRadiusSum_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_minkowski_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_10_c_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_smul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_11_sum_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_11_average_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.orderEmbOfFin_index_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.sum_antitone_le_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.largestRadiusSum_eq_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_10_c_sorted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.proposition_13_10_c_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.corollary_13_11_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.unitDiskExterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.exists_perpendicular_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.mem_convexHull_exterior_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.convexHull_unitDiskExterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadiusBound_unitDiskExterior_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_unitDiskExterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.innerRadius_not_always_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.twoPointTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.twoPointTotal_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.twoPoint_minkowski_eq_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.twoPoint_minkowski_ncard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.example_100_consumers_101_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.example_100_consumers_perCapita": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.twoPoint_minkowski_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.Aggregation.example_100_consumers_perCapita_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -8060,16 +8555,21 @@
     "Aggregation/Production/Aggregation.lean": "7a261d52e0aa0f30568427dc4810e6841a1ce4445f81c2d6b20ae683cc94ec54",
     "Aggregation/FirmAggregation.lean": "fc7e3829ef64052465e5022aea3c2f8075a1a0be208cbe9742d2acb7f3c11b41",
     "Aggregation/FixedShareExample.lean": "cc9060bb3b5d61221013773acbd6d0df7d86eeaba1ffb44ff5bbea8ea548a82c",
-    "Aggregation.lean": "4ca00751721a54b37622027f32d50ca0e1220ecc4bc7e46ed22f4132e3411ad1",
+    "Aggregation/HomotheticCounterexample.lean": "e3c27f32d7a40eef594f54e24699c260d839b9b1e84bf31c0ab56e8761d4c006",
+    "Aggregation/InnerRadius.lean": "cafedb38e103be7290bc480921cd21b603a2b7d460ee887e38820d15feae44da",
+    "Aggregation/LargestRadii.lean": "8a28b4469602f0d08f8e06be1f9144550a843a5e1cf861f71851445962fb3e0a",
+    "Aggregation/RadiusNonattainment.lean": "4e3a7b50cc2e25e9e87680c884fbbe9af4e01bbe3db3a7de700491e4d555fb0b",
+    "Aggregation/TwoPointReplication.lean": "c2c8c80efbaac8566d454849a9f0bd16fa8f037fa7e071749b8122b3234b685d",
+    "Aggregation.lean": "a97843ef55ae8bbe2fd2eb1c383b5f3c6cd43c133ac2b8a98982dff47cd55ad3",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "ce5a04760a2f67870a892bf89db4bfe1a96ec88f846509c27924d64440be4785",
     "lake-manifest.json": "103c8917ab95a83d0a77337807354f00c74e8fff9523bb14180dbf8b15fb6872",
-    "proof-manifest.json": "4fa9f7c3911951ffd744207fa8eff95d028d0062acac10d4b66918e82a00b40a",
+    "proof-manifest.json": "3cec3924039c981feef406acafc56e1ec763483254b8c5c52e794ad1090aec88",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "acfc8367376cac5f2895ccd34e3acaba19b321e8a4c8b88ab56135b660f7ed0d",
+  "fresh_audit_sha256": "23462d299686cbd68953b9a2ce4355fbbb2a73845758500544289d798c03da7d",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Chapter 13 checkpoint: Proposition 13.1, the literal fixed-share counterexample and Problem 13.3, Proposition 13.10(a,b), and certificate forms of 13.9, 13.10(c), and Corollary 13.11. The source map enumerates the remaining obligations; this is not a complete chapter.",
+  "scope": "Chapter 13 checkpoint: Proposition 13.1; corrected scalar Definition 13.9, Proposition 13.10 and Corollary 13.11, with a formal Euclidean nonattainment counterexample and descending-order bridge; the literal fixed-share and 100-consumer examples; Problems 13.1 and 13.3. The source map enumerates remaining obligations; this is not a complete chapter.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 13, pp. 306\u2013328."
 }

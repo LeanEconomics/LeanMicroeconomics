@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T11:29:10.379246+00:00",
-  "theorems": 523,
+  "checked_at_utc": "2026-12-03T13:12:39.978728+00:00",
+  "theorems": 606,
   "module_theorems": {
     "ClassicDemandTheory/ClassicalDemand/AppendixMC.lean": 29,
     "ClassicDemandTheory/ClassicalDemand/AppendixME.lean": 6,
@@ -33,19 +33,29 @@
     "ClassicDemandTheory/ConsumerDemand/IndirectUtility.lean": 10,
     "ClassicDemandTheory/ClassicalDemand/UMPBasic.lean": 34,
     "ClassicDemandTheory/ClassicalDemand/ExpBasic.lean": 34,
+    "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean": 5,
     "ClassicDemandTheory/ConsumerChoice/DemandCalculus.lean": 7,
     "ClassicDemandTheory/ConsumerChoice/Aggregation.lean": 14,
     "ClassicDemandTheory/ConsumerChoice/WeakAxiom.lean": 12,
     "ClassicDemandTheory/ConsumerChoice/MatrixDefiniteness.lean": 5,
     "ClassicDemandTheory/ConsumerChoice/Slutsky.lean": 16,
     "ClassicDemandTheory/ClassicalDemand/RelationsBasic.lean": 23,
+    "ClassicDemandTheory/Expenditure/Basic.lean": 15,
+    "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean": 7,
+    "ClassicDemandTheory/Expenditure/CostSupport.lean": 6,
+    "ClassicDemandTheory/Expenditure/Recovery.lean": 7,
+    "ClassicDemandTheory/Expenditure/HullUtility.lean": 9,
+    "ClassicDemandTheory/Expenditure/ClosedHull.lean": 9,
+    "ClassicDemandTheory/Expenditure/UtilityRecovery.lean": 11,
     "ClassicDemandTheory/ImplicitFunction.lean": 1,
+    "ClassicDemandTheory/IndirectProperties.lean": 8,
+    "ClassicDemandTheory/IndirectRecovery.lean": 6,
     "ClassicDemandTheory/LiteralDemand.lean": 10,
     "ClassicDemandTheory/NonconvexEnvelope.lean": 5,
     "ClassicDemandTheory/LocalDemand.lean": 3,
     "ClassicDemandTheory/Slutsky.lean": 5
   },
-  "audited_declarations": 715,
+  "audited_declarations": 809,
   "declarations": [
     {
       "name": "Kreps.ClassicDemandTheory.ClassicalDemand.mc_line_hasDerivAt",
@@ -3023,6 +3033,36 @@
       "module": "ClassicDemandTheory/ClassicalDemand/ExpBasic.lean"
     },
     {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.expDomain",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.lt_expenditure_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.expenditure_lt_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.exp_indirectUtility_zero_wealth",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.exp_continuousAt_indirectUtility_prices",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.ClassicalDemand.proposition_3_E_2_iv",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean"
+    },
+    {
       "name": "Kreps.ClassicDemandTheory.ConsumerChoice.hasDerivAt_line",
       "kind": "theorem",
       "module": "ClassicDemandTheory/ConsumerChoice/DemandCalculus.lean"
@@ -3488,9 +3528,449 @@
       "module": "ClassicDemandTheory/ClassicalDemand/RelationsBasic.lean"
     },
     {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.GloballyInsatiable",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.AdmissibleTarget",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.HicksianDemand",
+      "kind": "abbrev",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.ExpenditureFunction",
+      "kind": "abbrev",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2a",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2b",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2c_convex",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2c_unique",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2d",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hicksianDemand_below_zero",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4a",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4b_zero",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4b_pos",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4c_utility",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4c_prices",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4d",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_5_support",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4e",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_3b_value",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Basic.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.ComprehensiveConvexHull",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.subset_comprehensiveConvexHull",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_upward",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_convex",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_minimal",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_eq_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_8",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_10",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.dot_nonneg_of_nonneg",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.bddBelow_of_subset_nonneg",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.vcost_mono",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.vcost_iii",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.supportFn_hasFDerivAt_of_compact",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.vcost_shephard",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/CostSupport.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_nonnegative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_expenditure",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.ExtendedExpenditure",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_extendedExpenditure",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_11_forward",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.regular_utility_contour_recovery",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.regular_utility_recovered_maximum",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.regular_utility_unique",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/Recovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_bounded_witness",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.HullUtilityValues",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtilityValues_nonempty",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtilityValues_bddAbove",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.HullUtility",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.utility_le_hullUtility",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_monotone",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_mono",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_quasiconcave",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.finite_scale_down",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_lowerSemicontinuous",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/HullUtility.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.HullPerspective",
+      "kind": "def",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullPerspective_closed",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_fixed_perspective",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_of_fixed_perspective",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_9",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_recovered",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_11_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.corollary_10_12",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullPerspective_closed_graph",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_closed_graph",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/ClosedHull.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.utility_contour_graph_closed",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_attained",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_upperContour",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_upperSemicontinuous",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_continuous",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_expenditure",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_14_contours",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_14_maximum",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.hullUtility_unique",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.Expenditure.proposition_10_13",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/Expenditure/UtilityRecovery.lean"
+    },
+    {
       "name": "Kreps.ClassicDemandTheory.proposition_A7_1",
       "kind": "theorem",
       "module": "ClassicDemandTheory/ImplicitFunction.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.NonnegativeIncomeDomain",
+      "kind": "def",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.convex_nonnegativeIncomeDomain",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_continuousOn_nonnegative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_quasiconvex_nonnegative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_monotone_income",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_eq_zero_iff",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_strict_prices",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_tendsto_sup",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.proposition_11_4",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectProperties.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_ge_iff_extendedExpenditure_le",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.hull_mem_iff_indirectUtility",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.indirectUtility_le_of_hulls_subset",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.proposition_11_5",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.corollary_11_6",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.proposition_11_7",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/IndirectRecovery.lean"
     },
     {
       "name": "Kreps.ClassicDemandTheory.problem117Demand",
@@ -6410,6 +6890,36 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.expDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.lt_expenditure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.expenditure_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.exp_indirectUtility_zero_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.exp_continuousAt_indirectUtility_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.ClassicalDemand.proposition_3_E_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.ClassicDemandTheory.ConsumerChoice.hasDerivAt_line": [
       "propext",
       "Classical.choice",
@@ -6875,7 +7385,447 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Kreps.ClassicDemandTheory.Expenditure.GloballyInsatiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.AdmissibleTarget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.HicksianDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.ExpenditureFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2c_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2c_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_2d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hicksianDemand_below_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4b_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4b_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4c_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4c_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_5_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_4e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_3b_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.ComprehensiveConvexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.subset_comprehensiveConvexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_upward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.dot_nonneg_of_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.bddBelow_of_subset_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.vcost_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.vcost_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.supportFn_hasFDerivAt_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.vcost_shephard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.ExtendedExpenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_extendedExpenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_11_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.regular_utility_contour_recovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.regular_utility_recovered_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.regular_utility_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_bounded_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.HullUtilityValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtilityValues_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtilityValues_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.HullUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.utility_le_hullUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.finite_scale_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_lowerSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.HullPerspective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullPerspective_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_fixed_perspective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_of_fixed_perspective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_recovered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_11_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.corollary_10_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullPerspective_closed_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.comprehensiveConvexHull_closed_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.utility_contour_graph_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_upperContour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_upperSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_expenditure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_14_contours": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_14_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.hullUtility_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.Expenditure.proposition_10_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Kreps.ClassicDemandTheory.proposition_A7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.NonnegativeIncomeDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.convex_nonnegativeIncomeDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_continuousOn_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_quasiconvex_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_monotone_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_strict_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_tendsto_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.proposition_11_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_ge_iff_extendedExpenditure_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.hull_mem_iff_indirectUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.indirectUtility_le_of_hulls_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.proposition_11_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.corollary_11_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.proposition_11_7": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -7043,27 +7993,37 @@
     "ClassicDemandTheory/ConsumerDemand/IndirectUtility.lean": "825af01756f46e3e465a22b8339f82d0adea045f0dae6440b7841a61413955e8",
     "ClassicDemandTheory/ClassicalDemand/UMPBasic.lean": "c6decab9587afefcade32795480298a5cc44d13e709921ff4c3e6f969a81e1ca",
     "ClassicDemandTheory/ClassicalDemand/ExpBasic.lean": "f592d21df06b006c1feb72a0b7ff68e2718f8f11b3994b6d7a3ea28c1ec5de4f",
+    "ClassicDemandTheory/ClassicalDemand/ExpContinuity.lean": "a174f7d3a731a8654a58478296e342f15a6593d5d30bd5049cc28a4d86fd13b1",
     "ClassicDemandTheory/ConsumerChoice/DemandCalculus.lean": "3ac28f7c35f0328ae89b517a127556984410d33f8df1cc87c68fd0a4d80877af",
     "ClassicDemandTheory/ConsumerChoice/Aggregation.lean": "2b86d50f0ee1b92e2d97580f89df6407b8c68561f3ecea8545309dd9477971f6",
     "ClassicDemandTheory/ConsumerChoice/WeakAxiom.lean": "b5cebe292763f662c49a239acc51deb582ed531712542d825fdb14c71628967a",
     "ClassicDemandTheory/ConsumerChoice/MatrixDefiniteness.lean": "9fbc7722ede476e1ef8dadae30484435e2ce07d26ab22f30f62c98bd728e6092",
     "ClassicDemandTheory/ConsumerChoice/Slutsky.lean": "b53a31cb4704e51e52eef93ffe562e7d730177f59e9b0b8e777a069bfa0a1ce2",
     "ClassicDemandTheory/ClassicalDemand/RelationsBasic.lean": "a06346ccb180b900a423a6f1223849f8e38da00092352567084902b80043bd7e",
+    "ClassicDemandTheory/Expenditure/Basic.lean": "b1e8adca3c032f038b44ffd459f14a67456ad74929c7e37e0b6b6a662d452fb0",
+    "ClassicDemandTheory/Expenditure/ComprehensiveHull.lean": "25d151512bb054561c8c8b8716674c2c822ec77449111b9ba7ca1aa754123086",
+    "ClassicDemandTheory/Expenditure/CostSupport.lean": "262d4ec0d701ccc6c93c245999257c5b63bd9675b54eaf56d66c5c2cc298acc3",
+    "ClassicDemandTheory/Expenditure/Recovery.lean": "97e0021a62b804a395d97a23b09aab7f18c50040271afaf1dd55984a11d566f7",
+    "ClassicDemandTheory/Expenditure/HullUtility.lean": "dec33b4ea2d98619ee0189381e0db576b12d9eaf447641ee246d1055fd096d60",
+    "ClassicDemandTheory/Expenditure/ClosedHull.lean": "2866e1e21398b23162d26bcfb4c2d12ebfdcf24e537eda64ac3ca3f677c3afe8",
+    "ClassicDemandTheory/Expenditure/UtilityRecovery.lean": "6975387eeec66b3b683f3b29018e740dba506b7cab98f9f4ef5f327f0973cc12",
     "ClassicDemandTheory/ImplicitFunction.lean": "e61c4b3a9dd190cd33691eae7005a2a09a9539a09c6e957d283fa324288efff1",
+    "ClassicDemandTheory/IndirectProperties.lean": "0aa3e31e4952e13028e3271c47b99492457beed644de0f5de90fd2ac4f05821a",
+    "ClassicDemandTheory/IndirectRecovery.lean": "8f9c9352c136988607dbae8e6cd093aa60342b44fcb08791f4e95bdfc748d143",
     "ClassicDemandTheory/LiteralDemand.lean": "3307366ef905b1ddb33ac4eedd68df398c9b0b3731e82b06af16f8b41a28daef",
     "ClassicDemandTheory/NonconvexEnvelope.lean": "fa1d2b3ae2b61a20449760592cd55c6c3ec574b9c223e0e013ccf919079dafaa",
     "ClassicDemandTheory/LocalDemand.lean": "d22643ef2c375e43e21c523eb3823834d1e6d0ec44aba9543f95c5999b384a94",
     "ClassicDemandTheory/Slutsky.lean": "f17045e03256809eb10158dfc7790597f0e9eb4e928431988c57217085abc195",
-    "ClassicDemandTheory.lean": "ea1118341c966edcb54f9eaeae252967f6d010f890dc573b4e4305d0c864a2c4",
+    "ClassicDemandTheory.lean": "88ac0b322b07f948f4289bfc6305d6522b8f823905ea704a58ca163fb706a798",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "c6336a6b4c43863c73ad929b58d7f67b38f1b129d88b9b9785fb4e49c363ba12",
     "lake-manifest.json": "d3d3a5bf15d00af7bbb635dc7d75d92c771dc0492d5ba7a477f20af4e0455e4f",
-    "proof-manifest.json": "e596be67dedad2626051a7d829d802571efb818b5d19599be267b521b920ac25",
+    "proof-manifest.json": "b7279bc65163f67ff8cae596892c6444cb19f973fd27cef8e8ceb3ec1fb325ae",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "10ef4331e0c2d6e1ef255e21df69d708c0da3c3113e50c78b38e4499d3a91829",
+  "fresh_audit_sha256": "15183ebce0518ed03567bfe70b24054dc7fe2992946897d88d5fc5fff5bdfae2",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 11 checkpoint: local Roy and Slutsky identities, Proposition 11.12, compensated symmetry, Problem 11.7, and Proposition A7.1. The source map explicitly lists outstanding numbered results, examples and exercises. Copied prerequisites are included in the audited totals and are not counted as new chapter coverage.",
+  "scope": "Partial Chapter 11 checkpoint: full Propositions 11.4\u201311.7, local Roy and Slutsky identities, Proposition 11.12, compensated symmetry, Problem 11.7 and Proposition A7.1. The source map explicitly lists outstanding numbered results, examples and exercises. Copied prerequisites are included in audited totals, not counted as new chapter coverage.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 11, pp. 258\u2013288; Appendix 7, p. 534."
 }

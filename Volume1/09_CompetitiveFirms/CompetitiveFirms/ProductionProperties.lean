@@ -8,8 +8,9 @@ import CompetitiveFirms.Profit
 /-!
 # Production possibilities and profit maximization
 
-Kreps, Chapter 9, pp. 198–204. The returns definitions use the book's strictly positive
-scale factors. Profit and supply are the attributed local definitions in `Profit`.
+Kreps, Chapter 9, pp. 198–204. The book permits zero-scale contractions and constant
+returns. Strictly positive scaling is separately named as an auxiliary convention.
+Profit and supply are the attributed local definitions in `Profit`.
 -/
 
 namespace Kreps.CompetitiveFirms
@@ -22,13 +23,28 @@ variable {k : ℕ}
 def IncreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 1 < a → a • z ∈ Z
 
-/-- Kreps p. 198: every strictly positive contraction of a feasible plan is feasible. -/
-def DecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+/-- Auxiliary convention: every strictly positive contraction of a feasible plan is feasible. -/
+def PositiveDecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a < 1 → a • z ∈ Z
 
-/-- Kreps p. 198: scaling by any strictly positive number preserves feasibility. -/
+/-- Auxiliary convention: scaling by any strictly positive number preserves feasibility. -/
 def PositiveConstantReturns (Z : Set (Fin k → ℝ)) : Prop :=
   ∀ z ∈ Z, ∀ a : ℝ, 0 < a → a • z ∈ Z
+
+/-- Kreps p. 198: every contraction, including scale zero, of a feasible plan is feasible. -/
+def DecreasingReturns (Z : Set (Fin k → ℝ)) : Prop :=
+  ∀ z ∈ Z, ∀ a : ℝ, 0 ≤ a → a < 1 → a • z ∈ Z
+
+/-- The book's contraction convention agrees with the weak-endpoint MWG convention. -/
+theorem decreasingReturns_iff (Z : Set (Fin k → ℝ)) :
+    DecreasingReturns Z ↔ NonincreasingReturns Z := by
+  constructor
+  · intro h z hz a ha ha1
+    rcases ha1.eq_or_lt with he | he
+    · simpa only [he, one_smul] using hz
+    · exact h z hz a ha he
+  · intro h z hz a ha ha1
+    exact h z hz a ha ha1.le
 
 /-- The strict enlargement convention agrees with the weak enlargement convention. -/
 theorem increasingReturns_iff (Z : Set (Fin k → ℝ)) :
@@ -43,7 +59,7 @@ theorem increasingReturns_iff (Z : Set (Fin k → ℝ)) :
 
 /-- Constant returns combine the two scale properties, including the scale-one case. -/
 theorem positiveConstantReturns_iff (Z : Set (Fin k → ℝ)) :
-    PositiveConstantReturns Z ↔ IncreasingReturns Z ∧ DecreasingReturns Z := by
+    PositiveConstantReturns Z ↔ IncreasingReturns Z ∧ PositiveDecreasingReturns Z := by
   constructor
   · intro h
     exact ⟨fun z hz a ha => h z hz a (lt_trans zero_lt_one ha),
@@ -53,6 +69,25 @@ theorem positiveConstantReturns_iff (Z : Set (Fin k → ℝ)) :
     · exact hd z hz a ha h
     · simpa [h] using hz
     · exact hi z hz a h
+
+/-- The book's zero-scale constant returns are equivalent to increasing and decreasing returns. -/
+theorem constantReturns_iff_book (Z : Set (Fin k → ℝ)) :
+    ConstantReturns Z ↔ IncreasingReturns Z ∧ DecreasingReturns Z := by
+  rw [constantReturns_iff, increasingReturns_iff, decreasingReturns_iff]
+  exact and_comm
+
+/-- Zero-scale feasibility distinguishes constant returns from the positive-scale auxiliary. -/
+theorem constantReturns_iff_positive_and_zero {Z : Set (Fin k → ℝ)} (hne : Z.Nonempty) :
+    ConstantReturns Z ↔ PositiveConstantReturns Z ∧ (0 : Fin k → ℝ) ∈ Z := by
+  constructor
+  · intro h
+    obtain ⟨z, hz⟩ := hne
+    exact ⟨fun z hz a ha => h z hz a ha.le, by simpa using h z hz 0 le_rfl⟩
+  · rintro ⟨h, hzero⟩ z hz a ha
+    rcases ha.eq_or_lt with he | he
+    · simp only [← he, zero_smul]
+      exact hzero
+    · exact h z hz a he
 
 /-- Proposition 9.1: strictly positive profit under increasing returns is infinite. -/
 theorem proposition_9_1 {Z : Set (Fin k → ℝ)} (hZ : IncreasingReturns Z)

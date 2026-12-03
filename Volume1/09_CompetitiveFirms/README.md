@@ -4,18 +4,19 @@ Work in progress for Kreps, *Microeconomic Foundations I*, Chapter 9,
 “Competitive and Profit-Maximizing Firms”, pp. 197–232.
 
 This independent project uses the pinned Lean and Mathlib `v4.34.0` environment.
-The implemented development covers production, finite-data rationalization,
+All numbered Chapter 9 results are implemented. The development covers production,
+finite-data rationalization,
 recession and profit existence, technology recovery, all-price support duality,
 local profit differentiability, fixed-output costs and cost nesting. Local profit
 finiteness is explicit where the printed differentiability proof requires it.
 The [source map](docs/source-map.md) records exact coverage and remaining work,
-including 9.23, 9.26, literal examples and further exercises and challenges.
+including the integrability discussion and remaining examples, exercises and challenges.
 
-The checkpoint passed the full build, fresh source elaboration and all 974 declaration
-axiom audits (732 theorems). All 14 verifier regression tests passed.
+The checkpoint passed the full build, fresh source elaboration and all 1,019 declaration
+axiom audits (765 theorems). All 14 verifier regression tests passed.
 
-The library contains 107 chapter-specific theorems and 625 attributed
-prerequisite theorems across 56 modules. These totals describe the implemented
+The library contains 140 chapter-specific theorems and 625 attributed
+prerequisite theorems across 61 modules. These totals describe the implemented
 checkpoint; they do not establish complete coverage of Chapter 9.
 See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 
@@ -59,7 +60,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 | [ConsumerChoice/Slutsky](CompetitiveFirms/ConsumerChoice/Slutsky.lean) | 16 | Attributed local prerequisite; see third-party notices |
 | [ClassicalDemand/RelationsBasic](CompetitiveFirms/ClassicalDemand/RelationsBasic.lean) | 23 | Attributed local prerequisite; see third-party notices |
 | [Profit](CompetitiveFirms/Profit.lean) | 30 | Attributed local prerequisite; see third-party notices |
-| [ProductionProperties](CompetitiveFirms/ProductionProperties.lean) | 14 | Kreps 9.1–9.6, 9.12–9.13; scale conventions and strict combination condition |
+| [ProductionProperties](CompetitiveFirms/ProductionProperties.lean) | 17 | Kreps 9.1–9.6, 9.12–9.13; scale conventions and strict combination condition |
 | [SupplySymmetry](CompetitiveFirms/SupplySymmetry.lean) | 14 | Attributed local prerequisite; see third-party notices |
 | [Recession](CompetitiveFirms/Recession.lean) | 5 | Recession condition equivalent to finite positive-price profits |
 | [FiniteProductionData](CompetitiveFirms/FiniteProductionData.lean) | 13 | Kreps 9.10–9.11; disposal hull geometry and minimality; Problem 9.6 |
@@ -77,6 +78,11 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for all 43 copied modules.
 | [CostRegularity](CompetitiveFirms/CostRegularity.lean) | 5 | Kreps 9.24g,j; Berge, gradient, neighborhood equivalence and symmetry |
 | [GeneralSupport](CompetitiveFirms/GeneralSupport.lean) | 5 | Kreps 9.20a–b; ordinary closed convex hull and compactness |
 | [GlobalCandidate](CompetitiveFirms/GlobalCandidate.lean) | 3 | Kreps 9.20c; finite all-price support representation from separation |
+| [InputGeometry](CompetitiveFirms/InputGeometry.lean) | 9 | Kreps 9.23a–e; signed input graph, geometry and continuity bridges |
+| [InputGeometryExamples](CompetitiveFirms/InputGeometryExamples.lean) | 5 | All three negative claims of 9.23; Problem 9.11 |
+| [VaryingOutputCosts](CompetitiveFirms/VaryingOutputCosts.lean) | 6 | Kreps 9.26; joint semicontinuity and argmin graph; Problems 9.13–9.14 |
+| [JumpingInputCosts](CompetitiveFirms/JumpingInputCosts.lean) | 4 | Literal p. 227 closed-graph, nested-input, discontinuous-cost example |
+| [LiteralTechnologyExamples](CompetitiveFirms/LiteralTechnologyExamples.lean) | 6 | Literal five-commodity and three-plan examples; Problem 9.1; shutdown criterion |
 
 From this directory, run the standard build and proof audit.
 
