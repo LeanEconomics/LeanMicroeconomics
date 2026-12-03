@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:45:10.442206+00:00",
-  "theorems": 270,
+  "checked_at_utc": "2026-12-03T16:49:56.450302+00:00",
+  "theorems": 303,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -44,9 +44,13 @@
     "TimeAndUncertainty/LocalDividendBasis.lean": 2,
     "TimeAndUncertainty/StateClaims.lean": 7,
     "TimeAndUncertainty/InformationStateClaims.lean": 7,
-    "TimeAndUncertainty/DebtExamples.lean": 3
+    "TimeAndUncertainty/DebtExamples.lean": 3,
+    "TimeAndUncertainty/HypotheticalPreferences.lean": 8,
+    "TimeAndUncertainty/HypotheticalDemand.lean": 6,
+    "TimeAndUncertainty/ExpectedDynamicChoice.lean": 5,
+    "TimeAndUncertainty/DelayedProduction.lean": 14
   },
-  "audited_declarations": 466,
+  "audited_declarations": 509,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -2377,6 +2381,221 @@
       "name": "Kreps.TimeAndUncertainty.subtreeDebt_bookSecurities",
       "kind": "theorem",
       "module": "TimeAndUncertainty/DebtExamples.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalCorn",
+      "kind": "def",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalWheat",
+      "kind": "def",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalUtility_continuous",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalUtility_monotone",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalUtility_strictMono",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalUtility_concave",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypothetical_corn_derivative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypothetical_wheat_derivative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypothetical_corn_marginal_decreases",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypothetical_preference_reversal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalPreferences.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalSpotUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.HypotheticalCornOptimal",
+      "kind": "def",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_exists",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_spot",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalSpotUtility_literal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_zero_wealth",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.sqrt_increment_strictly_decreases",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_decreasing",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/HypotheticalDemand.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.terminal_inCell_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.expected_terminal_replacement",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.expected_terminal_ranking",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.expected_terminal_gain_independent",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.additivePathUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.hypothetical_not_additive_paths",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ExpectedDynamicChoice.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.delayedActivity",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.delayedActivity_input",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.delayedActivity_output",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.delayedActivity_elsewhere",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.delayedActivity_no_early_output",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.activityTechnology",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.activityTechnology_zero",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.activityTechnology_scale",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.activityTechnology_disposal",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.activityTechnology_add",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatStorage",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatStorage_input",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatStorage_cost",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatStorage_survival",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.wheatStorage_loss_bounds",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.FulfilledPlan",
+      "kind": "def",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fulfilledPlan_common_information",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.fulfilledPlan_unique",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/DelayedProduction.lean"
     }
   ],
   "full_build": "passed",
@@ -4585,6 +4804,219 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalCorn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalWheat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalUtility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalUtility_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalUtility_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypothetical_corn_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypothetical_wheat_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypothetical_corn_marginal_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypothetical_preference_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalSpotUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.HypotheticalCornOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_spot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalSpotUtility_literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_zero_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.sqrt_increment_strictly_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypotheticalCornOptimal_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.terminal_inCell_iff": [
+      "propext"
+    ],
+    "Kreps.TimeAndUncertainty.expected_terminal_replacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.expected_terminal_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.expected_terminal_gain_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.additivePathUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.hypothetical_not_additive_paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.delayedActivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.delayedActivity_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.delayedActivity_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.delayedActivity_elsewhere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.delayedActivity_no_early_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.activityTechnology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.activityTechnology_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.activityTechnology_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.activityTechnology_disposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.activityTechnology_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatStorage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatStorage_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatStorage_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatStorage_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.wheatStorage_loss_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.FulfilledPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fulfilledPlan_common_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.fulfilledPlan_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -4631,16 +5063,20 @@
     "TimeAndUncertainty/StateClaims.lean": "6806416cdfbed3ff3f4a12eaf60c1239dcfbaa9e786197bc3e789744053da746",
     "TimeAndUncertainty/InformationStateClaims.lean": "c218ef6c5aee5cb30e3cbe52a99e01cdfc53935f09a5b94261d75cd2a71af5bc",
     "TimeAndUncertainty/DebtExamples.lean": "dc1bb227aaa5f5974c6b653c35e5b2ec11098b3dff039b5493b69a51a023bcf5",
-    "TimeAndUncertainty.lean": "2e617491eb9248ba81ad95ea439372e181aade73bc6d8f96b9e5752803699ed1",
+    "TimeAndUncertainty/HypotheticalPreferences.lean": "4f825576b9726c5e87ae8e3fb2168d38c3ea5b79357dbe1a99ad6c7723c9ebc9",
+    "TimeAndUncertainty/HypotheticalDemand.lean": "cb0df4a422fd3a6aa72a32c10d63f14d52ee732a0eef42db05b2d7463dcf1535",
+    "TimeAndUncertainty/ExpectedDynamicChoice.lean": "9a4bcaa5becd62521aee4230a3bed58f69a3d6db73568f5858c42877918b98d4",
+    "TimeAndUncertainty/DelayedProduction.lean": "8f32496a666d8f30368cfbf69910bab0f8ae9f8ce63e1c10b17708f7f30e2cc4",
+    "TimeAndUncertainty.lean": "ea3ab6c93b5e674eadc972c3177e37d0f5abeb54a8708bdf96471866b4f7a606",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "ad43af7ae420c21afb624c06b2789c3fa6e2ac302f82bf8aff77461530b0d04b",
+    "proof-manifest.json": "3bd771ca7123d25b5679bb9ab870dc88f6d96be367ddf4861b407109f8f2571c",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "aa72942e10faa384ce67fb6602bdf78970b500ada968277ce308b07e321eb7c7",
+  "fresh_audit_sha256": "564e4be2b08f2019046f0aed553bd09a728d9b4df198133c41759b3ccdacac6e",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

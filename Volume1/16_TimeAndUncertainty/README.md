@@ -8,7 +8,12 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | --- | --- | --- |
 | §16.1; Figure 16.1, pp. 386–388 | Proved: tagged contingencies, refinement and ancestors; the literal five-date, sixteen-state tree has 33 quotient contingencies. | `StateClaims`, `InformationStateClaims` | State-based completeness, explicit viability and exact original-state indexing/trading bridges. |
 | `DebtExamples` | Issue-only, retradable and subtree-specific fixed-date debt constructions with primitive restrictions. |
+| `HypotheticalPreferences`, `HypotheticalDemand` | Literal utility, regularity, marginal formulas and actual spot-demand comparative statics. |
+| `ExpectedDynamicChoice` | Realized-path conditional ranking, independence from unrealized plans and an ordinal nonseparability proof. |
+| `DelayedProduction` | Delayed and random production, storage costs/spoilage, scalable technologies and fulfillment on realized paths. |
 | `Information`, `InformationTree`, `Figure16` |
+| Delayed production and storage, pp. 389–391 | Proved: input/output timing, state-dependent yields, three-period storage costs and exact spoilage; formalized the no-breach assumption on realized paths. | `DelayedProduction` |
+| Hypothetical preferences, pp. 401–402 | Proved: the literal utility is continuous, strictly increasing and concave; exact marginal utilities, existence of conditional demand and its weak comparative statics, preference reversal and incompatibility with expected-utility path rankings. | `HypotheticalPreferences`, `HypotheticalDemand`, `ExpectedDynamicChoice` |
 | Proposition 16.2, p. 391 | Proved: all four conclusions in the full production economy, using the existing Chapters 14–15 ownership, wealth, profit-maximization and welfare definitions; prices begin unrestricted. | `StampedProduction`, `ProductionWelfare`, `GeneralEquilibrium` |
 | Definition 16.3; Proposition 16.4, pp. 393–398 | Proved: exact wheat-futures budgets, positive wheat/futures prices, both allocation conversions and market-clearing positions; independent future spot rescaling. | `FuturesBudgets`, `FuturesEquilibria` |
 | Problem 16.1(a–c), p. 432 | Proved: production-equilibrium consequences, nonnegative spot prices from unrestricted dynamic optimality, positive wheat spot prices, and positive futures prices. | `StampedProduction`, `DynamicPriceSigns`, `FuturesEquilibria` |
@@ -98,6 +103,6 @@ the entire source in a fresh Lean file, and audits each declaration's transitive
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A verification record checks
 one source snapshot; it does not establish textbook completeness.
 
-The checkpoint passed the full build, fresh source recompilation, and all 466 declaration
-axiom audits: **270 theorems across 43 modules**, with all 14 verifier tests passing.
+The checkpoint passed the full build, fresh source recompilation, and all 509 declaration
+axiom audits: **303 theorems across 47 modules**, with all 14 verifier tests passing.
 The observed checks are recorded in `verification/verification.json`.

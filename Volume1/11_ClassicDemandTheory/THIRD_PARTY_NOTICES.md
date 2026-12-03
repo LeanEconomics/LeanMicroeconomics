@@ -131,3 +131,11 @@ WARP/Slutsky theorem. `LocalDemandContinuity` uses the existing Chapter 3 upper
 hemicontinuity theorem through an explicit ambient/subtype bridge. The envelope
 support, within-domain, budget-repair and coordinate-formula modules are original
 proofs developed cooperatively with OpenAI Codex under the user's direction.
+
+`LiteralLogDemand` adapts only the names of the two scalar logarithmic tangent
+proofs `log_sub_log_le_tangent` and `log_sub_log_lt_tangent` from
+`Volume1/03_ConsumerDemand/ConsumerDemand/LogarithmicSupport.lean` at revision
+`e7354d5fea2ab59de2b0aab0e2970354c0d1f1e5`. They retain the Apache 2.0 license
+and KrepsFoundations contributors attribution. These are selected proofs, not
+additional whole-module copies. The ambient-domain optimizer and literal
+income/second-price examples are new.

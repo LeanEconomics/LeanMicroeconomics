@@ -5,7 +5,7 @@ Appendix 7, p. 534. This is an independent Lean/Mathlib `v4.34.0` project.
 [Return to the library index](../../README.md).
 
 **This is a partial checkpoint.** The current proofs establish numbered results
-11.1–11.10 and 11.12–11.13, the local Slutsky equation, Problems 11.3–11.7,
+11.1–11.10 and 11.12–11.13, the local Slutsky equation, Problems 11.1 and 11.3–11.7,
 and Appendix A7.1. They include the primitive boundary-safe indirect-utility envelope,
 attained candidate recovery, the exact Jackson condition, and demand-system GARP,
 WARP and SARP arguments. The [source map](docs/source-map.md) retains the outstanding
@@ -13,11 +13,12 @@ integrability, literal-example and exercise obligations. The smooth-demand theor
 uses the exact bordered Hessian and derives actual demand continuity and multipliers. Copied
 results from other books are prerequisites, not additional completed Kreps results.
 
-The manifest contains **787 theorems in 73 modules**,
+The manifest contains **819 theorems in 75 modules**,
 including **644 theorems in 53 attributed whole-module copies**
-and five selected existing envelope proofs in `NonconvexEnvelope`.
+and five selected envelope proofs in `NonconvexEnvelope`, plus two selected
+Chapter 3 tangent inequalities in `LiteralLogDemand`.
 All 14 verifier tests, the complete build, fresh source elaboration and the
-**1059 declaration axiom audits passed**. The
+**1103 declaration axiom audits passed**. The
 [verification record](verification/verification.json) records the checked source hashes.
 See [conventions and qualifications](docs/corrections.md).
 

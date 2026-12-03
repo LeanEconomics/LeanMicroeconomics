@@ -61,6 +61,7 @@ import Mathlib.Analysis.Calculus.TangentCone.Pi
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Logic.Relation
 import Mathlib.Data.Finset.Max
+import Mathlib.Analysis.Calculus.Deriv.Abs
 set_option autoImplicit false
 
 /-
@@ -14796,6 +14797,680 @@ theorem problem_11_6 {k : ℕ} {u : (Fin k → ℝ) → ℝ}
 
 end Kreps.ClassicDemandTheory
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Literal logarithmic demand and active-good switches
+
+Kreps I, p. 275. The utility is exactly `log(x₁+1)+log(x₂+10)` and is Cⁿ for
+every n on the nonnegative orthant and strictly concave there. The complete singleton
+demand at unit prices has the printed switch at income 9, including zero income and
+the switching point. Holding income 9 and the first price 1, the complete demand
+also switches at second price 1. Both failures of differentiability are proved.
+
+The two scalar tangent proofs are selected copies of `log_sub_log_le_tangent` and
+`log_sub_log_lt_tangent` from Chapter 3 `ConsumerDemand/LogarithmicSupport.lean`,
+revision `e7354d5fea2ab59de2b0aab0e2970354c0d1f1e5`; only names are adapted.
+The ambient-domain weighted support, complete optimality criterion and literal
+applications are new. Ordinary logarithms are used only at positive arguments.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- The scalar logarithm lies below its tangent at any positive point. -/
+theorem literal_log_tangent {x z : ℝ} (hx : 0 < x) (hz : 0 < z) :
+    Real.log z - Real.log x ≤ (z - x) / x := by
+  have h := Real.log_le_sub_one_of_pos (div_pos hz hx)
+  rw [Real.log_div (ne_of_gt hz) (ne_of_gt hx)] at h
+  convert h using 1
+  field_simp
+
+/-- The scalar logarithmic supporting inequality is strict away from its contact point. -/
+theorem literal_log_tangent_strict {x z : ℝ} (hx : 0 < x) (hz : 0 < z) (hne : z ≠ x) :
+    Real.log z - Real.log x < (z - x) / x := by
+  have hne' : z / x ≠ 1 := by
+    intro h
+    exact hne ((div_eq_one_iff_eq (ne_of_gt hx)).mp h)
+  have h := Real.log_lt_sub_one_of_pos (div_pos hz hx) hne'
+  rw [Real.log_div (ne_of_gt hz) (ne_of_gt hx)] at h
+  convert h using 1
+  field_simp
+
+/-- A weighted shifted logarithmic utility, interpreted on its positive-argument domain. -/
+noncomputable def literalLogUtility {k : ℕ} (a g x : Fin k → ℝ) : ℝ :=
+  ∑ i, a i * Real.log (x i + g i)
+
+/-- Nonnegative bundles at which every shifted logarithm has a positive argument. -/
+def literalLogDomain {k : ℕ} (g : Fin k → ℝ) : Set (Fin k → ℝ) :=
+  {x | x ∈ nonnegOrthant k ∧ ∀ i, 0 < x i + g i}
+
+/-- The complete consumer optimum on the logarithm domain and the original linear budget. -/
+def literalLogDemand {k : ℕ} (a g p : Fin k → ℝ) (y : ℝ) : Set (Fin k → ℝ) :=
+  {x | x ∈ literalLogDomain g ∧ p ⬝ᵥ x ≤ y ∧
+    ∀ z ∈ literalLogDomain g, p ⬝ᵥ z ≤ y → literalLogUtility a g z ≤ literalLogUtility a g x}
+
+/-- Positive weights give a strict supporting inequality between distinct admissible bundles. -/
+theorem literalLog_support_strict {k : ℕ} {a g x z : Fin k → ℝ}
+    (ha : ∀ i, 0 < a i) (hx : x ∈ literalLogDomain g) (hz : z ∈ literalLogDomain g)
+    (hne : z ≠ x) : literalLogUtility a g z - literalLogUtility a g x <
+      ∑ i, (a i / (x i + g i)) * (z i - x i) := by
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hne
+  rw [literalLogUtility, literalLogUtility, ← Finset.sum_sub_distrib]
+  apply Finset.sum_lt_sum
+  · intro i _
+    have h := mul_le_mul_of_nonneg_left (literal_log_tangent (hx.2 i) (hz.2 i)) (ha i).le
+    convert h using 1 <;> ring
+  · refine ⟨j, Finset.mem_univ _, ?_⟩
+    have h := mul_lt_mul_of_pos_left
+      (literal_log_tangent_strict (hx.2 j) (hz.2 j) (fun h => hj (add_right_cancel h))) (ha j)
+    convert h using 1 <;> ring
+
+/-- Global logarithmic support turns budget exhaustion and complementary slackness into unique
+demand. -/
+theorem literalLogDemand_singleton {k : ℕ} {a g p x : Fin k → ℝ} {y lam : ℝ}
+    (ha : ∀ i, 0 < a i) (hx : x ∈ literalLogDomain g) (hlam : 0 ≤ lam)
+    (hb : p ⬝ᵥ x = y) (hfoc : ∀ i, a i / (x i + g i) ≤ lam * p i)
+    (hc : ∀ i, 0 < x i → a i / (x i + g i) = lam * p i) :
+    literalLogDemand a g p y = {x} := by
+  have hstrict : ∀ z ∈ literalLogDomain g, p ⬝ᵥ z ≤ y → z ≠ x →
+      literalLogUtility a g z < literalLogUtility a g x := by
+    intro z hz hzb hne
+    have h := literalLog_support_strict ha hx hz hne
+    have hsum : (∑ i, a i / (x i + g i) * (z i - x i)) ≤
+        lam * (p ⬝ᵥ z - p ⬝ᵥ x) := by
+      simp only [dotProduct, mul_sub, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      apply Finset.sum_le_sum
+      intro i _
+      have he : a i / (x i + g i) * x i = lam * p i * x i := by
+        rcases (hx.1 i).lt_or_eq with hi | hi
+        · rw [hc i hi]
+        · rw [← hi]; ring
+      have hz0 := mul_le_mul_of_nonneg_right (hfoc i) (hz.1 i)
+      nlinarith
+    rw [hb] at hsum
+    have hn := mul_nonpos_of_nonneg_of_nonpos hlam (sub_nonpos.mpr hzb)
+    linarith
+  apply Set.Subset.antisymm
+  · intro z hz
+    apply Set.mem_singleton_iff.mpr
+    by_contra hn
+    exact (not_lt_of_ge (hz.2.2 x hx hb.le)) (hstrict z hz.1 hz.2.1 hn)
+  · intro z hz
+    rw [Set.mem_singleton_iff.mp hz]
+    refine ⟨hx, hb.le, fun z hz hzb => ?_⟩
+    by_cases hn : z = x
+    · rw [hn]
+    · exact (hstrict z hz hzb hn).le
+
+/-- With positive shifts, the logarithmic domain is the full consumer orthant. -/
+theorem literalLogDemand_eq_walrasian {k : ℕ} (a g p : Fin k → ℝ) (y : ℝ)
+    (hg : ∀ i, 0 < g i) :
+    literalLogDemand a g p y = walrasianDemand (literalLogUtility a g) p y := by
+  have he : literalLogDomain g = nonnegOrthant k := by
+    ext x
+    exact ⟨fun h => h.1, fun h => ⟨h, fun i => add_pos_of_nonneg_of_pos (h i) (hg i)⟩⟩
+  ext x
+  simp only [literalLogDemand, Set.mem_ofPred_eq, he, mem_walrasianDemand_iff]
+  constructor
+  · rintro ⟨hx, hb, ho⟩
+    exact ⟨⟨hx, hb⟩, fun z hz => ho z hz.1 hz.2⟩
+  · rintro ⟨⟨hx, hb⟩, ho⟩
+    exact ⟨hx, hb, fun z hz hzb => ho z ⟨hz, hzb⟩⟩
+
+/-- The literal two-good utility on p. 275. -/
+noncomputable def switchingLogUtility (x : Fin 2 → ℝ) : ℝ :=
+  Real.log (x 0 + 1) + Real.log (x 1 + 10)
+
+/-- The printed unit-price demand formula, with the corner branch including income 9. -/
+noncomputable def switchingLogBundle (y : ℝ) : Fin 2 → ℝ :=
+  if y ≤ 9 then ![y, 0] else ![(y + 9) / 2, (y - 9) / 2]
+
+/-- The utility has continuous derivatives of every order on the whole nonnegative orthant. -/
+theorem switchingLog_contDiffOn (n : WithTop ℕ∞) :
+    ContDiffOn ℝ n switchingLogUtility (nonnegOrthant 2) := by
+  intro x hx
+  have h0 : x 0 + 1 ≠ 0 := by have := hx 0; linarith
+  have h1 : x 1 + 10 ≠ 0 := by have := hx 1; linarith
+  exact (((contDiffAt_apply ℝ ℝ 0 x).add contDiffAt_const).log h0).add
+    (((contDiffAt_apply ℝ ℝ 1 x).add contDiffAt_const).log h1) |>.contDiffWithinAt
+
+/-- The literal shifted-log utility is strictly concave on the nonnegative orthant. -/
+theorem switchingLog_strictConcave :
+    StrictConcaveOn ℝ (nonnegOrthant 2) switchingLogUtility := by
+  refine ⟨convex_nonnegOrthant 2, ?_⟩
+  intro x hx y hy hxy a b ha hb hab
+  have hx0 : 0 < x 0 + 1 := by have := hx 0; linarith
+  have hx1 : 0 < x 1 + 10 := by have := hx 1; linarith
+  have hy0 : 0 < y 0 + 1 := by have := hy 0; linarith
+  have hy1 : 0 < y 1 + 10 := by have := hy 1; linarith
+  have hm (i : Fin 2) (c : ℝ) : (a • x + b • y) i + c =
+      a * (x i + c) + b * (y i + c) := by
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    nlinarith [congrArg (fun t : ℝ => t * c) hab]
+  have h0 := strictConcaveOn_log_Ioi.concaveOn.2 hx0 hy0 ha.le hb.le hab
+  have h1 := strictConcaveOn_log_Ioi.concaveOn.2 hx1 hy1 ha.le hb.le hab
+  simp only [smul_eq_mul] at h0 h1
+  simp only [switchingLogUtility, hm, smul_eq_mul]
+  by_cases he : x 0 = y 0
+  · have hn : x 1 + 10 ≠ y 1 + 10 := by
+      intro he1
+      apply hxy
+      funext i
+      fin_cases i
+      · exact he
+      · exact add_right_cancel he1
+    have h := strictConcaveOn_log_Ioi.2 hx1 hy1 hn ha hb hab
+    simp only [smul_eq_mul] at h
+    linarith
+  · have h := strictConcaveOn_log_Ioi.2 hx0 hy0 (fun h => he (add_right_cancel h)) ha hb hab
+    simp only [smul_eq_mul] at h
+    linarith
+
+/-- At income from zero through 9, only the first good is consumed. -/
+theorem switchingLog_demand_low {y : ℝ} (hy : 0 ≤ y) (hy9 : y ≤ 9) :
+    walrasianDemand switchingLogUtility ![1, 1] y = {![y, 0]} := by
+  have he : switchingLogUtility = literalLogUtility ![1, 1] ![1, 10] := by
+    funext x
+    simp [switchingLogUtility, literalLogUtility, Fin.sum_univ_succ]
+  rw [he, ← literalLogDemand_eq_walrasian _ _ _ _ (by intro i; fin_cases i <;> norm_num)]
+  apply literalLogDemand_singleton (lam := 1 / (y + 1))
+  · intro i; fin_cases i <;> norm_num
+  · constructor
+    · intro i; fin_cases i <;> norm_num; exact hy
+    · intro i; fin_cases i <;> norm_num; linarith
+  · positivity
+  · simp [dotProduct, Fin.sum_univ_succ]
+  · intro i; fin_cases i <;> norm_num
+    · rw [← one_div]
+      apply (le_div_iff₀ (by linarith : 0 < y + 1)).mpr
+      linarith
+  · intro i hi; fin_cases i
+    · simp
+    · norm_num at hi
+
+/-- At income at least 9, the two shifted consumptions coincide. -/
+theorem switchingLog_demand_high {y : ℝ} (hy : 9 ≤ y) :
+    walrasianDemand switchingLogUtility ![1, 1] y = { ![(y + 9) / 2, (y - 9) / 2]} := by
+  have he : switchingLogUtility = literalLogUtility ![1, 1] ![1, 10] := by
+    funext x
+    simp [switchingLogUtility, literalLogUtility, Fin.sum_univ_succ]
+  rw [he, ← literalLogDemand_eq_walrasian _ _ _ _ (by intro i; fin_cases i <;> norm_num)]
+  apply literalLogDemand_singleton (lam := 2 / (y + 11))
+  · intro i; fin_cases i <;> norm_num
+  · constructor
+    · intro i; fin_cases i <;> norm_num <;> linarith
+    · intro i; fin_cases i <;> norm_num <;> linarith
+  · positivity
+  · simp [dotProduct, Fin.sum_univ_succ]; ring
+  · intro i; fin_cases i <;> norm_num
+    all_goals have h : y + 11 ≠ 0 := by linarith
+    all_goals have h' : 11 + y ≠ 0 := by linarith
+    all_goals apply le_of_eq
+    all_goals field_simp
+    all_goals ring_nf
+    all_goals field_simp
+    all_goals ring
+  · intro i _; fin_cases i <;> norm_num
+    all_goals have h : y + 11 ≠ 0 := by linarith
+    all_goals have h' : 11 + y ≠ 0 := by linarith
+    all_goals field_simp
+    all_goals ring_nf
+    all_goals field_simp
+    all_goals ring
+
+/-- The complete singleton demand is exactly the printed piecewise formula at every nonnegative
+income. -/
+theorem switchingLog_demand {y : ℝ} (hy : 0 ≤ y) :
+    walrasianDemand switchingLogUtility ![1, 1] y = {switchingLogBundle y} := by
+  by_cases h : y ≤ 9
+  · simpa only [switchingLogBundle, ite_eq_left h] using switchingLog_demand_low hy h
+  · simpa only [switchingLogBundle, ite_eq_right h] using
+      switchingLog_demand_high (le_of_not_ge h)
+
+/-- The second consumption coordinate is an explicit translated absolute-value kink. -/
+theorem switchingLog_second_abs (y : ℝ) :
+    switchingLogBundle y 1 = (|y - 9| + (y - 9)) / 4 := by
+  by_cases h : y ≤ 9
+  · simp [switchingLogBundle, h, abs_of_nonpos (sub_nonpos.mpr h)]
+  · rw [switchingLogBundle, ite_eq_right h, abs_of_pos (sub_pos.mpr (lt_of_not_ge h))]
+    dsimp
+    ring
+
+/-- Actual demand fails to be differentiable in income at 9. -/
+theorem switchingLog_not_differentiable : ¬ DifferentiableAt ℝ switchingLogBundle 9 := by
+  intro h
+  have hcoord : DifferentiableAt ℝ (fun y => switchingLogBundle y 1) 9 :=
+    (differentiableAt_pi.mp h) 1
+  have he : (fun y => 4 * switchingLogBundle y 1 - (y - 9)) = fun y : ℝ => |y - 9| := by
+    funext y
+    rw [switchingLog_second_abs]
+    ring
+  have h' := (hcoord.const_mul 4).sub (differentiableAt_id.sub_const 9)
+  change DifferentiableAt ℝ (fun y => 4 * switchingLogBundle y 1 - (y - 9)) 9 at h'
+  rw [he] at h'
+  have hg : DifferentiableAt ℝ (fun t : ℝ => t + 9) 0 := differentiableAt_id.add_const 9
+  have hb : DifferentiableAt ℝ (fun y : ℝ => |y - 9|) (0 + 9) := by simpa using h'
+  have h'' := hb.comp 0 hg
+  apply not_differentiableAt_abs_zero
+  simpa only [Function.comp_def, add_sub_cancel_right] using h''
+
+/-- At income 9 and first price 1, demand switches when the second price passes 1. -/
+noncomputable def switchingPriceBundle (p : ℝ) : Fin 2 → ℝ :=
+  if 1 ≤ p then ![9, 0] else ![4 + 5 * p, 5 / p - 5]
+
+/-- A second price at least 1 leaves the entire income spent on the first good. -/
+theorem switchingLog_price_high {p : ℝ} (hp : 1 ≤ p) :
+    walrasianDemand switchingLogUtility ![1, p] 9 = {![9, 0]} := by
+  have he : switchingLogUtility = literalLogUtility ![1, 1] ![1, 10] := by
+    funext x
+    simp [switchingLogUtility, literalLogUtility, Fin.sum_univ_succ]
+  rw [he, ← literalLogDemand_eq_walrasian _ _ _ _ (by intro i; fin_cases i <;> norm_num)]
+  apply literalLogDemand_singleton (lam := 1 / 10)
+  · intro i; fin_cases i <;> norm_num
+  · constructor <;> intro i <;> fin_cases i <;> norm_num
+  · norm_num
+  · norm_num [dotProduct, Fin.sum_univ_succ]
+  · intro i; fin_cases i <;> norm_num; exact hp
+  · intro i hi; fin_cases i <;> norm_num at *
+
+/-- A second price below 1 makes both goods consumed, with these exact quantities. -/
+theorem switchingLog_price_low {p : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) :
+    walrasianDemand switchingLogUtility ![1, p] 9 = {![4 + 5 * p, 5 / p - 5]} := by
+  have he : switchingLogUtility = literalLogUtility ![1, 1] ![1, 10] := by
+    funext x
+    simp [switchingLogUtility, literalLogUtility, Fin.sum_univ_succ]
+  rw [he, ← literalLogDemand_eq_walrasian _ _ _ _ (by intro i; fin_cases i <;> norm_num)]
+  have hd : 0 < 5 + 5 * p := by positivity
+  have hx1 : 0 ≤ 5 / p - 5 := by
+    apply sub_nonneg.mpr
+    apply (le_div_iff₀ hp).mpr
+    linarith
+  have hg0 : 1 / (4 + 5 * p + 1) = 1 / (5 + 5 * p) := by congr 1; ring
+  have hg1 : 1 / (5 / p - 5 + 10) = 1 / (5 + 5 * p) * p := by
+    have heq : 5 / p - 5 + 10 = (5 + 5 * p) / p := by field_simp; ring
+    rw [heq]
+    field_simp
+  apply literalLogDemand_singleton (lam := 1 / (5 + 5 * p))
+  · intro i; fin_cases i <;> norm_num
+  · constructor
+    · intro i; fin_cases i
+      · change 0 ≤ 4 + 5 * p
+        positivity
+      · exact hx1
+    · intro i; fin_cases i
+      · change 0 < 4 + 5 * p + 1
+        positivity
+      · change 0 < 5 / p - 5 + 10
+        linarith
+  · positivity
+  · simp [dotProduct, Fin.sum_univ_succ]
+    field_simp
+    ring
+  · intro i; fin_cases i
+    · change 1 / (4 + 5 * p + 1) ≤ 1 / (5 + 5 * p) * 1
+      simpa only [mul_one] using hg0.le
+    · exact hg1.le
+  · intro i _; fin_cases i
+    · change 1 / (4 + 5 * p + 1) = 1 / (5 + 5 * p) * 1
+      simpa only [mul_one] using hg0
+    · exact hg1
+
+/-- The literal price experiment on p. 275 gives this complete demand for every positive second
+price. -/
+theorem switchingLog_price_demand {p : ℝ} (hp : 0 < p) :
+    walrasianDemand switchingLogUtility ![1, p] 9 = {switchingPriceBundle p} := by
+  by_cases h : 1 ≤ p
+  · simpa only [switchingPriceBundle, ite_eq_left h] using switchingLog_price_high h
+  · simpa only [switchingPriceBundle, ite_eq_right h] using
+      switchingLog_price_low hp (le_of_not_ge h)
+
+/-- The first quantity in the price experiment has an explicit absolute-value representation. -/
+theorem switchingPrice_first_abs (p : ℝ) :
+    switchingPriceBundle p 0 = (13 + 5 * p - 5 * |p - 1|) / 2 := by
+  by_cases h : 1 ≤ p
+  · rw [switchingPriceBundle, ite_eq_left h, abs_of_nonneg (sub_nonneg.mpr h)]
+    dsimp
+    ring
+  · rw [switchingPriceBundle, ite_eq_right h, abs_of_neg (sub_neg.mpr (lt_of_not_ge h))]
+    dsimp
+    ring
+
+/-- At income 9 and first price 1, actual demand is not differentiable at second price 1. -/
+theorem switchingLog_price_not_differentiable :
+    ¬ DifferentiableAt ℝ switchingPriceBundle 1 := by
+  intro h
+  have hcoord : DifferentiableAt ℝ (fun p => switchingPriceBundle p 0) 1 :=
+    (differentiableAt_pi.mp h) 0
+  have he : (fun p => (13 + 5 * p - 2 * switchingPriceBundle p 0) / 5) =
+      fun p : ℝ => |p - 1| := by
+    funext p
+    rw [switchingPrice_first_abs]
+    ring
+  have h' : DifferentiableAt ℝ
+      (fun p => (13 + 5 * p - 2 * switchingPriceBundle p 0) / 5) 1 :=
+    (((differentiableAt_const (c := (13 : ℝ))).add (differentiableAt_id.const_mul 5)).sub
+      (hcoord.const_mul 2)).div_const 5
+  rw [he] at h'
+  have hg : DifferentiableAt ℝ (fun t : ℝ => t + 1) 0 := differentiableAt_id.add_const 1
+  have hb : DifferentiableAt ℝ (fun p : ℝ => |p - 1|) (0 + 1) := by simpa using h'
+  have h'' := hb.comp 0 hg
+  apply not_differentiableAt_abs_zero
+  simpa only [Function.comp_def, add_sub_cancel_right] using h''
+
+
+end Kreps.ClassicDemandTheory
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal three-good income experiment
+
+Kreps I, Problem 11.1, p. 287: `log(x₁)+3 log(x₂)+log(x₃+10)` and prices
+`(1,2,3)`. Ordinary logarithms require positive first and second quantities;
+the third may be zero. At zero income that menu is empty. The demand, positive
+budget multiplier and attained indirect value are computed for every positive
+income. The third good enters at income 120. Direct differentiation verifies
+Corollary 11.2, including the switching point, using matching one-sided derivatives.
+The utility derivative and all consumed-good/complementarity conditions are proved.
+-/
+
+namespace Kreps.ClassicDemandTheory
+open ClassicalDemand ConsumerChoice Filter Topology
+
+/-- The exact utility in Problem 11.1, with ordinary logarithms on its stated domain. -/
+noncomputable def problem111Utility (x : Fin 3 → ℝ) : ℝ :=
+  Real.log (x 0) + 3 * Real.log (x 1) + Real.log (x 2 + 10)
+
+/-- The first two consumptions are positive; the third is nonnegative. -/
+def problem111Domain : Set (Fin 3 → ℝ) :=
+  {x | x ∈ nonnegOrthant 3 ∧ 0 < x 0 ∧ 0 < x 1}
+
+/-- Actual consumer maximizers at the printed prices `(1,2,3)`. -/
+def problem111Demand (y : ℝ) : Set (Fin 3 → ℝ) :=
+  {x | x ∈ problem111Domain ∧ ![1, 2, 3] ⬝ᵥ x ≤ y ∧
+    ∀ z ∈ problem111Domain, ![1, 2, 3] ⬝ᵥ z ≤ y → problem111Utility z ≤ problem111Utility x}
+
+/-- The exact income-dependent optimum, with third-good entry at income 120. -/
+noncomputable def problem111Bundle (y : ℝ) : Fin 3 → ℝ :=
+  if y ≤ 120 then ![y / 4, 3 * y / 8, 0]
+  else ![(y + 30) / 5, 3 * (y + 30) / 10, (y - 120) / 15]
+
+/-- The positive budget multiplier, equal to marginal indirect utility of income. -/
+noncomputable def problem111Multiplier (y : ℝ) : ℝ :=
+  if y ≤ 120 then 4 / y else 5 / (y + 30)
+
+/-- The attained indirect utility in the two income regimes. -/
+noncomputable def problem111Indirect (y : ℝ) : ℝ :=
+  if y ≤ 120 then Real.log (y / 4) + 3 * Real.log (3 * y / 8) + Real.log 10
+  else Real.log ((y + 30) / 5) + 3 * Real.log (3 * (y + 30) / 10) +
+    Real.log ((y + 30) / 15)
+
+/-- The printed utility is the weighted shifted-log specialization. -/
+theorem problem111Utility_eq : problem111Utility = literalLogUtility ![1, 3, 1] ![0, 0, 10] := by
+  funext x
+  simp [problem111Utility, literalLogUtility, Fin.sum_univ_succ, add_assoc]
+
+/-- The ordinary-log domain equals the generic positive-argument domain. -/
+theorem problem111Domain_eq : problem111Domain = literalLogDomain ![0, 0, 10] := by
+  ext x
+  constructor
+  · rintro ⟨hx, hx0, hx1⟩
+    refine ⟨hx, ?_⟩
+    intro i
+    fin_cases i
+    · simpa using hx0
+    · simpa using hx1
+    · change 0 < x 2 + 10
+      have := hx 2
+      linarith
+  · rintro ⟨hx, hp⟩
+    exact ⟨hx, by simpa using hp 0, by simpa using hp 1⟩
+
+/-- The literal optimum uses the complete generic logarithmic demand correspondence. -/
+theorem problem111Demand_eq (y : ℝ) :
+    problem111Demand y = literalLogDemand ![1, 3, 1] ![0, 0, 10] ![1, 2, 3] y := by
+  simp only [problem111Demand, literalLogDemand, problem111Domain_eq, problem111Utility_eq]
+
+/-- Through income 120, only the first two goods are consumed in the exact stated proportions. -/
+theorem problem111_low {y : ℝ} (hy : 0 < y) (hy120 : y ≤ 120) :
+    problem111Demand y = {![y / 4, 3 * y / 8, 0]} := by
+  rw [problem111Demand_eq]
+  apply literalLogDemand_singleton (lam := 4 / y)
+  · intro i; fin_cases i <;> norm_num
+  · constructor
+    · intro i; fin_cases i <;> norm_num <;> positivity
+    · intro i; fin_cases i <;> norm_num <;> positivity
+  · positivity
+  · simp [dotProduct, Fin.sum_univ_succ]
+    ring
+  · intro i
+    fin_cases i
+    · change 1 / (y / 4 + 0) ≤ 4 / y * 1
+      field_simp
+      ring_nf
+      exact le_rfl
+    · change 3 / (3 * y / 8 + 0) ≤ 4 / y * 2
+      field_simp
+      ring_nf
+      exact le_rfl
+    · change 1 / (0 + 10) ≤ 4 / y * 3
+      field_simp
+      ring_nf
+      linarith
+  · intro i hi
+    fin_cases i
+    · change 1 / (y / 4 + 0) = 4 / y * 1
+      field_simp
+      ring_nf
+    · change 3 / (3 * y / 8 + 0) = 4 / y * 2
+      field_simp
+      ring_nf
+    · norm_num at hi
+
+/-- From income 120 upward, all shifted marginal utilities match the budget multiplier. -/
+theorem problem111_high {y : ℝ} (hy : 120 ≤ y) :
+    problem111Demand y = { ![(y + 30) / 5, 3 * (y + 30) / 10, (y - 120) / 15]} := by
+  rw [problem111Demand_eq]
+  have hden : 0 < y + 30 := by linarith
+  have hshift : (y - 120) / 15 + 10 = (y + 30) / 15 := by ring
+  have hg (i : Fin 3) : ![1, 3, 1] i /
+      (![(y + 30) / 5, 3 * (y + 30) / 10, (y - 120) / 15] i + ![0, 0, 10] i) =
+      5 / (y + 30) * ![1, 2, 3] i := by
+    fin_cases i
+    · change 1 / ((y + 30) / 5 + 0) = 5 / (y + 30) * 1
+      field_simp
+      ring_nf
+    · change 3 / (3 * (y + 30) / 10 + 0) = 5 / (y + 30) * 2
+      field_simp
+      ring_nf
+    · change 1 / ((y - 120) / 15 + 10) = 5 / (y + 30) * 3
+      rw [hshift]
+      field_simp
+      ring_nf
+  apply literalLogDemand_singleton (lam := 5 / (y + 30))
+  · intro i; fin_cases i <;> norm_num
+  · constructor
+    · intro i; fin_cases i <;> norm_num <;> linarith
+    · intro i; fin_cases i <;> norm_num <;> linarith
+  · positivity
+  · simp [dotProduct, Fin.sum_univ_succ]
+    ring
+  · exact fun i => (hg i).le
+  · exact fun i _ => hg i
+
+/-- Problem 11.1: complete singleton demand for every positive income. -/
+theorem problem_11_1_demand {y : ℝ} (hy : 0 < y) :
+    problem111Demand y = {problem111Bundle y} := by
+  by_cases h : y ≤ 120
+  · simpa only [problem111Bundle, ite_eq_left h] using problem111_low hy h
+  · simpa only [problem111Bundle, ite_eq_right h] using problem111_high (le_of_not_ge h)
+
+/-- At zero income the ordinary-log menu is empty, with no artificial use of log zero. -/
+theorem problem111_zero_income : problem111Demand 0 = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  have h0 := hx.1.2.1
+  have h1 := hx.1.1 1
+  have h2 := hx.1.1 2
+  have hb := hx.2.1
+  norm_num [dotProduct, Fin.sum_univ_succ] at hb
+  linarith
+
+/-- Evaluation of utility at the exact demand yields the stated indirect-utility formula. -/
+theorem problem111_indirect_formula (y : ℝ) :
+    problem111Utility (problem111Bundle y) = problem111Indirect y := by
+  by_cases h : y ≤ 120
+  · simp [problem111Bundle, problem111Indirect, problem111Utility, h]
+  · have he : (y - 120) / 15 + 10 = (y + 30) / 15 := by ring
+    simp [problem111Bundle, problem111Indirect, problem111Utility, h, he]
+
+/-- The indirect-utility formula is the attained maximum over all admissible affordable bundles. -/
+theorem problem111_indirect_max {y : ℝ} (hy : 0 < y) :
+    IsGreatest (problem111Utility ''
+      {x | x ∈ problem111Domain ∧ ![1, 2, 3] ⬝ᵥ x ≤ y}) (problem111Indirect y) := by
+  have hx : problem111Bundle y ∈ problem111Demand y := by rw [problem_11_1_demand hy]; rfl
+  refine ⟨⟨problem111Bundle y, ⟨hx.1, hx.2.1⟩, problem111_indirect_formula y⟩, ?_⟩
+  rintro v ⟨z, hz, rfl⟩
+  rw [← problem111_indirect_formula]
+  exact hx.2.2 z hz.1 hz.2
+
+/-- Direct differentiation of the lower-income utility formula gives `4/y`. -/
+theorem problem111_low_derivative {y : ℝ} (hy : 0 < y) :
+    HasDerivAt (fun t : ℝ => Real.log (t / 4) + 3 * Real.log (3 * t / 8) + Real.log 10)
+      (4 / y) y := by
+  have h0 := ((hasDerivAt_id y).div_const 4).log (ne_of_gt (by positivity : 0 < y / 4))
+  have h1 := (((hasDerivAt_id y).const_mul 3).div_const 8).log
+    (ne_of_gt (by positivity : 0 < 3 * y / 8))
+  convert (h0.add (h1.const_mul 3)).add_const (Real.log 10) using 1
+  · funext t
+    rfl
+  · dsimp
+    field_simp
+    ring
+
+/-- Direct differentiation of the higher-income utility formula gives `5/(y+30)`. -/
+theorem problem111_high_derivative {y : ℝ} (hy : 0 < y + 30) :
+    HasDerivAt (fun t : ℝ => Real.log ((t + 30) / 5) +
+      3 * Real.log (3 * (t + 30) / 10) + Real.log ((t + 30) / 15))
+      (5 / (y + 30)) y := by
+  have h0 := (((hasDerivAt_id y).add_const 30).div_const 5).log
+    (ne_of_gt (by positivity : 0 < (y + 30) / 5))
+  have h1 := ((((hasDerivAt_id y).add_const 30).const_mul 3).div_const 10).log
+    (ne_of_gt (by positivity : 0 < 3 * (y + 30) / 10))
+  have h2 := (((hasDerivAt_id y).add_const 30).div_const 15).log
+    (ne_of_gt (by positivity : 0 < (y + 30) / 15))
+  convert (h0.add (h1.const_mul 3)).add h2 using 1
+  · funext t
+    rfl
+  · dsimp
+    field_simp
+    ring
+
+/-- The two utility branches have the same derivative `1/30` at the income threshold. -/
+theorem problem111_indirect_threshold :
+    HasDerivAt problem111Indirect (1 / 30) 120 := by
+  have hl : HasDerivWithinAt problem111Indirect (1 / 30) (Set.Iic 120) 120 := by
+    have h := (problem111_low_derivative (y := 120) (by norm_num)).hasDerivWithinAt
+      (s := Set.Iic 120)
+    have h' : (4 : ℝ) / 120 = 1 / 30 := by norm_num
+    rw [h'] at h
+    apply h.congr_of_mem ?_ (Set.self_mem_Iic)
+    intro y hy
+    exact ite_eq_left hy
+  have hr : HasDerivWithinAt problem111Indirect (1 / 30) (Set.Ici 120) 120 := by
+    have h := (problem111_high_derivative (y := 120) (by norm_num)).hasDerivWithinAt
+      (s := Set.Ici 120)
+    have h' : (5 : ℝ) / (120 + 30) = 1 / 30 := by norm_num
+    rw [h'] at h
+    apply h.congr_of_mem ?_ (Set.self_mem_Ici)
+    intro y hy
+    change 120 ≤ y at hy
+    rcases hy.eq_or_lt with he | he
+    · subst y
+      norm_num [problem111Indirect]
+    · exact ite_eq_right (not_le_of_gt he)
+  have h := hl.union hr
+  rw [Set.Iic_union_Ici, hasDerivWithinAt_univ] at h
+  exact h
+
+/-- Problem 11.1: mechanical verification of Corollary 11.2 at every positive income, including
+120. -/
+theorem problem_11_1_envelope {y : ℝ} (hy : 0 < y) :
+    HasDerivAt problem111Indirect (problem111Multiplier y) y := by
+  rcases lt_trichotomy y 120 with h | rfl | h
+  · have hn : ∀ᶠ t in 𝓝 y, t ≤ 120 :=
+      (eventually_lt_nhds h).mono fun _ ht => ht.le
+    rw [problem111Multiplier, ite_eq_left h.le]
+    apply (problem111_low_derivative hy).congr_of_eventuallyEq
+    exact hn.mono fun t ht => ite_eq_left ht
+  · convert problem111_indirect_threshold using 1
+    norm_num [problem111Multiplier]
+  · have hn : ∀ᶠ t in 𝓝 y, ¬t ≤ 120 :=
+      (eventually_gt_nhds h).mono fun _ ht => not_le_of_gt ht
+    rw [problem111Multiplier, ite_eq_right (not_le_of_gt h)]
+    apply (problem111_high_derivative (by linarith)).congr_of_eventuallyEq
+    exact hn.mono fun t ht => ite_eq_right ht
+
+/-- The actual Fréchet derivative has exactly the three printed marginal-utility coefficients. -/
+theorem problem111_utility_derivative {x : Fin 3 → ℝ} (hx : x ∈ problem111Domain) :
+    HasFDerivAt problem111Utility
+      (dualityDotCLM ![1 / x 0, 3 / x 1, 1 / (x 2 + 10)]) x := by
+  have h0 := (hasFDerivAt_apply (𝕜 := ℝ) 0 x).log hx.2.1.ne'
+  have h1 := (hasFDerivAt_apply (𝕜 := ℝ) 1 x).log hx.2.2.ne'
+  have h2 := ((hasFDerivAt_apply (𝕜 := ℝ) 2 x).add_const 10).log
+    (ne_of_gt (by have := hx.1 2; linarith : 0 < x 2 + 10))
+  convert (h0.add (h1.const_mul 3)).add h2 using 1
+  · rfl
+  · apply ContinuousLinearMap.ext
+    intro v
+    simp [dualityDotCLM_apply, dotProduct, Fin.sum_univ_succ]
+    ring
+
+/-- The proposed multiplier is positive and satisfies all marginal inequalities and consumed-
+good equalities. -/
+theorem problem111_multiplier_conditions {y : ℝ} (hy : 0 < y) :
+    let x := problem111Bundle y
+    let l := problem111Multiplier y
+    0 < l ∧ 1 / x 0 = l ∧ 3 / x 1 = 2 * l ∧
+      1 / (x 2 + 10) ≤ 3 * l ∧ (0 < x 2 → 1 / (x 2 + 10) = 3 * l) := by
+  by_cases h : y ≤ 120
+  · simp only [problem111Bundle, problem111Multiplier, ite_eq_left h]
+    dsimp
+    refine ⟨by positivity, ?_, ?_, ?_, ?_⟩
+    · field_simp
+    · field_simp
+      ring
+    · field_simp
+      linarith
+    · norm_num
+  · have hy' : 0 < y + 30 := by linarith
+    have hshift : (y - 120) / 15 + 10 = (y + 30) / 15 := by ring
+    simp only [problem111Bundle, problem111Multiplier, ite_eq_right h]
+    dsimp
+    refine ⟨by positivity, ?_, ?_, ?_, ?_⟩
+    · field_simp
+    · field_simp
+      ring
+    · rw [hshift]
+      apply le_of_eq
+      field_simp
+      ring
+    · intro _
+      rw [hshift]
+      field_simp
+      ring
+
+end Kreps.ClassicDemandTheory
+
 set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.Complete
 #print axioms Kreps.ClassicDemandTheory.ConsumerDemand.TransitivePref
@@ -15856,3 +16531,47 @@ set_option linter.style.longLine false
 #print axioms Kreps.ClassicDemandTheory.bordered_income_derivative_pos
 #print axioms Kreps.ClassicDemandTheory.hicksian_smooth_of_smooth_demand
 #print axioms Kreps.ClassicDemandTheory.problem_11_6
+#print axioms Kreps.ClassicDemandTheory.literal_log_tangent
+#print axioms Kreps.ClassicDemandTheory.literal_log_tangent_strict
+#print axioms Kreps.ClassicDemandTheory.literalLogUtility
+#print axioms Kreps.ClassicDemandTheory.literalLogDomain
+#print axioms Kreps.ClassicDemandTheory.literalLogDemand
+#print axioms Kreps.ClassicDemandTheory.literalLog_support_strict
+#print axioms Kreps.ClassicDemandTheory.literalLogDemand_singleton
+#print axioms Kreps.ClassicDemandTheory.literalLogDemand_eq_walrasian
+#print axioms Kreps.ClassicDemandTheory.switchingLogUtility
+#print axioms Kreps.ClassicDemandTheory.switchingLogBundle
+#print axioms Kreps.ClassicDemandTheory.switchingLog_contDiffOn
+#print axioms Kreps.ClassicDemandTheory.switchingLog_strictConcave
+#print axioms Kreps.ClassicDemandTheory.switchingLog_demand_low
+#print axioms Kreps.ClassicDemandTheory.switchingLog_demand_high
+#print axioms Kreps.ClassicDemandTheory.switchingLog_demand
+#print axioms Kreps.ClassicDemandTheory.switchingLog_second_abs
+#print axioms Kreps.ClassicDemandTheory.switchingLog_not_differentiable
+#print axioms Kreps.ClassicDemandTheory.switchingPriceBundle
+#print axioms Kreps.ClassicDemandTheory.switchingLog_price_high
+#print axioms Kreps.ClassicDemandTheory.switchingLog_price_low
+#print axioms Kreps.ClassicDemandTheory.switchingLog_price_demand
+#print axioms Kreps.ClassicDemandTheory.switchingPrice_first_abs
+#print axioms Kreps.ClassicDemandTheory.switchingLog_price_not_differentiable
+#print axioms Kreps.ClassicDemandTheory.problem111Utility
+#print axioms Kreps.ClassicDemandTheory.problem111Domain
+#print axioms Kreps.ClassicDemandTheory.problem111Demand
+#print axioms Kreps.ClassicDemandTheory.problem111Bundle
+#print axioms Kreps.ClassicDemandTheory.problem111Multiplier
+#print axioms Kreps.ClassicDemandTheory.problem111Indirect
+#print axioms Kreps.ClassicDemandTheory.problem111Utility_eq
+#print axioms Kreps.ClassicDemandTheory.problem111Domain_eq
+#print axioms Kreps.ClassicDemandTheory.problem111Demand_eq
+#print axioms Kreps.ClassicDemandTheory.problem111_low
+#print axioms Kreps.ClassicDemandTheory.problem111_high
+#print axioms Kreps.ClassicDemandTheory.problem_11_1_demand
+#print axioms Kreps.ClassicDemandTheory.problem111_zero_income
+#print axioms Kreps.ClassicDemandTheory.problem111_indirect_formula
+#print axioms Kreps.ClassicDemandTheory.problem111_indirect_max
+#print axioms Kreps.ClassicDemandTheory.problem111_low_derivative
+#print axioms Kreps.ClassicDemandTheory.problem111_high_derivative
+#print axioms Kreps.ClassicDemandTheory.problem111_indirect_threshold
+#print axioms Kreps.ClassicDemandTheory.problem_11_1_envelope
+#print axioms Kreps.ClassicDemandTheory.problem111_utility_derivative
+#print axioms Kreps.ClassicDemandTheory.problem111_multiplier_conditions

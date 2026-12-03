@@ -47,6 +47,12 @@ import GeneralEquilibrium.TwoFirmEconomy
 import GeneralEquilibrium.LinearProductionPrimitives
 import GeneralEquilibrium.LinearProductionCharacterization
 import GeneralEquilibrium.LinearProductionEquilibrium
+import GeneralEquilibrium.NonlinearProductionPrimitives
+import GeneralEquilibrium.RootProfitBounds
+import GeneralEquilibrium.NonlinearProductionEconomy
+import GeneralEquilibrium.NonlinearProductionCharacterization
+import GeneralEquilibrium.NonlinearProductionCandidate
+import GeneralEquilibrium.NonlinearProductionEquilibrium
 
 /-!
 # General equilibrium

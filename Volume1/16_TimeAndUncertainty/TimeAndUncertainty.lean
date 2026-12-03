@@ -55,6 +55,11 @@ import TimeAndUncertainty.StateClaims
 import TimeAndUncertainty.InformationStateClaims
 import TimeAndUncertainty.DebtExamples
 
+import TimeAndUncertainty.HypotheticalPreferences
+import TimeAndUncertainty.HypotheticalDemand
+import TimeAndUncertainty.ExpectedDynamicChoice
+import TimeAndUncertainty.DelayedProduction
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

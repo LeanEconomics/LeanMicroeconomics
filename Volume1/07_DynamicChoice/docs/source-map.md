@@ -1,11 +1,11 @@
 # Chapter 7 source map
 
-This chapter is in progress. The implemented results cover the standard menu
-representation, changing-tastes characterization with singleton antisymmetry, literal
-menu examples, general joint reward/menu restrictions, Problems 7.1–7.3 and the main
-representation in Problem 7.4. The additional additive representation and substantial Appendix 6
-obligations remain open. The appendix inventory distinguishes the new partial foundations
-from the unrestricted source results.
+Main Chapter 7 source coverage is complete. The implemented results cover the standard
+menu representation, changing-tastes characterization with singleton antisymmetry, all
+literal examples, general joint reward/menu restrictions, every part of Problems 7.1–7.4
+including the additional additive representation, and the infinite-horizon savings example.
+Appendix 6 remains partial: its inventory lists the remaining theoretical sections,
+counterexamples and applications separately from the completed main chapter.
 
 Printed pages refer to Kreps, *Microeconomic Foundations I*. A finite nonempty menu
 is represented by `Menu X`, a subtype of `Finset X`. Under `Finite X` this represents
@@ -30,11 +30,11 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 | Problem 7.1(e), p. 163 | Sophisticated changing tastes | Complete exact solution. `sophisticatedVegetable_root_exists` constructs a root in `[22,23]` of `125000 + 2500a - 300a² - 3a³`. `sophisticatedVegetableProduct_optimal`, the optimal broccoli/savings split and `problem_7_1e` prove global optimality for every nonnegative feasible sequential plan. |
 | Problem 7.2(a–c), pp. 163–164 | Hyperbolic discounting with square-root utility, commitment, naive and sophisticated plans | Complete. `problem_7_2a`, `problem_7_2b`, `problem_7_2c`, `laterConsumption_optimal` and the square-root allocation bounds prove global optima and exact plans. Commitment is `(10000,2500,1600)/141`, naive behavior is `(10000,3280,820)/141`, and sophisticated behavior is `(6250,1960,490)/87`. |
 | Problem 7.3, pp. 164–165 | Two complete, transitive, antisymmetric orders, unique later choices and the first-stage composition | Complete. `problem_7_3` takes rational menu preferences, union indifference to a constituent and singleton antisymmetry. `CommitmentPreference` and `RevealedLaterPreference` are exactly the two relations constructed in the book. `selectedOutcome_contraction` and `laterPreference_transitive` supply the key steps. |
-| Problem 7.4, p. 165 | Flexibility and irrelevance characterize a finite subjective-state maximum representation with increasing aggregator | Main statement complete in both directions. `problem_7_4` uses `Rational r` and `Finite X`; the constructed finite state space is `Menu X`, and the aggregator is strictly increasing on exactly the range required in the source. `union_no_gain_iff` supplies the key finite union argument. The additional additive representation discussed in the final paragraph remains pending. |
+| Problem 7.4, p. 165 | Flexibility and irrelevance characterize a finite subjective-state maximum representation with increasing aggregator | Main statement complete in both directions. `problem_7_4` uses `Rational r` and `Finite X`; the constructed finite state space is `Menu X`, and the aggregator is strictly increasing on exactly the range required in the source. `union_no_gain_iff` supplies the key finite union argument. `problem_7_4_additive` and `problem_7_4_additive_iff` also complete the final additive-form remark from the original `Rational` and `MenuFlexibility` assumptions, preserving every tie. `MenuClosure` constructs rank-preserving closures; `AdditiveWeights` recursively assigns nonnegative masses to closed menus and proves the exact sum-of-maxima identity. `extendedMenuRank_flexibility` connects that construction to the primitive source axioms, including the empty-outcome case. |
 
 ## Library map
 
-The [chapter README](../README.md) lists all 48 modules and their checked theorem counts.
+The [chapter README](../README.md) lists all 51 modules and their checked theorem counts.
 The consumption problems build on the reusable logarithmic and square-root allocation
 lemmas. Menu representations use the same local `Rational`, `Represents` and finite
 utility definitions as the initial chapter material.

@@ -73,3 +73,11 @@ The remaining construction and example obligations are listed in `source-map.md`
   state/terminal-contingency equivalence proves fidelity of the indexing.
 - Fixed-date debt permits issue at date zero and maturity at the final date.
   The definitions distinguish the three trading conventions stated on p. 404.
+
+- In the p. 401 example, the corn derivative formula requires a positive weighted
+  corn total; the utility itself remains continuous and concave at zero.
+- The p. 402 informal demand comparison is weak at constrained corners. The
+  formalization proves weak monotonicity for every optimal choice, strict marginal
+  comparison, and an exact zero-wealth boundary witness.
+- The no-breach assumption is explicit. Neither feasibility nor common information
+  is reported as proving a legal enforcement mechanism.

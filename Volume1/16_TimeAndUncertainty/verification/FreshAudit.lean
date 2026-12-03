@@ -10,6 +10,9 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 set_option autoImplicit false
 
 /-
@@ -5610,6 +5613,557 @@ theorem subtreeDebt_bookSecurities (I : InformationStructure Ω T) (ω₀ : Ω)
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Preferences depending on a hypothetical consumption plan
+
+Kreps I, pp. 401–402. Coordinates are exactly `(c₀,w₀,c₁₁,w₁₁,c₁₂,w₁₂)`.
+The literal utility is continuous and increasing, but the marginal utility of corn
+in the realized state depends on planned corn consumption in the unrealized state.
+The derivative formulas retain the necessary positive-corn boundary condition.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- The weighted corn aggregate in the literal six-coordinate utility on p. 401. -/
+noncomputable def hypotheticalCorn (x : Fin 6 → ℝ) : ℝ := x 0 + x 2 / 2 + x 4 / 2
+
+/-- The weighted wheat aggregate in the literal six-coordinate utility on p. 401. -/
+noncomputable def hypotheticalWheat (x : Fin 6 → ℝ) : ℝ := x 1 + x 3 / 2 + x 5 / 2
+
+/-- The book's exact nonseparable preference example. -/
+noncomputable def hypotheticalUtility (x : Fin 6 → ℝ) : ℝ :=
+  Real.sqrt (hypotheticalCorn x) + hypotheticalWheat x
+
+/-- The literal utility is continuous, including at the zero-corn boundary. -/
+theorem hypotheticalUtility_continuous : Continuous hypotheticalUtility := by
+  unfold hypotheticalUtility hypotheticalCorn hypotheticalWheat
+  fun_prop
+
+/-- Increasing any consumption coordinate cannot reduce the literal utility. -/
+theorem hypotheticalUtility_monotone : Monotone hypotheticalUtility := by
+  intro x y hxy
+  apply add_le_add
+  · apply Real.sqrt_le_sqrt
+    dsimp [hypotheticalCorn]
+    linarith [hxy 0, hxy 2, hxy 4]
+  · dsimp [hypotheticalWheat]
+    linarith [hxy 1, hxy 3, hxy 5]
+
+/-- The literal utility is strictly increasing on its nonnegative consumption domain. -/
+theorem hypotheticalUtility_strictMono : StrictMonoOn hypotheticalUtility (Set.Ici 0) := by
+  intro x hx y _ hxy
+  have hC : hypotheticalCorn x ≤ hypotheticalCorn y := by
+    dsimp [hypotheticalCorn]
+    linarith [hxy.le 0, hxy.le 2, hxy.le 4]
+  have hW : hypotheticalWheat x ≤ hypotheticalWheat y := by
+    dsimp [hypotheticalWheat]
+    linarith [hxy.le 1, hxy.le 3, hxy.le 5]
+  have hxpos : ∀ i, 0 ≤ x i := hx
+  have hxC : 0 ≤ hypotheticalCorn x := by
+    dsimp [hypotheticalCorn]
+    linarith [hxpos 0, hxpos 2, hxpos 4]
+  rcases hC.lt_or_eq with hC | hC
+  · exact add_lt_add_of_lt_of_le (Real.sqrt_lt_sqrt hxC hC) hW
+  · have hW' : hypotheticalWheat x < hypotheticalWheat y := by
+      apply lt_of_le_of_ne hW
+      intro he
+      have heq : x = y := by
+        funext i
+        dsimp [hypotheticalCorn] at hC
+        dsimp [hypotheticalWheat] at he
+        have h0 := hxy.le 0
+        have h1 := hxy.le 1
+        have h2 := hxy.le 2
+        have h3 := hxy.le 3
+        have h4 := hxy.le 4
+        have h5 := hxy.le 5
+        fin_cases i <;> dsimp at * <;> linarith
+      exact (ne_of_lt hxy) heq
+    unfold hypotheticalUtility
+    rw [hC]
+    exact add_lt_add_right hW' _
+
+/-- The literal utility is concave on the nonnegative six-good consumption space. -/
+theorem hypotheticalUtility_concave : ConcaveOn ℝ (Set.Ici 0) hypotheticalUtility := by
+  refine ⟨convex_Ici 0, ?_⟩
+  intro x hx y hy a b ha hb hab
+  have hxpos : ∀ i, 0 ≤ x i := hx
+  have hypos : ∀ i, 0 ≤ y i := hy
+  have hxC : 0 ≤ hypotheticalCorn x := by
+    dsimp [hypotheticalCorn]
+    linarith [hxpos 0, hxpos 2, hxpos 4]
+  have hyC : 0 ≤ hypotheticalCorn y := by
+    dsimp [hypotheticalCorn]
+    linarith [hypos 0, hypos 2, hypos 4]
+  have hs := Real.strictConcaveOn_sqrt.concaveOn.2 hxC hyC ha hb hab
+  have hC : hypotheticalCorn (a • x + b • y) =
+      a * hypotheticalCorn x + b * hypotheticalCorn y := by
+    simp only [hypotheticalCorn, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hW : hypotheticalWheat (a • x + b • y) =
+      a * hypotheticalWheat x + b * hypotheticalWheat y := by
+    simp only [hypotheticalWheat, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  simp only [hypotheticalUtility, hC, hW, smul_eq_mul]
+  simp only [smul_eq_mul] at hs
+  nlinarith
+
+/-- Marginal utility of realized-state corn is the printed inverse-square-root expression. -/
+theorem hypothetical_corn_derivative (c₀ w₀ c₁₁ w₁₁ c₁₂ w₁₂ : ℝ)
+    (hc : 0 < c₀ + c₁₁ / 2 + c₁₂ / 2) :
+    HasDerivAt (fun c => hypotheticalUtility ![c₀, w₀, c, w₁₁, c₁₂, w₁₂])
+      (1 / (4 * Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2))) c₁₁ := by
+  have hl : HasDerivAt (fun c => c₀ + c / 2 + c₁₂ / 2) (1 / 2) c₁₁ :=
+    (((hasDerivAt_id c₁₁).div_const 2).const_add c₀).add_const (c₁₂ / 2)
+  have hs := HasDerivAt.sqrt hl hc.ne'
+  have hf : HasDerivAt
+      (fun c => Real.sqrt (c₀ + c / 2 + c₁₂ / 2) + (w₀ + w₁₁ / 2 + w₁₂ / 2))
+      ((1 / 2) / (2 * Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2))) c₁₁ :=
+    hs.add_const _
+  have he : (1 / (4 * Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2))) =
+      ((1 / 2) / (2 * Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2))) := by ring
+  rw [he]
+  simpa [hypotheticalUtility, hypotheticalCorn, hypotheticalWheat] using hf
+
+/-- Marginal utility of realized-state wheat is the constant one half. -/
+theorem hypothetical_wheat_derivative (c₀ w₀ c₁₁ w₁₁ c₁₂ w₁₂ : ℝ) :
+    HasDerivAt (fun w => hypotheticalUtility ![c₀, w₀, c₁₁, w, c₁₂, w₁₂])
+      (1 / 2) w₁₁ := by
+  have hf : HasDerivAt
+      (fun w => Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2) + w₀ + w / 2 + w₁₂ / 2)
+      (1 / 2) w₁₁ :=
+    (((hasDerivAt_id w₁₁).div_const 2).const_add
+      (Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2) + w₀)).add_const (w₁₂ / 2)
+  have he : (fun w => hypotheticalUtility ![c₀, w₀, c₁₁, w, c₁₂, w₁₂]) =
+      (fun w => Real.sqrt (c₀ + c₁₁ / 2 + c₁₂ / 2) + w₀ + w / 2 + w₁₂ / 2) := by
+    funext w
+    simp [hypotheticalUtility, hypotheticalCorn, hypotheticalWheat, add_assoc]
+  rw [he]
+  exact hf
+
+/-- Raising unrealized-state corn strictly lowers the realized-state corn marginal utility. -/
+theorem hypothetical_corn_marginal_decreases (c₀ c₁₁ a b : ℝ) (hab : a < b)
+    (ha : 0 < c₀ + c₁₁ / 2 + a / 2) :
+    1 / (4 * Real.sqrt (c₀ + c₁₁ / 2 + b / 2)) <
+      1 / (4 * Real.sqrt (c₀ + c₁₁ / 2 + a / 2)) := by
+  apply one_div_lt_one_div_of_lt
+  · positivity
+  · apply mul_lt_mul_of_pos_left _ (by norm_num)
+    exact Real.sqrt_lt_sqrt ha.le (by linarith)
+
+/-- A concrete conditional preference reversal caused only by the unrealized corn plan.
+Both alternatives cost two at realized-state prices `(1,2)`; the comparison is exact. -/
+theorem hypothetical_preference_reversal :
+    hypotheticalUtility ![0, 0, 0, 1, 0, 0] < hypotheticalUtility ![0, 0, 2, 0, 0, 0] ∧
+    hypotheticalUtility ![0, 0, 2, 0, 8, 0] < hypotheticalUtility ![0, 0, 0, 1, 8, 0] := by
+  constructor
+  · norm_num [hypotheticalUtility, hypotheticalCorn, hypotheticalWheat]
+  · norm_num [hypotheticalUtility, hypotheticalCorn, hypotheticalWheat]
+    exact (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Conditional corn demand and unrealized consumption
+
+Kreps I, pp. 401–402. At fixed positive spot prices and resources, conditional
+optimization reduces to the compact interval of affordable corn quantities. A
+maximizer exists, gives an actual optimal corn/wheat bundle, and its corn component
+weakly decreases when the hypothetical corn plan increases. Weak comparison keeps
+corner solutions, where demand need not change strictly.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Conditional utility after using the remaining spot wealth to buy wheat. -/
+noncomputable def hypotheticalSpotUtility (base cornPrice wheatPrice wealth corn : ℝ) : ℝ :=
+  Real.sqrt (base + corn / 2) + (wealth - cornPrice * corn) / (2 * wheatPrice)
+
+/-- A corn choice maximizes the literal conditional utility over its affordable interval. -/
+def HypotheticalCornOptimal (base cornPrice wheatPrice wealth corn : ℝ) : Prop :=
+  corn ∈ Set.Icc 0 (wealth / cornPrice) ∧
+    ∀ c ∈ Set.Icc 0 (wealth / cornPrice),
+      hypotheticalSpotUtility base cornPrice wheatPrice wealth c ≤
+        hypotheticalSpotUtility base cornPrice wheatPrice wealth corn
+
+/-- Conditional corn demand exists for positive prices and nonnegative spot wealth. -/
+theorem hypotheticalCornOptimal_exists (base cornPrice wheatPrice wealth : ℝ)
+    (hc : 0 < cornPrice) (hB : 0 ≤ wealth) :
+    ∃ corn, HypotheticalCornOptimal base cornPrice wheatPrice wealth corn := by
+  have hne : (Set.Icc (0 : ℝ) (wealth / cornPrice)).Nonempty :=
+    ⟨0, le_rfl, div_nonneg hB hc.le⟩
+  have hcont : Continuous (hypotheticalSpotUtility base cornPrice wheatPrice wealth) := by
+    unfold hypotheticalSpotUtility
+    fun_prop
+  exact isCompact_Icc.exists_isMaxOn hne hcont.continuousOn
+
+/-- Maximizing over corn and spending the remaining wealth gives an actual optimal spot bundle. -/
+theorem hypotheticalCornOptimal_spot (base cornPrice wheatPrice wealth corn : ℝ)
+    (hc : 0 < cornPrice) (hw : 0 < wheatPrice)
+    (ho : HypotheticalCornOptimal base cornPrice wheatPrice wealth corn) :
+    0 ≤ corn ∧ 0 ≤ (wealth - cornPrice * corn) / wheatPrice ∧
+      cornPrice * corn + wheatPrice * ((wealth - cornPrice * corn) / wheatPrice) = wealth ∧
+      ∀ c w : ℝ, 0 ≤ c → 0 ≤ w → cornPrice * c + wheatPrice * w ≤ wealth →
+        Real.sqrt (base + c / 2) + w / 2 ≤
+          hypotheticalSpotUtility base cornPrice wheatPrice wealth corn := by
+  have hcap := (le_div_iff₀ hc).mp ho.1.2
+  refine ⟨ho.1.1, div_nonneg (by nlinarith) hw.le, ?_, ?_⟩
+  · rw [mul_div_cancel₀ _ hw.ne']
+    ring
+  · intro c w hc0 hw0 hb
+    have hcc : c ≤ wealth / cornPrice := by
+      apply (le_div_iff₀ hc).mpr
+      nlinarith
+    have hwle : w ≤ (wealth - cornPrice * c) / wheatPrice := by
+      apply (le_div_iff₀ hw).mpr
+      nlinarith
+    have hu := ho.2 c ⟨hc0, hcc⟩
+    unfold hypotheticalSpotUtility at hu
+    have hhalf : w / 2 ≤ (wealth - cornPrice * c) / (2 * wheatPrice) := by
+      convert div_le_div_of_nonneg_right hwle (by norm_num : (0 : ℝ) ≤ 2) using 1; ring
+    unfold hypotheticalSpotUtility
+    linarith
+
+/-- The reduced spot objective is exactly the literal utility, up to fixed wheat consumption. -/
+theorem hypotheticalSpotUtility_literal (c₀ w₀ c₁₂ w₁₂ cornPrice wheatPrice wealth corn : ℝ) :
+    hypotheticalUtility
+      ![c₀, w₀, corn, (wealth - cornPrice * corn) / wheatPrice, c₁₂, w₁₂] =
+      hypotheticalSpotUtility (c₀ + c₁₂ / 2) cornPrice wheatPrice wealth corn + w₀ + w₁₂ / 2 := by
+  simp [hypotheticalUtility, hypotheticalCorn, hypotheticalWheat, hypotheticalSpotUtility,
+    add_assoc, add_comm, add_left_comm, div_div]
+  ring
+
+/-- At zero wealth both hypothetical plans demand zero corn, so the comparative claim is weak. -/
+theorem hypotheticalCornOptimal_zero_wealth (base cornPrice wheatPrice : ℝ) :
+    HypotheticalCornOptimal base cornPrice wheatPrice 0 0 ∧
+      ∀ c, HypotheticalCornOptimal base cornPrice wheatPrice 0 c → c = 0 := by
+  constructor
+  · simp [HypotheticalCornOptimal]
+  · intro c hc
+    have he := hc.1
+    simp only [zero_div, Set.mem_Icc] at he
+    exact le_antisymm he.2 he.1
+
+/-- Square-root utility has strictly decreasing increments as the existing corn total increases. -/
+theorem sqrt_increment_strictly_decreases {x y d : ℝ} (hx : 0 ≤ x)
+    (hxy : x < y) (hd : 0 < d) :
+    Real.sqrt (y + d) - Real.sqrt (x + d) < Real.sqrt y - Real.sqrt x := by
+  have hy : 0 ≤ y := hx.trans hxy.le
+  have hxd : 0 ≤ x + d := by linarith
+  have hyd : 0 ≤ y + d := by linarith
+  have hp := Real.sqrt_lt_sqrt hx hxy
+  have hpd := Real.sqrt_lt_sqrt hxd (by linarith : x + d < y + d)
+  have hxs := Real.sq_sqrt hx
+  have hys := Real.sq_sqrt hy
+  have hxds := Real.sq_sqrt hxd
+  have hyds := Real.sq_sqrt hyd
+  have hden : Real.sqrt y + Real.sqrt x < Real.sqrt (y + d) + Real.sqrt (x + d) := by
+    exact add_lt_add (Real.sqrt_lt_sqrt hy (by linarith))
+      (Real.sqrt_lt_sqrt hx (by linarith))
+  have he : (Real.sqrt y - Real.sqrt x) * (Real.sqrt y + Real.sqrt x) = y - x := by
+    nlinarith
+  have hed : (Real.sqrt (y + d) - Real.sqrt (x + d)) *
+      (Real.sqrt (y + d) + Real.sqrt (x + d)) = y - x := by nlinarith
+  have hden0 : 0 < Real.sqrt y + Real.sqrt x := by
+    nlinarith [Real.sqrt_nonneg x]
+  have hstrict := mul_pos (sub_pos.mpr hpd) (sub_pos.mpr hden)
+  by_contra hn
+  have hcompare := mul_le_mul_of_nonneg_right (le_of_not_gt hn) hden0.le
+  nlinarith
+
+/-- A larger unrealized corn plan weakly lowers every optimal realized-state corn choice. -/
+theorem hypotheticalCornOptimal_decreasing {a b cornPrice wheatPrice wealth ca cb : ℝ}
+    (ha : 0 ≤ a) (hab : a < b)
+    (hca : HypotheticalCornOptimal a cornPrice wheatPrice wealth ca)
+    (hcb : HypotheticalCornOptimal b cornPrice wheatPrice wealth cb) : cb ≤ ca := by
+  by_contra hn
+  have hlt : ca < cb := lt_of_not_ge hn
+  have hx : 0 ≤ a + ca / 2 := by linarith [hca.1.1]
+  have hinc := sqrt_increment_strictly_decreases hx
+    (by linarith : a + ca / 2 < a + cb / 2) (sub_pos.mpr hab)
+  have h1 : a + cb / 2 + (b - a) = b + cb / 2 := by ring
+  have h2 : a + ca / 2 + (b - a) = b + ca / 2 := by ring
+  rw [h1, h2] at hinc
+  have haopt := hca.2 cb hcb.1
+  have hbopt := hcb.2 ca hca.1
+  unfold hypotheticalSpotUtility at haopt hbopt
+  linarith
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Realized-state choice under expected utility
+
+Kreps I, p. 402. At a terminal contingency, changing its consumption changes
+expected utility only through that state's realized path. Unrealized consumption
+cannot reverse the conditional ranking. The literal square-root example violates
+this property, even allowing distinct arbitrary path utilities for its two states.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open scoped BigOperators
+
+variable {Ω K : Type*} {T : ℕ}
+
+/-- The information cell at the last date contains just its realized state. -/
+theorem terminal_inCell_iff (I : InformationStructure Ω T) (ω ν : Ω) :
+    InCell I (stateContingency I ω (Fin.last T)) ν ↔ ν = ω := by
+  constructor
+  · intro he
+    change (⟨Fin.last T, Quotient.mk _ ν⟩ : Contingency I) =
+      ⟨Fin.last T, Quotient.mk _ ω⟩ at he
+    have hq : Quotient.mk (I.information (Fin.last T)) ν = Quotient.mk _ ω :=
+      eq_of_heq (Sigma.mk.inj he).2
+    exact (I.terminal ν ω).mp (Quotient.exact hq)
+  · rintro rfl
+    rfl
+
+variable [Fintype Ω]
+
+/-- A terminal consumption replacement changes only the realized state's expected-utility term. -/
+theorem expected_terminal_replacement (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) (x : Contingency I → K → ℝ)
+    (ω : Ω) (v : K → ℝ) :
+    expectedUtility I p U (replaceContingency I x (stateContingency I ω (Fin.last T)) v) -
+      expectedUtility I p U x =
+      p ω * (U (Function.update (statePath I x ω) (Fin.last T) v) - U (statePath I x ω)) := by
+  classical
+  simp only [expectedUtility, ← Finset.sum_sub_distrib]
+  rw [Finset.sum_eq_single ω]
+  · have hc : InCell I (stateContingency I ω (Fin.last T)) ω := rfl
+    simp only [statePath_replaceContingency, hc, ite_true]
+    change p ω * U (Function.update (statePath I x ω) (Fin.last T) v) -
+      p ω * U (statePath I x ω) = _
+    ring
+  · intro ν _ hν
+    simp [statePath_replaceContingency, terminal_inCell_iff, hν]
+  · simp
+
+/-- With positive state probability, conditional ranking is exactly realized path ranking. -/
+theorem expected_terminal_ranking (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) (x : Contingency I → K → ℝ)
+    (ω : Ω) (v : K → ℝ) (hp : 0 < p ω) :
+    expectedUtility I p U x <
+      expectedUtility I p U (replaceContingency I x (stateContingency I ω (Fin.last T)) v) ↔
+      U (statePath I x ω) < U (Function.update (statePath I x ω) (Fin.last T) v) := by
+  rw [← sub_pos, expected_terminal_replacement, mul_pos_iff_of_pos_left hp, sub_pos]
+
+/-- In expected utility, changing unrealized parts of a plan cannot change the realized gain. -/
+theorem expected_terminal_gain_independent (I : InformationStructure Ω T) (p : Ω → ℝ)
+    (U : (Fin (T + 1) → K → ℝ) → ℝ) (x y : Contingency I → K → ℝ)
+    (ω : Ω) (v : K → ℝ) (hxy : statePath I x ω = statePath I y ω) :
+    expectedUtility I p U (replaceContingency I x (stateContingency I ω (Fin.last T)) v) -
+      expectedUtility I p U x =
+      expectedUtility I p U (replaceContingency I y (stateContingency I ω (Fin.last T)) v) -
+        expectedUtility I p U y := by
+  rw [expected_terminal_replacement, expected_terminal_replacement, hxy]
+
+/-- Additive state-path utilities, permitting arbitrary distinct utilities in the two states. -/
+noncomputable def additivePathUtility (F G : (Fin 4 → ℝ) → ℝ) (x : Fin 6 → ℝ) : ℝ :=
+  F ![x 0, x 1, x 2, x 3] + G ![x 0, x 1, x 4, x 5]
+
+/-- The literal hypothetical-preference ranking has no additive state-path representation,
+even after an arbitrary increasing transformation of utility. Expected utility is a special case. -/
+theorem hypothetical_not_additive_paths :
+    ¬ ∃ F G : (Fin 4 → ℝ) → ℝ,
+      ∀ x y : Fin 6 → ℝ, x ∈ Set.Ici 0 → y ∈ Set.Ici 0 →
+        (hypotheticalUtility x ≤ hypotheticalUtility y ↔
+          additivePathUtility F G x ≤ additivePathUtility F G y) := by
+  rintro ⟨F, G, h⟩
+  have hn : ∀ a : ℝ, 0 ≤ a → (![0, 0, 0, 1, a, 0] : Fin 6 → ℝ) ∈ Set.Ici 0 ∧
+      (![0, 0, 2, 0, a, 0] : Fin 6 → ℝ) ∈ Set.Ici 0 := by
+    intro a ha
+    constructor <;> intro i <;> fin_cases i <;> simp [ha]
+  have h1 : additivePathUtility F G ![0, 0, 0, 1, 0, 0] <
+      additivePathUtility F G ![0, 0, 2, 0, 0, 0] := by
+    apply lt_of_not_ge
+    intro he
+    exact (not_le_of_gt hypothetical_preference_reversal.1)
+      ((h _ _ (hn 0 le_rfl).2 (hn 0 le_rfl).1).mpr he)
+  have h2 : additivePathUtility F G ![0, 0, 2, 0, 8, 0] <
+      additivePathUtility F G ![0, 0, 0, 1, 8, 0] := by
+    apply lt_of_not_ge
+    intro he
+    exact (not_le_of_gt hypothetical_preference_reversal.2)
+      ((h _ _ (hn 8 (by norm_num)).1 (hn 8 (by norm_num)).2).mpr he)
+  simp [additivePathUtility] at h1 h2
+  linarith
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Delayed production, storage, and fulfillment
+
+Kreps I, pp. 389–391. An activity takes inputs at its initiating contingency and
+delivers possibly state-dependent outputs at descendants a prescribed number of
+dates later. Three-period wheat storage includes a storage input and spoilage.
+Actual delivery along a realized path is kept distinct from the contracted plan;
+no breach is a modeling assumption, not a purported theorem about enforcement.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N K : Type*}
+
+open Classical in
+/-- Inputs now and contingency-dependent outputs after the stated delay. -/
+noncomputable def delayedActivity (T : EventTree N) (n : N) (delay : ℕ)
+    (input : K → ℝ) (output : N → K → ℝ) (m : N) (k : K) : ℝ :=
+  (if m = n then -input k else 0) +
+    if StrictDescendant T n m ∧ T.date m = T.date n + delay then output m k else 0
+
+/-- The initiating contingency uses exactly the designated inputs. -/
+theorem delayedActivity_input (T : EventTree N) (n : N) (delay : ℕ)
+    (input : K → ℝ) (output : N → K → ℝ) (k : K) :
+    delayedActivity T n delay input output n k = -input k := by
+  simp [delayedActivity, StrictDescendant]
+
+/-- A successor at the prescribed date receives exactly its own output vector. -/
+theorem delayedActivity_output (T : EventTree N) {n m : N} (delay : ℕ)
+    (input : K → ℝ) (output : N → K → ℝ) (k : K)
+    (hm : StrictDescendant T n m) (hd : T.date m = T.date n + delay) :
+    delayedActivity T n delay input output m k = output m k := by
+  simp [delayedActivity, hm, hd, Ne.symm hm.2]
+
+/-- No inputs or outputs occur away from the initiating node and the prescribed successors. -/
+theorem delayedActivity_elsewhere (T : EventTree N) {n m : N} (delay : ℕ)
+    (input : K → ℝ) (output : N → K → ℝ) (k : K) (hm : m ≠ n)
+    (hd : ¬ (StrictDescendant T n m ∧ T.date m = T.date n + delay)) :
+    delayedActivity T n delay input output m k = 0 := by
+  simp [delayedActivity, hm, hd]
+
+/-- Nonnegative inputs cannot produce a positive output before the prescribed delay has elapsed. -/
+theorem delayedActivity_no_early_output (T : EventTree N) (n m : N) (delay : ℕ)
+    (input : K → ℝ) (output : N → K → ℝ) (hi : ∀ k, 0 ≤ input k)
+    (hd : T.date m < T.date n + delay) (k : K) :
+    delayedActivity T n delay input output m k ≤ 0 := by
+  have he : T.date m ≠ T.date n + delay := ne_of_lt hd
+  simp only [delayedActivity, he, and_false, ite_false, add_zero]
+  split_ifs
+  · exact neg_nonpos.mpr (hi k)
+  · exact le_rfl
+
+/-- A scalable single production activity with free disposal in the stamped commodity space. -/
+def activityTechnology (a : N → K → ℝ) : Set (N → K → ℝ) :=
+  {z | ∃ α : ℝ, 0 ≤ α ∧ ∀ n k, z n k ≤ α * a n k}
+
+/-- Shutdown belongs to the activity technology. -/
+theorem activityTechnology_zero (a : N → K → ℝ) : 0 ∈ activityTechnology a := by
+  exact ⟨0, le_rfl, by simp⟩
+
+/-- Each nonnegative operating scale gives a feasible production plan. -/
+theorem activityTechnology_scale (a : N → K → ℝ) {α : ℝ} (hα : 0 ≤ α) :
+    α • a ∈ activityTechnology a := by
+  exact ⟨α, hα, fun _ _ => le_rfl⟩
+
+/-- Discarding any amount of any stamped commodity preserves feasibility. -/
+theorem activityTechnology_disposal {a z v : N → K → ℝ}
+    (hz : z ∈ activityTechnology a) (hv : v ≤ z) : v ∈ activityTechnology a := by
+  obtain ⟨α, hα, hz⟩ := hz
+  exact ⟨α, hα, fun n k => (hv n k).trans (hz n k)⟩
+
+/-- Adding independently operated activity plans preserves feasibility. -/
+theorem activityTechnology_add {a z v : N → K → ℝ}
+    (hz : z ∈ activityTechnology a) (hv : v ∈ activityTechnology a) :
+    z + v ∈ activityTechnology a := by
+  obtain ⟨α, hα, hz⟩ := hz
+  obtain ⟨μ, hμ, hv⟩ := hv
+  refine ⟨α + μ, add_nonneg hα hμ, fun n k => ?_⟩
+  change z n k + v n k ≤ (α + μ) * a n k
+  nlinarith [hz n k, hv n k]
+
+open Classical in
+/-- Three-period wheat storage with a designated storage-cost input and spoilage rate. -/
+noncomputable def wheatStorage (T : EventTree N) (n : N) (w costGood : K)
+    (cost spoilage : ℝ) : N → K → ℝ :=
+  delayedActivity T n 3
+    (fun k => (if k = w then 1 else 0) + (if k = costGood then cost else 0))
+    (fun _ k => if k = w then 1 - spoilage else 0)
+
+/-- Storing one unit uses one unit of current wheat. -/
+theorem wheatStorage_input (T : EventTree N) (n : N) {w costGood : K}
+    (hw : w ≠ costGood) (cost spoilage : ℝ) :
+    wheatStorage T n w costGood cost spoilage n w = -1 := by
+  simp [wheatStorage, delayedActivity_input, hw]
+
+/-- The additional storage input is paid at the initiating contingency. -/
+theorem wheatStorage_cost (T : EventTree N) (n : N) {w costGood : K}
+    (hw : w ≠ costGood) (cost spoilage : ℝ) :
+    wheatStorage T n w costGood cost spoilage n costGood = -cost := by
+  simp [wheatStorage, delayedActivity_input, Ne.symm hw]
+
+/-- At scale `x`, surviving wheat is exactly `(1 − spoilage) x`, three dates later. -/
+theorem wheatStorage_survival (T : EventTree N) {n m : N} (w costGood : K)
+    (cost spoilage x : ℝ) (hm : StrictDescendant T n m)
+    (hd : T.date m = T.date n + 3) :
+    (x • wheatStorage T n w costGood cost spoilage) m w = (1 - spoilage) * x := by
+  simp only [Pi.smul_apply, smul_eq_mul, wheatStorage,
+    delayedActivity_output T 3 _ _ w hm hd]
+  simp [mul_comm]
+
+/-- Physical spoilage leaves a nonnegative amount no greater than the original storage input. -/
+theorem wheatStorage_loss_bounds (T : EventTree N) {n m : N} (w costGood : K)
+    (cost spoilage x : ℝ) (hx : 0 ≤ x) (ha : 0 ≤ spoilage) (ha' : spoilage ≤ 1)
+    (hm : StrictDescendant T n m) (hd : T.date m = T.date n + 3) :
+    0 ≤ (x • wheatStorage T n w costGood cost spoilage) m w ∧
+      (x • wheatStorage T n w costGood cost spoilage) m w ≤ x := by
+  rw [wheatStorage_survival T w costGood cost spoilage x hm hd]
+  constructor <;> nlinarith
+
+variable {Ω : Type*} {H : ℕ}
+
+/-- The no-breach assumption: realized deliveries equal the original plan on every state path. -/
+def FulfilledPlan (I : InformationStructure Ω H) (plan : Contingency I → K → ℝ)
+    (actual : Ω → Fin (H + 1) → K → ℝ) : Prop :=
+  ∀ ω t, actual ω t = statePath I plan ω t
+
+/-- Fulfillment makes actual delivery depend only on the information available at that date. -/
+theorem fulfilledPlan_common_information (I : InformationStructure Ω H)
+    {plan : Contingency I → K → ℝ} {actual : Ω → Fin (H + 1) → K → ℝ}
+    (hf : FulfilledPlan I plan actual) {ω ν : Ω} (t : Fin (H + 1))
+    (he : (I.information t).r ω ν) : actual ω t = actual ν t := by
+  rw [hf ω t, hf ν t]
+  unfold statePath stateContingency
+  congr 2
+  exact Quotient.sound he
+
+/-- Fulfillment on every possible path checks every contingency-stamped promise. -/
+theorem fulfilledPlan_unique (I : InformationStructure Ω H)
+    {p q : Contingency I → K → ℝ} {actual : Ω → Fin (H + 1) → K → ℝ}
+    (hp : FulfilledPlan I p actual) (hq : FulfilledPlan I q actual) : p = q := by
+  funext n
+  obtain ⟨ω, hω⟩ := contingency_has_state I n
+  have he := (hp ω n.1).symm.trans (hq ω n.1)
+  change p (stateContingency I ω n.1) = q (stateContingency I ω n.1) at he
+  rwa [hω] at he
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -6077,3 +6631,46 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.datedDebt_bookSecurities
 #print axioms Kreps.TimeAndUncertainty.subtreeDebt
 #print axioms Kreps.TimeAndUncertainty.subtreeDebt_bookSecurities
+#print axioms Kreps.TimeAndUncertainty.hypotheticalCorn
+#print axioms Kreps.TimeAndUncertainty.hypotheticalWheat
+#print axioms Kreps.TimeAndUncertainty.hypotheticalUtility
+#print axioms Kreps.TimeAndUncertainty.hypotheticalUtility_continuous
+#print axioms Kreps.TimeAndUncertainty.hypotheticalUtility_monotone
+#print axioms Kreps.TimeAndUncertainty.hypotheticalUtility_strictMono
+#print axioms Kreps.TimeAndUncertainty.hypotheticalUtility_concave
+#print axioms Kreps.TimeAndUncertainty.hypothetical_corn_derivative
+#print axioms Kreps.TimeAndUncertainty.hypothetical_wheat_derivative
+#print axioms Kreps.TimeAndUncertainty.hypothetical_corn_marginal_decreases
+#print axioms Kreps.TimeAndUncertainty.hypothetical_preference_reversal
+#print axioms Kreps.TimeAndUncertainty.hypotheticalSpotUtility
+#print axioms Kreps.TimeAndUncertainty.HypotheticalCornOptimal
+#print axioms Kreps.TimeAndUncertainty.hypotheticalCornOptimal_exists
+#print axioms Kreps.TimeAndUncertainty.hypotheticalCornOptimal_spot
+#print axioms Kreps.TimeAndUncertainty.hypotheticalSpotUtility_literal
+#print axioms Kreps.TimeAndUncertainty.hypotheticalCornOptimal_zero_wealth
+#print axioms Kreps.TimeAndUncertainty.sqrt_increment_strictly_decreases
+#print axioms Kreps.TimeAndUncertainty.hypotheticalCornOptimal_decreasing
+#print axioms Kreps.TimeAndUncertainty.terminal_inCell_iff
+#print axioms Kreps.TimeAndUncertainty.expected_terminal_replacement
+#print axioms Kreps.TimeAndUncertainty.expected_terminal_ranking
+#print axioms Kreps.TimeAndUncertainty.expected_terminal_gain_independent
+#print axioms Kreps.TimeAndUncertainty.additivePathUtility
+#print axioms Kreps.TimeAndUncertainty.hypothetical_not_additive_paths
+#print axioms Kreps.TimeAndUncertainty.delayedActivity
+#print axioms Kreps.TimeAndUncertainty.delayedActivity_input
+#print axioms Kreps.TimeAndUncertainty.delayedActivity_output
+#print axioms Kreps.TimeAndUncertainty.delayedActivity_elsewhere
+#print axioms Kreps.TimeAndUncertainty.delayedActivity_no_early_output
+#print axioms Kreps.TimeAndUncertainty.activityTechnology
+#print axioms Kreps.TimeAndUncertainty.activityTechnology_zero
+#print axioms Kreps.TimeAndUncertainty.activityTechnology_scale
+#print axioms Kreps.TimeAndUncertainty.activityTechnology_disposal
+#print axioms Kreps.TimeAndUncertainty.activityTechnology_add
+#print axioms Kreps.TimeAndUncertainty.wheatStorage
+#print axioms Kreps.TimeAndUncertainty.wheatStorage_input
+#print axioms Kreps.TimeAndUncertainty.wheatStorage_cost
+#print axioms Kreps.TimeAndUncertainty.wheatStorage_survival
+#print axioms Kreps.TimeAndUncertainty.wheatStorage_loss_bounds
+#print axioms Kreps.TimeAndUncertainty.FulfilledPlan
+#print axioms Kreps.TimeAndUncertainty.fulfilledPlan_common_information
+#print axioms Kreps.TimeAndUncertainty.fulfilledPlan_unique

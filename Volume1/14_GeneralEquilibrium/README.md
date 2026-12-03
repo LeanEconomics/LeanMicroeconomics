@@ -7,8 +7,9 @@ Chapter 14 (pp. 329–357) and Appendix 8 (pp. 535–542).
 (Proposition 14.9), the correspondence-valued DGKN lemma (14.11), and interior
 existence under boundary divergence (14.12) are proved. Resource-bounded existence
 (14.10) is proved with closed consumption sets explicit, together with a counterexample
-on the printed nonclosed domain. Mas-Colell's realization theorem (14.13), and several
-examples and exercises remain open. The Appendix 8 inventory is complete, including
+on the printed nonclosed domain. All exercises have proofs or explicit source corrections.
+Mas-Colell's realization theorem (14.13), general Edgeworth geometry and production
+excess-demand assembly remain open. The Appendix 8 inventory is complete, including
 the literal rational interval and disk-ray constructions. The complete
 [source map](docs/source-map.md) separates the remaining economic obligations
 from the proved material. The [corrections](docs/corrections.md) explain the
@@ -49,6 +50,12 @@ consumption-set issue in 14.10 and price/wealth issues in 14.14, with proved cor
 | `LinearProductionPrimitives` | Proves the literal technologies' properties, zero profits, unit-cost inequalities and exact market clearing. |
 | `LinearProductionCharacterization` | Proves that both firms must be active and derives the unique relative prices, allocations and production plans. |
 | `LinearProductionEquilibrium` | Proves all equilibria in Problems 14.3–14.4, including every positive price scale and reversed ownership. |
+| `NonlinearProductionPrimitives` | Proves the exact cube-root and square-root technologies' closedness and productive-input properties. |
+| `RootProfitBounds` | Proves global profit bounds and unique optimal production plans by exact polynomial factorizations. |
+| `NonlinearProductionEconomy` | Proves positive equilibrium prices, endogenous wealth, consumer demands and exact market clearing. |
+| `NonlinearProductionCharacterization` | Proves the unique input split and real-root parameters for both ownership arrangements. |
+| `NonlinearProductionCandidate` | Proves feasibility, profit optimality, demand identities and exact clearing for the displayed quantities. |
+| `NonlinearProductionEquilibrium` | Proves every equilibrium in Problem 14.5 and the change in production caused by reversing ownership. |
 | `CorrespondenceCounterexample` | Proves the zero-price-limit counterexample to the unqualified Proposition 14.14. |
 | `NormalizedCounterexample` | Proves that normalized nonzero prices also fail to preserve equilibrium when limiting wealth vanishes. |
 | `EquilibriumContinuity` | Proves equilibrium limits under strict budget feasibility, with positive-wealth and positive-endowment specializations. |
@@ -145,6 +152,16 @@ and prove that reversing ownership leaves the equilibrium set unchanged because
 profits are zero. A common primitive theorem covers endowments `(b,b,5)` for
 `0 ≤ b ≤ 5`, with the two source exercises as exact numerical specializations.
 
+Problem 14.5 preserves the source's distinct powers: the first technology is
+`3s^(1/3)` and the second is `2s^(1/2)`. With input price one, first-firm input is
+`A = 95/27` and second-firm input is `B = 175/27`; reversing ownership changes them
+to `A = 85/24` and `B = 155/24`. Put `r = A^(1/3)` and `s = sqrt B`. Prices are
+positive multiples of `(r²,s,1)` and firm plans are `(3r,0,-A)` and `(0,2s,-B)`.
+Original consumption is Alice `(26r/19,39s/35,0)` and Bob `(31r/19,31s/35,0)`;
+reversed ownership gives `(22r/17,33s/31,0)` and `(29r/17,29s/31,0)`.
+Exact factorizations prove global firm optimality and uniqueness. Positive prices,
+the input split and demand equations are derived from primitive equilibrium.
+
 ## Verification
 
 From this directory:
@@ -156,7 +173,7 @@ python scripts/verify.py
 ```
 
 The verified checkpoint passes all 14 verifier tests, the full build, fresh elaboration
-of all 44 modules, and transitive-axiom audits of all 514 declarations (359 theorems).
+of all 50 modules, and transitive-axiom audits of all 573 declarations (406 theorems).
 Only `propext`, `Classical.choice` and `Quot.sound` occur. The checked snapshot
 and exact counts are in [verification/verification.json](verification/verification.json).
 Passing these checks does not claim completion of the outstanding source inventory.

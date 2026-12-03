@@ -19,8 +19,10 @@ solutions are exact constructed roots with proven global optimality; no numerica
 first-order estimate is substituted for an existence or optimization argument.
 
 Problem 7.4 asks for an aggregator strictly increasing on the range of the statewise
-maximum map. `StrictMonoOn` records precisely this qualification. The separate additive
-representation remark is still pending and is not included in the completed claim.
+maximum map. `StrictMonoOn` records precisely this qualification. The additional additive
+representation is now proved separately in `AdditiveFlexibility`, including both
+directions. Its utility normalization is an increasing transform of the original ordinal
+rank, not a claim that every preselected numerical menu utility itself is additive.
 
 Appendix 6's unrestricted signed Bellman/strategy theory is not identified with the
 nonnegative discrete interface. The source inventory records each restriction and the
@@ -89,3 +91,15 @@ as Problem 7.1. Its backward value functions include zero wealth, where every fe
 remaining plan has negative-infinite utility. No first-order calculation is substituted
 for global optimality: the proof uses the global logarithmic supporting inequality,
 then establishes both the Bellman maximum and its attainment at every finite stage.
+
+## Additive subjective-state construction
+
+The final paragraph of Problem 7.4 asks for an additive representation of preferences.
+The proof extends finite ordinal ranks by a strictly inferior empty set. A menu's closure
+contains all outcomes that add no value; irrelevance proves that closure preserves rank.
+Residual masses are defined backwards through strict closed supersets. The rank transform
+`ε^rank`, with `ε = 1 / (number of finite subsets + 1)`, decays rapidly enough that all
+these masses are nonnegative. Their conservation identity gives the additive maximum
+representation of `ε^rank(empty) - ε^rank(menu)`. The state space is finite subsets,
+with zero masses allowed. No ties are broken, and the argument includes empty outcome
+spaces without assuming an outcome exists.

@@ -76,3 +76,5 @@ import ClassicDemandTheory.SatiationExample
 import ClassicDemandTheory.SmoothDemand
 import ClassicDemandTheory.SmoothExpenditure
 import ClassicDemandTheory.SmoothHicksian
+import ClassicDemandTheory.LiteralLogDemand
+import ClassicDemandTheory.ThreeGoodLogIncome

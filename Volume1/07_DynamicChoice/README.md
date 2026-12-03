@@ -3,9 +3,10 @@
 This is the independent `Volume1/07_DynamicChoice` proof project in Kreps Foundations.
 Its Lake package and Lean library are `DynamicChoice`, with namespace `Kreps.DynamicChoice`.
 
-Chapter 7 is in progress. This checkpoint implements Proposition 7.1, all parts of
-Problems 7.1–7.3, the main representation in Problem 7.4, the general reward/menu
-restrictions, and the literal menu examples.
+Main Chapter 7 source coverage is complete; its Appendix 6 remains in progress.
+This checkpoint implements Proposition 7.1, every part of Problems 7.1–7.4 including
+the additional additive representation, the general reward/menu restrictions, the literal
+menu examples and the infinite-horizon consumption example.
 It also develops nonnegative discrete Bellman theory, positive-reward convergence and
 signed quasi-integrable convergence on general measurable path spaces. Bounded-discounted
 optimal values and upper/lower history envelopes have uniform convergence proofs.
@@ -15,15 +16,15 @@ the signed tower law. A6.7 and A6.8 strategy verification use date-indexed count
 Signed Bellman now follows from constructed contingent strategies. Finite feasible action
 sets yield a conserving strategy, optimal under upper convergence. A common measurable
 probability-one subset suffices for the one-sided bound and convergence conditions.
-The [source map](docs/source-map.md) records the additional additive representation in
-Problem 7.4, and the substantial outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
+The [source map](docs/source-map.md) records the main chapter coverage and the substantial
+outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 445 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 418 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 470 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 443 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 640 named declarations across 48 modules.
+compilation and the transitive-axiom audit of all 673 named declarations across 51 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
@@ -61,7 +62,6 @@ The generated verification record identifies the checked source snapshot.
 | [SignedOptimality](DynamicChoice/SignedOptimality.lean) | 14 | Signed value recursion, optimality implies conservation, unimprovability equivalence, finite iteration and A6.7 verification on date-indexed histories. |
 | [SignedRewardOptimality](DynamicChoice/SignedRewardOptimality.lean) | 4 | Positive, negative and bounded-discounted strategy-optimality implications through the signed interface. |
 | [TrajectoryOptimality](DynamicChoice/TrajectoryOptimality.lean) | 5 | Constructed dependent-history model, perfect recall and direct verification theorems for strategy-dependent infinite trajectory laws. |
-
 | [ExpectationTranslation](DynamicChoice/ExpectationTranslation.lean) | 3 | Finite translations of extended expectations under either one-sided bound. |
 | [SignedSelection](DynamicChoice/SignedSelection.lean) | 4 | Cofinal and uniform epsilon contingent selections; both signed expectation/supremum interchanges. |
 | [SignedBellman](DynamicChoice/SignedBellman.lean) | 4 | Signed Bellman from kernel pasting and optimality implies unimprovability. |
@@ -70,16 +70,16 @@ The generated verification record identifies the checked source snapshot.
 | [FullProbabilityRestriction](DynamicChoice/FullProbabilityRestriction.lean) | 10 | Restriction to a common measurable probability-one domain, preserving values, pasting and verification. |
 | [FiniteActionExistence](DynamicChoice/FiniteActionExistence.lean) | 7 | Finite feasible-law maximizers assemble into conserving and upper-convergent optimal strategies. |
 | [SignedFiniteHorizon](DynamicChoice/SignedFiniteHorizon.lean) | 4 | Terminal-history utility and both signed finite-horizon converse implications. |
-
 | [ActionStrategies](DynamicChoice/ActionStrategies.lean) | 12 | Pure actions, probability transitions, strategy reindexing and direct signed Bellman/finite-action existence. |
 | [ZeroDiscount](DynamicChoice/ZeroDiscount.lean) | 6 | Bounded counterexample to the zero-discount continuation-optimality equivalence and its positive-discount repair. |
-
 | [FiniteLogSavings](DynamicChoice/FiniteLogSavings.lean) | 21 | Literal Example 1: budget equivalence, exact global consumption optimum and backward Bellman equations with all boundary consumptions. |
-
 | [SquareRootSavings](DynamicChoice/SquareRootSavings.lean) | 18 | Exact square-root Bellman maxima, scalar value-iteration convergence and certified printed constants. |
 | [BinaryExpectations](DynamicChoice/BinaryExpectations.lean) | 11 | Finite fair-return expectation, telescoping Bellman bounds and infinite reward summability. |
 | [ContingentSavings](DynamicChoice/ContingentSavings.lean) | 12 | All feasible contingent savings plans, constructed fixed-fraction policy and exact optimal value. |
 | [BinaryPathLaw](DynamicChoice/BinaryPathLaw.lean) | 9 | Ionescu–Tulcea fair-return law, finite expectation bridge and actual infinite path-utility optimality. |
+| [MenuClosure](DynamicChoice/MenuClosure.lean) | 8 | Rank-preserving closure under valueless additions, monotonicity and strict ranks of larger closed menus. |
+| [AdditiveWeights](DynamicChoice/AdditiveWeights.lean) | 11 | Constructed nonnegative residual masses, conservation over supersets and additive statewise maxima. |
+| [AdditiveFlexibility](DynamicChoice/AdditiveFlexibility.lean) | 6 | Full additive Problem 7.4 representation in both directions from the primitive rationality and menu axioms. |
 
 The signed Bellman implementation allows unbounded utility on one side and retains infinite
 expectations. `SignedSelection` proves contingent selection separately for each direction
@@ -132,6 +132,13 @@ The infinite square-root example is also complete. Its exact consumption share i
 2.87030984 value coefficient. The optimal plan is compared against every feasible
 contingent return-history plan. The fair-return infinite path law is constructed, and
 the sum of finite expected rewards is proved equal to its actual expected path utility.
+
+Problem 7.4's additive construction assigns a natural preference rank to every menu,
+extends it to a strictly inferior empty set, and closes menus under valueless additions.
+An exponentially decreasing rank transform supplies nonnegative residual masses on
+closed menus. Their sums reproduce an increasing transform of the original rank, giving
+a sum of statewise maximum utilities. Both strict rankings and all indifferences are
+preserved; `problem_7_4_additive_iff` proves both directions from the original axioms.
 
 The source allows zero discount but later identifies original optimality with continuation
 optimality. `zero_discount_optimality_counterexample` shows why this identification needs

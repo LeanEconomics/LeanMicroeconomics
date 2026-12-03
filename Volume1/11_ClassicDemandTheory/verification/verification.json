@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T16:36:16.331550+00:00",
-  "theorems": 787,
+  "checked_at_utc": "2026-12-03T16:59:49.400095+00:00",
+  "theorems": 819,
   "module_theorems": {
     "ClassicDemandTheory/ConsumerDemand/Prerequisites.lean": 1,
     "ClassicDemandTheory/ConsumerDemand/BudgetSets.lean": 13,
@@ -74,9 +74,11 @@
     "ClassicDemandTheory/SatiationExample.lean": 5,
     "ClassicDemandTheory/SmoothDemand.lean": 25,
     "ClassicDemandTheory/SmoothExpenditure.lean": 4,
-    "ClassicDemandTheory/SmoothHicksian.lean": 8
+    "ClassicDemandTheory/SmoothHicksian.lean": 8,
+    "ClassicDemandTheory/LiteralLogDemand.lean": 17,
+    "ClassicDemandTheory/ThreeGoodLogIncome.lean": 15
   },
-  "audited_declarations": 1059,
+  "audited_declarations": 1103,
   "declarations": [
     {
       "name": "Kreps.ClassicDemandTheory.ConsumerDemand.Complete",
@@ -5372,6 +5374,226 @@
       "name": "Kreps.ClassicDemandTheory.problem_11_6",
       "kind": "theorem",
       "module": "ClassicDemandTheory/SmoothHicksian.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literal_log_tangent",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literal_log_tangent_strict",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLogUtility",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLogDomain",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLogDemand",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLog_support_strict",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLogDemand_singleton",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.literalLogDemand_eq_walrasian",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLogUtility",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLogBundle",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_contDiffOn",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_strictConcave",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_demand_low",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_demand_high",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_second_abs",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_not_differentiable",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingPriceBundle",
+      "kind": "def",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_price_high",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_price_low",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_price_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingPrice_first_abs",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.switchingLog_price_not_differentiable",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/LiteralLogDemand.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Utility",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Domain",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Demand",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Bundle",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Multiplier",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Indirect",
+      "kind": "def",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Utility_eq",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Domain_eq",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111Demand_eq",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_low",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_high",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem_11_1_demand",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_zero_income",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_indirect_formula",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_indirect_max",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_low_derivative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_high_derivative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_indirect_threshold",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem_11_1_envelope",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_utility_derivative",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
+    },
+    {
+      "name": "Kreps.ClassicDemandTheory.problem111_multiplier_conditions",
+      "kind": "theorem",
+      "module": "ClassicDemandTheory/ThreeGoodLogIncome.lean"
     }
   ],
   "full_build": "passed",
@@ -10444,6 +10666,226 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literal_log_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literal_log_tangent_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLogUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLogDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLogDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLog_support_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLogDemand_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.literalLogDemand_eq_walrasian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLogUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLogBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_demand_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_demand_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_second_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_not_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingPriceBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_price_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_price_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_price_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingPrice_first_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.switchingLog_price_not_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Utility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Domain_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111Demand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem_11_1_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_zero_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_indirect_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_indirect_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_low_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_high_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_indirect_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem_11_1_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_utility_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.ClassicDemandTheory.problem111_multiplier_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -10520,16 +10962,18 @@
     "ClassicDemandTheory/SmoothDemand.lean": "7e9ad2d0424cde65f672409e181678bfb4625d4b1eb1c8662930c5d1297413c6",
     "ClassicDemandTheory/SmoothExpenditure.lean": "06a0cf31e03af4adbc73f825c86d22aff0e8170315e5c19c3c63e924688c5f8e",
     "ClassicDemandTheory/SmoothHicksian.lean": "b44e894eec3675e94023d1e8ee002bb691ad4105e6c55168e0548eabc2ec1149",
-    "ClassicDemandTheory.lean": "6eacc181873c0b614f0c46d517d9640b1347175b66c155c0f8c8e84bd1983ae9",
+    "ClassicDemandTheory/LiteralLogDemand.lean": "37865c347c369db5b93f185ac49ba10b21a19285d2c6e40f68bce751c24e2f32",
+    "ClassicDemandTheory/ThreeGoodLogIncome.lean": "102a80c260bb3250f2f7e62267ffa3a8f96bc4af79e3bc1f94e3fc646f6821fe",
+    "ClassicDemandTheory.lean": "dc969e11a545966a8b4d2b03550f1fa5a9320994a35e4a6fdc35f6f48b52e42d",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "c6336a6b4c43863c73ad929b58d7f67b38f1b129d88b9b9785fb4e49c363ba12",
     "lake-manifest.json": "d3d3a5bf15d00af7bbb635dc7d75d92c771dc0492d5ba7a477f20af4e0455e4f",
-    "proof-manifest.json": "413561262054f7f69a2aca4ae0d0346ca611ebf6298a65c3840ea84efefc85ff",
+    "proof-manifest.json": "9382db9ad77d8aa99620c27d6b1a976dac87b0ced3f64a2b98b5f6408331681c",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "6fcd991bc3945292000d29a0ddb4b7dcdbee400b0bb7224e2fffa6aa372be3ce",
+  "fresh_audit_sha256": "b6bb6fb307f4abf84a648614f59352da0fd601e7a8de7c4f260e887212e33581",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.10, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability and exercises. Copied prerequisites are included in audit totals, not new chapter coverage. Proposition 11.10 is proved from primitive C\u00b2 utility on the orthant, local unique actual demand, fixed active goods and the exact bordered Hessian; continuity, multipliers and the implicit-branch identification are derived. Problem 11.3 applies the implicit-function theorem to indirect utility and identifies the local branch with actual joint expenditure by duality. Problem 11.6 supplies necessary EMP conditions with constraint qualification, global concave sufficiency and a primitive interior C1 Hicksian demand theorem.",
+  "scope": "Partial Chapter 11 checkpoint: full numbered results 11.1\u201311.10, 11.12\u201311.13; local Roy and Slutsky identities; candidate recovery, exact Jackson condition and Problems 11.4\u201311.5; demand-system revealed preference, WARP Slutsky inequality, satiation counterexample; Problem 11.7 and Proposition A7.1. The source map retains outstanding examples, integrability and exercises. Copied prerequisites are included in audit totals, not new chapter coverage. Proposition 11.10 is proved from primitive C\u00b2 utility on the orthant, local unique actual demand, fixed active goods and the exact bordered Hessian; continuity, multipliers and the implicit-branch identification are derived. Problem 11.3 applies the implicit-function theorem to indirect utility and identifies the local branch with actual joint expenditure by duality. Problem 11.6 supplies necessary EMP conditions with constraint qualification, global concave sufficiency and a primitive interior C1 Hicksian demand theorem. The literal p275 shifted-log utility is smooth and strictly concave; exact singleton demands and failure of differentiability at both printed income/price switches are proved. Problem 11.1 proves exact demand, budget multipliers, attained indirect utility and its derivative at every positive income including the corner/interior threshold120.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 11, pp. 258\u2013288; Appendix 7, p. 534."
 }

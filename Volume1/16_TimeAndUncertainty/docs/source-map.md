@@ -35,9 +35,9 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Source | Status |
 | --- | --- |
 | Figure 16.1 and node count 33, p. 388 | COMPLETE: `figure16Information` specifies all five literal partitions, `figure16Tree` gives their predecessor tree, and `figure16Successors` computes every immediate successor set. `figure16_cell_counts`, `figure16_node_count` and `figure16_omega4_history` prove all printed numerical and history statements. |
-| Contingency-stamped storage/production, pp. 389–391 | OPEN: explicit storage/spoilage technologies, timing and no-breach model. |
+| Contingency-stamped storage/production, pp. 389–391 | COMPLETE for the stated constructions: `delayedActivity` gives arbitrary delays and state-dependent outputs with exact timing; `wheatStorage` gives the literal three-period storage, costs and `(1 − spoilage) x` formula. `activityTechnology` supplies a scalable production set. `FulfilledPlan` states the no-breach assumption explicitly; realized-path fulfillment checks every contingent promise and respects common information. No enforcement mechanism is claimed to follow from feasibility. |
 | Futures rescalings, financial claims and market counts, pp. 398–400 | Wheat-futures budgets, prices and allocations are invariant under independent positive future spot rescaling (`futures_budget_rescale`, `futures_prices_rescale`, `futures_equilibrium_rescale`). The monetary claims model and both equilibrium conversions are complete in `CashClaims`. The literal market counts are proved in `MarketCounts`; `cashClaims_budget_rescale`, `cashClaims_prices_rescale` and `cashClaims_equilibrium_rescale` prove explicit independent positive currency rescaling, including current currency and all future claims/holdings. |
-| Nonseparable/preferences example, pp. 400–402 | OPEN: literal hypothetical-consumption preference example and dynamic-plan comparison. |
+| Nonseparable/preferences example, pp. 400–402 | COMPLETE: `hypotheticalUtility` is the exact six-coordinate function, proved continuous, strictly increasing and concave. Both printed marginal derivatives and the hypothetical-corn comparative effect are proved. `hypotheticalCornOptimal_exists`, `hypotheticalCornOptimal_spot` and `hypotheticalCornOptimal_decreasing` derive actual conditional demand and its weak comparative statics. The exact preference reversal rules out even ordinal additive state-path representation. Expected-utility terminal ranking and independence from unrealized plans are separately proved. |
 | Securities examples, p. 404 | COMPLETE: `fullClaims` and `rollingClaims` give the exact Arrow–Debreu and predecessor-to-node unit-claim families. `datedDebt` covers issue-only and intervening-date trading; `subtreeDebt` covers issue in one contingency and subsequent subtree trading. All Assumption 16.5 restrictions are proved. |
 | Supporting economy in proof 16.8(b), p. 407 | COMPLETE: one consumer, one good, endowment/spot price one, utility weighted by strictly positive state prices, zero trade. |
 | Full, state-based and rolling claims, pp. 413–414 | COMPLETE: `fullClaims_complete`, `problem_16_6_state` and `problem_16_6_rolling` prove completeness at every viable quote vector on arbitrary finite event trees. Each family has explicit viability witnesses. `terminalStateEquiv` identifies state-based securities with the original states of nature, and the exact information-cell trading and terminal-dividend formulas are proved. |
@@ -170,3 +170,26 @@ date and issue can be date zero. Their definitions preserve the issue-only versu
 retradable distinction, and the subtree variant excludes branches outside its
 issuing contingency. The preceding opportunity to trade every nonzero dividend is
 derived from the primitive information partitions.
+
+## Literal hypothetical preferences and production examples
+
+The utility and derivative formulas were checked visually on p. 401. The corn
+derivative is stated where the weighted corn aggregate is positive; continuity
+and concavity include the zero boundary. Demand exists by compactness, and its
+one-dimensional maximization is proved to supply a feasible optimal corn/wheat
+bundle at positive spot prices. Increasing hypothetical corn weakly reduces every
+optimal realized corn choice. At zero wealth both choices equal zero, so strict
+comparative demand cannot be required at all boundaries.
+
+The comparison with expected utility is explicit: a terminal consumption change
+affects only the realized state path. The square-root example has an exact
+conditional ranking reversal and cannot have any additive state-path representation
+of its preferences, even with arbitrary different path utilities in the two states.
+
+The production/storage construction was checked visually on p. 389. Outputs occur
+only in the initiating node’s future branches at the prescribed delay; yields can
+vary by contingency. The literal storage specialization delivers `(1 − spoilage) x`
+three periods later and takes its storage-cost input at issue. The scalable/free-
+disposal technology is a concrete implementation, not a restriction imposed on
+every firm in Proposition 16.2. No-breach is stated as the maintained fulfillment
+assumption on p. 391, rather than inferred from the model’s accounting identities.

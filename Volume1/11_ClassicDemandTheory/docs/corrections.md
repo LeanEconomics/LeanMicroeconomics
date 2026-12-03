@@ -109,3 +109,11 @@ numbered theorem. Problem 11.5 additionally proves local nonsatiation and exact 
 `[0,∞)` for recovered utility, and proves both inverse identities. Restricting the
 primitive side to monotone quasiconcave utilities is necessary for identification;
 the full primitive class only identifies its comprehensive convex contours.
+
+## Ordinary logarithms in Problem 11.1
+
+The literal utility requires positive first and second consumptions, while the
+third quantity may be zero. `problem111Demand` restricts the economic menu
+accordingly, as in Chapter 3's logarithmic examples. It is empty at zero income;
+Lean's total-function value for `Real.log 0` is never used as economic utility.
+All positive incomes, both sides of 120, and the threshold itself are covered.

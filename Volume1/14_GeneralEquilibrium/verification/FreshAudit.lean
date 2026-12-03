@@ -7333,6 +7333,777 @@ theorem problem_14_4 (owner : Fin 2 → Fin 2) (p : Fin 3 → ℝ)
 
 end Kreps.GeneralEquilibrium
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal cube-root and square-root technologies
+
+Kreps I, Problem 14.5, p. 356. Visual inspection is essential: the first exponent
+is `1/3`, whereas the second is `1/2`. The technologies below preserve those
+distinct powers. Root identities and explicit productive-input improvements are
+proved from their nonnegative domains.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The two nonlinear technologies in Problem 14.5, with negative input netputs. -/
+noncomputable def nonlinearExampleTechnology (f : Fin 2) : Set (Fin 3 → ℝ) :=
+  if f = 0 then {z | z 1 = 0 ∧ z 2 ≤ 0 ∧ z 0 ≤ 3 * (-z 2) ^ (1 / 3 : ℝ)}
+  else {z | z 0 = 0 ∧ z 2 ≤ 0 ∧ z 1 ≤ 2 * Real.sqrt (-z 2)}
+
+/-- The square-root notation in the second technology is exactly the printed real exponent. -/
+theorem nonlinear_second_power (s : ℝ) : Real.sqrt s = s ^ (1 / 2 : ℝ) := Real.sqrt_eq_rpow s
+
+/-- The nonnegative cube root has the original input as its third power. -/
+theorem nonnegative_cube_root_cubed {s : ℝ} (hs : 0 ≤ s) : (s ^ (1 / 3 : ℝ)) ^ 3 = s := by
+  simpa only [one_div, Nat.cast_ofNat] using Real.rpow_inv_natCast_pow (n := 3) hs (by norm_num)
+
+/-- Cubing a nonnegative quantity and taking the literal cube root recovers it. -/
+theorem nonnegative_cube_root_cube {s : ℝ} (hs : 0 ≤ s) : (s ^ 3) ^ (1 / 3 : ℝ) = s := by
+  simpa only [one_div, Nat.cast_ofNat] using Real.pow_rpow_inv_natCast (n := 3) hs (by norm_num)
+
+/-- Both nonlinear firms can do nothing. -/
+theorem nonlinearExample_zero (f : Fin 2) : 0 ∈ nonlinearExampleTechnology f := by
+  fin_cases f <;> norm_num [nonlinearExampleTechnology]
+
+/-- Both literal production sets are closed. -/
+theorem nonlinearExample_closed (f : Fin 2) : IsClosed (nonlinearExampleTechnology f) := by
+  fin_cases f
+  · exact (isClosed_eq (continuous_apply 1) continuous_const).inter
+      ((isClosed_le (continuous_apply 2) continuous_const).inter
+        (isClosed_le (continuous_apply 0) (continuous_const.mul
+          ((Real.continuous_rpow_const (by norm_num : (0 : ℝ) ≤ 1 / 3)).comp
+            (continuous_apply 2).neg))))
+  · exact (isClosed_eq (continuous_apply 0) continuous_const).inter
+      ((isClosed_le (continuous_apply 2) continuous_const).inter
+        (isClosed_le (continuous_apply 1) (by fun_prop)))
+
+/-- Every first-firm plan is improved in output by increasing its nonnegative cube-root input. -/
+theorem nonlinearExample_productive_first :
+    ProductiveInputFor (nonlinearExampleTechnology 0) 0 := by
+  intro y hy
+  change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ 3 * (-y 2) ^ (1 / 3 : ℝ) at hy
+  let r := (-y 2) ^ (1 / 3 : ℝ)
+  have hr : 0 ≤ r := Real.rpow_nonneg (neg_nonneg.mpr hy.2.1) _
+  have hr3 : r ^ 3 = -y 2 := nonnegative_cube_root_cubed (neg_nonneg.mpr hy.2.1)
+  refine ⟨![3 * (r + 1), 0, -(r + 1) ^ 3], ?_, ?_, ?_, ?_⟩
+  · change 0 = 0 ∧ -(r + 1) ^ 3 ≤ 0 ∧
+      3 * (r + 1) ≤ 3 * (-(-(r + 1) ^ 3)) ^ (1 / 3 : ℝ)
+    rw [neg_neg, nonnegative_cube_root_cube (by linarith : 0 ≤ r + 1)]
+    exact ⟨rfl, neg_nonpos.mpr (pow_nonneg (by linarith) 3), le_rfl⟩
+  · change 0 < 3 * (r + 1) - y 0
+    have hh : y 0 ≤ 3 * r := hy.2.2
+    linarith
+  · change -(r + 1) ^ 3 - y 2 < 0
+    nlinarith [sq_nonneg r]
+  · intro l hl0 hl2
+    fin_cases l <;> simp_all
+
+/-- Every second-firm plan is improved in output by increasing its square-root input. -/
+theorem nonlinearExample_productive_second :
+    ProductiveInputFor (nonlinearExampleTechnology 1) 1 := by
+  intro y hy
+  change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ 2 * Real.sqrt (-y 2) at hy
+  let r := Real.sqrt (-y 2)
+  have hr : 0 ≤ r := Real.sqrt_nonneg _
+  have hr2 : r ^ 2 = -y 2 := Real.sq_sqrt (neg_nonneg.mpr hy.2.1)
+  refine ⟨![0, 2 * (r + 1), -(r + 1) ^ 2], ?_, ?_, ?_, ?_⟩
+  · change 0 = 0 ∧ -(r + 1) ^ 2 ≤ 0 ∧
+      2 * (r + 1) ≤ 2 * Real.sqrt (-(-(r + 1) ^ 2))
+    rw [neg_neg, Real.sqrt_sq (by linarith : 0 ≤ r + 1)]
+    exact ⟨rfl, neg_nonpos.mpr (sq_nonneg _), le_rfl⟩
+  · change 0 < 2 * (r + 1) - y 1
+    have hh : y 1 ≤ 2 * r := hy.2.2
+    linarith
+  · change -(r + 1) ^ 2 - y 2 < 0
+    nlinarith
+  · intro l hl1 hl2
+    fin_cases l <;> simp_all
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Global profit bounds for the root technologies
+
+Kreps I, Problem 14.5, p. 356. Writing input as a cube or a square reduces profit
+maximization to exact polynomial factorizations. The resulting global bounds and
+equality characterizations replace any unproved first-order sufficiency assertion.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The first firm's profit gap factors into a negative squared deviation. -/
+theorem cubic_profit_gap (c r u : ℝ) :
+    (3 * (c * r ^ 2) * u - c * u ^ 3) - 2 * c * r ^ 3 =
+      -(c * (u + 2 * r)) * (u - r) ^ 2 := by ring
+
+/-- The cube-root technology's candidate globally maximizes profit over every nonnegative input. -/
+theorem cubic_profit_bound {c r u : ℝ} (hc : 0 < c) (hr : 0 < r) (hu : 0 ≤ u) :
+    3 * (c * r ^ 2) * u - c * u ^ 3 ≤ 2 * c * r ^ 3 := by
+  have hm : 0 < c * (u + 2 * r) := mul_pos hc (by linarith)
+  have hh := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hm.le) (sq_nonneg (u - r))
+  rw [← cubic_profit_gap] at hh
+  exact sub_nonpos.mp hh
+
+/-- Equality in the cubic profit bound holds only at the candidate input root. -/
+theorem cubic_profit_eq_iff {c r u : ℝ} (hc : 0 < c) (hr : 0 < r) (hu : 0 ≤ u) :
+    3 * (c * r ^ 2) * u - c * u ^ 3 = 2 * c * r ^ 3 ↔ u = r := by
+  constructor
+  · intro he
+    have hg := cubic_profit_gap c r u
+    rw [he, sub_self] at hg
+    have hm : -(c * (u + 2 * r)) ≠ 0 := neg_ne_zero.mpr
+      (mul_pos hc (show 0 < u + 2 * r by linarith)).ne'
+    have hs := (mul_eq_zero.mp hg.symm).resolve_left hm
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
+  · rintro rfl
+    ring
+
+/-- The second firm's profit gap is a negative square. -/
+theorem quadratic_profit_gap (c r u : ℝ) :
+    (2 * (c * r) * u - c * u ^ 2) - c * r ^ 2 = -c * (u - r) ^ 2 := by ring
+
+/-- The square-root technology's candidate globally maximizes profit. -/
+theorem quadratic_profit_bound {c r u : ℝ} (hc : 0 < c) :
+    2 * (c * r) * u - c * u ^ 2 ≤ c * r ^ 2 := by
+  have hh := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hc.le) (sq_nonneg (u - r))
+  rw [← quadratic_profit_gap] at hh
+  exact sub_nonpos.mp hh
+
+/-- Equality in the quadratic profit bound holds only at the candidate input root. -/
+theorem quadratic_profit_eq_iff {c r u : ℝ} (hc : 0 < c) :
+    2 * (c * r) * u - c * u ^ 2 = c * r ^ 2 ↔ u = r := by
+  constructor
+  · intro he
+    have hg := quadratic_profit_gap c r u
+    rw [he, sub_self] at hg
+    have hs := (mul_eq_zero.mp hg.symm).resolve_left (neg_ne_zero.mpr hc.ne')
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
+  · rintro rfl
+    ring
+
+/-- The first firm's frontier plan parameterized by the cube root of input. -/
+def cubeRootPlan (r : ℝ) : Fin 3 → ℝ := ![3 * r, 0, -r ^ 3]
+
+/-- The second firm's frontier plan parameterized by the square root of input. -/
+def squareRootPlan (s : ℝ) : Fin 3 → ℝ := ![0, 2 * s, -s ^ 2]
+
+/-- Every nonnegative cube-root parameter gives a feasible first-firm frontier plan. -/
+theorem cubeRootPlan_mem {r : ℝ} (hr : 0 ≤ r) : cubeRootPlan r ∈ nonlinearExampleTechnology 0 := by
+  change 0 = 0 ∧ -r ^ 3 ≤ 0 ∧ 3 * r ≤ 3 * (-(-r ^ 3)) ^ (1 / 3 : ℝ)
+  rw [neg_neg, nonnegative_cube_root_cube hr]
+  exact ⟨rfl, neg_nonpos.mpr (pow_nonneg hr 3), le_rfl⟩
+
+/-- Every nonnegative square-root parameter gives a feasible second-firm frontier plan. -/
+theorem squareRootPlan_mem {s : ℝ} (hs : 0 ≤ s) :
+    squareRootPlan s ∈ nonlinearExampleTechnology 1 := by
+  change 0 = 0 ∧ -s ^ 2 ≤ 0 ∧ 2 * s ≤ 2 * Real.sqrt (-(-s ^ 2))
+  rw [neg_neg, Real.sqrt_sq hs]
+  exact ⟨rfl, neg_nonpos.mpr (sq_nonneg s), le_rfl⟩
+
+/-- The cube-root candidate earns twice the value of its input at its supporting relative price. -/
+theorem cubeRootPlan_profit {p : Fin 3 → ℝ} {r : ℝ} (hp : p 0 = p 2 * r ^ 2) :
+    p ⬝ᵥ cubeRootPlan r = 2 * p 2 * r ^ 3 := by
+  simp [cubeRootPlan, dotProduct, Fin.sum_univ_succ, hp]
+  ring
+
+/-- The square-root candidate earns the value of its input at its supporting relative price. -/
+theorem squareRootPlan_profit {p : Fin 3 → ℝ} {s : ℝ} (hp : p 1 = p 2 * s) :
+    p ⬝ᵥ squareRootPlan s = p 2 * s ^ 2 := by
+  simp [squareRootPlan, dotProduct, Fin.sum_univ_succ, hp]
+  ring
+
+/-- The cube-root candidate maximizes profit on the exact literal technology. -/
+theorem cubeRootPlan_optimal {p : Fin 3 → ℝ} {r : ℝ}
+    (hp2 : 0 < p 2) (hr : 0 < r) (hp : p 0 = p 2 * r ^ 2)
+    {y : Fin 3 → ℝ} (hy : y ∈ nonlinearExampleTechnology 0) :
+    p ⬝ᵥ y ≤ p ⬝ᵥ cubeRootPlan r := by
+  change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ 3 * (-y 2) ^ (1 / 3 : ℝ) at hy
+  let u := (-y 2) ^ (1 / 3 : ℝ)
+  have hu : 0 ≤ u := Real.rpow_nonneg (neg_nonneg.mpr hy.2.1) _
+  have hu3 : u ^ 3 = -y 2 := nonnegative_cube_root_cubed (neg_nonneg.mpr hy.2.1)
+  have hb := cubic_profit_bound hp2 hr hu
+  have hp0 : 0 < p 0 := by rw [hp]; positivity
+  have houtput := mul_le_mul_of_nonneg_left hy.2.2 hp0.le
+  rw [cubeRootPlan_profit hp]
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hy.1, mul_zero, zero_add]
+  change p 0 * y 0 + p 2 * y 2 ≤ 2 * p 2 * r ^ 3
+  change p 0 * y 0 ≤ p 0 * (3 * u) at houtput
+  rw [hp] at houtput ⊢
+  nlinarith [congrArg (fun v : ℝ => p 2 * v) hu3]
+
+/-- The square-root candidate maximizes profit on the exact literal technology. -/
+theorem squareRootPlan_optimal {p : Fin 3 → ℝ} {s : ℝ}
+    (hp2 : 0 < p 2) (hs : 0 < s) (hp : p 1 = p 2 * s)
+    {y : Fin 3 → ℝ} (hy : y ∈ nonlinearExampleTechnology 1) :
+    p ⬝ᵥ y ≤ p ⬝ᵥ squareRootPlan s := by
+  change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ 2 * Real.sqrt (-y 2) at hy
+  let u := Real.sqrt (-y 2)
+  have hu2 : u ^ 2 = -y 2 := Real.sq_sqrt (neg_nonneg.mpr hy.2.1)
+  have hb := quadratic_profit_bound (r := s) (u := u) hp2
+  have hp1 : 0 < p 1 := by rw [hp]; positivity
+  have houtput := mul_le_mul_of_nonneg_left hy.2.2 hp1.le
+  rw [squareRootPlan_profit hp]
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hy.1, mul_zero, zero_add]
+  change p 1 * y 1 + p 2 * y 2 ≤ p 2 * s ^ 2
+  change p 1 * y 1 ≤ p 1 * (2 * u) at houtput
+  rw [hp] at houtput ⊢
+  nlinarith [congrArg (fun v : ℝ => p 2 * v) hu2]
+
+/-- Equality with the first firm's maximal profit determines its entire production plan. -/
+theorem cubeRootPlan_unique {p : Fin 3 → ℝ} {r : ℝ}
+    (hp2 : 0 < p 2) (hr : 0 < r) (hp : p 0 = p 2 * r ^ 2)
+    {y : Fin 3 → ℝ} (hy : y ∈ nonlinearExampleTechnology 0)
+    (ho : p ⬝ᵥ cubeRootPlan r ≤ p ⬝ᵥ y) : y = cubeRootPlan r := by
+  have he := le_antisymm (cubeRootPlan_optimal hp2 hr hp hy) ho
+  change y 1 = 0 ∧ y 2 ≤ 0 ∧ y 0 ≤ 3 * (-y 2) ^ (1 / 3 : ℝ) at hy
+  let u := (-y 2) ^ (1 / 3 : ℝ)
+  have hu : 0 ≤ u := Real.rpow_nonneg (neg_nonneg.mpr hy.2.1) _
+  have hu3 : u ^ 3 = -y 2 := nonnegative_cube_root_cubed (neg_nonneg.mpr hy.2.1)
+  have hp0 : 0 < p 0 := by rw [hp]; positivity
+  have houtput := mul_le_mul_of_nonneg_left hy.2.2 hp0.le
+  change p 0 * y 0 ≤ p 0 * (3 * u) at houtput
+  rw [cubeRootPlan_profit hp] at he
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hy.1, mul_zero, zero_add] at he
+  change p 0 * y 0 + p 2 * y 2 = 2 * p 2 * r ^ 3 at he
+  have heq : 3 * (p 2 * r ^ 2) * u - p 2 * u ^ 3 = 2 * p 2 * r ^ 3 := by
+    apply le_antisymm (cubic_profit_bound hp2 hr hu)
+    rw [hp] at houtput he
+    nlinarith [congrArg (fun v : ℝ => p 2 * v) hu3]
+  have hur := (cubic_profit_eq_iff hp2 hr hu).mp heq
+  have h2 : y 2 = -r ^ 3 := by rw [hur] at hu3; linarith
+  have h0 : y 0 = 3 * r := by
+    rw [h2, hp] at he
+    have hh : p 0 * y 0 = p 0 * (3 * r) := by rw [hp]; nlinarith [he]
+    exact mul_left_cancel₀ hp0.ne' hh
+  funext i
+  fin_cases i
+  · exact h0
+  · exact hy.1
+  · exact h2
+
+/-- Equality with the second firm's maximal profit determines its entire production plan. -/
+theorem squareRootPlan_unique {p : Fin 3 → ℝ} {s : ℝ}
+    (hp2 : 0 < p 2) (hs : 0 < s) (hp : p 1 = p 2 * s)
+    {y : Fin 3 → ℝ} (hy : y ∈ nonlinearExampleTechnology 1)
+    (ho : p ⬝ᵥ squareRootPlan s ≤ p ⬝ᵥ y) : y = squareRootPlan s := by
+  have he := le_antisymm (squareRootPlan_optimal hp2 hs hp hy) ho
+  change y 0 = 0 ∧ y 2 ≤ 0 ∧ y 1 ≤ 2 * Real.sqrt (-y 2) at hy
+  let u := Real.sqrt (-y 2)
+  have hu2 : u ^ 2 = -y 2 := Real.sq_sqrt (neg_nonneg.mpr hy.2.1)
+  have hp1 : 0 < p 1 := by rw [hp]; positivity
+  have houtput := mul_le_mul_of_nonneg_left hy.2.2 hp1.le
+  change p 1 * y 1 ≤ p 1 * (2 * u) at houtput
+  rw [squareRootPlan_profit hp] at he
+  simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one,
+    Fin.succ_one_eq_two, Fin.isValue, add_zero, hy.1, mul_zero, zero_add] at he
+  change p 1 * y 1 + p 2 * y 2 = p 2 * s ^ 2 at he
+  have heq : 2 * (p 2 * s) * u - p 2 * u ^ 2 = p 2 * s ^ 2 := by
+    apply le_antisymm (quadratic_profit_bound hp2)
+    rw [hp] at houtput he
+    nlinarith [congrArg (fun v : ℝ => p 2 * v) hu2]
+  have hus := (quadratic_profit_eq_iff hp2).mp heq
+  have h2 : y 2 = -s ^ 2 := by rw [hus] at hu2; linarith
+  have h1 : y 1 = 2 * s := by
+    rw [h2, hp] at he
+    have hh : p 1 * y 1 = p 1 * (2 * s) := by rw [hp]; nlinarith [he]
+    exact mul_left_cancel₀ hp1.ne' hh
+  funext i
+  fin_cases i
+  · exact hy.1
+  · exact h1
+  · exact h2
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Equilibrium identities for the nonlinear production exercise
+
+Kreps I, Problem 14.5, p. 356. All households start with five input units and no
+outputs. Firm ownership may be reversed. Prices, profit-maximizing plans, wealth,
+consumer demands and exact resource exhaustion are derived from equilibrium.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Original ownership assigns firm one to Alice; reversal exchanges the two firms. -/
+def nonlinearExampleOwner (reverse : Bool) (f : Fin 2) : Fin 2 :=
+  if reverse then 1 - f else f
+
+/-- The literal nonlinear economy with either of the requested ownership assignments. -/
+noncomputable def nonlinearExampleEconomy (reverse : Bool) : Economy (Fin 2) (Fin 2) 3 :=
+  twoFirmEconomy nonlinearExampleTechnology nonlinearExample_zero (linearExampleEndowment 0)
+    (linearExampleEndowment_nonnegative (by norm_num)) (nonlinearExampleOwner reverse)
+
+/-- Equilibrium implies strict positivity of all three prices, including the input price. -/
+theorem nonlinearExample_prices {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) : ∀ i, 0 < p i :=
+  twoFirm_prices_positive hw nonlinearExample_productive_first nonlinearExample_productive_second
+    (by norm_num [linearExampleEndowment])
+
+/-- Both consumers have strictly positive wealth because their input endowments have value. -/
+theorem nonlinearExample_wealth_positive {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) (h : Fin 2) :
+    0 < wealth (nonlinearExampleEconomy reverse) p z h :=
+  twoFirm_wealth_positive hw (nonlinearExample_prices hw 2)
+    (by norm_num [linearExampleEndowment])
+
+/-- The two profit-maximizing plans are uniquely determined by the relative output prices. -/
+theorem nonlinearExample_production {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) :
+    ∃ r s : ℝ, 0 < r ∧ 0 < s ∧ p 0 = p 2 * r ^ 2 ∧ p 1 = p 2 * s ∧
+      z 0 = cubeRootPlan r ∧ z 1 = squareRootPlan s := by
+  have hp := nonlinearExample_prices hw
+  let r := Real.sqrt (p 0 / p 2)
+  let s := p 1 / p 2
+  have hr : 0 < r := Real.sqrt_pos.mpr (div_pos (hp 0) (hp 2))
+  have hs : 0 < s := div_pos (hp 1) (hp 2)
+  have hp0 : p 0 = p 2 * r ^ 2 := by
+    rw [show r ^ 2 = p 0 / p 2 from Real.sq_sqrt (div_pos (hp 0) (hp 2)).le]
+    field_simp [(hp 2).ne']
+  have hp1 : p 1 = p 2 * s := by dsimp [s]; field_simp [(hp 2).ne']
+  refine ⟨r, s, hr, hs, hp0, hp1, ?_, ?_⟩
+  · exact cubeRootPlan_unique (hp 2) hr hp0 (hw.production_mem 0)
+      (hw.firm_optimal 0 _ (cubeRootPlan_mem hr.le))
+  · exact squareRootPlan_unique (hp 2) hs hp1 (hw.production_mem 1)
+      (hw.firm_optimal 1 _ (squareRootPlan_mem hs.le))
+
+/-- The two households' wealth formulas include exactly their respective firm profits. -/
+theorem nonlinearExample_wealth (reverse : Bool) (p : Fin 3 → ℝ)
+    (z : Fin 2 → Fin 3 → ℝ) :
+    wealth (nonlinearExampleEconomy reverse) p z 0 =
+      5 * p 2 + (if reverse then p ⬝ᵥ z 1 else p ⬝ᵥ z 0) ∧
+    wealth (nonlinearExampleEconomy reverse) p z 1 =
+      5 * p 2 + (if reverse then p ⬝ᵥ z 0 else p ⬝ᵥ z 1) := by
+  cases reverse <;>
+    norm_num [wealth, nonlinearExampleEconomy, twoFirmEconomy, nonlinearExampleOwner,
+      linearExampleEndowment, dotProduct, Fin.sum_univ_succ] <;> ring_nf
+
+/-- Global utility maximization fixes expenditure shares and zero consumption of the input. -/
+theorem nonlinearExample_consumer_demand {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) (h : Fin 2) :
+    x h = twoOutputDemand (productionUtilityWeight h) p
+      (wealth (nonlinearExampleEconomy reverse) p z h) :=
+  twoFirm_equilibrium_demand hw (nonlinearExample_prices hw)
+    (by norm_num [linearExampleEndowment])
+
+/-- Every market clears exactly, because the derived demands exhaust wealth at positive prices. -/
+theorem nonlinearExample_exact_clearing {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) (i : Fin 3) :
+    x 0 i + x 1 i = 2 * linearExampleEndowment 0 0 i + z 0 i + z 1 i := by
+  have hh := exact_clearing_of_exhaustion hw (nonlinearExample_prices hw) (fun h => by
+    rw [nonlinearExample_consumer_demand hw, twoOutputDemand_budget (nonlinearExample_prices hw)]) i
+  simpa [nonlinearExampleEconomy, twoFirmEconomy, Fin.sum_univ_two, linearExampleEndowment,
+    two_mul, add_assoc] using hh
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Unique quantities in the nonlinear production economy
+
+Kreps I, Problem 14.5, p. 356. Exact market clearing and the derived expenditure
+shares determine the input split: `95/27,175/27` under original ownership, and
+`85/24,155/24` after reversal. No price normalization is assumed in this derivation.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Input used by the first firm, with the original or reversed ownership. -/
+noncomputable def nonlinearFirstInput (reverse : Bool) : ℝ :=
+  if reverse then 85 / 24 else 95 / 27
+
+/-- Input used by the second firm, with the original or reversed ownership. -/
+noncomputable def nonlinearSecondInput (reverse : Bool) : ℝ :=
+  if reverse then 155 / 24 else 175 / 27
+
+/-- Both derived inputs are positive and exactly exhaust the ten available units. -/
+theorem nonlinear_inputs (reverse : Bool) :
+    0 < nonlinearFirstInput reverse ∧ 0 < nonlinearSecondInput reverse ∧
+      nonlinearFirstInput reverse + nonlinearSecondInput reverse = 10 := by
+  cases reverse <;> norm_num [nonlinearFirstInput, nonlinearSecondInput]
+
+/-- The first firm's cube-root input parameter. -/
+noncomputable def nonlinearFirstRoot (reverse : Bool) : ℝ :=
+  nonlinearFirstInput reverse ^ (1 / 3 : ℝ)
+
+/-- The second firm's square-root input parameter. -/
+noncomputable def nonlinearSecondRoot (reverse : Bool) : ℝ :=
+  Real.sqrt (nonlinearSecondInput reverse)
+
+/-- The root parameters are positive and have precisely the stated powers. -/
+theorem nonlinear_roots (reverse : Bool) :
+    0 < nonlinearFirstRoot reverse ∧ 0 < nonlinearSecondRoot reverse ∧
+      nonlinearFirstRoot reverse ^ 3 = nonlinearFirstInput reverse ∧
+      nonlinearSecondRoot reverse ^ 2 = nonlinearSecondInput reverse := by
+  have hi := nonlinear_inputs reverse
+  exact ⟨Real.rpow_pos_of_pos hi.1 _, Real.sqrt_pos.mpr hi.2.1,
+    nonnegative_cube_root_cubed hi.1.le, Real.sq_sqrt hi.2.1.le⟩
+
+/-- Resource exhaustion determines the sum of input powers for any equilibrium. -/
+theorem nonlinearExample_input_sum {reverse : Bool} {p x z} {r s : ℝ}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z)
+    (hz0 : z 0 = cubeRootPlan r) (hz1 : z 1 = squareRootPlan s) :
+    r ^ 3 + s ^ 2 = 10 := by
+  have hx0 : x 0 2 = 0 := by
+    rw [nonlinearExample_consumer_demand hw]
+    rfl
+  have hx1 : x 1 2 = 0 := by
+    rw [nonlinearExample_consumer_demand hw]
+    rfl
+  have hh := nonlinearExample_exact_clearing hw 2
+  rw [hx0, hx1, hz0, hz1] at hh
+  norm_num [linearExampleEndowment, cubeRootPlan, squareRootPlan] at hh
+  linarith
+
+/-- Alice and Bob spend their literal utility shares on the first output. -/
+theorem nonlinearExample_first_expenditures {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) :
+    p 0 * x 0 0 = (2 / 5) * wealth (nonlinearExampleEconomy reverse) p z 0 ∧
+    p 0 * x 1 0 = (1 / 2) * wealth (nonlinearExampleEconomy reverse) p z 1 := by
+  have hp := nonlinearExample_prices hw
+  constructor
+  · rw [nonlinearExample_consumer_demand hw]
+    norm_num [twoOutputDemand, productionUtilityWeight]
+    field_simp [(hp 0).ne']
+  · rw [nonlinearExample_consumer_demand hw]
+    norm_num [twoOutputDemand, productionUtilityWeight]
+    field_simp [(hp 0).ne']
+
+/-- The equilibrium input split follows from aggregate supply and actual profit ownership. -/
+theorem nonlinearExample_inputs_unique {reverse : Bool} {p x z} {r s : ℝ}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z)
+    (hp0 : p 0 = p 2 * r ^ 2) (hp1 : p 1 = p 2 * s)
+    (hz0 : z 0 = cubeRootPlan r) (hz1 : z 1 = squareRootPlan s) :
+    r ^ 3 = nonlinearFirstInput reverse ∧ s ^ 2 = nonlinearSecondInput reverse := by
+  have hp := nonlinearExample_prices hw
+  have hsum := nonlinearExample_input_sum hw hz0 hz1
+  have hw0 := (nonlinearExample_wealth reverse p z).1
+  have hw1 := (nonlinearExample_wealth reverse p z).2
+  rw [hz0, hz1, cubeRootPlan_profit hp0, squareRootPlan_profit hp1] at hw0 hw1
+  have hex := nonlinearExample_first_expenditures hw
+  rw [hw0, hw1] at hex
+  have hclear := nonlinearExample_exact_clearing hw 0
+  rw [hz0, hz1] at hclear
+  norm_num [linearExampleEndowment, cubeRootPlan, squareRootPlan] at hclear
+  have hvalue := congrArg (fun v : ℝ => p 0 * v) hclear
+  have hresource := congrArg (fun v : ℝ => p 2 * v) hsum
+  have ha : p 2 * r ^ 3 = p 2 * nonlinearFirstInput reverse := by
+    rw [mul_add, hex.1, hex.2, hp0] at hvalue
+    cases reverse
+    · norm_num at hvalue
+      change p 2 * r ^ 3 = p 2 * (95 / 27)
+      linear_combination -(10 / 27 : ℝ) * hvalue + (5 / 27 : ℝ) * hresource
+    · norm_num at hvalue
+      change p 2 * r ^ 3 = p 2 * (85 / 24)
+      linear_combination -(5 / 12 : ℝ) * hvalue + (1 / 6 : ℝ) * hresource
+  have ha' := mul_left_cancel₀ (hp 2).ne' ha
+  refine ⟨ha', ?_⟩
+  have hi := (nonlinear_inputs reverse).2.2
+  linarith
+
+/-- The uniquely determined positive input roots equal the explicit real roots. -/
+theorem nonlinearExample_roots_unique {reverse : Bool} {p x z} {r s : ℝ}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z)
+    (hr : 0 < r) (hs : 0 < s) (hp0 : p 0 = p 2 * r ^ 2) (hp1 : p 1 = p 2 * s)
+    (hz0 : z 0 = cubeRootPlan r) (hz1 : z 1 = squareRootPlan s) :
+    r = nonlinearFirstRoot reverse ∧ s = nonlinearSecondRoot reverse := by
+  have hi := nonlinearExample_inputs_unique hw hp0 hp1 hz0 hz1
+  constructor
+  · change r = nonlinearFirstInput reverse ^ (1 / 3 : ℝ)
+    rw [← hi.1, nonnegative_cube_root_cube hr.le]
+  · change s = Real.sqrt (nonlinearSecondInput reverse)
+    rw [← hi.2, Real.sqrt_sq hs.le]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Explicit equilibrium candidate for the nonlinear production economy
+
+Kreps I, Problem 14.5, p. 356. The first output price is the square of the first
+input's cube root; the second output price is the second input's square root.
+The input price is normalized to one here solely to display a representative.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- Representative prices for the nonlinear exercise. -/
+noncomputable def nonlinearExamplePrice (reverse : Bool) : Fin 3 → ℝ :=
+  ![nonlinearFirstRoot reverse ^ 2, nonlinearSecondRoot reverse, 1]
+
+/-- The two uniquely determined frontier production plans. -/
+noncomputable def nonlinearExampleProduction (reverse : Bool) : Fin 2 → Fin 3 → ℝ :=
+  ![cubeRootPlan (nonlinearFirstRoot reverse), squareRootPlan (nonlinearSecondRoot reverse)]
+
+/-- Explicit consumer allocations, including the requested reversal of ownership. -/
+noncomputable def nonlinearExampleAllocation (reverse : Bool) : Fin 2 → Fin 3 → ℝ :=
+  let r := nonlinearFirstRoot reverse
+  let s := nonlinearSecondRoot reverse
+  if reverse then ![![(22 / 17) * r, (33 / 31) * s, 0], ![(29 / 17) * r, (29 / 31) * s, 0]]
+  else ![![(26 / 19) * r, (39 / 35) * s, 0], ![(31 / 19) * r, (31 / 35) * s, 0]]
+
+/-- Representative prices are strictly positive. -/
+theorem nonlinearExamplePrice_positive (reverse : Bool) :
+    ∀ i, 0 < nonlinearExamplePrice reverse i := by
+  have hr := nonlinear_roots reverse
+  intro i
+  fin_cases i
+  · exact sq_pos_of_pos hr.1
+  · exact hr.2.1
+  · exact zero_lt_one
+
+/-- The representative production plans belong to the exact nonlinear technologies. -/
+theorem nonlinearExampleProduction_feasible (reverse : Bool) (f : Fin 2) :
+    nonlinearExampleProduction reverse f ∈ nonlinearExampleTechnology f := by
+  have hr := nonlinear_roots reverse
+  fin_cases f
+  · exact cubeRootPlan_mem hr.1.le
+  · exact squareRootPlan_mem hr.2.1.le
+
+/-- The displayed plans globally maximize both firms' profits. -/
+theorem nonlinearExampleProduction_optimal (reverse : Bool) (f : Fin 2) {y : Fin 3 → ℝ}
+    (hy : y ∈ nonlinearExampleTechnology f) :
+    nonlinearExamplePrice reverse ⬝ᵥ y ≤
+      nonlinearExamplePrice reverse ⬝ᵥ nonlinearExampleProduction reverse f := by
+  have hr := nonlinear_roots reverse
+  fin_cases f
+  · exact cubeRootPlan_optimal zero_lt_one hr.1 (by simp [nonlinearExamplePrice]) hy
+  · exact squareRootPlan_optimal zero_lt_one hr.2.1 (by simp [nonlinearExamplePrice]) hy
+
+/-- Representative profits equal twice the first input and once the second input. -/
+theorem nonlinearExampleProduction_profits (reverse : Bool) :
+    nonlinearExamplePrice reverse ⬝ᵥ nonlinearExampleProduction reverse 0 =
+      2 * nonlinearFirstInput reverse ∧
+    nonlinearExamplePrice reverse ⬝ᵥ nonlinearExampleProduction reverse 1 =
+      nonlinearSecondInput reverse := by
+  have hr := nonlinear_roots reverse
+  constructor
+  · change nonlinearExamplePrice reverse ⬝ᵥ cubeRootPlan (nonlinearFirstRoot reverse) = _
+    rw [cubeRootPlan_profit (by simp [nonlinearExamplePrice]), hr.2.2.1]
+    simp [nonlinearExamplePrice]
+  · change nonlinearExamplePrice reverse ⬝ᵥ squareRootPlan (nonlinearSecondRoot reverse) = _
+    rw [squareRootPlan_profit (by simp [nonlinearExamplePrice]), hr.2.2.2]
+    simp [nonlinearExamplePrice]
+
+/-- The representative wealth levels depend on who owns each of the positive firm profits. -/
+theorem nonlinearExample_representative_wealth (reverse : Bool) :
+    wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+        (nonlinearExampleProduction reverse) 0 =
+      5 + (if reverse then nonlinearSecondInput reverse else 2 * nonlinearFirstInput reverse) ∧
+    wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+        (nonlinearExampleProduction reverse) 1 =
+      5 + (if reverse then 2 * nonlinearFirstInput reverse else nonlinearSecondInput reverse) := by
+  have hh := nonlinearExample_wealth reverse (nonlinearExamplePrice reverse)
+    (nonlinearExampleProduction reverse)
+  rw [(nonlinearExampleProduction_profits reverse).1,
+    (nonlinearExampleProduction_profits reverse).2] at hh
+  simpa [nonlinearExamplePrice] using hh
+
+/-- Every displayed household has positive wealth. -/
+theorem nonlinearExample_representative_wealth_positive (reverse : Bool) (h : Fin 2) :
+    0 < wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+      (nonlinearExampleProduction reverse) h := by
+  have hh := nonlinearExample_representative_wealth reverse
+  fin_cases h
+  · change 0 < wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+      (nonlinearExampleProduction reverse) 0
+    rw [hh.1]
+    cases reverse <;> norm_num [nonlinearFirstInput, nonlinearSecondInput]
+  · change 0 < wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+      (nonlinearExampleProduction reverse) 1
+    rw [hh.2]
+    cases reverse <;> norm_num [nonlinearFirstInput, nonlinearSecondInput]
+
+/-- The displayed quantities equal the global share demands at their actual endogenous wealth. -/
+theorem nonlinearExample_representative_demand (reverse : Bool) (h : Fin 2) :
+    nonlinearExampleAllocation reverse h = twoOutputDemand (productionUtilityWeight h)
+      (nonlinearExamplePrice reverse)
+      (wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+        (nonlinearExampleProduction reverse) h) := by
+  have hr := nonlinear_roots reverse
+  have hwealth := nonlinearExample_representative_wealth reverse
+  have hr0 := hr.1.ne'
+  have hs0 := hr.2.1.ne'
+  funext i
+  fin_cases h
+  · change nonlinearExampleAllocation reverse 0 i =
+      twoOutputDemand (productionUtilityWeight 0) (nonlinearExamplePrice reverse)
+        (wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+          (nonlinearExampleProduction reverse) 0) i
+    rw [hwealth.1]
+    fin_cases i <;> cases reverse <;>
+      norm_num [nonlinearExampleAllocation, twoOutputDemand, nonlinearExamplePrice,
+        productionUtilityWeight, nonlinearFirstInput, nonlinearSecondInput] at *
+    all_goals field_simp
+    all_goals nlinarith [hr.2.2.1, hr.2.2.2]
+  · change nonlinearExampleAllocation reverse 1 i =
+      twoOutputDemand (productionUtilityWeight 1) (nonlinearExamplePrice reverse)
+        (wealth (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+          (nonlinearExampleProduction reverse) 1) i
+    rw [hwealth.2]
+    fin_cases i <;> cases reverse <;>
+      norm_num [nonlinearExampleAllocation, twoOutputDemand, nonlinearExamplePrice,
+        productionUtilityWeight, nonlinearFirstInput, nonlinearSecondInput] at *
+    all_goals field_simp
+    all_goals nlinarith [hr.2.2.1, hr.2.2.2]
+
+/-- The displayed quantities exactly exhaust aggregate endowments and production. -/
+theorem nonlinearExample_representative_clearing (reverse : Bool) (i : Fin 3) :
+    nonlinearExampleAllocation reverse 0 i + nonlinearExampleAllocation reverse 1 i =
+      2 * linearExampleEndowment 0 0 i + nonlinearExampleProduction reverse 0 i +
+        nonlinearExampleProduction reverse 1 i := by
+  have hr := nonlinear_roots reverse
+  fin_cases i
+  · cases reverse <;> norm_num [nonlinearExampleAllocation, linearExampleEndowment,
+      nonlinearExampleProduction, cubeRootPlan, squareRootPlan] <;> ring
+  · cases reverse <;> norm_num [nonlinearExampleAllocation, linearExampleEndowment,
+      nonlinearExampleProduction, cubeRootPlan, squareRootPlan] <;> ring
+  · cases reverse <;> norm_num [nonlinearExampleAllocation, linearExampleEndowment,
+      nonlinearExampleProduction, cubeRootPlan, squareRootPlan, nonlinearFirstInput,
+      nonlinearSecondInput] at hr ⊢ <;> linarith [hr.2.2.1, hr.2.2.2]
+
+end Kreps.GeneralEquilibrium
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Complete answer to the nonlinear production exercise
+
+Kreps I, Problem 14.5, p. 356. The explicit allocation and production plans form
+an equilibrium; every equilibrium has those quantities and a positive rescaling
+of the representative prices. Unlike the preceding constant-returns exercises,
+reversing ownership changes production because the firms earn positive profits.
+-/
+
+namespace Kreps.GeneralEquilibrium
+
+/-- The nonlinear representative satisfies every primitive equilibrium condition. -/
+theorem nonlinearExample_representative_equilibrium (reverse : Bool) :
+    WalrasianEquilibrium (nonlinearExampleEconomy reverse) (nonlinearExamplePrice reverse)
+      (nonlinearExampleAllocation reverse) (nonlinearExampleProduction reverse) := by
+  have hp := nonlinearExamplePrice_positive reverse
+  have hw := nonlinearExample_representative_wealth_positive reverse
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    rw [nonlinearExample_representative_demand]
+    have ha := productionUtilityWeight_bounds h
+    exact (twoOutputDemand_feasible ha.1 ha.2 hp (hw h)).1
+  · intro h
+    rw [nonlinearExample_representative_demand, twoOutputDemand_budget hp]
+  · intro h y hy hb
+    have ha := productionUtilityWeight_bounds h
+    change twoOutputUtility (productionUtilityWeight h) y ≤
+      twoOutputUtility (productionUtilityWeight h) (nonlinearExampleAllocation reverse h)
+    rw [nonlinearExample_representative_demand]
+    exact twoOutputDemand_optimal ha.1 ha.2 hp (hw h) hy hb
+  · exact nonlinearExampleProduction_feasible reverse
+  · exact fun f _ hy => nonlinearExampleProduction_optimal reverse f hy
+  · intro i
+    have hh := nonlinearExample_representative_clearing reverse i
+    change (∑ h, nonlinearExampleAllocation reverse h i) ≤
+      (∑ h, linearExampleEndowment 0 h i) + ∑ f, nonlinearExampleProduction reverse f i
+    simpa [Fin.sum_univ_two, linearExampleEndowment, two_mul, add_assoc] using hh.le
+
+/-- Every equilibrium has the displayed production plans and the derived positive price ray. -/
+theorem nonlinearExample_price_production_unique {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) :
+    p = p 2 • nonlinearExamplePrice reverse ∧ z = nonlinearExampleProduction reverse := by
+  obtain ⟨r, s, hr, hs, hp0, hp1, hz0, hz1⟩ := nonlinearExample_production hw
+  obtain ⟨rfl, rfl⟩ := nonlinearExample_roots_unique hw hr hs hp0 hp1 hz0 hz1
+  constructor
+  · funext i
+    fin_cases i
+    · exact hp0
+    · exact hp1
+    · simp [nonlinearExamplePrice]
+  · funext f
+    fin_cases f
+    · exact hz0
+    · exact hz1
+
+/-- Equilibrium consumption is unique even before prices have been normalized. -/
+theorem nonlinearExample_allocation_unique {reverse : Bool} {p x z}
+    (hw : WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z) :
+    x = nonlinearExampleAllocation reverse := by
+  have hp2 := nonlinearExample_prices hw 2
+  obtain ⟨hp, hz⟩ := nonlinearExample_price_production_unique hw
+  have hn := proposition_14_4a hw (inv_pos.mpr hp2)
+  have hnprice : (p 2)⁻¹ • p = nonlinearExamplePrice reverse := by
+    calc
+      (p 2)⁻¹ • p = (p 2)⁻¹ • (p 2 • nonlinearExamplePrice reverse) := congrArg _ hp
+      _ = nonlinearExamplePrice reverse := by rw [smul_smul, inv_mul_cancel₀ hp2.ne', one_smul]
+  rw [hnprice, hz] at hn
+  funext h
+  rw [nonlinearExample_consumer_demand hn, nonlinearExample_representative_demand]
+
+/-- All equilibria of the nonlinear economy, including every positive price rescaling. -/
+theorem nonlinearExample_equilibrium_iff (reverse : Bool) (p : Fin 3 → ℝ)
+    (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = t • nonlinearExamplePrice reverse ∧
+        x = nonlinearExampleAllocation reverse ∧ z = nonlinearExampleProduction reverse := by
+  constructor
+  · intro hw
+    have hh := nonlinearExample_price_production_unique hw
+    exact ⟨p 2, nonlinearExample_prices hw 2, hh.1,
+      nonlinearExample_allocation_unique hw, hh.2⟩
+  · rintro ⟨t, ht, rfl, rfl, rfl⟩
+    exact proposition_14_4a (nonlinearExample_representative_equilibrium reverse) ht
+
+/-- **Problem 14.5:** exact global equilibria for the original and the reversed ownership.
+The definitions display all quantities; their input powers are respectively
+`95/27,175/27` and `85/24,155/24`, with actual cube and square roots. -/
+theorem problem_14_5 (reverse : Bool) (p : Fin 3 → ℝ) (x z : Fin 2 → Fin 3 → ℝ) :
+    WalrasianEquilibrium (nonlinearExampleEconomy reverse) p x z ↔
+      ∃ t : ℝ, 0 < t ∧ p = t • nonlinearExamplePrice reverse ∧
+        x = nonlinearExampleAllocation reverse ∧ z = nonlinearExampleProduction reverse :=
+  nonlinearExample_equilibrium_iff reverse p x z
+
+/-- Reversing ownership changes equilibrium production in the nonlinear exercise. -/
+theorem nonlinearExample_ownership_changes_production :
+    nonlinearExampleProduction true ≠ nonlinearExampleProduction false := by
+  intro he
+  have hh := congrFun (congrFun he 0) 2
+  change -nonlinearFirstRoot true ^ 3 = -nonlinearFirstRoot false ^ 3 at hh
+  rw [(nonlinear_roots true).2.2.1, (nonlinear_roots false).2.2.1] at hh
+  norm_num [nonlinearFirstInput] at hh
+
+end Kreps.GeneralEquilibrium
+
 set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.exists_polynomial_det_id_add_smul
 #print axioms Kreps.GeneralEquilibrium.FixedPoint.integral_eq_of_polynomial_of_eq_on_Ioc
@@ -7848,3 +8619,62 @@ set_option linter.style.longLine false
 #print axioms Kreps.GeneralEquilibrium.linearExample_ownership_invariant
 #print axioms Kreps.GeneralEquilibrium.problem_14_3
 #print axioms Kreps.GeneralEquilibrium.problem_14_4
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleTechnology
+#print axioms Kreps.GeneralEquilibrium.nonlinear_second_power
+#print axioms Kreps.GeneralEquilibrium.nonnegative_cube_root_cubed
+#print axioms Kreps.GeneralEquilibrium.nonnegative_cube_root_cube
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_zero
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_closed
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_productive_first
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_productive_second
+#print axioms Kreps.GeneralEquilibrium.cubic_profit_gap
+#print axioms Kreps.GeneralEquilibrium.cubic_profit_bound
+#print axioms Kreps.GeneralEquilibrium.cubic_profit_eq_iff
+#print axioms Kreps.GeneralEquilibrium.quadratic_profit_gap
+#print axioms Kreps.GeneralEquilibrium.quadratic_profit_bound
+#print axioms Kreps.GeneralEquilibrium.quadratic_profit_eq_iff
+#print axioms Kreps.GeneralEquilibrium.cubeRootPlan
+#print axioms Kreps.GeneralEquilibrium.squareRootPlan
+#print axioms Kreps.GeneralEquilibrium.cubeRootPlan_mem
+#print axioms Kreps.GeneralEquilibrium.squareRootPlan_mem
+#print axioms Kreps.GeneralEquilibrium.cubeRootPlan_profit
+#print axioms Kreps.GeneralEquilibrium.squareRootPlan_profit
+#print axioms Kreps.GeneralEquilibrium.cubeRootPlan_optimal
+#print axioms Kreps.GeneralEquilibrium.squareRootPlan_optimal
+#print axioms Kreps.GeneralEquilibrium.cubeRootPlan_unique
+#print axioms Kreps.GeneralEquilibrium.squareRootPlan_unique
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleOwner
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleEconomy
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_prices
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_wealth_positive
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_production
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_wealth
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_consumer_demand
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_exact_clearing
+#print axioms Kreps.GeneralEquilibrium.nonlinearFirstInput
+#print axioms Kreps.GeneralEquilibrium.nonlinearSecondInput
+#print axioms Kreps.GeneralEquilibrium.nonlinear_inputs
+#print axioms Kreps.GeneralEquilibrium.nonlinearFirstRoot
+#print axioms Kreps.GeneralEquilibrium.nonlinearSecondRoot
+#print axioms Kreps.GeneralEquilibrium.nonlinear_roots
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_input_sum
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_first_expenditures
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_inputs_unique
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_roots_unique
+#print axioms Kreps.GeneralEquilibrium.nonlinearExamplePrice
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleProduction
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleAllocation
+#print axioms Kreps.GeneralEquilibrium.nonlinearExamplePrice_positive
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleProduction_feasible
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleProduction_optimal
+#print axioms Kreps.GeneralEquilibrium.nonlinearExampleProduction_profits
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_representative_wealth
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_representative_wealth_positive
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_representative_demand
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_representative_clearing
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_representative_equilibrium
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_price_production_unique
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_allocation_unique
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_equilibrium_iff
+#print axioms Kreps.GeneralEquilibrium.problem_14_5
+#print axioms Kreps.GeneralEquilibrium.nonlinearExample_ownership_changes_production

@@ -51,6 +51,9 @@ import DynamicChoice.SquareRootSavings
 import DynamicChoice.BinaryExpectations
 import DynamicChoice.ContingentSavings
 import DynamicChoice.BinaryPathLaw
+import DynamicChoice.MenuClosure
+import DynamicChoice.AdditiveWeights
+import DynamicChoice.AdditiveFlexibility
 
 /-!
 # Dynamic choice
