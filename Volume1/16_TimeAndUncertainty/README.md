@@ -37,7 +37,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 | Definition 16.14; Proposition 16.15, pp. 422–423 | Proved: constrained Walrasian equilibrium is constrained Pareto efficient. | `ConstrainedWelfare` |
 | Alice–Bob example; Table 16.2, pp. 427–430 | Proved: exact shutdown and destructive-plan equilibria, complete-market benchmark, all table entries with explicit numerical bounds, primitive consumer assumptions, market completion, unanimous welfare improvement and later shareholder conflict. | `EquityExchange`, `AliceBob`, `AliceBobWelfare`, `AliceBobNumerics`, `AliceBobRegularity`, `EquityCompleteness` |
 | Problem 16.4, p. 433 | Proved: an explicit regular economy has a slack contingency budget; local insatiability separately at a node forces its budget to bind. | `BudgetSlack` |
-| Problem 16.13, p. 436 | Proved: the pure-exchange constrained welfare theorem; the optional production extension remains pending. | `ConstrainedWelfare` |
+| Problem 16.13, p. 436 | Proved: constrained welfare with exchange and firms, original Chapter 14 ownership and production, exact full-subspace/no-firm equivalences, and a productive equilibrium in a proper subspace. | `ConstrainedWelfare`, `ConstrainedProduction`, `ConstrainedProductionExample` |
 
 The Lake package and library are `TimeAndUncertainty`, and the namespace is
 `Kreps.TimeAndUncertainty`. Only the outer directory carries the chapter number.
@@ -50,6 +50,7 @@ with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 | Module | Purpose |
 | --- | --- |
+| `ConstrainedProduction`, `ConstrainedProductionExample` | Constrained welfare with original production/ownership primitives, exact equilibrium equivalences and a concrete productive witness in a nonzero proper subspace. |
 | `PolynomialNull`, `GenericMatrixRank` | Polynomial null sets under independent real draws and simultaneous full rank of all block-sum minors. |
 | `TerminalDividendMarkets`, `GenericFinancialMarkets` | Local successor rank gives full dynamic completeness; literal random-dividend assumptions implement Walrasian allocations almost surely. |
 | `SecurityCurrencyChange`, `GenericRealMarkets` | Exact currency-change identities and generic real-dividend implementation at normalized wheat spot prices. |

@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T22:53:33.036056+00:00",
-  "theorems": 531,
+  "checked_at_utc": "2026-12-03T23:05:01.069910+00:00",
+  "theorems": 544,
   "module_theorems": {
     "TimeAndUncertainty/FinancialMarkets.lean": 7,
     "TimeAndUncertainty/Information.lean": 5,
@@ -75,9 +75,11 @@
     "TimeAndUncertainty/TerminalDividendMarkets.lean": 6,
     "TimeAndUncertainty/GenericFinancialMarkets.lean": 8,
     "TimeAndUncertainty/SecurityCurrencyChange.lean": 3,
-    "TimeAndUncertainty/GenericRealMarkets.lean": 2
+    "TimeAndUncertainty/GenericRealMarkets.lean": 2,
+    "TimeAndUncertainty/ConstrainedProduction.lean": 9,
+    "TimeAndUncertainty/ConstrainedProductionExample.lean": 4
   },
-  "audited_declarations": 827,
+  "audited_declarations": 855,
   "declarations": [
     {
       "name": "Kreps.TimeAndUncertainty.Securities",
@@ -4213,6 +4215,146 @@
       "name": "Kreps.TimeAndUncertainty.problem_16_8_real_iid",
       "kind": "theorem",
       "module": "TimeAndUncertainty/GenericRealMarkets.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedConsumptionSet",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedNetUtility",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedProfitIncome",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium",
+      "kind": "structure",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.mk",
+      "kind": "constructor",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumption_mem",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.budget",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumer_optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.production_mem",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.firm_optimal",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.clearing",
+      "kind": "projection",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrained_profit_income_sum",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrained_weak_improvement_cost",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.problem_16_13_production",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.commoditySubspacePrice",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.commoditySubspacePrice_nonnegative",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.walrasian_to_constrainedProduction",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedProduction_top_to_walrasian",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedProduction_top_iff",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedLNS_top_of_local_insatiability",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedProduction_no_firms",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProduction.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExampleSubspace",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExampleEconomy",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExamplePlan",
+      "kind": "def",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExampleSubspace_proper",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExample_equilibrium",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExample_lns",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
+    },
+    {
+      "name": "Kreps.TimeAndUncertainty.constrainedExample_certificate",
+      "kind": "theorem",
+      "module": "TimeAndUncertainty/ConstrainedProductionExample.lean"
     }
   ],
   "full_build": "passed",
@@ -8218,6 +8360,146 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedConsumptionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedNetUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedProfitIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumption_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumer_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.production_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.firm_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrained_profit_income_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrained_weak_improvement_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.problem_16_13_production": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.commoditySubspacePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.commoditySubspacePrice_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.walrasian_to_constrainedProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedProduction_top_to_walrasian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedProduction_top_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedLNS_top_of_local_insatiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedProduction_no_firms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExampleSubspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExampleEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExamplePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExampleSubspace_proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExample_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExample_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Kreps.TimeAndUncertainty.constrainedExample_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -8295,16 +8577,18 @@
     "TimeAndUncertainty/GenericFinancialMarkets.lean": "a1bcf2bcc5351b5e8eb19e44e42d65f91b36b0ac18eac5c7fe4261b6567cc6e0",
     "TimeAndUncertainty/SecurityCurrencyChange.lean": "1ea88407d594197706f40401b054f0a494c3cd3fa76bf61e162316a0aa75de1f",
     "TimeAndUncertainty/GenericRealMarkets.lean": "23b5ed72d1c91d927d34c4a95a6f2590e0476e2128606c84f283be77db8469ba",
-    "TimeAndUncertainty.lean": "56506a06f4e8d4f75f318d2de00418bf991ae39976bf5a124336020628d65f13",
+    "TimeAndUncertainty/ConstrainedProduction.lean": "5a3cc4ee13321efb550bbeaffa8d2096d90cf78b74599977511fbc11d31f04c6",
+    "TimeAndUncertainty/ConstrainedProductionExample.lean": "0e7b3ec71b2180bf661f6997d2bd1720cb34a8999f6093d79e07668fea429454",
+    "TimeAndUncertainty.lean": "5a7114021ff70f8696460e3838d3eaae967e199ed2d9aa4c9ace0b5e7b379e36",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e924084f77fa2dc4bf43894a358e5998ac72755930933ccc84a76cc5be05f959",
     "lake-manifest.json": "19d91f2441e4d55427526667d4dc4a31ee83178a5896a1b91d35bf82b581735a",
-    "proof-manifest.json": "8d9dc9c103abb8fc233d864485f2a5d65c24d0c4bd174206d68e6d874bb140be",
+    "proof-manifest.json": "5301568a0e52c2601aa737a1e1e6407687483116b2ec95adad409939231b98c2",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "f44c11afc0c036a72a4b26f1ff495941ee1dfdecd7c01abbd08220525eb7ca2f",
+  "fresh_audit_sha256": "5306a0a50501e9453813ebe2813de7fd7f6d15d96cebcbcc3330f108a02512fd",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
-  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain. Problem 16.8 is proved, including the optional generic matrix-rank fact from polynomial null sets, all square minors simultaneously, local-rank-to-dynamic-completeness, the literal i.i.d. absolutely continuous and uniform-[0,1] laws, Assumption 16.5, the sharp security-count comparison, and real-dividend implementation for each fixed Walrasian equilibrium with wheat normalization.",
+  "scope": "Partial Chapter 16 checkpoint: exact Figure 16.1 and Table 16.1; delayed production, spoilage/storage, no-breach assumption, and the literal hypothetical-preference/conditional-demand example with expected-utility comparison; exact Alice\u2013Bob shutdown/destruction equilibria, Table 16.2 certified values, maintained consumer assumptions, market completion, welfare and later-owner incentives; full production-economy Proposition 16.2 using the Chapter 14/15 primitives, unrestricted dynamic spot-price signs and full Problem 16.1; Definition 16.3 and full Proposition 16.4; complete Problems 16.2\u201316.3, explicit monetary rescaling and independent-dividend Problem 16.7; Assumption 16.5 and Definitions 16.6\u201316.7, full Propositions 16.8\u201316.9, Lemmas 16.10\u201316.11 and Propositions 16.12\u201316.13 including normalized real dividends, derived subtree liquidation and successor-rank bounds; Definition 16.14 and Proposition 16.15; Problems 16.4\u201316.5, full 16.6, full price-indeterminacy Problem 16.12 and exchange part of 16.13. Full, state-based and rolling claims are proved complete at every viable quote vector; exact general-security/monetary-claims equilibrium bridge and all fixed-date debt examples included. Remaining source inventory is in docs/source-map.md. Problem 16.10 is proved for the exact primary/call family with arbitrary state labels and positive primary terminal payments, through actual terminal replication and full event-tree completeness. A viable Assumption-16.5 example disproves the zero-lowest-dividend relaxation. Problem 16.11 is proved under explicit full support and trading at all nonterminal contingencies: viability iff martingale probabilities, uniqueness iff completeness under viability, and original-state information-cell wrappers. Mathlib PMF bridges and viable complete/incomplete witnesses are proved. A zero-probability boundary market satisfies all martingale equations and Assumption 16.5 but has an explicit arbitrage. Problem 16.16 is complete for the suggested endowments and the footnote technology: exact debt-financed no-disposal and destructive equilibria, positive equity prices and dividends, firm budget closure, original-shareholder unanimity, lower-equity preference, later incentive conflict, terminal spanning, an actual Chapter-14 Walrasian production benchmark, and utility gaps strictly below 0.001. The general firms meta-proposition remains open. All parts of Problem 16.9 are proved for the literal seven-contingency economy: the unique positive-log Walrasian allocation and prices up to scale, full EPPPE at all-ones state prices, a RealEPPPE for the same allocation, and an explicit different EPPPE at the half-weight terminal state price. Every quote, portfolio, contingency budget and global optimum is verified. Complete/incomplete transfer dimensions and economic viability are derived. Positive-domain expected-log preferences are linked exactly to a continuous product representation on the full nonnegative domain. Problem 16.8 is proved, including the optional generic matrix-rank fact from polynomial null sets, all square minors simultaneously, local-rank-to-dynamic-completeness, the literal i.i.d. absolutely continuous and uniform-[0,1] laws, Assumption 16.5, the sharp security-count comparison, and real-dividend implementation for each fixed Walrasian equilibrium with wheat normalization. Problem 16.13 now includes the optional firms extension: a constrained production equilibrium built from the existing Chapter 14 economy, original ownership and profit income, welfare under constrained local insatiability, exact full-subspace and no-firm equivalences, and an explicit productive witness in a nonzero proper subspace. This does not claim the dynamic firms theorem in Problem 16.15.",
   "source": "Kreps, Microeconomic Foundations I, Chapter 16, pp. 386\u2013436."
 }

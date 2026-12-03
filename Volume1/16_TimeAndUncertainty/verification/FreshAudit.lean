@@ -10436,6 +10436,391 @@ theorem problem_16_8_real_iid {N S H K : Type*}
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The constrained welfare theorem with firms
+
+Kreps I, Problem 16.13, p. 436, extending Definition 16.14 and Proposition 16.15,
+pp. 422–423. The underlying economy is the attributed Chapter 14 Economy, with
+its original consumption and production sets, endowments and ownership shares.
+Net trades and firm plans belong to one fixed subspace. Prices are a linear
+functional there; firms maximize profit and consumers receive their ownership
+shares of those profits. Aggregate clearing permits free disposal.
+
+The welfare proof requires constrained local insatiability and nonnegative
+subspace prices, but no convexity or positive commodity-price assumption. The
+full-subspace model is proved equivalent to the existing Chapter 14 equilibrium.
+With no firms it is equivalent to the existing constrained exchange model. This
+is an all-markets-at-once result; dynamic financing and the firms meta-proposition
+in Problem 16.15 remain separate obligations.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+variable {H F : Type*} [Fintype H] [Fintype F] {k : ℕ}
+
+/-- Feasible subspace net trades in the existing Chapter 14 consumption space, after adding the
+original endowment. -/
+def constrainedConsumptionSet (E : Economy H F k) (M : Submodule ℝ (Fin k → ℝ))
+    (h : H) : Set M := {m | E.endowment h + (m : Fin k → ℝ) ∈ E.consumption h}
+
+/-- The original consumer utility evaluated at endowment plus a subspace net trade. -/
+def constrainedNetUtility (E : Economy H F k) (M : Submodule ℝ (Fin k → ℝ))
+    (h : H) (m : M) : ℝ := E.utility h (E.endowment h + (m : Fin k → ℝ))
+
+/-- Endogenous profit income using exactly the original economy's ownership shares. -/
+noncomputable def constrainedProfitIncome (E : Economy H F k)
+    {M : Submodule ℝ (Fin k → ℝ)} (p : M →ₗ[ℝ] ℝ) (z : F → M) (h : H) : ℝ :=
+  ∑ f, E.share h f * p (z f)
+
+variable (E : Economy H F k) (M : Submodule ℝ (Fin k → ℝ))
+  (p : M →ₗ[ℝ] ℝ) (m : H → M) (z : F → M)
+
+/-- Problem 16.13 production extension: consumers and firms trade in the same fixed subspace,
+maximize at the same linear price, distribute profits by original shares, and clear with
+free disposal. -/
+structure ConstrainedProductionEquilibrium : Prop where
+  consumption_mem : ∀ h, m h ∈ constrainedConsumptionSet E M h
+  budget : ∀ h, p (m h) ≤ constrainedProfitIncome E p z h
+  consumer_optimal : ∀ h v, v ∈ constrainedConsumptionSet E M h →
+    p v ≤ constrainedProfitIncome E p z h →
+    constrainedNetUtility E M h v ≤ constrainedNetUtility E M h (m h)
+  production_mem : ∀ f, (z f : Fin k → ℝ) ∈ E.production f
+  firm_optimal : ∀ f (v : M), (v : Fin k → ℝ) ∈ E.production f → p v ≤ p (z f)
+  clearing : ∀ i, ∑ h, (m h : Fin k → ℝ) i ≤ ∑ f, (z f : Fin k → ℝ) i
+
+/-- Full ownership of each firm makes total profit income equal aggregate firm profit. -/
+theorem constrained_profit_income_sum :
+    (∑ h, constrainedProfitIncome E p z h) = ∑ f, p (z f) := by
+  simp only [constrainedProfitIncome]
+  rw [Finset.sum_comm]
+  simp only [← Finset.sum_mul, E.share_sum, one_mul]
+
+/-- Constrained local insatiability forces every feasible weak improvement to cost at least the
+consumer's full profit income. -/
+theorem constrained_weak_improvement_cost {N : Type*} [Fintype N]
+    {M : Submodule ℝ (N → ℝ)} {X : Set M} {u : M → ℝ} {p : M →ₗ[ℝ] ℝ}
+    {m x : M} {income : ℝ} (hl : ConstrainedLNS X u)
+    (ho : ∀ v ∈ X, p v ≤ income → u v ≤ u m) (hx : x ∈ X) (hu : u m ≤ u x) :
+    income ≤ p x := by
+  by_contra hn
+  have ho' : IsOpen {v : M | p v < income} :=
+    isOpen_lt p.continuous_of_finiteDimensional continuous_const
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp ho' x (lt_of_not_ge hn)
+  obtain ⟨v, hv, hd, hu'⟩ := hl x hx ε hε
+  exact (not_lt_of_ge (ho v hv (hb hd).le)) (hu.trans_lt hu')
+
+/-- Problem 16.13, p. 436: the first constrained welfare theorem with firms, arbitrary
+production sets and original private ownership. No feasible constrained
+production/allocation Pareto dominates equilibrium. -/
+theorem problem_16_13_production (he : ConstrainedProductionEquilibrium E M p m z)
+    (hp : NonnegativePrice p)
+    (hl : ∀ h, ConstrainedLNS (constrainedConsumptionSet E M h) (constrainedNetUtility E M h))
+    {v : H → M} {w : F → M} (hv : ∀ h, v h ∈ constrainedConsumptionSet E M h)
+    (hw : ∀ f, (w f : Fin k → ℝ) ∈ E.production f)
+    (hc : ∀ i, ∑ h, (v h : Fin k → ℝ) i ≤ ∑ f, (w f : Fin k → ℝ) i) :
+    ¬ ((∀ h, constrainedNetUtility E M h (m h) ≤ constrainedNetUtility E M h (v h)) ∧
+      ∃ h, constrainedNetUtility E M h (m h) < constrainedNetUtility E M h (v h)) := by
+  rintro ⟨hweak, j, hj⟩
+  have hcost (h : H) : constrainedProfitIncome E p z h ≤ p (v h) :=
+    constrained_weak_improvement_cost (hl h) (he.consumer_optimal h) (hv h) (hweak h)
+  have hstrict : constrainedProfitIncome E p z j < p (v j) := by
+    by_contra hn
+    exact (not_lt_of_ge (he.consumer_optimal j (v j) (hv j) (le_of_not_gt hn))) hj
+  have htotal : (∑ f, p (z f)) < ∑ h, p (v h) := by
+    rw [← constrained_profit_income_sum E M p z]
+    exact Finset.sum_lt_sum (fun h _ => hcost h) ⟨j, Finset.mem_univ _, hstrict⟩
+  have hmono : (∑ h, p (v h)) ≤ ∑ f, p (w f) := by
+    have hpos : ∀ i, 0 ≤ (((∑ f, w f) - ∑ h, v h : M) : Fin k → ℝ) i := by
+      intro i
+      simpa using sub_nonneg.mpr (hc i)
+    have h := hp ((∑ f, w f) - ∑ h, v h) hpos
+    simpa only [map_sub, map_sum, sub_nonneg] using h
+  have hprofit : (∑ f, p (w f)) ≤ ∑ f, p (z f) :=
+    Finset.sum_le_sum (fun f _ => he.firm_optimal f (w f) (hw f))
+  exact (not_lt_of_ge (hmono.trans hprofit)) htotal
+
+/-- Restrict an ordinary commodity-price vector to a linear functional on the tradable subspace. -/
+noncomputable def commoditySubspacePrice (q : Fin k → ℝ) : M →ₗ[ℝ] ℝ where
+  toFun v := q ⬝ᵥ (v : Fin k → ℝ)
+  map_add' v w := by simp [dotProduct_add]
+  map_smul' a v := by simp [dotProduct_smul]
+
+/-- Nonnegative commodity prices induce a nonnegative linear price on every subspace. -/
+theorem commoditySubspacePrice_nonnegative {q : Fin k → ℝ} (hq : ∀ i, 0 ≤ q i) :
+    NonnegativePrice (commoditySubspacePrice M q) := by
+  intro v hv
+  change 0 ≤ ∑ i, q i * (v : Fin k → ℝ) i
+  exact Finset.sum_nonneg (fun i _ => mul_nonneg (hq i) (hv i))
+
+/-- Every Chapter 14 equilibrium whose net trades and production lie in the subspace is an
+equilibrium of the constrained production model. -/
+theorem walrasian_to_constrainedProduction {q : Fin k → ℝ}
+    (he : WalrasianEquilibrium E q
+      (fun h => E.endowment h + (m h : Fin k → ℝ)) (fun f => (z f : Fin k → ℝ))) :
+    ConstrainedProductionEquilibrium E M (commoditySubspacePrice M q) m z := by
+  refine ⟨he.consumption_mem, ?_, ?_, he.production_mem,
+    (fun f v hv => he.firm_optimal f v hv), ?_⟩
+  · intro h
+    have hb := he.budget h
+    change q ⬝ᵥ (m h : Fin k → ℝ) ≤ ∑ f, E.share h f * (q ⬝ᵥ (z f : Fin k → ℝ))
+    simpa only [wealth, dotProduct_add, add_le_add_iff_left] using hb
+  · intro h v hv hb
+    apply he.consumer_optimal h _ hv
+    simp only [dotProduct_add, wealth, add_le_add_iff_left]
+    exact hb
+  · intro i
+    have hi := he.clearing i
+    simpa only [Pi.add_apply, Finset.sum_add_distrib, add_le_add_iff_left] using hi
+
+/-- With every commodity tradable, a constrained production equilibrium is an actual Chapter 14
+Walrasian equilibrium. -/
+theorem constrainedProduction_top_to_walrasian {q : Fin k → ℝ}
+    {m : H → (⊤ : Submodule ℝ (Fin k → ℝ))} {z : F → (⊤ : Submodule ℝ (Fin k → ℝ))}
+    (he : ConstrainedProductionEquilibrium E ⊤ (commoditySubspacePrice ⊤ q) m z) :
+    WalrasianEquilibrium E q
+      (fun h => E.endowment h + (m h : Fin k → ℝ)) (fun f => (z f : Fin k → ℝ)) := by
+  refine ⟨he.consumption_mem, ?_, ?_, he.production_mem, ?_, ?_⟩
+  · intro h
+    have hb := he.budget h
+    change q ⬝ᵥ (m h : Fin k → ℝ) ≤ ∑ f, E.share h f * (q ⬝ᵥ (z f : Fin k → ℝ)) at hb
+    simpa only [wealth, dotProduct_add, add_le_add_iff_left] using hb
+  · intro h y hy hb
+    let v : (⊤ : Submodule ℝ (Fin k → ℝ)) := ⟨y - E.endowment h, Submodule.mem_top⟩
+    have hv : E.endowment h + (v : Fin k → ℝ) = y := by dsimp [v]; abel
+    have hc : v ∈ constrainedConsumptionSet E ⊤ h := by
+      change E.endowment h + (v : Fin k → ℝ) ∈ E.consumption h
+      rw [hv]
+      exact hy
+    have hbudget : commoditySubspacePrice ⊤ q v ≤ constrainedProfitIncome E
+        (commoditySubspacePrice ⊤ q) z h := by
+      change q ⬝ᵥ (y - E.endowment h) ≤ ∑ f, E.share h f * (q ⬝ᵥ (z f : Fin k → ℝ))
+      rw [dotProduct_sub]
+      exact sub_le_iff_le_add.mpr (by simpa only [wealth, add_comm] using hb)
+    have hh := he.consumer_optimal h v hc hbudget
+    simpa only [constrainedNetUtility, hv] using hh
+  · intro f y hy
+    exact he.firm_optimal f ⟨y, Submodule.mem_top⟩ hy
+  · intro i
+    simpa only [Pi.add_apply, Finset.sum_add_distrib, add_le_add_iff_left] using he.clearing i
+
+/-- The full-subspace model is equivalent to the existing Chapter 14 equilibrium definition,
+with the exact original budgets, ownership, production and clearing. -/
+theorem constrainedProduction_top_iff {q : Fin k → ℝ}
+    {m : H → (⊤ : Submodule ℝ (Fin k → ℝ))} {z : F → (⊤ : Submodule ℝ (Fin k → ℝ))} :
+    ConstrainedProductionEquilibrium E ⊤ (commoditySubspacePrice ⊤ q) m z ↔
+      WalrasianEquilibrium E q
+        (fun h => E.endowment h + (m h : Fin k → ℝ)) (fun f => (z f : Fin k → ℝ)) :=
+  ⟨constrainedProduction_top_to_walrasian E, walrasian_to_constrainedProduction E ⊤ m z⟩
+
+/-- Ordinary local insatiability transports to endowment-relative net trades in the full
+subspace. -/
+theorem constrainedLNS_top_of_local_insatiability (h : H)
+    (hu : LocallyInsatiableOn (E.consumption h) (E.utility h)) :
+    ConstrainedLNS (constrainedConsumptionSet E ⊤ h) (constrainedNetUtility E ⊤ h) := by
+  intro v hv ε hε
+  obtain ⟨y, hy, hd, hu'⟩ := hu (E.endowment h + (v : Fin k → ℝ)) hv ε hε
+  let w : (⊤ : Submodule ℝ (Fin k → ℝ)) := ⟨y - E.endowment h, Submodule.mem_top⟩
+  have hw : E.endowment h + (w : Fin k → ℝ) = y := by dsimp [w]; abel
+  refine ⟨w, ?_, ?_, ?_⟩
+  · change E.endowment h + (w : Fin k → ℝ) ∈ E.consumption h
+    rwa [hw]
+  · change ‖y - E.endowment h - (v : Fin k → ℝ)‖ < ε
+    rw [dist_eq_norm] at hd
+    convert hd using 1
+    congr 1
+    abel
+  · change E.utility h (E.endowment h + (v : Fin k → ℝ)) <
+      E.utility h (E.endowment h + (w : Fin k → ℝ))
+    rwa [hw]
+
+/-- With no firms and orthant consumption spaces, the production model is equivalent to the
+existing Definition 16.14 constrained exchange model. -/
+theorem constrainedProduction_no_firms (E : Economy H Empty k)
+    (M : Submodule ℝ (Fin k → ℝ)) (p : M →ₗ[ℝ] ℝ) (m : H → M) (z : Empty → M)
+    (hX : ∀ h, E.consumption h = {x | ∀ i, 0 ≤ x i}) :
+    ConstrainedProductionEquilibrium E M p m z ↔
+      ConstrainedEquilibrium M E.endowment (constrainedNetUtility E M) p m := by
+  have hfeas (h : H) (v : M) :
+      v ∈ constrainedConsumptionSet E M h ↔ v ∈ netTradeSet M (E.endowment h) := by
+    simp only [constrainedConsumptionSet, hX, Set.mem_ofPred, Pi.add_apply, netTradeSet]
+  constructor
+  · intro he
+    refine ⟨fun h => (hfeas h _).mp (he.consumption_mem h), ?_, ?_, ?_⟩
+    · intro h
+      simpa [constrainedProfitIncome] using he.budget h
+    · intro h v hv hb
+      exact he.consumer_optimal h v ((hfeas h v).mpr hv)
+        (by simpa [constrainedProfitIncome] using hb)
+    · simpa using he.clearing
+  · intro he
+    refine ⟨fun h => (hfeas h _).mpr (he.feasible h), ?_, ?_,
+      (fun f => nomatch f), (fun f => nomatch f), ?_⟩
+    · intro h
+      simpa [constrainedProfitIncome] using he.budget h
+    · intro h v hv hb
+      exact he.optimal h v ((hfeas h v).mp hv)
+        (by simpa [constrainedProfitIncome] using hb)
+    · simpa using he.clearing
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# A productive equilibrium in a proper commodity subspace
+
+Kreps I, Problem 16.13, p. 436. A concrete witness verifies that the production
+extension applies beyond exchange economies or complete commodity markets.
+There are two goods, one consumer and one firm. Only the first good trades.
+The firm produces one unit, the consumer owns the firm and consumes (2,1) from
+endowment (1,1). The market subspace is nonzero and proper. Equilibrium,
+nonnegative prices and constrained local insatiability are proved explicitly.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+open Kreps.TimeAndUncertainty.GeneralEquilibrium
+
+/-- A nonzero proper market subspace: only the first of two commodities can be traded or
+produced. -/
+def constrainedExampleSubspace : Submodule ℝ (Fin 2 → ℝ) where
+  carrier := {v | v 1 = 0}
+  zero_mem' := rfl
+  add_mem' hv hw := by simp_all
+  smul_mem' a v hv := by simp_all
+
+/-- One consumer, one firm, endowment (1,1), increasing linear utility, full ownership, and
+production up to one unit of the first good. -/
+def constrainedExampleEconomy : Economy Unit Unit 2 where
+  consumption _ := {x | ∀ i, 0 ≤ x i}
+  utility _ x := x 0 + x 1
+  endowment _ := ![1, 1]
+  endowment_mem _ i := by fin_cases i <;> norm_num
+  production _ := {v | 0 ≤ v 0 ∧ v 0 ≤ 1 ∧ v 1 = 0}
+  production_nonempty _ := ⟨0, by norm_num⟩
+  share _ _ := 1
+  share_nonneg _ _ := zero_le_one
+  share_sum _ := by simp
+
+/-- The equilibrium net trade and production plan (1,0) in the restricted market. -/
+def constrainedExamplePlan : constrainedExampleSubspace := ⟨![1, 0], rfl⟩
+
+/-- The example has genuinely incomplete nontrivial markets: its subspace is neither full nor
+zero. -/
+theorem constrainedExampleSubspace_proper :
+    constrainedExampleSubspace ≠ ⊤ ∧ constrainedExampleSubspace ≠ ⊥ := by
+  constructor
+  · intro he
+    have h : (![0, 1] : Fin 2 → ℝ) ∈ constrainedExampleSubspace := by rw [he]; trivial
+    change (1 : ℝ) = 0 at h
+    exact one_ne_zero h
+  · intro he
+    have h := constrainedExamplePlan.property
+    change (![1, 0] : Fin 2 → ℝ) ∈ constrainedExampleSubspace at h
+    rw [he, Submodule.mem_bot] at h
+    have h0 := congrFun h 0
+    norm_num [constrainedExamplePlan] at h0
+
+/-- Exact constrained equilibrium with production (1,0), consumption (2,1), profit one and
+original ownership income one. -/
+theorem constrainedExample_equilibrium :
+    ConstrainedProductionEquilibrium constrainedExampleEconomy constrainedExampleSubspace
+      (commoditySubspacePrice constrainedExampleSubspace ![1, 0])
+      (fun _ => constrainedExamplePlan) (fun _ => constrainedExamplePlan) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h i
+    fin_cases i <;> norm_num [constrainedConsumptionSet, constrainedExampleEconomy,
+      constrainedExamplePlan]
+  · intro h
+    norm_num [commoditySubspacePrice, constrainedExamplePlan, constrainedProfitIncome,
+      constrainedExampleEconomy, dotProduct, Fin.sum_univ_two]
+  · intro h v _ hb
+    have hv : (v : Fin 2 → ℝ) 1 = 0 := v.property
+    norm_num [commoditySubspacePrice, constrainedExamplePlan, constrainedProfitIncome,
+      constrainedExampleEconomy, dotProduct, Fin.sum_univ_two] at hb
+    norm_num [constrainedNetUtility, constrainedExampleEconomy, constrainedExamplePlan, hv]
+    change 1 + (v : Fin 2 → ℝ) 0 + (1 + (v : Fin 2 → ℝ) 1) ≤ 3
+    rw [hv]
+    linarith
+  · intro f
+    norm_num [constrainedExampleEconomy, constrainedExamplePlan]
+  · intro f v hv
+    change 0 ≤ (v : Fin 2 → ℝ) 0 ∧ (v : Fin 2 → ℝ) 0 ≤ 1 ∧ _ at hv
+    simpa [commoditySubspacePrice, constrainedExamplePlan, dotProduct, Fin.sum_univ_two]
+      using hv.2.1
+  · intro i
+    simp
+
+/-- At every feasible net trade, an arbitrarily small purchase of the traded good strictly
+improves utility while respecting the subspace. -/
+theorem constrainedExample_lns (h : Unit) :
+    ConstrainedLNS
+      (constrainedConsumptionSet constrainedExampleEconomy constrainedExampleSubspace h)
+      (constrainedNetUtility constrainedExampleEconomy constrainedExampleSubspace h) := by
+  intro v hv ε hε
+  let w := v + (ε / 2) • constrainedExamplePlan
+  have hw0 : (w : Fin 2 → ℝ) 0 = (v : Fin 2 → ℝ) 0 + ε / 2 := by
+    simp [w, constrainedExamplePlan]
+  have hw1 : (w : Fin 2 → ℝ) 1 = (v : Fin 2 → ℝ) 1 := by
+    simp [w, constrainedExamplePlan]
+  refine ⟨w, ?_, ?_, ?_⟩
+  · intro i
+    have hi := hv i
+    fin_cases i
+    · change 0 ≤ 1 + (w : Fin 2 → ℝ) 0
+      change 0 ≤ 1 + (v : Fin 2 → ℝ) 0 at hi
+      rw [hw0]
+      linarith
+    · change 0 ≤ 1 + (w : Fin 2 → ℝ) 1
+      rw [hw1]
+      exact hi
+  · have hn : ‖(w : Fin 2 → ℝ) - (v : Fin 2 → ℝ)‖ ≤ ε / 2 := by
+      apply (pi_norm_le_iff_of_nonneg (half_pos hε).le).mpr
+      intro i
+      fin_cases i
+      · change |(w : Fin 2 → ℝ) 0 - (v : Fin 2 → ℝ) 0| ≤ ε / 2
+        rw [hw0, add_sub_cancel_left, abs_of_pos (half_pos hε)]
+      · change |(w : Fin 2 → ℝ) 1 - (v : Fin 2 → ℝ) 1| ≤ ε / 2
+        rw [hw1, sub_self, abs_zero]
+        exact (half_pos hε).le
+    change ‖(w : Fin 2 → ℝ) - (v : Fin 2 → ℝ)‖ < ε
+    exact hn.trans_lt (by linarith)
+  · change 1 + (v : Fin 2 → ℝ) 0 + (1 + (v : Fin 2 → ℝ) 1) <
+      1 + (w : Fin 2 → ℝ) 0 + (1 + (w : Fin 2 → ℝ) 1)
+    rw [hw0, hw1]
+    linarith
+
+/-- A complete witness for the production welfare hypotheses: equilibrium, nonnegative prices,
+constrained local insatiability and a nonzero proper market subspace. -/
+theorem constrainedExample_certificate :
+    ConstrainedProductionEquilibrium constrainedExampleEconomy constrainedExampleSubspace
+      (commoditySubspacePrice constrainedExampleSubspace ![1, 0])
+      (fun _ => constrainedExamplePlan) (fun _ => constrainedExamplePlan) ∧
+    NonnegativePrice (commoditySubspacePrice constrainedExampleSubspace ![1, 0]) ∧
+    (∀ h, ConstrainedLNS
+      (constrainedConsumptionSet constrainedExampleEconomy constrainedExampleSubspace h)
+      (constrainedNetUtility constrainedExampleEconomy constrainedExampleSubspace h)) ∧
+    constrainedExampleSubspace ≠ ⊤ ∧ constrainedExampleSubspace ≠ ⊥ := by
+  refine ⟨constrainedExample_equilibrium, ?_, constrainedExample_lns,
+    constrainedExampleSubspace_proper⟩
+  apply commoditySubspacePrice_nonnegative
+  intro i
+  fin_cases i <;> norm_num
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -11264,3 +11649,31 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.securityCurrencyChange_complete
 #print axioms Kreps.TimeAndUncertainty.problem_16_8_real
 #print axioms Kreps.TimeAndUncertainty.problem_16_8_real_iid
+#print axioms Kreps.TimeAndUncertainty.constrainedConsumptionSet
+#print axioms Kreps.TimeAndUncertainty.constrainedNetUtility
+#print axioms Kreps.TimeAndUncertainty.constrainedProfitIncome
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.mk
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumption_mem
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.budget
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.consumer_optimal
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.production_mem
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.firm_optimal
+#print axioms Kreps.TimeAndUncertainty.ConstrainedProductionEquilibrium.clearing
+#print axioms Kreps.TimeAndUncertainty.constrained_profit_income_sum
+#print axioms Kreps.TimeAndUncertainty.constrained_weak_improvement_cost
+#print axioms Kreps.TimeAndUncertainty.problem_16_13_production
+#print axioms Kreps.TimeAndUncertainty.commoditySubspacePrice
+#print axioms Kreps.TimeAndUncertainty.commoditySubspacePrice_nonnegative
+#print axioms Kreps.TimeAndUncertainty.walrasian_to_constrainedProduction
+#print axioms Kreps.TimeAndUncertainty.constrainedProduction_top_to_walrasian
+#print axioms Kreps.TimeAndUncertainty.constrainedProduction_top_iff
+#print axioms Kreps.TimeAndUncertainty.constrainedLNS_top_of_local_insatiability
+#print axioms Kreps.TimeAndUncertainty.constrainedProduction_no_firms
+#print axioms Kreps.TimeAndUncertainty.constrainedExampleSubspace
+#print axioms Kreps.TimeAndUncertainty.constrainedExampleEconomy
+#print axioms Kreps.TimeAndUncertainty.constrainedExamplePlan
+#print axioms Kreps.TimeAndUncertainty.constrainedExampleSubspace_proper
+#print axioms Kreps.TimeAndUncertainty.constrainedExample_equilibrium
+#print axioms Kreps.TimeAndUncertainty.constrainedExample_lns
+#print axioms Kreps.TimeAndUncertainty.constrainedExample_certificate

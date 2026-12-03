@@ -97,6 +97,9 @@ import TimeAndUncertainty.GenericFinancialMarkets
 import TimeAndUncertainty.SecurityCurrencyChange
 import TimeAndUncertainty.GenericRealMarkets
 
+import TimeAndUncertainty.ConstrainedProduction
+import TimeAndUncertainty.ConstrainedProductionExample
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 

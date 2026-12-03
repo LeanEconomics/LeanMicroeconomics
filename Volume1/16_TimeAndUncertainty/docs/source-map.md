@@ -65,7 +65,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.10, p. 435 | COMPLETE with positive terminal payments explicit: `problem_16_10` proves dimension N−1 for the exact primary security plus calls at all nonmaximal strikes. Increasing enumeration is derived from distinct dividends, so no sorted-label premise remains. The payoff matrix is nonsingular; actual terminal replication yields proportional pricing vectors and full event-tree completeness. `callOptionMarket_viable_quotes` and `callOptionMarket_bookSecurities` provide viability and 16.5 witnesses. A separate viable two-state example with primary dividends (0,1) satisfies 16.5 but is incomplete, documenting why zero payment cannot be added to the result. |
 | 16.11, pp. 435–436 | COMPLETE with full support and all-nonterminal trading explicit: viability iff martingale probabilities, and uniqueness iff completeness under viability; uniqueness alone implies viability and completeness. Original-state information-cell wrappers derive cell masses and next-date conditioning from the primitive partitions. Mathlib PMF preserves all weights and has full support. Bond-only and bond-plus-Arrow examples verify incomplete and complete viable cases. A free Arrow claim satisfies the equations under probabilities (0,1) but is an arbitrage, proving the full-support qualification necessary. |
 | 16.12, p. 436 | COMPLETE: `problem_16_12_epppe`, with arbitrary positive replacement quotes, unchanged consumption, explicit adjusted spot prices and portfolios. Both directions of the general-security/monetary-claims equilibrium bridge are proved. |
-| 16.13, p. 436 | COMPLETE for requested exchange theorem, via `proposition_16_15`. Optional production extension is OPEN. |
+| 16.13, p. 436 | COMPLETE, including the optional production extension: `proposition_16_15` proves exchange welfare, and `problem_16_13_production` proves welfare with firms using the existing Chapter 14 economy, original ownership and endogenous profit income. Full-subspace and no-firm equivalences prove compatibility with the earlier models. `constrainedExample_certificate` verifies all welfare hypotheses for a productive equilibrium in a nonzero proper subspace. The separate dynamic firms meta-proposition/Problem 16.15 remains open. |
 | 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
 | 16.15, p. 436 | OPEN: fully specified firms/financial plans meta-proposition and subsequent-owner caveat. |
 | 16.16, p. 436 | COMPLETE: `problem_16_16` proves exact no-disposal and destructive equilibria for endowments (10.5,18,0)/(10.5,0,18) and the footnote technology. The firm finances the unit input by savings debt, pays strictly positive dividends, and clears its books without shareholder levies. Both equity prices are positive. Both initial owners prefer disposal despite its lower equity value and strictly lower discounted profit. Terminal replication, the actual Chapter-14 production benchmark, coordinate/utility bounds, Alice’s later cancellation incentive and Bob’s resulting inability to deliver are proved. |
@@ -374,3 +374,30 @@ strict wheat prices from `WheatRegularConsumers` using the existing theorem.
 The exceptional null set may depend on the fixed equilibrium prices. These
 results assert neither simultaneous implementation at every price vector nor
 completeness at every viable quote vector for a particular dividend draw.
+
+## Constrained welfare with production
+
+Problem 16.13's optional extension uses the existing attributed Chapter 14
+`Economy`: consumption sets, utilities, endowments, technologies and ownership
+shares are retained. Consumers' net trades and firms' production plans lie in
+one fixed subspace. A linear price functional values those trades and plans.
+Firms maximize profit, and consumers receive their original shares of actual
+profits. Market clearing permits free disposal.
+
+The proof uses constrained local insatiability to show that a weak improvement
+costs at least profit income and a strict improvement costs more. Full firm
+ownership equates aggregate profit income and aggregate profit. Nonnegative
+subspace prices and profit maximization contradict the cost of a feasible Pareto
+improvement. No convexity, full commodity trading or strictly positive price
+assumption is needed. Production alternatives remain in the same fixed subspace.
+
+`constrainedProduction_top_iff` proves exact equivalence with the original
+Chapter 14 Walrasian equilibrium when the subspace is full, and local insatiability
+transports through the endowment/net-trade translation. With no firms and orthant
+consumption, `constrainedProduction_no_firms` proves equivalence with the existing
+Definition 16.14 constrained exchange model. A separate two-good example has one
+consumer, one firm, endowment (1,1), production (1,0) and consumption (2,1).
+Only the first commodity trades: the subspace is nonzero and proper. Equilibrium,
+nonnegative prices and constrained local insatiability are all explicitly proved.
+This closes the optional all-at-once production exercise; it does not supply the
+dynamic firm financing and equity model required by Problem 16.15.
