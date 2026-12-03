@@ -45,7 +45,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | Security-price indeterminacy, pp. 417–418 | COMPLETE: `problem_16_12` constructs arbitrary positive claim prices in the monetary-claims vocabulary; `problem_16_12_epppe` proves the literal general-security EPPPE statement on the original event tree. New spot prices and exactly clearing portfolios are explicitly constructed. |
 | Hart example and Figure 16.2, pp. 420–422 | OPEN: all four equilibria, explicit utility/preference witnesses, Pareto ranking and the perturbation discussion. |
 | Incomplete-market existence and welfare comparisons, pp. 423–424 | OPEN: explicit counterexamples for nonexistence and harmful market expansion where demanded by the source. |
-| Complete-market firms meta-proposition, pp. 425–427 | OPEN: production/financing/dividend model, equity supply one, initial shareholder ownership and Modigliani–Miller statement. |
+| Complete-market firms meta-proposition, pp. 425–427 | PARTIAL: `FirmFinancing` proves book-clearing financing iff nonnegative dividends have the same present value, exact operating/contingent valuation, normalized-profit invariance, cash-flow Modigliani–Miller, and initial-shareholder budget invariance/monotonicity. `InitialEquity` proves actual initial-position cash accounting, supply-one equivalence and preservation of completeness after adjoining fairly priced equity. Two explicit financing/equity examples are verified. OPEN: full dynamic equilibrium correspondence, endogenous equity quotes in that equilibrium, joint consumer/firm clearing and the subsequent-owner technology caveat. |
 | Alice–Bob destruction example, pp. 427–430; Table 16.2 | COMPLETE for the literal example and table: `aliceBob_shutdown_equilibrium` and `aliceBob_destruction_equilibrium` prove feasibility, global utility optimality and exact goods/savings/equity clearing. `aliceBob_regular` proves all maintained consumer assumptions. `aliceBob_complete_equilibrium` supplies the exact benchmark. `EquityCompleteness` derives terminal replication and the consolidated budget. Unanimous improvement and the failure of equity-value/profit maximization are proved. All Table 16.2 prices, positions, consumptions and utility entries have explicit rational error certificates. |
 | Subsequent shareholder incentives and price-taking discussion, pp. 430–431 | COMPLETE for the literal Alice–Bob incentive comparison: `alice_postTrade_cancellation` proves Alice’s strict fixed-portfolio preference, while `bob_postTrade_cancellation_infeasible` proves Bob cannot meet his state-one debt. `aliceBob_negative_value_preferred` proves the ex-ante failure of equity-value maximization. General subsequent-owner qualifications remain part of the OPEN firms meta-proposition/Problem 16.15. |
 
@@ -67,7 +67,7 @@ no unproved conclusion is supplied as a substitute premise. Broader book coverag
 | 16.12, p. 436 | COMPLETE: `problem_16_12_epppe`, with arbitrary positive replacement quotes, unchanged consumption, explicit adjusted spot prices and portfolios. Both directions of the general-security/monetary-claims equilibrium bridge are proved. |
 | 16.13, p. 436 | COMPLETE, including the optional production extension: `proposition_16_15` proves exchange welfare, and `problem_16_13_production` proves welfare with firms using the existing Chapter 14 economy, original ownership and endogenous profit income. Full-subspace and no-firm equivalences prove compatibility with the earlier models. `constrainedExample_certificate` verifies all welfare hypotheses for a productive equilibrium in a nonzero proper subspace. The separate dynamic firms meta-proposition/Problem 16.15 remains open. |
 | 16.14, p. 436 | OPEN: Hart phenomenon with one state of nature. |
-| 16.15, p. 436 | OPEN: fully specified firms/financial plans meta-proposition and subsequent-owner caveat. |
+| 16.15, p. 436 | PARTIAL: exact firm-book financing criteria, nonnegative dividends, normalized NPV objective, financing-invariant dividend values and initial-shareholder budgets, actual initial-equity cash receipts, supply-one accounting, complete-market preservation and explicit productive financing witnesses. The full general dynamic firms equilibrium correspondence and subsequent-owner technology caveat remain OPEN. |
 | 16.16, p. 436 | COMPLETE: `problem_16_16` proves exact no-disposal and destructive equilibria for endowments (10.5,18,0)/(10.5,0,18) and the footnote technology. The firm finances the unit input by savings debt, pays strictly positive dividends, and clears its books without shareholder levies. Both equity prices are positive. Both initial owners prefer disposal despite its lower equity value and strictly lower discounted profit. Terminal replication, the actual Chapter-14 production benchmark, coordinate/utility bounds, Alice’s later cancellation incentive and Bob’s resulting inability to deliver are proved. |
 
 No numerical illustration, finite special case, assumption of an equilibrium, or copied declaration
@@ -401,3 +401,48 @@ Only the first commodity trades: the subspace is nonzero and proper. Equilibrium
 nonnegative prices and constrained local insatiability are all explicitly proved.
 This closes the optional all-at-once production exercise; it does not supply the
 dynamic firm financing and equity model required by Problem 16.15.
+
+## General firm-financing and initial-equity foundations
+
+Problem 16.15 was reviewed with the specification on pp. 425–427. `FirmBooksClear`
+requires legitimate trading in exogenous securities, nonnegative dividends, and
+exact cash balance at each contingency. State-price valuation proves that dividends
+and operations have identical present value. Under the existing completeness
+dimension condition, every nonnegative schedule with that value can be financed;
+in particular all dividends can be paid at an arbitrarily chosen terminal node.
+Such a plan exists exactly when operating present value is nonnegative. No book-
+clearing equation or transfer-space membership is taken as a substitute for
+constructing the required legitimate financing portfolio.
+
+Operating cash is the actual spot price times the production vector at each
+node. Its state-price value equals the existing contingent-commodity valuation.
+Dividing by the positive root state price gives the source's initial-contingency
+profit objective; scaling all state prices leaves that objective unchanged.
+Any two cleared financing plans for the same operations have the same dividend
+value. Complete exogenous markets consolidate income-augmented household budgets,
+so fixed-shareholder attainable consumption sets are unchanged by this financing
+choice. For nonnegative initial shares, increasing operating value expands those
+sets. These statements concern feasible budgets and do not assume utility maxima
+exist or assert that every shareholder strictly gains.
+
+`InitialEquity` treats the root's initial owners explicitly. Actual inherited
+shares differ from the zero-initial-position convention in `Securities`.
+Subtracting initial ownership yields a legitimate deviation portfolio exactly;
+actual cash receipts equal baseline dividends plus its transfer. Initial shares
+summing to one make supply-one clearing equivalent to zero-sum deviations.
+Fair state prices make the value of legitimate equity cash receipts equal the
+value of initial ownership. Adjoining any fairly priced security family to a
+complete exogenous market preserves the transfer space exactly.
+
+The concrete bond/Arrow witness has state prices (1,1/2,1/2) and operating cash
+(-1,2,2). Financing holdings (-1,0) give dividends (0,1,1); holdings (-2,2)
+give dividends (0,2,0). Every firm budget balances, dividends are nonnegative,
+all portfolios are legitimate, and both dividend streams have value one.
+Both corresponding equities have quote one and preserve market completeness.
+This is a productive financing example, not a full production EPPPE certificate.
+
+The general forward/reverse dynamic equilibrium correspondence, joint clearing
+of consumer and firm portfolios, endogenous equity quotes within that model, and
+the subsequent-owner production-technology caveat remain open. The proved cash-
+flow and fixed-shareholder assertions are not reported as the full general-
+equilibrium Modigliani–Miller result.

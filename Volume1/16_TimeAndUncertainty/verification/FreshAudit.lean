@@ -10821,6 +10821,506 @@ theorem constrainedExample_certificate :
 
 end Kreps.TimeAndUncertainty
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Firms' financing and dividend plans
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436. A firm chooses an
+operating cash flow, a legitimate portfolio in the exogenous securities, and
+nonnegative dividends. Its books must clear at every contingency. Complete
+markets finance exactly the dividend schedules with the same present value;
+one may distribute all value at any chosen terminal node. The fixed-price
+Modigliani–Miller cash-flow identity and fixed-shareholder budget independence
+are proved, using the existing transfer space and consolidated-budget results.
+
+These are building blocks for the general firms theorem, not a complete
+dynamic production equilibrium correspondence. Consumer/firm market clearing,
+endogenous equity quotes, initial-owner optimality and the subsequent-owner
+technology caveat must still be assembled and verified in that theorem.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S K : Type*} [Fintype N] [Fintype S] [Fintype K]
+
+/-- A firm trades legitimately, distributes nonnegative dividends, and clears its operating and
+financing cash flows exactly at every contingency. -/
+def FirmBooksClear (A : Securities N S) (cash dividend : N → ℝ)
+    (finance : N → S → ℝ) : Prop :=
+  Legitimate A finance ∧ (∀ n, 0 ≤ dividend n) ∧
+    ∀ n, cash n + transfer A finance n = dividend n
+
+/-- Cleared books imply that the dividend stream and operating cash flow have the same state-
+price value. -/
+theorem firmBooksClear_value {A : Securities N S} {π cash dividend : N → ℝ}
+    {finance : N → S → ℝ} (hπ : π ∈ PricingVectors (transferSpace A))
+    (hf : FirmBooksClear A cash dividend finance) : π ⬝ᵥ dividend = π ⬝ᵥ cash := by
+  have hzero := hπ.2 _ ((mem_transferSpace A _).mpr ⟨finance, hf.1, rfl⟩)
+  have he : dividend = cash + transfer A finance := funext (fun n => (hf.2.2 n).symm)
+  rw [he, dotProduct_add, hzero, add_zero]
+
+/-- A nonnegative dividend schedule financed without an external injection requires nonnegative
+operating present value. -/
+theorem firmBooksClear_nonnegative_value {A : Securities N S} {π cash dividend : N → ℝ}
+    {finance : N → S → ℝ} (hπ : π ∈ PricingVectors (transferSpace A))
+    (hf : FirmBooksClear A cash dividend finance) : 0 ≤ π ⬝ᵥ cash := by
+  rw [← firmBooksClear_value hπ hf]
+  exact Finset.sum_nonneg (fun n _ => mul_nonneg (hπ.1 n).le (hf.2.1 n))
+
+/-- Complete exogenous markets finance exactly the nonnegative dividend schedules with the same
+present value as operating cash flow. -/
+theorem firmBooksClear_iff [Nonempty N] {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (cash dividend : N → ℝ) :
+    (∃ finance, FirmBooksClear A cash dividend finance) ↔
+      (∀ n, 0 ≤ dividend n) ∧ π ⬝ᵥ dividend = π ⬝ᵥ cash := by
+  constructor
+  · rintro ⟨finance, hf⟩
+    exact ⟨hf.2.1, firmBooksClear_value hπ hf⟩
+  · rintro ⟨hnonneg, hvalue⟩
+    have hmem : dividend - cash ∈ transferSpace A := by
+      apply (complete_mem_iff hπ hd _).mpr
+      rw [dotProduct_sub, hvalue, sub_self]
+    obtain ⟨finance, hfinance, he⟩ := (mem_transferSpace A _).mp hmem
+    refine ⟨finance, hfinance, hnonneg, ?_⟩
+    intro n
+    rw [he]
+    simp
+
+open Classical in
+/-- Any nonnegative-value operating plan can be financed with its whole dividend paid at any
+designated node, including a terminal contingency. -/
+theorem firmBooksClear_single_payout {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (cash : N → ℝ) (hcash : 0 ≤ π ⬝ᵥ cash) (payout : N) :
+    ∃ finance, FirmBooksClear A cash (Pi.single payout ((π ⬝ᵥ cash) / π payout)) finance := by
+  classical
+  let : Nonempty N := ⟨payout⟩
+  apply (firmBooksClear_iff hπ hd _ _).mpr
+  refine ⟨?_, ?_⟩
+  · intro n
+    by_cases hn : n = payout <;>
+      simp [hn, div_nonneg hcash (hπ.1 payout).le]
+  · simp [dotProduct_single, mul_div_cancel₀ _ (hπ.1 payout).ne']
+
+/-- A production cash flow admits legitimate financing and nonnegative dividends exactly when
+its state-price value is nonnegative. -/
+theorem firmBooksClear_exists_iff [Nonempty N] {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) (cash : N → ℝ) :
+    (∃ dividend finance, FirmBooksClear A cash dividend finance) ↔ 0 ≤ π ⬝ᵥ cash := by
+  constructor
+  · rintro ⟨dividend, finance, hf⟩
+    exact firmBooksClear_nonnegative_value hπ hf
+  · intro hc
+    obtain ⟨n⟩ := ‹Nonempty N›
+    obtain ⟨finance, hf⟩ := firmBooksClear_single_payout hπ hd cash hc n
+    exact ⟨_, finance, hf⟩
+
+/-- The cash-flow part of Modigliani–Miller, pp. 426–427: at fixed prices, every
+financing/dividend plan clearing the same operating books has the same present value. -/
+theorem firmBooksClear_modigliani_miller {A : Securities N S}
+    {π cash d₁ d₂ : N → ℝ} {f₁ f₂ : N → S → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (h₁ : FirmBooksClear A cash d₁ f₁) (h₂ : FirmBooksClear A cash d₂ f₂) :
+    π ⬝ᵥ d₁ = π ⬝ᵥ d₂ := (firmBooksClear_value hπ h₁).trans (firmBooksClear_value hπ h₂).symm
+
+/-- Spot-market cash flow from a contingency-stamped production plan. -/
+noncomputable def firmOperatingCash (r : N → K → ℝ) (z : N → K → ℝ) : N → ℝ :=
+  fun n => r n ⬝ᵥ z n
+
+/-- Valuing operating cash flow at state prices equals the existing all-at-once contingent-
+commodity valuation. -/
+theorem firmOperatingCash_contingentValue (π : N → ℝ) (r z : N → K → ℝ) :
+    π ⬝ᵥ firmOperatingCash r z = contingentValue (fun n k => π n * r n k) z := by
+  simp only [firmOperatingCash, contingentValue, dotProduct, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro n _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+/-- The existing individual dynamic budget augmented by an exogenous contingency income stream,
+with legitimate trading and nonnegative consumption. -/
+def IncomeFeasiblePlan (A : Securities N S) (r : N → K → ℝ) (e x : N → K → ℝ)
+    (income : N → ℝ) (y : N → S → ℝ) : Prop :=
+  Legitimate A y ∧ NonnegativeBundle x ∧
+    ∀ n, r n ⬝ᵥ x n ≤ r n ⬝ᵥ e n + income n + transfer A y n
+
+/-- Complete exogenous markets consolidate every income-augmented household budget into the
+exact present-value inequality. -/
+theorem incomeFeasiblePlan_iff [Nonempty N] {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (e x : N → K → ℝ) (income : N → ℝ) :
+    (∃ y, IncomeFeasiblePlan A r e x income y) ↔ NonnegativeBundle x ∧
+      contingentValue (fun n k => π n * r n k) x ≤
+        contingentValue (fun n k => π n * r n k) e + π ⬝ᵥ income := by
+  have hvalue : π ⬝ᵥ (fun n => r n ⬝ᵥ x n - r n ⬝ᵥ e n - income n) =
+      contingentValue (fun n k => π n * r n k) x -
+        contingentValue (fun n k => π n * r n k) e - π ⬝ᵥ income := by
+    change π ⬝ᵥ (firmOperatingCash r x - firmOperatingCash r e - income) = _
+    rw [dotProduct_sub, dotProduct_sub, firmOperatingCash_contingentValue,
+      firmOperatingCash_contingentValue]
+  constructor
+  · rintro ⟨y, hy, hx, hb⟩
+    refine ⟨hx, ?_⟩
+    have hv := (proposition_16_9a hπ hd
+      (fun n => r n ⬝ᵥ x n - r n ⬝ᵥ e n - income n)).mp
+      ⟨transfer A y, (mem_transferSpace _ _).mpr ⟨y, hy, rfl⟩,
+        fun n => by linarith [hb n]⟩
+    rw [hvalue] at hv
+    linarith
+  · rintro ⟨hx, hb⟩
+    have hv : π ⬝ᵥ (fun n => r n ⬝ᵥ x n - r n ⬝ᵥ e n - income n) ≤ 0 := by
+      rw [hvalue]
+      linarith
+    obtain ⟨m, hm, hbound⟩ := (proposition_16_9a hπ hd _).mpr hv
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace A m).mp hm
+    exact ⟨y, hy, hx, fun n => by linarith [hbound n]⟩
+
+/-- Higher income present value expands the set of consumption bundles attainable through
+legitimate trading. -/
+theorem incomeFeasiblePlan_monotone [Nonempty N] {A : Securities N S} {π : N → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (r : N → K → ℝ) (e x : N → K → ℝ) {a b : N → ℝ}
+    (hab : π ⬝ᵥ a ≤ π ⬝ᵥ b) :
+    (∃ y, IncomeFeasiblePlan A r e x a y) → ∃ y, IncomeFeasiblePlan A r e x b y := by
+  rw [incomeFeasiblePlan_iff hπ hd, incomeFeasiblePlan_iff hπ hd]
+  exact fun h => ⟨h.1, h.2.trans (add_le_add le_rfl hab)⟩
+
+/-- A fixed shareholder's attainable consumption set is unchanged by replacing one cleared
+financing/dividend plan by another for the same operating cash flow. -/
+theorem financed_shareholder_budget_independent [Nonempty N] {A : Securities N S}
+    {π cash d₁ d₂ : N → ℝ} {f₁ f₂ : N → S → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (h₁ : FirmBooksClear A cash d₁ f₁) (h₂ : FirmBooksClear A cash d₂ f₂)
+    (r : N → K → ℝ) (e x : N → K → ℝ) (share : ℝ) :
+    (∃ y, IncomeFeasiblePlan A r e x (share • d₁) y) ↔
+      ∃ y, IncomeFeasiblePlan A r e x (share • d₂) y := by
+  rw [incomeFeasiblePlan_iff hπ hd, incomeFeasiblePlan_iff hπ hd]
+  rw [dotProduct_smul, dotProduct_smul, firmBooksClear_modigliani_miller hπ h₁ h₂]
+
+/-- Nonnegative initial shareholders can finance every old attainable bundle when operating
+present value increases, regardless of either cleared financing plan. -/
+theorem financed_shareholder_budget_monotone [Nonempty N] {A : Securities N S}
+    {π c₁ c₂ d₁ d₂ : N → ℝ} {f₁ f₂ : N → S → ℝ}
+    (hπ : π ∈ PricingVectors (transferSpace A))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1)
+    (h₁ : FirmBooksClear A c₁ d₁ f₁) (h₂ : FirmBooksClear A c₂ d₂ f₂)
+    (hprofit : π ⬝ᵥ c₁ ≤ π ⬝ᵥ c₂) (r : N → K → ℝ) (e x : N → K → ℝ)
+    {share : ℝ} (hshare : 0 ≤ share) :
+    (∃ y, IncomeFeasiblePlan A r e x (share • d₁) y) →
+      ∃ y, IncomeFeasiblePlan A r e x (share • d₂) y := by
+  apply incomeFeasiblePlan_monotone hπ hd r e x
+  rw [dotProduct_smul, dotProduct_smul, firmBooksClear_value hπ h₁,
+    firmBooksClear_value hπ h₂]
+  exact mul_le_mul_of_nonneg_left hprofit hshare
+
+/-- Profit in initial-contingency units, exactly the normalized objective on pp. 426–427. -/
+noncomputable def firmNetPresentProfit (π : N → ℝ) (r z : N → K → ℝ) (root : N) : ℝ :=
+  (π ⬝ᵥ firmOperatingCash r z) / π root
+
+/-- Normalization at a positive root state price preserves the exact ordering of production
+profits in the Chapter 14 contingent-commodity valuation. -/
+theorem firmNetPresentProfit_order (π : N → ℝ) (r z w : N → K → ℝ) (root : N)
+    (hroot : 0 < π root) :
+    firmNetPresentProfit π r z root ≤ firmNetPresentProfit π r w root ↔
+      contingentValue (fun n k => π n * r n k) z ≤
+        contingentValue (fun n k => π n * r n k) w := by
+  simp only [firmNetPresentProfit, div_le_div_iff_of_pos_right hroot,
+    firmOperatingCash_contingentValue]
+
+/-- Multiplying all state prices by the same positive factor leaves the firm's normalized
+profit exactly unchanged. -/
+theorem firmNetPresentProfit_scale (π : N → ℝ) (r z : N → K → ℝ) (root : N)
+    {a : ℝ} (ha : 0 < a) : firmNetPresentProfit (a • π) r z root =
+      firmNetPresentProfit π r z root := by
+  simp only [firmNetPresentProfit, smul_dotProduct, Pi.smul_apply, smul_eq_mul]
+  exact mul_div_mul_left _ _ ha.ne'
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Initial ownership, actual equity trades and redundant securities
+
+Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436. Equity differs from
+zero-supply securities: initial shares are inherited at the root and actual
+holdings sum to one. Subtracting the initial ownership baseline converts actual
+legitimate equity trades into the existing transfer model. Actual cash receipts
+split into baseline dividends and zero-value trading transfers. The full value
+of legitimate equity receipts is therefore the value of initial ownership.
+
+A separate construction adjoins fairly priced securities to an exogenous
+complete market and proves exact equality of transfer spaces. No completeness
+assumption about the enlarged market is introduced. These identities support,
+but do not by themselves complete, the general dynamic firms theorem.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+variable {N S F H : Type*} [Fintype N] [Fintype S] [Fintype F] [Fintype H]
+
+/-- Combine the exogenous market and an additional security family on the same predecessor
+structure. -/
+def adjoinSecurities (A : Securities N S) (B : Securities N F) : Securities N (S ⊕ F) where
+  predecessor := A.predecessor
+  trades n := Sum.elim (A.trades n) (B.trades n)
+  price n := Sum.elim (A.price n) (B.price n)
+  dividend n := Sum.elim (A.dividend n) (B.dividend n)
+
+omit [Fintype N] [Fintype S] [Fintype F] in
+/-- A joint portfolio is legitimate exactly when both component portfolios are legitimate. -/
+theorem adjoinSecurities_legitimate (A : Securities N S) (B : Securities N F)
+    (ht : B.predecessor = A.predecessor) (y : N → S ⊕ F → ℝ) :
+    Legitimate (adjoinSecurities A B) y ↔
+      Legitimate A (fun n s => y n (.inl s)) ∧ Legitimate B (fun n f => y n (.inr f)) := by
+  simp only [Legitimate, adjoinSecurities, inherited, Sum.forall, Sum.elim_inl, Sum.elim_inr,
+    forall_and, ht]
+
+omit [Fintype N] in
+/-- Actual cash transfers split additively across the two security families. -/
+theorem adjoinSecurities_transfer (A : Securities N S) (B : Securities N F)
+    (ht : B.predecessor = A.predecessor) (y : N → S ⊕ F → ℝ) :
+    transfer (adjoinSecurities A B) y =
+      transfer A (fun n s => y n (.inl s)) + transfer B (fun n f => y n (.inr f)) := by
+  funext n
+  simp [transfer, adjoinSecurities, inherited, ht, Fintype.sum_sum_type]
+
+/-- One state-price vector pricing both families prices every legitimate combined portfolio. -/
+theorem adjoinSecurities_pricing (A : Securities N S) (B : Securities N F)
+    (ht : B.predecessor = A.predecessor) {π : N → ℝ}
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hB : π ∈ PricingVectors (transferSpace B)) :
+    π ∈ PricingVectors (transferSpace (adjoinSecurities A B)) := by
+  refine ⟨hA.1, ?_⟩
+  intro z hz
+  obtain ⟨y, hy, rfl⟩ := (mem_transferSpace _ _).mp hz
+  have hleg := (adjoinSecurities_legitimate A B ht y).mp hy
+  rw [adjoinSecurities_transfer A B ht, dotProduct_add]
+  rw [hA.2 _ ((mem_transferSpace _ _).mpr ⟨_, hleg.1, rfl⟩),
+    hB.2 _ ((mem_transferSpace _ _).mpr ⟨_, hleg.2, rfl⟩), add_zero]
+
+/-- Adding fairly priced securities to an already complete exogenous market preserves its
+transfer space exactly. -/
+theorem adjoinSecurities_complete [Nonempty N] (A : Securities N S) (B : Securities N F)
+    (ht : B.predecessor = A.predecessor) {π : N → ℝ}
+    (hA : π ∈ PricingVectors (transferSpace A))
+    (hB : π ∈ PricingVectors (transferSpace B))
+    (hd : Module.finrank ℝ (transferSpace A) = Fintype.card N - 1) :
+    transferSpace (adjoinSecurities A B) = transferSpace A := by
+  apply le_antisymm
+  · intro z hz
+    exact (complete_mem_iff hA hd z).mpr ((adjoinSecurities_pricing A B ht hA hB).2 z hz)
+  · intro z hz
+    obtain ⟨y, hy, rfl⟩ := (mem_transferSpace _ _).mp hz
+    let v : N → S ⊕ F → ℝ := fun n => Sum.elim (y n) 0
+    refine (mem_transferSpace _ _).mpr ⟨v, ?_, ?_⟩
+    · apply (adjoinSecurities_legitimate A B ht v).mpr
+      exact ⟨hy, legitimate_zero B⟩
+    · rw [adjoinSecurities_transfer A B ht]
+      change transfer A y + transfer B 0 = transfer A y
+      have hz : transfer B 0 = 0 := (transferLinear B).map_zero
+      rw [hz, add_zero]
+
+/-- Shares held at the start of a contingency, using initial ownership when there is no
+predecessor. -/
+def initialEquityInherited (B : Securities N F) (initial : F → ℝ)
+    (y : N → F → ℝ) (n : N) (f : F) : ℝ :=
+  (B.predecessor n).elim (initial f) (fun m => y m f)
+
+/-- Actual equity holdings can change only when the firm's shares trade, with initial ownership
+included. -/
+def LegitimateEquity (B : Securities N F) (initial : F → ℝ) (y : N → F → ℝ) : Prop :=
+  ∀ n f, ¬ B.trades n f → y n f = initialEquityInherited B initial y n f
+
+/-- Actual equity cash receipts: inherited shares collect dividends and liquidation proceeds,
+and final holdings are purchased at the current quote. -/
+noncomputable def initialEquityCash (B : Securities N F) (initial : F → ℝ)
+    (y : N → F → ℝ) (n : N) : ℝ :=
+  ∑ f, (initialEquityInherited B initial y n f * (B.price n f + B.dividend n f) -
+    y n f * B.price n f)
+
+omit [Fintype N] [Fintype F] in
+/-- Subtracting the initial ownership baseline gives exactly the existing zero-endowment
+legitimate-portfolio condition. -/
+theorem legitimateEquity_iff (B : Securities N F) (initial : F → ℝ) (y : N → F → ℝ) :
+    LegitimateEquity B initial y ↔ Legitimate B (fun n f => y n f - initial f) := by
+  constructor
+  · intro h n f hn
+    have he := h n f hn
+    dsimp [initialEquityInherited] at he
+    dsimp [inherited]
+    cases hp : B.predecessor n <;> simp only [hp, Option.elim_none, Option.elim_some] at he ⊢ <;>
+      linarith
+  · intro h n f hn
+    have he := h n f hn
+    dsimp [inherited] at he
+    dsimp [initialEquityInherited]
+    cases hp : B.predecessor n <;> simp only [hp, Option.elim_none, Option.elim_some] at he ⊢ <;>
+      linarith
+
+omit [Fintype N] in
+/-- Equity cash receipts equal baseline initial-share dividends plus the cash transfer from
+deviations in holdings. -/
+theorem initialEquityCash_decomposition (B : Securities N F) (initial : F → ℝ)
+    (y : N → F → ℝ) (n : N) :
+    initialEquityCash B initial y n = (∑ f, initial f * B.dividend n f) +
+      transfer B (fun m f => y m f - initial f) n := by
+  simp only [initialEquityCash, transfer, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro f _
+  dsimp [initialEquityInherited, inherited]
+  cases B.predecessor n <;> simp only [Option.elim_none, Option.elim_some] <;> ring
+
+/-- At fair prices, the present value of any legitimate equity trading plan equals the dividend
+value of initial ownership. -/
+theorem initialEquityCash_value (B : Securities N F) (initial : F → ℝ)
+    (y : N → F → ℝ) {π : N → ℝ} (hπ : π ∈ PricingVectors (transferSpace B))
+    (hy : LegitimateEquity B initial y) :
+    π ⬝ᵥ initialEquityCash B initial y = ∑ f, initial f * (π ⬝ᵥ (fun n => B.dividend n f)) := by
+  have htrans := hπ.2 _ ((mem_transferSpace B _).mpr
+    ⟨_, (legitimateEquity_iff B initial y).mp hy, rfl⟩)
+  have he : initialEquityCash B initial y = (fun n => ∑ f, initial f * B.dividend n f) +
+      transfer B (fun m f => y m f - initial f) :=
+    funext (initialEquityCash_decomposition B initial y)
+  rw [he, dotProduct_add, htrans, add_zero]
+  simp only [dotProduct, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro f _
+  apply Finset.sum_congr rfl
+  intro n _
+  ring
+
+omit [Fintype N] [Fintype F] in
+/-- When initial owners hold the entire firm, actual equity supply one is equivalent to zero-sum
+deviations from their initial positions. -/
+theorem equity_supply_one_iff (initial : H → F → ℝ) (hinit : ∀ f, ∑ h, initial h f = 1)
+    (y : H → N → F → ℝ) :
+    (∀ n f, ∑ h, y h n f = 1) ↔ ∀ n f, ∑ h, (y h n f - initial h f) = 0 := by
+  simp only [Finset.sum_sub_distrib, hinit, sub_eq_zero]
+
+omit [Fintype N] [Fintype F] in
+/-- Keeping the initial ownership shares at all contingencies is a legitimate equity strategy. -/
+theorem initialEquity_constant_legitimate (B : Securities N F) (initial : F → ℝ) :
+    LegitimateEquity B initial (fun _ => initial) := by
+  apply (legitimateEquity_iff B initial _).mpr
+  simp only [sub_self]
+  change Legitimate B 0
+  exact legitimate_zero B
+
+end Kreps.TimeAndUncertainty
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Two exact financing and equity plans for one productive firm
+
+Kreps I, pp. 426–427 and Problem 16.15, p. 436. A concrete witness uses the
+already verified two-state bond/Arrow market with state prices (1,1/2,1/2).
+The operating cash flow is (-1,2,2). Borrowing one bond produces dividends
+(0,1,1); borrowing two bonds and buying two Arrow claims instead produces
+(0,2,0). Both plans are legitimate and clear all firm books, have nonnegative
+dividends and present value one. Both corresponding equities have fair initial
+quote one, and adjoining either preserves the original market's completeness.
+This verifies the financing/accounting foundations, not a full production EPPPE.
+-/
+
+namespace Kreps.TimeAndUncertainty
+
+/-- Borrow one unit in the existing complete bond/Arrow market to finance input one and output
+two in each terminal state; shareholders receive one in each state. -/
+theorem borrowing_finances_production :
+    FirmBooksClear (twoStateBondArrow (1 / 2)) ![-1, 2, 2] ![0, 1, 1]
+      (fun _ => ![-1, 0]) := by
+  refine ⟨twoStateBondArrow_constant_legitimate _ _, ?_, ?_⟩
+  · intro n
+    fin_cases n <;> norm_num
+  · intro n
+    rw [twoStateBondArrow_transfer]
+    fin_cases n <;> norm_num
+
+/-- Borrow two bonds and buy two Arrow claims for the same production; shareholders instead
+receive two only in the first terminal state. -/
+theorem state_debt_finances_production :
+    FirmBooksClear (twoStateBondArrow (1 / 2)) ![-1, 2, 2] ![0, 2, 0]
+      (fun _ => ![-2, 2]) := by
+  refine ⟨twoStateBondArrow_constant_legitimate _ _, ?_, ?_⟩
+  · intro n
+    fin_cases n <;> norm_num
+  · intro n
+    rw [twoStateBondArrow_transfer]
+    fin_cases n <;> norm_num
+
+/-- Actual firm equity trades initially, is quoted at one, and pays the specified terminal
+dividends. -/
+def financedExampleEquity (d : Fin 3 → ℝ) : Securities (Fin 3) Unit where
+  predecessor := twoTerminalTree.predecessor
+  trades n _ := n = 0
+  price n _ := if n = 0 then 1 else 0
+  dividend n _ := d n
+
+/-- Either example dividend pattern is priced at one by the same positive state-price vector
+(1,1/2,1/2). -/
+theorem financedExampleEquity_pricing (d : Fin 3 → ℝ) (hd : d 1 + d 2 = 2) :
+    ![1, (1 / 2 : ℝ), 1 / 2] ∈ PricingVectors (transferSpace (financedExampleEquity d)) := by
+  apply presentValue_pricing twoTerminalTree _ rfl (by
+    intro n
+    fin_cases n <;> norm_num)
+  intro n s hn
+  change n = 0 at hn
+  subst n
+  have hr (m : Fin 3) : 0 ∈ ancestry twoTerminalTree m := root_mem_ancestry _ _
+  norm_num [financedExampleEquity, presentValuePrice, futureDividendValue,
+    StrictDescendant, hr, Fin.sum_univ_succ]
+  linarith
+
+/-- Adding either endogenous equity payout to the existing complete exogenous market preserves
+transfer dimension two. -/
+theorem financedExampleEquity_complete (d : Fin 3 → ℝ) (hd : d 1 + d 2 = 2) :
+    Module.finrank ℝ (transferSpace
+      (adjoinSecurities (twoStateBondArrow (1 / 2)) (financedExampleEquity d))) = 2 := by
+  have hA : ![1, (1 / 2 : ℝ), 1 / 2] ∈ PricingVectors
+      (transferSpace (twoStateBondArrow (1 / 2))) := by
+    convert twoStateBondArrow_pricing (by norm_num : (0 : ℝ) < 1 / 2)
+      (by norm_num : (1 / 2 : ℝ) < 1) using 1
+    norm_num
+  have hc := twoStateBondArrow_complete (by norm_num : (0 : ℝ) < 1 / 2)
+    (by norm_num : (1 / 2 : ℝ) < 1)
+  rw [adjoinSecurities_complete (twoStateBondArrow (1 / 2)) (financedExampleEquity d)
+    rfl hA (financedExampleEquity_pricing d hd) hc]
+  simpa using hc
+
+/-- Both explicit financing plans and the common operating cash flow have exact present value
+one. -/
+theorem financedExample_dividend_values :
+    ![1, (1 / 2 : ℝ), 1 / 2] ⬝ᵥ ![-1, 2, 2] = 1 ∧
+    ![1, (1 / 2 : ℝ), 1 / 2] ⬝ᵥ ![0, 1, 1] = 1 ∧
+    ![1, (1 / 2 : ℝ), 1 / 2] ⬝ᵥ ![0, 2, 0] = 1 := by
+  norm_num [dotProduct, Fin.sum_univ_succ]
+
+end Kreps.TimeAndUncertainty
+
 set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.Securities
 #print axioms Kreps.TimeAndUncertainty.Securities.mk
@@ -11677,3 +12177,39 @@ set_option linter.style.longLine false
 #print axioms Kreps.TimeAndUncertainty.constrainedExample_equilibrium
 #print axioms Kreps.TimeAndUncertainty.constrainedExample_lns
 #print axioms Kreps.TimeAndUncertainty.constrainedExample_certificate
+#print axioms Kreps.TimeAndUncertainty.FirmBooksClear
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_value
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_nonnegative_value
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_iff
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_single_payout
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_exists_iff
+#print axioms Kreps.TimeAndUncertainty.firmBooksClear_modigliani_miller
+#print axioms Kreps.TimeAndUncertainty.firmOperatingCash
+#print axioms Kreps.TimeAndUncertainty.firmOperatingCash_contingentValue
+#print axioms Kreps.TimeAndUncertainty.IncomeFeasiblePlan
+#print axioms Kreps.TimeAndUncertainty.incomeFeasiblePlan_iff
+#print axioms Kreps.TimeAndUncertainty.incomeFeasiblePlan_monotone
+#print axioms Kreps.TimeAndUncertainty.financed_shareholder_budget_independent
+#print axioms Kreps.TimeAndUncertainty.financed_shareholder_budget_monotone
+#print axioms Kreps.TimeAndUncertainty.firmNetPresentProfit
+#print axioms Kreps.TimeAndUncertainty.firmNetPresentProfit_order
+#print axioms Kreps.TimeAndUncertainty.firmNetPresentProfit_scale
+#print axioms Kreps.TimeAndUncertainty.adjoinSecurities
+#print axioms Kreps.TimeAndUncertainty.adjoinSecurities_legitimate
+#print axioms Kreps.TimeAndUncertainty.adjoinSecurities_transfer
+#print axioms Kreps.TimeAndUncertainty.adjoinSecurities_pricing
+#print axioms Kreps.TimeAndUncertainty.adjoinSecurities_complete
+#print axioms Kreps.TimeAndUncertainty.initialEquityInherited
+#print axioms Kreps.TimeAndUncertainty.LegitimateEquity
+#print axioms Kreps.TimeAndUncertainty.initialEquityCash
+#print axioms Kreps.TimeAndUncertainty.legitimateEquity_iff
+#print axioms Kreps.TimeAndUncertainty.initialEquityCash_decomposition
+#print axioms Kreps.TimeAndUncertainty.initialEquityCash_value
+#print axioms Kreps.TimeAndUncertainty.equity_supply_one_iff
+#print axioms Kreps.TimeAndUncertainty.initialEquity_constant_legitimate
+#print axioms Kreps.TimeAndUncertainty.borrowing_finances_production
+#print axioms Kreps.TimeAndUncertainty.state_debt_finances_production
+#print axioms Kreps.TimeAndUncertainty.financedExampleEquity
+#print axioms Kreps.TimeAndUncertainty.financedExampleEquity_pricing
+#print axioms Kreps.TimeAndUncertainty.financedExampleEquity_complete
+#print axioms Kreps.TimeAndUncertainty.financedExample_dividend_values

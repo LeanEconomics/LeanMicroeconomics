@@ -6,6 +6,7 @@ The [source map](docs/source-map.md) inventories all remaining results, examples
 
 | Source | Checked result | Module |
 | --- | --- | --- |
+| Problem 16.15 foundations, pp. 425–427, 436 | Proved: exact financing criteria, cash-flow present-value invariance, initial-equity accounting, preservation of completeness and two explicit financing plans. Partial: general dynamic equilibrium correspondence and the subsequent-owner caveat remain open. | `FirmFinancing`, `InitialEquity`, `FirmFinancingExample` |
 | Problem 16.8, pp. 433–434 | Proved: simultaneous generic block-minor rank, almost-sure dynamic completeness and financial implementation, literal i.i.d./uniform laws, the sharp security-count bound, and real-dividend implementation for each fixed Walrasian equilibrium. | `PolynomialNull`, `GenericMatrixRank`, `TerminalDividendMarkets`, `GenericFinancialMarkets`, `SecurityCurrencyChange`, `GenericRealMarkets` |
 | Problem 16.9(a–d), pp. 434–435 | Proved: the literal seven-node economy has a unique Walrasian allocation and normalized prices, exact financial and real-dividend equilibria, and an explicit different incomplete-market equilibrium in part (d). | `SevenLogEconomy`, `SevenSecurities`, `SevenDynamicEquilibria` |
 | Problem 16.16, p. 436 | Proved: exact debt-financed productive equilibria with positive equity and dividends, unanimous preference for disposal, profit comparison, full Walrasian benchmark, explicit utility bounds and later shareholder conflict. | `FinancedEquity`, `ProductiveAliceBob`, `ProductiveWelfare` |
@@ -50,6 +51,7 @@ with exact source revisions recorded in `THIRD_PARTY_NOTICES.md`.
 
 | Module | Purpose |
 | --- | --- |
+| `FirmFinancing`, `InitialEquity`, `FirmFinancingExample` | Exact book-clearing financing, dividend-value/budget invariance, initial ownership and supply-one accounting, redundant equity, and concrete financing witnesses. |
 | `ConstrainedProduction`, `ConstrainedProductionExample` | Constrained welfare with original production/ownership primitives, exact equilibrium equivalences and a concrete productive witness in a nonzero proper subspace. |
 | `PolynomialNull`, `GenericMatrixRank` | Polynomial null sets under independent real draws and simultaneous full rank of all block-sum minors. |
 | `TerminalDividendMarkets`, `GenericFinancialMarkets` | Local successor rank gives full dynamic completeness; literal random-dividend assumptions implement Walrasian allocations almost surely. |

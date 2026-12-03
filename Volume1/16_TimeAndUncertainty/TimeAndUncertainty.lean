@@ -100,6 +100,11 @@ import TimeAndUncertainty.GenericRealMarkets
 import TimeAndUncertainty.ConstrainedProduction
 import TimeAndUncertainty.ConstrainedProductionExample
 
+import TimeAndUncertainty.FirmFinancing
+import TimeAndUncertainty.InitialEquity
+
+import TimeAndUncertainty.FirmFinancingExample
+
 /-!
 # Chapter 16: General Equilibrium, Time, and Uncertainty
 
