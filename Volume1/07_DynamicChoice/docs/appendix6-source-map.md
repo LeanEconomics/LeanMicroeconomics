@@ -33,7 +33,7 @@ unbounded theory and from the stationary discounted applications.
 | A6.12, pp. 521–527 | Literal applications, especially television purchase and Bayesian bandit | Infinite-horizon consumption complete: exact Bellman iteration, finite geometric-limit proof, constructed optimal policy, comparison against arbitrary feasible contingent plans and the Ionescu–Tulcea probability-law bridge. Television purchase and Bayesian bandit remain pending. |
 | A6.13, pp. 527–528 | Other optimality criteria, nonstandard preference and continuous-time extensions | Expository scope discussion. No assertion that the preceding theorems establish these extensions. |
 | A6.14, pp. 528–530 | Multi-armed bandits, index comparison claims, applicability restrictions and complexity | Pending mathematical claims. Expository comparisons need explicit source qualifications. |
-| A6.15, pp. 530–533 | Problems 8–11, listed below | Problem 8 complete; Problems 9–11 pending. |
+| A6.15, pp. 530–533 | Problems 8–11, listed below | Problems 8–9 complete; Problems 10–11 pending. |
 
 ## Literal applications and concluding problems
 
@@ -47,7 +47,7 @@ unbounded theory and from the stationary discounted applications.
 | 6, pp. 488, 514–516 | Two-button machine, exact four payoffs and transition probabilities, discount 0.98 | Complete. `example_6_optimal` proves always Y maximizes actual expected infinite payoff over all history policies; `example_6_value` gives 355.50. `ButtonPolicyIteration` certifies the initial always-X values, printed rounding, deviations and both improvement steps. |
 | 7, pp. 488–489 | Bayesian bandit, payout 12, fee 1, good-type success probability 1/3, initial good-type probability 0.8, discount 0.9 | Pending |
 | 8(a–b), p. 530 | Button machine with action-based versus action-and-signal-based transitions, policy as a function of discount | Complete for every discount in [0,1). `problem_8a` proves Y is optimal below 10/11 and X above, with both optimal at the threshold. `problem_8b` proves Y is optimal at every discount for the signal-dependent version. Each result compares actual expected infinite payments against every history-dependent policy, after any observed history. |
-| 9, pp. 530–531 | Two-state control problem, rewards 1 and 2, return probability 0.9, discount 0.8 | Pending |
+| 9, pp. 530–531 | Two-state control problem, rewards 1 and 2, return probability 0.9, discount 0.8 | Complete. `RandomReturnControl.problem_9` compares beta at every visit to X against every full-history policy under constructed infinite path laws. `problem_9_values` gives exact optimal values 230/43 at X and 180/43 at Y; `alpha_gap` gives the strict one-step loss 3/43 for alpha at X. |
 | 10, pp. 531–532 | Sequential cost-reducing research, unknown best cost in `{7,4,1}`, success probability 1/2, monopoly production and irreversible research stopping | Pending |
 | 11(a–d), pp. 532–533 | Forest harvesting with deterministic growth, random wood prices, irreversible growth cessation and partially observed growth state | Pending |
 
@@ -128,3 +128,13 @@ explicit initial probability 0.75 unambiguously specifies the X state.
 The rendered pp. 515 and 530 were checked in addition to the surrounding text.
 This completes these examples, not the general state-reduction or policy-iteration
 sections and not the other stationary applications.
+
+## Random return control, Problem 9
+
+The rendered pp. 530–531 specify zero reward at Y, return probability 9/10,
+rewards one and two at X, and discount 4/5. `RandomReturnControl` preserves each
+of these primitives. Histories retain every state, and a competing policy can
+choose its action using the complete past. At Y its prescribed action is ignored,
+as required by the source. The constructed transition law then yields actual
+expected infinite rewards. Beta attains the Bellman bound, with values 230/43
+and 180/43; alpha loses 3/43 in its one-step comparison at X.

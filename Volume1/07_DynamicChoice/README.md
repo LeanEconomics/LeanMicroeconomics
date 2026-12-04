@@ -19,16 +19,17 @@ probability-one subset suffices for the one-sided bound and convergence conditio
 The [source map](docs/source-map.md) records the main chapter coverage and the substantial
 outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 567 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 540 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 579 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 552 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 803 named declarations across 60 modules.
+compilation and the transitive-axiom audit of all 824 named declarations across 61 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |
+| [RandomReturnControl](DynamicChoice/RandomReturnControl.lean) | 12 | Literal Appendix Problem 9, exact values and optimality against all history policies under constructed infinite path laws. |
 | [BinaryControl](DynamicChoice/BinaryControl.lean) | 14 | State-dependent binary expectation, telescoping Bellman verification and the exact fair-expectation special case. |
 | [BinaryControlPaths](DynamicChoice/BinaryControlPaths.lean) | 5 | Constructed infinite controlled path laws, finite coordinate integrals and discounted realized-reward expectation. |
 | [ButtonMachine](DynamicChoice/ButtonMachine.lean) | 24 | Literal Example 6 and both Problem 8 variants: global full-history optimality, exact values and discount threshold 10/11. |

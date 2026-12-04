@@ -65,6 +65,8 @@ import DynamicChoice.BinaryControlPaths
 import DynamicChoice.ButtonMachine
 import DynamicChoice.ButtonPolicyIteration
 
+import DynamicChoice.RandomReturnControl
+
 /-!
 # Dynamic choice
 
