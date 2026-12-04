@@ -35,7 +35,7 @@ Copied supporting theorems are reusable infrastructure, not substitutes for sour
 | Literal fixed-share counterexample | 313 | Proved | `FixedShareExample`: prices `(1,2)` and `(2,1)`, each income 20; choices `(7,6.5)`, `(7,6)`, `(6,7)`, `(6.5,7)`. Totals `(13,13.5)` and `(13.5,13)` cost 40 at their own price and 39.5 at the other. Explicit continuous concave locally nonsatiated utilities rationalize individual observations; no locally nonsatiated aggregate utility rationalizes both totals. |
 | Indirect-utility comparative-statics paragraph | 315 | Corrected and proved | `EndowmentComparativeStatics` proves quasiconvexity in prices at fixed endowment, monotonicity in the endowment, and strict monotonicity under local insatiability. Every mixed-price affordable bundle is affordable at one original price, while larger endowments expand the budget. The rendered page's price-antitonicity claim is disproved by `EndowmentPriceCounterexample`: continuous locally insatiable `u(x)=x₁`, fixed endowment `(0,1)`, and prices `(1,1) ≤ (1,2)` give values 1 and 2. All explicit claims in this paragraph are now settled. |
 | Individual excess-demand revealed preference | 317 | Proved | `excessDemand_no_mutual_strict_affordability`: two optimizing net trades cannot both be strictly affordable at the other observation's prices. Derived from utility maximization and local insatiability, with no uniqueness assumption. |
-| Figure 13.1 | 318 | Partial | `HomotheticCounterexample` supplies continuous locally nonsatiated homothetic preferences with opposite endpoint demands. The figure's specific indifference/production-set geometry and its netput interpretation remain open. |
+| Figure 13.1 | 318–319 | Proved | `FigureGeometry` realizes both qualitative panels with explicit formulas, exact two interior consumer optima and two second-quadrant netput optima at unit prices, nonconvex preferences/technology, continuous monotone locally nonsatiated utility, a closed free-disposal technology without free output, actual excess demand, common tangencies and 100-agent aggregation of the derived optimizer sets. |
 | 100-consumer/101-point example | 318–319 | Proved | `twoPoint_minkowski_eq_range` proves the exact integer-grid equality, `example_100_consumers_101_points` proves the count 101, and `example_100_consumers_perCapita` proves the literal hundredth-step grid. `example_100_consumers_perCapita_not_convex` proves it remains nonconvex. Distinct endpoint bundles are the only nondegeneracy assumption. The copied two-point approximation bounds remain available separately. |
 | General replication convexification | 319–324 | Proved with corrected radius convention | Full finite-dimensional Shapley–Folkman, scalar largest-radii bound, exact scaling and heterogeneous sequence bounds. Copied bounded-identical-set Hausdorff convergence is separately available and is not substituted for the scalar inner-radius theorem. |
 | Aumann aggregation and measurable selections | 324–326 | Open | Define the integral of a measurable set-valued map through integrable selections, state precise nonatomicity/measurability/integrable-bound hypotheses, and prove convexity. A finite population approximation does not complete this result. |
@@ -67,3 +67,27 @@ Production definitions are the same MWG foundations used in Chapter 9's checkpoi
 Demand and preference foundations are the same earlier Kreps/MWG definitions. A name match
 alone is insufficient: future results must provide domain, optimizer, norm and endowment
 bridges explicitly. The root coordinator owns the joint consistency audit.
+
+## Figure 13.1: optimizer geometry and netputs
+
+The figure and surrounding text on pp. 318–319 were reviewed from rendered pages.
+They prescribe qualitative geometry, not numerical formulas. `FigureGeometry`
+uses the polynomial P(t)=t+(9-((t-1)(t-3))²)/32 and the capped frontier
+G(t)=P(min(t,4)). Its derivative is positive on [0,4], with unit slopes at one
+and three. This is an explicit realization of the illustrated optimization
+geometry, not a claim that the drawing specifies this unique curve.
+
+The consumer has u(x)=G(x₀)+x₁, unit prices and income four. The complete demand
+set is exactly {(1,3),(3,1)}. Utility is continuous, monotone and locally
+nonsatiated, but not quasiconcave. The indifference curve through both optima
+is explicitly parametrized; its midpoint lies strictly above the budget line.
+With endowment (2,2), the existing `ExcessDemand` correspondence is exactly
+{(-1,1),(1,-1)}, with the same original utility-maximization problem.
+
+The production set is {z | z₀≤0, z₁≤G(-z₀)}: inputs are negative, outputs positive,
+and all southwest netputs are feasible. Closedness, inactivity, free disposal
+and no free output are proved. At unit prices its entire supply set consists
+of (-1,1+9/32) and (-3,3+9/32), each with profit 9/32. The midpoint is infeasible.
+Both optimizer sets and the excess-demand set are explicitly nonconvex. The
+existing replication theorems yield exactly 101 aggregate choices for one
+hundred copies of either actual optimizer set and the literal consumer grid.

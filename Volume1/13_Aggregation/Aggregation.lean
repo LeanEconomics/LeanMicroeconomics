@@ -77,6 +77,8 @@ import Aggregation.QuasilinearThreshold
 import Aggregation.AggregateIntegrability
 import Aggregation.GormanIndirectUtility
 
+import Aggregation.FigureGeometry
+
 /-!
 # Chapter 13: Aggregation
 Independent package; see the source map for coverage and remaining obligations.

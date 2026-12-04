@@ -6,6 +6,7 @@ The [source map](docs/source-map.md) inventories the numbered results, examples 
 
 | Source | Checked result | Module |
 | --- | --- | --- |
+| Figure 13.1, pp. 318–319 | Proved: explicit continuous monotone utility and closed free-disposal technology, exact two-point demand/netput supply at equal prices, nonconvex preferences/technology/optimizer sets, original excess-demand correspondence, common tangencies and actual 100-agent replication. | `FigureGeometry` |
 | Proposition 13.1, pp. 308–309 | Proved: extended-real profits, supply sets, and attainment aggregate. | `FirmAggregation` |
 | Proposition 13.2, pp. 311–312 | Proved: identical convex homothetic preferences aggregate as full demand correspondences for every nonnegative income distribution. | `Antonelli` |
 | Quasilinear example, p. 313 | Corrected and proved: finite surplus attainment yields the stated high-income affine demands and aggregate distribution independence; an explicit strictly concave counterexample shows that the threshold need not exist otherwise. | `QuasilinearBundles`, `QuasilinearThreshold` |
@@ -49,6 +50,7 @@ are formalized; see [corrections](docs/corrections.md). The proofs never assume 
 
 | Module or directory | Purpose |
 | --- | --- |
+| `FigureGeometry` | Explicit qualitative realization of both Figure 13.1 panels, exact optimizer and net-trade sets, and connection to 100-agent replication. |
 | `AggregateIntegrability`, `GormanIndirectUtility` | Local aggregation of actual derivatives and Slutsky conditions; the Gorman formula derived through Roy identity. |
 | `AffineEngelCurves` | Distribution independence implies common affine Engel slopes on open convex income ranges. |
 | `QuasilinearBundles`, `QuasilinearThreshold` | Finite-target demand, common affine slopes, actual aggregate independence and the missing-threshold counterexample. |
