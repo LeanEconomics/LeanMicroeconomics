@@ -194,3 +194,15 @@ was located in that search. The block-minor application provides an explicit
 identity-matrix evaluation and simultaneous almost-sure full rank. An upstream
 review should check broader existing zero-set APIs and the appropriate generality
 and namespace; this is a reuse candidate, not a novelty claim or submission.
+
+Chapter 7 packages binary controlled transitions and Bellman verification in
+[BinaryControl](Volume1/07_DynamicChoice/DynamicChoice/BinaryControl.lean) and
+[BinaryControlPaths](Volume1/07_DynamicChoice/DynamicChoice/BinaryControlPaths.lean).
+The pinned Mathlib revision `5ed2965256430c3649e86755f9576b54eca72435` was searched
+for Bellman-named declarations; none were found. The path construction reuses
+`Kernel.traj`, its finite marginal and composition theorems, and `lintegral_tsum`.
+The additions provide a reusable bridge from elementary branching expectations
+to actual infinite-path reward integrals and prove bounded-candidate verification
+for arbitrary history dependence. A broader Markov-reward API review, general
+transition kernels and an appropriate namespace should precede any upstream
+proposal. This is a reuse candidate, not a novelty claim or submission.

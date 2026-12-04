@@ -19,16 +19,20 @@ probability-one subset suffices for the one-sided bound and convergence conditio
 The [source map](docs/source-map.md) records the main chapter coverage and the substantial
 outstanding [Appendix 6 scope](docs/appendix6-source-map.md).
 
-The library contains 515 theorems, including 27 attributed prerequisite theorems from
-Chapter 1 and 488 new Chapter 7/Appendix 6 theorems. Completion of a source item is
+The library contains 567 theorems, including 27 attributed prerequisite theorems from
+Chapter 1 and 540 new Chapter 7/Appendix 6 theorems. Completion of a source item is
 stated separately from checking the current library's proofs.
 
 This checkpoint passed all 14 verifier regression tests, the full Lake build, fresh source
-compilation and the transitive-axiom audit of all 729 named declarations across 56 modules.
+compilation and the transitive-axiom audit of all 803 named declarations across 60 modules.
 The generated verification record identifies the checked source snapshot.
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |
+| [BinaryControl](DynamicChoice/BinaryControl.lean) | 14 | State-dependent binary expectation, telescoping Bellman verification and the exact fair-expectation special case. |
+| [BinaryControlPaths](DynamicChoice/BinaryControlPaths.lean) | 5 | Constructed infinite controlled path laws, finite coordinate integrals and discounted realized-reward expectation. |
+| [ButtonMachine](DynamicChoice/ButtonMachine.lean) | 24 | Literal Example 6 and both Problem 8 variants: global full-history optimality, exact values and discount threshold 10/11. |
+| [ButtonPolicyIteration](DynamicChoice/ButtonPolicyIteration.lean) | 9 | Exact initial and improved policies, certified printed rounding, one-step deviations and infinite expected-value improvement. |
 | [Basic](DynamicChoice/Basic.lean) | 5 | Attributed Chapter 1 preference and choice definitions. |
 | [Rationalization](DynamicChoice/Rationalization.lean) | 12 | Attributed Chapter 1 rationalization and utility-choice facts. |
 | [FiniteUtility](DynamicChoice/FiniteUtility.lean) | 10 | Attributed finite utility representation from lower contour cardinalities. |

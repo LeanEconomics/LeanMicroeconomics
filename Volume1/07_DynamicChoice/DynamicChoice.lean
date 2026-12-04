@@ -60,6 +60,11 @@ import DynamicChoice.TransienceGap
 import DynamicChoice.StoppingPaths
 import DynamicChoice.StoppingExamples
 
+import DynamicChoice.BinaryControl
+import DynamicChoice.BinaryControlPaths
+import DynamicChoice.ButtonMachine
+import DynamicChoice.ButtonPolicyIteration
+
 /-!
 # Dynamic choice
 

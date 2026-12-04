@@ -8484,6 +8484,725 @@ theorem loss_even_unimprovable :
 
 end Kreps.DynamicChoice
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Binary transitions with history-dependent probabilities
+
+Kreps I, Appendix 6, pp. 488, 510 and 530. Repeated branching and Bellman
+verification retain arbitrary history dependence of the state, transitions and
+rewards. Nonnegative bounded candidate values suffice for infinite-horizon
+attainment when the discount factor is below one.
+-/
+
+namespace Kreps.DynamicChoice.BinaryControl
+
+open Filter
+open scoped Topology BigOperators
+
+variable {H : Type*}
+
+/-- Finite expectations under a binary transition with state-dependent probabilities. -/
+noncomputable def expectation (p : H → ℝ) (step : H → Bool → H) :
+    ℕ → (H → ℝ) → H → ℝ
+  | 0, f, h => f h
+  | n + 1, f, h => p h * expectation p step n f (step h false) +
+      (1 - p h) * expectation p step n f (step h true)
+
+variable (p : H → ℝ) (step : H → Bool → H)
+
+/-- Every finite transition preserves constants. -/
+theorem expectation_const (n : ℕ) (c : ℝ) (h : H) :
+    expectation p step n (fun _ => c) h = c := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [expectation, ih]; ring
+
+/-- Finite expectations preserve addition. -/
+theorem expectation_add (n : ℕ) (f g : H → ℝ) (h : H) :
+    expectation p step n (fun k => f k + g k) h =
+      expectation p step n f h + expectation p step n g h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [expectation, ih]; ring
+
+/-- Finite expectations commute with scalar multiplication. -/
+theorem expectation_mul (n : ℕ) (c : ℝ) (f : H → ℝ) (h : H) :
+    expectation p step n (fun k => c * f k) h = c * expectation p step n f h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [expectation, ih]; ring
+
+/-- The last transition can be integrated after all preceding transitions. -/
+theorem expectation_succ_end (n : ℕ) (f : H → ℝ) (h : H) :
+    expectation p step n (fun k => p k * f (step k false) +
+      (1 - p k) * f (step k true)) h = expectation p step (n + 1) f h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [expectation, ih]
+
+variable (hp : ∀ h, 0 ≤ p h ∧ p h ≤ 1)
+
+include hp in
+/-- Probabilistic branching preserves pointwise order. -/
+theorem expectation_mono (n : ℕ) {f g : H → ℝ} (hfg : ∀ h, f h ≤ g h)
+    (h : H) : expectation p step n f h ≤ expectation p step n g h := by
+  induction n generalizing h with
+  | zero => exact hfg h
+  | succ n ih =>
+      exact add_le_add (mul_le_mul_of_nonneg_left (ih _) (hp h).1)
+        (mul_le_mul_of_nonneg_left (ih _) (sub_nonneg.mpr (hp h).2))
+
+include hp in
+/-- Nonnegative rewards have nonnegative expected values. -/
+theorem expectation_nonneg (n : ℕ) {f : H → ℝ} (hf : ∀ h, 0 ≤ f h) (h : H) :
+    0 ≤ expectation p step n f h := by
+  simpa only [expectation_const] using expectation_mono p step hp n hf h
+
+/-- Expected utility before a finite horizon. -/
+noncomputable def truncation (δ : ℝ) (r : H → ℝ) (N : ℕ) (h : H) : ℝ :=
+  ∑ n ∈ Finset.range N, δ ^ n * expectation p step n r h
+
+include hp in
+/-- A one-step Bellman bound survives taking preceding expectations. -/
+theorem expected_bellman_bound (δ : ℝ) (r V : H → ℝ)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) ≤ V h) (n : ℕ) (h : H) :
+    expectation p step n r h + δ * expectation p step (n + 1) V h ≤
+      expectation p step n V h := by
+  have he := expectation_mono p step hp n hb h
+  rw [expectation_add, expectation_mul, expectation_succ_end] at he
+  exact he
+
+include hp in
+/-- Telescoping the Bellman inequality bounds every finite policy payoff. -/
+theorem truncation_bound {δ : ℝ} (hδ : 0 ≤ δ) (r V : H → ℝ)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) ≤ V h) (N : ℕ) (h : H) :
+    truncation p step δ r N h + δ ^ N * expectation p step N V h ≤ V h := by
+  induction N with
+  | zero => simp [truncation, expectation]
+  | succ N ih =>
+      have he := mul_le_mul_of_nonneg_left
+        (expected_bellman_bound p step hp δ r V hb N h) (pow_nonneg hδ N)
+      simp only [truncation, Finset.sum_range_succ, pow_succ] at *
+      nlinarith
+
+include hp in
+/-- A nonnegative candidate bounds the truncated payoff itself. -/
+theorem truncation_le {δ : ℝ} (hδ : 0 ≤ δ) (r V : H → ℝ) (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) ≤ V h) (N : ℕ) (h : H) :
+    truncation p step δ r N h ≤ V h := by
+  have ht := truncation_bound p step hp hδ r V hb N h
+  have hn := mul_nonneg (pow_nonneg hδ N) (expectation_nonneg p step hp N hV h)
+  linarith
+
+include hp in
+/-- Nonnegative rewards satisfying the Bellman bound have a summable expectation series. -/
+theorem rewards_summable {δ : ℝ} (hδ : 0 ≤ δ) (r V : H → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) ≤ V h) (h : H) :
+    Summable (fun n => δ ^ n * expectation p step n r h) :=
+  summable_of_sum_range_le
+    (fun n => mul_nonneg (pow_nonneg hδ n) (expectation_nonneg p step hp n hr h))
+    (fun N => truncation_le p step hp hδ r V hV hb N h)
+
+include hp in
+/-- The full infinite expected payoff of an arbitrary history policy obeys the Bellman bound. -/
+theorem total_le {δ : ℝ} (hδ : 0 ≤ δ) (r V : H → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (hV : ∀ h, 0 ≤ V h)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) ≤ V h) (h : H) :
+    (∑' n, δ ^ n * expectation p step n r h) ≤ V h :=
+  (rewards_summable p step hp hδ r V hr hV hb h).tsum_le_of_sum_range_le
+    (fun N => truncation_le p step hp hδ r V hV hb N h)
+
+/-- Bellman equality telescopes exactly, without requiring stationarity of the policy. -/
+theorem truncation_eq (δ : ℝ) (r V : H → ℝ)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) = V h) (N : ℕ) (h : H) :
+    truncation p step δ r N h + δ ^ N * expectation p step N V h = V h := by
+  induction N with
+  | zero => simp [truncation, expectation]
+  | succ N ih =>
+      have he := congrArg (fun f => expectation p step N f h) (funext hb)
+      rw [expectation_add, expectation_mul, expectation_succ_end] at he
+      have hem := congrArg (fun x => δ ^ N * x) he
+      simp only [truncation, Finset.sum_range_succ, pow_succ] at *
+      nlinarith
+
+include hp in
+/-- A bounded nonnegative Bellman solution is attained by its equality policy. -/
+theorem total_eq {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (r V : H → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (hV : ∀ h, 0 ≤ V h) (hM : ∀ h, V h ≤ M)
+    (hb : ∀ h, r h + δ * (p h * V (step h false) +
+      (1 - p h) * V (step h true)) = V h) (h : H) :
+    (∑' n, δ ^ n * expectation p step n r h) = V h := by
+  have hs := rewards_summable p step hp hδ r V hr hV (fun k => (hb k).le) h
+  have ht : Tendsto (fun n => δ ^ n * expectation p step n V h) atTop (𝓝 0) := by
+    apply squeeze_zero
+      (fun n => mul_nonneg (pow_nonneg hδ n) (expectation_nonneg p step hp n hV h))
+      (fun n => mul_le_mul_of_nonneg_left ?_ (pow_nonneg hδ n))
+      (by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hδ hδ').mul_const M)
+    simpa only [expectation_const] using expectation_mono p step hp n hM h
+  have he := hs.hasSum.tendsto_sum_nat.add ht
+  simp only [add_zero] at he
+  have hf : (fun N => (∑ n ∈ Finset.range N, δ ^ n * expectation p step n r h) +
+      δ ^ N * expectation p step N V h) = fun _ => V h :=
+    funext (fun N => truncation_eq p step δ r V hb N h)
+  rw [hf] at he
+  exact tendsto_nhds_unique he tendsto_const_nhds
+
+/-- The fair-return expectation used for the earlier savings example is an exact special case. -/
+theorem fair_expectation (n : ℕ) (f : List Bool → ℝ) (h : List Bool) :
+    expectation (fun _ => 1 / 2) (fun k b => b :: k) n f h = binaryExpectation n f h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp only [expectation, binaryExpectation, ih]; ring
+
+end Kreps.DynamicChoice.BinaryControl
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Probability laws for binary controlled histories
+
+Kreps I, Appendix 6, pp. 492–494 and 514–516. Countable states may encode the
+entire observed history and past actions. The infinite path law is constructed
+from the transition probabilities, and finite expectations are identified with
+its coordinate integrals. Nonnegative discounted rewards are integrated by Tonelli.
+-/
+
+namespace Kreps.DynamicChoice.BinaryControl
+
+open MeasureTheory ProbabilityTheory Preorder
+open scoped ENNReal
+
+variable {H : Type*} [Countable H] [MeasurableSpace H] [MeasurableSingletonClass H]
+variable (q : H → Set.Icc (0 : ℝ) 1) (step : H → Bool → H)
+
+/-- The probability kernel of the next binary observation and resulting controlled state. -/
+noncomputable def transition (t : ℕ) :
+    Kernel (PartialHistory (fun _ => H) t) H where
+  toFun := fun h => ENNReal.ofReal (q (h ⟨t, Finset.mem_Iic.mpr le_rfl⟩)) •
+      Measure.dirac (step (h ⟨t, Finset.mem_Iic.mpr le_rfl⟩) false) +
+    ENNReal.ofReal (1 - (q (h ⟨t, Finset.mem_Iic.mpr le_rfl⟩) : ℝ)) •
+      Measure.dirac (step (h ⟨t, Finset.mem_Iic.mpr le_rfl⟩) true)
+  measurable' := measurable_of_countable _
+
+/-- Each controlled transition has total mass one. -/
+theorem transition_isMarkov (t : ℕ) : IsMarkovKernel (transition q step t) := by
+  constructor
+  intro h
+  constructor
+  simp only [transition, Kernel.coe_mk, Measure.add_apply, Measure.smul_apply,
+    Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_add (q _).property.1 (sub_nonneg.mpr (q _).property.2)]
+  simp
+
+attribute [instance] transition_isMarkov
+
+/-- The infinite probability law starting from any observed controlled history. -/
+noncomputable def pathLaw (h : H) : Measure (ℕ → H) :=
+  conditionalPathLaw (transition q step) 0 (fun _ => h)
+
+/-- The constructed path law is a probability measure. -/
+theorem pathLaw_probability (h : H) : IsProbabilityMeasure (pathLaw q step h) :=
+  inferInstanceAs
+    (IsProbabilityMeasure (conditionalPathLaw (transition q step) 0 (fun _ => h)))
+
+attribute [instance] pathLaw_probability
+
+/-- Nonnegative finite expectation under the controlled binary transitions. -/
+noncomputable def nonnegativeExpectation : ℕ → (H → ℝ≥0∞) → H → ℝ≥0∞
+  | 0, f, h => f h
+  | n + 1, f, h => ENNReal.ofReal (q h) * nonnegativeExpectation n f (step h false) +
+      ENNReal.ofReal (1 - (q h : ℝ)) * nonnegativeExpectation n f (step h true)
+
+omit [Countable H] [MeasurableSpace H] [MeasurableSingletonClass H] in
+/-- Real and extended nonnegative finite expectations agree. -/
+theorem expectation_ofReal (n : ℕ) (f : H → ℝ) (hf : ∀ h, 0 ≤ f h) (h : H) :
+    ENNReal.ofReal (expectation (fun k => q k) step n f h) =
+      nonnegativeExpectation q step n (fun k => ENNReal.ofReal (f k)) h := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih =>
+      rw [expectation, ENNReal.ofReal_add
+        (mul_nonneg (q h).property.1
+          (expectation_nonneg (fun k => q k) step (fun k => (q k).property) n hf _))
+        (mul_nonneg (sub_nonneg.mpr (q h).property.2)
+          (expectation_nonneg (fun k => q k) step (fun k => (q k).property) n hf _))]
+      simp only [ENNReal.ofReal_mul (q h).property.1,
+        ENNReal.ofReal_mul (sub_nonneg.mpr (q h).property.2), nonnegativeExpectation, ih]
+
+/-- A constructed path's finite-date expectation is exactly repeated controlled branching. -/
+theorem pathLaw_coordinate (f : H → ℝ≥0∞) (n a : ℕ)
+    (h : PartialHistory (fun _ => H) a) :
+    (∫⁻ ω, f (ω (a + n)) ∂conditionalPathLaw (transition q step) a h) =
+      nonnegativeExpectation q step n f (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) := by
+  induction n generalizing a h with
+  | zero =>
+      have he : ∀ᵐ ω ∂conditionalPathLaw (transition q step) a h,
+          f (ω (a + 0)) = f (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) := by
+        filter_upwards [conditionalPathLaw_support (transition q step) a h] with ω hω
+        exact congrArg f (congrFun hω ⟨a, Finset.mem_Iic.mpr le_rfl⟩)
+      rw [lintegral_congr_ae he]
+      simp [nonnegativeExpectation]
+  | succ n ih =>
+      have hm : Measurable (fun ω : ℕ → H => f (ω (a + (n + 1)))) :=
+        (measurable_of_countable f).comp (measurable_pi_apply _)
+      rw [conditionalPathLaw_lintegral (transition q step) (Nat.le_succ a) h hm]
+      have he : (fun k => ∫⁻ ω, f (ω (a + (n + 1)))
+          ∂conditionalPathLaw (transition q step) (a + 1) k) =
+          fun k => nonnegativeExpectation q step n f
+            (k ⟨a + 1, Finset.mem_Iic.mpr le_rfl⟩) := by
+        funext k
+        rw [show a + (n + 1) = (a + 1) + n by omega]
+        exact ih (a + 1) k
+      rw [he]
+      have hmap := congrArg
+        (fun κ : Kernel (PartialHistory (fun _ => H) a) (H) => κ h)
+        (Kernel.map_partialTraj_succ_self (X := fun _ => H)
+          (κ := (transition q step)) a)
+      rw [Kernel.map_apply _ (measurable_pi_apply _)] at hmap
+      rw [← lintegral_map (measurable_of_countable _)
+        (measurable_pi_apply _), hmap]
+      change (∫⁻ k, nonnegativeExpectation q step n f k
+        ∂(ENNReal.ofReal (q (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩)) •
+          Measure.dirac (step (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) false) +
+          ENNReal.ofReal (1 - (q (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) : ℝ)) •
+          Measure.dirac (step (h ⟨a, Finset.mem_Iic.mpr le_rfl⟩) true))) = _
+      rw [lintegral_add_measure, lintegral_smul_measure, lintegral_smul_measure]
+      simp [nonnegativeExpectation]
+
+
+/-- A reward is realized at the next state, after the current random observation. -/
+noncomputable def pathPayoff (δ : ℝ) (r : H → ℝ) (ω : ℕ → H) : ℝ≥0∞ :=
+  ∑' n, ENNReal.ofReal (δ ^ n * r (ω (n + 1)))
+
+/-- Actual expected infinite rewards equal the sum of conditional expected period rewards. -/
+theorem pathPayoff_expectation {δ : ℝ} (hδ : 0 ≤ δ) (r : H → ℝ)
+    (hr : ∀ h, 0 ≤ r h) (h : H)
+    (hs : Summable (fun n => δ ^ n * expectation (fun k => q k) step n
+      (fun k => (q k : ℝ) * r (step k false) +
+        (1 - (q k : ℝ)) * r (step k true)) h)) :
+    (∫⁻ ω, pathPayoff δ r ω ∂pathLaw q step h) =
+      ENNReal.ofReal (∑' n, δ ^ n * expectation (fun k => q k) step n
+        (fun k => (q k : ℝ) * r (step k false) +
+          (1 - (q k : ℝ)) * r (step k true)) h) := by
+  have hm n : Measurable (fun ω : ℕ → H =>
+      ENNReal.ofReal (δ ^ n * r (ω (n + 1)))) :=
+    ENNReal.measurable_ofReal.comp (measurable_const.mul
+      ((measurable_of_countable r).comp (measurable_pi_apply _)))
+  have he n := pathLaw_coordinate q step (fun k => ENNReal.ofReal (r k)) (n + 1) 0
+    (fun _ => h)
+  simp only [zero_add] at he
+  have hp k := (q k).property
+  have hmean k : 0 ≤ (q k : ℝ) * r (step k false) +
+      (1 - (q k : ℝ)) * r (step k true) :=
+    add_nonneg (mul_nonneg (hp k).1 (hr _))
+      (mul_nonneg (sub_nonneg.mpr (hp k).2) (hr _))
+  simp only [pathPayoff]
+  rw [lintegral_tsum (fun n => (hm n).aemeasurable)]
+  rw [ENNReal.ofReal_tsum_of_nonneg
+    (fun n => mul_nonneg (pow_nonneg hδ n)
+      (expectation_nonneg (fun k => q k) step hp n hmean h)) hs]
+  apply tsum_congr
+  intro n
+  simp_rw [ENNReal.ofReal_mul (pow_nonneg hδ n)]
+  rw [lintegral_const_mul _ (by fun_prop)]
+  change ENNReal.ofReal (δ ^ n) *
+      (∫⁻ ω, ENNReal.ofReal (r (ω (n + 1)))
+        ∂conditionalPathLaw (transition q step) 0 (fun _ => h)) = _
+  rw [he n, ← expectation_ofReal q step (n + 1) r hr h,
+    expectation_succ_end]
+
+end Kreps.DynamicChoice.BinaryControl
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The two-button machine
+
+Kreps I, Appendix 6, Example 6, pp. 488 and 514–516; Problem 8, p. 530.
+False denotes button X and signal A; true denotes button Y and signal B.
+Histories record both the chosen button and the observed signal. The parameter
+`dependent = true` gives the original action-and-signal transition; false gives
+Problem 8(a)'s action-only transition. All four literal rewards are retained.
+-/
+
+namespace Kreps.DynamicChoice.ButtonMachine
+
+open BinaryControl MeasureTheory
+open scoped ENNReal
+
+/-- The state determining the next signal probability, including the initial AX condition. -/
+def high (dependent : Bool) : List (Bool × Bool) → Bool
+  | [] => true
+  | (a, b) :: _ => !a && (!dependent || !b)
+
+/-- Probability of signal A in the two possible predictive states. -/
+noncomputable def probability (s : Bool) : Set.Icc (0 : ℝ) 1 :=
+  if s then ⟨3 / 4, by constructor <;> norm_num⟩
+  else ⟨1 / 5, by constructor <;> norm_num⟩
+
+/-- The four payments in the book's table. -/
+def payment (a b : Bool) : ℝ := if a then (if b then 5 else 15) else (if b then 0 else 10)
+
+/-- State resulting from the chosen action and the as-yet unobserved signal. -/
+def nextHigh (dependent a b : Bool) : Bool := !a && (!dependent || !b)
+
+/-- Expected current reward and discounted continuation before observing the signal. -/
+noncomputable def oneStep (δ : ℝ) (dependent s a : Bool) (V : Bool → ℝ) : ℝ :=
+  (probability s : ℝ) * (payment a false + δ * V (nextHigh dependent a false)) +
+    (1 - (probability s : ℝ)) * (payment a true + δ * V (nextHigh dependent a true))
+
+/-- Value of always pressing Y, for either transition specification. -/
+noncomputable def valueY (δ : ℝ) (s : Bool) : ℝ :=
+  7 / (1 - δ) + if s then 11 / 2 else 0
+
+/-- Value of always pressing X in the action-only version of Problem 8(a). -/
+noncomputable def valueX (δ : ℝ) (s : Bool) : ℝ :=
+  (2 + 11 * δ / 2) / (1 - δ) + if s then 11 / 2 else 0
+
+/-- The constant-Y strategy solves its exact Bellman equations in both versions. -/
+theorem valueY_equation {δ : ℝ} (hδ : δ < 1) (dependent s : Bool) :
+    oneStep δ dependent s true (valueY δ) = valueY δ s := by
+  have hd : 1 - δ ≠ 0 := ne_of_gt (sub_pos.mpr hδ)
+  cases dependent <;> cases s <;>
+    simp [oneStep, probability, payment, nextHigh, valueY] <;> field_simp <;> ring
+
+/-- With signal-dependent transitions, Y dominates X in the Bellman comparison at every discount. -/
+theorem valueY_bellman_dependent {δ : ℝ} (hδ' : δ < 1) (s a : Bool) :
+    oneStep δ true s a (valueY δ) ≤ valueY δ s := by
+  have he : (1 - δ) * (7 / (1 - δ)) = (7 : ℝ) := by
+    field_simp [ne_of_gt (sub_pos.mpr hδ')]
+  cases s <;> cases a <;> norm_num [oneStep, probability, payment, nextHigh, valueY] <;>
+    nlinarith
+
+/-- In the action-only version, Y is optimal when the discount is at most 10/11. -/
+theorem valueY_bellman_action {δ : ℝ} (hδ' : δ < 1)
+    (hc : δ ≤ 10 / 11) (s a : Bool) :
+    oneStep δ false s a (valueY δ) ≤ valueY δ s := by
+  have he : (1 - δ) * (7 / (1 - δ)) = (7 : ℝ) := by
+    field_simp [ne_of_gt (sub_pos.mpr hδ')]
+  cases s <;> cases a <;> norm_num [oneStep, probability, payment, nextHigh, valueY] <;>
+    nlinarith
+
+/-- The constant-X strategy solves the action-only Bellman equations. -/
+theorem valueX_equation {δ : ℝ} (hδ : δ < 1) (s : Bool) :
+    oneStep δ false s false (valueX δ) = valueX δ s := by
+  have hd : 1 - δ ≠ 0 := ne_of_gt (sub_pos.mpr hδ)
+  cases s <;> simp [oneStep, probability, payment, nextHigh, valueX] <;> field_simp <;> ring
+
+/-- In the action-only version, X is optimal when the discount is at least 10/11. -/
+theorem valueX_bellman_action {δ : ℝ} (hδ' : δ < 1)
+    (hc : 10 / 11 ≤ δ) (s a : Bool) :
+    oneStep δ false s a (valueX δ) ≤ valueX δ s := by
+  have he : (1 - δ) * ((2 + 11 * δ / 2) / (1 - δ)) = (2 + 11 * δ / 2 : ℝ) := by
+    field_simp [ne_of_gt (sub_pos.mpr hδ')]
+  cases s <;> cases a <;> norm_num [oneStep, probability, payment, nextHigh, valueX] <;>
+    nlinarith
+
+/-- Every finite history can determine its own button choice. -/
+abbrev Policy := List (Bool × Bool) → Bool
+
+/-- The observed history includes the chosen action and the random signal. -/
+def step (σ : Policy) (h : List (Bool × Bool)) (b : Bool) : List (Bool × Bool) :=
+  (σ h, b) :: h
+
+/-- Expected current payment before the random signal is observed. -/
+noncomputable def reward (dependent : Bool) (σ : Policy) (h : List (Bool × Bool)) : ℝ :=
+  (probability (high dependent h) : ℝ) * payment (σ h) false +
+    (1 - (probability (high dependent h) : ℝ)) * payment (σ h) true
+
+/-- The history transition induces exactly the two-state Bellman expression. -/
+theorem history_bellman (δ : ℝ) (dependent : Bool) (σ : Policy) (V : Bool → ℝ)
+    (h : List (Bool × Bool)) :
+    reward dependent σ h + δ *
+      ((probability (high dependent h) : ℝ) * V (high dependent (step σ h false)) +
+       (1 - (probability (high dependent h) : ℝ)) * V (high dependent (step σ h true))) =
+      oneStep δ dependent (high dependent h) (σ h) V := by
+  simp only [reward, step, high, nextHigh, oneStep]
+  ring
+
+/-- The literal expected payment is nonnegative for every history policy. -/
+theorem reward_nonneg (dependent : Bool) (σ : Policy) (h : List (Bool × Bool)) :
+    0 ≤ reward dependent σ h := by
+  unfold reward
+  cases high dependent h <;> cases σ h <;> norm_num [probability, payment]
+
+/-- Expected discounted payoff as the sum of all finite-date expectations. -/
+noncomputable def total (δ : ℝ) (dependent : Bool) (σ : Policy)
+    (h : List (Bool × Bool)) : ℝ :=
+  ∑' n, δ ^ n * expectation (fun k => probability (high dependent k)) (step σ) n
+    (reward dependent σ) h
+
+/-- Every full-history policy is bounded by the two-state Bellman certificate. -/
+theorem total_le_certificate {δ : ℝ} (hδ : 0 ≤ δ) (dependent : Bool) (V : Bool → ℝ)
+    (hV : ∀ s, 0 ≤ V s) (hb : ∀ s a, oneStep δ dependent s a V ≤ V s)
+    (σ : Policy) (h : List (Bool × Bool)) : total δ dependent σ h ≤ V (high dependent h) := by
+  apply BinaryControl.total_le _ _ (fun k => (probability (high dependent k)).property)
+    hδ _ _ (reward_nonneg dependent σ) (fun k => hV _) _ h
+  intro k
+  rw [history_bellman]
+  exact hb _ _
+
+/-- Equality policies attain a bounded two-state Bellman certificate on the infinite horizon. -/
+theorem total_eq_certificate {δ M : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (dependent : Bool) (V : Bool → ℝ) (hV : ∀ s, 0 ≤ V s) (hM : ∀ s, V s ≤ M)
+    (a : Bool) (hb : ∀ s, oneStep δ dependent s a V = V s)
+    (h : List (Bool × Bool)) : total δ dependent (fun _ => a) h = V (high dependent h) := by
+  apply BinaryControl.total_eq _ _ (fun k => (probability (high dependent k)).property)
+    hδ hδ' _ _ (reward_nonneg dependent _) (fun k => hV _) (fun k => hM _) _ h
+  intro k
+  rw [history_bellman]
+  exact hb _
+
+/-- Nonnegative boundedness of the constant-Y candidate follows from the discount bound. -/
+theorem valueY_bounds {δ : ℝ} (hδ : δ < 1) (s : Bool) :
+    0 ≤ valueY δ s ∧ valueY δ s ≤ 7 / (1 - δ) + 11 / 2 := by
+  have hp : 0 ≤ (7 : ℝ) / (1 - δ) := div_nonneg (by norm_num) (sub_nonneg.mpr hδ.le)
+  cases s <;> norm_num [valueY] <;> linarith
+
+/-- The constant-X candidate is also bounded and nonnegative. -/
+theorem valueX_bounds {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (s : Bool) :
+    0 ≤ valueX δ s ∧ valueX δ s ≤ (2 + 11 * δ / 2) / (1 - δ) + 11 / 2 := by
+  have hp : 0 ≤ (2 + 11 * δ / 2) / (1 - δ) :=
+    div_nonneg (by positivity) (sub_nonneg.mpr hδ'.le)
+  cases s <;> norm_num [valueX] <;> linarith
+
+/-- Always Y attains its exact infinite value in either transition specification. -/
+theorem alwaysY_total {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (dependent : Bool)
+    (h : List (Bool × Bool)) : total δ dependent (fun _ => true) h = valueY δ (high dependent h) :=
+  total_eq_certificate hδ hδ' dependent _ (fun s => (valueY_bounds hδ' s).1)
+    (fun s => (valueY_bounds hδ' s).2) true (valueY_equation hδ' dependent) h
+
+/-- Always X attains its exact infinite value in the action-only version. -/
+theorem alwaysX_total {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (h : List (Bool × Bool)) :
+    total δ false (fun _ => false) h = valueX δ (high false h) :=
+  total_eq_certificate hδ hδ' false _ (fun s => (valueX_bounds hδ hδ' s).1)
+    (fun s => (valueX_bounds hδ hδ' s).2) false (valueX_equation hδ') h
+
+/-- Original Example 6 and Problem 8(b): always Y is optimal at every admissible discount. -/
+theorem signal_dependent_optimal {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (σ : Policy) (h : List (Bool × Bool)) : total δ true σ h ≤ total δ true (fun _ => true) h := by
+  rw [alwaysY_total hδ hδ']
+  exact total_le_certificate hδ true _ (fun s => (valueY_bounds hδ' s).1)
+    (valueY_bellman_dependent hδ') σ h
+
+/-- Problem 8(a), lower-discount regime, including the zero-discount endpoint and tie. -/
+theorem action_only_Y_optimal {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (hc : δ ≤ 10 / 11)
+    (σ : Policy) (h : List (Bool × Bool)) :
+    total δ false σ h ≤ total δ false (fun _ => true) h := by
+  rw [alwaysY_total hδ hδ']
+  exact total_le_certificate hδ false _ (fun s => (valueY_bounds hδ' s).1)
+    (valueY_bellman_action hδ' hc) σ h
+
+/-- Problem 8(a), higher-discount regime, with both constant actions optimal at the threshold. -/
+theorem action_only_X_optimal {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (hc : 10 / 11 ≤ δ)
+    (σ : Policy) (h : List (Bool × Bool)) :
+    total δ false σ h ≤ total δ false (fun _ => false) h := by
+  rw [alwaysX_total hδ hδ']
+  exact total_le_certificate hδ false _ (fun s => (valueX_bounds hδ hδ' s).1)
+    (valueX_bellman_action hδ' hc) σ h
+
+/-- Realized payment recorded after the button and signal have been observed. -/
+def realizedPayment : List (Bool × Bool) → ℝ
+  | [] => 0
+  | (a, b) :: _ => payment a b
+
+/-- All four realized payments are nonnegative. -/
+theorem realizedPayment_nonneg (h : List (Bool × Bool)) : 0 ≤ realizedPayment h := by
+  cases h with
+  | nil => simp [realizedPayment]
+  | cons a h => rcases a with ⟨a, b⟩; cases a <;> cases b <;> norm_num [realizedPayment, payment]
+
+/-- Expected payments are uniformly at most the largest literal payment, fifteen. -/
+theorem reward_le (dependent : Bool) (σ : Policy) (h : List (Bool × Bool)) :
+    reward dependent σ h ≤ 15 := by
+  unfold reward
+  cases high dependent h <;> cases σ h <;> norm_num [probability, payment]
+
+/-- Every history-dependent policy has a finite discounted expectation series. -/
+theorem total_summable {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (dependent : Bool) (σ : Policy) (h : List (Bool × Bool)) :
+    Summable (fun n => δ ^ n * expectation (fun k => probability (high dependent k))
+      (step σ) n (reward dependent σ) h) := by
+  apply ((summable_geometric_of_lt_one hδ hδ').mul_right (15 : ℝ)).of_norm_bounded
+  intro n
+  have hp k := (probability (high dependent k)).property
+  have hnon := expectation_nonneg _ (step σ) hp n (reward_nonneg dependent σ) h
+  have hbound := expectation_mono _ (step σ) hp n (reward_le dependent σ) h
+  rw [expectation_const] at hbound
+  rw [norm_mul, norm_pow, Real.norm_of_nonneg hδ, Real.norm_of_nonneg hnon]
+  exact mul_le_mul_of_nonneg_left hbound (pow_nonneg hδ n)
+
+variable [MeasurableSpace (List (Bool × Bool))]
+  [MeasurableSingletonClass (List (Bool × Bool))]
+
+/-- Actual expected infinite discounted payments under the law generated by the policy. -/
+noncomputable def expectedPayoff (δ : ℝ) (dependent : Bool) (σ : Policy)
+    (h : List (Bool × Bool)) : ℝ≥0∞ :=
+  ∫⁻ ω, pathPayoff δ realizedPayment ω
+    ∂pathLaw (fun k => probability (high dependent k)) (step σ) h
+
+/-- Finite-date calculations agree with the constructed law of full infinite observed histories. -/
+theorem expectedPayoff_eq {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (dependent : Bool) (σ : Policy) (h : List (Bool × Bool)) :
+    expectedPayoff δ dependent σ h = ENNReal.ofReal (total δ dependent σ h) := by
+  exact pathPayoff_expectation _ _ hδ realizedPayment realizedPayment_nonneg h
+    (total_summable hδ hδ' dependent σ h)
+
+/-- Example 6: always pressing Y maximizes the actual expected infinite payoff at discount .98. -/
+theorem example_6_optimal (σ : Policy) :
+    expectedPayoff (49 / 50) true σ [] ≤ expectedPayoff (49 / 50) true (fun _ => true) [] := by
+  rw [expectedPayoff_eq (by norm_num) (by norm_num),
+    expectedPayoff_eq (by norm_num) (by norm_num)]
+  exact ENNReal.ofReal_le_ofReal (signal_dependent_optimal (by norm_num) (by norm_num) σ [])
+
+/-- Example 6 starts from AX and has optimal expected payoff $355.50. -/
+theorem example_6_value :
+    expectedPayoff (49 / 50) true (fun _ => true) [] = ENNReal.ofReal (711 / 2) := by
+  rw [expectedPayoff_eq (by norm_num) (by norm_num), alwaysY_total (by norm_num) (by norm_num)]
+  norm_num [high, valueY]
+
+/-- Problem 8(b) for every discount in [0,1), and after every observed history. -/
+theorem problem_8b {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (σ : Policy) (h : List (Bool × Bool)) :
+    expectedPayoff δ true σ h ≤ expectedPayoff δ true (fun _ => true) h := by
+  rw [expectedPayoff_eq hδ hδ', expectedPayoff_eq hδ hδ']
+  exact ENNReal.ofReal_le_ofReal (signal_dependent_optimal hδ hδ' σ h)
+
+/-- Problem 8(a): the action-only model switches at discount 10/11, with the tie included. -/
+theorem problem_8a {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+    (σ : Policy) (h : List (Bool × Bool)) :
+    (δ ≤ 10 / 11 → expectedPayoff δ false σ h ≤ expectedPayoff δ false (fun _ => true) h) ∧
+    (10 / 11 ≤ δ → expectedPayoff δ false σ h ≤ expectedPayoff δ false (fun _ => false) h) := by
+  simp only [expectedPayoff_eq hδ hδ']
+  exact ⟨fun hc => ENNReal.ofReal_le_ofReal (action_only_Y_optimal hδ hδ' hc σ h),
+    fun hc => ENNReal.ofReal_le_ofReal (action_only_X_optimal hδ hδ' hc σ h)⟩
+
+end Kreps.DynamicChoice.ButtonMachine
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The literal policy-iteration calculations
+
+Kreps I, Appendix 6, pp. 515–516. Exact fractions certify the printed two-decimal
+values and one-step deviations from always X. The improving policy first uses
+X only after AX, then switches to always Y. Values are proved on the full infinite
+horizon, not merely postulated as solutions to the finite linear system.
+-/
+
+namespace Kreps.DynamicChoice.ButtonMachine
+
+open BinaryControl MeasureTheory
+open scoped ENNReal
+
+/-- The exact value of always X in the original signal-dependent machine at discount .98. -/
+noncomputable def initialXValue (s : Bool) : ℝ := if s then 105500 / 461 else 100000 / 461
+
+/-- Value of using X after AX and Y after each of AY, BX and BY. -/
+noncomputable def mixedValue (s : Bool) : ℝ := if s then 18650 / 53 else 350
+
+/-- The intermediate policy uses X precisely in the high-probability state. -/
+def mixedPolicy : Policy := fun h => !(high true h)
+
+/-- The exact constant-X values solve both predictive-state equations. -/
+theorem initialX_equation (s : Bool) :
+    oneStep (49 / 50) true s false initialXValue = initialXValue s := by
+  cases s <;> norm_num [oneStep, probability, payment, nextHigh, initialXValue]
+
+/-- The initial policy's exact values are attained over the infinite horizon. -/
+theorem initialX_total (h : List (Bool × Bool)) :
+    total (49 / 50) true (fun _ => false) h = initialXValue (high true h) := by
+  apply total_eq_certificate (by norm_num) (by norm_num) true initialXValue
+    (fun s => ?_) (M := 230) (fun s => ?_) false initialX_equation h
+  all_goals cases s <;> norm_num [initialXValue]
+
+/-- The source's 228.85 and 216.92 are correct roundings of the exact initial-policy values. -/
+theorem initialX_printed_rounding :
+    (228845 / 1000 : ℝ) ≤ initialXValue true ∧ initialXValue true < 228855 / 1000 ∧
+    (216915 / 1000 : ℝ) ≤ initialXValue false ∧ initialXValue false < 216925 / 1000 := by
+  norm_num [initialXValue]
+
+/-- Deviating to Y is worse after AX, but strictly better after each of AY, BX and BY. -/
+theorem initialX_deviations :
+    oneStep (49 / 50) true true true initialXValue = (207525 / 922 : ℝ) ∧
+    oneStep (49 / 50) true false true initialXValue = (101227 / 461 : ℝ) ∧
+    oneStep (49 / 50) true true true initialXValue < initialXValue true ∧
+    initialXValue false < oneStep (49 / 50) true false true initialXValue := by
+  norm_num [oneStep, probability, payment, nextHigh, initialXValue]
+
+/-- The intermediate policy solves its exact Bellman equations. -/
+theorem mixed_equation (s : Bool) :
+    oneStep (49 / 50) true s (!s) mixedValue = mixedValue s := by
+  cases s <;> norm_num [oneStep, probability, payment, nextHigh, mixedValue]
+
+/-- Its exact infinite value is attained after every observed history. -/
+theorem mixed_total (h : List (Bool × Bool)) :
+    total (49 / 50) true mixedPolicy h = mixedValue (high true h) := by
+  have hn k : 0 ≤ mixedValue (high true k) := by
+    cases high true k <;> norm_num [mixedValue]
+  have hm k : mixedValue (high true k) ≤ 360 := by
+    cases high true k <;> norm_num [mixedValue]
+  apply BinaryControl.total_eq _ _ (fun k => (probability (high true k)).property)
+    (by norm_num) (by norm_num) _ _ (reward_nonneg true mixedPolicy) hn hm _ h
+  intro k
+  rw [history_bellman]
+  exact mixed_equation _
+
+/-- The second policy improvement changes AX to Y and leaves the other states unchanged. -/
+theorem mixed_deviations :
+    mixedValue true < oneStep (49 / 50) true true true mixedValue ∧
+    oneStep (49 / 50) true false false mixedValue < mixedValue false := by
+  norm_num [oneStep, probability, payment, nextHigh, mixedValue]
+
+/-- Both policy-improvement steps increase infinite values in their prescribed states. -/
+theorem policy_iteration_values (s : Bool) :
+    initialXValue s < mixedValue s ∧ mixedValue s ≤ valueY (49 / 50) s := by
+  cases s <;> norm_num [initialXValue, mixedValue, valueY]
+
+variable [MeasurableSpace (List (Bool × Bool))]
+  [MeasurableSingletonClass (List (Bool × Bool))]
+
+/-- Policy iteration's value comparison holds for actual expected infinite random payments. -/
+theorem policy_iteration_expected (h : List (Bool × Bool)) :
+    expectedPayoff (49 / 50) true (fun _ => false) h <
+      expectedPayoff (49 / 50) true mixedPolicy h ∧
+    expectedPayoff (49 / 50) true mixedPolicy h ≤
+      expectedPayoff (49 / 50) true (fun _ => true) h := by
+  simp only [expectedPayoff_eq (by norm_num : (0 : ℝ) ≤ 49 / 50)
+    (by norm_num : (49 / 50 : ℝ) < 1), initialX_total, mixed_total,
+    alwaysY_total (by norm_num : (0 : ℝ) ≤ 49 / 50) (by norm_num : (49 / 50 : ℝ) < 1)]
+  have he := policy_iteration_values (high true h)
+  constructor
+  · apply (ENNReal.ofReal_lt_ofReal_iff (by cases high true h <;> norm_num [mixedValue])).mpr
+    exact he.1
+  · exact ENNReal.ofReal_le_ofReal he.2
+
+end Kreps.DynamicChoice.ButtonMachine
+
 set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.FullMenus
 #print axioms Kreps.DynamicChoice.ChoiceRule
@@ -9214,3 +9933,77 @@ set_option linter.style.longLine false
 #print axioms Kreps.DynamicChoice.loss_cofinal_value
 #print axioms Kreps.DynamicChoice.loss_cofinal_unimprovable
 #print axioms Kreps.DynamicChoice.loss_even_unimprovable
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_const
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_add
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_mul
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_succ_end
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_mono
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_nonneg
+#print axioms Kreps.DynamicChoice.BinaryControl.truncation
+#print axioms Kreps.DynamicChoice.BinaryControl.expected_bellman_bound
+#print axioms Kreps.DynamicChoice.BinaryControl.truncation_bound
+#print axioms Kreps.DynamicChoice.BinaryControl.truncation_le
+#print axioms Kreps.DynamicChoice.BinaryControl.rewards_summable
+#print axioms Kreps.DynamicChoice.BinaryControl.total_le
+#print axioms Kreps.DynamicChoice.BinaryControl.truncation_eq
+#print axioms Kreps.DynamicChoice.BinaryControl.total_eq
+#print axioms Kreps.DynamicChoice.BinaryControl.fair_expectation
+#print axioms Kreps.DynamicChoice.BinaryControl.transition
+#print axioms Kreps.DynamicChoice.BinaryControl.transition_isMarkov
+#print axioms Kreps.DynamicChoice.BinaryControl.pathLaw
+#print axioms Kreps.DynamicChoice.BinaryControl.pathLaw_probability
+#print axioms Kreps.DynamicChoice.BinaryControl.nonnegativeExpectation
+#print axioms Kreps.DynamicChoice.BinaryControl.expectation_ofReal
+#print axioms Kreps.DynamicChoice.BinaryControl.pathLaw_coordinate
+#print axioms Kreps.DynamicChoice.BinaryControl.pathPayoff
+#print axioms Kreps.DynamicChoice.BinaryControl.pathPayoff_expectation
+#print axioms Kreps.DynamicChoice.ButtonMachine.high
+#print axioms Kreps.DynamicChoice.ButtonMachine.probability
+#print axioms Kreps.DynamicChoice.ButtonMachine.payment
+#print axioms Kreps.DynamicChoice.ButtonMachine.nextHigh
+#print axioms Kreps.DynamicChoice.ButtonMachine.oneStep
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueY
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueX
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueY_equation
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueY_bellman_dependent
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueY_bellman_action
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueX_equation
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueX_bellman_action
+#print axioms Kreps.DynamicChoice.ButtonMachine.Policy
+#print axioms Kreps.DynamicChoice.ButtonMachine.step
+#print axioms Kreps.DynamicChoice.ButtonMachine.reward
+#print axioms Kreps.DynamicChoice.ButtonMachine.history_bellman
+#print axioms Kreps.DynamicChoice.ButtonMachine.reward_nonneg
+#print axioms Kreps.DynamicChoice.ButtonMachine.total
+#print axioms Kreps.DynamicChoice.ButtonMachine.total_le_certificate
+#print axioms Kreps.DynamicChoice.ButtonMachine.total_eq_certificate
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueY_bounds
+#print axioms Kreps.DynamicChoice.ButtonMachine.valueX_bounds
+#print axioms Kreps.DynamicChoice.ButtonMachine.alwaysY_total
+#print axioms Kreps.DynamicChoice.ButtonMachine.alwaysX_total
+#print axioms Kreps.DynamicChoice.ButtonMachine.signal_dependent_optimal
+#print axioms Kreps.DynamicChoice.ButtonMachine.action_only_Y_optimal
+#print axioms Kreps.DynamicChoice.ButtonMachine.action_only_X_optimal
+#print axioms Kreps.DynamicChoice.ButtonMachine.realizedPayment
+#print axioms Kreps.DynamicChoice.ButtonMachine.realizedPayment_nonneg
+#print axioms Kreps.DynamicChoice.ButtonMachine.reward_le
+#print axioms Kreps.DynamicChoice.ButtonMachine.total_summable
+#print axioms Kreps.DynamicChoice.ButtonMachine.expectedPayoff
+#print axioms Kreps.DynamicChoice.ButtonMachine.expectedPayoff_eq
+#print axioms Kreps.DynamicChoice.ButtonMachine.example_6_optimal
+#print axioms Kreps.DynamicChoice.ButtonMachine.example_6_value
+#print axioms Kreps.DynamicChoice.ButtonMachine.problem_8b
+#print axioms Kreps.DynamicChoice.ButtonMachine.problem_8a
+#print axioms Kreps.DynamicChoice.ButtonMachine.initialXValue
+#print axioms Kreps.DynamicChoice.ButtonMachine.mixedValue
+#print axioms Kreps.DynamicChoice.ButtonMachine.mixedPolicy
+#print axioms Kreps.DynamicChoice.ButtonMachine.initialX_equation
+#print axioms Kreps.DynamicChoice.ButtonMachine.initialX_total
+#print axioms Kreps.DynamicChoice.ButtonMachine.initialX_printed_rounding
+#print axioms Kreps.DynamicChoice.ButtonMachine.initialX_deviations
+#print axioms Kreps.DynamicChoice.ButtonMachine.mixed_equation
+#print axioms Kreps.DynamicChoice.ButtonMachine.mixed_total
+#print axioms Kreps.DynamicChoice.ButtonMachine.mixed_deviations
+#print axioms Kreps.DynamicChoice.ButtonMachine.policy_iteration_values
+#print axioms Kreps.DynamicChoice.ButtonMachine.policy_iteration_expected

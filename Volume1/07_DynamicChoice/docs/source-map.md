@@ -34,7 +34,7 @@ Chapter 1, with `r x y` meaning that `x` is weakly preferred to `y`.
 
 ## Library map
 
-The [chapter README](../README.md) lists all 56 modules and their checked theorem counts.
+The [chapter README](../README.md) lists all 60 modules and their checked theorem counts.
 The consumption problems build on the reusable logarithmic and square-root allocation
 lemmas. Menu representations use the same local `Rational`, `Represents` and finite
 utility definitions as the initial chapter material.
@@ -42,3 +42,7 @@ utility definitions as the initial chapter material.
 The three prerequisite files are full attributed copies from Chapter 1. Their complete
 copy mappings are recorded for integration into the repository's consistency inventory.
 The chapter has no Lake dependency on Chapter 1.
+
+The literal button-machine example and Appendix Problem 8 are now complete, including
+actual infinite-history probability laws and the printed policy-iteration calculations.
+See the [Appendix inventory](appendix6-source-map.md) for precise scope and remaining work.

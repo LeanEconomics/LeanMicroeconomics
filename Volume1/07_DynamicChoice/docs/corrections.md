@@ -120,3 +120,10 @@ This is not a full decision-problem counterexample to Proposition A6.10, and the
 source inventory keeps that distinction explicit. `PolicyImprovement` proves the
 four claims with global bounds in the matching direction, stated in each theorem.
 The printed definition, proposition and footnote were checked on rendered p. 517.
+
+## Problem 8(a), p. 530: initial button label
+
+The rendered source says the initial state is as if button A had been pushed.
+The buttons are X and Y; A and B label signals. The same sentence explicitly
+sets the probability of signal A to 0.75, so `ButtonMachine.high` uses the X
+predictive state initially. No probability or payoff is changed.
