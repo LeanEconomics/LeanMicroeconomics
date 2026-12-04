@@ -150,3 +150,9 @@ income/second-price examples are new.
 KrepsFoundations contributors attribution are preserved. These seven proofs and
 one definition are selected excerpts, not whole-module copies. The C² wrappers
 and nonconvex-domain counterexample are new.
+
+The `Expenditure/ParabolicContours`, `Expenditure/FigureExpenditure` and
+`Expenditure/FigureUtility` modules are attributed whole-file copies from Chapter
+10. Their headers record the exact repository revision; `consistency/copies.json`
+checks the declared namespace/import adaptations. They realize the book's
+qualitative Figure 10.2 without reproducing the printed figure.

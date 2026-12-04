@@ -6,20 +6,20 @@ Appendix 7, p. 534. This is an independent Lean/Mathlib `v4.34.0` project.
 
 **This is a partial checkpoint.** The current proofs establish numbered results
 11.1–11.13, the local Slutsky equation, Problems 11.1–11.7,
-and Appendix A7.1. They include the primitive boundary-safe indirect-utility envelope,
+Appendix A7.1, and the literal continuity counterexample on p. 274. They include the primitive boundary-safe indirect-utility envelope,
 attained candidate recovery, the exact Jackson condition, and demand-system GARP,
 WARP and SARP arguments. The [source map](docs/source-map.md) retains the outstanding
-integrability, geometric-example and rationalization obligations. The smooth-demand theorem
+integrability and rationalization obligations. The smooth-demand theorem
 uses the exact bordered Hessian and derives actual demand continuity and multipliers. Copied
 results from other books are prerequisites, not additional completed Kreps results.
 
-The manifest contains **874 theorems in 82 modules**,
-including **644 theorems in 53 attributed whole-module copies**
+The manifest contains **939 theorems in 87 modules**,
+including **690 theorems in 56 attributed whole-module copies**
 and five selected envelope proofs in `NonconvexEnvelope`, plus two selected
 Chapter 3 tangent inequalities in `LiteralLogDemand`, and seven selected calculus
 proofs with their matrix definition in `HessianConcavity`.
 All 14 verifier tests, the complete build, fresh source elaboration and the
-**1170 declaration axiom audits passed**. The
+**1245 declaration axiom audits passed**. The
 [verification record](verification/verification.json) records the checked source hashes.
 See [conventions and qualifications](docs/corrections.md).
 
@@ -108,8 +108,12 @@ See [conventions and qualifications](docs/corrections.md).
 | [CrossPriceEffects](ClassicDemandTheory/CrossPriceEffects.lean) | 3 | Section 11.6: actual demand derivatives, symmetry and income-effect sign thresholds |
 | [AsymmetricCrossEffects](ClassicDemandTheory/AsymmetricCrossEffects.lean) | 12 | Smooth locally nonsatiated utility with actual demand and opposite gross cross-price signs |
 | [FiniteCompensation](ClassicDemandTheory/FiniteCompensation.lean) | 7 | Figure 11.1: finite compensation, strict utility/cost ordering and equal derivatives |
-
 | [HessianConcavity](ClassicDemandTheory/HessianConcavity.lean) | 11 | Definition 11.11: C² symmetry, concavity characterization and strict sufficiency |
+| [Expenditure/ParabolicContours](ClassicDemandTheory/Expenditure/ParabolicContours.lean) | 5 | Attributed Chapter 10 prerequisite; exact parabolic expenditure minimization |
+| [Expenditure/FigureExpenditure](ClassicDemandTheory/Expenditure/FigureExpenditure.lean) | 16 | Attributed Chapter 10 prerequisite; all literal Figure 10.2 expenditure properties |
+| [Expenditure/FigureUtility](ClassicDemandTheory/Expenditure/FigureUtility.lean) | 25 | Attributed Chapter 10 prerequisite; exact discontinuity, contours and expenditure invariance |
+| [ExpenditureInverse](ClassicDemandTheory/ExpenditureInverse.lean) | 10 | General inverse expenditure, every candidate indirect-utility condition and exact recovery |
+| [FigureIndirect](ClassicDemandTheory/FigureIndirect.lean) | 9 | Page 274: literal discontinuity, exclusion from consumer optima and indirect-utility invariance |
 
 ## Verification
 

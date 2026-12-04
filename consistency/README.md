@@ -5,8 +5,8 @@ projects, following the DynamicProgramming structure. Later chapters contain att
 local copies of the earlier foundations they need. An earlier edit therefore does not
 automatically update every copy; the checks here detect divergence and verify composition.
 
-The 2026-12-03 audit passed 299 complete-copy checks, 73 compatibility theorems and
-joint fresh compilation of sixteen libraries. All 12,571 named declarations passed
+The 2026-12-03 audit passed 302 complete-copy checks, 74 compatibility theorems and
+joint fresh compilation of sixteen libraries. All 12,647 named declarations passed
 the axiom audit, using only `propext`, `Classical.choice` and `Quot.sound`. All nine
 consistency regression tests passed, including original-source hashing for MWG copies. These counts include the chapter declarations
 and the additional bridge theorems; see the generated [record](verification.json).
@@ -47,7 +47,7 @@ checks the implemented interfaces and copied foundations in every chapter.
 Five additional fixed-point proof files from the pinned external LeanEconomics repository
 have separately verified original/adapted hashes and normalized proof bodies, documented
 in Chapter 14's provenance ledger. They are included in the fresh declaration audit but
-not counted among the 299 in-repository copies.
+not counted among the 302 in-repository copies.
 
 The complete-copy inventory is [copies.json](copies.json). Selected definitions adapted
 into shorter prerequisite modules are checked through the semantic equalities in
@@ -109,3 +109,7 @@ consumption domains, utilities, endowments, technologies and ownership shares,
 and compares the full dynamic allocation predicate to the original Walrasian
 predicate. Joint consumer/firm financial clearing and actual equity supply one
 are part of the dynamic definition; they are not replaced by assumed budgets.
+
+The Chapter 10 figure construction is now copied into Chapter 11 with three
+additional whole-file parity checks. A joint bridge identifies the Chapter 11
+indirect-utility recovery with the original Chapter 10 figure utility exactly.

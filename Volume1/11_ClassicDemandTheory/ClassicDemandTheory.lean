@@ -85,3 +85,8 @@ import ClassicDemandTheory.CrossPriceEffects
 import ClassicDemandTheory.AsymmetricCrossEffects
 import ClassicDemandTheory.FiniteCompensation
 import ClassicDemandTheory.HessianConcavity
+import ClassicDemandTheory.Expenditure.ParabolicContours
+import ClassicDemandTheory.Expenditure.FigureExpenditure
+import ClassicDemandTheory.Expenditure.FigureUtility
+import ClassicDemandTheory.ExpenditureInverse
+import ClassicDemandTheory.FigureIndirect

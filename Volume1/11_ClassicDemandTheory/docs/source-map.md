@@ -22,7 +22,7 @@ related theorem does not change that status. The section statements are paraphra
 | Corollary 11.6, p. 270 | `IndirectRecovery` | Checked: `corollary_11_6` applies the actual Chapter 10 `HullUtility` construction, proving continuity, monotonicity, quasiconcavity, identical indirect utility and conditional preservation of local nonsatiation. |
 | Proposition 11.7, p. 271 | `IndirectRecovery` | Checked: `proposition_11_7` proves that a continuous, monotone, quasiconcave utility is the attained maximum of targets satisfying all positive-price indirect-utility inequalities. |
 | Proposition 11.8, pp. 272–274 | `CandidateInverse`, `CandidateRecovery` | Checked: `proposition_11_8` derives the income inverse, constructs the literal contour sets and attained maximum (11.6), proves closed convex comprehensive contours, upper semicontinuity, monotonicity and quasiconcavity, and proves attainment and equality of the resulting indirect utility. Normalization and unboundedness are primitive hypotheses. |
-| Continuity failure recalled from Chapter 10, p. 274 | — | Open: transport the literal contour-set counterexample to the indirect-utility construction. |
+| Continuity failure recalled from Chapter 10, p. 274 | `ExpenditureInverse`, `FigureIndirect`, `Expenditure/FigureUtility` | Checked: exact original Figure 10.2 construction, all candidate indirect-utility hypotheses, joint continuity including zero income, equality of both recovery constructions, failure of lower semicontinuity at (1,0), exclusion from all positive-price consumer optima, and invariance of indirect utility when its point value is reassigned in [2,4]. |
 | Proposition 11.9, p. 274 | `CandidateRecovery` | Checked: `proposition_11_9_necessary` proves exact condition (11.7) from continuous primitive utility; `proposition_11_9` proves necessity and sufficiency for continuity of candidate recovery. The condition includes target zero and its strict final inequality. |
 | Proposition 11.10, pp. 275–279 | `SmoothDemand`, `ImplicitFunction` | Checked: `proposition_11_10` proves C¹ actual demand on an open neighborhood from C² utility on the orthant, local nonsatiation, local unique optima, locally fixed active goods and the printed bordered-Hessian nonsingularity. The active-face embedding preserves budgets and actual optimality; marginal derivatives agree with the original within-orthant derivatives. Berge supplies demand continuity, Kuhn–Tucker supplies the multiplier, and its continuous ratio plus implicit-branch uniqueness identifies actual demand. The row/column scaling and bordered columns are proved. No ambient utility extension or demand derivative is assumed. |
 | Motivating logarithmic example, p. 275 | `LiteralLogDemand` | Checked: the literal utility is Cⁿ for every n and strictly concave on the orthant. The complete singleton demand has the printed unit-price income branches, including zero and income 9. Holding income 9 and first price 1 gives the exact demand for every positive second price. Absolute-value identities prove non-differentiability at income 9 and second price 1. Global supporting inequalities compare every feasible bundle, including boundary bundles. |
@@ -54,7 +54,7 @@ related theorem does not change that status. The section statements are paraphra
 | --- | --- | --- |
 | Proposition A7.1, p. 534 | `ImplicitFunction` | Checked: `proposition_A7_1` constructs open subsets of the original parameter and unknown domains, a continuously differentiable implicit function, the original base-point value, its defining equation and uniqueness throughout the smaller product neighborhood. Invertibility of the partial continuous linear map is the basis-independent nonsingularity condition. |
 | Nonconvex envelope argument | `NonconvexEnvelope`, `LocalDemand` | Checked prerequisite: uniqueness of Hicksian demand gives differentiability of expenditure without convexity. The five general envelope proofs are attributed selected copies from MWG Production; the expenditure specialization is new. |
-| Earlier demand, preferences, duality and calculus | 53 attributed local modules | Checked prerequisites, including Chapter 10 candidate recovery and Chapter 4 finite-chain GARP. See the [complete provenance table](../THIRD_PARTY_NOTICES.md) and [library map](../README.md). |
+| Earlier demand, preferences, duality and calculus | 56 attributed local modules | Checked prerequisites, including Chapter 10 candidate recovery and Chapter 4 finite-chain GARP. See the [complete provenance table](../THIRD_PARTY_NOTICES.md) and [library map](../README.md). |
 
 The chapter text was inventoried from printed pp. 258–288. The displayed statements
 of numbered results 11.1–11.13, Problems 11.1–11.7, and
@@ -66,3 +66,20 @@ including the second-price variation and the exact ordinary-log consumption doma
 
 Figure 11.1 was reviewed on rendered p. 260; the compensation statements and
 first-order comparison were checked on pp. 259–261.
+
+## The literal continuity counterexample
+
+The Chapter 10 `ParabolicContours`, `FigureExpenditure` and `FigureUtility`
+modules are whole-file copies with recorded source commits and copy checks.
+`ExpenditureInverse` works for every existing candidate expenditure system on
+[0,infinity): inverse attainment, joint continuity including zero income, all
+candidate indirect-utility properties, exact all-price contours and equality of
+the two recovered utilities are proved. No continuity of recovered primitive
+utility is assumed.
+
+For the original Figure 10.2, recovery assigns four to (1,0), while horizontal
+approaches from the left tend to two. The point fails lower semicontinuity and
+is never a consumer optimum at any positive price. Each nonnegative-income
+budget has a maximizing bundle avoiding it. Assigning any value in [2,4] at the
+point leaves both expenditure (the copied result) and indirect utility unchanged.
+The literal Chapter 11 construction therefore retains the original discontinuity.

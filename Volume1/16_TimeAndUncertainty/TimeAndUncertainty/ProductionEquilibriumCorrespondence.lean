@@ -13,8 +13,8 @@ Kreps I, §16.7, pp. 425–427, and Problem 16.15, p. 436.
 The reverse direction constructs jointly clearing portfolios for consumers and firms. Arbitrary
 nonnegative dividends of the right present value are supported. Any specified financing plan
 can then be retained by moving a zero-transfer portfolio to a household. This proves allocation
-equivalence and financing/dividend invariance; the separate subsequent-owner technology caveat
-remains open.
+equivalence and financing/dividend invariance; `SubsequentOwners` proves the separate
+technology qualification.
 -/
 
 namespace Kreps.TimeAndUncertainty

@@ -727,4 +727,11 @@ theorem dynamic_firms_chapter14_allocations {N K H F S : Type*}
     T A π r x z hp hA hd hr hX hu h0]
   exact contingent_production_equilibrium_agrees E _ x z
 
+
+/-- Chapter 11's indirect-utility recovery returns the original Chapter 10 figure utility. -/
+theorem figure10_recovery_in_chapter11 (x : Fin 2 → ℝ) (hx : ∀ i, 0 ≤ x i) :
+    ClassicDemandTheory.IndirectRecoveredUtility ClassicDemandTheory.FigureIndirect x =
+      ExpenditureMinimization.FigureUtility x :=
+  ClassicDemandTheory.figureIndirect_recovery hx
+
 end Kreps.Compatibility
