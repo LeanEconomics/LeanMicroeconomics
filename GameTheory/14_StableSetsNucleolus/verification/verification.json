@@ -1,0 +1,3454 @@
+{
+  "checked_at_utc": "2026-12-05T23:00:50.374102+00:00",
+  "theorems": 273,
+  "module_theorems": {
+    "ORStableSetsNucleolus/Basic.lean": 29,
+    "ORStableSetsNucleolus/StableExamples.lean": 27,
+    "ORStableSetsNucleolus/Exercise280.lean": 22,
+    "ORStableSetsNucleolus/BargainingSet.lean": 48,
+    "ORStableSetsNucleolus/Kernel.lean": 19,
+    "ORStableSetsNucleolus/Nucleolus.lean": 48,
+    "ORStableSetsNucleolus/NucleolusExistence.lean": 31,
+    "ORStableSetsNucleolus/NucleolusBridge.lean": 16,
+    "ORStableSetsNucleolus/NucleolusExercises.lean": 33
+  },
+  "audited_declarations": 343,
+  "declarations": [
+    {
+      "name": "OR.StableSetsNucleolus.imputations",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_N_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.imputations_nonempty_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.cohesive_sum_singletons_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.imputations_nonempty_of_cohesive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.cohesive_add_sum_singletons",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.core_subset_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.Dominates",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.domSet",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.blocks_of_dominates",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.not_dominates_of_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exists_dominates_of_sum_lt",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.core_subset_undominated",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.basicNoncohesiveGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_b_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsInternallyStable",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsExternallyStable",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsStableSet",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.definition_279_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_c_internal",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_c_external",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_c",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_279_2_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_279_2_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_279_2_c",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsWinning",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsMinimalWinning",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsDummy",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.basicSimpleNoncohesiveGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_1_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_4",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ofWeights_mem_imputations_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ofWeights_imputations_isStableSet",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ofWeights_core_isStableSet",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ofWeights_isDummy",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.unanimityGame_minimalWinning",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Basic.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.stable_fin3_eq_or",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.stable_fin3_others",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.stable_fin3_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_dominates_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Y",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Y_vals",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Y_zero_unique",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Y_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_279_3_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_g_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Yic",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_279_3_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_g_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3Yic_two_mem",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_d",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_d_infinite",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_d_large",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.indivGame_v_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.indivGame_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.indivEqualTreatment",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsAbstractStable",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.abstractCore",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_5_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.abstractCore_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.abstract_core_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.abstract_eq_of_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.abstract_eq_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exchIR",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exchDom",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exch_core_eq_abstractCore",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_5_b_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_5_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/StableExamples.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_one",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_two",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_dominates_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_dominates_iff_R",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_core_not_dom_R",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_core_dom_out",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.SellerBuyersAdmissible",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersCurve",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersY",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersAdmissible_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersAdmissible_linear",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.SellerBuyersAdmissible.bounds",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyersCurve_facts",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sbPt_mem_curve",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3_infinite",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sellerBuyers_dominates_nonpos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_280_3_nonpos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Exercise280.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsBSObjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsBSCounterobjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bargainingSet",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.definition_282_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsBSObjection.ne",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bsObjection_exists_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bsCounter_exists_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bsCounter_exists_iff_of_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bsCounter_of_excess_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bsCounter_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_bargainingSet_of_forall_exists_max",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.swap_coalition",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_c",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.core_subset_bargainingSet",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bargainingSet_subset_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bs_fin3_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bs_fin3_third",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_v_pair",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_v_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_282_2_objection_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_bs_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_282_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_N",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.fin4_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_v_le_one",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_v_cases",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_ne_zero_cases",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_bs_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_bs_ge",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_bs_le_fifth",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_mem_bs",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_282_3_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_isSimple",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_282_3_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_N",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_v_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_v_univ",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.MarketCfg",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.MarketCfg.swap",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.MarketCfg.ne",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.fin5_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_v",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_workers_unanswered",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_owners_unanswered",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_sym_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_sym_max",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_sym_mem_bs",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_283_1_a",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_283_1_b",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/BargainingSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsKObjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsKCounterobjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.kernel",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.definition_284_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.kernel_subset_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.maxExcess",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.maxExcess_finite",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.le_maxExcess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exists_maxExcess_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.maxExcess_eq_of",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_g",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.not_mem_kernel_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_kernel_of_forall_exists_max",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_285_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.majority3_maxExcess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_285_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_285_2_direct",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_v_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_285_3_s",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.example_285_3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.market_kernel_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_h_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ntuBSObjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ntuBSCounterobjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ntuBargainingSet",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_h",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Kernel.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsNObjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsNCounterobjection",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucleolus",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.definition_286_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucleolus_subset_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_lt_excess_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_k",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.card_coalitions",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sortedExcess",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sortedExcess_pairwise",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sortedExcess_coe",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.length_sortedExcess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.LexLt",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.IsLexMin",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessCount",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.countP_cons_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.countP_cons_pos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lex_lt_iff_countP",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.countP_sortedExcess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_iff_count",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_asymm",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_irrefl",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_trans",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_of_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_m",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_m_exists",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessLevels",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessLevels_pairwise",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_excessLevels",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessCell",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_m_cells",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessCell_nonempty",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessProfile",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_cons",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_tail_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_head_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_head",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lex_profile_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessProfile_pairwise",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessProfile_pos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.profileCount_excessProfile",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_n",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessCoord",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lex_iff_exists_index",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_iff_exists_index",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.eq_of_not_lex",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sortedExcess_eq_of_not_lexLt",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_midpoint",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.midpoint_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excessCount_eq_of_sortedExcess_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_midpoint",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_286_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_nucleolus_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_shift",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_287_1_excess_lt_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_287_1_excess_gt_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_287_1_lexLt",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lemma_287_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/Nucleolus.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucex_countP_ge_getD",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucex_countP_gt_getD",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucex_countP_lt_sortedExcess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.maxExcessOutside",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.eq_288_2_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.eq_288_2_attained",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.eq_288_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.continuous_excess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.continuous_excessCoord",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.imputationSlice",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isCompact_imputationSlice",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_indicator",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.sortedExcess_congr",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.indicator_mem_imputationSlice",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin_antitone",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin_isCompact_nonempty",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isLexMin_of_mem_nestedArgmin",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin_subset_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin_coord_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nestedArgmin_eq_nucleolus_inter",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_1_cohesive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucexEmptyGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucexEmptyGame_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_1_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.corollary_288_3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.corollary_288_3_cohesive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.corollary_288_3_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucleolus_eq_on_N",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_4",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_4_univ",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_4_cohesive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.proposition_288_4_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucexMarketPoint",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_3_o",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExistence.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.ofMWG3",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.mem_imputations_ofMWG3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.excess_ofMWG3_erase",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isCoalition_erase_fin3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucEqual_facts",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lexLt_nucEqual",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucleolus_ofMWG3_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isNucleolus_iff_mem_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeMajGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeMajGame_hyp",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeMajGame_isNucleolus_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFailGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.nucbr_finset_fin3",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFailGame_nucGame",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFailMWG",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFailOR",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFailGame_vals",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFail_isNucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFail_excess",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.bridgeFail_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isNucleolus_not_mem_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusBridge.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNucPoint",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNuc_sum_sub",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNuc_c",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodGame_v_N",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNuc_excess_le",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNuc_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.prodNuc_mem_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_1",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_1_unique",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_1_concave",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_1_example",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wmGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_v",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_v_eq_one_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_v_cases",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_isWinning_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_isSimple_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.isZerosum_iff_of_isSimple",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp",
+      "kind": "structure",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.mk",
+      "kind": "constructor",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.nonneg",
+      "kind": "projection",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.simple",
+      "kind": "projection",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.homogeneous",
+      "kind": "projection",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.zerosum",
+      "kind": "projection",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.PelegHyp.null_weight",
+      "kind": "projection",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.WMLeastCoreUnique",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_q_pos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_exists_minimalWinning_subset",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_leastCoreUnique",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wm_mem_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_2",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_2_printed_false",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWeightNat",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWeight",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWeight_le_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWeight_sum",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWM_v",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWM_win_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWM_minWin_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.auntWM_pelegHyp",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.exercise_289_2_aunt",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.wmAunt_eq",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_nucleolus",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.aunt_nucleolus_eq_kernel",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.StableSetsNucleolus.imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_N_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.imputations_nonempty_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.cohesive_sum_singletons_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.imputations_nonempty_of_cohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.cohesive_add_sum_singletons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.core_subset_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.Dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.domSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.blocks_of_dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.not_dominates_of_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exists_dominates_of_sum_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.core_subset_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.basicNoncohesiveGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_b_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsInternallyStable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsExternallyStable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsStableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.definition_279_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_c_internal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_c_external": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_279_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_279_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_279_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsWinning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsMinimalWinning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsDummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.basicSimpleNoncohesiveGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ofWeights_mem_imputations_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ofWeights_imputations_isStableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ofWeights_core_isStableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ofWeights_isDummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.unanimityGame_minimalWinning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.stable_fin3_eq_or": [],
+    "OR.StableSetsNucleolus.stable_fin3_others": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.stable_fin3_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_dominates_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Y_vals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Y_zero_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Y_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_279_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_g_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Yic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_279_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_g_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3Yic_two_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_d_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_d_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.indivGame_v_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.indivGame_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.indivEqualTreatment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsAbstractStable": [],
+    "OR.StableSetsNucleolus.abstractCore": [],
+    "OR.StableSetsNucleolus.exercise_280_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.abstractCore_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.abstract_core_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.abstract_eq_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.abstract_eq_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exchIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exchDom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exch_core_eq_abstractCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_5_b_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_dominates_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_dominates_iff_R": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_core_not_dom_R": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_core_dom_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.SellerBuyersAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersCurve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersAdmissible_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersAdmissible_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.SellerBuyersAdmissible.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyersCurve_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sbPt_mem_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sellerBuyers_dominates_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_280_3_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsBSObjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsBSCounterobjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bargainingSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.definition_282_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsBSObjection.ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bsObjection_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bsCounter_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bsCounter_exists_iff_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bsCounter_of_excess_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bsCounter_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_bargainingSet_of_forall_exists_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.swap_coalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.core_subset_bargainingSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bargainingSet_subset_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bs_fin3_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bs_fin3_third": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_v_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_v_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_282_2_objection_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_bs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_282_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.fin4_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_v_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_v_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_ne_zero_cases": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.aunt_bs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_bs_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_bs_le_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_mem_bs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_282_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_isSimple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_282_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_v_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_v_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.MarketCfg": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.MarketCfg.swap": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.MarketCfg.ne": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.fin5_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_workers_unanswered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_owners_unanswered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_sym_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_sym_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_sym_mem_bs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_283_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_283_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsKObjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsKCounterobjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.definition_284_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.kernel_subset_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.maxExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.maxExcess_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.le_maxExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exists_maxExcess_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.maxExcess_eq_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.not_mem_kernel_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_kernel_of_forall_exists_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_285_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.majority3_maxExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_285_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_285_2_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_v_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_285_3_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.example_285_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.market_kernel_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_h_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ntuBSObjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ntuBSCounterobjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ntuBargainingSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsNObjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsNCounterobjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.definition_286_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucleolus_subset_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_lt_excess_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.card_coalitions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sortedExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sortedExcess_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sortedExcess_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.length_sortedExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.LexLt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.IsLexMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.countP_cons_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.countP_cons_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lex_lt_iff_countP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.countP_sortedExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_iff_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_asymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_irrefl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_m_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessLevels_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_excessLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessCell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_m_cells": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessCell_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_tail_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_head_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_head": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lex_profile_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessProfile_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessProfile_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.profileCount_excessProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessCoord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lex_iff_exists_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_iff_exists_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.eq_of_not_lex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sortedExcess_eq_of_not_lexLt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.midpoint_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excessCount_eq_of_sortedExcess_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_286_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_nucleolus_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_287_1_excess_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_287_1_excess_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_287_1_lexLt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lemma_287_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucex_countP_ge_getD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucex_countP_gt_getD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucex_countP_lt_sortedExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.maxExcessOutside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.eq_288_2_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.eq_288_2_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.eq_288_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.continuous_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.continuous_excessCoord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.imputationSlice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isCompact_imputationSlice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.sortedExcess_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.indicator_mem_imputationSlice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin_isCompact_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isLexMin_of_mem_nestedArgmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin_subset_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin_coord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nestedArgmin_eq_nucleolus_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_1_cohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucexEmptyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucexEmptyGame_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.corollary_288_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.corollary_288_3_cohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.corollary_288_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucleolus_eq_on_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_4_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_4_cohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.proposition_288_4_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucexMarketPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_3_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.ofMWG3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.mem_imputations_ofMWG3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.excess_ofMWG3_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isCoalition_erase_fin3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucEqual_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lexLt_nucEqual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucleolus_ofMWG3_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isNucleolus_iff_mem_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeMajGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeMajGame_hyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeMajGame_isNucleolus_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFailGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.nucbr_finset_fin3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFailGame_nucGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFailMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFailOR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFailGame_vals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFail_isNucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFail_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.bridgeFail_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isNucleolus_not_mem_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNucPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNuc_sum_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNuc_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodGame_v_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNuc_excess_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNuc_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.prodNuc_mem_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_1_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_1_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wmGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_v_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_v_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_isWinning_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_isSimple_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.isZerosum_iff_of_isSimple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.zerosum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.PelegHyp.null_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.WMLeastCoreUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_q_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_exists_minimalWinning_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_leastCoreUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wm_mem_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWeightNat": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.auntWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWeight_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWeight_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWM_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWM_win_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWM_minWin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.auntWM_pelegHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.exercise_289_2_aunt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.wmAunt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_nucleolus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.aunt_nucleolus_eq_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORStableSetsNucleolus/Basic.lean": "7559aaa41ee53badf8dec9f32d683de78ef4613b453bea1bdfda57a35f5b1397",
+    "ORStableSetsNucleolus/StableExamples.lean": "fe41b24d357ae53c510c3a2d55935b77f3e2f919f87feae9c2b13ec98a0dceac",
+    "ORStableSetsNucleolus/Exercise280.lean": "dbc4da44151163c8c5e843638249560440df9a661f965aaedcdfe5df0b061a0a",
+    "ORStableSetsNucleolus/BargainingSet.lean": "4c5c5ca1301b3e8a05a1f1c27f80a9234b0f9650d6708bec3a267a9abe4e8384",
+    "ORStableSetsNucleolus/Kernel.lean": "fdf16459a0afe7e7eba970b32f8ae306a5ad3a93062e577a37b3408a4b718e75",
+    "ORStableSetsNucleolus/Nucleolus.lean": "31d82b0fbdb05bcee4b136a482d9698e8dd9bb209c0c781dd43991b79c82e648",
+    "ORStableSetsNucleolus/NucleolusExistence.lean": "e6a2a4085c0798174a2307168373df9a2b94785db4750f174cfb1960c58ccac8",
+    "ORStableSetsNucleolus/NucleolusBridge.lean": "1ee2e745095d4f3022d27bff45e44be59cc536541748cce002f6b4ce22b8b045",
+    "ORStableSetsNucleolus/NucleolusExercises.lean": "ba838f6bd3d1f40d8e42752b7a81ffcde66d828553554d5b0375232ed79f414a",
+    "ORStableSetsNucleolus.lean": "0899df3e01ced3d50be2982a53fbae12153b152f045627183256643e71553e76",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "105d8eba28fafed8ed10fa8a532e03cac6f4f4ab87aa128b312ef68ee826e9f7",
+    "lake-manifest.json": "4faff8f13cfdfee11eb71df2d0383205a7e6940976334110063eff41ade21618",
+    "proof-manifest.json": "fa3ede672725d35c432f8742280cbaf63bdf27bece6f6846fab71e2779dd6469",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "04e69bcf12226b58ab54ed8b64dba86bff85d29904b88a9d7253f744da26b87d",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 14, Sections 14.1-14.3 (stable sets, the bargaining set, the kernel and the nucleolus), pp. 277-289",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 14. Exact scope: docs/source-map.md."
+}

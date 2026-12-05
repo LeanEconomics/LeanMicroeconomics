@@ -138,8 +138,9 @@ requirements, bridging to their definitions rather than duplicating them.
 | [GameTheory/11_SequentialEquilibrium](GameTheory/11_SequentialEquilibrium/README.md) | 12. Sequential Equilibrium (12.1, 12.2, 12.5) | 720 theorems / 991 declarations; fresh audit passed | [Project overview](GameTheory/11_SequentialEquilibrium/README.md) |
 | [GameTheory/12_PerfectBayesian](GameTheory/12_PerfectBayesian/README.md) | 12. Perfect Bayesian Equilibrium and Refinements (12.3, 12.4) | 653 theorems / 887 declarations; fresh audit passed | [Project overview](GameTheory/12_PerfectBayesian/README.md) |
 | [GameTheory/13_Core](GameTheory/13_Core/README.md) | 13. The Core | 280 theorems / 430 declarations; fresh audit passed | [Project overview](GameTheory/13_Core/README.md) |
+| [GameTheory/14_StableSetsNucleolus](GameTheory/14_StableSetsNucleolus/README.md) | 14. Stable Sets, the Bargaining Set, Kernel and Nucleolus (14.1-14.3) | 273 theorems / 343 declarations; fresh audit passed | [Project overview](GameTheory/14_StableSetsNucleolus/README.md) |
 
-Osborne and Rubinstein projects 01–13 are implemented.
+Osborne and Rubinstein projects 01–14 are implemented.
 
 ## Build and verify
 
