@@ -1,0 +1,26 @@
+name = "ORSequentialEquilibrium"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["ORSequentialEquilibrium"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+[[require]]
+name = "ORImperfectInformation"
+path = "../10_ImperfectInformation"
+
+[[require]]
+name = "TIOGameTheoryManual"
+path = "../../IndustrialOrganization/11_GameTheoryManual"
+
+[[lean_lib]]
+name = "ORSequentialEquilibrium"
