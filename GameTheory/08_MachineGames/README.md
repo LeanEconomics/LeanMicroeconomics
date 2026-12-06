@@ -13,10 +13,13 @@ phases and Proposition 171.1, and equilibrium after every history (§9.3); the l
 Prisoner's Dilemma (Figures 173.1 and 174.1, Exercises 173.1 and 173.2, claims 9.4.a-i) and the
 repeated game with an extensive constituent game, with machines over terminal histories and its
 unique equilibrium (Figure 174.2, Exercise 174.1) (§9.4).
-The audit passed **325 theorems and 481 declarations across 6 modules**. Every numbered item and
-exercise part is formalised; Lemmas 168.2, 170.1 and Proposition 171.1 (with claims 9.3.k, l, n)
-are proved for finite action sets and are OPEN for infinite ones, since the Derman step of the
-book's proof fails there (`claim_9_3_b_printed_false`). Claims 9.4.b and 9.4.f and Exercise
+The audit passed **351 theorems and 520 declarations across 7 modules**. Every numbered item and
+exercise part is formalised, and no item is OPEN. Lemmas 168.2, 170.1 and Proposition 171.1
+(with claims 9.3.k, l, n) are proved for finite action sets and then for arbitrary action sets
+(the book's generality, compact action sets, §8.3), although the Derman step of the book's proof
+fails there (`claim_9_3_b_printed_false`): the equilibrium machines use finitely many actions,
+and the finite-action results are applied to the game restricted to them (module
+`ArbitraryActions`). Claims 9.4.b and 9.4.f and Exercise
 174.1 (b), which the book states without proof, are proved in general with explicit machines and
 thresholds for δ (`claim_9_4_b`, `claim_9_4_f`, `exercise_174_1_b`). Verbal passages are listed
 in the [source map](docs/source-map.md). Departures from the printed text are in
@@ -49,6 +52,7 @@ earlier MWG and Kreps chapters they require, and LeanEconomics. See
 | [Structure](ORMachineGames/Structure.lean) | 64 | §9.3: Figure 169.1 and claims 9.3.e-j, Lemma 170.1, claim 9.3.k, the introductory and cycling phases (`cycleStart`, `cycleEnd`, `def_9_3_a`), claim 9.3.l, Proposition 171.1, claim 9.3.n (equilibrium after every history) |
 | [Lexicographic](ORMachineGames/Lexicographic.lean) | 90 | §9.4: lexicographic equilibria from value functions, general cycle machines (`cyc_isNE_sym`), Figure 173.1, Exercises 173.1 (a), (b), 173.2, Figure 174.1, claims 9.4.a-i (9.4.b, f in general) |
 | [ExtensiveConstituent](ORMachineGames/ExtensiveConstituent.lean) | 31 | §9.4: Figure 174.2, claim 9.4.j, Exercise 174.1 (a), (b) (every sequence), (c) (machines over terminal histories, unique equilibrium) |
+| [ArbitraryActions](ORMachineGames/ArbitraryActions.lean) | 26 | §9.3 for arbitrary action sets: restriction to the actions the machines use (`arbRestrict`, `arbExt`, `arb_sim`), a finite machine game in which an undominated profile is an equilibrium (`arbGame`, `arb_reduce`), Lemma 168.2 (bounded payoffs, truncated deviations), Lemma 170.1, Proposition 171.1, claims 9.3.k, l, n (`_arbitrary`), instance with actions `ℝ` |
 
 From this directory, run:
 

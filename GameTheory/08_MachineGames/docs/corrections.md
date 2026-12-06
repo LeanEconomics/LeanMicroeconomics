@@ -76,10 +76,15 @@ Proposition 171.1 are proved for every machine game satisfying the printed claus
    stationary policy exists. False in general: with action sets `[0, 1]` (compact), continuous
    payoffs `uₖ(a) = a₀a₁` and a two-state machine that moves to an absorbing state giving `0`
    once player 1 plays `1`, for every `δ ∈ (0, 1)` player 1's payoffs have supremum `1` and no
-   strategy attains it. Lemma 168.2 is proved with finite action sets, for `0 ≤ δ < 1`; for
-   infinite action sets it is OPEN (its proof step is refuted, the statement is neither proved
-   nor refuted). Theorems: `claim_9_3_b`, `claim_9_3_b_printed_false` (`UI`, `uI`, `trapM`),
-   `lemma_168_2`, `lemma_168_2_br`.
+   strategy attains it. Lemma 168.2 itself is nevertheless true in the book's generality (O&R,
+   §8.3, pp. 137-138, to which Chapter 9 refers: compact action sets, continuous preferences,
+   payoffs in a bounded set), by a different proof: the equilibrium machines use finitely many
+   actions, and in the game restricted to those actions (plus the first `T` actions of any
+   deviation) the finite-action argument applies; a deviation gains at most `2Mδᵀ` over its
+   truncation, and `T → ∞`. Proved for arbitrary action sets (no topology), `0 ≤ δ < 1`, payoffs
+   bounded by `M` (used only for the repeated-game equilibrium; `c(M₁*) = c(M₂*)` needs no bound).
+   Theorems: `claim_9_3_b`, `claim_9_3_b_printed_false` (`UI`, `uI`, `trapM`), `lemma_168_2`,
+   `lemma_168_2_br`, `lemma_168_2_arbitrary`, `lemma_168_2_arbitrary_complexity`.
 
 9. **The set `Aⱼ(q)` (p. 168).** The book defines `Aⱼ(q)` as the maximisers of
    `uⱼ(fᵢ(q), aⱼ) + δVⱼ(τᵢ(q, aⱼ))` with `Vⱼ(q) = max_{sⱼ} Uⱼ(Mᵢ*(q), sⱼ)`, but `Uⱼ` is
@@ -120,14 +125,18 @@ Proposition 171.1 are proved for every machine game satisfying the printed claus
     beats `M₂` for every `δ ∈ (2/3, 1)` (exactly when the cycle value
     `(3 + 3δ + 5δ²)/(1 + δ + δ² + δ³)` is below `3`). Theorem: `claim_9_3_h`.
 
-14. **Lemma 170.1 and Proposition 171.1 (pp. 170-172), finite action sets.** Both rest on Lemma
-    168.2 (the Derman step), which needs finite action sets (item 8). They are proved for finite
-    action sets and `0 < δ < 1`, for every machine game of Definition 165.1; with infinite action
-    sets they are OPEN (neither proved nor refuted), as are claims 9.3.k, l and n, which use them.
-    The proofs use finiteness only through `exists_brFinMachine` (a best-response machine with at
-    most `c(Mᵢ*)` states); what is missing for infinite action sets is listed in the source map
-    (row of Lemma 168.2). Theorems: `lemma_170_1`, `proposition_171_1`, `claim_9_3_k`,
-    `claim_9_3_l`, `claim_9_3_n`.
+14. **Lemma 170.1 and Proposition 171.1 (pp. 170-172), arbitrary action sets.** Their proofs
+    rest on the Derman step (item 8), which needs finite action sets. They are first proved for
+    finite action sets and `0 < δ < 1`, for every machine game of Definition 165.1, and then for
+    arbitrary action sets (the book's generality) by reduction: restricted to the finitely many
+    actions the equilibrium machines use, the equilibrium is undominated in the sense of
+    Definition 165.1, hence a Nash equilibrium of a finite-action machine game (`arbGame`, which
+    ranks first whether a profile weakly dominates the equilibrium in `(Uᵢ, c(Mᵢ))`, then
+    lexicographically), and the conclusions (states, actions, complexities) carry back. The
+    same holds for claims 9.3.k, l and n. Theorems: `lemma_170_1`, `proposition_171_1`,
+    `claim_9_3_k`, `claim_9_3_l`, `claim_9_3_n`, `lemma_170_1_arbitrary`,
+    `proposition_171_1_arbitrary`, `claim_9_3_k_arbitrary`, `claim_9_3_l_arbitrary`,
+    `claim_9_3_n_arbitrary`, `arb_reduce`, `arb_hyp_instance`.
 
 15. **Lemma 170.1 (pp. 170-171), the proof exchanges the players.** The statement is
     "`aᵢᵗ = aᵢˢ` implies `aⱼᵗ = aⱼˢ`"; the proof assumes `aᵢᵗ ≠ aᵢˢ` and `aⱼᵗ = aⱼˢ`, i.e. proves
