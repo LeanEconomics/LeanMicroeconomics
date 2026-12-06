@@ -17,8 +17,7 @@ production economy) and, through it, on O&R Chapter 13 (`ORCore`, `../13_Core`: 
 core, the production and indivisible-good games, convex games) and the MWG chapter projects
 ORCore requires, among them MWG Chapter 18's `MWGCoreFoundations` (egalitarian solutions, the
 subset formula, convex games) and Chapter 22's `MWGWelfareBargaining` (the Shapley value on
-`Fin n`). The lakefile also declares O&R Chapter 7 (`ORBargainingGames`, `../06_BargainingGames`),
-which no module imports at present. Results are used by import rather than by copying.
+`Fin n`). Results are used by import rather than by copying.
 Check a dependency's hypotheses against O&R before using it; where the setting differs (MWG's
 dummy is a null player, MWG's symmetry is anonymity, MWG's subgame keeps outsiders as dummies),
 state O&R's definition and prove a bridge theorem, as `shapley_eq_mwg`,

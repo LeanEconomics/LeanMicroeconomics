@@ -38,8 +38,7 @@ production-economy nucleolus `exercise_289_1`) and, through it, O&R Chapter 13, 
 `exercise_259_3`, `indivGame`, convex games), MWG Chapter 18's `MWGCoreFoundations`
 (`IsEgalitarianSolution`, `egalitarian_unique`, `formula_18_AA_4`, `proposition_18_AA_1`) and
 MWG Chapter 22's `MWGWelfareBargaining` (`shapley`, `dividend`, `CoopDummy`, `CoopSymmetric`).
-The lakefile also declares O&R Chapter 7, `ORBargainingGames` (`../06_BargainingGames`), but no
-module imports it. See [third-party notices](THIRD_PARTY_NOTICES.md).
+See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |

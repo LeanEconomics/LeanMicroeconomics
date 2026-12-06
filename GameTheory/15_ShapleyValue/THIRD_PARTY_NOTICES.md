@@ -13,8 +13,7 @@ This project depends (Lake `path` requirements) on the O&R Chapter 14 project
 `ORStableSetsNucleolus` (`../14_StableSetsNucleolus`, Sections 14.1-14.3) of this repository and,
 through it, on the O&R Chapter 13 project `ORCore` (`../13_Core`, "The Core") and the MWG chapter
 projects ORCore requires (among them MWG Chapter 18, `MWGCoreFoundations`, and Chapter 22,
-`MWGWelfareBargaining`, whose Shapley value is bridged here). It also declares the O&R Chapter 7
-project `ORBargainingGames` (`../06_BargainingGames`), which no module currently imports. Their
+`MWGWelfareBargaining`, whose Shapley value is bridged here). Their
 results are imported, not copied; their notices apply to them.
 
 Martin J. Osborne and Ariel Rubinstein, *A Course in Game Theory*, MIT Press, 1994, ISBN
