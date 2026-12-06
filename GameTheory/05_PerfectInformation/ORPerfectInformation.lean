@@ -11,3 +11,5 @@ import ORPerfectInformation.SPEExercises
 import ORPerfectInformation.Extensions
 import ORPerfectInformation.NotableGames
 import ORPerfectInformation.IteratedDominance
+import ORPerfectInformation.B114Certificate
+import ORPerfectInformation.IteratedDominanceOrders

@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-02T20:17:43.625712+00:00",
-  "theorems": 700,
+  "checked_at_utc": "2026-12-06T22:57:30.828620+00:00",
+  "theorems": 862,
   "module_theorems": {
     "ORPerfectInformation/ExtensiveGame.lean": 91,
     "ORPerfectInformation/StrategicForm.lean": 100,
@@ -9,9 +9,11 @@
     "ORPerfectInformation/SPEExercises.lean": 66,
     "ORPerfectInformation/Extensions.lean": 136,
     "ORPerfectInformation/NotableGames.lean": 111,
-    "ORPerfectInformation/IteratedDominance.lean": 82
+    "ORPerfectInformation/IteratedDominance.lean": 82,
+    "ORPerfectInformation/B114Certificate.lean": 133,
+    "ORPerfectInformation/IteratedDominanceOrders.lean": 29
   },
-  "audited_declarations": 1059,
+  "audited_declarations": 1247,
   "declarations": [
     {
       "name": "OR.PerfectInformation.ActionSeq",
@@ -5307,6 +5309,946 @@
       "name": "OR.PerfectInformation.exercise_114_1_2",
       "kind": "theorem",
       "module": "ORPerfectInformation/IteratedDominance.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kMaskOf",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kP1Data",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kP2Data",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kW1Data",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kW2Data",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kP1",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kP2",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kW1",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kW2",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kWSum1",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kWSum2",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kFree1",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kFree2",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kDMask",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kTab",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kSlot",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kMem",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kAllSub",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kPDom1",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kPDom2",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kAnyPureDom",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kGood",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kCheckState",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kCheckRange",
+      "kind": "def",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_full_slot",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_tab_length",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_0",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_1",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_2",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_3",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_4",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_5",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_6",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_7",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_8",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_9",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_10",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_11",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_12",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_13",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_14",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_15",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_16",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_17",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_18",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_19",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_20",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_21",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_22",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_23",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_24",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_25",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_26",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_27",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_28",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_29",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_30",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_31",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_32",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_33",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_34",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_35",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_36",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_37",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_38",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_39",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_40",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_41",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_42",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_43",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_44",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_45",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_46",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_47",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_48",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_49",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_50",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_51",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_52",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_53",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_54",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_55",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_56",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_57",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_58",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_59",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_60",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_61",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_62",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_63",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_64",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_65",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_66",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_67",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_68",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_69",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_70",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_71",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_72",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_73",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_74",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_75",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_76",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_77",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_78",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_79",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_80",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_81",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_82",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_83",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_84",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_85",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_86",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_87",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_88",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_89",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_90",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_91",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_92",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_93",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_94",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_95",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_96",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_97",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_98",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_99",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_100",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_101",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_102",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_103",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_104",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_105",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_106",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_107",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_108",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_109",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_110",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_111",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_112",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_113",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_114",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_115",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_116",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_117",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_118",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_119",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_120",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_121",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_122",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_123",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_124",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_125",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_126",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_127",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_128",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_129",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chunk_130",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/B114Certificate.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_rec_and",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_rec_or",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_rec_sum",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_maskOf_testBit",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_P1_eq",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_P2_eq",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_W1_pos",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_W2_pos",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114kState",
+      "kind": "def",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.B114kListed",
+      "kind": "def",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_mem_state_one",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_mem_state_two",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_wsum1",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_wsum2",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_free1",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_free2",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_dmask_testBit",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_allSub",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_listed_of_mem",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_range",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_slots",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_listed_check",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_step",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_full_listed",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_chain",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_pdom1",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_pdom2",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_good",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.b114k_good_cases",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.exercise_114_1_1_every_order",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
+    },
+    {
+      "name": "OR.PerfectInformation.exercise_114_1_1_every_order_outcome",
+      "kind": "theorem",
+      "module": "ORPerfectInformation/IteratedDominanceOrders.lean"
     }
   ],
   "full_build": "passed",
@@ -9801,6 +10743,611 @@
     ],
     "OR.PerfectInformation.exercise_114_1_2": [
       "propext"
+    ],
+    "OR.PerfectInformation.b114kMaskOf": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kP1Data": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kP2Data": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kW1Data": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kW2Data": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kP1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kP2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kW1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kW2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kWSum1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kWSum2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kFree1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kFree2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kDMask": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kTab": [],
+    "OR.PerfectInformation.b114kSlot": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kMem": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kAllSub": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kPDom1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kPDom2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kAnyPureDom": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kGood": [],
+    "OR.PerfectInformation.b114kCheckState": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kCheckRange": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_full_slot": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_tab_length": [],
+    "OR.PerfectInformation.b114k_chunk_0": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_1": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_2": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_3": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_4": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_5": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_6": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_7": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_8": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_9": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_10": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_11": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_12": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_13": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_14": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_15": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_16": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_17": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_18": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_19": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_20": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_21": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_22": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_23": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_24": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_25": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_26": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_27": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_28": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_29": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_30": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_31": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_32": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_33": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_34": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_35": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_36": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_37": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_38": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_39": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_40": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_41": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_42": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_43": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_44": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_45": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_46": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_47": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_48": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_49": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_50": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_51": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_52": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_53": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_54": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_55": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_56": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_57": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_58": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_59": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_60": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_61": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_62": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_63": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_64": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_65": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_66": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_67": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_68": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_69": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_70": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_71": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_72": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_73": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_74": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_75": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_76": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_77": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_78": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_79": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_80": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_81": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_82": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_83": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_84": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_85": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_86": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_87": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_88": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_89": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_90": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_91": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_92": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_93": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_94": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_95": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_96": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_97": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_98": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_99": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_100": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_101": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_102": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_103": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_104": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_105": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_106": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_107": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_108": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_109": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_110": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_111": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_112": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_113": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_114": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_115": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_116": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_117": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_118": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_119": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_120": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_121": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_122": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_123": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_124": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_125": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_126": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_127": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_128": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_129": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_chunk_130": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_rec_and": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_rec_or": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_rec_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_maskOf_testBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_P1_eq": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_P2_eq": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_W1_pos": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_W2_pos": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114kState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.B114kListed": [
+      "propext"
+    ],
+    "OR.PerfectInformation.b114k_mem_state_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_mem_state_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_wsum1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_wsum2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_free1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_free2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_dmask_testBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_allSub": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_listed_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_range": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_listed_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_full_listed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_pdom1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_pdom2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.b114k_good_cases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.exercise_114_1_1_every_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectInformation.exercise_114_1_1_every_order_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -9811,16 +11358,18 @@
     "ORPerfectInformation/SPEExercises.lean": "b412e61249b3632b805243666a89619ad819fb69f88b3bb118aa23e7e63284ab",
     "ORPerfectInformation/Extensions.lean": "140f3834188e55c8b4a12cf38698343a20283ed81ce433de23edbab3fbf4d567",
     "ORPerfectInformation/NotableGames.lean": "6c83d998af57b3ed6b12004cfe238e958cca1ab98ea09687b8c88482b670b0ab",
-    "ORPerfectInformation/IteratedDominance.lean": "4b73000e0a0a1d8c678ef207108c4ea6bc321012cdc694f4452aece65e3a68f7",
-    "ORPerfectInformation.lean": "36de88a71a1a505fe1508fcff9f2d864c1f59254ab9d7ce994a5abd48a8923d6",
+    "ORPerfectInformation/IteratedDominance.lean": "2783240d048dde9503bf33a1fa9b136d0531550009b9858b930889bfc33e8966",
+    "ORPerfectInformation/B114Certificate.lean": "65eeceeb6967121b1f7fb903c7f86318a7eddb2ac2b37535047fe0abfbc1c902",
+    "ORPerfectInformation/IteratedDominanceOrders.lean": "74b37e7eae031bbbeb762615f455d214c3d635739fc082c60d99a8525a144dba",
+    "ORPerfectInformation.lean": "fabf9d89099fad3e067ec35f8374a4880c60de05c847076ecac7acc812988c7f",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "1bdec3b47633193603544e232da05fdf8e62fd528cbcd97ced4cdece7ced6104",
     "lake-manifest.json": "546d6aa70a1382d2db1f0f28e72524f804e712989ba39331821a8fa842f06e81",
-    "proof-manifest.json": "911cd5b88d14a79d6846c255dea64122adb50a68a6a517bf1b6c7ca54e311b49",
+    "proof-manifest.json": "7fd1097ff7540bb65309cc4a29111f6e3609a0bd26c66eea031596fb639c470d",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "8ab66ca22bae3731137226750b0534155a4d33ec8bf06db83ac500f4f5e8a9ef",
+  "fresh_audit_sha256": "dd92198bccf37e7edeb5a62a01ee42d1f0a00c03adb85600e6022a79d4e63b42",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein, Chapter 6: extensive games with perfect information, subgame perfect equilibrium, chance and simultaneous moves, the chain-store and centipede games, and iterated weak dominance.",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), Chapter 6. Exact scope: docs/source-map.md."

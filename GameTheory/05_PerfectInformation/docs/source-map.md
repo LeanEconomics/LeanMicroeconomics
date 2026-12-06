@@ -22,9 +22,9 @@ the tables allow (§6.6). Every numbered item (7 definitions, 1 lemma, 1 proposi
 114.1 have two unlettered parts, [1] and [2]) is formalised. Unnumbered claims are named
 `claim_<chapter>_<section>_<letter>` in order of appearance (68 claim rows, two claims split over two rows;
 16 claims are verbal only, 3 more have a verbal remainder). Items
-marked **listed (verbal)** have no mathematical content. One part is OPEN: that EVERY order of
-elimination in Exercise 114.1 [1] ends with the same outcome (one order is proved; all orders of
-pure-dominance elimination were checked by computer). Departures from the printed text are in
+marked **listed (verbal)** have no mathematical content. Nothing is OPEN: that EVERY order of
+elimination in Exercise 114.1 [1] ends with the same outcome is proved through a kernel-checked
+certificate (`IteratedDominanceOrders`, `B114Certificate`). Departures from the printed text are in
 [corrections](corrections.md).
 
 ## Chapter opener (p. 89)
@@ -168,7 +168,7 @@ pure-dominance elimination were checked by computer). Departures from the printe
 | Claim 6.6.m, p. 113 | Burning money should be excluded from the model; arguments (a)-(c) | listed (verbal) |
 | Claim 6.6.n, p. 114 | Cheap talk: BoS preceded by player 1's message; there are SPE outcomes with `(B,B)` and with `(S,S)`, including an SPE in which player 2 ignores the message | `cheapTalkForm`, `bosPay`, `cheapTalkPay`, `cheapTalkGame`, `cheapTalkProfile`, `claim_6_6_n`, `claim_6_6_n_both` |
 | Claim 6.6.o, p. 114 | Names of actions play no role in NE; modelling communication needs a modified model | listed (verbal) |
-| Exercise 114.1 [1], p. 114 | Both players may burn a dollar (1, then 2 having observed), then BoS: the outcomes surviving iterated elimination | `exercise_114_1_1` (an order of O&R's procedure to `{(0,S,S)} × {(0,1,S,S)}`, which survives; every profile in it has outcome: nobody burns, `(S,S)`, payoffs `(1,3)`), `exercise_114_1_table`, `b114Outcome`, `b114Pay`, `b114U₁`, `b114U₂`; every order: OPEN (all 2456 states of pure-dominance elimination checked by computer, not in Lean; mixed-dominance orders not enumerated) |
+| Exercise 114.1 [1], p. 114 | Both players may burn a dollar (1, then 2 having observed), then BoS: the outcomes surviving iterated elimination | `exercise_114_1_1` (an order of O&R's procedure to `{(0,S,S)} × {(0,1,S,S)}`, which survives; every profile in it has outcome: nobody burns, `(S,S)`, payoffs `(1,3)`), `exercise_114_1_1_every_order` (EVERY order of O&R's procedure, mixed dominators, any set removed per stage, ends at rows `{3}` or `{2,3}` times columns `{3}`, `{7}` or `{3,7}`), `exercise_114_1_1_every_order_outcome` (so the surviving outcome is always: nobody burns, `(S,S)`), `exercise_114_1_table`, `b114Outcome`, `b114Pay`, `b114U₁`, `b114U₂`; method: the certificate of `B114Certificate` (3648 listed states, `b114kCheckState`, `b114k_chunk_0`-`b114k_chunk_130` by `decide +kernel`) and its soundness `b114kState`, `B114kListed`, `b114k_free1`, `b114k_free2`, `b114k_allSub`, `b114k_step`, `b114k_chain`, `b114k_good` |
 | Exercise 114.1 [2], p. 114 | Comparison with Figure 112.1: there player 1's favourite outcome survives, here player 2's | `exercise_114_1_2` |
 | Exercise 114.2, p. 114 | Burning money before the coordination game of Figure 114.1: the surviving outcomes | `exercise_114_2` (every order of O&R's procedure ends at `{0A} × {AA}`: outcome `(0,(A,A))`, payoffs `(2,2)`), `figure_114_1_reduced`, `coordPay`, `coordU₁`, `coordU₂`, `coordMReach` |
 | (tools, §6.6) | O&R's procedure on integer tables: pure ⇒ mixed bridges, full-support best-reply certificates against mixed domination, explicit orders and all orders | `iwdTable`, `iwdGame`, `iwdFam`, `IwdRowDom`, `IwdColDom`, `iwd_isWeaklyDominatedIn_row`, `iwd_isWeaklyDominatedIn_col`, `IwdRowFree`, `IwdColFree`, `iwd_not_dom_row`, `iwd_not_dom_col`, `IwdStepOK`, `iwd_isIEWDAStep`, `iwd_isIEWDATerminal`, `iwd_not_terminal`, `iwd_survives_of_path`, `IwdEntry`, `iwd_chain_mem`, `iwd_survives_final` |

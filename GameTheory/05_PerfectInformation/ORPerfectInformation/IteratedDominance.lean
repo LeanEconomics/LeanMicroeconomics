@@ -43,8 +43,8 @@ certified list of states (entries `IwdEntry`, conditions checked by `decide`).
 * `exercise_114_1_1`, `exercise_114_1_2` (both players may burn; the `8 × 16` reduced strategic
   form `exercise_114_1_table`), `exercise_114_2` (burning money before a coordination game).
 For Examples 110.1, 111.1, Exercise 114.2 and claim 6.6 (g) every order of O&R's procedure is
-covered; for Exercise 114.1 one order is given (all orders checked by computer only, for pure
-domination).
+covered; for Exercise 114.1 one order is given here and every order in
+`IteratedDominanceOrders` (`exercise_114_1_1_every_order`).
 -/
 
 namespace OR.PerfectInformation
@@ -1786,8 +1786,8 @@ elimination of weakly dominated actions in the `8 × 16` reduced strategic form 
 five stages (each removing actions weakly dominated by remaining pure strategies) to
 `{(0, S, S)} × {(0, 1, S, S)}` (player 1 does not burn and plays `S`; player 2 does not burn
 after `0` and plays `S`), which survives. Every profile remaining has the outcome "nobody burns,
-then `(S, S)`", with payoffs `(1, 3)`. (That every order ends with this outcome is OPEN here:
-see the source map.) -/
+then `(S, S)`", with payoffs `(1, 3)`. (Every order ends with this outcome:
+`exercise_114_1_1_every_order_outcome` in `IteratedDominanceOrders`.) -/
 theorem exercise_114_1_1 :
     SurvivesIEWDAFamily (iwdGame b114U₁ b114U₂) (iwdFam ({3}, {7})) ∧
     (∀ b₁ x₀ x₁ c₀ c₁ y₀ y₁, b114Row b₁ x₀ x₁ = 3 → b114Col c₀ c₁ y₀ y₁ = 7 →
