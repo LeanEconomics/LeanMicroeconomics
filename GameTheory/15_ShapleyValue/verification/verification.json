@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-06T21:07:08.363087+00:00",
-  "theorems": 260,
+  "checked_at_utc": "2026-12-06T23:15:45.161365+00:00",
+  "theorems": 282,
   "module_theorems": {
     "ORShapleyValue/Basic.lean": 31,
     "ORShapleyValue/BalancedContributions.lean": 21,
@@ -8,9 +8,10 @@
     "ORShapleyValue/Examples.lean": 47,
     "ORShapleyValue/Limits.lean": 51,
     "ORShapleyValue/RandomProposer.lean": 15,
-    "ORShapleyValue/RandomProposerSPE.lean": 12
+    "ORShapleyValue/RandomProposerSPE.lean": 12,
+    "ORShapleyValue/RandomProposerStationary.lean": 22
   },
-  "audited_declarations": 351,
+  "audited_declarations": 384,
   "declarations": [
     {
       "name": "OR.ShapleyValue.IsValue",
@@ -1766,6 +1767,171 @@
       "name": "OR.ShapleyValue.exercise_296_1_a_needs_superadditive",
       "kind": "theorem",
       "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpRejectVal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpValFn",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPStationary",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPValue",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPProposerOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPSeqResponderOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPSimResponderOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPStationarySPE",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpValueFamily",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_one_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpOutcome_congr",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_value_const",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_tendsto_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStationary_isStationarySPE",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStationary_isSimResponderOptimal",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_all_accept",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_proposer_ge",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_outcome",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_efficient_step",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_efficient",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_stationary",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSimGame",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSimProfile",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_univ",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_nonneg",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_outcome",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_reject3",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_term",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_simultaneous_false",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_simultaneous_not_seq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
     }
   ],
   "full_build": "passed",
@@ -3526,6 +3692,171 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpRejectVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpValFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPProposerOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPSeqResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPSimResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPStationarySPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpValueFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpOutcome_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_value_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_tendsto_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStationary_isStationarySPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStationary_isSimResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_all_accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_proposer_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_efficient_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSimGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSimProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_reject3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_simultaneous_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_simultaneous_not_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -3536,15 +3867,16 @@
     "ORShapleyValue/Limits.lean": "9b46cd27aec1fdef3695eaac4ab5d49aca4d416a0c0e8539b898f56890b1d052",
     "ORShapleyValue/RandomProposer.lean": "d6650e7107e501466671dc445f3d7f2589ca208b0ac08e3e6cda172f5f1c264d",
     "ORShapleyValue/RandomProposerSPE.lean": "e00514c5591eadc088cd2c8711a6c34bfc23b308d9d45aa5ab0f171f0024d981",
-    "ORShapleyValue.lean": "ed244fc4876d68b41341bcc84793bbdfd8a65a966f71ae412d03fb681e481d7c",
+    "ORShapleyValue/RandomProposerStationary.lean": "683812430fab39752ac03f4ba08cd26f353e97a4659b6026f5b335f8cf4e88cc",
+    "ORShapleyValue.lean": "bd982570536196acd577238648ee69d4baa3a8e8e489004051d1f2009a40d246",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "6c0333105de9dedf32abda64b35388bafacc8edbdfa0d92457dde575e64e0cd2",
     "lake-manifest.json": "9cd266ece52b5524954e81707880d3964e3467d393068a9b6fa0347c620dc8f3",
-    "proof-manifest.json": "e3b3f5d3645395648492e3b343c35b27026cfe5931afa5db54bc436a80eae74a",
+    "proof-manifest.json": "28dcc40ea462c537d1e04dda819db22c27b82dacbccaaee40988bf7d9a148ed9",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "48fffcedfa07ede9bc27d742715c9d8b1f958833e73f64d39b6c273006b4a2f9",
+  "fresh_audit_sha256": "77f9d1474116782c5f66f053683fe3764a2d83e9b6fbd390fe7b065675e82cb6",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 14, Section 14.4 (the Shapley value), pp. 289-298",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 14. Exact scope: docs/source-map.md."

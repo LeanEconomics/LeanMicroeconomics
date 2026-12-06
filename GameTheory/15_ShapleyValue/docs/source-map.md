@@ -15,9 +15,10 @@ the seller's value in a replicated market, with an explicit bound) and 295.3, Ex
 295.1, 295.2, 295.4, 295.5 and 296.1 (as a stationary payoff recursion), and cost-sharing
 (§14.4.3); for Exercise 296.1 the stochastic game itself is modelled (histories, chance moves,
 history-dependent pure strategies, expected payoffs over `T` periods) and the subgame perfection
-of the stationary profile is proved. Items marked verbal (also cited) are listed only; OPEN items
-state what is missing (the cited claim of Exercise 296.1 (e) that every stationary SPE has
-Shapley payoffs); departures and book errors are in [corrections](corrections.md).
+of the stationary profile is proved, as is the cited part (e) (every stationary SPE, responders
+answering in the fixed order, has the Shapley value as expected payoff; false if the answers are
+simultaneous). Items marked verbal (also cited) are listed only; nothing is OPEN; departures and
+book errors are in [corrections](corrections.md).
 
 ## §14.4 and §14.4.1 A Definition in Terms of Objections and Counterobjections (pp. 289-292)
 
@@ -118,7 +119,7 @@ Shapley payoffs); departures and book errors are in [corrections](corrections.md
 | p. 296, Exercise 296.1 (b) | There is such a collection with x^S = φ(S, v) for every S | `exercise_296_1_b` (`hmcShapleyFamily`, `hmcShapleyFamily_self`, `avgProposal_hmcShapleyFamily`), via `shapley_hmc_recursion` (the Hart-Mas-Colell recursion from Proposition 291.3) and `shapley_sum_erase` |
 | p. 296, Exercise 296.1 (c) | Hence an SPE with expected payoff φᵢ(N, v) | `exercise_296_1_c` (stationary recursion), `exercise_296_1_c_spe` (in the game: subgame perfection as in (a) and expected payoff φₖ(N, v) for every horizon T ≥ 1 and history) |
 | p. 296, Exercise 296.1 (d) | For ρ close to 1 every proposal x^{S,i} is close to φ(S, v) | `exercise_296_1_d` (x^{S,i}ⱼ − φⱼ(S) = (1 − ρ)cⱼ), `exercise_296_1_d_tendsto` (ρ → 1) |
-| p. 296, Exercise 296.1 (e) | Hart-Mas-Colell: every stationary SPE has this property; Krishna-Serrano: non-stationary equilibria | cited; the precise step proved: every collection satisfying (a)'s conditions with ρ < 1 has x^S = φ(S, v) (`exercise_296_1_e_unique`); OPEN: that every stationary SPE of the game (`RPStrategy` profiles independent of the history) yields such a collection, which needs a characterisation of stationary equilibria with rejections on the path (Hart and Mas-Colell's argument) |
+| p. 296, Exercise 296.1 (e) | Hart-Mas-Colell: every stationary SPE has this property; Krishna-Serrano: non-stationary equilibria | Stationary SPE in the game model (`RandomProposerStationary`): `IsRPStationary`, value `IsRPValue` (one-period recursion; it is the limit of the `T`-period payoffs, `rpPay_value_const`, `rpPay_tendsto_value`), one-shot conditions `IsRPProposerOptimal`, `IsRPSeqResponderOptimal` (answers in the fixed order `rank`), bundle `IsRPStationarySPE` (instance: `rpStationary_isStationarySPE`). `exercise_296_1_e`: for 0 ≤ ρ < 1 and v(S ∪ {i}) ≥ v(S) + v({i}), at every node the outcome of the actual proposal is x^{S,i} = `rpValueFamily` (a rejection on the path is payoff-equivalent and occurs only if v(S) = v(S∖{i}) + v({i})), the values satisfy (a)'s conditions (`IsHMCFamily`) and V(S) = φ(S, v); `exercise_296_1_e_stationary`: V(N) = φ(N, v) and the limit of expected payoffs is φ(N, v). With simultaneous answers (`IsRPSimResponderOptimal`) the claim is false: `exercise_296_1_e_simultaneous_false`, `exercise_296_1_e_simultaneous_not_seq` (correction 11); the Krishna-Serrano part is a citation (verbal) |
 
 ## §14.4.3 Cost-Sharing (pp. 296-297)
 

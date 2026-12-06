@@ -102,5 +102,26 @@ the reader.
     (`exercise_296_1_a_spe`, `exercise_296_1_c_spe`) needs ρ < 1 for deviations over infinitely
     many periods (play ends with probability one, `rpTail_tendsto`); the expected payoff of an
     infinite deviation is taken as the limit of its `T`-period payoffs (the measure on infinite
-    plays is not constructed). (iv) In (e), only the step "every collection meeting (a)'s
-    conditions has x^S = φ(S, v)" is proved (`exercise_296_1_e_unique`).
+    plays is not constructed). (iv) For (e), see correction 11 (`exercise_296_1_e_unique` is
+    the step "every collection meeting (a)'s conditions with ρ < 1 has x^S = φ(S, v)").
+
+11. **Exercise 296.1 (e) (p. 296) (cited claim; hypotheses and the order of answers).** The book
+    cites Hart and Mas-Colell (1996): every SPE in which strategies are independent of history has
+    the Shapley value as expected payoffs. Hart and Mas-Colell (pp. 359-362) assume monotonicity and
+    `0 ∈ V(S)` (for TU games `v(S) ≥ 0`), give a dropped-out proposer `0`, take `0 ≤ ρ < 1`, and
+    let the responders answer in sequence. For O&R's variant (an ejected proposer gets `v({i})`)
+    we prove (`exercise_296_1_e`, `exercise_296_1_e_stationary`, module
+    `RandomProposerStationary`): if `0 ≤ ρ < 1` and `v(S ∪ {i}) ≥ v(S) + v({i})`, then in every
+    profile with a history-independent value `V` satisfying the one-shot conditions of subgame
+    perfection with the answers given in the fixed order, the outcome at every node `(S, i)` is
+    `x^{S,i}` (`rpValueFamily`); a proposal is rejected on the path only if
+    `v(S) = v(S∖{i}) + v({i})`, and then the rejection is payoff-equivalent; the values satisfy
+    (a)'s conditions; and `V(S) = φ(S, v)` for every `S ⊆ N`, the limit of the expected `T`-period
+    payoffs. Monotonicity and `v(S) ≥ 0` are not needed, nor any tie-breaking rule; stationarity is
+    not used beyond the history-independence of `V`. The fixed order matters: if the answers are
+    read as simultaneous (each responder's answer optimal given the others', as in the model of
+    `RandomProposerSPE`), the claim is false: in the three-player unanimity game, everyone
+    rejecting every proposal at `N` (and the zero proposal accepted in smaller coalitions) meets all
+    the one-shot conditions for every `0 ≤ ρ < 1`, with `V(N) = 0` and `∑ V(N) = 0 < 1 = v(N)`
+    (`exercise_296_1_e_simultaneous_false`); with answers in sequence that profile is not an
+    equilibrium (`exercise_296_1_e_simultaneous_not_seq`).

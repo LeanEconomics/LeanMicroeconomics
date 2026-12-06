@@ -10,3 +10,4 @@ import ORShapleyValue.Examples
 import ORShapleyValue.Limits
 import ORShapleyValue.RandomProposer
 import ORShapleyValue.RandomProposerSPE
+import ORShapleyValue.RandomProposerStationary

@@ -139,7 +139,7 @@ requirements, bridging to their definitions rather than duplicating them.
 | [GameTheory/12_PerfectBayesian](GameTheory/12_PerfectBayesian/README.md) | 12. Perfect Bayesian Equilibrium and Refinements (12.3, 12.4) | 653 theorems / 887 declarations; fresh audit passed | [Project overview](GameTheory/12_PerfectBayesian/README.md) |
 | [GameTheory/13_Core](GameTheory/13_Core/README.md) | 13. The Core | 280 theorems / 430 declarations; fresh audit passed | [Project overview](GameTheory/13_Core/README.md) |
 | [GameTheory/14_StableSetsNucleolus](GameTheory/14_StableSetsNucleolus/README.md) | 14. Stable Sets, the Bargaining Set, Kernel and Nucleolus (14.1-14.3) | 273 theorems / 343 declarations; fresh audit passed | [Project overview](GameTheory/14_StableSetsNucleolus/README.md) |
-| [GameTheory/15_ShapleyValue](GameTheory/15_ShapleyValue/README.md) | 14. The Shapley Value (14.4) | 260 theorems / 351 declarations; fresh audit passed | [Project overview](GameTheory/15_ShapleyValue/README.md) |
+| [GameTheory/15_ShapleyValue](GameTheory/15_ShapleyValue/README.md) | 14. The Shapley Value (14.4) | 282 theorems / 384 declarations; fresh audit passed | [Project overview](GameTheory/15_ShapleyValue/README.md) |
 | [GameTheory/16_NashSolution](GameTheory/16_NashSolution/README.md) | 15. The Nash Solution | 407 theorems / 562 declarations; fresh audit passed | [Project overview](GameTheory/16_NashSolution/README.md) |
 
 Osborne and Rubinstein projects 01–16 are implemented.
