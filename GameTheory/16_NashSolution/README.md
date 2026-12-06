@@ -33,12 +33,10 @@ requirements, no copies) O&R Chapter 13, `ORCore` (project 13: the NTU coalition
 game of alternating offers with breakdown, `BkHyp`, `BkIsSPE` and Exercise 130.2), O&R Chapter
 10, `ORImplementation` (project 09: extensive game forms and SPE implementation,
 `ExtSImplements`), and MWG Chapter 6, `MWGChoiceUnderUncertainty` (`MoreRiskAverseII`,
-`mixtureAxioms_of_mwg`), with Kreps Volume 1 Chapter 5, `ChoiceUnderUncertainty`, through it
-(the mixture-space theorem `proposition_5_3`). Through
-these it also imports MWG Chapter 22, `MWGWelfareBargaining` (via project 06: Nash points,
-weighted Nash points, the Kalai-Smorodinsky solution, `proposition_22_E_1`, `exercise_22_E_6`)
-and O&R Chapter 6, `ORPerfectInformation` (project 05, via projects 06 and 09: the one
-deviation property). See [third-party notices](THIRD_PARTY_NOTICES.md).
+`mixtureAxioms_of_mwg`), Kreps Volume 1 Chapter 5, `ChoiceUnderUncertainty` (the mixture-space
+theorem `proposition_5_3`), MWG Chapter 22, `MWGWelfareBargaining` (Nash points, weighted Nash
+points, the Kalai-Smorodinsky solution, `proposition_22_E_1`, `exercise_22_E_6`) and O&R
+Chapter 6, `ORPerfectInformation` (project 05: the one deviation property). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |

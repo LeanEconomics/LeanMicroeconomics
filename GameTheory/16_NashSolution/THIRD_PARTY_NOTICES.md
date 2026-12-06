@@ -11,11 +11,11 @@ pins and CI conventions follow the same repository.
 
 This project depends (Lake `path` requirements) on the Osborne and Rubinstein projects
 `ORCore` (project 13, Chapter 13, "The Core"), `ORBargainingGames` (project 06, Chapter 7,
-"Bargaining Games") and `ORImplementation` (project 09, Chapter 10, "Implementation Theory") and
-on the MWG chapter project `MWGChoiceUnderUncertainty` (Chapter 6, "Choice Under Uncertainty")
-of this repository and, through them, on `MWGWelfareBargaining` (MWG Chapter 22), Kreps's
-`ChoiceUnderUncertainty` (Volume 1, Chapter 5),
-`ORPerfectInformation` (project 05) and the other chapter projects they require. Their results
+"Bargaining Games"), `ORImplementation` (project 09, Chapter 10, "Implementation Theory") and
+`ORPerfectInformation` (project 05, Chapter 6), on the MWG chapter projects
+`MWGChoiceUnderUncertainty` (Chapter 6, "Choice Under Uncertainty") and `MWGWelfareBargaining`
+(Chapter 22), and on Kreps's `ChoiceUnderUncertainty` (Volume 1, Chapter 5), all of this
+repository, and, through them, on the other chapter projects they require. Their results
 are imported, not copied; their notices apply to them.
 
 Martin J. Osborne and Ariel Rubinstein, *A Course in Game Theory*, MIT Press, 1994, ISBN

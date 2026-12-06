@@ -10,10 +10,10 @@ Martin J. Osborne and Ariel Rubinstein, *A Course in Game Theory*, MIT Press, 19
 0-262-65040-1, Chapter 15, "The Nash Solution", pp. 299-312, with its Notes. It is an
 independent Lake project pinned to Lean and Mathlib `v4.34.0`. It depends, through Lake `path`
 requirements, on the O&R projects `ORCore` (project 13, Chapter 13), `ORBargainingGames`
-(project 06, Chapter 7) and `ORImplementation` (project 09, Chapter 10) and on MWG Chapter 6
-(`MWGChoiceUnderUncertainty`) and, through them, on MWG Chapter 22 (`MWGWelfareBargaining`),
-Kreps Volume 1 Chapter 5 (`ChoiceUnderUncertainty`),
-`ORPerfectInformation` (project 05) and the other chapter projects they require. It uses their
+(project 06, Chapter 7), `ORImplementation` (project 09, Chapter 10) and `ORPerfectInformation`
+(project 05, Chapter 6), on MWG Chapters 6 (`MWGChoiceUnderUncertainty`) and 22
+(`MWGWelfareBargaining`), and on Kreps Volume 1 Chapter 5 (`ChoiceUnderUncertainty`); through
+them, on the other chapter projects they require. It uses their
 results by import rather than by copying. Check a dependency's hypotheses against O&R before
 using it; where O&R's setting differs (a compact, non-comprehensive utility set with d on its
 boundary rather than MWG's comprehensive problems; strong rather than weak Pareto efficiency;
