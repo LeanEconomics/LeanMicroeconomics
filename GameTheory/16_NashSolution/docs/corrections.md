@@ -240,3 +240,23 @@ a gap in a proof or state hypotheses explicitly.
     (`exercise_312_2`: existence of a subgame perfect equilibrium and outcome x* in every one),
     by backward induction over the continuum of actions done directly (`howard_isSPE_iff`,
     `howard_continuation`, `howard_continuation_nash`).
+
+## Notes (p. 312): asymmetric Nash solutions
+
+25. **The axiomatisation of asymmetric Nash solutions needs strong individual rationality
+    (Notes, p. 312).** O&R cite Kalai (1977) and Roth (1979) without statement. In MWG's
+    ⟨U, d⟩ model (where the forward half `claim_15_N_b` is stated) the characterisation is
+    proved with Roth's strong individual rationality f(U, d) ≫ d: IUO, IUU, weak Pareto,
+    strong IR and IIA hold exactly for `nashSol (asymW α)`, α ∈ (0, 1) (`claim_15_N_b_roth`;
+    with strong Pareto, `claim_15_N_b_roth_strongPareto`). With weak IR (Kalai's axioms
+    without symmetry) the axioms only force f to be an asymmetric Nash solution or
+    dictatorial on the half-space {u₀ + u₁ ≤ 1} (`claim_15_N_b_kalai`, `claim_15_N_b_kalai_iff`),
+    and the dictatorial case occurs: the solution giving player 1 his best individually
+    rational utility and player 2 her disagreement utility satisfies every axiom but is no
+    asymmetric Nash solution (`claim_15_N_b_weakIR_dictator`); so does the lexicographic
+    dictatorial solution, which is moreover strongly Pareto efficient
+    (`claim_15_N_b_strongPareto_dictator`). The two differ (on the box u ≤ (1, 1)) although
+    both give (1, 0) on the half-space (`claim_15_N_b_dictators_ne`): with weak Pareto the
+    weight α = 1 does not determine a unique "dictatorial asymmetric Nash solution". A full
+    classification of the dictatorial solutions satisfying the weak axioms is not attempted
+    (O&R make no claim about it).

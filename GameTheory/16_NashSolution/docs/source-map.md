@@ -15,7 +15,8 @@ game from `ORCore` (project 13), the breakdown game of alternating offers and Ex
 risk-aversion comparison and the expected utility theorem from `MWGChoiceUnderUncertainty` (MWG Chapter 6, with Kreps's `ChoiceUnderUncertainty` through it) and, through project
 06, Nash and Kalai-Smorodinsky points from `MWGWelfareBargaining` (MWG Chapter 22). The converse
 half of `claim_15_N_b` (the Kalai 1977 / Roth 1979 characterisation of asymmetric Nash
-solutions, cited only) is OPEN. Items marked verbal are listed only (verbal, graphical,
+solutions, cited only) is proved in MWG's ⟨U, d⟩ model (`claim_15_N_b_roth`; correction 25).
+No item is OPEN. Items marked verbal are listed only (verbal, graphical,
 bibliographic or cited); departures and book errors are in [corrections](corrections.md).
 
 ## §15.1 Bargaining problems; §15.2.1 Definition (pp. 299-302) — module `ORNashSolution/BargainingProblem.lean`
@@ -149,11 +150,11 @@ bibliographic or cited); departures and book errors are in [corrections](correct
 | Exercise 312.2, p. 312 | If x* is the Nash solution, it is the unique SPE outcome of Howard's game form under (≿₁, ≿₂) | `exercise_312_2` (existence: `BargainingProblem.howardSPE` = `howardProfile x* howardR₀ howardC₀`, `howardC₀_stage3`, `howardC₀_stage2`, `exists_bestOffer`, `bestOffer`, `acceptProb` and lemmas; every SPE: `howard_continuation`, `howard_continuation_nash`, `howard_offer_nash`, `howard_bound_le`, `howard_bound_gt`, `howard_sup_le`, `eq_nash_of_le_nashProduct`) |
 | pp. 311-312 (reading) | Under the other reading (no chance move before 1's last choice: outcomes x and p · y) the implementation fails | `howardAlt_spe_outcome` (an SPE with outcome B₂ ≠ x*), `howardAlt_not_implements`, instance `howardAlt_not_implements_trianglePie`; `howardFormAlt`, `howardOutAlt`, `howardGainAlt`, `howardAltSPE` |
 
-## Notes (p. 312) — cited results in module `ORNashSolution/AxiomIndependence.lean`
+## Notes (p. 312) — cited results in modules `ORNashSolution/AxiomIndependence.lean`, `ORNashSolution/AsymmetricNash.lean` and `ORNashSolution/AsymmetricNashDictators.lean`
 
 | Source | Claim | Lean |
 | --- | --- | --- |
 | Notes, p. 312 | Kalai and Smorodinsky (1975) axiomatise the Kalai–Smorodinsky solution | `claim_15_N_a` (MWG 22 `exercise_22_E_6`, `example_22_E_4`, `ks_partiallyMonotone`, in the ⟨U, d⟩ model) |
-| Notes, p. 312 | Asymmetric Nash solutions are axiomatised (Kalai 1977; Roth 1979) | `claim_15_N_b`: the weighted Nash solution satisfies IUO, IUU, Pareto, IR, IIA (MWG setting); the converse characterisation **OPEN** (cited only by O&R; MWG 22 has only the symmetric `proposition_22_E_1`; the Proposition 307.2 machinery does not give it: its Step 2 ends with SYM on the symmetric triangle, and the weighted analogue needs an axiom that O&R do not state, Kalai's and Roth's characterisations being in Nash's ⟨U, d⟩ model with a weighted symmetry/independence axiom set) |
+| Notes, p. 312 | Asymmetric Nash solutions are axiomatised (Kalai 1977; Roth 1979) | `claim_15_N_b`: the weighted Nash solution satisfies IUO, IUU, Pareto, IR, IIA (MWG setting). Converse, module `ORNashSolution/AsymmetricNash.lean`: `claim_15_N_b_roth` (IUO, IUU, weak Pareto, **strong** IR `StrongIRBS`, IIA ⟺ `nashSol (asymW α)` for some α ∈ (0, 1); key step `eq_nashSol_asymW_of_unitHalfSpace` on the half-space `unitHalfSpace` = {u₀ + u₁ ≤ 1}, value `exists_unitHalfSpace_eq`), `claim_15_N_b_roth_strongPareto` (same with `StrongParetoBS`; `nashSol_asymW_strongIR`, `nashSol_asymW_strongPareto`); Kalai's version with weak IR: `claim_15_N_b_kalai` (asymmetric Nash or dictatorial on `unitHalfSpace`), `claim_15_N_b_kalai_iff` (asymmetric Nash ⟺ axioms + non-dictatorial on `unitHalfSpace`). Strong IR cannot be weakened (correction 25), module `ORNashSolution/AsymmetricNashDictators.lean`: `claim_15_N_b_weakIR_dictator` (`dictWeak`), `claim_15_N_b_strongPareto_dictator` (`dictLex`), `claim_15_N_b_dictators_ne` (both value (1, 0) on `unitHalfSpace`, differ on `unitBox`), `ne_nashSol_asymW_of_unitHalfSpace` |
 | Notes, p. 312 | Exercise 309.2 is based on Roth (1977) | verbal |
 | Notes, p. 312 | Attributions (Nash 1950b; Rubinstein, Safra and Thomson 1992; Zeuthen; Binmore; Binmore, Rubinstein and Wolinsky 1986; Howard 1992; Kalai–Smorodinsky; Harsanyi–Selten; Roemer; surveys) | verbal |

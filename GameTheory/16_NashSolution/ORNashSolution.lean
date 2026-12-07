@@ -10,5 +10,7 @@ import ORNashSolution.RiskAversionExample
 import ORNashSolution.NashModel
 import ORNashSolution.IndividualRationality
 import ORNashSolution.AxiomIndependence
+import ORNashSolution.AsymmetricNash
+import ORNashSolution.AsymmetricNashDictators
 import ORNashSolution.AlternatingOffers
 import ORNashSolution.Implementation

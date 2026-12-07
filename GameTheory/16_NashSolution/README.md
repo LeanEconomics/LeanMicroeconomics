@@ -13,11 +13,13 @@ the comparative statics of risk aversion (Proposition 304.1); the axioms PAR, SY
 solutions (Exercises 310.1-310.2); the bargaining game of alternating offers with breakdown and
 the convergence of its equilibrium agreements to the Nash solution (Proposition 310.3); and
 Howard's game form, which SPE-implements the Nash solution (Proposition 312.1, Exercise 312.2).
-The audit passed **407 theorems and 562 declarations across 9 modules**. Every numbered item,
+The audit passed **466 theorems and 629 declarations across 11 modules**. Every numbered item,
 exercise subpart and claim has a row in the [source map](docs/source-map.md); verbal and cited
 items are listed as such. The vNM representation claim of p. 300 is proved for simple lotteries
-(`claim_15_1_b`); one item is OPEN: the Kalai (1977) / Roth (1979) characterisation of
-asymmetric Nash solutions (converse half of `claim_15_N_b`, cited only). Departures from the printed text are in
+(`claim_15_1_b`); no item is OPEN: the Kalai (1977) / Roth (1979) characterisation of
+asymmetric Nash solutions cited in the Notes is proved in MWG's ⟨U, d⟩ model with strong
+individual rationality (`claim_15_N_b_roth`), and dictatorial solutions show that weak
+individual rationality does not suffice (`claim_15_N_b_weakIR_dictator`). Departures from the printed text are in
 [corrections](docs/corrections.md): among them Exercise 309.2(i), false as printed (SYM, IIA and
 strict individual rationality characterise the Nash solution, `exercise_309_2_printed_false`;
 the definitions are checked to be the book's, `isSymmetryFunction_iff_affine`,
@@ -47,6 +49,8 @@ Chapter 6, `ORPerfectInformation` (project 05: the one deviation property). See 
 | [NashModel](ORNashSolution/NashModel.lean) | 37 | Nash's ⟨U, d⟩ model (MWG 22 bridge), Exercise 309.1 (i)-(ii), Roth's theorem (claim 15.3 j) |
 | [IndividualRationality](ORNashSolution/IndividualRationality.lean) | 37 | F ≡ D (claim 15.3 i), Exercise 309.2 (false as printed; SYM + IIA + strict IR characterise Nash; faithfulness of SYM and IIA) |
 | [AxiomIndependence](ORNashSolution/AxiomIndependence.lean) | 50 | Asymmetric Nash (Exercise 310.1 (i)-(iv)), Kalai-Smorodinsky (Exercise 310.2 (i)-(iv)), claim 15.3 k, Notes claims |
+| [AsymmetricNash](ORNashSolution/AsymmetricNash.lean) | 13 | Notes: Roth (1979) characterisation of asymmetric Nash solutions (strong IR), Kalai (1977) version with weak IR (asymmetric Nash or dictatorial) |
+| [AsymmetricNashDictators](ORNashSolution/AsymmetricNashDictators.lean) | 46 | Notes: weak and lexicographic dictatorial solutions satisfy the weak-IR axioms (strong IR is needed); they differ |
 | [AlternatingOffers](ORNashSolution/AlternatingOffers.lean) | 34 | §15.4: A1-A4 for bargaining problems, claims 15.4 a-c, Proposition 310.3, claim 15.5 a |
 | [Implementation](ORNashSolution/Implementation.lean) | 59 | §15.5: Howard's game form, Proposition 312.1, Exercise 312.2, the alternative reading |
 

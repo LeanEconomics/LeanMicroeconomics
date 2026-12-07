@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-06T21:08:05.334792+00:00",
-  "theorems": 407,
+  "checked_at_utc": "2026-12-07T02:15:34.249053+00:00",
+  "theorems": 466,
   "module_theorems": {
     "ORNashSolution/BargainingProblem.lean": 46,
     "ORNashSolution/Characterization.lean": 28,
@@ -9,10 +9,12 @@
     "ORNashSolution/NashModel.lean": 37,
     "ORNashSolution/IndividualRationality.lean": 37,
     "ORNashSolution/AxiomIndependence.lean": 50,
+    "ORNashSolution/AsymmetricNash.lean": 13,
+    "ORNashSolution/AsymmetricNashDictators.lean": 46,
     "ORNashSolution/AlternatingOffers.lean": 34,
     "ORNashSolution/Implementation.lean": 59
   },
-  "audited_declarations": 562,
+  "audited_declarations": 629,
   "declarations": [
     {
       "name": "OR.NashSolution.Lottery2",
@@ -2193,6 +2195,341 @@
       "name": "OR.NashSolution.claim_15_N_b",
       "kind": "theorem",
       "module": "ORNashSolution/AxiomIndependence.lean"
+    },
+    {
+      "name": "OR.NashSolution.StrongIRBS",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.StrongParetoBS",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.StrongIRBS.indivRational",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.StrongParetoBS.paretoBS",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitHalfSpace",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitHalfSpace_U",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitHalfSpace_d",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.exists_unitHalfSpace_eq",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.nashSol_asymW_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.eq_nashSol_asymW_of_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.nashSol_asymW_strongIR",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.nashSol_asymW_strongPareto",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_roth",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_roth_strongPareto",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_kalai",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_kalai_iff",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNash.lean"
+    },
+    {
+      "name": "OR.NashSolution.dict_isCompact_ir",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_spec",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_eq_of",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_ge",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_translate",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_scale",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_isBargainingSolution",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_IUO",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_IUU",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_paretoBS",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_indivRational",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_IIA",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_kalaiAxioms",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_not_strongIR",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitBox",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitBox_U",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.unitBox_d",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictB_unitBox",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_unitBox",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_not_strongPareto",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.ne_nashSol_asymW_of_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_ne_nashSol_asymW",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_weakIR_dictator",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dict_isCompact_top",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_spec",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_eq_of",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_translate",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_scale",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex",
+      "kind": "def",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_indivRational",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_isBargainingSolution",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_IUO",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_IUU",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_strongPareto",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_paretoBS",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_IIA",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_kalaiAxioms",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_unitHalfSpace",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictC_unitBox",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_unitBox",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_not_strongIR",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictLex_ne_nashSol_asymW",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.dictWeak_ne_dictLex",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_strongPareto_dictator",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
+    },
+    {
+      "name": "OR.NashSolution.claim_15_N_b_dictators_ne",
+      "kind": "theorem",
+      "module": "ORNashSolution/AsymmetricNashDictators.lean"
     },
     {
       "name": "OR.NashSolution.BargainingProblem.gain_lt_gain_iff",
@@ -5012,6 +5349,341 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "OR.NashSolution.StrongIRBS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.StrongParetoBS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.StrongIRBS.indivRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.StrongParetoBS.paretoBS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitHalfSpace_U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitHalfSpace_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.exists_unitHalfSpace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.nashSol_asymW_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.eq_nashSol_asymW_of_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.nashSol_asymW_strongIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.nashSol_asymW_strongPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_roth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_roth_strongPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_kalai": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_kalai_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dict_isCompact_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_eq_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_isBargainingSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_IUO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_IUU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_paretoBS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_indivRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_IIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_kalaiAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_not_strongIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitBox_U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.unitBox_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictB_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_not_strongPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.ne_nashSol_asymW_of_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_ne_nashSol_asymW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_weakIR_dictator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dict_isCompact_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_eq_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_indivRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_isBargainingSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_IUO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_IUU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_strongPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_paretoBS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_IIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_kalaiAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_unitHalfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictC_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_not_strongIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictLex_ne_nashSol_asymW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.dictWeak_ne_dictLex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_strongPareto_dictator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.NashSolution.claim_15_N_b_dictators_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "OR.NashSolution.BargainingProblem.gain_lt_gain_iff": [
       "propext",
       "Classical.choice",
@@ -5650,18 +6322,20 @@
     "ORNashSolution/RiskAversionExample.lean": "5467721cac1e5e96e525f4c9a817194c93def1f3baae5b3b22fc508df7ebf15b",
     "ORNashSolution/NashModel.lean": "9b987c7fc1e29b3ab263fdab40988caa0310087495c3b1d2477e030842f84579",
     "ORNashSolution/IndividualRationality.lean": "9555a50149014f50c707ce60d9f7f469ca2d5d27ec1a8bf91edfd87a46aadc59",
-    "ORNashSolution/AxiomIndependence.lean": "e26a7e73499dbf6199f571c5a269473c93f7b9bef2a20a8886e50af02e36b33b",
+    "ORNashSolution/AxiomIndependence.lean": "825d27733001b748a1e956d2ba4c62548cbce524179b7b8a45791c39e47dd653",
+    "ORNashSolution/AsymmetricNash.lean": "40f85ff9bec401fd151cb5f41a84130f6b170cb8ad312d3ca57845098fd5fda9",
+    "ORNashSolution/AsymmetricNashDictators.lean": "d6d592d6009ceb64ccf561cece4949e1727908febe932f13bc4729a335f3c8c5",
     "ORNashSolution/AlternatingOffers.lean": "cdfd5debef57d29e03765c52557d531a4a5f20e222caa0ee39687d66d2fdb567",
     "ORNashSolution/Implementation.lean": "ccdf7fdda0e091ff5d0abfce5840f7d2f28b40d811661f8d154ba7129dc8faed",
-    "ORNashSolution.lean": "b55964149fa6084ca7fb9621c4e30b194d201803c5c6901d91a7034b1ebedf31",
+    "ORNashSolution.lean": "561ca1d2f4051d2796557f9dc2791cab3648be2f727d9e5caf9a9c94aa932995",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "161bec1ad516b206b5da0219f571de0ffe2bfe9d6de2c7188a9b8ac0a3c79083",
     "lake-manifest.json": "8e2575bc00a45ffd778a10cfa7b0bf75cdac2824763afc71a1fc2b7c9c71d997",
-    "proof-manifest.json": "5de3705a51528cca08ff2bc11a2bd24160600734b4499e843b1ab423f3117fb7",
+    "proof-manifest.json": "e50ecd2bd89d6af0c69b07d9977f0ea87792519cdf27f08ca7f3880410db39f8",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "fbb1e0c2f46aca834e4c2e18163b57061d0fb2f8d8e091d20b8f14c225c902d3",
+  "fresh_audit_sha256": "29b71d46e8a31893a0c558afc19074b21f0fa4c0fa006e9b7f61bd36644540fa",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 15 (The Nash Solution), pp. 299-312",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 15. Exact scope: docs/source-map.md."

@@ -30,8 +30,8 @@ import MWGWelfareBargaining.KSCharacterization
   Kalai–Smorodinsky solution violates IIA (from Proposition 307.2).
 * Notes: `claim_15_N_a` (Kalai–Smorodinsky's axiomatisation, MWG's `exercise_22_E_6`, in the
   `⟨U, d⟩` model); `claim_15_N_b` (axiomatisations of the asymmetric Nash solutions: the
-  direction "they satisfy the axioms other than symmetry" in MWG's setting; the converse is
-  cited, not proved).
+  direction "they satisfy the axioms other than symmetry" in MWG's setting; the converse is in
+  `ORNashSolution/AsymmetricNash.lean`).
 
 The negative statements (a solution violates an axiom, differs from the Nash solution) are
 witnessed by problems on subsets of `ℝ²`, so they are stated for solutions on `Type`.
@@ -902,8 +902,9 @@ theorem claim_15_N_a (f : MWG.WelfareBargaining.BargainingProblem (Fin 2) → Fi
 Roth 1979): the direction proved here is that, in the `⟨U, d⟩` model (MWG's setting), the
 weighted Nash solution with weights `(α, 1 − α)` is a bargaining solution, independent of
 utility origins and units, Paretian, individually rational and independent of irrelevant
-alternatives (all axioms but symmetry). The converse (these axioms characterise the weighted
-Nash solutions) is cited, not proved. -/
+alternatives (all axioms but symmetry). The converse (with strong individual rationality these
+axioms characterise the weighted Nash solutions) is `claim_15_N_b_roth` (module
+`AsymmetricNash`). -/
 theorem claim_15_N_b {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     MWG.WelfareBargaining.IsBargainingSolution (MWG.WelfareBargaining.nashSol (asymW α)) ∧
       MWG.WelfareBargaining.IUO (MWG.WelfareBargaining.nashSol (asymW α)) ∧
