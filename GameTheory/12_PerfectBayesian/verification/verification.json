@@ -1,11 +1,17 @@
 {
-  "checked_at_utc": "2026-12-05T16:42:58.175521+00:00",
-  "theorems": 653,
+  "checked_at_utc": "2026-12-07T00:40:12.848600+00:00",
+  "theorems": 847,
   "module_theorems": {
     "ORPerfectBayesian/Basic.lean": 70,
     "ORPerfectBayesian/Associated.lean": 36,
     "ORPerfectBayesian/Bridges.lean": 49,
     "ORPerfectBayesian/SEtoPBE.lean": 17,
+    "ORPerfectBayesian/AssociatedGeneral.lean": 77,
+    "ORPerfectBayesian/InfoCountGeneral.lean": 6,
+    "ORPerfectBayesian/PayoffGeneral.lean": 32,
+    "ORPerfectBayesian/SEtoPBEGeneral.lean": 17,
+    "ORPerfectBayesian/BridgesGeneral.lean": 3,
+    "ORPerfectBayesian/AgreementGeneral.lean": 59,
     "ORPerfectBayesian/Examples.lean": 78,
     "ORPerfectBayesian/NoReversal.lean": 44,
     "ORPerfectBayesian/Bargaining.lean": 90,
@@ -18,7 +24,7 @@
     "ORPerfectBayesian/BeerQuiche.lean": 24,
     "ORPerfectBayesian/PreTrial.lean": 22
   },
-  "audited_declarations": 887,
+  "audited_declarations": 1113,
   "declarations": [
     {
       "name": "OR.PerfectBayesian.sum_prod_types",
@@ -1204,6 +1210,1136 @@
       "name": "OR.PerfectBayesian.claim_12_3_i",
       "kind": "theorem",
       "module": "ORPerfectBayesian/SEtoPBE.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.SqAct",
+      "kind": "abbrev",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqXOf",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqX",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrailStep",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHead",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqX_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqX_map_comp",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail_map_comp",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail_append_map_comp",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail_append_asm",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqMovers",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.nodup_sqMovers",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_sqMovers",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqComps",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.length_sqComps",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBlock",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBlock_eq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.length_sqBlock",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqSteps",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqSteps_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_zero",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_full",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_append_eq_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_succ",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHead_sqHist_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqX_sqHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail_sqHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqX_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTrail_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_inj",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.take_sqComps_eq_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_inj",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_congr",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_not_mem_take_of_getElem_opt",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_eq_of_getElem_opt_eq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqH",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_eq_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_lt_of_getElem_opt_eq_some",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_append_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqH_dropLast",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqH_prefix",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPlayer",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqExt",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_sqExt",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqExt_player_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqExt_player_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.exists_comp_agree",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_append_mem_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_full_append_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBase",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_nonempty_profiles",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.movesAt_sq_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isChanceHistory_sq_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBase_chance_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBase_chance_of_ne_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBase_chance_assembly",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqForm",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqForm_base",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.info_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_info_sqPos_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.claim_12_3_b_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_finite",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_chanceFullSupport",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.movesAt_sqPos_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.past_sqPos_eq_past_sqHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.past_sqPos_congr",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.past_sqHist_congr",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_hasPerfectRecall",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoRep",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoRep_infoOf",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqProfile",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqProfile_infoOf",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavAt_sqProfile",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_sqAct",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_actionsAt_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isBehavioral_sqProfile",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.exists_sqProfile",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_sqHist_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_sqPos_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqLayer",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_sqLayer",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqLayer_zero",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqLayer_succ",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_actionSetOf_behav",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_sqLayer",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.infoFinset_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isBeliefs_sqBelief",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_sqBelief_type",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.claim_12_3_c_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AssociatedGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqCompLists",
+      "kind": "def",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.ncard_sqCompLists",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.take_sqComps_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.exists_take_sqComps",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.info_sqPos_eq_image",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.ncard_info_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.ncard_info_sq_first",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/InfoCountGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqSteps_append_list",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_append_list",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_prefix",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_prefix_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_prefix_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_prefix_sqHist_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_prefix_sqHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.exists_sqPos_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_isFiniteTerminal_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.prod_sqMovers",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_h0",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPayoff",
+      "kind": "def",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.liftPayoff_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_isFiniteTerminal_cases",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_termSet",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sqPos_of",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sqHist_of",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sqPos_sqHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sqPos_of",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqProfile_update",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_update",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_sq_update",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_sq_dev",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.stepsProb_eq_prod_typeLikelihood",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypeWeight",
+      "kind": "def",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypeWeight_nonneg",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sqPos_eq_weight",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_eq_bayes",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_eq_bayes_of_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/PayoffGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypeLikelihood_pos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypeWeight_append_of_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypeWeight_append_of_not",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior",
+      "kind": "def",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_of_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_of_not_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_sqTypePosterior",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_append_of_not",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_append_congr",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_sqTypeWeight_pos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqTypePosterior_mem_Icc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.infoReach_pos_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_congr_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.proposition_234_1_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.exercise_234_2_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.claim_12_3_i_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/SEtoPBEGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isWeakPBE_of_conditions_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/BridgesGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isWeakPBE_of_isPBE_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/BridgesGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isTPBE_of_isPBE_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/BridgesGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqMovers_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBlock_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqHist_toSimultaneous_append",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqPos_one_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqMovers_toSimultaneous_getElem_opt",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqMovers_toSimultaneous_zero",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqOfAssoc",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqOfAssoc_nil",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqOfAssoc_assocHist",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqOfAssoc_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqOfAssoc_injOn",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isFiniteTerminal_sqOfAssoc_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_isFiniteTerminal_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.movesAt_sqOfAssoc_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.movesAt_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_mem_cases_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_chance_nil_eq_assoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.image_info_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoOfAssoc",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoOfAssoc_val",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoOfAssoc_infoOf",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoOfAssoc_infoOf_sqPos",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_sqInfoOfAssoc_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoOfAssoc_bijective",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoEquivAssoc",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.liftPayoff_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqProfile_sqInfoOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqProfile_sqInfoOfAssoc_zero",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelief_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_termSet_eq_image",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sq_agrees_assoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isWeakPBE_of_isPBE_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.proposition_234_1_general_toSimultaneous",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.assocHist_of_mem",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.inl_not_mem_actionsAt_assoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqComp_inj",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.mem_actionsAt_sqInfoOfAssoc_iff",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBehOfAssoc",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.assocBehOfSq",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.assocOfSq",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelOfAssoc",
+      "kind": "def",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqInfoEquivAssoc_symm_apply",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.assocOfSq_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBehOfAssoc_self",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBehOfAssoc_ne",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBelOfAssoc_sqOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBehOfAssoc_update",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isBehavioral_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isBehavioral_assocBehOfSq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sqBehOfAssoc_assocBehOfSq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.assocBehOfSq_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isCompletelyMixed_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isCompletelyMixed_assocBehOfSq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.tendsto_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.tendsto_assocBehOfSq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.infoFinset_sqInfoOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.sum_infoFinset_sqInfoOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.pathProb_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.behavOutcome_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.bayesBeliefs_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.condExpPayoff_sqBehOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isBeliefs_sqBelOfAssoc",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.isSeqEquilibrium_assoc_iff_sq",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
+    },
+    {
+      "name": "OR.PerfectBayesian.proposition_234_1_of_general",
+      "kind": "theorem",
+      "module": "ORPerfectBayesian/AgreementGeneral.lean"
     },
     {
       "name": "OR.PerfectBayesian.prof2",
@@ -5587,6 +6723,1103 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "OR.PerfectBayesian.SqAct": [],
+    "OR.PerfectBayesian.sqXOf": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqX": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqTrailStep": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqTrail": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqHead": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqX_append": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqX_map_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTrail_map_comp": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqTrail_append_map_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTrail_append_asm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqMovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.nodup_sqMovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_sqMovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqComps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.length_sqComps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBlock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBlock_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.length_sqBlock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqSteps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqSteps_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_append_eq_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHead_sqHist_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqX_sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTrail_sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqX_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTrail_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.take_sqComps_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_not_mem_take_of_getElem_opt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_eq_of_getElem_opt_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_eq_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_lt_of_getElem_opt_eq_some": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sq_append_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqH_dropLast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqH_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPlayer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_sqExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqExt_player_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqExt_player_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.exists_comp_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_append_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_full_append_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_nonempty_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.movesAt_sq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isChanceHistory_sq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBase_chance_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBase_chance_of_ne_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBase_chance_assembly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqForm_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.info_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_info_sqPos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.claim_12_3_b_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_chanceFullSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.movesAt_sqPos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.past_sqPos_eq_past_sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.past_sqPos_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.past_sqHist_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_hasPerfectRecall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoRep_infoOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqProfile_infoOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavAt_sqProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_sqAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_actionsAt_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isBehavioral_sqProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.exists_sqProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_sqHist_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_sqPos_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqLayer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_sqLayer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqLayer_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqLayer_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_actionSetOf_behav": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_sqLayer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.infoFinset_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isBeliefs_sqBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_sqBelief_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.claim_12_3_c_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqCompLists": [],
+    "OR.PerfectBayesian.ncard_sqCompLists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.take_sqComps_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.exists_take_sqComps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.info_sqPos_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.ncard_info_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.ncard_info_sq_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqSteps_append_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_append_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_prefix_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_prefix_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_prefix_sqHist_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_prefix_sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.exists_sqPos_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_isFiniteTerminal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.prod_sqMovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_h0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.liftPayoff_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_isFiniteTerminal_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_termSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sqPos_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sqHist_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sqPos_sqHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sqPos_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqProfile_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_sq_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_sq_dev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.stepsProb_eq_prod_typeLikelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypeWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sqPos_eq_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_eq_bayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_eq_bayes_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypeLikelihood_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypeWeight_append_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypeWeight_append_of_not": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_of_not_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_sqTypePosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_append_of_not": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_append_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_sqTypeWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqTypePosterior_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.infoReach_pos_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_congr_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.proposition_234_1_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.exercise_234_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.claim_12_3_i_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isWeakPBE_of_conditions_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isWeakPBE_of_isPBE_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isTPBE_of_isPBE_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqMovers_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBlock_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqHist_toSimultaneous_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqPos_one_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqMovers_toSimultaneous_getElem_opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqMovers_toSimultaneous_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqOfAssoc_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqOfAssoc_assocHist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqOfAssoc_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqOfAssoc_injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isFiniteTerminal_sqOfAssoc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_isFiniteTerminal_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.movesAt_sqOfAssoc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.movesAt_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_mem_cases_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_chance_nil_eq_assoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.image_info_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoOfAssoc_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoOfAssoc_infoOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoOfAssoc_infoOf_sqPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.mem_sqInfoOfAssoc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoOfAssoc_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoEquivAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.liftPayoff_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqProfile_sqInfoOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqProfile_sqInfoOfAssoc_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelief_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_termSet_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sq_agrees_assoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isWeakPBE_of_isPBE_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.proposition_234_1_general_toSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.assocHist_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.inl_not_mem_actionsAt_assoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqComp_inj": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.mem_actionsAt_sqInfoOfAssoc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.assocBehOfSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.assocOfSq": [
+      "propext"
+    ],
+    "OR.PerfectBayesian.sqBelOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqInfoEquivAssoc_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.assocOfSq_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBehOfAssoc_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBehOfAssoc_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBelOfAssoc_sqOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBehOfAssoc_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isBehavioral_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isBehavioral_assocBehOfSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sqBehOfAssoc_assocBehOfSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.assocBehOfSq_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isCompletelyMixed_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isCompletelyMixed_assocBehOfSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.tendsto_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.tendsto_assocBehOfSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.infoFinset_sqInfoOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.sum_infoFinset_sqInfoOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.pathProb_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.behavOutcome_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.bayesBeliefs_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.condExpPayoff_sqBehOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isBeliefs_sqBelOfAssoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.isSeqEquilibrium_assoc_iff_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.PerfectBayesian.proposition_234_1_of_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "OR.PerfectBayesian.prof2": [
       "propext",
       "Quot.sound"
@@ -8739,6 +10972,12 @@
     "ORPerfectBayesian/Associated.lean": "f9aab948ebd85edf7aac25c69ddc2b684f22a8daa3c6a2b90794c98ce2164f3f",
     "ORPerfectBayesian/Bridges.lean": "3b049a631fdba5f58d3ed43df748cacccf493a9a0143df10c3ed792701131fe0",
     "ORPerfectBayesian/SEtoPBE.lean": "b45ae625b9676697d559b6493e2ba6ee7e7003dd8cdd7f0f3bc683226a7af5b6",
+    "ORPerfectBayesian/AssociatedGeneral.lean": "03c3ef81776abcb2a6ff6cf783d1e408be2e937f49ffa30c5a247184c1c934bf",
+    "ORPerfectBayesian/InfoCountGeneral.lean": "02647ab11c56548bbdf4dcc95f5accaf80928420281d6fa8738cf13b92cf127b",
+    "ORPerfectBayesian/PayoffGeneral.lean": "e7caca3fdcd1cb0b8c28e3ccff97ddfe90d890f04527a0806064755dca7b10df",
+    "ORPerfectBayesian/SEtoPBEGeneral.lean": "f8f7f9fab8d9a0560e7b47c3fbbc3fd27709e7ddf54d10948367531ec01850b3",
+    "ORPerfectBayesian/BridgesGeneral.lean": "19b85751842e84c3f6c84e53eb8a2762d242827b7045b95c4442d2353c8d9198",
+    "ORPerfectBayesian/AgreementGeneral.lean": "3d347558fd48cc22b637153c44a404bf4d804c1c8b52433b881eabf9bc0efbc7",
     "ORPerfectBayesian/Examples.lean": "76ca8a81a38c82a08dbb5715fe98236c9622ba9f8481379cf8496a4f726b60c9",
     "ORPerfectBayesian/NoReversal.lean": "384270fe79a41d2154107a8cc38671cdea6fe97f085fdebf9852ffd295ad2da8",
     "ORPerfectBayesian/Bargaining.lean": "a1e3cc2d63d2e4e2b806cd54ff46859f96e6842a34e77e24f7eaf7b31a9ad548",
@@ -8750,15 +10989,15 @@
     "ORPerfectBayesian/SigMixed.lean": "0925b82b4fd60e5552d6f6d7fd263ab3dd501397f992e91d4c2ece58561736f0",
     "ORPerfectBayesian/BeerQuiche.lean": "e6eefa8d35e30684b1dc603a8a35d841debd1adb00a15711867f1c106c5d12df",
     "ORPerfectBayesian/PreTrial.lean": "e13b5cb86802f8fed59776be9c257f7208dc13e5990270d9a09c351a8c73fb14",
-    "ORPerfectBayesian.lean": "fc65c6ec88113c263c8b0c1d05ceb3e00802fcb3dd4ad5ed4973eb1442b92399",
+    "ORPerfectBayesian.lean": "1e19a09d0128b9c7597eae85fe0f0499b98c68596411f891e47fb5f4de5ac55b",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "d1c6807e4bbdec560e8a69896c3cb8e0debb65f24da5df211a45a49c331063cc",
     "lake-manifest.json": "5d2210ee64d2a09a0fb9470b17ba1876966c780a50e4674cee2c1b160b855006",
-    "proof-manifest.json": "a10e83af2ec708b35110a4bbe1d3e616b2047dd46526d66c321b2b47674bb564",
+    "proof-manifest.json": "2852185fcf278520560532fba88c9591285416b4719546c7bf864af4bec2af2a",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "704d4ab73ec65175a9dd3ed443c8be101e3318856eb776de419d665ccef059ec",
+  "fresh_audit_sha256": "0870c45822f35d7933716c523a416e71cc81b1cf1abed74cbf16295be459b91e",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein Chapter 12 (Sections 12.3 and 12.4), Perfect Bayesian Equilibrium",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 12. Exact scope: docs/source-map.md."

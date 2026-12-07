@@ -3416,6 +3416,3735 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
+# The associated extensive game with simultaneous moves
+
+Osborne and Rubinstein, *A Course in Game Theory*, Chapter 12, §12.3, p. 232: the extensive
+game "with imperfect information and simultaneous moves" associated with a Bayesian extensive
+game with observable actions `⟨Γ, (Θᵢ), (pᵢ), (uᵢ)⟩` (claim 12.3.b), for a general game form
+`Γ = F : SimultaneousGameForm N X B` in which several players may move after a history.
+`ORPerfectBayesian.Associated` treats the games with one mover per history.
+
+## API notes
+
+* **Sequentialisation.** Definition 200.1 (one mover per history) cannot express simultaneous
+  moves, so the movers `P(h)` move one after the other, in the fixed order
+  `sqMovers F h = (movers F h).toList`, each without seeing the choices of the earlier movers
+  at `h`; then a chance move (the *assembly* step) records the action vector. The actions are
+  `SqAct Θ X B = Θ ⊕ (((i : N) × B i) ⊕ X)`: `inl θ` is chance's draw of the type profile,
+  `inr (inl ⟨k, b⟩)` is mover `k` choosing the component `b`, `inr (inr x)` is the assembly
+  step recording `x` (a Dirac chance move).
+* **Encoding.** `sqBlock F g x` (the components of `x` after `g`, in mover order), `sqSteps`,
+  `sqHist F θ h` (the play of `h` after the draw `θ`; `sqHist_append`) and
+  `sqPos F θ h x r = sqHist F θ h ++ take r (sqBlock F h x)` (the first `r` movers at `h` have
+  chosen their components of `x`). Decoding: `sqX` (the `Γ`-history), `sqTrail` (the components
+  chosen at the current history), `sqHead` (the type profile); `sqPos_inj`, `sqHist_inj`.
+* **The game.** `sqExt Θ F` (histories `mem_sqExt`, `sq_append_mem`; player function
+  `sqExt_player_sqPos`), `sqBase G` (chance: the prior at `∅`, `sqBase_chance_nil`; the Dirac
+  assembly step, `sqBase_chance_assembly`), `sqForm G` (information sets `info_sqPos`:
+  `I(θₖ, h, r) = {sqPos θ' h x' r : θ'ₖ = θₖ, x' ∈ A(h)}` for the `r`-th mover `k` at `h`;
+  `mem_info_sqPos_iff`: exactly the histories whose first `r` components lie in the `Aⱼ(h)`).
+  `movesAt_sq_iff`, `isChanceHistory_sq_iff`, `sqPos_append_mem_iff` (the actions of the
+  `r`-th mover `k` are the components `b ∈ Aₖ(h)`) describe it; `claim_12_3_b_general` collects
+  the claim. `sq_finite`, `sq_chanceFullSupport`, `sq_hasPerfectRecall` give the hypotheses of
+  project 11's results.
+* **Claim 12.3.c.** `sqProfile G σ j` (at `I(θⱼ, h, r)`, `j` chooses the component `b` with
+  probability `σⱼ(θⱼ)(h)(b)`; `behavAt_sqProfile`), `isBehavioral_sqProfile`,
+  `exists_sqProfile`; `sqBelief G σ µ` (the types' product `∏_{j ≠ i} µⱼ(h)(θⱼ)` times the
+  probabilities of the components already chosen at `h`; `sqBelief_sqPos`),
+  `isBeliefs_sqBelief` (via the layers `sqLayer`, `sum_sqLayer`), `sum_sqBelief_type` (the
+  weight of the type profile `θ'` in `I(θᵢ, h, r)` is `∏_{j ≠ i} µⱼ(h)(θ'ⱼ)`);
+  `claim_12_3_c_general` collects them.
+
+## Departures
+
+* O&R do not define extensive games with imperfect information and simultaneous moves; the
+  sequentialisation of the movers inside information sets and the assembly chance step are
+  ours (as project 11's `fig248sForm` does for one game). Every mover at `h` is ignorant of the
+  components already chosen at `h`, so the information of a player is that of O&R's
+  simultaneous move. The assembly step makes the `Γ`-history readable from the history of the
+  associated game.
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function
+
+variable {N X : Type*} {B : N → Type*} {Θ : N → Type*}
+
+/-- The actions of the sequentialised associated game: chance's draw of a type profile (`inl`),
+a mover's choice of a component (`inr (inl ⟨k, b⟩)`), or chance's record of the action vector
+(`inr (inr x)`, the assembly step). -/
+abbrev SqAct (Θ : N → Type*) (X : Type*) (B : N → Type*) : Type _ :=
+  ((i : N) → Θ i) ⊕ (((i : N) × B i) ⊕ X)
+
+/-! ### Decoding -/
+
+/-- The action vector recorded by an assembly step. -/
+def sqXOf : SqAct Θ X B → Option X
+  | Sum.inr (Sum.inr x) => some x
+  | _ => none
+
+/-- The history of `Γ` recorded along a history of the associated game. -/
+def sqX (l : List (SqAct Θ X B)) : List X := l.filterMap sqXOf
+
+/-- One step of `sqTrail`: a component is appended, any other action resets the trail. -/
+def sqTrailStep (acc : List ((i : N) × B i)) : SqAct Θ X B → List ((i : N) × B i)
+  | Sum.inr (Sum.inl e) => acc ++ [e]
+  | _ => []
+
+/-- The components chosen since the last assembly step (or the draw of types). -/
+def sqTrail (l : List (SqAct Θ X B)) : List ((i : N) × B i) := l.foldl sqTrailStep []
+
+/-- The type profile drawn at the start of a history. -/
+def sqHead : List (SqAct Θ X B) → Option ((i : N) → Θ i)
+  | Sum.inl θ :: _ => some θ
+  | _ => none
+
+theorem sqX_append (l l' : List (SqAct Θ X B)) : sqX (l ++ l') = sqX l ++ sqX l' :=
+  List.filterMap_append
+
+theorem sqX_map_comp (cs : List ((i : N) × B i)) :
+    sqX (cs.map fun e => (Sum.inr (Sum.inl e) : SqAct Θ X B)) = [] := by
+  simp [sqX, sqXOf]
+
+theorem sqTrail_map_comp (acc cs : List ((i : N) × B i)) :
+    (cs.map fun e => (Sum.inr (Sum.inl e) : SqAct Θ X B)).foldl sqTrailStep acc = acc ++ cs := by
+  induction cs generalizing acc with
+  | nil => simp
+  | cons e t ih => simp [sqTrailStep, ih]
+
+theorem sqTrail_append_map_comp (l : List (SqAct Θ X B)) (cs : List ((i : N) × B i)) :
+    sqTrail (l ++ cs.map fun e => (Sum.inr (Sum.inl e) : SqAct Θ X B)) = sqTrail l ++ cs := by
+  rw [sqTrail, List.foldl_append, sqTrail_map_comp]
+  rfl
+
+theorem sqTrail_append_asm (l : List (SqAct Θ X B)) (x : X) :
+    sqTrail (l ++ [(Sum.inr (Sum.inr x) : SqAct Θ X B)]) = [] := by
+  simp [sqTrail, List.foldl_append, sqTrailStep]
+
+/-! ### Encoding -/
+
+variable [Fintype N] (F : SimultaneousGameForm N X B)
+
+/-- The movers `P(h)` in the order in which they move in the associated game. -/
+noncomputable def sqMovers (h : List X) : List N := (movers F h).toList
+
+theorem nodup_sqMovers (h : List X) : (sqMovers F h).Nodup := Finset.nodup_toList _
+
+theorem mem_sqMovers {h : List X} {i : N} : i ∈ sqMovers F h ↔ i ∈ F.players h := by
+  rw [sqMovers, Finset.mem_toList, mem_movers]
+
+/-- The components `⟨k, xₖ⟩` of `x` for the movers `k` at `g`, in mover order. -/
+noncomputable def sqComps (g : List X) (x : X) : List ((i : N) × B i) :=
+  (sqMovers F g).map fun k => ⟨k, F.comp k x⟩
+
+theorem length_sqComps (g : List X) (x : X) :
+    (sqComps F g x).length = (sqMovers F g).length :=
+  List.length_map _
+
+/-- The block of moves by which the movers at `g` choose their components of `x`. -/
+noncomputable def sqBlock (g : List X) (x : X) : List (SqAct Θ X B) :=
+  (sqComps F g x).map fun e => Sum.inr (Sum.inl e)
+
+theorem sqBlock_eq (g : List X) (x : X) :
+    (sqBlock F g x : List (SqAct Θ X B)) =
+      (sqMovers F g).map fun k => Sum.inr (Sum.inl ⟨k, F.comp k x⟩) := by
+  simp [sqBlock, sqComps, Function.comp_def]
+
+theorem length_sqBlock (g : List X) (x : X) :
+    (sqBlock F g x : List (SqAct Θ X B)).length = (sqMovers F g).length := by
+  rw [sqBlock, List.length_map, length_sqComps]
+
+/-- The moves of the associated game that play the moves `h` of `Γ` after the history `g`:
+each vector `x` is played as the block `sqBlock F g x` followed by the assembly step. -/
+noncomputable def sqSteps : List X → List X → List (SqAct Θ X B)
+  | _, [] => []
+  | g, x :: t => sqBlock F g x ++ [Sum.inr (Sum.inr x)] ++ sqSteps (g ++ [x]) t
+
+theorem sqSteps_append (g h : List X) (x : X) :
+    (sqSteps F g (h ++ [x]) : List (SqAct Θ X B)) =
+      sqSteps F g h ++ sqBlock F (g ++ h) x ++ [Sum.inr (Sum.inr x)] := by
+  induction h generalizing g with
+  | nil => simp [sqSteps]
+  | cons y t ih => simp [sqSteps, ih]
+
+/-- The history of the associated game in which chance draws `θ` and then `h` is played. -/
+noncomputable def sqHist (θ : (i : N) → Θ i) (h : List X) : List (SqAct Θ X B) :=
+  Sum.inl θ :: sqSteps F [] h
+
+theorem sqHist_nil (θ : (i : N) → Θ i) :
+    sqHist F θ ([] : List X) = ([] : List (SqAct Θ X B)) ++ [Sum.inl θ] :=
+  rfl
+
+theorem sqHist_append (θ : (i : N) → Θ i) (h : List X) (x : X) :
+    sqHist F θ (h ++ [x]) = sqHist F θ h ++ sqBlock F h x ++ [Sum.inr (Sum.inr x)] := by
+  simp [sqHist, sqSteps_append]
+
+/-- The history at which the first `r` movers at `h` have chosen their components of `x`. -/
+noncomputable def sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) (r : ℕ) :
+    List (SqAct Θ X B) :=
+  sqHist F θ h ++ (sqBlock F h x).take r
+
+theorem sqPos_zero (θ : (i : N) → Θ i) (h : List X) (x : X) :
+    sqPos F θ h x 0 = sqHist F θ h := by
+  simp [sqPos]
+
+theorem sqPos_full (θ : (i : N) → Θ i) (h : List X) (x : X) :
+    sqPos F θ h x (sqMovers F h).length = sqHist F θ h ++ sqBlock F h x := by
+  rw [sqPos, List.take_of_length_le (le_of_eq (length_sqBlock F h x))]
+
+theorem sqHist_append_eq_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) :
+    sqHist F θ (h ++ [x]) = sqPos F θ h x (sqMovers F h).length ++ [Sum.inr (Sum.inr x)] := by
+  rw [sqPos_full, sqHist_append]
+
+theorem sqPos_succ (θ : (i : N) → Θ i) {h : List X} (x : X) {r : ℕ} {k : N}
+    (hk : (sqMovers F h)[r]? = some k) :
+    sqPos F θ h x (r + 1) = sqPos F θ h x r ++ [Sum.inr (Sum.inl ⟨k, F.comp k x⟩)] := by
+  rw [sqPos, sqPos, List.take_add_one, List.append_assoc]
+  simp [sqBlock, sqComps, hk]
+
+theorem sqHead_sqHist_append (θ : (i : N) → Θ i) (h : List X) (l : List (SqAct Θ X B)) :
+    sqHead (sqHist F θ h ++ l) = some θ :=
+  rfl
+
+theorem sqX_sqHist (θ : (i : N) → Θ i) (h : List X) : sqX (sqHist F θ h) = h := by
+  induction h using List.reverseRecOn with
+  | nil => rfl
+  | append_singleton h x ih =>
+    rw [sqHist_append, sqX_append, sqX_append, ih, sqBlock, sqX_map_comp]
+    simp [sqX, sqXOf]
+
+theorem sqTrail_sqHist (θ : (i : N) → Θ i) (h : List X) : sqTrail (sqHist F θ h) = [] := by
+  rcases List.eq_nil_or_concat h with rfl | ⟨g, y, rfl⟩
+  · rfl
+  · rw [List.concat_eq_append, sqHist_append]
+    exact sqTrail_append_asm _ _
+
+theorem sqX_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) (r : ℕ) :
+    sqX (sqPos F θ h x r) = h := by
+  rw [sqPos, sqX_append, sqX_sqHist, sqBlock, ← List.map_take, sqX_map_comp, List.append_nil]
+
+theorem sqTrail_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) (r : ℕ) :
+    sqTrail (sqPos F θ h x r) = (sqComps F h x).take r := by
+  rw [sqPos, sqBlock, ← List.map_take, sqTrail_append_map_comp, sqTrail_sqHist, List.nil_append]
+
+theorem sqHist_inj {θ θ' : (i : N) → Θ i} {h h' : List X} :
+    sqHist F θ h = sqHist F θ' h' ↔ θ = θ' ∧ h = h' := by
+  constructor
+  · intro e
+    have e1 := congrArg sqHead e
+    have e2 := congrArg sqX e
+    rw [← List.append_nil (sqHist F θ h), ← List.append_nil (sqHist F θ' h'),
+      sqHead_sqHist_append, sqHead_sqHist_append] at e1
+    rw [sqX_sqHist, sqX_sqHist] at e2
+    exact ⟨Option.some_injective _ e1, e2⟩
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+/-- Taking the first `r` components of `x` or of `x'` gives the same list iff `x` and `x'` agree
+on the first `r` movers. -/
+theorem take_sqComps_eq_iff {h : List X} {x x' : X} {r : ℕ} :
+    (sqComps F h x).take r = (sqComps F h x').take r ↔
+      ∀ k ∈ (sqMovers F h).take r, F.comp k x = F.comp k x' := by
+  rw [sqComps, sqComps, ← List.map_take, ← List.map_take, List.map_inj_left]
+  refine forall₂_congr fun k _ => ?_
+  simp
+
+/-- The decoding of `sqPos`: the type profile, the history of `Γ`, the position and the first
+`r` components are determined. -/
+theorem sqPos_inj {θ θ' : (i : N) → Θ i} {h h' : List X} {x x' : X} {r r' : ℕ}
+    (e : sqPos F θ h x r = sqPos F θ' h' x' r') (hr : r ≤ (sqMovers F h).length)
+    (hr' : r' ≤ (sqMovers F h').length) :
+    θ = θ' ∧ h = h' ∧ r = r' ∧ ∀ k ∈ (sqMovers F h).take r, F.comp k x = F.comp k x' := by
+  have e1 := congrArg sqHead e
+  rw [sqPos, sqPos, sqHead_sqHist_append, sqHead_sqHist_append] at e1
+  have e2 := congrArg sqX e
+  rw [sqX_sqPos, sqX_sqPos] at e2
+  subst e2
+  have e3 := congrArg sqTrail e
+  rw [sqTrail_sqPos, sqTrail_sqPos] at e3
+  have e4 := congrArg List.length e3
+  simp only [List.length_take, length_sqComps] at e4
+  have er : r = r' := by omega
+  subst er
+  exact ⟨Option.some_injective _ e1, rfl, rfl, (take_sqComps_eq_iff F).mp e3⟩
+
+/-- `sqPos` depends on `x` only through the components of the first `r` movers. -/
+theorem sqPos_congr (θ : (i : N) → Θ i) {h : List X} {x x' : X} {r : ℕ}
+    (hx : ∀ k ∈ (sqMovers F h).take r, F.comp k x = F.comp k x') :
+    sqPos F θ h x r = sqPos F θ h x' r := by
+  rw [sqPos, sqPos, sqBlock, sqBlock, ← List.map_take, ← List.map_take,
+    (take_sqComps_eq_iff F).mpr hx]
+
+omit [Fintype N] in
+/-- In a list without duplicates the `r`-th entry is not among the first `r` entries. -/
+theorem sq_not_mem_take_of_getElem_opt {L : List N} (hnd : L.Nodup) {r : ℕ} {k : N}
+    (hk : L[r]? = some k) : k ∉ L.take r := by
+  intro hmem
+  obtain ⟨s, hs⟩ := List.mem_iff_getElem?.mp hmem
+  rw [List.getElem?_take] at hs
+  split_ifs at hs with hsr
+  · have hsl : s < L.length := (List.getElem?_eq_some_iff.mp hs).1
+    have := (List.Nodup.getElem?_inj hsl hnd).mp (hs.trans hk.symm)
+    omega
+
+omit [Fintype N] in
+/-- In a list without duplicates an entry has one position. -/
+theorem sq_eq_of_getElem_opt_eq {L : List N} (hnd : L.Nodup) {r s : ℕ} {k : N}
+    (hr : L[r]? = some k) (hs : L[s]? = some k) : r = s :=
+  (List.Nodup.getElem?_inj (List.getElem?_eq_some_iff.mp hr).1 hnd).mp (hr.trans hs.symm)
+
+/-! ### The histories -/
+
+variable (Θ) in
+/-- The histories of the associated game: `∅`, the histories `sqHist θ h` (`h ∈ H`), and the
+histories `sqPos θ h x r` inside the block of moves at `h` (`(h, x) ∈ H`, `r ≤ |P(h)|`). -/
+def sqH : Set (List (SqAct Θ X B)) :=
+  {l | l = [] ∨ (∃ θ h, h ∈ F.form.H ∧ l = sqHist F θ h) ∨
+    ∃ θ h x r, h ++ [x] ∈ F.form.H ∧ r ≤ (sqMovers F h).length ∧ l = sqPos F θ h x r}
+
+theorem sqHist_eq_append {θ : (i : N) → Θ i} {h : List X} {l : List (SqAct Θ X B)}
+    {a : SqAct Θ X B} (e : sqHist F θ h = l ++ [a]) :
+    (h = [] ∧ l = [] ∧ a = Sum.inl θ) ∨ ∃ g y, h = g ++ [y] ∧
+      l = sqPos F θ g y (sqMovers F g).length ∧ a = Sum.inr (Sum.inr y) := by
+  rcases List.eq_nil_or_concat h with rfl | ⟨g, y, hgy⟩
+  · rw [sqHist_nil] at e
+    obtain ⟨e1, e2⟩ := List.append_inj' e rfl
+    exact Or.inl ⟨rfl, e1.symm, (List.singleton_inj.mp e2).symm⟩
+  · rw [List.concat_eq_append] at hgy
+    subst hgy
+    rw [sqHist_append_eq_sqPos] at e
+    obtain ⟨e1, e2⟩ := List.append_inj' e rfl
+    exact Or.inr ⟨g, y, rfl, e1.symm, (List.singleton_inj.mp e2).symm⟩
+
+omit [Fintype N] in
+theorem sq_lt_of_getElem_opt_eq_some {L : List N} {r : ℕ} {k : N} (hk : L[r]? = some k) :
+    r < L.length :=
+  (List.getElem?_eq_some_iff.mp hk).1
+
+/-- One more move in the associated game: chance's draw of types at `∅`; the component of the
+`r`-th mover `k` at a history `sqPos θ h x r`; the assembly step after the last mover. -/
+theorem sq_append_mem {l : List (SqAct Θ X B)} {a : SqAct Θ X B} :
+    l ++ [a] ∈ sqH Θ F ↔ (l = [] ∧ ∃ θ, a = Sum.inl θ) ∨
+      (∃ θ h x r k, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some k ∧ l = sqPos F θ h x r ∧
+        a = Sum.inr (Sum.inl ⟨k, F.comp k x⟩)) ∨
+      ∃ θ h x, h ++ [x] ∈ F.form.H ∧ l = sqPos F θ h x (sqMovers F h).length ∧
+        a = Sum.inr (Sum.inr x) := by
+  constructor
+  · have key : ∀ θ h, h ∈ F.form.H → l ++ [a] = sqHist F θ h → (l = [] ∧ ∃ θ, a = Sum.inl θ) ∨
+        (∃ θ h x r k, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some k ∧
+          l = sqPos F θ h x r ∧ a = Sum.inr (Sum.inl ⟨k, F.comp k x⟩)) ∨
+        ∃ θ h x, h ++ [x] ∈ F.form.H ∧ l = sqPos F θ h x (sqMovers F h).length ∧
+          a = Sum.inr (Sum.inr x) := by
+      intro θ h hh he
+      rcases sqHist_eq_append F he.symm with ⟨-, rfl, rfl⟩ | ⟨g, y, rfl, rfl, rfl⟩
+      · exact Or.inl ⟨rfl, θ, rfl⟩
+      · exact Or.inr (Or.inr ⟨θ, g, y, hh, rfl, rfl⟩)
+    rintro (he | ⟨θ, h, hh, he⟩ | ⟨θ, h, x, r, hx, hr, he⟩)
+    · simp at he
+    · exact key θ h hh he
+    · rcases r with _ | s
+      · rw [sqPos_zero] at he
+        exact key θ h (F.form.mem_of_append_mem h [x] hx) he
+      · obtain ⟨k, hk⟩ : ∃ k, (sqMovers F h)[s]? = some k :=
+          ⟨_, List.getElem?_eq_getElem (by omega)⟩
+        rw [sqPos_succ F θ x hk] at he
+        obtain ⟨e1, e2⟩ := List.append_inj' he rfl
+        exact Or.inr (Or.inl ⟨θ, h, x, s, k, hx, hk, e1, List.singleton_inj.mp e2⟩)
+  · rintro (⟨rfl, θ, rfl⟩ | ⟨θ, h, x, r, k, hx, hk, rfl, rfl⟩ | ⟨θ, h, x, hx, rfl, rfl⟩)
+    · exact Or.inr (Or.inl ⟨θ, [], F.form.nil_mem, rfl⟩)
+    · exact Or.inr (Or.inr ⟨θ, h, x, r + 1, hx, sq_lt_of_getElem_opt_eq_some hk,
+        (sqPos_succ F θ x hk).symm⟩)
+    · exact Or.inr (Or.inl ⟨θ, h ++ [x], hx, (sqHist_append_eq_sqPos F θ h x).symm⟩)
+
+theorem sqPos_mem {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} (hx : h ++ [x] ∈ F.form.H)
+    (hr : r ≤ (sqMovers F h).length) : sqPos F θ h x r ∈ sqH Θ F :=
+  Or.inr (Or.inr ⟨θ, h, x, r, hx, hr, rfl⟩)
+
+theorem sqH_dropLast {l : List (SqAct Θ X B)} {a : SqAct Θ X B} (hl : l ++ [a] ∈ sqH Θ F) :
+    l ∈ sqH Θ F := by
+  rcases (sq_append_mem F).mp hl with ⟨rfl, -⟩ | ⟨θ, g, x, r, k, hx, hk, rfl, -⟩ |
+    ⟨θ, g, x, hx, rfl, -⟩
+  · exact Or.inl rfl
+  · exact sqPos_mem F hx (sq_lt_of_getElem_opt_eq_some hk).le
+  · exact sqPos_mem F hx le_rfl
+
+theorem sqH_prefix (l l' : List (SqAct Θ X B)) (hl : l ++ l' ∈ sqH Θ F) : l ∈ sqH Θ F := by
+  induction l' using List.reverseRecOn with
+  | nil => simpa using hl
+  | append_singleton l'' a ih =>
+    rw [← List.append_assoc] at hl
+    exact ih (sqH_dropLast F hl)
+
+/-- The player function: chance (`none`) at `∅`; the `r`-th mover at `h` (if any) after the
+`r`-th component at `h`; chance (the assembly step) after the last component. -/
+noncomputable def sqPlayer : List (SqAct Θ X B) → Option N
+  | [] => none
+  | a :: t => (sqMovers F (sqX (a :: t)))[(sqTrail (a :: t)).length]?
+
+variable (Θ) in
+/-- The histories and the player function of the associated game. -/
+noncomputable def sqExt : ExtensiveGameForm (Option N) (SqAct Θ X B) where
+  H := sqH Θ F
+  nil_mem := Or.inl rfl
+  mem_of_append_mem := sqH_prefix F
+  player := sqPlayer F
+
+theorem mem_sqExt {l : List (SqAct Θ X B)} :
+    l ∈ (sqExt Θ F).H ↔ l = [] ∨ (∃ θ h, h ∈ F.form.H ∧ l = sqHist F θ h) ∨
+      ∃ θ h x r, h ++ [x] ∈ F.form.H ∧ r ≤ (sqMovers F h).length ∧ l = sqPos F θ h x r :=
+  Iff.rfl
+
+theorem sqExt_player_nil : (sqExt Θ F).player [] = none := rfl
+
+theorem sqExt_player_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) {r : ℕ}
+    (hr : r ≤ (sqMovers F h).length) :
+    (sqExt Θ F).player (sqPos F θ h x r) = (sqMovers F h)[r]? := by
+  change (sqMovers F (sqX (sqPos F θ h x r)))[(sqTrail (sqPos F θ h x r)).length]? = _
+  rw [sqX_sqPos, sqTrail_sqPos, List.length_take, length_sqComps, min_eq_left hr]
+
+theorem sqHist_mem {θ : (i : N) → Θ i} {h : List X} :
+    sqHist F θ h ∈ (sqExt Θ F).H ↔ h ∈ F.form.H := by
+  refine ⟨fun hm => ?_, fun hh => Or.inr (Or.inl ⟨θ, h, hh, rfl⟩)⟩
+  rcases hm with hm | ⟨θ', h', hh', hm⟩ | ⟨θ', h', x, r, hx, -, hm⟩
+  · simp [sqHist] at hm
+  · rw [((sqHist_inj F).mp hm).2]
+    exact hh'
+  · have e := congrArg sqX hm
+    rw [sqX_sqHist, sqX_sqPos] at e
+    rw [e]
+    exact F.form.mem_of_append_mem h' [x] hx
+
+/-- The `r`-th mover `k` at `h` can combine any component `b ∈ Aₖ(h)` with the components of
+`x ∈ A(h)` chosen by the earlier movers (`A(h) = ×ⱼ Aⱼ(h)`, project 05's `comp_prod`). -/
+theorem exists_comp_agree {h : List X} {x z : X} {r : ℕ} {k : N} (hx : h ++ [x] ∈ F.form.H)
+    (hz : h ++ [z] ∈ F.form.H) (hk : (sqMovers F h)[r]? = some k) :
+    ∃ y, h ++ [y] ∈ F.form.H ∧ (∀ j ∈ (sqMovers F h).take r, F.comp j x = F.comp j y) ∧
+      F.comp k y = F.comp k z := by
+  classical
+  obtain ⟨y, hy, hc⟩ := F.comp_prod h (F.form.isNonterminal_iff.mpr ⟨x, hx⟩)
+    (fun j _ => if j ∈ (sqMovers F h).take r then F.comp j x else F.comp j z) (fun j _ => by
+      split_ifs
+      · exact ⟨x, hx, rfl⟩
+      · exact ⟨z, hz, rfl⟩)
+  refine ⟨y, hy, fun j hj => ?_, ?_⟩
+  · have e := hc j ((mem_sqMovers F).mp (List.mem_of_mem_take hj))
+    simp only [hj, ↓reduceIte] at e
+    exact e.symm
+  · have e := hc k ((mem_sqMovers F).mp (List.mem_of_getElem? hk))
+    simp only [sq_not_mem_take_of_getElem_opt (nodup_sqMovers F h) hk, ↓reduceIte] at e
+    exact e
+
+/-- The actions after `sqPos θ h x r`, where the `r`-th mover at `h` is `k`: the components
+`b ∈ Aₖ(h)` of `k` (whatever the earlier movers chose). -/
+theorem sqPos_append_mem_iff {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {k : N}
+    (hx : h ++ [x] ∈ F.form.H) (hk : (sqMovers F h)[r]? = some k) {a : SqAct Θ X B} :
+    sqPos F θ h x r ++ [a] ∈ sqH Θ F ↔ ∃ b ∈ F.actionSetOf k h, a = Sum.inr (Sum.inl ⟨k, b⟩) := by
+  constructor
+  · intro ha
+    rcases (sq_append_mem F).mp ha with ⟨e, -⟩ | ⟨θ', h', x', r', k', hx', hk', e, rfl⟩ |
+      ⟨θ', h', x', -, e, -⟩
+    · simp [sqPos, sqHist] at e
+    · obtain ⟨-, rfl, rfl, -⟩ :=
+        sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le (sq_lt_of_getElem_opt_eq_some hk').le
+      obtain rfl : k = k' := Option.some_injective _ (hk.symm.trans hk')
+      exact ⟨F.comp k x', ⟨x', hx', rfl⟩, rfl⟩
+    · obtain ⟨-, rfl, rfl, -⟩ := sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le le_rfl
+      exact absurd (sq_lt_of_getElem_opt_eq_some hk) (lt_irrefl _)
+  · rintro ⟨b, ⟨z, hz, rfl⟩, rfl⟩
+    obtain ⟨y, hy, hag, hyk⟩ := exists_comp_agree F hx hz hk
+    rw [sqPos_congr F θ hag, ← hyk, ← sqPos_succ F θ y hk]
+    exact sqPos_mem F hy (sq_lt_of_getElem_opt_eq_some hk)
+
+/-- After the last mover at `h` (`(h, x) ∈ H`), the only action is the assembly step recording
+`x`. -/
+theorem sqPos_full_append_mem {θ : (i : N) → Θ i} {h : List X} {x : X} {a : SqAct Θ X B}
+    (hx : h ++ [x] ∈ F.form.H) :
+    sqPos F θ h x (sqMovers F h).length ++ [a] ∈ sqH Θ F ↔ a = Sum.inr (Sum.inr x) := by
+  constructor
+  · intro ha
+    rcases (sq_append_mem F).mp ha with ⟨e, -⟩ | ⟨θ', h', x', r, k, -, hk, e, -⟩ |
+      ⟨θ', h', x', hx', e, rfl⟩
+    · simp [sqPos, sqHist] at e
+    · obtain ⟨-, rfl, rfl, -⟩ := sqPos_inj F e le_rfl (sq_lt_of_getElem_opt_eq_some hk).le
+      exact absurd (sq_lt_of_getElem_opt_eq_some hk) (lt_irrefl _)
+    · obtain ⟨-, rfl, -, hag⟩ := sqPos_inj F e le_rfl le_rfl
+      rw [List.take_length] at hag
+      rw [F.comp_inj h x x' hx hx' fun i hi => hag i ((mem_sqMovers F).mpr hi)]
+  · rintro rfl
+    exact (sq_append_mem F).mpr (Or.inr (Or.inr ⟨θ, h, x, hx, rfl, rfl⟩))
+
+/-! ### The associated game form with chance moves -/
+
+variable [DecidableEq N] [∀ i, Fintype (Θ i)]
+
+variable {F}
+
+/-- The associated game form with chance moves: chance draws the type profile `θ` at `∅` with
+probability `∏ᵢ pᵢ(θᵢ)`; at the other chance histories (after the last mover at `h`) the
+assembly step is the only available action, which chance takes with probability one. -/
+noncomputable def sqBase (G : BEGOA F Θ) : ChanceGameForm N (SqAct Θ X B) where
+  form := sqExt Θ F
+  chance l hc := match l, hc with
+    | [], _ => (priorPMF G).map Sum.inl
+    | _ :: _, hc => PMF.pure hc.1.2.choose
+  chance_mem l hc a ha := by
+    rcases l with _ | ⟨b, t⟩
+    · obtain ⟨θ, -, rfl⟩ :=
+        (PMF.mem_support_map_iff _ _ _).mp ((PMF.mem_support_iff _ _).mpr ha)
+      exact (sq_append_mem F).mpr (Or.inl ⟨rfl, θ, rfl⟩)
+    · have e : a = hc.1.2.choose :=
+        (PMF.mem_support_pure_iff _ _).mp ((PMF.mem_support_iff _ _).mpr ha)
+      rw [e]
+      exact hc.1.2.choose_spec
+
+variable (G : BEGOA F Θ)
+
+omit [Fintype N] [DecidableEq N] in
+include G in
+/-- Every type profile exists (the type sets are nonempty). -/
+theorem sq_nonempty_profiles : Nonempty ((i : N) → Θ i) :=
+  ⟨fun i => Classical.choice (Fintype.card_pos_iff.mp (G.card_types_pos i))⟩
+
+/-- Player `i` moves after the history `l` iff `l = sqPos θ h x r` with `(h, x) ∈ H` and `i`
+the `r`-th mover at `h`. -/
+theorem movesAt_sq_iff {i : N} {l : List (SqAct Θ X B)} :
+    MovesAt (sqBase G) i l ↔ ∃ θ h x r, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some i ∧
+      l = sqPos F θ h x r := by
+  constructor
+  · rintro ⟨hn, hp⟩
+    obtain ⟨a, ha⟩ := hn.2
+    rcases (sq_append_mem F).mp ha with ⟨rfl, -⟩ | ⟨θ, h, x, r, k, hx, hk, rfl, -⟩ |
+      ⟨θ, h, x, hx, rfl, -⟩
+    · have h2 : (none : Option N) = some i := hp
+      exact absurd h2.symm (Option.some_ne_none i)
+    · have hp' : (sqExt Θ F).player (sqPos F θ h x r) = some i := hp
+      rw [sqExt_player_sqPos F θ h x (sq_lt_of_getElem_opt_eq_some hk).le] at hp'
+      exact ⟨θ, h, x, r, hx, hp', rfl⟩
+    · have hp' : (sqExt Θ F).player (sqPos F θ h x (sqMovers F h).length) = some i := hp
+      rw [sqExt_player_sqPos F θ h x le_rfl, List.getElem?_eq_none le_rfl] at hp'
+      exact absurd hp'.symm (Option.some_ne_none i)
+  · rintro ⟨θ, h, x, r, hx, hi, rfl⟩
+    refine ⟨⟨sqPos_mem F hx (sq_lt_of_getElem_opt_eq_some hi).le, _, (sq_append_mem F).mpr
+      (Or.inr (Or.inl ⟨θ, h, x, r, i, hx, hi, rfl, rfl⟩))⟩, ?_⟩
+    exact (sqExt_player_sqPos F θ h x (sq_lt_of_getElem_opt_eq_some hi).le).trans hi
+
+/-- Chance moves at `∅` (the draw of types) and after the last mover at every nonterminal
+history `h` of `Γ` (the assembly step). -/
+theorem isChanceHistory_sq_iff {l : List (SqAct Θ X B)} :
+    (sqBase G).IsChanceHistory l ↔
+      l = [] ∨ ∃ θ h x, h ++ [x] ∈ F.form.H ∧ l = sqHist F θ h ++ sqBlock F h x := by
+  constructor
+  · rintro ⟨hn, hp⟩
+    obtain ⟨a, ha⟩ := hn.2
+    rcases (sq_append_mem F).mp ha with ⟨rfl, -⟩ | ⟨θ, h, x, r, k, hx, hk, rfl, -⟩ |
+      ⟨θ, h, x, hx, rfl, -⟩
+    · exact Or.inl rfl
+    · have hp' : (sqExt Θ F).player (sqPos F θ h x r) = none := hp
+      rw [sqExt_player_sqPos F θ h x (sq_lt_of_getElem_opt_eq_some hk).le, hk] at hp'
+      exact absurd hp' (Option.some_ne_none k)
+    · exact Or.inr ⟨θ, h, x, hx, sqPos_full F θ h x⟩
+  · rintro (rfl | ⟨θ, h, x, hx, rfl⟩)
+    · obtain ⟨θ⟩ := sq_nonempty_profiles G
+      exact ⟨⟨Or.inl rfl, Sum.inl θ, (sq_append_mem F).mpr (Or.inl ⟨rfl, θ, rfl⟩)⟩, rfl⟩
+    · rw [← sqPos_full]
+      refine ⟨⟨sqPos_mem F hx le_rfl, Sum.inr (Sum.inr x), (sq_append_mem F).mpr
+        (Or.inr (Or.inr ⟨θ, h, x, hx, rfl, rfl⟩))⟩, ?_⟩
+      exact (sqExt_player_sqPos F θ h x le_rfl).trans (List.getElem?_eq_none le_rfl)
+
+/-- The chance move at `∅` draws `θ` with probability `∏ᵢ pᵢ(θᵢ)`. -/
+theorem sqBase_chance_nil (hc : (sqBase G).IsChanceHistory []) (θ : (i : N) → Θ i) :
+    (sqBase G).chance [] hc (Sum.inl θ) = ENNReal.ofReal (G.jointPrior θ) := by
+  change ((priorPMF G).map Sum.inl) (Sum.inl θ) = _
+  rw [PMF.map_apply, tsum_eq_single θ]
+  · simp [priorPMF]
+  · intro θ' hne
+    simp [Ne.symm hne]
+
+theorem sqBase_chance_of_ne_nil {l : List (SqAct Θ X B)} (hc : (sqBase G).IsChanceHistory l)
+    (hl : l ≠ []) : (sqBase G).chance l hc = PMF.pure hc.1.2.choose := by
+  rcases l with _ | ⟨b, t⟩
+  · exact absurd rfl hl
+  · rfl
+
+/-- The assembly step after the last mover at `h`, on the way to `(h, x)`, records `x` with
+probability one. -/
+theorem sqBase_chance_assembly {θ : (i : N) → Θ i} {h : List X} {x : X}
+    (hx : h ++ [x] ∈ F.form.H)
+    (hc : (sqBase G).IsChanceHistory (sqHist F θ h ++ sqBlock F h x)) :
+    (sqBase G).chance _ hc = PMF.pure (Sum.inr (Sum.inr x)) := by
+  rw [sqBase_chance_of_ne_nil G hc (by simp [sqHist])]
+  have hs := hc.1.2.choose_spec
+  generalize hc.1.2.choose = c at hs ⊢
+  rw [← sqPos_full] at hs
+  rw [(sqPos_full_append_mem F hx).mp hs]
+
+/-- **Claim** (O&R, §12.3, p. 232). The extensive game associated with the Bayesian extensive
+game with observable actions `G`, with the simultaneous movers sequentialised: the information
+set of the history `sqPos θ h x r` of the `r`-th mover `k` at `h` is
+`I(θₖ, h, r) = {sqPos θ' h x' r : θ'ₖ = θₖ, (h, x') ∈ H}`: `k` knows his type and `h`, but
+neither the other players' types nor the components chosen by the earlier movers at `h`. -/
+noncomputable def sqForm : ImperfectGameForm N (SqAct Θ X B) where
+  base := sqBase G
+  info l := {l' | ∃ θ θ' h x x' r k, l = sqPos F θ h x r ∧ l' = sqPos F θ' h x' r ∧
+    h ++ [x'] ∈ F.form.H ∧ (sqMovers F h)[r]? = some k ∧ θ' k = θ k}
+  mem_info i l hm := by
+    obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+    exact ⟨θ, θ, h, x, x, r, i, rfl, rfl, hx, hi, rfl⟩
+  info_movesAt i l hm l' hl' := by
+    obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨θa, θb, g, y, y', s, k, e, rfl, hy', hk, -⟩ := hl'
+    obtain ⟨-, rfl, rfl, -⟩ :=
+      sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hi).le (sq_lt_of_getElem_opt_eq_some hk).le
+    exact (movesAt_sq_iff G).mpr ⟨θb, h, y', r, hy', hi, rfl⟩
+  info_eq i l hm l' hl' := by
+    obtain ⟨θa, θb, h, x, x', r, k, rfl, rfl, hx', hk, hb⟩ := hl'
+    ext l''
+    constructor
+    · rintro ⟨θc, θd, g, y, y', s, k', e, rfl, hy', hk', hd⟩
+      obtain ⟨rfl, rfl, rfl, -⟩ :=
+        sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le (sq_lt_of_getElem_opt_eq_some hk').le
+      obtain rfl : k = k' := Option.some_injective _ (hk.symm.trans hk')
+      exact ⟨θa, θd, h, x, y', r, k, rfl, rfl, hy', hk, hd.trans hb⟩
+    · rintro ⟨θc, θd, g, y, y', s, k', e, rfl, hy', hk', hd⟩
+      obtain ⟨rfl, rfl, rfl, -⟩ :=
+        sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le (sq_lt_of_getElem_opt_eq_some hk').le
+      obtain rfl : k = k' := Option.some_injective _ (hk.symm.trans hk')
+      exact ⟨θb, θd, h, x', y', r, k, rfl, rfl, hy', hk, hd.trans hb.symm⟩
+  info_actions i l hm l' hl' a := by
+    obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨θa, θb, g, y, y', s, k, e, rfl, hy', hk, -⟩ := hl'
+    obtain ⟨-, rfl, rfl, -⟩ :=
+      sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hi).le (sq_lt_of_getElem_opt_eq_some hk).le
+    exact (sqPos_append_mem_iff F hx hi).trans (sqPos_append_mem_iff F hy' hi).symm
+
+theorem sqForm_base : (sqForm G).base = sqBase G := rfl
+
+/-- The information set `I(θₖ, h, r)` of the `r`-th mover `k` at `h`. -/
+theorem info_sqPos {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {k : N}
+    (hk : (sqMovers F h)[r]? = some k) :
+    (sqForm G).info (sqPos F θ h x r) =
+      {l' | ∃ θ' x', h ++ [x'] ∈ F.form.H ∧ θ' k = θ k ∧ l' = sqPos F θ' h x' r} := by
+  ext l'
+  constructor
+  · rintro ⟨θa, θb, g, y, y', s, k', e, rfl, hy', hk', hb⟩
+    obtain ⟨rfl, rfl, rfl, -⟩ :=
+      sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le (sq_lt_of_getElem_opt_eq_some hk').le
+    obtain rfl : k = k' := Option.some_injective _ (hk.symm.trans hk')
+    exact ⟨θb, y', hy', hb, rfl⟩
+  · rintro ⟨θ', x', hx', hb, rfl⟩
+    exact ⟨θ, θ', h, x, x', r, k, rfl, rfl, hx', hk, hb⟩
+
+/-- The histories of `I(θₖ, h, r)` are exactly the `sqPos θ' h x' r` with `θ'ₖ = θₖ` whose
+first `r` components (those of the movers before `k` at `h`) lie in the sets `Aⱼ(h)`. -/
+theorem mem_info_sqPos_iff {θ θ' : (i : N) → Θ i} {h : List X} {x x' : X} {r : ℕ} {k : N}
+    (hx : h ++ [x] ∈ F.form.H) (hk : (sqMovers F h)[r]? = some k) :
+    sqPos F θ' h x' r ∈ (sqForm G).info (sqPos F θ h x r) ↔
+      θ' k = θ k ∧ ∀ j ∈ (sqMovers F h).take r, F.comp j x' ∈ F.actionSetOf j h := by
+  classical
+  rw [info_sqPos G hk]
+  constructor
+  · rintro ⟨θ'', x'', hx'', hb, e⟩
+    obtain ⟨rfl, -, -, hag⟩ := sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hk).le
+      (sq_lt_of_getElem_opt_eq_some hk).le
+    exact ⟨hb, fun j hj => ⟨x'', hx'', (hag j hj).symm⟩⟩
+  · rintro ⟨hb, hcomp⟩
+    obtain ⟨y, hy, hc⟩ := F.comp_prod h (F.form.isNonterminal_iff.mpr ⟨x, hx⟩)
+      (fun j _ => if j ∈ (sqMovers F h).take r then F.comp j x' else F.comp j x) (fun j _ => by
+        split_ifs with hj
+        · exact hcomp j hj
+        · exact ⟨x, hx, rfl⟩)
+    refine ⟨θ', y, hy, hb, sqPos_congr F θ' fun j hj => ?_⟩
+    have e := hc j ((mem_sqMovers F).mp (List.mem_of_mem_take hj))
+    simp only [hj, ↓reduceIte] at e
+    exact e.symm
+
+/-- **Claim** (O&R, §12.3, p. 232), for simultaneous moves. The associated extensive game
+(`sqForm G`): its histories are `∅`, the `sqHist θ h` (`h ∈ H`) and the `sqPos θ h x r`
+(`(h, x) ∈ H`, `r ≤ |P(h)|`); chance draws the type profile `θ` at `∅` with probability
+`∏ᵢ pᵢ(θᵢ)`, and records the action vector `x` (with probability one) after the last mover at
+`h`; player `i` moves after `sqPos θ h x r` iff `i` is the `r`-th mover at `h`, choosing a
+component `b ∈ Aᵢ(h)`; the information set of such a history is
+`I(θᵢ, h, r) = {sqPos θ' h x' r : θ'ᵢ = θᵢ, (h, x') ∈ H}`. -/
+theorem claim_12_3_b_general :
+    (∀ l, l ∈ (sqForm G).base.form.H ↔ l = [] ∨ (∃ θ h, h ∈ F.form.H ∧ l = sqHist F θ h) ∨
+      ∃ θ h x r, h ++ [x] ∈ F.form.H ∧ r ≤ (sqMovers F h).length ∧ l = sqPos F θ h x r) ∧
+    (∀ hc θ, (sqForm G).base.chance [] hc (Sum.inl θ) = ENNReal.ofReal (G.jointPrior θ)) ∧
+    (∀ l, (sqForm G).base.IsChanceHistory l ↔
+      l = [] ∨ ∃ θ h x, h ++ [x] ∈ F.form.H ∧ l = sqHist F θ h ++ sqBlock F h x) ∧
+    (∀ (θ : (i : N) → Θ i) (h : List X) (x : X)
+      (hc : (sqForm G).base.IsChanceHistory (sqHist F θ h ++ sqBlock F h x)),
+      h ++ [x] ∈ F.form.H → (sqForm G).base.chance _ hc = PMF.pure (Sum.inr (Sum.inr x))) ∧
+    (∀ i l, MovesAt (sqForm G).base i l ↔ ∃ θ h x r, h ++ [x] ∈ F.form.H ∧
+      (sqMovers F h)[r]? = some i ∧ l = sqPos F θ h x r) ∧
+    (∀ (θ : (i : N) → Θ i) (h : List X) (x : X) r k a, h ++ [x] ∈ F.form.H →
+      (sqMovers F h)[r]? = some k → (sqPos F θ h x r ++ [a] ∈ (sqForm G).base.form.H ↔
+        ∃ b ∈ F.actionSetOf k h, a = Sum.inr (Sum.inl ⟨k, b⟩))) ∧
+    ∀ (θ : (i : N) → Θ i) (h : List X) (x : X) r k, (sqMovers F h)[r]? = some k →
+      (sqForm G).info (sqPos F θ h x r) =
+        {l' | ∃ θ' x', h ++ [x'] ∈ F.form.H ∧ θ' k = θ k ∧ l' = sqPos F θ' h x' r} :=
+  ⟨fun _ => Iff.rfl, sqBase_chance_nil G, fun _ => isChanceHistory_sq_iff G,
+    fun _ _ _ hc hx => sqBase_chance_assembly G hx hc, fun _ _ => movesAt_sq_iff G,
+    fun _ _ _ _ _ _ hx hk => sqPos_append_mem_iff F hx hk,
+    fun _ _ _ _ _ hk => info_sqPos G hk⟩
+
+/-- The associated game is finite when `Γ` is. -/
+theorem sq_finite (hfin : F.form.H.Finite) : (sqForm G).base.form.H.Finite := by
+  have hP : {p : List X × X | p.1 ++ [p.2] ∈ F.form.H}.Finite := by
+    have hinj : Injective fun p : List X × X => p.1 ++ [p.2] := by
+      intro p q e
+      obtain ⟨e1, e2⟩ := List.append_inj' e rfl
+      exact Prod.ext e1 (List.singleton_inj.mp e2)
+    exact hfin.preimage hinj.injOn
+  refine (((Set.finite_singleton []).union ((Set.finite_univ.prod hfin).image
+    fun p : ((i : N) → Θ i) × List X => sqHist F p.1 p.2)).union
+    ((Set.finite_univ.prod (hP.prod (Set.finite_Iic (Fintype.card N)))).image
+      fun q : ((i : N) → Θ i) × ((List X × X) × ℕ) =>
+        sqPos F q.1 q.2.1.1 q.2.1.2 q.2.2)).subset ?_
+  rintro l (rfl | ⟨θ, h, hh, rfl⟩ | ⟨θ, h, x, r, hx, hr, rfl⟩)
+  · exact Or.inl (Or.inl rfl)
+  · exact Or.inl (Or.inr ⟨(θ, h), ⟨Set.mem_univ _, hh⟩, rfl⟩)
+  · refine Or.inr ⟨(θ, (h, x), r), ⟨Set.mem_univ _, hx, ?_⟩, rfl⟩
+    have hc : (sqMovers F h).length ≤ Fintype.card N := by
+      rw [sqMovers, Finset.length_toList]
+      exact Finset.card_le_univ _
+    exact hr.trans hc
+
+/-- Chance moves of the associated game have full support (`pᵢ(θᵢ) > 0`, and the assembly step
+is the only action after the last mover; a hypothesis of consistency in project 11). -/
+theorem sq_chanceFullSupport : ChanceFullSupport (sqForm G) := by
+  intro l hc a ha
+  rcases (isChanceHistory_sq_iff G).mp hc with rfl | ⟨θ, h, x, hx, rfl⟩
+  · rcases (sq_append_mem F).mp ha with ⟨-, θ, rfl⟩ | ⟨θ, h, x, r, k, -, -, e, -⟩ |
+      ⟨θ, h, x, -, e, -⟩
+    · change (sqBase G).chance [] hc (Sum.inl θ) ≠ 0
+      rw [sqBase_chance_nil G hc θ]
+      exact (ENNReal.ofReal_pos.mpr (G.jointPrior_pos θ)).ne'
+    · simp [sqPos, sqHist] at e
+    · simp [sqPos, sqHist] at e
+  · change (sqBase G).chance _ hc a ≠ 0
+    rw [sqBase_chance_assembly G hx hc]
+    have ha' : sqHist F θ h ++ sqBlock F h x ++ [a] ∈ sqH Θ F := ha
+    rw [← sqPos_full] at ha'
+    rw [(sqPos_full_append_mem F hx).mp ha']
+    simp
+
+/-! ### Perfect recall -/
+
+/-- At a history inside the block of moves at `h`, player `i` moves iff `i` is the next mover
+at `h`. -/
+theorem movesAt_sqPos_iff {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {i : N}
+    (hx : h ++ [x] ∈ F.form.H) (hr : r ≤ (sqMovers F h).length) :
+    MovesAt (sqForm G).base i (sqPos F θ h x r) ↔ (sqMovers F h)[r]? = some i := by
+  constructor
+  · intro hm
+    obtain ⟨θ', h', x', r', -, hi, e⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨-, rfl, rfl, -⟩ := sqPos_inj F e hr (sq_lt_of_getElem_opt_eq_some hi).le
+    exact hi
+  · intro hi
+    exact (movesAt_sq_iff G).mpr ⟨θ, h, x, r, hx, hi, rfl⟩
+
+/-- Before his own move at `h`, the `r`-th mover `i` at `h` has not moved at `h`: his record of
+past moves is the one at `sqHist θ h`. -/
+theorem past_sqPos_eq_past_sqHist {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {i : N}
+    (hi : (sqMovers F h)[r]? = some i) :
+    ∀ s ≤ r, (sqForm G).past i (sqPos F θ h x s) = (sqForm G).past i (sqHist F θ h) := by
+  have hrn := sq_lt_of_getElem_opt_eq_some hi
+  intro s hs
+  induction s with
+  | zero => rw [sqPos_zero]
+  | succ s ih =>
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F h)[s]? = some k :=
+      ⟨_, List.getElem?_eq_getElem (by omega)⟩
+    rw [sqPos_succ F θ x hk, (sqForm G).past_append_singleton_of_not, ih (by omega)]
+    intro hm
+    obtain ⟨θ', h', x', r', -, hi', e⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨-, rfl, rfl, -⟩ := sqPos_inj F e (by omega) (sq_lt_of_getElem_opt_eq_some hi').le
+    have := sq_eq_of_getElem_opt_eq (nodup_sqMovers F h) hi' hi
+    omega
+
+/-- Along the block of moves at `h`, player `i`'s record of past moves depends on the type
+profile only through `θᵢ` (given that it does at `sqHist θ h`). -/
+theorem past_sqPos_congr {θ θ' : (i : N) → Θ i} {h : List X} {y : X} {i : N}
+    (hy : h ++ [y] ∈ F.form.H) (hθ : θ i = θ' i)
+    (hp : (sqForm G).past i (sqHist F θ h) = (sqForm G).past i (sqHist F θ' h)) :
+    ∀ s ≤ (sqMovers F h).length,
+      (sqForm G).past i (sqPos F θ h y s) = (sqForm G).past i (sqPos F θ' h y s) := by
+  intro s hs
+  induction s with
+  | zero => rw [sqPos_zero, sqPos_zero, hp]
+  | succ s ih =>
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F h)[s]? = some k :=
+      ⟨_, List.getElem?_eq_getElem (by omega)⟩
+    rw [sqPos_succ F θ y hk, sqPos_succ F θ' y hk]
+    by_cases hki : k = i
+    · subst hki
+      have hm : MovesAt (sqForm G).base k (sqPos F θ h y s) :=
+        (movesAt_sqPos_iff G hy (by omega)).mpr hk
+      have hm' : MovesAt (sqForm G).base k (sqPos F θ' h y s) :=
+        (movesAt_sqPos_iff G hy (by omega)).mpr hk
+      rw [(sqForm G).past_append_singleton_of_movesAt hm,
+        (sqForm G).past_append_singleton_of_movesAt hm', ih (by omega)]
+      have hmem : sqPos F θ' h y s ∈ (sqForm G).info (sqPos F θ h y s) :=
+        ⟨θ, θ', h, y, y, s, k, rfl, rfl, hy, hk, hθ.symm⟩
+      rw [(sqForm G).info_eq k _ hm _ hmem]
+    · have hn : ∀ θ'' : (j : N) → Θ j, ¬ MovesAt (sqForm G).base i (sqPos F θ'' h y s) :=
+        fun θ'' hm => hki (Option.some_injective _
+          (hk.symm.trans ((movesAt_sqPos_iff G hy (by omega)).mp hm)))
+      rw [(sqForm G).past_append_singleton_of_not (hn θ),
+        (sqForm G).past_append_singleton_of_not (hn θ'), ih (by omega)]
+
+/-- Player `i`'s record of past moves along `sqHist θ h` depends on `θ` only through `θᵢ`. -/
+theorem past_sqHist_congr {θ θ' : (i : N) → Θ i} {i : N} (hθ : θ i = θ' i) :
+    ∀ h ∈ F.form.H, (sqForm G).past i (sqHist F θ h) = (sqForm G).past i (sqHist F θ' h) := by
+  intro h hh
+  induction h using List.reverseRecOn with
+  | nil =>
+    have hn : ¬ MovesAt (sqForm G).base i [] := fun hm => by
+      have h2 : (none : Option N) = some i := hm.2
+      exact absurd h2.symm (Option.some_ne_none i)
+    rw [sqHist_nil, sqHist_nil, (sqForm G).past_append_singleton_of_not hn,
+      (sqForm G).past_append_singleton_of_not hn]
+  | append_singleton h y ih =>
+    have hn : ∀ θ'' : (j : N) → Θ j,
+        ¬ MovesAt (sqForm G).base i (sqPos F θ'' h y (sqMovers F h).length) := fun θ'' hm => by
+      have e := (movesAt_sqPos_iff G hh le_rfl).mp hm
+      rw [List.getElem?_eq_none le_rfl] at e
+      exact Option.some_ne_none i e.symm
+    rw [sqHist_append_eq_sqPos, sqHist_append_eq_sqPos,
+      (sqForm G).past_append_singleton_of_not (hn θ),
+      (sqForm G).past_append_singleton_of_not (hn θ')]
+    exact past_sqPos_congr G hh hθ (ih (F.form.mem_of_append_mem h [y] hh)) _ le_rfl
+
+/-- The associated game has perfect recall (Definition 203.3): the histories of `I(θᵢ, h, r)`
+give player `i` the same experience. Not stated by O&R; needed for project 11's results. -/
+theorem sq_hasPerfectRecall : (sqForm G).HasPerfectRecall := by
+  intro i l l' hm hl'
+  rw [(sqForm G).experience_eq_iff_past hm hl']
+  obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+  obtain ⟨θa, θb, g, y, y', s, k, e, rfl, hy', hk, hb⟩ := hl'
+  obtain ⟨rfl, rfl, rfl, -⟩ :=
+    sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hi).le (sq_lt_of_getElem_opt_eq_some hk).le
+  obtain rfl : i = k := Option.some_injective _ (hi.symm.trans hk)
+  rw [past_sqPos_eq_past_sqHist G hi r le_rfl, past_sqPos_eq_past_sqHist G hi r le_rfl]
+  exact past_sqHist_congr G hb.symm h (F.form.mem_of_append_mem h [x] hx)
+
+/-! ### Claim 12.3.c: candidates and assessments -/
+
+/-- A representative `(θ, h)` of an information set of the associated game. -/
+noncomputable def sqInfoRep {j : N} (S : (sqForm G).InfoSet j) : ((i : N) → Θ i) × List X :=
+  (((movesAt_sq_iff G).mp S.2.choose_spec.1).choose,
+    ((movesAt_sq_iff G).mp S.2.choose_spec.1).choose_spec.choose)
+
+/-- The representative of `I(θⱼ, h, r)` has history `h` and `j`'s type `θⱼ`. -/
+theorem sqInfoRep_infoOf {j : N} {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ}
+    (hj : (sqMovers F h)[r]? = some j) (hm : MovesAt (sqForm G).base j (sqPos F θ h x r)) :
+    (sqInfoRep G ((sqForm G).infoOf hm)).2 = h ∧
+      (sqInfoRep G ((sqForm G).infoOf hm)).1 j = θ j := by
+  have hspec := ((sqForm G).infoOf hm).2.choose_spec
+  have hrep := ((movesAt_sq_iff G).mp hspec.1).choose_spec.choose_spec.choose_spec.choose_spec
+  have hmem := (sqForm G).mem_info j _ hspec.1
+  rw [hspec.2, hrep.2.2] at hmem
+  change _ ∈ (sqForm G).info (sqPos F θ h x r) at hmem
+  rw [info_sqPos G hj] at hmem
+  obtain ⟨θ', x', -, hθ', e⟩ := hmem
+  obtain ⟨e1, e2, -, -⟩ :=
+    sqPos_inj F e (sq_lt_of_getElem_opt_eq_some hrep.2.1).le (sq_lt_of_getElem_opt_eq_some hj).le
+  refine ⟨e2, ?_⟩
+  have e3 : (sqInfoRep G ((sqForm G).infoOf hm)).1 =
+      ((movesAt_sq_iff G).mp hspec.1).choose := rfl
+  rw [e3, e1]
+  exact hθ'
+
+/-- The behavioral strategy of player `j` in the associated game given by the type-indexed
+strategies `σⱼ`: at `I(θⱼ, h, r)` player `j` chooses the component `b` with probability
+`σⱼ(θⱼ)(h)(b)` (O&R, p. 232). -/
+noncomputable def sqProfile (σ : (k : N) → Θ k → List X → B k → ℝ) (j : N) :
+    (sqForm G).InfoSet j → SqAct Θ X B → ℝ :=
+  fun S a => Sum.elim (fun _ => 0) (Sum.elim (fun e => if hk : e.1 = j then
+    σ j ((sqInfoRep G S).1 j) (sqInfoRep G S).2 (hk ▸ e.2) else 0) (fun _ => 0)) a
+
+/-- `βⱼ(I(θⱼ, h, r))(⟨k, b⟩) = σⱼ(θⱼ)(h)(b)` if `k = j`, and `0` otherwise. -/
+theorem sqProfile_infoOf (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N}
+    {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} (hj : (sqMovers F h)[r]? = some j)
+    (hm : MovesAt (sqForm G).base j (sqPos F θ h x r)) (k : N) (b : B k) :
+    sqProfile G σ j ((sqForm G).infoOf hm) (Sum.inr (Sum.inl ⟨k, b⟩)) =
+      if hk : k = j then σ j (θ j) h (hk ▸ b) else 0 := by
+  obtain ⟨h1, h2⟩ := sqInfoRep_infoOf G hj hm
+  simp only [sqProfile, Sum.elim_inr, Sum.elim_inl, h1, h2]
+
+/-- `βⱼ(θ, h, r)(⟨j, b⟩) = σⱼ(θⱼ)(h)(b)`. -/
+theorem behavAt_sqProfile (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N}
+    {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} (hj : (sqMovers F h)[r]? = some j)
+    (hm : MovesAt (sqForm G).base j (sqPos F θ h x r)) (b : B j) :
+    (sqForm G).behavAt (sqProfile G σ j) hm (Sum.inr (Sum.inl ⟨j, b⟩)) = σ j (θ j) h b := by
+  unfold ImperfectGameForm.behavAt
+  rw [sqProfile_infoOf G σ hj hm]
+  simp
+
+omit [DecidableEq N] [∀ i, Fintype (Θ i)] in
+/-- A sum over the actions of the associated game of a function vanishing off the components
+of player `j`. -/
+theorem sum_sqAct [Fintype ((i : N) → Θ i)] [Fintype X] [∀ k, Fintype (B k)]
+    (f : SqAct Θ X B → ℝ) (j : N) (h1 : ∀ θ, f (Sum.inl θ) = 0)
+    (h2 : ∀ x, f (Sum.inr (Sum.inr x)) = 0)
+    (h3 : ∀ k b, k ≠ j → f (Sum.inr (Sum.inl ⟨k, b⟩)) = 0) :
+    ∑ a, f a = ∑ b, f (Sum.inr (Sum.inl ⟨j, b⟩)) := by
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_sigma]
+  simp only [h1, h2, Finset.sum_const_zero, zero_add, add_zero]
+  rw [Finset.sum_eq_single j]
+  · intro k _ hk
+    exact Finset.sum_eq_zero fun b _ => h3 k b hk
+  · intro hj
+    exact absurd (Finset.mem_univ j) hj
+
+/-- The actions at `I(θⱼ, h, r)` are the components `b ∈ Aⱼ(h)` of `j`. -/
+theorem mem_actionsAt_sq {j : N} {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ}
+    (hx : h ++ [x] ∈ F.form.H) (hj : (sqMovers F h)[r]? = some j)
+    (hm : MovesAt (sqForm G).base j (sqPos F θ h x r)) {a : SqAct Θ X B} :
+    a ∈ (sqForm G).actionsAt ((sqForm G).infoOf hm).1 ↔
+      ∃ b ∈ F.actionSetOf j h, a = Sum.inr (Sum.inl ⟨j, b⟩) := by
+  change a ∈ (sqForm G).actionsAt ((sqForm G).info _) ↔ _
+  rw [(sqForm G).actionsAt_info hm]
+  exact sqPos_append_mem_iff F hx hj
+
+/-- **Claim** (O&R, §12.3, p. 232), strategies. `sqProfile G σ j` is a behavioral strategy of
+the associated game iff every `σⱼ(θⱼ)` is a behavioral strategy of `j` in `Γ`. -/
+theorem isBehavioral_sqProfile [Fintype X] [∀ k, Fintype (B k)]
+    (σ : (k : N) → Θ k → List X → B k → ℝ) (j : N) :
+    (sqForm G).IsBehavioral j (sqProfile G σ j) ↔ ∀ t, IsBehavStrategy F j (σ j t) := by
+  constructor
+  · intro hβ t h hn hj
+    obtain ⟨θ0⟩ := sq_nonempty_profiles G
+    obtain ⟨x, hx⟩ := hn.2
+    obtain ⟨r, hr⟩ := List.mem_iff_getElem?.mp ((mem_sqMovers F).mpr hj)
+    have hm : MovesAt (sqForm G).base j (sqPos F (update θ0 j t) h x r) :=
+      (movesAt_sq_iff G).mpr ⟨_, h, x, r, hx, hr, rfl⟩
+    obtain ⟨h0, h1, h2⟩ := hβ ((sqForm G).infoOf hm)
+    have hv : ∀ b, sqProfile G σ j ((sqForm G).infoOf hm) (Sum.inr (Sum.inl ⟨j, b⟩)) =
+        σ j t h b := by
+      intro b
+      rw [sqProfile_infoOf G σ hr hm]
+      simp
+    refine ⟨fun b => by rw [← hv b]; exact h0 _, fun b hb => ?_, ?_⟩
+    · rw [← hv b]
+      refine h1 _ fun hmem => hb ?_
+      obtain ⟨b', hb', e⟩ := (mem_actionsAt_sq G hx hr hm).mp hmem
+      have e' : b = b' := by simpa using e
+      rw [e']
+      exact hb'
+    · rw [sum_sqAct _ j (fun _ => rfl) (fun _ => rfl) fun k b hk => by
+        rw [sqProfile_infoOf G σ hr hm]; simp [hk]] at h2
+      simpa only [hv] using h2
+  · intro hσ S
+    obtain ⟨l, hm, rfl⟩ := exists_eq_infoOf S
+    obtain ⟨θ, h, x, r, hx, hj, rfl⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨h0, h1, h2⟩ := hσ (θ j) h (F.form.isNonterminal_iff.mpr ⟨x, hx⟩)
+      ((mem_sqMovers F).mp (List.mem_of_getElem? hj))
+    have hv := sqProfile_infoOf G σ hj hm
+    refine ⟨fun a => ?_, fun a ha => ?_, ?_⟩
+    · rcases a with θ' | ⟨k, b⟩ | y
+      · exact le_rfl
+      · rw [hv]
+        split_ifs with hk
+        · subst hk
+          exact h0 b
+        · exact le_rfl
+      · exact le_rfl
+    · rcases a with θ' | ⟨k, b⟩ | y
+      · rfl
+      · rw [hv]
+        split_ifs with hk
+        · subst hk
+          refine h1 b fun hb => ha ?_
+          exact (mem_actionsAt_sq G hx hj hm).mpr ⟨b, hb, rfl⟩
+        · rfl
+      · rfl
+    · rw [sum_sqAct _ j (fun _ => rfl) (fun _ => rfl) fun k b hk => by rw [hv]; simp [hk]]
+      simpa [hv] using h2
+
+open Classical in
+/-- **Claim** (O&R, §12.3, p. 232), strategies. Every behavioral strategy of `j` in the
+associated game is `sqProfile G σ j` for some type-indexed strategies `σ`. -/
+theorem exists_sqProfile [Fintype X] [∀ k, Fintype (B k)] {j : N}
+    (β : (sqForm G).InfoSet j → SqAct Θ X B → ℝ) (hβ : (sqForm G).IsBehavioral j β) :
+    ∃ σ : (k : N) → Θ k → List X → B k → ℝ, sqProfile G σ j = β := by
+  obtain ⟨θ0⟩ := sq_nonempty_profiles G
+  have hmk : ∀ (t : Θ j) (h : List X)
+      (hh : ∃ x r, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some j),
+      MovesAt (sqForm G).base j (sqPos F (update θ0 j t) h hh.choose hh.choose_spec.choose) :=
+    fun t h hh => (movesAt_sq_iff G).mpr ⟨_, h, _, _, hh.choose_spec.choose_spec.1,
+      hh.choose_spec.choose_spec.2, rfl⟩
+  let σj : Θ j → List X → B j → ℝ := fun t h b =>
+    if hh : ∃ x r, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some j then
+      β ((sqForm G).infoOf (hmk t h hh)) (Sum.inr (Sum.inl ⟨j, b⟩)) else 0
+  refine ⟨update (fun _ _ _ _ => 0) j σj, ?_⟩
+  funext S a
+  obtain ⟨l, hm, rfl⟩ := exists_eq_infoOf S
+  obtain ⟨θ, h, x, r, hx, hj, rfl⟩ := (movesAt_sq_iff G).mp hm
+  have hzero := (hβ ((sqForm G).infoOf hm)).2.1
+  rcases a with θ' | ⟨k, b⟩ | y
+  · refine (hzero _ fun hmem => ?_).symm
+    obtain ⟨b, -, e⟩ := (mem_actionsAt_sq G hx hj hm).mp hmem
+    simp at e
+  · rw [sqProfile_infoOf G _ hj hm]
+    split_ifs with hk
+    · subst hk
+      have hh : ∃ x r, h ++ [x] ∈ F.form.H ∧ (sqMovers F h)[r]? = some k := ⟨x, r, hx, hj⟩
+      simp only [update_self, σj, hh, ↓reduceDIte]
+      congr 1
+      apply Subtype.ext
+      change (sqForm G).info _ = (sqForm G).info _
+      refine (sqForm G).info_eq k _ hm _ ?_
+      have hr' := hh.choose_spec.choose_spec
+      rw [info_sqPos G hj]
+      refine ⟨update θ0 k (θ k), hh.choose, hr'.1, update_self .., ?_⟩
+      rw [sq_eq_of_getElem_opt_eq (nodup_sqMovers F h) hr'.2 hj]
+    · refine (hzero _ fun hmem => hk ?_).symm
+      obtain ⟨b', -, e⟩ := (mem_actionsAt_sq G hx hj hm).mp hmem
+      exact congrArg Sigma.fst (Sum.inl_injective (Sum.inr_injective e))
+  · refine (hzero _ fun hmem => ?_).symm
+    obtain ⟨b, -, e⟩ := (mem_actionsAt_sq G hx hj hm).mp hmem
+    simp at e
+
+/-- The belief system of the associated game given by the common beliefs `µ` and the profile
+`σ`: at a history `sqPos θ h x r` of `I(θᵢ, h, r)`, the product `∏_{j ≠ i} µⱼ(h)(θⱼ)` of the
+beliefs about the other players' types times the probabilities `σₖ(θₖ)(h)(xₖ)` of the
+components already chosen at `h` (what consistency forces inside the block of moves at `h`).
+Read from the history: the type profile `sqHead l`, the history `sqX l` of `Γ` and the chosen
+components `sqTrail l`. -/
+noncomputable def sqBelief (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) (i : N) (_S : (sqForm G).InfoSet i)
+    (l : List (SqAct Θ X B)) : ℝ :=
+  match sqHead l with
+  | some θ => (∏ j ∈ Finset.univ.erase i, μ j (sqX l) (θ j)) *
+      ((sqTrail l).map fun e => σ e.1 (θ e.1) (sqX l) e.2).prod
+  | none => 0
+
+theorem sqBelief_sqHist_append (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j)
+    (h : List X) (cs : List ((k : N) × B k)) :
+    sqBelief G σ μ i S (sqHist F θ h ++ cs.map fun e => Sum.inr (Sum.inl e)) =
+      (∏ j ∈ Finset.univ.erase i, μ j h (θ j)) *
+        (cs.map fun e => σ e.1 (θ e.1) h e.2).prod := by
+  unfold sqBelief
+  rw [sqHead_sqHist_append]
+  simp only
+  rw [sqX_append, sqX_sqHist, sqX_map_comp, List.append_nil, sqTrail_append_map_comp,
+    sqTrail_sqHist, List.nil_append]
+
+/-- `µ(I(θᵢ, h, r))(sqPos θ' h x' r) = ∏_{j ≠ i} µⱼ(h)(θ'ⱼ) · ∏_{s < r} σₖₛ(θ'ₖₛ)(h)(x'ₖₛ)`. -/
+theorem sqBelief_sqPos (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j)
+    (h : List X) (x : X) (r : ℕ) :
+    sqBelief G σ μ i S (sqPos F θ h x r) = (∏ j ∈ Finset.univ.erase i, μ j h (θ j)) *
+      (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod := by
+  rw [sqPos, sqBlock, ← List.map_take, sqBelief_sqHist_append, sqComps, ← List.map_take,
+    List.map_map]
+  rfl
+
+theorem sqBelief_sqPos_append (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j)
+    (h : List X) (x : X) (r : ℕ) (k : N) (b : B k) :
+    sqBelief G σ μ i S (sqPos F θ h x r ++ [Sum.inr (Sum.inl ⟨k, b⟩)]) =
+      sqBelief G σ μ i S (sqPos F θ h x r) * σ k (θ k) h b := by
+  have e : sqPos F θ h x r ++ [Sum.inr (Sum.inl ⟨k, b⟩)] = sqHist F θ h ++
+      (((sqComps F h x).take r ++ ([⟨k, b⟩] : List ((j : N) × B j))).map
+        fun e => Sum.inr (Sum.inl e)) := by
+    rw [sqPos, sqBlock, ← List.map_take, List.append_assoc, List.map_append]
+    rfl
+  rw [e, sqPos, sqBlock, ← List.map_take, sqBelief_sqHist_append, sqBelief_sqHist_append,
+    List.map_append, List.prod_append]
+  simp [mul_assoc]
+
+open Classical in
+/-- The histories `sqPos θ' h x' r` (`(h, x') ∈ H`) whose type profile satisfies `p`, as a
+finite set (a layer of the block of moves at `h`). -/
+noncomputable def sqLayer (hfin : F.form.H.Finite) (p : ((j : N) → Θ j) → Prop) (h : List X)
+    (r : ℕ) : Finset (List (SqAct Θ X B)) :=
+  (sq_finite G hfin).toFinset.filter fun l =>
+    ∃ θ' x', h ++ [x'] ∈ F.form.H ∧ p θ' ∧ l = sqPos F θ' h x' r
+
+theorem mem_sqLayer (hfin : F.form.H.Finite) {p : ((j : N) → Θ j) → Prop} {h : List X}
+    {r : ℕ} (hr : r ≤ (sqMovers F h).length) {l : List (SqAct Θ X B)} :
+    l ∈ sqLayer G hfin p h r ↔ ∃ θ' x', h ++ [x'] ∈ F.form.H ∧ p θ' ∧ l = sqPos F θ' h x' r := by
+  classical
+  simp only [sqLayer, Finset.mem_filter, Set.Finite.mem_toFinset]
+  refine ⟨fun hl => hl.2, fun hl => ⟨?_, hl⟩⟩
+  obtain ⟨θ', x', hx', -, rfl⟩ := hl
+  exact sqPos_mem F hx' hr
+
+open Classical in
+theorem sqLayer_zero (hfin : F.form.H.Finite) (p : ((j : N) → Θ j) → Prop) {h : List X}
+    {x : X} (hx : h ++ [x] ∈ F.form.H) :
+    sqLayer G hfin p h 0 = (Finset.univ.filter p).image fun θ' => sqHist F θ' h := by
+  ext l
+  rw [mem_sqLayer G hfin (Nat.zero_le _), Finset.mem_image]
+  constructor
+  · rintro ⟨θ', x', -, hp, rfl⟩
+    exact ⟨θ', by simpa using hp, (sqPos_zero F θ' h x').symm⟩
+  · rintro ⟨θ', hp, rfl⟩
+    exact ⟨θ', x, hx, by simpa using hp, (sqPos_zero F θ' h x).symm⟩
+
+open Classical in
+theorem sqLayer_succ [∀ k, Fintype (B k)] (hfin : F.form.H.Finite)
+    (p : ((j : N) → Θ j) → Prop) {h : List X} {r : ℕ}
+    {k : N} (hk : (sqMovers F h)[r]? = some k) :
+    sqLayer G hfin p h (r + 1) = (sqLayer G hfin p h r ×ˢ
+      Finset.univ.filter fun b => b ∈ F.actionSetOf k h).image
+        fun q => q.1 ++ [Sum.inr (Sum.inl ⟨k, q.2⟩)] := by
+  have hr := sq_lt_of_getElem_opt_eq_some hk
+  ext l
+  rw [mem_sqLayer G hfin hr, Finset.mem_image]
+  constructor
+  · rintro ⟨θ', x', hx', hp, rfl⟩
+    refine ⟨(sqPos F θ' h x' r, F.comp k x'), ?_, (sqPos_succ F θ' x' hk).symm⟩
+    rw [Finset.mem_product, mem_sqLayer G hfin hr.le, Finset.mem_filter]
+    exact ⟨⟨θ', x', hx', hp, rfl⟩, Finset.mem_univ _, x', hx', rfl⟩
+  · rintro ⟨⟨l', b⟩, hq, rfl⟩
+    rw [Finset.mem_product, mem_sqLayer G hfin hr.le, Finset.mem_filter] at hq
+    obtain ⟨⟨θ', x', hx', hp, rfl⟩, -, z, hz, rfl⟩ := hq
+    obtain ⟨y, hy, hag, hyk⟩ := exists_comp_agree F hx' hz hk
+    refine ⟨θ', y, hy, hp, ?_⟩
+    change sqPos F θ' h x' r ++ [Sum.inr (Sum.inl ⟨k, F.comp k z⟩)] = _
+    rw [sqPos_congr F θ' hag, ← hyk, ← sqPos_succ F θ' y hk]
+
+omit [Fintype N] [DecidableEq N] [∀ i, Fintype (Θ i)] in
+open Classical in
+/-- A behavioral strategy sums to one over `Aₖ(h)`. -/
+theorem sum_actionSetOf_behav [∀ k, Fintype (B k)] {k : N} {s : List X → B k → ℝ}
+    (hs : IsBehavStrategy F k s) {h : List X} (hn : F.form.IsNonterminal h)
+    (hk : k ∈ F.players h) :
+    ∑ b ∈ Finset.univ.filter (fun b => b ∈ F.actionSetOf k h), s h b = 1 := by
+  classical
+  obtain ⟨-, h1, h2⟩ := hs h hn hk
+  rw [Finset.sum_filter, ← h2]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  split_ifs with hb
+  · rfl
+  · exact (h1 b hb).symm
+
+open Classical in
+/-- Summing the beliefs over a layer: `∑ = ∑_{θ' : p θ'} ∏_{j ≠ i} µⱼ(h)(θ'ⱼ)` when the `σ`s
+are behavioral strategies (the components' probabilities sum to one). -/
+theorem sum_sqLayer [∀ k, Fintype (B k)] (hfin : F.form.H.Finite)
+    (σ : (k : N) → Θ k → List X → B k → ℝ) (hσ : ∀ k t, IsBehavStrategy F k (σ k t))
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} (S : (sqForm G).InfoSet i)
+    (p : ((j : N) → Θ j) → Prop) {h : List X} {x : X} (hx : h ++ [x] ∈ F.form.H) :
+    ∀ r ≤ (sqMovers F h).length, ∑ l ∈ sqLayer G hfin p h r, sqBelief G σ μ i S l =
+      ∑ θ' ∈ Finset.univ.filter p, ∏ j ∈ Finset.univ.erase i, μ j h (θ' j) := by
+  have hn : F.form.IsNonterminal h := F.form.isNonterminal_iff.mpr ⟨x, hx⟩
+  intro r hr
+  induction r with
+  | zero =>
+    rw [sqLayer_zero G hfin p hx, Finset.sum_image fun θ₁ _ θ₂ _ e => ((sqHist_inj F).mp e).1]
+    refine Finset.sum_congr rfl fun θ' _ => ?_
+    have e := sqBelief_sqHist_append G σ μ S θ' h []
+    simpa using e
+  | succ r ih =>
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F h)[r]? = some k :=
+      ⟨_, List.getElem?_eq_getElem (by omega)⟩
+    have hinj : ∀ q₁ ∈ sqLayer G hfin p h r ×ˢ
+        Finset.univ.filter (fun b => b ∈ F.actionSetOf k h),
+        ∀ q₂ ∈ sqLayer G hfin p h r ×ˢ Finset.univ.filter (fun b => b ∈ F.actionSetOf k h),
+        (q₁.1 ++ [(Sum.inr (Sum.inl ⟨k, q₁.2⟩) : SqAct Θ X B)] =
+          q₂.1 ++ [Sum.inr (Sum.inl ⟨k, q₂.2⟩)]) → q₁ = q₂ := by
+      intro q₁ _ q₂ _ e
+      obtain ⟨e1, e2⟩ := List.append_inj' e rfl
+      exact Prod.ext e1 (by simpa using e2)
+    rw [sqLayer_succ G hfin p hk, Finset.sum_image hinj, Finset.sum_product, ← ih (by omega)]
+    refine Finset.sum_congr rfl fun l hl => ?_
+    obtain ⟨θ', x', -, -, rfl⟩ := (mem_sqLayer G hfin (by omega)).mp hl
+    simp only [sqBelief_sqPos_append]
+    rw [← Finset.mul_sum, sum_actionSetOf_behav (hσ k (θ' k)) hn
+      ((mem_sqMovers F).mp (List.mem_of_getElem? hk)), mul_one]
+
+open Classical in
+/-- The histories of `I(θᵢ, h, r)` form the layer of the type profiles `θ'` with `θ'ᵢ = θᵢ`. -/
+theorem infoFinset_sq (hfin : F.form.H.Finite) {i : N} {θ : (j : N) → Θ j} {h : List X}
+    {x : X} {r : ℕ} (hi : (sqMovers F h)[r]? = some i)
+    (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) :
+    infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1 =
+      sqLayer G hfin (fun θ' => θ' i = θ i) h r := by
+  ext l
+  rw [mem_infoFinset (hfin := sq_finite G hfin) ((sqForm G).infoOf hm),
+    mem_sqLayer G hfin (sq_lt_of_getElem_opt_eq_some hi).le]
+  change l ∈ (sqForm G).info _ ↔ _
+  rw [info_sqPos G hi]
+  rfl
+
+/-- **Claim** (O&R, §12.3, p. 232), beliefs. The common beliefs `µⱼ(h)` (probability measures
+at the nonterminal histories) and behavioral strategies `σ` give the belief system
+`sqBelief G σ µ` of the associated game (Definition 222.1). -/
+theorem isBeliefs_sqBelief [∀ k, Fintype (B k)] (hfin : F.form.H.Finite)
+    (σ : (k : N) → Θ k → List X → B k → ℝ) (hσ : ∀ k t, IsBehavStrategy F k (σ k t))
+    (μ : (k : N) → List X → Θ k → ℝ)
+    (hμ : ∀ j h, F.form.IsNonterminal h → (∀ t, 0 ≤ μ j h t) ∧ ∑ t, μ j h t = 1) :
+    IsBeliefs (sqForm G) (sq_finite G hfin) (sqBelief G σ μ) := by
+  classical
+  intro i S
+  obtain ⟨l, hm, rfl⟩ := exists_eq_infoOf S
+  obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+  have hn : F.form.IsNonterminal h := F.form.isNonterminal_iff.mpr ⟨x, hx⟩
+  refine ⟨fun l hl => ?_, ?_⟩
+  · change l ∈ (sqForm G).info _ at hl
+    rw [info_sqPos G hi] at hl
+    obtain ⟨θ', x', -, -, rfl⟩ := hl
+    rw [sqBelief_sqPos]
+    refine mul_nonneg (Finset.prod_nonneg fun j _ => (hμ j h hn).1 _) (List.prod_nonneg ?_)
+    intro a ha
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp ha
+    exact (hσ k (θ' k) h hn ((mem_sqMovers F).mp (List.mem_of_mem_take hk))).1 _
+  · rw [infoFinset_sq G hfin hi hm, sum_sqLayer G hfin σ hσ μ _ _ hx r
+      (sq_lt_of_getElem_opt_eq_some hi).le, Finset.sum_filter, sum_ite_prod_erase (fun j => μ j h) i
+      (θ i)]
+    exact Finset.prod_eq_one fun j _ => (hμ j h hn).2
+
+open Classical in
+/-- **Claim** (O&R, §12.3, p. 232), beliefs. Summing `sqBelief G σ µ` over the histories of
+`I(θᵢ, h, r)` with the type profile `θ'` (`θ'ᵢ = θᵢ`) gives the book's belief
+`∏_{j ≠ i} µⱼ(h)(θ'ⱼ)` about the other players' types, when the `σ`s are behavioral. -/
+theorem sum_sqBelief_type [∀ k, Fintype (B k)] (hfin : F.form.H.Finite)
+    (σ : (k : N) → Θ k → List X → B k → ℝ) (hσ : ∀ k t, IsBehavStrategy F k (σ k t))
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} {θ θ' : (j : N) → Θ j} {h : List X} {x : X}
+    {r : ℕ} (hx : h ++ [x] ∈ F.form.H) (hi : (sqMovers F h)[r]? = some i)
+    (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) (hθ' : θ' i = θ i) :
+    ∑ l ∈ (infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1).filter
+        (fun l => sqHead l = some θ'), sqBelief G σ μ i ((sqForm G).infoOf hm) l =
+      ∏ j ∈ Finset.univ.erase i, μ j h (θ' j) := by
+  have e : (infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1).filter
+      (fun l => sqHead l = some θ') = sqLayer G hfin (fun θ'' => θ'' = θ') h r := by
+    rw [infoFinset_sq G hfin hi hm]
+    ext l
+    rw [Finset.mem_filter, mem_sqLayer G hfin (sq_lt_of_getElem_opt_eq_some hi).le,
+      mem_sqLayer G hfin (sq_lt_of_getElem_opt_eq_some hi).le]
+    constructor
+    · rintro ⟨⟨θ'', x', hx', -, rfl⟩, hh⟩
+      rw [sqPos, sqHead_sqHist_append] at hh
+      exact ⟨θ'', x', hx', Option.some_injective _ hh, rfl⟩
+    · rintro ⟨θ'', x', hx', rfl, rfl⟩
+      exact ⟨⟨θ'', x', hx', hθ', rfl⟩, sqHead_sqHist_append F θ'' h _⟩
+  rw [e, sum_sqLayer G hfin σ hσ μ _ _ hx r (sq_lt_of_getElem_opt_eq_some hi).le]
+  rw [Finset.sum_filter, Finset.sum_eq_single θ']
+  · split_ifs with hc
+    · rfl
+    · exact absurd rfl hc
+  · intro b _ hne
+    split_ifs with hc
+    · exact absurd hc hne
+    · rfl
+  · intro hn
+    exact absurd (Finset.mem_univ _) hn
+
+/-- **Claim** (O&R, §12.3, p. 232). A candidate `((σᵢ), (µᵢ))` for an equilibrium "is closely
+related to an assessment" of the associated game with simultaneous moves: `sqProfile G σ j`
+(`j` chooses his component with probability `σⱼ(θⱼ)(h)`) is a behavioral strategy iff every
+`σⱼ(θⱼ)` is one; every behavioral strategy of the associated game arises so; and the common
+beliefs together with behavioral `σ` give the belief system `sqBelief G σ µ`, whose total weight
+on the histories of `I(θᵢ, h, r)` with type profile `θ'` is `∏_{j ≠ i} µⱼ(h)(θ'ⱼ)`. -/
+theorem claim_12_3_c_general [Fintype X] [∀ k, Fintype (B k)] (hfin : F.form.H.Finite) :
+    (∀ (σ : (k : N) → Θ k → List X → B k → ℝ) j,
+      (sqForm G).IsBehavioral j (sqProfile G σ j) ↔ ∀ t, IsBehavStrategy F j (σ j t)) ∧
+    (∀ j (β : (sqForm G).InfoSet j → SqAct Θ X B → ℝ), (sqForm G).IsBehavioral j β →
+      ∃ σ : (k : N) → Θ k → List X → B k → ℝ, sqProfile G σ j = β) ∧
+    (∀ (σ : (k : N) → Θ k → List X → B k → ℝ), (∀ k t, IsBehavStrategy F k (σ k t)) →
+      ∀ μ : (k : N) → List X → Θ k → ℝ,
+      (∀ j h, F.form.IsNonterminal h → (∀ t, 0 ≤ μ j h t) ∧ ∑ t, μ j h t = 1) →
+        IsBeliefs (sqForm G) (sq_finite G hfin) (sqBelief G σ μ)) ∧
+    ∀ (σ : (k : N) → Θ k → List X → B k → ℝ) (μ : (k : N) → List X → Θ k → ℝ) i
+      (S : (sqForm G).InfoSet i) θ h x r, sqBelief G σ μ i S (sqPos F θ h x r) =
+        (∏ j ∈ Finset.univ.erase i, μ j h (θ j)) *
+          (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod :=
+  ⟨isBehavioral_sqProfile G, fun _ β hβ => exists_sqProfile G β hβ,
+    fun σ hσ μ hμ => isBeliefs_sqBelief G hfin σ hσ μ hμ,
+    fun σ μ _ S θ h x r => sqBelief_sqPos G σ μ S θ h x r⟩
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The size of the information sets of the associated game (general form)
+
+Osborne and Rubinstein, *A Course in Game Theory*, §12.3, p. 232: in the associated game the
+information set of player `i` after `(θ, h)` is `I(θᵢ, h)`, which has `|Θ₋ᵢ|` members. For the
+sequentialised associated game `sqForm G` of `ORPerfectBayesian.AssociatedGeneral` (several
+movers after a history), the information set `I(θᵢ, h, r)` of the `r`-th mover `i` at `h` also
+records the components already chosen at `h` by the `r` earlier movers, each unseen by `i`.
+
+* `sqCompLists F h M`: the lists of components `⟨k, b⟩` along the movers `M`, with `b ∈ Aₖ(h)`;
+  `ncard_sqCompLists`: there are `∏_{k ∈ M} |Aₖ(h)|` of them.
+* `exists_take_sqComps`: every such list along the first `r` movers at `h` is the list of the
+  first `r` components of some `x ∈ A(h)` (`A(h) = ×ₖ Aₖ(h)`, through `exists_comp_agree`).
+* `ncard_info_sq`: `|I(θᵢ, h, r)| = ∏_{j ≠ i} |Θⱼ| · ∏_{s < r} |A_{k_s}(h)|`, where `k_s` is the
+  `s`-th mover at `h`; `ncard_info_sq_first`: for the first mover (`r = 0`) this is O&R's
+  `|Θ₋ᵢ|`.
+
+## Assumptions
+
+None beyond those of `sqForm G` (`N` and the type sets finite): `Set.ncard` is `0` on infinite
+sets, and both sides vanish together when some `Aₖ(h)` is infinite.
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function
+
+variable {N X : Type*} {B : N → Type*} {Θ : N → Type*}
+
+/-- The lists of components `⟨k, b⟩` along the movers `M` with `b ∈ Aₖ(h)`. -/
+def sqCompLists (F : SimultaneousGameForm N X B) (h : List X) (M : List N) :
+    Set (List ((i : N) × B i)) :=
+  {L | L.map Sigma.fst = M ∧ ∀ e ∈ L, e.2 ∈ F.actionSetOf e.1 h}
+
+/-- There are `∏_{k ∈ M} |Aₖ(h)|` lists of components along `M`. -/
+theorem ncard_sqCompLists (F : SimultaneousGameForm N X B) (h : List X) (M : List N) :
+    (sqCompLists F h M).ncard = (M.map fun k => (F.actionSetOf k h).ncard).prod := by
+  induction M with
+  | nil =>
+    have e : sqCompLists F h [] = {[]} := by
+      ext L
+      constructor
+      · rintro ⟨hL, -⟩
+        exact List.map_eq_nil_iff.mp hL
+      · rintro rfl
+        exact ⟨rfl, by simp⟩
+    rw [e, Set.ncard_singleton, List.map_nil, List.prod_nil]
+  | cons k M ih =>
+    have e : sqCompLists F h (k :: M) =
+        (fun p : B k × List ((i : N) × B i) => (⟨k, p.1⟩ : (i : N) × B i) :: p.2) ''
+          (F.actionSetOf k h ×ˢ sqCompLists F h M) := by
+      ext L
+      constructor
+      · rintro ⟨hL, hA⟩
+        obtain ⟨⟨k', b⟩, L', rfl, hk, hL'⟩ := List.map_eq_cons_iff.mp hL
+        obtain rfl : k' = k := hk
+        exact ⟨(b, L'), ⟨hA _ List.mem_cons_self,
+          hL', fun e he => hA e (List.mem_cons_of_mem _ he)⟩, rfl⟩
+      · rintro ⟨⟨b, L'⟩, ⟨hb, hL', hA⟩, rfl⟩
+        refine ⟨by simp [hL'], fun e he => ?_⟩
+        rcases List.mem_cons.mp he with rfl | he
+        · exact hb
+        · exact hA e he
+    have hinj : Injective fun p : B k × List ((i : N) × B i) =>
+        (⟨k, p.1⟩ : (i : N) × B i) :: p.2 := by
+      rintro ⟨b₁, L₁⟩ ⟨b₂, L₂⟩ e
+      obtain ⟨e1, e2⟩ := List.cons.inj e
+      exact Prod.ext (sigma_mk_injective e1) e2
+    rw [e, Set.ncard_image_of_injective _ hinj, Set.ncard_prod, ih, List.map_cons,
+      List.prod_cons]
+
+variable [Fintype N] (F : SimultaneousGameForm N X B)
+
+/-- The first `r` components of a vector `x' ∈ A(h)` form a list of components along the first
+`r` movers at `h`. -/
+theorem take_sqComps_mem {h : List X} {x' : X} (hx' : h ++ [x'] ∈ F.form.H) (r : ℕ) :
+    (sqComps F h x').take r ∈ sqCompLists F h ((sqMovers F h).take r) := by
+  refine ⟨?_, fun e he => ?_⟩
+  · rw [sqComps, ← List.map_take, List.map_map]
+    exact List.map_id' _
+  · obtain ⟨k, -, rfl⟩ := List.mem_map.mp (List.mem_of_mem_take he)
+    exact ⟨x', hx', rfl⟩
+
+/-- Every list of components along the first `r` movers at `h` (each in its `Aₖ(h)`) is the list
+of the first `r` components of some `x' ∈ A(h)` (`A(h) = ×ₖ Aₖ(h)`). -/
+theorem exists_take_sqComps {h : List X} {x : X} (hx : h ++ [x] ∈ F.form.H) :
+    ∀ r, r ≤ (sqMovers F h).length → ∀ L ∈ sqCompLists F h ((sqMovers F h).take r),
+      ∃ x', h ++ [x'] ∈ F.form.H ∧ (sqComps F h x').take r = L := by
+  intro r
+  induction r with
+  | zero =>
+    rintro - L ⟨hL, -⟩
+    rw [List.take_zero, List.map_eq_nil_iff] at hL
+    exact ⟨x, hx, by rw [hL, List.take_zero]⟩
+  | succ r ih =>
+    intro hr L ⟨hL, hA⟩
+    have hrl : r < (sqMovers F h).length := hr
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F h)[r]? = some k := ⟨_, List.getElem?_eq_getElem hrl⟩
+    rw [List.take_add_one, hk, Option.toList_some] at hL
+    obtain ⟨L₀, L₁, rfl, hL₀, hL₁⟩ := List.map_eq_append_iff.mp hL
+    obtain ⟨⟨k', b⟩, rfl, hk'⟩ := List.map_eq_singleton_iff.mp hL₁
+    have hk'' : k' = k := hk'
+    subst hk''
+    obtain ⟨x₀, hx₀, e₀⟩ := ih (Nat.le_of_succ_le hr) L₀
+      ⟨hL₀, fun e he => hA e (List.mem_append_left _ he)⟩
+    obtain ⟨z, hz, hzb⟩ := hA ⟨k', b⟩ (List.mem_append_right _ List.mem_cons_self)
+    obtain ⟨y, hy, hag, hyk⟩ := exists_comp_agree F hx₀ hz hk
+    refine ⟨y, hy, ?_⟩
+    have hc : (sqComps F h y)[r]? = some ⟨k', F.comp k' y⟩ := by
+      rw [sqComps, List.getElem?_map, hk]
+      rfl
+    rw [List.take_add_one, hc, Option.toList_some, hyk, ← e₀,
+      show F.comp k' z = b from hzb,
+      (take_sqComps_eq_iff F).mpr fun j hj => (hag j hj).symm]
+
+variable [DecidableEq N] [∀ i, Fintype (Θ i)] {F} (G : BEGOA F Θ)
+
+/-- The information set `I(θᵢ, h, r)` of the `r`-th mover `i` at `h` is the image of the type
+profiles `θ'` with `θ'ᵢ = θᵢ` and the lists of components along the earlier movers. -/
+theorem info_sqPos_eq_image {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {i : N}
+    (hx : h ++ [x] ∈ F.form.H) (hi : (sqMovers F h)[r]? = some i) :
+    (sqForm G).info (sqPos F θ h x r) =
+      (fun p : ((j : N) → Θ j) × List ((j : N) × B j) =>
+        sqHist F p.1 h ++ p.2.map fun e => (Sum.inr (Sum.inl e) : SqAct Θ X B)) ''
+        ({θ' | θ' i = θ i} ×ˢ sqCompLists F h ((sqMovers F h).take r)) := by
+  rw [info_sqPos G hi]
+  ext l
+  constructor
+  · rintro ⟨θ', x', hx', hθ, rfl⟩
+    refine ⟨(θ', (sqComps F h x').take r), ⟨hθ, take_sqComps_mem F hx' r⟩, ?_⟩
+    simp only [sqPos, sqBlock, ← List.map_take]
+  · rintro ⟨⟨θ', L⟩, ⟨hθ, hL⟩, rfl⟩
+    obtain ⟨x', hx', e⟩ :=
+      exists_take_sqComps F hx r (sq_lt_of_getElem_opt_eq_some hi).le L hL
+    refine ⟨θ', x', hx', hθ, ?_⟩
+    simp only [sqPos, sqBlock, ← List.map_take, e]
+
+/-- **Claim** (O&R, §12.3, p. 232), for simultaneous moves. The information set
+`I(θᵢ, h, r)` of the `r`-th mover `i` at `h` (`(h, x) ∈ H`) has
+`∏_{j ≠ i} |Θⱼ| · ∏_{s < r} |A_{k_s}(h)|` members: the types of the other players times the
+action sets `A_{k_s}(h)` of the movers `k_s` before `i` at `h`, whose choices `i` does not see. -/
+theorem ncard_info_sq {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ} {i : N}
+    (hx : h ++ [x] ∈ F.form.H) (hi : (sqMovers F h)[r]? = some i) :
+    ((sqForm G).info (sqPos F θ h x r)).ncard =
+      (∏ j ∈ Finset.univ.erase i, Fintype.card (Θ j)) *
+        (((sqMovers F h).take r).map fun k => (F.actionSetOf k h).ncard).prod := by
+  classical
+  have hinj : Injective fun p : ((j : N) → Θ j) × List ((j : N) × B j) =>
+      sqHist F p.1 h ++ p.2.map fun e => (Sum.inr (Sum.inl e) : SqAct Θ X B) := by
+    rintro ⟨θ₁, L₁⟩ ⟨θ₂, L₂⟩ e
+    have e1 := congrArg sqHead e
+    have e2 := congrArg sqTrail e
+    rw [sqHead_sqHist_append, sqHead_sqHist_append] at e1
+    rw [sqTrail_append_map_comp, sqTrail_append_map_comp, sqTrail_sqHist,
+      sqTrail_sqHist, List.nil_append, List.nil_append] at e2
+    exact Prod.ext (Option.some_injective _ e1) e2
+  rw [info_sqPos_eq_image G hx hi, Set.ncard_image_of_injective _ hinj, Set.ncard_prod,
+    ncard_sqCompLists]
+  congr 1
+  have hs : {θ' : (j : N) → Θ j | θ' i = θ i} =
+      ↑(Finset.univ.filter fun θ' : (j : N) → Θ j => θ' i = θ i) := by
+    ext
+    simp
+  rw [hs, Set.ncard_coe_finset]
+  have key : ((Finset.univ.filter fun θ' : (j : N) → Θ j => θ' i = θ i).card : ℝ) =
+      ∏ j ∈ Finset.univ.erase i, (Fintype.card (Θ j) : ℝ) := by
+    rw [Finset.card_filter, Nat.cast_sum]
+    have := sum_ite_prod_erase (fun j (_ : Θ j) => (1 : ℝ)) i (θ i)
+    simp only [Finset.prod_const_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+      mul_one] at this
+    rw [← this]
+    exact Finset.sum_congr rfl fun θ' _ => by split_ifs <;> simp
+  exact_mod_cast key
+
+/-- **Claim** (O&R, §12.3, p. 232), for simultaneous moves. The information set
+`I(θᵢ, h)` of the first mover `i` at `h` (`(h, x) ∈ H`) has `|Θ₋ᵢ| = ∏_{j ≠ i} |Θⱼ|` members,
+as in O&R's associated game. -/
+theorem ncard_info_sq_first {θ : (i : N) → Θ i} {h : List X} {x : X} {i : N}
+    (hx : h ++ [x] ∈ F.form.H) (hi : (sqMovers F h)[0]? = some i) :
+    ((sqForm G).info (sqHist F θ h)).ncard = ∏ j ∈ Finset.univ.erase i, Fintype.card (Θ j) := by
+  rw [← sqPos_zero F θ h x, ncard_info_sq G hx hi, List.take_zero, List.map_nil,
+    List.prod_nil, mul_one]
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Payoffs, outcomes and Bayes' rule in the associated game with simultaneous moves
+
+Osborne and Rubinstein, *A Course in Game Theory*, §12.3, pp. 232-233, for a general game form
+`Γ = F : SimultaneousGameForm N X B` (several movers after a history), with the sequentialised
+associated game `sqForm G` of `ORPerfectBayesian.AssociatedGeneral`.
+
+* **Payoffs.** `sqPayoff G`: `uⱼ(θ, z)` at the terminal history `sqHist θ z` (`liftPayoff_sq`);
+  the terminal histories of `sqForm G` are the `sqHist θ z`, `z ∈ Z` (`sq_termSet`).
+* **Path probabilities.** `pathProb_sq`: under `sqProfile G σ` the probability of the moves from
+  `sqHist θ h` to `sqHist θ (h, y)` is the probability `stepsProb` of `y` after `h` under
+  `(σⱼ(θⱼ))ⱼ`; `pathProb_sqPos`: to the node at which the first `r` movers at `(h, y)` have
+  chosen their components of `x`, times their probabilities.
+* **Outcomes.** `behavOutcome_sq`: `O(β)(sqHist θ h) = ∏ᵢ pᵢ(θᵢ) · P(h | σ(θ))`;
+  `behavOutcome_sqPos` inside the block of moves at `h`.
+* **Conditional expected payoffs.** `condExpPayoff_sq`: at every information set `I(θᵢ, h, r)`,
+  with the beliefs `sqBelief G σ µ`, player `i`'s conditional expected payoff (project 11's
+  `condExpPayoff`) is type `θᵢ`'s payoff `typePayoff` of Definition 232.1;
+  `condExpPayoff_sq_dev`: the same after `i` switches to `σ'ᵢ` (the value is `typePayoff` of
+  `σ'ᵢ(θᵢ)`).
+* **Bayes' rule.** `sqBelief_eq_bayes`: on an information set reached with positive probability,
+  if `µ` is the Bayes posterior of the types (`sqTypeWeight`), the beliefs `sqBelief G σ µ` are
+  the Bayes beliefs `O(β)(l) / ∑_{l' ∈ I} O(β)(l')`.
+
+## Assumptions
+
+The action set `X`, the component sets `B k` and the type sets are finite and have decidable
+equality (`Fintype`/`DecidableEq`), so that the actions `SqAct Θ X B` of the associated game are
+(project 11's results need `[Fintype A] [DecidableEq A]`); `N` is finite with decidable
+equality; `Γ` is finite (`hfin : F.form.H.Finite`).
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function
+
+variable {N X : Type*} {B : N → Type*} {Θ : N → Type*}
+
+/-! ### Encoding lemmas -/
+
+variable [Fintype N] (F : SimultaneousGameForm N X B)
+
+/-- The moves playing `h ++ y` after `g`: those playing `h`, then those playing `y`. -/
+theorem sqSteps_append_list :
+    ∀ (g h y : List X), (sqSteps F g (h ++ y) : List (SqAct Θ X B)) =
+      sqSteps F g h ++ sqSteps F (g ++ h) y
+  | g, [], y => by simp [sqSteps]
+  | g, x :: t, y => by
+    simp [sqSteps, sqSteps_append_list (g ++ [x]) t y, List.append_assoc]
+
+theorem sqHist_append_list (θ : (i : N) → Θ i) (h y : List X) :
+    sqHist F θ (h ++ y) = sqHist F θ h ++ sqSteps F h y := by
+  simp [sqHist, sqSteps_append_list]
+
+theorem sqHist_prefix (θ : (i : N) → Θ i) (h y : List X) :
+    sqHist F θ h <+: sqHist F θ (h ++ y) :=
+  ⟨_, (sqHist_append_list F θ h y).symm⟩
+
+theorem sqHist_prefix_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) (r : ℕ) :
+    sqHist F θ h <+: sqPos F θ h x r :=
+  List.prefix_append _ _
+
+theorem sqPos_prefix_sqPos (θ : (i : N) → Θ i) (h : List X) (x : X) {r r' : ℕ} (hr : r ≤ r') :
+    sqPos F θ h x r <+: sqPos F θ h x r' := by
+  rw [sqPos, sqPos, List.prefix_append_right_inj]
+  have e : (sqBlock F h x : List (SqAct Θ X B)).take r =
+      ((sqBlock F h x).take r').take r := by
+    rw [List.take_take, min_eq_left hr]
+  rw [e]
+  exact List.take_prefix _ _
+
+theorem sqPos_prefix_sqHist_append (θ : (i : N) → Θ i) (h : List X) (x : X) (r : ℕ) :
+    sqPos F θ h x r <+: sqHist F θ (h ++ [x]) := by
+  rw [sqHist_append]
+  refine List.IsPrefix.trans ?_ (List.prefix_append _ _)
+  rw [sqPos, List.prefix_append_right_inj]
+  exact List.take_prefix _ _
+
+/-- A history `sqPos θ'' h x r` that is an initial segment of `sqHist θ' z` has the type profile
+`θ'` and `h` is an initial segment of `z`. -/
+theorem sqPos_prefix_sqHist {θ'' θ' : (i : N) → Θ i} {h z : List X} {x : X} {r : ℕ}
+    (hp : sqPos F θ'' h x r <+: sqHist F θ' z) : θ'' = θ' ∧ h <+: z := by
+  refine ⟨?_, ?_⟩
+  · have hp' := hp
+    simp only [sqPos, sqHist, List.cons_append, List.cons_prefix_cons, Sum.inl.injEq] at hp'
+    exact hp'.1
+  · have hp' := hp.filterMap sqXOf
+    have e1 : (sqPos F θ'' h x r).filterMap sqXOf = h := sqX_sqPos F θ'' h x r
+    have e2 : (sqHist F θ' z).filterMap sqXOf = z := sqX_sqHist F θ' z
+    rw [e1, e2] at hp'
+    exact hp'
+
+/-- Every node `sqPos θ h x r` (`(h, x) ∈ H`, `r ≤ |P(h)|`) has a successor. -/
+theorem exists_sqPos_append {θ : (i : N) → Θ i} {h : List X} {x : X} {r : ℕ}
+    (hx : h ++ [x] ∈ F.form.H) (hr : r ≤ (sqMovers F h).length) :
+    ∃ a, sqPos F θ h x r ++ [a] ∈ sqH Θ F := by
+  rcases hk : (sqMovers F h)[r]? with _ | k
+  · have e : r = (sqMovers F h).length := le_antisymm hr (List.getElem?_eq_none_iff.mp hk)
+    subst e
+    exact ⟨_, (sqPos_full_append_mem F hx).mpr rfl⟩
+  · exact ⟨_, (sq_append_mem F).mpr (Or.inr (Or.inl ⟨θ, h, x, r, k, hx, hk, rfl, rfl⟩))⟩
+
+/-- `sqHist θ h` is terminal in the associated game iff `h` is terminal in `Γ`. -/
+theorem sq_isFiniteTerminal_iff {θ : (i : N) → Θ i} {h : List X} :
+    (sqExt Θ F).IsFiniteTerminal (sqHist F θ h) ↔ F.form.IsFiniteTerminal h := by
+  constructor
+  · rintro ⟨hm, hno⟩
+    refine ⟨(sqHist_mem F).mp hm, fun x hx => ?_⟩
+    obtain ⟨a, ha⟩ := exists_sqPos_append F (θ := θ) hx (Nat.zero_le _)
+    rw [sqPos_zero] at ha
+    exact hno a ha
+  · rintro ⟨hm, hno⟩
+    refine ⟨(sqHist_mem F).mpr hm, fun a ha => ?_⟩
+    rcases (sq_append_mem F).mp ha with ⟨e, -⟩ | ⟨θ', g, x, r, k, hx, -, e, -⟩ |
+      ⟨θ', g, x, hx, e, -⟩
+    · simp [sqHist] at e
+    · have e2 := congrArg sqX e
+      rw [sqX_sqHist, sqX_sqPos] at e2
+      subst e2
+      exact hno x hx
+    · have e2 := congrArg sqX e
+      rw [sqX_sqHist, sqX_sqPos] at e2
+      subst e2
+      exact hno x hx
+
+/-- The product of the movers' probabilities of their components, in mover order, is
+`moveProb`. -/
+theorem prod_sqMovers (s : (j : N) → List X → B j → ℝ) (h : List X) (x : X) :
+    ((sqMovers F h).map fun k => s k h (F.comp k x)).prod = moveProb F s h x := by
+  rw [sqMovers, Finset.prod_map_toList]
+  rfl
+
+/-! ### Payoffs and terminal histories -/
+
+variable [DecidableEq N] [∀ i, Fintype (Θ i)] {F} (G : BEGOA F Θ)
+
+theorem sq_h0 : (sqForm G).base.form.IsNonterminal [] :=
+  ((isChanceHistory_sq_iff G).mpr (Or.inl rfl)).1
+
+/-- The payoffs of the associated game: `uⱼ(θ, z)` at the terminal history `sqHist θ z` (read
+from the history: the type profile `sqHead` and the history `sqX` of `Γ`). -/
+noncomputable def sqPayoff : N → (sqForm G).base.form.Terminal → ℝ := fun j zz =>
+  Sum.elim (fun l => match sqHead l with
+    | some θ => G.payoff j θ (sqX l)
+    | none => 0) (fun _ => 0) zz.1
+
+theorem liftPayoff_sq (j : N) {θ : (i : N) → Θ i} {z : List X}
+    (hz : F.form.IsFiniteTerminal z) :
+    (sqForm G).base.liftPayoff (sqPayoff G j) (sqHist F θ z) = G.payoff j θ z := by
+  have hz' : (sqForm G).base.form.IsFiniteTerminal (sqHist F θ z) :=
+    (sq_isFiniteTerminal_iff F).mpr hz
+  have e1 : sqHead (sqHist F θ z) = some θ := rfl
+  simp only [ChanceGameForm.liftPayoff, hz', ↓reduceDIte]
+  simp only [sqPayoff, Sum.elim_inl, e1, sqX_sqHist]
+
+/-- The terminal histories of the associated game are the `sqHist θ z`, `z` terminal in `Γ`. -/
+theorem sq_isFiniteTerminal_cases {l : List (SqAct Θ X B)}
+    (hl : (sqForm G).base.form.IsFiniteTerminal l) :
+    ∃ θ z, F.form.IsFiniteTerminal z ∧ l = sqHist F θ z := by
+  rcases hl.1 with rfl | ⟨θ, z, -, rfl⟩ | ⟨θ, h, x, r, hx, hr, rfl⟩
+  · obtain ⟨a, ha⟩ := (sq_h0 G).2
+    exact absurd ha (hl.2 a)
+  · exact ⟨θ, z, (sq_isFiniteTerminal_iff F).mp hl, rfl⟩
+  · obtain ⟨a, ha⟩ := exists_sqPos_append F (θ := θ) hx hr
+    exact absurd ha (hl.2 a)
+
+variable [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)] [∀ k, DecidableEq (B k)]
+  [∀ i, DecidableEq (Θ i)] (hfin : F.form.H.Finite)
+
+omit [Fintype X] [∀ k, Fintype (B k)] in
+/-- The terminal histories of the associated game are the `sqHist θ z`, `z ∈ Z`. -/
+theorem sq_termSet :
+    (sqForm G).termSet (sq_finite G hfin) =
+      (Finset.univ ×ˢ termSet F hfin).image fun p => sqHist F p.1 p.2 := by
+  ext zz
+  rw [(sqForm G).mem_termSet (sq_finite G hfin), Finset.mem_image]
+  constructor
+  · intro hz
+    obtain ⟨θ, z, hz', rfl⟩ := sq_isFiniteTerminal_cases G hz
+    exact ⟨(θ, z), Finset.mem_product.mpr ⟨Finset.mem_univ _, (mem_termSet _ hfin).mpr hz'⟩,
+      rfl⟩
+  · rintro ⟨⟨θ, z⟩, hp, rfl⟩
+    exact (sq_isFiniteTerminal_iff F).mpr ((mem_termSet _ hfin).mp (Finset.mem_product.mp hp).2)
+
+/-! ### Path probabilities -/
+
+/-- Inside the block of moves at `g`: from any `l₀` before the node of the `r₀`-th mover, the
+probability of reaching the node of the `r`-th mover gains the factors `σₖ(θₖ)(g)(xₖ)` of the
+movers `k` in positions `r₀, …, r - 1`. -/
+theorem pathProb_sqPos_of (σ : (k : N) → Θ k → List X → B k → ℝ) {l₀ : List (SqAct Θ X B)}
+    (θ : (i : N) → Θ i) {g : List X} {x : X} (hx : g ++ [x] ∈ F.form.H) {r₀ : ℕ}
+    (hl₀ : l₀ <+: sqPos F θ g x r₀) :
+    ∀ r, r₀ ≤ r → r ≤ (sqMovers F g).length →
+      pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l₀
+          (sqPos F θ g x r) =
+        pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l₀
+            (sqPos F θ g x r₀) *
+          ((((sqMovers F g).take r).drop r₀).map fun k => σ k (θ k) g (F.comp k x)).prod := by
+  intro r hr₀
+  induction r, hr₀ using Nat.le_induction with
+  | base =>
+    intro _
+    rw [List.drop_eq_nil_of_le (List.length_take_le _ _), List.map_nil, List.prod_nil,
+      mul_one]
+  | succ r hr₀ ih =>
+    intro hr
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F g)[r]? = some k :=
+      ⟨_, List.getElem?_eq_getElem (by omega)⟩
+    have hm : MovesAt (sqForm G).base k (sqPos F θ g x r) :=
+      (movesAt_sq_iff G).mpr ⟨θ, g, x, r, hx, hk, rfl⟩
+    have hpre : l₀ <+: sqPos F θ g x r := hl₀.trans (sqPos_prefix_sqPos F θ g x hr₀)
+    have hlen : r₀ ≤ ((sqMovers F g).take r).length := by
+      rw [List.length_take]
+      omega
+    rw [sqPos_succ F θ x hk, pathProb_append_movesAt _ _ _ _ _ hpre hm,
+      behavAt_sqProfile G σ hk hm, ih (by omega), List.take_add_one, hk, Option.toList_some,
+      List.drop_append_of_le_length hlen, List.map_append, List.prod_append, mul_assoc]
+    simp
+
+/-- From any `l₀` before `sqHist θ g`, the moves playing `y` after `g` have the probability
+`stepsProb` of `y` after `g` under `(σⱼ(θⱼ))ⱼ`. -/
+theorem pathProb_sqHist_of (σ : (k : N) → Θ k → List X → B k → ℝ) {l₀ : List (SqAct Θ X B)}
+    (θ : (i : N) → Θ i) {g : List X} (hl₀ : l₀ <+: sqHist F θ g) :
+    ∀ y, g ++ y ∈ F.form.H →
+      pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l₀
+          (sqHist F θ (g ++ y)) =
+        pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l₀
+            (sqHist F θ g) * stepsProb F (fun j => σ j (θ j)) g y := by
+  intro y
+  induction y using List.reverseRecOn with
+  | nil =>
+    intro _
+    rw [List.append_nil, stepsProb_nil, mul_one]
+  | append_singleton y x ih =>
+    intro hy
+    rw [← List.append_assoc] at hy
+    have hy' : g ++ y ∈ F.form.H := F.form.mem_of_append_mem _ [x] hy
+    have hpre0 : l₀ <+: sqHist F θ (g ++ y) := hl₀.trans (sqHist_prefix F θ g y)
+    have hpre : l₀ <+: sqHist F θ (g ++ y) ++ sqBlock F (g ++ y) x :=
+      hpre0.trans (List.prefix_append _ _)
+    have hc : (sqForm G).base.IsChanceHistory (sqHist F θ (g ++ y) ++ sqBlock F (g ++ y) x) :=
+      (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, g ++ y, x, hy, rfl⟩)
+    have hch : ((sqForm G).base.chance _ hc (Sum.inr (Sum.inr x))).toReal = 1 := by
+      change ((sqBase G).chance _ hc _).toReal = 1
+      rw [sqBase_chance_assembly G hy hc]
+      simp
+    rw [← List.append_assoc, sqHist_append, pathProb_append_chance _ _ _ _ _ hpre hc, hch,
+      mul_one, ← sqPos_full, pathProb_sqPos_of G hfin σ θ hy (r₀ := 0)
+        (by rw [sqPos_zero]; exact hpre0) _ (Nat.zero_le _) le_rfl, sqPos_zero, ih hy',
+      List.drop_zero, List.take_length, prod_sqMovers, stepsProb_append, mul_assoc]
+
+/-- **Path probabilities in the associated game.** Under `sqProfile G σ`, the probability of
+the moves from `sqHist θ h` to `sqHist θ (h, y)` is the probability of `y` after `h` under
+`(σⱼ(θⱼ))ⱼ`. -/
+theorem pathProb_sq (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i) (h : List X) :
+    ∀ y, h ++ y ∈ F.form.H →
+      pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqHist F θ h) (sqHist F θ (h ++ y)) =
+        stepsProb F (fun j => σ j (θ j)) h y := by
+  intro y hy
+  rw [pathProb_sqHist_of G hfin σ θ (List.prefix_refl _) y hy, pathProb_self, one_mul]
+
+/-- **Path probabilities in the associated game**, inside a block: the probability of the moves
+from `sqHist θ h` to the node at which the first `r` movers at `(h, y)` have chosen their
+components of `x` is `P(y | h) · ∏_{s < r} σₖₛ(θₖₛ)(h, y)(xₖₛ)`. -/
+theorem pathProb_sqPos (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i)
+    (h y : List X) (x : X) (hx : h ++ y ++ [x] ∈ F.form.H) {r : ℕ}
+    (hr : r ≤ (sqMovers F (h ++ y)).length) :
+    pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqHist F θ h) (sqPos F θ (h ++ y) x r) =
+      stepsProb F (fun j => σ j (θ j)) h y *
+        (((sqMovers F (h ++ y)).take r).map fun k => σ k (θ k) (h ++ y) (F.comp k x)).prod := by
+  have hpre : sqHist F θ h <+: sqPos F θ (h ++ y) x 0 := by
+    rw [sqPos_zero]
+    exact sqHist_prefix F θ h y
+  rw [pathProb_sqPos_of G hfin σ θ hx hpre r (Nat.zero_le _) hr, sqPos_zero,
+    pathProb_sq G hfin σ θ h y (F.form.mem_of_append_mem _ [x] hx), List.drop_zero]
+
+/-- From the node of the `r`-th mover at `g` to `sqHist θ (g, x)`: the probabilities of the
+components of `x` of the movers in positions `r, r + 1, …`. -/
+theorem pathProb_sqPos_sqHist (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i)
+    {g : List X} {x : X} (hx : g ++ [x] ∈ F.form.H) {r : ℕ}
+    (hr : r ≤ (sqMovers F g).length) :
+    pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqPos F θ g x r) (sqHist F θ (g ++ [x])) =
+      (((sqMovers F g).drop r).map fun k => σ k (θ k) g (F.comp k x)).prod := by
+  have hpre : sqPos F θ g x r <+: sqHist F θ g ++ sqBlock F g x := by
+    rw [← sqPos_full]
+    exact sqPos_prefix_sqPos F θ g x hr
+  have hc : (sqForm G).base.IsChanceHistory (sqHist F θ g ++ sqBlock F g x) :=
+    (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, g, x, hx, rfl⟩)
+  have hch : ((sqForm G).base.chance _ hc (Sum.inr (Sum.inr x))).toReal = 1 := by
+    change ((sqBase G).chance _ hc _).toReal = 1
+    rw [sqBase_chance_assembly G hx hc]
+    simp
+  rw [sqHist_append, pathProb_append_chance _ _ _ _ _ hpre hc, hch, mul_one, ← sqPos_full,
+    pathProb_sqPos_of G hfin σ θ hx (List.prefix_refl _) _ hr le_rfl, pathProb_self, one_mul,
+    List.take_length]
+
+/-! ### Outcomes -/
+
+/-- Inside the block of moves at `g`: `O(β)` gains the factors `σₖ(θₖ)(g)(xₖ)` of the first `r`
+movers. -/
+theorem behavOutcome_sqPos_of (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i)
+    {g : List X} {x : X} (hx : g ++ [x] ∈ F.form.H) :
+    ∀ r ≤ (sqMovers F g).length,
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqPos F θ g x r) =
+        (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+            (sqHist F θ g) *
+          (((sqMovers F g).take r).map fun k => σ k (θ k) g (F.comp k x)).prod := by
+  intro r hr
+  induction r with
+  | zero => rw [sqPos_zero, List.take_zero, List.map_nil, List.prod_nil, mul_one]
+  | succ r ih =>
+    obtain ⟨k, hk⟩ : ∃ k, (sqMovers F g)[r]? = some k :=
+      ⟨_, List.getElem?_eq_getElem (by omega)⟩
+    have hm : MovesAt (sqForm G).base k (sqPos F θ g x r) :=
+      (movesAt_sq_iff G).mpr ⟨θ, g, x, r, hx, hk, rfl⟩
+    rw [sqPos_succ F θ x hk, (sqForm G).behavOutcome_append_movesAt _ _ _ _ hm,
+      behavAt_sqProfile G σ hk hm, ih (by omega), List.take_add_one, hk, Option.toList_some,
+      List.map_append, List.prod_append, mul_assoc]
+    simp
+
+/-- **Probability of a history of the associated game**: `O(β)(sqHist θ h) = ∏ᵢ pᵢ(θᵢ) ×
+P(h | (σⱼ(θⱼ))ⱼ)` for `β = sqProfile G σ`. -/
+theorem behavOutcome_sq (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i) :
+    ∀ h, h ∈ F.form.H →
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqHist F θ h) =
+        G.jointPrior θ * stepsProb F (fun j => σ j (θ j)) [] h := by
+  intro h
+  induction h using List.reverseRecOn with
+  | nil =>
+    intro _
+    have hc : (sqForm G).base.IsChanceHistory [] := (isChanceHistory_sq_iff G).mpr (Or.inl rfl)
+    have hch : ((sqForm G).base.chance [] hc (Sum.inl θ)).toReal = G.jointPrior θ := by
+      change ((sqBase G).chance [] hc _).toReal = _
+      rw [sqBase_chance_nil G hc θ, ENNReal.toReal_ofReal (G.jointPrior_pos θ).le]
+    rw [sqHist_nil, (sqForm G).behavOutcome_append_chance _ _ _ _ hc,
+      ImperfectGameForm.behavOutcome_nil, hch, stepsProb_nil]
+    ring
+  | append_singleton h x ih =>
+    intro hx
+    have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x] hx
+    have hc : (sqForm G).base.IsChanceHistory (sqHist F θ h ++ sqBlock F h x) :=
+      (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, h, x, hx, rfl⟩)
+    have hch : ((sqForm G).base.chance _ hc (Sum.inr (Sum.inr x))).toReal = 1 := by
+      change ((sqBase G).chance _ hc _).toReal = 1
+      rw [sqBase_chance_assembly G hx hc]
+      simp
+    rw [sqHist_append, (sqForm G).behavOutcome_append_chance _ _ _ _ hc, hch, mul_one,
+      ← sqPos_full, behavOutcome_sqPos_of G hfin σ θ hx _ le_rfl, ih hh, List.take_length,
+      prod_sqMovers, stepsProb_append, List.nil_append, mul_assoc]
+
+/-- **Probability of a history of the associated game**, inside a block:
+`O(β)(sqPos θ h x r) = ∏ᵢ pᵢ(θᵢ) · P(h | σ(θ)) · ∏_{s < r} σₖₛ(θₖₛ)(h)(xₖₛ)`. -/
+theorem behavOutcome_sqPos (σ : (k : N) → Θ k → List X → B k → ℝ) (θ : (i : N) → Θ i)
+    {h : List X} {x : X} (hx : h ++ [x] ∈ F.form.H) {r : ℕ}
+    (hr : r ≤ (sqMovers F h).length) :
+    (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqPos F θ h x r) =
+      G.jointPrior θ * stepsProb F (fun j => σ j (θ j)) [] h *
+        (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod := by
+  rw [behavOutcome_sqPos_of G hfin σ θ hx r hr,
+    behavOutcome_sq G hfin σ θ h (F.form.mem_of_append_mem h [x] hx)]
+
+/-! ### Conditional expected payoffs -/
+
+omit [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)] [∀ k, DecidableEq (B k)]
+  [∀ i, DecidableEq (Θ i)] in
+/-- Replacing `σᵢ` by `σ'ᵢ` replaces `i`'s strategy in `sqProfile G σ` by `sqProfile G σ' i`. -/
+theorem sqProfile_update (σ σ' : (k : N) → Θ k → List X → B k → ℝ) (i : N) :
+    update (sqProfile G σ) i (sqProfile G σ' i) = sqProfile G (update σ i (σ' i)) := by
+  funext j
+  by_cases hj : j = i
+  · subst hj
+    simp only [update_self]
+    unfold sqProfile
+    simp only [update_self]
+  · simp only [update_of_ne hj]
+    unfold sqProfile
+    simp only [update_of_ne hj]
+
+omit [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)] [∀ k, DecidableEq (B k)]
+  [∀ i, DecidableEq (Θ i)] in
+/-- The beliefs at the histories of `I(θᵢ, h, r)` do not involve `σᵢ` (only the earlier movers at
+`h` have chosen components). -/
+theorem sqBelief_update (σ : (k : N) → Θ k → List X → B k → ℝ) (μ : (k : N) → List X → Θ k → ℝ)
+    {i : N} (τ : Θ i → List X → B i → ℝ) (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j)
+    {h : List X} (x : X) {r : ℕ} (hi : (sqMovers F h)[r]? = some i) :
+    sqBelief G (update σ i τ) μ i S (sqPos F θ h x r) = sqBelief G σ μ i S (sqPos F θ h x r) := by
+  rw [sqBelief_sqPos, sqBelief_sqPos]
+  congr 2
+  refine List.map_congr_left fun k hk => ?_
+  have hki : k ≠ i := fun e => sq_not_mem_take_of_getElem_opt (nodup_sqMovers F h) hi (e ▸ hk)
+  rw [update_of_ne hki]
+
+/-- **Expected payoffs in the associated game**, with a deviation. At `I(θᵢ, h, r)`, with the
+beliefs `sqBelief G σ µ`, player `i`'s conditional expected payoff (project 11's
+`condExpPayoff`, O&R p. 223) from the profile `sqProfile G σ` in which `i` uses `σ'ᵢ` instead of
+`σᵢ` is type `θᵢ`'s expected payoff `typePayoff` from `O(σ₋ᵢ, σ'ᵢ(θᵢ), µ₋ᵢ | h)`
+(Definition 232.1). -/
+theorem condExpPayoff_sq_update (σ σ' : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} {θ : (j : N) → Θ j} {h : List X} {x : X} {r : ℕ}
+    (hi : (sqMovers F h)[r]? = some i) (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (sqProfile G (update σ i (σ' i))) (sqBelief G σ μ) ((sqForm G).infoOf hm) i =
+      typePayoff G hfin σ μ i (σ' i (θ i)) (θ i) h := by
+  have hNA := (sq_hasPerfectRecall G).noAbsentMindedness
+  set σ'' := update σ i (σ' i) with hσ''
+  obtain ⟨xh, hxh⟩ : ∃ y, h ++ [y] ∈ F.form.H := by
+    obtain ⟨θa, h', x', r', hx', -, e⟩ := (movesAt_sq_iff G).mp hm
+    have e2 := congrArg sqX e
+    rw [sqX_sqPos, sqX_sqPos] at e2
+    exact ⟨x', e2 ▸ hx'⟩
+  have hS : ∀ l, l ∈ ((sqForm G).infoOf hm).1 ↔
+      ∃ θ' x', h ++ [x'] ∈ F.form.H ∧ θ' i = θ i ∧ l = sqPos F θ' h x' r := by
+    intro l
+    change l ∈ (sqForm G).info (sqPos F θ h x r) ↔ _
+    rw [info_sqPos G hi]
+    rfl
+  have hr : r ≤ (sqMovers F h).length := (sq_lt_of_getElem_opt_eq_some hi).le
+  unfold condExpPayoff typePayoff
+  rw [sq_termSet G hfin, Finset.sum_image fun p _ q _ e => by
+    obtain ⟨e1, e2⟩ := (sqHist_inj F).mp e
+    exact Prod.ext e1 e2, Finset.sum_product]
+  refine Finset.sum_congr rfl fun θ' _ => ?_
+  unfold expectFrom
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun z hz => ?_
+  have hzT := (mem_termSet _ hfin).mp hz
+  rw [liftPayoff_sq G i hzT]
+  by_cases hc : θ' i = θ i ∧ h <+: z
+  · obtain ⟨hθ, y, rfl⟩ := hc
+    rcases y with _ | ⟨w, rest⟩
+    · rw [List.append_nil] at hzT
+      exact absurd hxh (hzT.2 xh)
+    have ez : h ++ w :: rest = h ++ [w] ++ rest := by simp
+    have hzH : h ++ [w] ++ rest ∈ F.form.H := ez ▸ hzT.1
+    have hw : h ++ [w] ∈ F.form.H := F.form.mem_of_append_mem _ rest hzH
+    have hmem : sqPos F θ' h w r ∈ ((sqForm G).infoOf hm).1 :=
+      (hS _).mpr ⟨θ', w, hw, hθ, rfl⟩
+    have hpre : sqPos F θ' h w r <+: sqHist F θ' (h ++ w :: rest) := by
+      rw [ez]
+      exact (sqPos_prefix_sqHist_append F θ' h w r).trans (sqHist_prefix F θ' _ rest)
+    have hdev : devProfile σ θ' i (σ' i (θ i)) = fun j => σ'' j (θ' j) := by
+      funext j
+      by_cases hj : j = i
+      · subst hj
+        rw [devProfile_self, hσ'', update_self, hθ]
+      · rw [devProfile_of_ne σ θ' _ hj, hσ'', update_of_ne hj]
+    have hsplit : ((sqMovers F h).map fun k => σ'' k (θ' k) h (F.comp k w)).prod =
+        (((sqMovers F h).take r).map fun k => σ'' k (θ' k) h (F.comp k w)).prod *
+          (((sqMovers F h).drop r).map fun k => σ'' k (θ' k) h (F.comp k w)).prod := by
+      rw [← List.prod_append, ← List.map_append, List.take_append_drop]
+    rw [condOutcome_of_prefix _ _ _ _ hNA _ _ _ hmem hpre, ← sqBelief_update G σ μ (σ' i) _ θ' w hi,
+      sqBelief_sqPos, ez, pathProb_sqHist_of G hfin σ'' θ'
+        (sqPos_prefix_sqHist_append F θ' h w r) rest hzH,
+      pathProb_sqPos_sqHist G hfin σ'' θ' hw hr, ← ez, outcomeAt_append, hdev, stepsProb_cons,
+      ← prod_sqMovers F _ h w, hsplit]
+    simp only [othersWeight, hθ, ↓reduceIte]
+    ring
+  · rw [condOutcome_of_no_prefix]
+    · by_cases hθ : θ' i = θ i
+      · have hz' : ¬ h <+: z := fun hz' => hc ⟨hθ, hz'⟩
+        rw [outcomeAt_of_not_prefix _ _ hz']
+        simp
+      · simp [othersWeight, hθ]
+    · intro l hl hpre
+      obtain ⟨θ'', x'', -, hθ'', rfl⟩ := (hS l).mp hl
+      obtain ⟨rfl, hpz⟩ := sqPos_prefix_sqHist F hpre
+      exact hc ⟨hθ'', hpz⟩
+
+/-- **Expected payoffs in the associated game.** At every information set `I(θᵢ, h, r)` of the
+`r`-th mover `i` at `h`, with the beliefs `sqBelief G σ µ` (claim 12.3.c), player `i`'s
+conditional expected payoff (project 11's `condExpPayoff`, O&R p. 223) from the profile
+`sqProfile G σ` is type `θᵢ`'s expected payoff `typePayoff` from `O(σ₋ᵢ, σᵢ(θᵢ), µ₋ᵢ | h)`
+(Definition 232.1). -/
+theorem condExpPayoff_sq (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} {θ : (j : N) → Θ j} {h : List X} {x : X} {r : ℕ}
+    (hi : (sqMovers F h)[r]? = some i) (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqBelief G σ μ) ((sqForm G).infoOf hm) i =
+      typePayoff G hfin σ μ i (σ i (θ i)) (θ i) h := by
+  have e := condExpPayoff_sq_update G hfin σ σ μ hi hm
+  rwa [update_eq_self] at e
+
+/-- **Expected payoffs in the associated game**, after a deviation of `i` to the strategy
+`sqProfile G σ' i` (any type-indexed `σ'ᵢ`): the value at `I(θᵢ, h, r)` is type `θᵢ`'s payoff
+`typePayoff` of `σ'ᵢ(θᵢ)` (what sequential rationality compares). -/
+theorem condExpPayoff_sq_dev (σ σ' : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ) {i : N} {θ : (j : N) → Θ j} {h : List X} {x : X} {r : ℕ}
+    (hi : (sqMovers F h)[r]? = some i) (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (update (sqProfile G σ) i (sqProfile G σ' i)) (sqBelief G σ μ) ((sqForm G).infoOf hm) i =
+      typePayoff G hfin σ μ i (σ' i (θ i)) (θ i) h := by
+  rw [sqProfile_update]
+  exact condExpPayoff_sq_update G hfin σ σ' μ hi hm
+
+/-! ### Bayes' rule -/
+
+omit [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)] [∀ k, DecidableEq (B k)]
+  [∀ i, DecidableEq (Θ i)] [DecidableEq N] [∀ i, Fintype (Θ i)] in
+/-- The probability of `h` under `(σⱼ(θⱼ))ⱼ` is the product of the players' likelihoods
+`Lⱼ(θⱼ, h)` (the movers randomise independently). -/
+theorem stepsProb_eq_prod_typeLikelihood (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (θ : (j : N) → Θ j) (h : List X) :
+    stepsProb F (fun j => σ j (θ j)) [] h = ∏ j, typeLikelihood F σ j (θ j) h := by
+  classical
+  induction h using List.reverseRecOn with
+  | nil => simp [stepsProb_nil, typeLikelihood, likeFrom]
+  | append_singleton h x ih =>
+    rw [stepsProb_append, List.nil_append, ih]
+    simp only [typeLikelihood_append, Finset.prod_mul_distrib]
+    congr 1
+    unfold moveProb movers
+    rw [Finset.prod_filter]
+
+/-- The weight `pⱼ(t) Lⱼ(t, h)` of type `t` of player `j` after `h` (the numerator of the
+Bayes posterior). -/
+noncomputable def sqTypeWeight (σ : (k : N) → Θ k → List X → B k → ℝ) (j : N) (h : List X)
+    (t : Θ j) : ℝ :=
+  G.prior j t * typeLikelihood F σ j t h
+
+omit [Fintype X] [DecidableEq X] [∀ k, DecidableEq (B k)] [∀ i, DecidableEq (Θ i)]
+  [DecidableEq N] [Fintype N] in
+theorem sqTypeWeight_nonneg (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (hσ : ∀ k t, IsBehavStrategy F k (σ k t)) (j : N) {h : List X} (hh : h ∈ F.form.H)
+    (t : Θ j) : 0 ≤ sqTypeWeight G σ j h t :=
+  mul_nonneg (G.prior_pos j t).le (typeLikelihood_nonneg _ σ j (hσ j) t h hh)
+
+/-- `O(β)(sqPos θ' h x' r) = wᵢ(θ'ᵢ) · sqBelief(w)`: the probability of a history of
+`I(θᵢ, h, r)` is `i`'s type weight times the belief formula with the type weights in place of
+`µ`. -/
+theorem behavOutcome_sqPos_eq_weight (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N}
+    (S : (sqForm G).InfoSet i) (θ' : (j : N) → Θ j) {h : List X} {x' : X}
+    (hx' : h ++ [x'] ∈ F.form.H) {r : ℕ} (hr : r ≤ (sqMovers F h).length) :
+    (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqPos F θ' h x' r) =
+      sqTypeWeight G σ i h (θ' i) *
+        sqBelief G σ (fun k g t => sqTypeWeight G σ k g t) i S (sqPos F θ' h x' r) := by
+  rw [behavOutcome_sqPos G hfin σ θ' hx' hr, sqBelief_sqPos, stepsProb_eq_prod_typeLikelihood,
+    BEGOA.jointPrior, ← Finset.prod_mul_distrib,
+    ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+  simp only [sqTypeWeight]
+  ring
+
+/-- **Bayes' rule in the associated game.** If the `σⱼ` are behavioral strategies and the beliefs
+are the Bayes posteriors `pⱼ(t) Lⱼ(t, h) / ∑ pⱼ Lⱼ` at every history reached with positive
+probability, then at every information set `I(θᵢ, h, r)` reached with positive probability the
+beliefs `sqBelief G σ µ` (`∏_{j ≠ i} µⱼ(h)(θ'ⱼ)` times the earlier movers' probabilities of
+their components) are the Bayes beliefs `O(β)(l) / ∑_{l' ∈ I(θᵢ, h, r)} O(β)(l')`. -/
+theorem sqBelief_eq_bayes (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (hσ : ∀ k t, IsBehavStrategy F k (σ k t)) (μ : (k : N) → List X → Θ k → ℝ)
+    (hB : ∀ h ∈ F.form.H, (∀ j, 0 < ∑ t, sqTypeWeight G σ j h t) →
+      ∀ j t, μ j h t = sqTypeWeight G σ j h t / ∑ t', sqTypeWeight G σ j h t')
+    {i : N} {θ : (j : N) → Θ j} {h : List X} {x : X} {r : ℕ}
+    (hi : (sqMovers F h)[r]? = some i) (hm : MovesAt (sqForm G).base i (sqPos F θ h x r))
+    (hpos : 0 < ∑ l ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l)
+    {θ' : (j : N) → Θ j} {x' : X} (hx' : h ++ [x'] ∈ F.form.H) (hθ' : θ' i = θ i) :
+    sqBelief G σ μ i ((sqForm G).infoOf hm) (sqPos F θ' h x' r) =
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqPos F θ' h x' r) /
+        ∑ l ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+          (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+            (sqProfile G σ) l := by
+  classical
+  have hr : r ≤ (sqMovers F h).length := (sq_lt_of_getElem_opt_eq_some hi).le
+  have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x'] hx'
+  set w := fun j t => sqTypeWeight G σ j h t with hw
+  set W : (k : N) → List X → Θ k → ℝ := fun k g t => sqTypeWeight G σ k g t with hW
+  have hsum : ∑ l ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l =
+      w i (θ i) * ∏ j ∈ Finset.univ.erase i, ∑ t, w j t := by
+    rw [infoFinset_sq G hfin hi hm]
+    have e : ∀ l ∈ sqLayer G hfin (fun θ'' => θ'' i = θ i) h r,
+        (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l =
+          w i (θ i) * sqBelief G σ W i ((sqForm G).infoOf hm) l := by
+      intro l hl
+      obtain ⟨θ'', x'', hx'', hθ'', rfl⟩ := (mem_sqLayer G hfin hr).mp hl
+      rw [behavOutcome_sqPos_eq_weight G hfin σ ((sqForm G).infoOf hm) θ'' hx'' hr, hθ'']
+    obtain ⟨xh, hxh⟩ : ∃ y, h ++ [y] ∈ F.form.H := ⟨x', hx'⟩
+    rw [Finset.sum_congr rfl e, ← Finset.mul_sum, sum_sqLayer G hfin σ hσ W _ _ hxh r hr,
+      Finset.sum_filter, sum_ite_prod_erase (fun j => W j h) i (θ i)]
+  rw [hsum] at hpos ⊢
+  have hw0 : ∀ j t, 0 ≤ w j t := fun j t => sqTypeWeight_nonneg G σ hσ j hh t
+  have hWnn : ∀ j, 0 ≤ ∑ t, w j t := fun j => Finset.sum_nonneg fun t _ => hw0 j t
+  have hwi : 0 < w i (θ i) := by
+    rcases (hw0 i (θ i)).lt_or_eq with hlt | heq
+    · exact hlt
+    · rw [← heq, zero_mul] at hpos
+      exact absurd hpos (lt_irrefl 0)
+  have hprod : 0 < ∏ j ∈ Finset.univ.erase i, ∑ t, w j t := by
+    rcases (Finset.prod_nonneg fun j _ => hWnn j :
+        0 ≤ ∏ j ∈ Finset.univ.erase i, ∑ t, w j t).lt_or_eq with hlt | heq
+    · exact hlt
+    · rw [← heq, mul_zero] at hpos
+      exact absurd hpos (lt_irrefl 0)
+  have hWpos : ∀ j, 0 < ∑ t, w j t := by
+    intro j
+    by_cases hj : j = i
+    · subst hj
+      exact lt_of_lt_of_le hwi (Finset.single_le_sum (f := w j) (fun t _ => hw0 j t)
+        (Finset.mem_univ _))
+    · rcases (hWnn j).lt_or_eq with hlt | heq
+      · exact hlt
+      · exfalso
+        have : ∏ j ∈ Finset.univ.erase i, ∑ t, w j t = 0 :=
+          Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hj, Finset.mem_univ j⟩) heq.symm
+        rw [this] at hprod
+        exact lt_irrefl 0 hprod
+  have hμ : ∀ j ∈ Finset.univ.erase i, μ j h (θ' j) = w j (θ' j) / ∑ t, w j t :=
+    fun j _ => hB h hh hWpos j (θ' j)
+  rw [behavOutcome_sqPos_eq_weight G hfin σ ((sqForm G).infoOf hm) θ' hx' hr, hθ',
+    sqBelief_sqPos, sqBelief_sqPos, Finset.prod_congr rfl hμ, Finset.prod_div_distrib,
+    mul_div_mul_left _ _ hwi.ne', div_mul_eq_mul_div]
+
+/-- **Bayes' rule in the associated game**, for every history `l` of the information set. -/
+theorem sqBelief_eq_bayes_of_mem (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (hσ : ∀ k t, IsBehavStrategy F k (σ k t)) (μ : (k : N) → List X → Θ k → ℝ)
+    (hB : ∀ h ∈ F.form.H, (∀ j, 0 < ∑ t, sqTypeWeight G σ j h t) →
+      ∀ j t, μ j h t = sqTypeWeight G σ j h t / ∑ t', sqTypeWeight G σ j h t')
+    {i : N} {l₀ : List (SqAct Θ X B)} (hm : MovesAt (sqForm G).base i l₀)
+    (hpos : 0 < ∑ l ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l)
+    {l : List (SqAct Θ X B)} (hl : l ∈ ((sqForm G).infoOf hm).1) :
+    sqBelief G σ μ i ((sqForm G).infoOf hm) l =
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l /
+        ∑ l' ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+          (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+            (sqProfile G σ) l' := by
+  obtain ⟨θ, h, x, r, -, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+  have hl' : l ∈ (sqForm G).info (sqPos F θ h x r) := hl
+  rw [info_sqPos G hi] at hl'
+  obtain ⟨θ', x', hx', hθ', rfl⟩ := hl'
+  exact sqBelief_eq_bayes G hfin σ hσ μ hB hi hm hpos hx' hθ'
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Sequential equilibria of the associated game are perfect Bayesian equilibria (general form)
+
+Osborne and Rubinstein, *A Course in Game Theory*, Chapter 12, §12.3, p. 234: Proposition 234.1,
+Exercise 234.2 (prove the proposition) and the claim preceding it (claim 12.3.i), for a finite
+Bayesian extensive game with observable actions whose game form `Γ = F` may have several movers
+after a history (O&R's general `SimultaneousGameForm`), with the sequentialised associated game
+`sqForm G` of `ORPerfectBayesian.AssociatedGeneral`.
+
+## The proof
+
+Let `(β, µ)` be a sequential equilibrium of `sqForm G` and `βⁿ → β` completely mixed profiles
+whose Bayes beliefs converge to `µ`. Every `βⁿ` is `sqProfile G σⁿ` for type-indexed strategies
+`σⁿ` (`exists_sqProfile`), which give every available component positive probability, so every
+history of `Γ` has positive likelihood for every type (`sqTypeLikelihood_pos`) and every
+information set is reached (`infoReach_pos_sq`). Let `νⁿⱼ(h)` be the Bayes posterior of the type
+of `j` after `h` (`sqTypePosterior`). By Bayes' rule in the associated game
+(`sqBelief_eq_bayes_of_mem`) the Bayes belief of `βⁿ` at the history `sqPos θ h x r` of
+`I(θᵢ, h, r)` is `∏_{j ≠ i} νⁿⱼ(h)(θⱼ)` times the earlier movers' probabilities
+`σⁿₖ(θₖ)(h)(xₖ)`. A subsequence of the posteriors converges to some `µ'` (compactness); the
+trembles converge to `σ` at every component that matters; hence
+* the SE beliefs are `sqBelief G σ µ'`: `µ(I(θᵢ, h, r))(sqPos θ h x r) =
+  ∏_{j ≠ i} µ'ⱼ(h)(θⱼ) · ∏_{s < r} σₖₛ(θₖₛ)(h)(xₖₛ)`, and summed over the members with the type
+  profile `θ` they give the book's `∏_{j ≠ i} µ'ⱼ(h)(θⱼ)`;
+* correct initial beliefs, action-determined beliefs (a posterior about `i` depends only on
+  `i`'s own component) and Bayesian updating hold for every `νⁿ` and pass to the limit;
+* sequential rationality of `(σ, µ')` is that of `(β, µ)` (`condExpPayoff_sq_dev`).
+
+## Departures
+
+* The associated game with several movers after `h` is the sequentialised game of
+  `ORPerfectBayesian.AssociatedGeneral` (the book does not define an extensive game with
+  imperfect information and simultaneous moves; docs/corrections.md, item 6). Its beliefs at the
+  information set of the `r`-th mover at `h` carry, besides the product of the type beliefs, the
+  probabilities of the components already chosen by the earlier movers at `h`; the book's product
+  formula is the marginal of these beliefs on the type profiles.
+* As in `ORPerfectBayesian.SEtoPBE`, the printed product formula "for all `θ ∈ Θ` and `h ∈ H`" is
+  read for the histories of the information sets; the `µ'ⱼ(h)` are probability measures at every
+  `h ∈ H`, as printed.
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function Filter
+  Topology
+
+variable {N X : Type*} {B : N → Type*} {Θ : N → Type*}
+
+/-- If every available component of player `j` has positive probability under `σⱼ(t)`, then
+every history of `Γ` has positive likelihood `Lⱼ(t, h)` for type `t` of `j`. -/
+theorem sqTypeLikelihood_pos {F : SimultaneousGameForm N X B}
+    (σ : (k : N) → Θ k → List X → B k → ℝ) (j : N) (t : Θ j)
+    (hσ : ∀ h x, h ++ [x] ∈ F.form.H → j ∈ F.players h → 0 < σ j t h (F.comp j x)) :
+    ∀ h, h ∈ F.form.H → 0 < typeLikelihood F σ j t h := by
+  intro h
+  induction h using List.reverseRecOn with
+  | nil => intro _; simp [typeLikelihood, likeFrom]
+  | append_singleton h x ih =>
+    intro hx
+    have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x] hx
+    rw [typeLikelihood_append]
+    refine mul_pos (ih hh) ?_
+    split_ifs with hj
+    · exact hσ h x hx hj
+    · exact zero_lt_one
+
+variable [∀ i, Fintype (Θ i)] {F : SimultaneousGameForm N X B} (G : BEGOA F Θ)
+
+/-- One more move of a mover `i ∈ P(h)` multiplies the weight `pᵢ(t) Lᵢ(t, h)` by the
+probability `σᵢ(t)(h)(xᵢ)` of `i`'s component. -/
+theorem sqTypeWeight_append_of_mem (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N}
+    {h : List X} (x : X) (hi : i ∈ F.players h) (t : Θ i) :
+    sqTypeWeight G σ i (h ++ [x]) t = sqTypeWeight G σ i h t * σ i t h (F.comp i x) := by
+  unfold sqTypeWeight
+  rw [typeLikelihood_append]
+  simp only [hi, ↓reduceIte]
+  ring
+
+/-- A move in which `i` does not take part does not change the weight `pᵢ(t) Lᵢ(t, h)`. -/
+theorem sqTypeWeight_append_of_not (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N}
+    {h : List X} (x : X) (hi : i ∉ F.players h) (t : Θ i) :
+    sqTypeWeight G σ i (h ++ [x]) t = sqTypeWeight G σ i h t := by
+  unfold sqTypeWeight
+  rw [typeLikelihood_append]
+  simp only [hi, ↓reduceIte, mul_one]
+
+open Classical in
+/-- The Bayes posterior `νⱼ(h)(t) = pⱼ(t) Lⱼ(t, h) / ∑ₜ' pⱼ(t') Lⱼ(t', h)` of the type of `j`
+after the history `h` of `Γ` under the type-indexed profile `σ` (zero off `H`). -/
+noncomputable def sqTypePosterior (σ : (k : N) → Θ k → List X → B k → ℝ) :
+    (j : N) → List X → Θ j → ℝ :=
+  fun j h t => if h ∈ F.form.H then sqTypeWeight G σ j h t / ∑ t', sqTypeWeight G σ j h t'
+    else 0
+
+theorem sqTypePosterior_of_mem (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N} {h : List X}
+    (hh : h ∈ F.form.H) (t : Θ j) :
+    sqTypePosterior G σ j h t = sqTypeWeight G σ j h t / ∑ t', sqTypeWeight G σ j h t' := by
+  simp [sqTypePosterior, hh]
+
+theorem sqTypePosterior_of_not_mem (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N}
+    {h : List X} (hh : h ∉ F.form.H) (t : Θ j) : sqTypePosterior G σ j h t = 0 := by
+  simp [sqTypePosterior, hh]
+
+/-- The posteriors sum to one where the weights are not all zero. -/
+theorem sum_sqTypePosterior (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N} {h : List X}
+    (hh : h ∈ F.form.H) (hpos : 0 < ∑ t, sqTypeWeight G σ j h t) :
+    ∑ t, sqTypePosterior G σ j h t = 1 := by
+  simp only [sqTypePosterior_of_mem G σ hh]
+  rw [← Finset.sum_div, div_self hpos.ne']
+
+/-- The posterior at `∅` is the prior. -/
+theorem sqTypePosterior_nil (σ : (k : N) → Θ k → List X → B k → ℝ) (i : N) :
+    sqTypePosterior G σ i [] = G.prior i := by
+  funext t
+  rw [sqTypePosterior_of_mem G σ F.form.nil_mem]
+  simp [sqTypeWeight, typeLikelihood, likeFrom, G.prior_sum]
+
+/-- A move in which `i` does not take part does not change the posterior about `i`. -/
+theorem sqTypePosterior_append_of_not (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N}
+    {h : List X} {x : X} (hx : h ++ [x] ∈ F.form.H) (hi : i ∉ F.players h) :
+    sqTypePosterior G σ i (h ++ [x]) = sqTypePosterior G σ i h := by
+  funext t
+  have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x] hx
+  simp only [sqTypePosterior_of_mem G σ hx, sqTypePosterior_of_mem G σ hh,
+    sqTypeWeight_append_of_not G σ x hi]
+
+/-- After `h` the posterior about a mover `i ∈ P(h)` depends only on `i`'s own component. -/
+theorem sqTypePosterior_append_congr (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N}
+    {h : List X} {x x' : X} (hx : h ++ [x] ∈ F.form.H) (hx' : h ++ [x'] ∈ F.form.H)
+    (hi : i ∈ F.players h) (e : F.comp i x = F.comp i x') :
+    sqTypePosterior G σ i (h ++ [x]) = sqTypePosterior G σ i (h ++ [x']) := by
+  funext t
+  simp only [sqTypePosterior_of_mem G σ hx, sqTypePosterior_of_mem G σ hx',
+    sqTypeWeight_append_of_mem G σ _ hi, e]
+
+/-- Bayes' rule for the posteriors: after an action `x` at `h`, for a mover `i ∈ P(h)`,
+`νᵢ(h, x)(t') = σᵢ(t')(h)(xᵢ) νᵢ(h)(t') / ∑ₜ σᵢ(t)(h)(xᵢ) νᵢ(h)(t)`. -/
+theorem sqTypePosterior_append (σ : (k : N) → Θ k → List X → B k → ℝ) {i : N} {h : List X}
+    {x : X} (hx : h ++ [x] ∈ F.form.H) (hi : i ∈ F.players h)
+    (hpos : 0 < ∑ t, sqTypeWeight G σ i h t) (t' : Θ i) :
+    sqTypePosterior G σ i (h ++ [x]) t' =
+      σ i t' h (F.comp i x) * sqTypePosterior G σ i h t' /
+        ∑ t, σ i t h (F.comp i x) * sqTypePosterior G σ i h t := by
+  have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x] hx
+  simp only [sqTypePosterior_of_mem G σ hx, sqTypePosterior_of_mem G σ hh,
+    sqTypeWeight_append_of_mem G σ x hi]
+  set S := ∑ t, sqTypeWeight G σ i h t
+  have e : ∑ t, σ i t h (F.comp i x) * (sqTypeWeight G σ i h t / S) =
+      (∑ t, sqTypeWeight G σ i h t * σ i t h (F.comp i x)) / S := by
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    ring
+  rw [e, show σ i t' h (F.comp i x) * (sqTypeWeight G σ i h t' / S) =
+      sqTypeWeight G σ i h t' * σ i t' h (F.comp i x) / S by ring,
+    div_div_div_cancel_right₀ hpos.ne']
+
+/-- The weights `pⱼ(t) Lⱼ(t, h)` have a positive sum when every likelihood is positive. -/
+theorem sum_sqTypeWeight_pos (σ : (k : N) → Θ k → List X → B k → ℝ) {j : N} {h : List X}
+    (hL : ∀ t, 0 < typeLikelihood F σ j t h) : 0 < ∑ t, sqTypeWeight G σ j h t := by
+  obtain ⟨t0⟩ : Nonempty (Θ j) := Fintype.card_pos_iff.mp (G.card_types_pos j)
+  exact Finset.sum_pos (fun t _ => mul_pos (G.prior_pos j t) (hL t)) ⟨t0, Finset.mem_univ t0⟩
+
+/-- The posteriors lie in `[0, 1]`. -/
+theorem sqTypePosterior_mem_Icc [∀ k, Fintype (B k)] (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (hσ : ∀ k t, IsBehavStrategy F k (σ k t)) (j : N) (h : List X) (t : Θ j) :
+    sqTypePosterior G σ j h t ∈ Set.Icc (0 : ℝ) 1 := by
+  by_cases hh : h ∈ F.form.H
+  · rw [sqTypePosterior_of_mem G σ hh]
+    have h0 : ∀ t, 0 ≤ sqTypeWeight G σ j h t := sqTypeWeight_nonneg G σ hσ j hh
+    exact ⟨div_nonneg (h0 t) (Finset.sum_nonneg fun t _ => h0 t),
+      div_le_one_of_le₀ (Finset.single_le_sum (f := fun t => sqTypeWeight G σ j h t)
+        (fun t _ => h0 t) (Finset.mem_univ t)) (Finset.sum_nonneg fun t _ => h0 t)⟩
+  · rw [sqTypePosterior_of_not_mem G σ hh]
+    exact ⟨le_rfl, zero_le_one⟩
+
+variable [Fintype N] [DecidableEq N] [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)]
+  [∀ k, DecidableEq (B k)] [∀ i, DecidableEq (Θ i)] (hfin : F.form.H.Finite)
+
+/-- Every information set `I(θᵢ, h, r)` is reached with positive probability when every
+available component has positive probability. -/
+theorem infoReach_pos_sq (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (hσ : ∀ k t h x, h ++ [x] ∈ F.form.H → k ∈ F.players h → 0 < σ k t h (F.comp k x))
+    {i : N} {θ : (j : N) → Θ j} {h : List X} {x : X} {r : ℕ} (hx : h ++ [x] ∈ F.form.H)
+    (hi : (sqMovers F h)[r]? = some i) (hm : MovesAt (sqForm G).base i (sqPos F θ h x r)) :
+    0 < ∑ l ∈ infoFinset (sqForm G) (sq_finite G hfin) ((sqForm G).infoOf hm).1,
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ) l := by
+  have hr : r ≤ (sqMovers F h).length := (sq_lt_of_getElem_opt_eq_some hi).le
+  have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [x] hx
+  rw [infoFinset_sq G hfin hi hm]
+  refine Finset.sum_pos (fun l hl => ?_) ⟨sqPos F θ h x r,
+    (mem_sqLayer G hfin hr).mpr ⟨θ, x, hx, rfl, rfl⟩⟩
+  obtain ⟨θ', x', hx', -, rfl⟩ := (mem_sqLayer G hfin hr).mp hl
+  rw [behavOutcome_sqPos G hfin σ θ' hx' hr, stepsProb_eq_prod_typeLikelihood]
+  refine mul_pos (mul_pos (G.jointPrior_pos θ') (Finset.prod_pos fun j _ =>
+    sqTypeLikelihood_pos σ j (θ' j) (fun g y hy hj => hσ j _ g y hy hj) h hh))
+    (List.prod_pos fun a ha => ?_)
+  obtain ⟨k, hk, rfl⟩ := List.mem_map.mp ha
+  exact hσ k (θ' k) h x' hx' ((mem_sqMovers F).mp (List.mem_of_mem_take hk))
+
+/-- Project 11's conditional expected payoff at `S` depends on the beliefs only through their
+values on `S`. -/
+theorem condExpPayoff_congr_sq (β : (j : N) → (sqForm G).InfoSet j → SqAct Θ X B → ℝ)
+    {μ μ' : (j : N) → (sqForm G).InfoSet j → List (SqAct Θ X B) → ℝ} {i : N}
+    (S : (sqForm G).InfoSet i) (hμ : ∀ l ∈ S.1, μ i S l = μ' i S l) (j : N) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ S j =
+      condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ' S j := by
+  unfold condExpPayoff condOutcome
+  refine Finset.sum_congr rfl fun z _ => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun l hl => ?_
+  rw [hμ l ((mem_infoFinset S).mp hl)]
+
+open Classical in
+/-- **Proposition 234.1** (O&R, p. 234), for a general game form `Γ` (several movers after a
+history). Let `(β, µ)` be a sequential equilibrium of the (sequentialised) extensive game
+associated with the finite Bayesian extensive game with observable actions `G`, and let
+`σᵢ(θᵢ)(h) = βᵢ(I(θᵢ, h, r))` (`sqProfile G σ i = β i`). Then there are probability measures
+`µ'ⱼ(h)` on `Θⱼ` (`h ∈ H`) such that
+* at every history of every information set the beliefs `µ` are `sqBelief G σ µ'`: at the history
+  `sqPos θ h x r` of the information set of the `r`-th mover `i` at `h`,
+  `µ = ∏_{j ≠ i} µ'ⱼ(h)(θⱼ) · ∏_{s < r} σₖₛ(θₖₛ)(h)(xₖₛ)` (the types of the others and the
+  components already chosen by the earlier movers at `h`);
+* the book's formula: the total belief of the histories of `I(θᵢ, h, r)` with type profile `θ`
+  is `∏_{j ≠ i} µ'ⱼ(h)(θⱼ)`;
+* `((σᵢ), (µ'ᵢ))` is a perfect Bayesian equilibrium of `G`. -/
+theorem proposition_234_1_general
+    {β : (j : N) → (sqForm G).InfoSet j → SqAct Θ X B → ℝ}
+    {μ : (j : N) → (sqForm G).InfoSet j → List (SqAct Θ X B) → ℝ}
+    (hSE : IsSeqEquilibrium (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ) :
+    ∃ σ : (j : N) → Θ j → List X → B j → ℝ, (∀ i, sqProfile G σ i = β i) ∧
+      ∃ μ' : (j : N) → List X → Θ j → ℝ,
+        (∀ j h, h ∈ F.form.H → (∀ t, 0 ≤ μ' j h t) ∧ ∑ t, μ' j h t = 1) ∧
+        (∀ i (S : (sqForm G).InfoSet i), ∀ l ∈ S.1, μ i S l = sqBelief G σ μ' i S l) ∧
+        (∀ i (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j) (h : List X) (x : X) (r : ℕ),
+          sqPos F θ h x r ∈ S.1 →
+          μ i S (sqPos F θ h x r) = (∏ j ∈ Finset.univ.erase i, μ' j h (θ j)) *
+            (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod) ∧
+        (∀ i (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j) (h : List X) (x : X) (r : ℕ),
+          h ++ [x] ∈ F.form.H →
+          (sqMovers F h)[r]? = some i → sqPos F θ h x r ∈ S.1 →
+          ∀ θ' : (j : N) → Θ j, θ' i = θ i →
+            ∑ l ∈ (infoFinset (sqForm G) (sq_finite G hfin) S.1).filter
+              (fun l => sqHead l = some θ'), μ i S l =
+              ∏ j ∈ Finset.univ.erase i, μ' j h (θ' j)) ∧
+        IsPBE G hfin σ μ' := by
+  obtain ⟨⟨hβ, -⟩, hSR, βs, hcm, hlim, hbel⟩ := hSE
+  -- the type-indexed strategies of `β` and of the trembles `βⁿ`
+  have hex : ∀ j, ∃ τ : (k : N) → Θ k → List X → B k → ℝ, sqProfile G τ j = β j :=
+    fun j => exists_sqProfile G (β j) (hβ j)
+  choose τ hτ using hex
+  obtain ⟨σ, hσβ⟩ : ∃ σ : (j : N) → Θ j → List X → B j → ℝ, ∀ j, sqProfile G σ j = β j :=
+    ⟨fun j => τ j j, hτ⟩
+  have hexs : ∀ n j, ∃ τ : (k : N) → Θ k → List X → B k → ℝ, sqProfile G τ j = βs n j :=
+    fun n j => exists_sqProfile G (βs n j) ((hcm n).1 j)
+  choose τs hτs using hexs
+  obtain ⟨σs, hσs⟩ : ∃ σs : ℕ → (j : N) → Θ j → List X → B j → ℝ,
+      ∀ n j, sqProfile G (σs n) j = βs n j := ⟨fun n j => τs n j j, hτs⟩
+  have hprof : β = sqProfile G σ := funext fun j => (hσβ j).symm
+  have hprofs : ∀ n, βs n = sqProfile G (σs n) := fun n => funext fun j => (hσs n j).symm
+  have hσb : ∀ j t, IsBehavStrategy F j (σ j t) := fun j =>
+    (isBehavioral_sqProfile G σ j).mp (by rw [hσβ j]; exact hβ j)
+  have hσsb : ∀ n j t, IsBehavStrategy F j (σs n j t) := fun n j =>
+    (isBehavioral_sqProfile G (σs n) j).mp (by rw [hσs n j]; exact (hcm n).1 j)
+  obtain ⟨θ0⟩ := sq_nonempty_profiles G
+  have hidx : ∀ {j : N} {h : List X}, j ∈ F.players h → ∃ r : ℕ, (sqMovers F h)[r]? = some j := by
+    intro j h hj
+    obtain ⟨r, hr, e⟩ := List.getElem_of_mem ((mem_sqMovers F).mpr hj)
+    exact ⟨r, List.getElem?_eq_some_iff.mpr ⟨hr, e⟩⟩
+  have hmk : ∀ j (t : Θ j) h x r, h ++ [x] ∈ F.form.H → (sqMovers F h)[r]? = some j →
+      MovesAt (sqForm G).base j (sqPos F (update θ0 j t) h x r) :=
+    fun j t h x r hx hr => (movesAt_sq_iff G).mpr ⟨_, h, x, r, hx, hr, rfl⟩
+  have hval : ∀ (τ : (k : N) → Θ k → List X → B k → ℝ) (j : N) (t : Θ j) (h : List X) (x : X)
+      (r : ℕ) (hj : (sqMovers F h)[r]? = some j)
+      (hm : MovesAt (sqForm G).base j (sqPos F (update θ0 j t) h x r)) (b : B j),
+      sqProfile G τ j ((sqForm G).infoOf hm) (Sum.inr (Sum.inl ⟨j, b⟩)) = τ j t h b := by
+    intro τ j t h x r hj hm b
+    have e := behavAt_sqProfile G τ hj hm b
+    rw [update_self] at e
+    exact e
+  -- the trembles give every available component positive probability
+  have hσspos : ∀ n j (t : Θ j) h x, h ++ [x] ∈ F.form.H → j ∈ F.players h →
+      0 < σs n j t h (F.comp j x) := by
+    intro n j t h x hx hj
+    obtain ⟨r, hr⟩ := hidx hj
+    have hm := hmk j t h x r hx hr
+    have hc := (hcm n).2 j ((sqForm G).infoOf hm) (Sum.inr (Sum.inl ⟨j, F.comp j x⟩))
+      ((mem_actionsAt_sq G hx hr hm).mpr ⟨F.comp j x, ⟨x, hx, rfl⟩, rfl⟩)
+    rw [← hσs n j, hval _ j t h x r hr hm] at hc
+    exact hc
+  have hL : ∀ n j t h, h ∈ F.form.H → 0 < typeLikelihood F (σs n) j t h :=
+    fun n j t => sqTypeLikelihood_pos (σs n) j t fun h x hx hj => hσspos n j t h x hx hj
+  have hWpos : ∀ n j h, h ∈ F.form.H → 0 < ∑ t, sqTypeWeight G (σs n) j h t :=
+    fun n j h hh => sum_sqTypeWeight_pos G (σs n) fun t => hL n j t h hh
+  -- the trembles converge to `σ` at every component that matters
+  have hσconv : ∀ j (t : Θ j) h x (b : B j), h ++ [x] ∈ F.form.H → j ∈ F.players h →
+      Tendsto (fun n => σs n j t h b) atTop (𝓝 (σ j t h b)) := by
+    intro j t h x b hx hj
+    obtain ⟨r, hr⟩ := hidx hj
+    have hm := hmk j t h x r hx hr
+    have hc := tendsto_pi_nhds.mp (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hlim j)
+      ((sqForm G).infoOf hm)) (Sum.inr (Sum.inl ⟨j, b⟩))
+    have e : β j ((sqForm G).infoOf hm) (Sum.inr (Sum.inl ⟨j, b⟩)) = σ j t h b := by
+      rw [← hσβ j, hval _ j t h x r hr hm]
+    rw [e] at hc
+    exact hc.congr fun n => by rw [← hσs n j, hval _ j t h x r hr hm]
+  -- a convergent subsequence of the posteriors
+  have hνK : ∀ n, sqTypePosterior G (σs n) ∈ Set.univ.pi fun j : N =>
+      Set.univ.pi fun _ : List X => Set.univ.pi fun _ : Θ j => Set.Icc (0 : ℝ) 1 := fun n =>
+    Set.mem_univ_pi.mpr fun j => Set.mem_univ_pi.mpr fun h => Set.mem_univ_pi.mpr fun t =>
+      sqTypePosterior_mem_Icc G (σs n) (hσsb n) j h t
+  have hK : IsCompact (Set.univ.pi fun j : N =>
+      Set.univ.pi fun _ : List X => Set.univ.pi fun _ : Θ j => Set.Icc (0 : ℝ) 1) :=
+    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+      isCompact_Icc
+  obtain ⟨ν', hν'K, φ, hφ, hconv⟩ := hK.tendsto_subseq hνK
+  have hco : ∀ j h t, Tendsto (fun n => sqTypePosterior G (σs (φ n)) j h t) atTop
+      (𝓝 (ν' j h t)) :=
+    fun j h t => tendsto_pi_nhds.mp (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hconv j) h) t
+  have hν'01 : ∀ j h t, ν' j h t ∈ Set.Icc (0 : ℝ) 1 := fun j h t =>
+    Set.mem_univ_pi.mp (Set.mem_univ_pi.mp (Set.mem_univ_pi.mp hν'K j) h) t
+  have hν'sum : ∀ j h, h ∈ F.form.H → ∑ t, ν' j h t = 1 := by
+    intro j h hh
+    refine tendsto_nhds_unique (tendsto_finsetSum _ fun t _ => hco j h t) ?_
+    exact tendsto_const_nhds.congr fun n =>
+      (sum_sqTypePosterior G (σs (φ n)) hh (hWpos _ j h hh)).symm
+  -- the SE beliefs are the beliefs `sqBelief G σ ν'`
+  have hprod : ∀ i (S : (sqForm G).InfoSet i), ∀ l ∈ S.1, μ i S l = sqBelief G σ ν' i S l := by
+    intro i S l hl
+    obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp (movesAt_of_mem S hl)
+    have hm : MovesAt (sqForm G).base i (sqPos F θ h x r) := movesAt_of_mem S hl
+    have hS : (sqForm G).infoOf hm = S := infoOf_eq_of_mem S hl
+    subst hS
+    have hbel' := (hbel i _ _ hl).comp hφ.tendsto_atTop
+    have hlimP : Tendsto (fun n => (∏ j ∈ Finset.univ.erase i,
+        sqTypePosterior G (σs (φ n)) j h (θ j)) *
+          (((sqMovers F h).take r).map fun k => σs (φ n) k (θ k) h (F.comp k x)).prod) atTop
+        (𝓝 ((∏ j ∈ Finset.univ.erase i, ν' j h (θ j)) *
+          (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod)) :=
+      (tendsto_finsetProd _ fun j _ => hco j h (θ j)).mul (tendsto_list_prod _ fun k hk =>
+        (hσconv k (θ k) h x (F.comp k x) hx
+          ((mem_sqMovers F).mp (List.mem_of_mem_take hk))).comp hφ.tendsto_atTop)
+    rw [sqBelief_sqPos]
+    refine tendsto_nhds_unique hbel' (hlimP.congr fun n => ?_)
+    change _ = bayesBeliefs (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+      (βs (φ n)) i ((sqForm G).infoOf hm) (sqPos F θ h x r)
+    rw [hprofs (φ n), ← sqBelief_sqPos G (σs (φ n)) (sqTypePosterior G (σs (φ n)))
+      ((sqForm G).infoOf hm)]
+    exact sqBelief_eq_bayes_of_mem G hfin (σs (φ n)) (hσsb (φ n)) _
+      (fun h' hh' _ j t => sqTypePosterior_of_mem G _ hh' t) hm
+      (infoReach_pos_sq G hfin (σs (φ n)) (hσspos (φ n)) hx hi hm) hl
+  -- correct initial beliefs
+  have hinit : ∀ i, ν' i [] = G.prior i := by
+    intro i
+    funext t
+    refine tendsto_nhds_unique (hco i [] t) ?_
+    exact tendsto_const_nhds.congr fun n => by rw [sqTypePosterior_nil]
+  refine ⟨σ, hσβ, ν', fun j h hh => ⟨fun t => (hν'01 j h t).1, hν'sum j h hh⟩, hprod,
+    fun i S θ h x r hl => by rw [hprod i S _ hl, sqBelief_sqPos], ?_, ?_⟩
+  · -- the book's product formula, as the marginal of the beliefs on the type profiles
+    intro i S θ h x r hx hi hl θ' hθ'
+    have hm : MovesAt (sqForm G).base i (sqPos F θ h x r) := movesAt_of_mem S hl
+    have hS : (sqForm G).infoOf hm = S := infoOf_eq_of_mem S hl
+    subst hS
+    rw [Finset.sum_congr rfl fun l hl' =>
+      hprod i _ l ((mem_infoFinset _).mp (Finset.mem_filter.mp hl').1)]
+    convert sum_sqBelief_type G hfin σ hσb ν' hx hi hm hθ'
+  refine
+    { behav := hσb
+      beliefs := fun j h hn => ⟨fun t => (hν'01 j h t).1, hν'sum j h hn.1⟩
+      seqRational := ?_
+      correctInitial := hinit
+      actionDetermined := ?_
+      bayes := ?_ }
+  · -- sequential rationality, from that of the sequential equilibrium
+    intro h hn i hi t s hs
+    obtain ⟨x, hx⟩ := hn.2
+    obtain ⟨r, hr⟩ := hidx hi
+    have hm := hmk i t h x r hx hr
+    have hβ' : (sqForm G).IsBehavioral i (sqProfile G (update σ i fun _ => s) i) :=
+      (isBehavioral_sqProfile G _ i).mpr fun _ => by rw [update_self]; exact hs
+    have hcongr : ∀ β'' : (j : N) → (sqForm G).InfoSet j → SqAct Θ X B → ℝ,
+        condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β'' μ
+          ((sqForm G).infoOf hm) i =
+        condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β''
+          (sqBelief G σ ν') ((sqForm G).infoOf hm) i :=
+      fun β'' => condExpPayoff_congr_sq G hfin β'' _ (fun l hl => hprod i _ l hl) i
+    have key := hSR i ((sqForm G).infoOf hm) _ hβ'
+    rw [hprof, hcongr, hcongr, condExpPayoff_sq_dev G hfin σ _ ν' hr hm,
+      condExpPayoff_sq G hfin σ ν' hr hm] at key
+    simp only [update_self] at key
+    exact key
+  · -- action-determined beliefs
+    intro h a ha
+    refine ⟨fun i hi => ?_, fun i hi a' ha' e => ?_⟩
+    · funext t
+      refine tendsto_nhds_unique (hco i (h ++ [a]) t) ?_
+      exact (hco i h t).congr fun n => by rw [sqTypePosterior_append_of_not G _ ha hi]
+    · funext t
+      refine tendsto_nhds_unique (hco i (h ++ [a]) t) ?_
+      exact (hco i (h ++ [a']) t).congr fun n => by
+        rw [sqTypePosterior_append_congr G _ ha ha' hi e]
+  · -- Bayesian updating
+    intro h a ha i hi ⟨t0, ht0μ, ht0σ⟩ t'
+    have hh : h ∈ F.form.H := F.form.mem_of_append_mem h [a] ha
+    have hn : F.form.IsNonterminal h := F.form.isNonterminal_iff.mpr ⟨a, ha⟩
+    have hconvσ : ∀ t, Tendsto (fun n => σs (φ n) i t h (F.comp i a)) atTop
+        (𝓝 (σ i t h (F.comp i a))) :=
+      fun t => (hσconv i t h a (F.comp i a) ha hi).comp hφ.tendsto_atTop
+    have hden : 0 < ∑ t, σ i t h (F.comp i a) * ν' i h t :=
+      Finset.sum_pos' (fun t _ => mul_nonneg ((hσb i t h hn hi).1 _) (hν'01 i h t).1)
+        ⟨t0, Finset.mem_univ _, mul_pos ht0σ ht0μ⟩
+    refine tendsto_nhds_unique (hco i (h ++ [a]) t') ?_
+    refine (((hconvσ t').mul (hco i h t')).div (tendsto_finsetSum _ fun t _ =>
+      (hconvσ t).mul (hco i h t)) hden.ne').congr fun n => ?_
+    exact (sqTypePosterior_append G _ ha hi (hWpos _ i h hh) t').symm
+
+open Classical in
+/-- **Exercise 234.2** (O&R, p. 234), for a general game form `Γ`. "Prove the proposition":
+Proposition 234.1, with the main difficulty that the beliefs of the sequential equilibrium are
+reproduced by common independent beliefs `µ'ⱼ(h)` about the players' types (together with the
+earlier movers' strategies at `h`, inside the block of simultaneous moves at `h`). -/
+theorem exercise_234_2_general
+    {β : (j : N) → (sqForm G).InfoSet j → SqAct Θ X B → ℝ}
+    {μ : (j : N) → (sqForm G).InfoSet j → List (SqAct Θ X B) → ℝ}
+    (hSE : IsSeqEquilibrium (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ) :
+    ∃ σ : (j : N) → Θ j → List X → B j → ℝ, (∀ i, sqProfile G σ i = β i) ∧
+      ∃ μ' : (j : N) → List X → Θ j → ℝ,
+        (∀ j h, h ∈ F.form.H → (∀ t, 0 ≤ μ' j h t) ∧ ∑ t, μ' j h t = 1) ∧
+        (∀ i (S : (sqForm G).InfoSet i), ∀ l ∈ S.1, μ i S l = sqBelief G σ μ' i S l) ∧
+        (∀ i (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j) (h : List X) (x : X) (r : ℕ),
+          sqPos F θ h x r ∈ S.1 →
+          μ i S (sqPos F θ h x r) = (∏ j ∈ Finset.univ.erase i, μ' j h (θ j)) *
+            (((sqMovers F h).take r).map fun k => σ k (θ k) h (F.comp k x)).prod) ∧
+        (∀ i (S : (sqForm G).InfoSet i) (θ : (j : N) → Θ j) (h : List X) (x : X) (r : ℕ),
+          h ++ [x] ∈ F.form.H →
+          (sqMovers F h)[r]? = some i → sqPos F θ h x r ∈ S.1 →
+          ∀ θ' : (j : N) → Θ j, θ' i = θ i →
+            ∑ l ∈ (infoFinset (sqForm G) (sq_finite G hfin) S.1).filter
+              (fun l => sqHead l = some θ'), μ i S l =
+              ∏ j ∈ Finset.univ.erase i, μ' j h (θ' j)) ∧
+        IsPBE G hfin σ μ' :=
+  proposition_234_1_general G hfin hSE
+
+/-- **Claim** (O&R, §12.3, p. 234), for a general game form `Γ`. Every sequential equilibrium
+`(β, µ)` of the (sequentialised) extensive game associated with a finite Bayesian extensive game
+with observable actions is equivalent to a perfect Bayesian equilibrium `((σᵢ), (µ'ᵢ))`: the
+same behaviour (`βᵢ(I(θᵢ, h, r)) = σᵢ(θᵢ)(h)`) and the same beliefs (`µ` agrees on every
+information set with the beliefs `sqBelief G σ µ'` induced by the PBE, claim 12.3.c). -/
+theorem claim_12_3_i_general {β : (j : N) → (sqForm G).InfoSet j → SqAct Θ X B → ℝ}
+    {μ : (j : N) → (sqForm G).InfoSet j → List (SqAct Θ X B) → ℝ}
+    (hSE : IsSeqEquilibrium (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ) :
+    ∃ (σ : (j : N) → Θ j → List X → B j → ℝ) (μ' : (j : N) → List X → Θ j → ℝ),
+      IsPBE G hfin σ μ' ∧ sqProfile G σ = β ∧
+        ∀ i (S : (sqForm G).InfoSet i), ∀ l ∈ S.1, μ i S l = sqBelief G σ μ' i S l := by
+  obtain ⟨σ, hσ, μ', -, hμ, -, -, hP⟩ := proposition_234_1_general G hfin hSE
+  exact ⟨σ, μ', hP, funext hσ, hμ⟩
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Perfect Bayesian equilibrium versus MWG's weak PBE and Tirole's PBE (general form)
+
+Osborne and Rubinstein, *A Course in Game Theory*, §12.3, Definition 232.1 (pp. 232-233), for a
+finite Bayesian extensive game with observable actions whose game form `Γ = F` may have several
+movers after a history (O&R's general `SimultaneousGameForm`), compared with MWG's weak perfect
+Bayesian equilibrium (Definition 9.C.3, `IsWeakPBE`, project MWG 9) and Tirole's perfect Bayesian
+equilibrium ((11.1)-(11.2), `IsTPBE`, Tirole 11) of the sequentialised associated game `sqForm G`
+of `ORPerfectBayesian.AssociatedGeneral` (through project 10's MWG tree `toMWG`).
+
+* `isWeakPBE_of_conditions_general`: behavioral strategies `σ` and beliefs `µ` that are
+  probability measures, sequentially rational in the sense of Definition 232.1 and Bayes
+  posteriors of the types (`sqTypeWeight`) at every history reached with positive probability
+  give the weak PBE `(sqProfile G σ, sqBelief G σ µ)` of `sqForm G`. Sequential rationality: a
+  deviation of `i` in the associated game is `sqProfile G σ' i` for some type-indexed `σ'ᵢ`
+  (`exists_sqProfile`), and at `I(θᵢ, h, r)` both conditional expected payoffs are type `θᵢ`'s
+  payoffs `typePayoff` (`condExpPayoff_sq_dev`, `condExpPayoff_sq`). Bayes' rule on information
+  sets reached with positive probability: `sqBelief_eq_bayes_of_mem`.
+* `isWeakPBE_of_isPBE_general`: O&R's PBE `((σᵢ), (µᵢ))` gives the weak PBE
+  `(sqProfile G σ, sqBelief G σ µ)` (the beliefs are Bayes posteriors by claim 12.3.h,
+  `claim_12_3_h`).
+* `isTPBE_of_isPBE_general`: the same assessment is a Tirole PBE (`isTPBE_iff_isWeakPBE`).
+
+## Assumptions
+
+As in `ORPerfectBayesian.PayoffGeneral`: `N`, `X`, the component sets `B k` and the type sets are
+finite with decidable equality and `Γ` is finite (`hfin : F.form.H.Finite`).
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function
+
+variable {N X : Type*} {B : N → Type*} {Θ : N → Type*}
+  [Fintype N] [DecidableEq N] [∀ i, Fintype (Θ i)] {F : SimultaneousGameForm N X B}
+  (G : BEGOA F Θ)
+  [Fintype X] [DecidableEq X] [∀ k, Fintype (B k)] [∀ k, DecidableEq (B k)]
+  [∀ i, DecidableEq (Θ i)] (hfin : F.form.H.Finite)
+
+set_option synthInstance.maxSize 256 in
+/-- **Weak PBE from the PBE conditions** (O&R §12.3, Definition 232.1, versus MWG
+Definition 9.C.3). In a finite Bayesian extensive game with observable actions (several movers
+after a history allowed), a profile of behavioral strategies `σ` with beliefs `µ` that are
+probability measures, sequentially rational in the sense of Definition 232.1 and Bayes
+posteriors `pⱼ(t) Lⱼ(t, h) / ∑ pⱼ Lⱼ` at every history reached with positive probability, gives
+the weak perfect Bayesian equilibrium `(sqProfile G σ, sqBelief G σ µ)` of the associated game. -/
+theorem isWeakPBE_of_conditions_general (σ : (k : N) → Θ k → List X → B k → ℝ)
+    (μ : (k : N) → List X → Θ k → ℝ)
+    (hσ : ∀ k t, IsBehavStrategy F k (σ k t))
+    (hμ : ∀ j h, F.form.IsNonterminal h → (∀ t, 0 ≤ μ j h t) ∧ ∑ t, μ j h t = 1)
+    (hSR : ∀ h, F.form.IsNonterminal h → ∀ i ∈ F.players h, ∀ (t : Θ i)
+      (s : List X → B i → ℝ), IsBehavStrategy F i s →
+        typePayoff G hfin σ μ i s t h ≤ typePayoff G hfin σ μ i (σ i t) t h)
+    (hB : ∀ h ∈ F.form.H, (∀ j, 0 < ∑ t, sqTypeWeight G σ j h t) →
+      ∀ j t, μ j h t = sqTypeWeight G σ j h t / ∑ t', sqTypeWeight G σ j h t') :
+    MWG.DynamicGames.IsWeakPBE
+      ((sqForm G).toMWG (sq_finite G hfin) (sq_h0 G) (sqPayoff G))
+      (fun j => (sqForm G).toMWGBeh (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (sqProfile G σ j))
+      (toMWGBelief (sqForm G) (sqBelief G σ μ)) := by
+  set Fs := sqForm G with hFs
+  set hfA := sq_finite G hfin
+  set h0A := sq_h0 G
+  set uA := sqPayoff G
+  have hAss : IsAssessment Fs hfA (sqProfile G σ) (sqBelief G σ μ) :=
+    ⟨fun j => (isBehavioral_sqProfile G σ j).mpr (hσ j), isBeliefs_sqBelief G hfin σ hσ μ hμ⟩
+  obtain ⟨hBP, hBS⟩ := (definition_222_1 Fs hfA h0A uA _ _).mp hAss
+  refine ⟨hBP, hBS, (definition_224_1 Fs hfA h0A uA _ _).mp ?_, ?_⟩
+  · intro i S β' hβ'
+    obtain ⟨l, hm, rfl⟩ := exists_eq_infoOf S
+    obtain ⟨θ, h, x, r, hx, hi, rfl⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨σ', rfl⟩ := exists_sqProfile G β' hβ'
+    rw [condExpPayoff_sq_dev G hfin σ σ' μ hi hm, condExpPayoff_sq G hfin σ μ hi hm]
+    have hs : IsBehavStrategy F i (σ' i (θ i)) :=
+      (isBehavioral_sqProfile G σ' i).mp hβ' (θ i)
+    have hn : F.form.IsNonterminal h := F.form.isNonterminal_iff.mpr ⟨x, hx⟩
+    have hp : i ∈ F.players h := (mem_sqMovers F).mp (List.mem_of_getElem? hi)
+    exact hSR h hn i hp (θ i) _ hs
+  · intro k hk x hx
+    obtain ⟨g, hg, rfl⟩ := exists_info_eq Fs hfA h0A uA k
+    rcases Fs.nonterminal_cases hg with ⟨j, hmj⟩ | hc
+    · set S := Fs.infoOf hmj
+      have hk' : (Fs.toMWG hfA h0A uA).info g.reverse =
+          (Fs.toMWGInfoSet hfA h0A uA j S).1 :=
+        (Fs.toMWGInfoSet_infoOf hfA h0A uA hmj).symm
+      rw [hk'] at hx hk ⊢
+      have hxS : x.reverse ∈ S.1 := (mem_toMWG_infoSet Fs hfA h0A uA S).mp hx
+      have hprob : MWG.DynamicGames.probInfo (Fs.toMWG hfA h0A uA)
+          ((Fs.toMWG hfA h0A uA).assemble fun j => Fs.toMWGBeh hfA h0A uA (sqProfile G σ j))
+          (Fs.toMWGInfoSet hfA h0A uA j S).1 =
+          ∑ l ∈ infoFinset Fs hfA S.1, Fs.behavOutcome hfA h0A uA (sqProfile G σ) l := by
+        rw [MWG.DynamicGames.probInfo, sum_toMWG_infoSet]
+        rfl
+      rw [hprob] at hk ⊢
+      obtain ⟨l, rfl⟩ : ∃ l, x = l.reverse := ⟨x.reverse, (List.reverse_reverse x).symm⟩
+      rw [List.reverse_reverse] at hxS
+      rw [toMWGBelief_of_mem Fs (sqBelief G σ μ) S hxS]
+      exact sqBelief_eq_bayes_of_mem G hfin σ hσ μ hB hmj hk hxS
+    · have hx' : x = g.reverse := by
+        rw [toMWG_infoSet_of_chance Fs hfA h0A uA hc, Finset.mem_singleton] at hx
+        exact hx
+      subst hx'
+      rw [toMWGBelief_of_chance Fs _ hc]
+      rw [MWG.DynamicGames.probInfo, toMWG_infoSet_of_chance Fs hfA h0A uA hc,
+        Finset.sum_singleton] at hk ⊢
+      exact (div_self hk.ne').symm
+
+set_option synthInstance.maxSize 256 in
+/-- **O&R's perfect Bayesian equilibrium is a weak PBE** (O&R §12.3, Definition 232.1, versus
+MWG Definition 9.C.3), for a finite Bayesian extensive game with observable actions with several
+movers after a history allowed: if `((σᵢ), (µᵢ))` is a perfect Bayesian equilibrium, the profile
+`sqProfile G σ` with the beliefs `sqBelief G σ µ` (`∏_{j ≠ i} µⱼ(h)(θⱼ)` times the earlier
+movers' probabilities of their components) is a weak perfect Bayesian equilibrium of the
+associated game (on project 10's MWG tree). -/
+theorem isWeakPBE_of_isPBE_general {σ : (k : N) → Θ k → List X → B k → ℝ}
+    {μ : (k : N) → List X → Θ k → ℝ} (hP : IsPBE G hfin σ μ) :
+    MWG.DynamicGames.IsWeakPBE
+      ((sqForm G).toMWG (sq_finite G hfin) (sq_h0 G) (sqPayoff G))
+      (fun j => (sqForm G).toMWGBeh (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (sqProfile G σ j))
+      (toMWGBelief (sqForm G) (sqBelief G σ μ)) :=
+  isWeakPBE_of_conditions_general G hfin σ μ hP.behav hP.beliefs hP.seqRational
+    fun h hh hW j t => claim_12_3_h hP j h hh (hW j) t
+
+set_option synthInstance.maxSize 256 in
+/-- **O&R's perfect Bayesian equilibrium is a Tirole PBE** (O&R §12.3, Definition 232.1, versus
+Tirole (11.1)-(11.2), p. 438) of the associated game with several movers after a history
+allowed, through `isTPBE_iff_isWeakPBE`. -/
+theorem isTPBE_of_isPBE_general {σ : (k : N) → Θ k → List X → B k → ℝ}
+    {μ : (k : N) → List X → Θ k → ℝ} (hP : IsPBE G hfin σ μ) :
+    TIO.GameTheoryManual.IsTPBE
+      ((sqForm G).toMWG (sq_finite G hfin) (sq_h0 G) (sqPayoff G))
+      (fun j => (sqForm G).toMWGBeh (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (sqProfile G σ j))
+      (toMWGBelief (sqForm G) (sqBelief G σ μ)) :=
+  (TIO.GameTheoryManual.isTPBE_iff_isWeakPBE _ _ _).mpr (isWeakPBE_of_isPBE_general G hfin hP)
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# The general associated game agrees with the one-mover associated game
+
+Osborne and Rubinstein, *A Course in Game Theory*, Chapter 12, §12.3, pp. 231-234. For a
+Bayesian extensive game with observable actions whose game form has one mover per history
+(`G : BEGOA E.toSimultaneous Θ`, `|P(h)| = 1`), the sequentialised associated game `sqForm G`
+of `ORPerfectBayesian.AssociatedGeneral` and O&R's associated game `assocForm G` of
+`ORPerfectBayesian.Associated` describe the same game: the block of moves at `h` has one move,
+followed by a deterministic (Dirac) assembly step of chance.
+
+* `sqMovers_toSimultaneous` (`P(h)` is listed as `[P(h)]`), `sqHist_toSimultaneous_append`.
+* The embedding `sqOfAssoc E` of the histories (`sqOfAssoc_assocHist`, `sqOfAssoc_mem`,
+  `sqOfAssoc_injOn`), terminal histories (`isFiniteTerminal_sqOfAssoc_iff`,
+  `sq_termSet_eq_image`), movers (`movesAt_sqOfAssoc_iff`); every other nonempty history of
+  `sqForm G` is an assembly node with a Dirac chance move (`sq_mem_cases_toSimultaneous`).
+* Information sets: `image_info_sqOfAssoc`, the bijection `sqInfoOfAssoc`
+  (`sqInfoOfAssoc_bijective`, `sqInfoEquivAssoc`).
+* Payoffs, strategies, beliefs: `liftPayoff_sqOfAssoc`, `sqProfile_sqInfoOfAssoc`,
+  `sqBelief_sqOfAssoc`; outcomes and conditional expected payoffs: `behavOutcome_sqOfAssoc`,
+  `condExpPayoff_sqOfAssoc`. `sq_agrees_assoc` collects them.
+* The general results specialise: `isWeakPBE_of_isPBE_toSimultaneous`,
+  `proposition_234_1_general_toSimultaneous`.
+* Arbitrary assessments: `sqBehOfAssoc`/`assocBehOfSq` (strategies), `sqBelOfAssoc` (beliefs)
+  transport behavioral strategies, completely mixed profiles, belief systems, path
+  probabilities, outcomes, Bayes beliefs and conditional expected payoffs
+  (`condExpPayoff_sqBehOfAssoc`); `isSeqEquilibrium_assoc_iff_sq`: `(β, µ)` is a sequential
+  equilibrium of `assocForm G` iff its transport is one of `sqForm G`. Hence O&R's
+  Proposition 234.1 for one mover per history (`proposition_234_1`) is a corollary of the
+  general one (`proposition_234_1_of_general`).
+-/
+
+namespace OR.PerfectBayesian
+
+open OR.PerfectInformation OR.ImperfectInformation OR.SequentialEquilibrium Function
+
+variable {N A : Type*} {Θ : N → Type*} [Fintype N] {E : ExtensiveGameForm N A}
+
+/-! ### One mover per history -/
+
+/-- With one mover per history, the movers at `h` are the list `[P(h)]`. -/
+theorem sqMovers_toSimultaneous (h : List A) : sqMovers E.toSimultaneous h = [E.player h] := by
+  classical
+  have e : movers E.toSimultaneous h = {E.player h} := by
+    ext j
+    rw [mem_movers, Finset.mem_singleton]
+    rfl
+  rw [sqMovers, e, Finset.toList_singleton]
+
+theorem sqBlock_toSimultaneous (h : List A) (x : A) :
+    (sqBlock E.toSimultaneous h x : List (SqAct Θ A fun _ => A)) =
+      [Sum.inr (Sum.inl ⟨E.player h, x⟩)] := by
+  rw [sqBlock_eq, sqMovers_toSimultaneous]
+  rfl
+
+/-- With one mover per history, the move `x` after `h` is played as `P(h)`'s choice of `x`
+followed by the assembly step recording `x`. -/
+theorem sqHist_toSimultaneous_append (θ : (i : N) → Θ i) (h : List A) (x : A) :
+    sqHist E.toSimultaneous θ (h ++ [x]) =
+      sqHist E.toSimultaneous θ h ++ [Sum.inr (Sum.inl ⟨E.player h, x⟩), Sum.inr (Sum.inr x)] := by
+  rw [sqHist_append, sqBlock_toSimultaneous]
+  simp
+
+theorem sqPos_one_toSimultaneous (θ : (i : N) → Θ i) (h : List A) (x : A) :
+    sqPos E.toSimultaneous θ h x 1 =
+      sqHist E.toSimultaneous θ h ++ [Sum.inr (Sum.inl ⟨E.player h, x⟩)] := by
+  rw [sqPos, sqBlock_toSimultaneous]
+  rfl
+
+theorem sqMovers_toSimultaneous_getElem_opt {h : List A} {r : ℕ} {i : N}
+    (hr : (sqMovers E.toSimultaneous h)[r]? = some i) : r = 0 ∧ E.player h = i := by
+  rw [sqMovers_toSimultaneous] at hr
+  rcases r with _ | r
+  · exact ⟨rfl, Option.some_injective _ hr⟩
+  · simp at hr
+
+theorem sqMovers_toSimultaneous_zero (h : List A) :
+    (sqMovers E.toSimultaneous h)[0]? = some (E.player h) := by
+  rw [sqMovers_toSimultaneous]
+  rfl
+
+/-! ### The embedding of the histories -/
+
+variable (E) in
+/-- The embedding of the histories of O&R's associated game into the sequentialised one:
+`(θ, h) ↦ sqHist θ h` (and `∅ ↦ ∅`). -/
+noncomputable def sqOfAssoc : List (AssocAct Θ A) → List (SqAct Θ A fun _ => A)
+  | Sum.inl θ :: t => sqHist E.toSimultaneous θ (t.filterMap Sum.getRight?)
+  | _ => []
+
+theorem sqOfAssoc_nil : sqOfAssoc E ([] : List (AssocAct Θ A)) = [] := rfl
+
+theorem sqOfAssoc_assocHist (θ : (i : N) → Θ i) (h : List A) :
+    sqOfAssoc E (assocHist θ h) = sqHist E.toSimultaneous θ h := by
+  change sqHist E.toSimultaneous θ ((h.map Sum.inr).filterMap Sum.getRight?) = _
+  rw [filterMap_getRight_map]
+
+/-- `sqOfAssoc` maps histories to histories. -/
+theorem sqOfAssoc_mem {l : List (AssocAct Θ A)} (hl : l ∈ (assocExt Θ E).H) :
+    sqOfAssoc E l ∈ (sqExt Θ E.toSimultaneous).H := by
+  rcases hl with rfl | ⟨θ, h, hh, rfl⟩
+  · exact Or.inl rfl
+  · rw [sqOfAssoc_assocHist]
+    exact (sqHist_mem _).mpr hh
+
+/-- `sqOfAssoc` is injective on the histories. -/
+theorem sqOfAssoc_injOn : Set.InjOn (sqOfAssoc E) (assocExt Θ E).H := by
+  rintro l (rfl | ⟨θ, h, -, rfl⟩) l' (rfl | ⟨θ', h', -, rfl⟩) e
+  · rfl
+  · rw [sqOfAssoc_nil, sqOfAssoc_assocHist] at e
+    simp [sqHist] at e
+  · rw [sqOfAssoc_nil, sqOfAssoc_assocHist] at e
+    simp [sqHist] at e
+  · rw [sqOfAssoc_assocHist, sqOfAssoc_assocHist, sqHist_inj] at e
+    rw [e.1, e.2]
+
+/-- `sqOfAssoc` maps terminal histories to terminal histories (and only those). -/
+theorem isFiniteTerminal_sqOfAssoc_iff {θ : (i : N) → Θ i} {h : List A} :
+    (sqExt Θ E.toSimultaneous).IsFiniteTerminal (sqOfAssoc E (assocHist θ h)) ↔
+      (assocExt Θ E).IsFiniteTerminal (assocHist θ h) := by
+  rw [sqOfAssoc_assocHist, sq_isFiniteTerminal_iff, assoc_isFiniteTerminal_iff]
+  rfl
+
+variable [DecidableEq N] [∀ i, Fintype (Θ i)] (G : BEGOA E.toSimultaneous Θ)
+
+/-- Every terminal history of `sqForm G` is the image of a terminal history of `assocForm G`. -/
+theorem sq_isFiniteTerminal_sqOfAssoc {l : List (SqAct Θ A fun _ => A)}
+    (hl : (sqForm G).base.form.IsFiniteTerminal l) :
+    ∃ l', (assocForm G).base.form.IsFiniteTerminal l' ∧ l = sqOfAssoc E l' := by
+  obtain ⟨θ, z, hz, rfl⟩ := sq_isFiniteTerminal_cases G hl
+  exact ⟨assocHist θ z, assoc_isFiniteTerminal_iff.mpr hz, (sqOfAssoc_assocHist θ z).symm⟩
+
+/-- Player `i` moves after `(θ, h)` in `assocForm G` iff she moves after `sqHist θ h` in
+`sqForm G`. -/
+theorem movesAt_sqOfAssoc_iff {i : N} {θ : (j : N) → Θ j} {h : List A} :
+    MovesAt (sqForm G).base i (sqOfAssoc E (assocHist θ h)) ↔
+      MovesAt (assocForm G).base i (assocHist θ h) := by
+  rw [sqOfAssoc_assocHist]
+  constructor
+  · intro hm
+    obtain ⟨θ', h', x, r, hx, hr, e⟩ := (movesAt_sq_iff G).mp hm
+    obtain ⟨rfl, hp⟩ := sqMovers_toSimultaneous_getElem_opt hr
+    rw [sqPos_zero, sqHist_inj] at e
+    obtain ⟨rfl, rfl⟩ := e
+    exact (movesAt_assoc_iff G).mpr ⟨θ, h, rfl, E.isNonterminal_iff.mpr ⟨x, hx⟩, hp⟩
+  · intro hm
+    obtain ⟨θ', h', e, hn, hp⟩ := (movesAt_assoc_iff G).mp hm
+    obtain ⟨rfl, rfl⟩ := assocHist_inj.mp e
+    obtain ⟨x, hx⟩ := E.isNonterminal_iff.mp hn
+    refine (movesAt_sq_iff G).mpr ⟨θ, h, x, 0, hx, ?_, (sqPos_zero _ θ h x).symm⟩
+    rw [sqMovers_toSimultaneous_zero, hp]
+
+theorem movesAt_sqOfAssoc {i : N} {l : List (AssocAct Θ A)}
+    (hm : MovesAt (assocForm G).base i l) : MovesAt (sqForm G).base i (sqOfAssoc E l) := by
+  obtain ⟨θ, h, rfl, -, -⟩ := (movesAt_assoc_iff G).mp hm
+  exact (movesAt_sqOfAssoc_iff G).mpr hm
+
+/-- Every nonempty history of `sqForm G` is the image `sqOfAssoc (θ, h)` of a history of
+`assocForm G`, or an assembly node `sqHist θ h ++ [P(h)'s choice of x]` at which chance records
+`x` with probability one. -/
+theorem sq_mem_cases_toSimultaneous {l : List (SqAct Θ A fun _ => A)}
+    (hl : l ∈ (sqForm G).base.form.H) :
+    l = [] ∨ (∃ θ h, h ∈ E.H ∧ l = sqOfAssoc E (assocHist θ h)) ∨
+      ∃ θ h x, h ++ [x] ∈ E.H ∧
+        l = sqHist E.toSimultaneous θ h ++ [Sum.inr (Sum.inl ⟨E.player h, x⟩)] ∧
+        ∃ hc : (sqForm G).base.IsChanceHistory l,
+          (sqForm G).base.chance l hc = PMF.pure (Sum.inr (Sum.inr x)) := by
+  rcases hl with rfl | ⟨θ, h, hh, rfl⟩ | ⟨θ, h, x, r, hx, hr, rfl⟩
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl ⟨θ, h, hh, (sqOfAssoc_assocHist θ h).symm⟩)
+  · rw [sqMovers_toSimultaneous, List.length_singleton] at hr
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hr with rfl | rfl
+    · refine Or.inr (Or.inl ⟨θ, h, E.mem_of_append_mem h [x] hx, ?_⟩)
+      rw [sqPos_zero, sqOfAssoc_assocHist]
+    · refine Or.inr (Or.inr ⟨θ, h, x, hx, sqPos_one_toSimultaneous θ h x, ?_⟩)
+      have e : sqPos E.toSimultaneous θ h x 1 =
+          sqHist E.toSimultaneous θ h ++ sqBlock E.toSimultaneous h x := by
+        rw [sqPos_one_toSimultaneous, sqBlock_toSimultaneous]
+      rw [e]
+      have hc : (sqBase G).IsChanceHistory
+          (sqHist E.toSimultaneous θ h ++ sqBlock E.toSimultaneous h x) :=
+        (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, h, x, hx, rfl⟩)
+      exact ⟨hc, sqBase_chance_assembly G hx hc⟩
+
+/-- Chance's draw of types at `∅` is the same in both games. -/
+theorem sq_chance_nil_eq_assoc (hc : (sqForm G).base.IsChanceHistory [])
+    (hc' : (assocForm G).base.IsChanceHistory []) (θ : (i : N) → Θ i) :
+    (sqForm G).base.chance [] hc (Sum.inl θ) = (assocForm G).base.chance [] hc' (Sum.inl θ) := by
+  exact (sqBase_chance_nil G hc θ).trans (assocBase_chance G hc' θ).symm
+
+/-! ### Information sets -/
+
+/-- The image of the information set `I(θᵢ, h)` of `assocForm G` is the information set
+`I(θᵢ, h, 0)` of `sqForm G`. -/
+theorem image_info_sqOfAssoc {i : N} {l : List (AssocAct Θ A)}
+    (hm : MovesAt (assocForm G).base i l) :
+    sqOfAssoc E '' (assocForm G).info l = (sqForm G).info (sqOfAssoc E l) := by
+  obtain ⟨θ, h, rfl, hn, hp⟩ := (movesAt_assoc_iff G).mp hm
+  obtain ⟨x, hx⟩ := E.isNonterminal_iff.mp hn
+  rw [info_assocHist, Set.image_image, sqOfAssoc_assocHist θ h,
+    ← sqPos_zero E.toSimultaneous θ h x, info_sqPos G (sqMovers_toSimultaneous_zero h)]
+  ext l'
+  simp only [Set.mem_image, sqOfAssoc_assocHist, sqPos_zero]
+  constructor
+  · rintro ⟨θ', hθ', rfl⟩
+    exact ⟨θ', x, hx, hθ', rfl⟩
+  · rintro ⟨θ', x', -, hθ', rfl⟩
+    exact ⟨θ', hθ', rfl⟩
+
+/-- The information set of `sqForm G` corresponding to an information set of `assocForm G`: its
+image under `sqOfAssoc`. -/
+noncomputable def sqInfoOfAssoc {i : N} (S : (assocForm G).InfoSet i) : (sqForm G).InfoSet i :=
+  ⟨sqOfAssoc E '' S.1, by
+    obtain ⟨l, hm, e⟩ := S.2
+    refine ⟨sqOfAssoc E l, movesAt_sqOfAssoc G hm, ?_⟩
+    rw [← e, image_info_sqOfAssoc G hm]⟩
+
+theorem sqInfoOfAssoc_val {i : N} (S : (assocForm G).InfoSet i) :
+    (sqInfoOfAssoc G S).1 = sqOfAssoc E '' S.1 := rfl
+
+theorem sqInfoOfAssoc_infoOf {i : N} {l : List (AssocAct Θ A)}
+    (hm : MovesAt (assocForm G).base i l) :
+    sqInfoOfAssoc G ((assocForm G).infoOf hm) = (sqForm G).infoOf (movesAt_sqOfAssoc G hm) :=
+  Subtype.ext (image_info_sqOfAssoc G hm)
+
+/-- The information set `I(θᵢ, h)` corresponds to `I(θᵢ, h, 0)`, the information set of
+`sqPos θ h x 0 = sqHist θ h` (for any `x ∈ A(h)`). -/
+theorem sqInfoOfAssoc_infoOf_sqPos {i : N} {θ : (j : N) → Θ j} {h : List A} {x : A}
+    (hm : MovesAt (assocForm G).base i (assocHist θ h))
+    (hm' : MovesAt (sqForm G).base i (sqPos E.toSimultaneous θ h x 0)) :
+    sqInfoOfAssoc G ((assocForm G).infoOf hm) = (sqForm G).infoOf hm' := by
+  rw [sqInfoOfAssoc_infoOf]
+  exact Subtype.ext (by
+    change (sqForm G).info (sqOfAssoc E (assocHist θ h)) =
+      (sqForm G).info (sqPos E.toSimultaneous θ h x 0)
+    rw [sqOfAssoc_assocHist, sqPos_zero])
+
+theorem mem_sqInfoOfAssoc_iff {i : N} (S : (assocForm G).InfoSet i) {l : List (AssocAct Θ A)}
+    (hl : l ∈ (assocExt Θ E).H) : sqOfAssoc E l ∈ (sqInfoOfAssoc G S).1 ↔ l ∈ S.1 := by
+  refine ⟨fun ⟨l', hl', e⟩ => ?_, fun h => Set.mem_image_of_mem _ h⟩
+  rw [← sqOfAssoc_injOn (movesAt_of_mem S hl').1.1 hl e]
+  exact hl'
+
+/-- The information sets of player `i` in the two games correspond bijectively. -/
+theorem sqInfoOfAssoc_bijective (i : N) : Bijective (sqInfoOfAssoc G (i := i)) := by
+  refine ⟨fun S S' e => ?_, fun T => ?_⟩
+  · obtain ⟨l, hl⟩ : ∃ l, l ∈ S.1 := by
+      obtain ⟨l, hm, e'⟩ := S.2
+      exact ⟨l, e' ▸ (assocForm G).mem_info i l hm⟩
+    have h1 : sqOfAssoc E l ∈ (sqInfoOfAssoc G S').1 := e ▸ Set.mem_image_of_mem _ hl
+    obtain ⟨l', hl', e2⟩ := h1
+    obtain rfl := sqOfAssoc_injOn (movesAt_of_mem S' hl').1.1 (movesAt_of_mem S hl).1.1 e2
+    exact (infoOf_eq_of_mem S hl).symm.trans (infoOf_eq_of_mem S' hl')
+  · obtain ⟨g, hg, rfl⟩ := exists_eq_infoOf T
+    obtain ⟨θ, h, x, r, hx, hr, rfl⟩ := (movesAt_sq_iff G).mp hg
+    obtain ⟨rfl, hp⟩ := sqMovers_toSimultaneous_getElem_opt hr
+    have hm : MovesAt (assocForm G).base i (assocHist θ h) :=
+      (movesAt_assoc_iff G).mpr ⟨θ, h, rfl, E.isNonterminal_iff.mpr ⟨x, hx⟩, hp⟩
+    exact ⟨_, sqInfoOfAssoc_infoOf_sqPos G hm hg⟩
+
+/-- The bijection between the information sets of `i` in `assocForm G` and in `sqForm G`. -/
+noncomputable def sqInfoEquivAssoc (i : N) : (assocForm G).InfoSet i ≃ (sqForm G).InfoSet i :=
+  Equiv.ofBijective _ (sqInfoOfAssoc_bijective G i)
+
+/-! ### Payoffs, strategies and beliefs -/
+
+/-- The payoffs agree on corresponding terminal histories. -/
+theorem liftPayoff_sqOfAssoc (j : N) {θ : (i : N) → Θ i} {z : List A}
+    (hz : E.IsFiniteTerminal z) :
+    (sqForm G).base.liftPayoff (sqPayoff G j) (sqOfAssoc E (assocHist θ z)) =
+      (assocForm G).base.liftPayoff (assocPayoff G j) (assocHist θ z) := by
+  rw [sqOfAssoc_assocHist, liftPayoff_sq G j hz, liftPayoff_assoc G j hz]
+
+/-- At the corresponding information set, `sqProfile G σ` gives the component `x` of the mover
+`i` the probability `assocProfile G σ` gives `x`. -/
+theorem sqProfile_sqInfoOfAssoc (σ : (j : N) → Θ j → List A → A → ℝ) {i : N}
+    (S : (assocForm G).InfoSet i) (x : A) :
+    sqProfile G σ i (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨i, x⟩)) =
+      assocProfile G σ i S (Sum.inr x) := by
+  obtain ⟨θ, h, hm, rfl, hn, hp⟩ := exists_infoSet_assoc G S
+  obtain ⟨x0, hx0⟩ := E.isNonterminal_iff.mp hn
+  have hk : (sqMovers E.toSimultaneous h)[0]? = some i := by
+    rw [sqMovers_toSimultaneous_zero, hp]
+  have hm' : MovesAt (sqForm G).base i (sqPos E.toSimultaneous θ h x0 0) :=
+    (movesAt_sq_iff G).mpr ⟨θ, h, x0, 0, hx0, hk, rfl⟩
+  rw [sqInfoOfAssoc_infoOf_sqPos G hm hm']
+  have h1 := behavAt_sqProfile G σ hk hm' x
+  have h2 := behavAt_assocBehav G σ hm x
+  unfold ImperfectGameForm.behavAt at h1 h2
+  rw [h1]
+  exact h2.symm
+
+/-- Both profiles vanish off the mover's own actions. -/
+theorem sqProfile_sqInfoOfAssoc_zero (σ : (j : N) → Θ j → List A → A → ℝ) {i : N}
+    (S : (assocForm G).InfoSet i) :
+    (∀ θ, sqProfile G σ i (sqInfoOfAssoc G S) (Sum.inl θ) = 0 ∧
+      assocProfile G σ i S (Sum.inl θ) = 0) ∧
+    (∀ x, sqProfile G σ i (sqInfoOfAssoc G S) (Sum.inr (Sum.inr x)) = 0) ∧
+    ∀ k x, k ≠ i → sqProfile G σ i (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨k, x⟩)) = 0 := by
+  refine ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl, fun k x hk => ?_⟩
+  simp [sqProfile, hk]
+
+/-- The beliefs agree: at `sqHist θ h` the belief `sqBelief G σ µ` is the product
+`∏_{j ≠ i} µⱼ(h)(θⱼ)` of `prodBelief G µ` (the trailing product of components is empty). -/
+theorem sqBelief_sqOfAssoc (σ : (j : N) → Θ j → List A → A → ℝ)
+    (μ : (j : N) → List A → Θ j → ℝ) {i : N} (T : (sqForm G).InfoSet i)
+    (S : (assocForm G).InfoSet i) (θ : (j : N) → Θ j) (h : List A) :
+    sqBelief G σ μ i T (sqOfAssoc E (assocHist θ h)) = prodBelief G μ i S (assocHist θ h) := by
+  have e := sqBelief_sqHist_append G σ μ T θ h []
+  simp only [List.map_nil, List.append_nil, List.prod_nil, mul_one] at e
+  rw [sqOfAssoc_assocHist, e, prodBelief_assocHist]
+
+/-! ### Outcomes and conditional expected payoffs -/
+
+variable [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] (hfin : E.H.Finite)
+
+omit [Fintype A] in
+/-- The terminal histories of `sqForm G` are the images of those of `assocForm G`. -/
+theorem sq_termSet_eq_image :
+    (sqForm G).termSet (sq_finite G hfin) =
+      ((assocForm G).termSet (assoc_finite G hfin)).image (sqOfAssoc E) := by
+  rw [sq_termSet G hfin, assoc_termSet G hfin, Finset.image_image]
+  refine Finset.image_congr fun p _ => ?_
+  exact (sqOfAssoc_assocHist p.1 p.2).symm
+
+/-- The probability of `(θ, h)` under `assocProfile G σ` is the probability of `sqHist θ h`
+under `sqProfile G σ` (both `∏ᵢ pᵢ(θᵢ) · P(h | σ(θ))`). -/
+theorem behavOutcome_sqOfAssoc (σ : (j : N) → Θ j → List A → A → ℝ) (θ : (i : N) → Θ i)
+    {h : List A} (hh : h ∈ E.H) :
+    (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqOfAssoc E (assocHist θ h)) =
+      (assocForm G).behavOutcome (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G)
+        (assocProfile G σ) (assocHist θ h) := by
+  rw [sqOfAssoc_assocHist, behavOutcome_sq G hfin σ θ h hh, behavOutcome_assoc G hfin σ θ h hh]
+
+/-- The conditional expected payoffs at corresponding information sets agree (both are type
+`θᵢ`'s expected payoff `typePayoff` at `h`). -/
+theorem condExpPayoff_sqOfAssoc (σ : (j : N) → Θ j → List A → A → ℝ)
+    (μ : (j : N) → List A → Θ j → ℝ) {i : N} (S : (assocForm G).InfoSet i) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+        (sqBelief G σ μ) (sqInfoOfAssoc G S) i =
+      condExpPayoff (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G)
+        (assocProfile G σ) (prodBelief G μ) S i := by
+  obtain ⟨θ, h, hm, rfl, hn, hp⟩ := exists_infoSet_assoc G S
+  obtain ⟨x0, hx0⟩ := E.isNonterminal_iff.mp hn
+  have hk : (sqMovers E.toSimultaneous h)[0]? = some i := by
+    rw [sqMovers_toSimultaneous_zero, hp]
+  have hm' : MovesAt (sqForm G).base i (sqPos E.toSimultaneous θ h x0 0) :=
+    (movesAt_sq_iff G).mpr ⟨θ, h, x0, 0, hx0, hk, rfl⟩
+  rw [sqInfoOfAssoc_infoOf_sqPos G hm hm', condExpPayoff_sq G hfin σ μ hk hm',
+    condExpPayoff_assoc G hfin σ μ hm]
+
+/-- **The general associated game reduces to O&R's one-mover associated game when
+`|P(h)| = 1`** (O&R, §12.3, pp. 231-234). For `G : BEGOA E.toSimultaneous Θ`: the movers at
+`h` are `[P(h)]`; `sqOfAssoc` embeds the histories of `assocForm G` into those of `sqForm G`
+(injectively, terminal onto terminal, movers to movers), every other nonempty history of
+`sqForm G` being an assembly node with a Dirac chance move; it maps every information set onto
+an information set (a bijection of the information sets of each player); payoffs, the profiles
+`sqProfile G σ`/`assocProfile G σ`, the beliefs `sqBelief G σ µ`/`prodBelief G µ`, the
+probabilities of histories and the conditional expected payoffs correspond. -/
+theorem sq_agrees_assoc :
+    (∀ h : List A, sqMovers E.toSimultaneous h = [E.player h]) ∧
+    (∀ (θ : (i : N) → Θ i) (h : List A),
+      sqOfAssoc E (assocHist θ h) = sqHist E.toSimultaneous θ h) ∧
+    (∀ l, l ∈ (assocForm G).base.form.H → sqOfAssoc E l ∈ (sqForm G).base.form.H) ∧
+    Set.InjOn (sqOfAssoc E) (assocForm G).base.form.H ∧
+    (sqForm G).termSet (sq_finite G hfin) =
+      ((assocForm G).termSet (assoc_finite G hfin)).image (sqOfAssoc E) ∧
+    (∀ i (θ : (j : N) → Θ j) h, MovesAt (sqForm G).base i (sqOfAssoc E (assocHist θ h)) ↔
+      MovesAt (assocForm G).base i (assocHist θ h)) ∧
+    (∀ l, l ∈ (sqForm G).base.form.H → l = [] ∨
+      (∃ θ h, h ∈ E.H ∧ l = sqOfAssoc E (assocHist θ h)) ∨
+      ∃ θ h x, h ++ [x] ∈ E.H ∧
+        l = sqHist E.toSimultaneous θ h ++ [Sum.inr (Sum.inl ⟨E.player h, x⟩)] ∧
+        ∃ hc : (sqForm G).base.IsChanceHistory l,
+          (sqForm G).base.chance l hc = PMF.pure (Sum.inr (Sum.inr x))) ∧
+    (∀ i l, MovesAt (assocForm G).base i l →
+      sqOfAssoc E '' (assocForm G).info l = (sqForm G).info (sqOfAssoc E l)) ∧
+    (∀ i, Bijective (sqInfoOfAssoc G (i := i))) ∧
+    (∀ j (θ : (i : N) → Θ i) z, E.IsFiniteTerminal z →
+      (sqForm G).base.liftPayoff (sqPayoff G j) (sqOfAssoc E (assocHist θ z)) =
+        (assocForm G).base.liftPayoff (assocPayoff G j) (assocHist θ z)) ∧
+    (∀ σ i (S : (assocForm G).InfoSet i) x,
+      sqProfile G σ i (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨i, x⟩)) =
+        assocProfile G σ i S (Sum.inr x)) ∧
+    (∀ σ μ i (S : (assocForm G).InfoSet i) θ h,
+      sqBelief G σ μ i (sqInfoOfAssoc G S) (sqOfAssoc E (assocHist θ h)) =
+        prodBelief G μ i S (assocHist θ h)) ∧
+    (∀ σ θ h, h ∈ E.H →
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqOfAssoc E (assocHist θ h)) =
+        (assocForm G).behavOutcome (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G)
+          (assocProfile G σ) (assocHist θ h)) ∧
+    ∀ σ μ i (S : (assocForm G).InfoSet i),
+      condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (sqProfile G σ)
+          (sqBelief G σ μ) (sqInfoOfAssoc G S) i =
+        condExpPayoff (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G)
+          (assocProfile G σ) (prodBelief G μ) S i :=
+  ⟨sqMovers_toSimultaneous, sqOfAssoc_assocHist, fun _ hl => sqOfAssoc_mem hl,
+    sqOfAssoc_injOn, sq_termSet_eq_image G hfin, fun _ _ _ => movesAt_sqOfAssoc_iff G,
+    fun _ hl => sq_mem_cases_toSimultaneous G hl, fun _ _ hm => image_info_sqOfAssoc G hm,
+    sqInfoOfAssoc_bijective G, fun j _ _ hz => liftPayoff_sqOfAssoc G j hz,
+    fun σ _ S x => sqProfile_sqInfoOfAssoc G σ S x,
+    fun σ μ _ S θ h => sqBelief_sqOfAssoc G σ μ _ S θ h,
+    fun σ θ _ hh => behavOutcome_sqOfAssoc G hfin σ θ hh,
+    fun σ μ _ S => condExpPayoff_sqOfAssoc G hfin σ μ S⟩
+
+/-! ### The general results specialise -/
+
+set_option synthInstance.maxSize 256 in
+/-- With one mover per history, a perfect Bayesian equilibrium `((σᵢ), (µᵢ))` (Definition
+232.1) gives a weak perfect Bayesian equilibrium (MWG Definition 9.C.3) both of the
+sequentialised associated game, with `(sqProfile G σ, sqBelief G σ µ)`
+(`isWeakPBE_of_isPBE_general`), and of O&R's associated game, with
+`(assocProfile G σ, prodBelief G µ)` (`isWeakPBE_of_isPBE`); the two assessments correspond
+(`sq_agrees_assoc`). -/
+theorem isWeakPBE_of_isPBE_toSimultaneous {σ : (j : N) → Θ j → List A → A → ℝ}
+    {μ : (j : N) → List A → Θ j → ℝ} (hP : IsPBE G hfin σ μ) :
+    MWG.DynamicGames.IsWeakPBE
+      ((sqForm G).toMWG (sq_finite G hfin) (sq_h0 G) (sqPayoff G))
+      (fun j => (sqForm G).toMWGBeh (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (sqProfile G σ j))
+      (toMWGBelief (sqForm G) (sqBelief G σ μ)) ∧
+    MWG.DynamicGames.IsWeakPBE
+      ((assocForm G).toMWG (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G))
+      (fun j => (assocForm G).toMWGBeh (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G)
+        (assocProfile G σ j))
+      (toMWGBelief (assocForm G) (prodBelief G μ)) :=
+  ⟨isWeakPBE_of_isPBE_general G hfin hP, isWeakPBE_of_isPBE G hfin hP⟩
+
+/-- **Proposition 234.1** (O&R, p. 234), the general version specialised to one mover per
+history. If `(β, µ)` is a sequential equilibrium of the sequentialised associated game
+`sqForm G` of `G : BEGOA E.toSimultaneous Θ`, then there are type-indexed strategies `σ` and
+common beliefs `µ'` (probability measures) such that `((σᵢ), (µ'ᵢ))` is a perfect Bayesian
+equilibrium, `β` gives the action `x` at the information set corresponding to `I(θᵢ, h)` the
+probability `assocProfile G σ` gives it, and the beliefs at the images `sqHist θ h` of the
+histories `(θ, h)` are `prodBelief G µ'` (`∏_{j ≠ i} µ'ⱼ(h)(θⱼ)`). -/
+theorem proposition_234_1_general_toSimultaneous
+    {β : (j : N) → (sqForm G).InfoSet j → SqAct Θ A (fun _ => A) → ℝ}
+    {μ : (j : N) → (sqForm G).InfoSet j → List (SqAct Θ A fun _ => A) → ℝ}
+    (hSE : IsSeqEquilibrium (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) β μ) :
+    ∃ σ : (j : N) → Θ j → List A → A → ℝ,
+      (∀ i (S : (assocForm G).InfoSet i) x,
+        β i (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨i, x⟩)) = assocProfile G σ i S (Sum.inr x)) ∧
+      ∃ μ' : (j : N) → List A → Θ j → ℝ,
+        (∀ j h, h ∈ E.H → (∀ t, 0 ≤ μ' j h t) ∧ ∑ t, μ' j h t = 1) ∧
+        (∀ i (S : (assocForm G).InfoSet i), ∀ l ∈ S.1,
+          μ i (sqInfoOfAssoc G S) (sqOfAssoc E l) = prodBelief G μ' i S l) ∧
+        IsPBE G hfin σ μ' := by
+  obtain ⟨σ, hσ, μ', hμ', hbel, -, -, hP⟩ := proposition_234_1_general G hfin hSE
+  refine ⟨σ, fun i S x => ?_, μ', hμ', fun i S l hl => ?_, hP⟩
+  · rw [← hσ i, sqProfile_sqInfoOfAssoc]
+  · obtain ⟨θ, h, rfl, -, -⟩ := (movesAt_assoc_iff G).mp (movesAt_of_mem S hl)
+    rw [hbel i _ _ (Set.mem_image_of_mem _ hl), sqBelief_sqOfAssoc G σ μ' _ S θ h]
+
+/-! ### Transport of assessments; sequential equilibria agree -/
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- Every history of an information set of `assocForm G` is a `(θ, h)` with `h ∈ H`. -/
+theorem assocHist_of_mem {i : N} (S : (assocForm G).InfoSet i) {l : List (AssocAct Θ A)}
+    (hl : l ∈ S.1) : ∃ θ h, h ∈ E.H ∧ l = assocHist θ h := by
+  obtain ⟨θ, h, rfl, hn, -⟩ := (movesAt_assoc_iff G).mp (movesAt_of_mem S hl)
+  exact ⟨θ, h, hn.1, rfl⟩
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem inl_not_mem_actionsAt_assoc {i : N} (S : (assocForm G).InfoSet i)
+    (θ : (j : N) → Θ j) : (Sum.inl θ : AssocAct Θ A) ∉ (assocForm G).actionsAt S.1 := by
+  obtain ⟨θ', h, hm, rfl, -, -⟩ := exists_infoSet_assoc G S
+  intro ha
+  obtain ⟨x, e, -⟩ := (mem_actionsAt_assoc G hm).mp ha
+  exact Sum.inl_ne_inr e
+
+omit [Fintype N] [DecidableEq N] [∀ i, Fintype (Θ i)] [Fintype A] [DecidableEq A]
+  [∀ i, DecidableEq (Θ i)] in
+theorem sqComp_inj {k k' : N} {x x' : A} :
+    (Sum.inr (Sum.inl ⟨k, x⟩) : SqAct Θ A fun _ => A) = Sum.inr (Sum.inl ⟨k', x'⟩) ↔
+      k = k' ∧ x = x' := by
+  constructor
+  · intro e
+    have e' := congrArg (fun a : SqAct Θ A (fun _ => A) =>
+      Sum.elim (fun _ => none) (Sum.elim (fun e => some (e.1, e.2)) fun _ => none) a) e
+    simpa using e'
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- The actions at the information set corresponding to `I(θᵢ, h)` are the choices
+`⟨i, x⟩` of the actions `x ∈ A(I(θᵢ, h))`. -/
+theorem mem_actionsAt_sqInfoOfAssoc_iff {i : N} (S : (assocForm G).InfoSet i)
+    (a : SqAct Θ A fun _ => A) :
+    a ∈ (sqForm G).actionsAt (sqInfoOfAssoc G S).1 ↔
+      ∃ x, Sum.inr x ∈ (assocForm G).actionsAt S.1 ∧ a = Sum.inr (Sum.inl ⟨i, x⟩) := by
+  obtain ⟨θ, h, hm, rfl, hn, hp⟩ := exists_infoSet_assoc G S
+  obtain ⟨x0, hx0⟩ := E.isNonterminal_iff.mp hn
+  have hk : (sqMovers E.toSimultaneous h)[0]? = some i := by
+    rw [sqMovers_toSimultaneous_zero, hp]
+  have hm' : MovesAt (sqForm G).base i (sqPos E.toSimultaneous θ h x0 0) :=
+    (movesAt_sq_iff G).mpr ⟨θ, h, x0, 0, hx0, hk, rfl⟩
+  rw [sqInfoOfAssoc_infoOf_sqPos G hm hm', mem_actionsAt_sq G hx0 hk hm']
+  change _ ↔ ∃ x, Sum.inr x ∈ (assocForm G).actionsAt ((assocForm G).info (assocHist θ h)) ∧ _
+  constructor
+  · rintro ⟨b, ⟨a', ha', rfl⟩, rfl⟩
+    exact ⟨a', (mem_actionsAt_assoc G hm).mpr ⟨a', rfl, ha'⟩, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    obtain ⟨x', e, hx'⟩ := (mem_actionsAt_assoc G hm).mp hx
+    obtain rfl := Sum.inr_injective e
+    exact ⟨x, ⟨x, hx', rfl⟩, rfl⟩
+
+/-- A strategy of player `i` in `assocForm G` as a strategy in `sqForm G`: at the information
+set corresponding to `S`, the component `⟨i, x⟩` gets the probability `bᵢ(S)(x)`, every other
+action probability `0`. -/
+noncomputable def sqBehOfAssoc {i : N} (b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ) :
+    (sqForm G).InfoSet i → (SqAct Θ A fun _ => A) → ℝ :=
+  fun T a => Sum.elim (fun _ => 0) (Sum.elim (fun e => if e.1 = i then
+    b ((sqInfoEquivAssoc G i).symm T) (Sum.inr e.2) else 0) (fun _ => 0)) a
+
+/-- A strategy of player `i` in `sqForm G` as a strategy in `assocForm G`. -/
+noncomputable def assocBehOfSq {i : N} (b : (sqForm G).InfoSet i → (SqAct Θ A fun _ => A) → ℝ) :
+    (assocForm G).InfoSet i → AssocAct Θ A → ℝ :=
+  fun S a => Sum.elim (fun _ => 0) (fun x => b (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨i, x⟩))) a
+
+/-- The history `(θ, h)` of `assocForm G` read from a history of `sqForm G` (the left inverse of
+`sqOfAssoc` on the histories). -/
+def assocOfSq (l : List (SqAct Θ A fun _ => A)) : List (AssocAct Θ A) :=
+  match sqHead l with
+  | some θ => assocHist θ (sqX l)
+  | none => []
+
+/-- A belief system of `assocForm G` as one of `sqForm G`. -/
+noncomputable def sqBelOfAssoc (μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ) :
+    (j : N) → (sqForm G).InfoSet j → List (SqAct Θ A fun _ => A) → ℝ :=
+  fun j T l => μ j ((sqInfoEquivAssoc G j).symm T) (assocOfSq l)
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sqInfoEquivAssoc_symm_apply {i : N} (S : (assocForm G).InfoSet i) :
+    (sqInfoEquivAssoc G i).symm (sqInfoOfAssoc G S) = S :=
+  (sqInfoEquivAssoc G i).symm_apply_apply S
+
+omit [DecidableEq N] [∀ i, Fintype (Θ i)] [Fintype A] [DecidableEq A]
+  [∀ i, DecidableEq (Θ i)] in
+theorem assocOfSq_sqOfAssoc {l : List (AssocAct Θ A)} (hl : l ∈ (assocExt Θ E).H) :
+    assocOfSq (sqOfAssoc E l) = l := by
+  rcases hl with rfl | ⟨θ, h, -, rfl⟩
+  · rfl
+  · rw [sqOfAssoc_assocHist]
+    have e1 : sqHead (sqHist E.toSimultaneous θ h) = some θ := rfl
+    simp only [assocOfSq, e1, sqX_sqHist]
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sqBehOfAssoc_self {i : N} (b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ)
+    (S : (assocForm G).InfoSet i) (x : A) :
+    sqBehOfAssoc G b (sqInfoOfAssoc G S) (Sum.inr (Sum.inl ⟨i, x⟩)) = b S (Sum.inr x) := by
+  simp only [sqBehOfAssoc, Sum.elim_inr, Sum.elim_inl, ↓reduceIte, sqInfoEquivAssoc_symm_apply]
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sqBehOfAssoc_ne {i : N} (b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ)
+    (T : (sqForm G).InfoSet i) {k : N} (hk : k ≠ i) (x : A) :
+    sqBehOfAssoc G b T (Sum.inr (Sum.inl ⟨k, x⟩)) = 0 := by
+  simp only [sqBehOfAssoc, Sum.elim_inr, Sum.elim_inl, hk, ↓reduceIte]
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sqBelOfAssoc_sqOfAssoc
+    (μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ) {j : N}
+    (S : (assocForm G).InfoSet j) {l : List (AssocAct Θ A)} (hl : l ∈ (assocExt Θ E).H) :
+    sqBelOfAssoc G μ j (sqInfoOfAssoc G S) (sqOfAssoc E l) = μ j S l := by
+  simp only [sqBelOfAssoc, sqInfoEquivAssoc_symm_apply, assocOfSq_sqOfAssoc hl]
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sqBehOfAssoc_update (β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ) (i : N)
+    (b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ) :
+    update (fun j => sqBehOfAssoc G (β j)) i (sqBehOfAssoc G b) =
+      fun j => sqBehOfAssoc G (update β i b j) := by
+  funext j
+  by_cases hj : j = i
+  · subst hj
+    simp
+  · simp [update_of_ne hj]
+
+omit [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- The transport of a behavioral strategy is a behavioral strategy. -/
+theorem isBehavioral_sqBehOfAssoc {i : N} {b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ}
+    (hb : (assocForm G).IsBehavioral i b) : (sqForm G).IsBehavioral i (sqBehOfAssoc G b) := by
+  intro T
+  obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G i).2 T
+  have hS := hb S
+  refine ⟨fun a => ?_, fun a ha => ?_, ?_⟩
+  · rcases a with θ | (⟨k, x⟩ | x)
+    · exact le_rfl
+    · by_cases hk : k = i
+      · subst hk
+        rw [sqBehOfAssoc_self]
+        exact hS.1 _
+      · rw [sqBehOfAssoc_ne G b _ hk]
+    · exact le_rfl
+  · rcases a with θ | (⟨k, x⟩ | x)
+    · rfl
+    · by_cases hk : k = i
+      · subst hk
+        rw [sqBehOfAssoc_self]
+        exact hS.2.1 _ fun hx => ha ((mem_actionsAt_sqInfoOfAssoc_iff G S _).mpr ⟨x, hx, rfl⟩)
+      · exact sqBehOfAssoc_ne G b _ hk x
+    · rfl
+  · rw [sum_sqAct _ i (fun _ => rfl) (fun _ => rfl) fun k x hk => sqBehOfAssoc_ne G b _ hk x,
+      ← hS.2.2, Fintype.sum_sum_type,
+      Finset.sum_eq_zero fun θ _ => hS.2.1 _ (inl_not_mem_actionsAt_assoc G S θ), zero_add]
+    exact Finset.sum_congr rfl fun x _ => sqBehOfAssoc_self G b S x
+
+omit [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- The transport of a behavioral strategy of `sqForm G` is a behavioral strategy. -/
+theorem isBehavioral_assocBehOfSq {i : N}
+    {b : (sqForm G).InfoSet i → (SqAct Θ A fun _ => A) → ℝ}
+    (hb : (sqForm G).IsBehavioral i b) : (assocForm G).IsBehavioral i (assocBehOfSq G b) := by
+  intro S
+  have hT := hb (sqInfoOfAssoc G S)
+  have hoff : ∀ a, (¬ ∃ x, Sum.inr x ∈ (assocForm G).actionsAt S.1 ∧
+      a = Sum.inr (Sum.inl ⟨i, x⟩)) → b (sqInfoOfAssoc G S) a = 0 := fun a ha =>
+    hT.2.1 a fun h => ha ((mem_actionsAt_sqInfoOfAssoc_iff G S a).mp h)
+  refine ⟨fun a => ?_, fun a ha => ?_, ?_⟩
+  · rcases a with θ | x
+    · exact le_rfl
+    · exact hT.1 _
+  · rcases a with θ | x
+    · rfl
+    · refine hoff _ fun ⟨x', hx', e⟩ => ha ?_
+      rw [(sqComp_inj.mp e).2]
+      exact hx'
+  · rw [Fintype.sum_sum_type, ← hT.2.2,
+      sum_sqAct _ i (fun θ => hoff _ (by rintro ⟨x, -, e⟩; exact Sum.inl_ne_inr e))
+        (fun x => hoff _ (by rintro ⟨x', -, e⟩; simp at e))
+        (fun k x hk => hoff _ (by rintro ⟨x', -, e⟩; exact hk (sqComp_inj.mp e).1))]
+    simp only [assocBehOfSq, Sum.elim_inl, Finset.sum_const_zero, zero_add, Sum.elim_inr]
+
+omit [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- Transporting a behavioral strategy of `sqForm G` back and forth gives it back. -/
+theorem sqBehOfAssoc_assocBehOfSq {i : N}
+    {b : (sqForm G).InfoSet i → (SqAct Θ A fun _ => A) → ℝ}
+    (hb : (sqForm G).IsBehavioral i b) : sqBehOfAssoc G (assocBehOfSq G b) = b := by
+  funext T a
+  obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G i).2 T
+  have hoff : ∀ a, (¬ ∃ x, Sum.inr x ∈ (assocForm G).actionsAt S.1 ∧
+      a = Sum.inr (Sum.inl ⟨i, x⟩)) → b (sqInfoOfAssoc G S) a = 0 := fun a ha =>
+    (hb _).2.1 a fun h => ha ((mem_actionsAt_sqInfoOfAssoc_iff G S a).mp h)
+  rcases a with θ | (⟨k, x⟩ | x)
+  · exact (hoff _ (by rintro ⟨x, -, e⟩; exact Sum.inl_ne_inr e)).symm
+  · by_cases hk : k = i
+    · subst hk
+      rw [sqBehOfAssoc_self]
+      rfl
+    · rw [sqBehOfAssoc_ne G _ _ hk]
+      exact (hoff _ (by rintro ⟨x', -, e⟩; exact hk (sqComp_inj.mp e).1)).symm
+  · exact (hoff _ (by rintro ⟨x', -, e⟩; simp at e)).symm
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+/-- Transporting a strategy of `assocForm G` that vanishes on the draws of types back and
+forth gives it back. -/
+theorem assocBehOfSq_sqBehOfAssoc {i : N} {b : (assocForm G).InfoSet i → AssocAct Θ A → ℝ}
+    (hb : ∀ S θ, b S (Sum.inl θ) = 0) : assocBehOfSq G (sqBehOfAssoc G b) = b := by
+  funext S a
+  rcases a with θ | x
+  · exact (hb S θ).symm
+  · exact sqBehOfAssoc_self G b S x
+
+omit [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem isCompletelyMixed_sqBehOfAssoc
+    {α : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ}
+    (h : IsCompletelyMixed (assocForm G) α) :
+    IsCompletelyMixed (sqForm G) fun j => sqBehOfAssoc G (α j) := by
+  refine ⟨fun j => isBehavioral_sqBehOfAssoc G (h.1 j), fun j T a ha => ?_⟩
+  obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G j).2 T
+  obtain ⟨x, hx, rfl⟩ := (mem_actionsAt_sqInfoOfAssoc_iff G S a).mp ha
+  change 0 < sqBehOfAssoc G (α j) _ _
+  rw [sqBehOfAssoc_self]
+  exact h.2 j S _ hx
+
+omit [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem isCompletelyMixed_assocBehOfSq
+    {β : (j : N) → (sqForm G).InfoSet j → (SqAct Θ A fun _ => A) → ℝ}
+    (h : IsCompletelyMixed (sqForm G) β) :
+    IsCompletelyMixed (assocForm G) fun j => assocBehOfSq G (β j) := by
+  refine ⟨fun j => isBehavioral_assocBehOfSq G (h.1 j), fun j S a ha => ?_⟩
+  rcases a with θ | x
+  · exact absurd ha (inl_not_mem_actionsAt_assoc G S θ)
+  · exact h.2 j _ _ ((mem_actionsAt_sqInfoOfAssoc_iff G S _).mpr ⟨x, ha, rfl⟩)
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem tendsto_sqBehOfAssoc {βs : ℕ → (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ}
+    {β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ}
+    (h : Filter.Tendsto βs Filter.atTop (nhds β)) :
+    Filter.Tendsto (fun n j => sqBehOfAssoc G (βs n j)) Filter.atTop
+      (nhds fun j => sqBehOfAssoc G (β j)) := by
+  rw [tendsto_pi_nhds]
+  intro j
+  rw [tendsto_pi_nhds]
+  intro T
+  rw [tendsto_pi_nhds]
+  intro a
+  rcases a with θ | (⟨k, x⟩ | x)
+  · exact tendsto_const_nhds
+  · simp only [sqBehOfAssoc, Sum.elim_inr, Sum.elim_inl]
+    split_ifs
+    · exact tendsto_pi_nhds.1 (tendsto_pi_nhds.1 (tendsto_pi_nhds.1 h j) _) _
+    · exact tendsto_const_nhds
+  · exact tendsto_const_nhds
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem tendsto_assocBehOfSq
+    {βs : ℕ → (j : N) → (sqForm G).InfoSet j → (SqAct Θ A fun _ => A) → ℝ}
+    {β : (j : N) → (sqForm G).InfoSet j → (SqAct Θ A fun _ => A) → ℝ}
+    (h : Filter.Tendsto βs Filter.atTop (nhds β)) :
+    Filter.Tendsto (fun n j => assocBehOfSq G (βs n j)) Filter.atTop
+      (nhds fun j => assocBehOfSq G (β j)) := by
+  rw [tendsto_pi_nhds]
+  intro j
+  rw [tendsto_pi_nhds]
+  intro S
+  rw [tendsto_pi_nhds]
+  intro a
+  rcases a with θ | x
+  · exact tendsto_const_nhds
+  · exact tendsto_pi_nhds.1 (tendsto_pi_nhds.1 (tendsto_pi_nhds.1 h j) _) _
+
+omit [Fintype A] in
+/-- The histories of the information set corresponding to `S`, as a finite set. -/
+theorem infoFinset_sqInfoOfAssoc {i : N} (S : (assocForm G).InfoSet i) :
+    infoFinset (sqForm G) (sq_finite G hfin) (sqInfoOfAssoc G S).1 =
+      (infoFinset (assocForm G) (assoc_finite G hfin) S.1).image (sqOfAssoc E) := by
+  ext l'
+  rw [mem_infoFinset, Finset.mem_image]
+  constructor
+  · rintro ⟨l, hl, rfl⟩
+    exact ⟨l, (mem_infoFinset S).mpr hl, rfl⟩
+  · rintro ⟨l, hl, rfl⟩
+    exact ⟨l, (mem_infoFinset S).mp hl, rfl⟩
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem sum_infoFinset_sqInfoOfAssoc {i : N} (S : (assocForm G).InfoSet i)
+    (f : List (SqAct Θ A fun _ => A) → ℝ) :
+    ∑ l' ∈ infoFinset (sqForm G) (sq_finite G hfin) (sqInfoOfAssoc G S).1, f l' =
+      ∑ l ∈ infoFinset (assocForm G) (assoc_finite G hfin) S.1, f (sqOfAssoc E l) := by
+  classical
+  rw [infoFinset_sqInfoOfAssoc G hfin, Finset.sum_image fun l hl l' hl' e =>
+    sqOfAssoc_injOn (movesAt_of_mem S ((mem_infoFinset S).mp hl)).1.1
+      (movesAt_of_mem S ((mem_infoFinset S).mp hl')).1.1 e]
+
+/-- The probability of the moves from `(θ, h)` to `(θ, (h, y))` under `β` equals that of the
+moves from `sqHist θ h` to `sqHist θ (h, y)` under the transported profile. -/
+theorem pathProb_sqBehOfAssoc (β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ)
+    (θ : (i : N) → Θ i) (h : List A) :
+    ∀ y, h ++ y ∈ E.H →
+      pathProb (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+          (fun j => sqBehOfAssoc G (β j)) (sqOfAssoc E (assocHist θ h))
+          (sqOfAssoc E (assocHist θ (h ++ y))) =
+        pathProb (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) β
+          (assocHist θ h) (assocHist θ (h ++ y)) := by
+  intro y
+  induction y using List.reverseRecOn with
+  | nil =>
+    intro _
+    rw [List.append_nil, pathProb_self, pathProb_self]
+  | append_singleton y x ih =>
+    intro hy
+    rw [← List.append_assoc] at hy
+    have hy' : h ++ y ∈ E.H := E.mem_of_append_mem _ [x] hy
+    have hn : E.IsNonterminal (h ++ y) := E.isNonterminal_iff.mpr ⟨x, hy⟩
+    have hm : MovesAt (assocForm G).base (E.player (h ++ y)) (assocHist θ (h ++ y)) :=
+      (movesAt_assoc_iff G).mpr ⟨θ, _, rfl, hn, rfl⟩
+    have hm' := movesAt_sqOfAssoc G hm
+    have hpre : assocHist θ h <+: assocHist θ (h ++ y) :=
+      assocHist_prefix_iff.mpr ⟨rfl, List.prefix_append h y⟩
+    have hpre' : sqOfAssoc E (assocHist θ h) <+: sqOfAssoc E (assocHist θ (h ++ y)) := by
+      rw [sqOfAssoc_assocHist, sqOfAssoc_assocHist]
+      exact sqHist_prefix _ θ h y
+    set L := sqHist E.toSimultaneous θ (h ++ y) ++ sqBlock E.toSimultaneous (h ++ y) x with hL
+    have e : sqOfAssoc E (assocHist θ (h ++ y) ++ [Sum.inr x]) = L ++ [Sum.inr (Sum.inr x)] := by
+      rw [assocHist_append, sqOfAssoc_assocHist, sqHist_append]
+    have hc : (sqForm G).base.IsChanceHistory L :=
+      (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, _, x, hy, rfl⟩)
+    have hch : ((sqForm G).base.chance L hc (Sum.inr (Sum.inr x))).toReal = 1 := by
+      change ((sqBase G).chance _ hc _).toReal = 1
+      rw [sqBase_chance_assembly G hy hc]
+      simp
+    have hpreL : sqOfAssoc E (assocHist θ h) <+: L := by
+      rw [hL, sqOfAssoc_assocHist]
+      exact (sqHist_prefix _ θ h y).trans (List.prefix_append _ _)
+    have eL : L = sqOfAssoc E (assocHist θ (h ++ y)) ++
+        [Sum.inr (Sum.inl ⟨E.player (h ++ y), x⟩)] := by
+      rw [hL, sqBlock_toSimultaneous, sqOfAssoc_assocHist]
+    rw [← List.append_assoc, ← assocHist_append, pathProb_append_movesAt _ _ _ _ _ hpre hm,
+      ← ih hy', e, pathProb_append_chance _ _ _ _ _ hpreL hc, hch, mul_one, eL,
+      pathProb_append_movesAt _ _ _ _ _ hpre' hm']
+    congr 1
+    unfold ImperfectGameForm.behavAt
+    rw [← sqInfoOfAssoc_infoOf G hm, sqBehOfAssoc_self]
+
+/-- The probability of `(θ, h)` under `β` equals that of `sqHist θ h` under the transported
+profile. -/
+theorem behavOutcome_sqBehOfAssoc (β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ)
+    (θ : (i : N) → Θ i) :
+    ∀ h, h ∈ E.H →
+      (sqForm G).behavOutcome (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+          (fun j => sqBehOfAssoc G (β j)) (sqOfAssoc E (assocHist θ h)) =
+        (assocForm G).behavOutcome (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) β
+          (assocHist θ h) := by
+  intro h
+  induction h using List.reverseRecOn with
+  | nil =>
+    intro _
+    have hc : (sqForm G).base.IsChanceHistory [] := (isChanceHistory_sq_iff G).mpr (Or.inl rfl)
+    have hc' : (assocForm G).base.IsChanceHistory [] := (isChanceHistory_assoc_iff G).mpr rfl
+    rw [sqOfAssoc_assocHist, sqHist_nil, assocHist_nil,
+      (sqForm G).behavOutcome_append_chance _ _ _ _ hc,
+      (assocForm G).behavOutcome_append_chance _ _ _ _ hc', ImperfectGameForm.behavOutcome_nil,
+      ImperfectGameForm.behavOutcome_nil, sq_chance_nil_eq_assoc G hc hc']
+  | append_singleton h x ih =>
+    intro hx
+    have hh : h ∈ E.H := E.mem_of_append_mem h [x] hx
+    have hn : E.IsNonterminal h := E.isNonterminal_iff.mpr ⟨x, hx⟩
+    have hm : MovesAt (assocForm G).base (E.player h) (assocHist θ h) :=
+      (movesAt_assoc_iff G).mpr ⟨θ, h, rfl, hn, rfl⟩
+    have hm' := movesAt_sqOfAssoc G hm
+    set L := sqHist E.toSimultaneous θ h ++ sqBlock E.toSimultaneous h x with hL
+    have e : sqOfAssoc E (assocHist θ (h ++ [x])) = L ++ [Sum.inr (Sum.inr x)] := by
+      rw [sqOfAssoc_assocHist, sqHist_append]
+    have hc : (sqForm G).base.IsChanceHistory L :=
+      (isChanceHistory_sq_iff G).mpr (Or.inr ⟨θ, h, x, hx, rfl⟩)
+    have hch : ((sqForm G).base.chance L hc (Sum.inr (Sum.inr x))).toReal = 1 := by
+      change ((sqBase G).chance _ hc _).toReal = 1
+      rw [sqBase_chance_assembly G hx hc]
+      simp
+    have eL : L = sqOfAssoc E (assocHist θ h) ++ [Sum.inr (Sum.inl ⟨E.player h, x⟩)] := by
+      rw [hL, sqBlock_toSimultaneous, sqOfAssoc_assocHist]
+    rw [e, (sqForm G).behavOutcome_append_chance _ _ _ _ hc, hch, mul_one, eL,
+      (sqForm G).behavOutcome_append_movesAt _ _ _ _ hm', ih hh, ← assocHist_append,
+      (assocForm G).behavOutcome_append_movesAt _ _ _ _ hm]
+    congr 1
+    unfold ImperfectGameForm.behavAt
+    rw [← sqInfoOfAssoc_infoOf G hm, sqBehOfAssoc_self]
+
+/-- The Bayes beliefs agree at corresponding histories. -/
+theorem bayesBeliefs_sqBehOfAssoc (α : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ)
+    {j : N} (S : (assocForm G).InfoSet j) {l : List (AssocAct Θ A)} (hl : l ∈ S.1) :
+    bayesBeliefs (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (fun k => sqBehOfAssoc G (α k)) j (sqInfoOfAssoc G S) (sqOfAssoc E l) =
+      bayesBeliefs (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) α j S l := by
+  obtain ⟨θ, h, hh, rfl⟩ := assocHist_of_mem G S hl
+  simp only [bayesBeliefs]
+  rw [behavOutcome_sqBehOfAssoc G hfin α θ h hh, sum_infoFinset_sqInfoOfAssoc G hfin]
+  congr 1
+  refine Finset.sum_congr rfl fun l' hl' => ?_
+  obtain ⟨θ', h', hh', rfl⟩ := assocHist_of_mem G S ((mem_infoFinset S).mp hl')
+  exact behavOutcome_sqBehOfAssoc G hfin α θ' h' hh'
+
+/-- The conditional expected payoffs of the transported assessment at the corresponding
+information sets agree with those of `(β, µ)`. -/
+theorem condExpPayoff_sqBehOfAssoc (β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ)
+    (μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ) {i : N}
+    (S : (assocForm G).InfoSet i) (j : N) :
+    condExpPayoff (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (fun k => sqBehOfAssoc G (β k)) (sqBelOfAssoc G μ) (sqInfoOfAssoc G S) j =
+      condExpPayoff (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) β μ S j := by
+  have hNA := (assoc_hasPerfectRecall G).noAbsentMindedness
+  have hNA' := (sq_hasPerfectRecall G).noAbsentMindedness
+  unfold condExpPayoff
+  rw [sq_termSet_eq_image G hfin, Finset.sum_image fun z hz z' hz' e => sqOfAssoc_injOn
+    (((assocForm G).mem_termSet (assoc_finite G hfin)).mp hz).1
+    (((assocForm G).mem_termSet (assoc_finite G hfin)).mp hz').1 e]
+  refine Finset.sum_congr rfl fun z hz => ?_
+  have hzT := ((assocForm G).mem_termSet (assoc_finite G hfin)).mp hz
+  obtain ⟨θ', z', rfl⟩ : ∃ θ' z', z = assocHist θ' z' := by
+    rcases hzT.1 with rfl | ⟨θ', z', -, rfl⟩
+    · obtain ⟨a, ha⟩ := (assoc_h0 G).2
+      exact absurd ha (hzT.2 a)
+    · exact ⟨θ', z', rfl⟩
+  have hz' : E.IsFiniteTerminal z' := assoc_isFiniteTerminal_iff.mp hzT
+  rw [liftPayoff_sqOfAssoc G j hz']
+  congr 1
+  obtain ⟨θ, h, hm, rfl, hn, hp⟩ := exists_infoSet_assoc G S
+  obtain ⟨x0, hx0⟩ := E.isNonterminal_iff.mp hn
+  have hmemS : ∀ θ'', assocHist θ'' h ∈ ((assocForm G).infoOf hm).1 ↔ θ'' i = θ i := by
+    intro θ''
+    change _ ∈ (assocForm G).info (assocHist θ h) ↔ _
+    rw [mem_info_assoc, hp]
+  by_cases hc : θ' i = θ i ∧ h <+: z'
+  · obtain ⟨hθ, y, rfl⟩ := hc
+    have hmem := (hmemS θ').mpr hθ
+    have hmem' : sqOfAssoc E (assocHist θ' h) ∈
+        (sqInfoOfAssoc G ((assocForm G).infoOf hm)).1 := Set.mem_image_of_mem _ hmem
+    have hpre' : sqOfAssoc E (assocHist θ' h) <+: sqOfAssoc E (assocHist θ' (h ++ y)) := by
+      rw [sqOfAssoc_assocHist, sqOfAssoc_assocHist]
+      exact sqHist_prefix _ θ' h y
+    rw [condOutcome_of_prefix _ _ _ _ hNA _ _ _ hmem
+      (assocHist_prefix_iff.mpr ⟨rfl, List.prefix_append h y⟩),
+      condOutcome_of_prefix _ _ _ _ hNA' _ _ _ hmem' hpre',
+      sqBelOfAssoc_sqOfAssoc G μ _ (movesAt_of_mem _ hmem).1.1,
+      pathProb_sqBehOfAssoc G hfin β θ' h y hz'.1]
+  · refine (condOutcome_of_no_prefix _ _ _ _ _ _ _ ?_).trans
+      (condOutcome_of_no_prefix _ _ _ _ _ _ _ ?_).symm
+    · rintro l' ⟨l, hl, rfl⟩ hpre
+      obtain ⟨θ'', h'', -, rfl⟩ := assocHist_of_mem G _ hl
+      have hθ'' := hl
+      change assocHist θ'' h'' ∈ (assocForm G).info (assocHist θ h) at hθ''
+      rw [info_assocHist, hp] at hθ''
+      obtain ⟨θ₃, hθ₃, e⟩ := hθ''
+      obtain ⟨rfl, rfl⟩ := assocHist_inj.mp e
+      rw [sqOfAssoc_assocHist, sqOfAssoc_assocHist, ← sqPos_zero _ θ₃ h x0] at hpre
+      obtain ⟨rfl, hpz⟩ := sqPos_prefix_sqHist _ hpre
+      exact hc ⟨hθ₃, hpz⟩
+    · intro l hl hpre
+      change l ∈ (assocForm G).info (assocHist θ h) at hl
+      rw [info_assocHist, hp] at hl
+      obtain ⟨θ'', hθ'', rfl⟩ := hl
+      obtain ⟨rfl, hpz⟩ := assocHist_prefix_iff.mp hpre
+      exact hc ⟨hθ'', hpz⟩
+
+omit [Fintype A] [DecidableEq A] [∀ i, DecidableEq (Θ i)] in
+theorem isBeliefs_sqBelOfAssoc
+    {μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ}
+    (hμ : IsBeliefs (assocForm G) (assoc_finite G hfin) μ) :
+    IsBeliefs (sqForm G) (sq_finite G hfin) (sqBelOfAssoc G μ) := by
+  classical
+  intro j T
+  obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G j).2 T
+  refine ⟨fun l' hl' => ?_, ?_⟩
+  · obtain ⟨l, hl, rfl⟩ := hl'
+    rw [sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S hl).1.1]
+    exact (hμ j S).1 l hl
+  · rw [sum_infoFinset_sqInfoOfAssoc G hfin, ← (hμ j S).2]
+    exact Finset.sum_congr rfl fun l hl =>
+      sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S ((mem_infoFinset S).mp hl)).1.1
+
+/-- **Sequential equilibria of the two associated games agree** (O&R, §12.3, p. 234, one mover
+per history). An assessment `(β, µ)` of O&R's associated game `assocForm G` is a sequential
+equilibrium (Definition 225.1) iff its transport `(sqBehOfAssoc β, sqBelOfAssoc µ)` is a
+sequential equilibrium of the sequentialised associated game `sqForm G` (for `β` vanishing on
+the draws of types, as every behavioral strategy does). -/
+theorem isSeqEquilibrium_assoc_iff_sq
+    {β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ}
+    {μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ}
+    (hb0 : ∀ j S θ, β j S (Sum.inl θ) = 0) :
+    IsSeqEquilibrium (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) β μ ↔
+      IsSeqEquilibrium (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+        (fun j => sqBehOfAssoc G (β j)) (sqBelOfAssoc G μ) := by
+  constructor
+  · rintro ⟨⟨hβ, hμ⟩, hSR, βs, hcm, hlim, hbel⟩
+    refine ⟨⟨fun j => isBehavioral_sqBehOfAssoc G (hβ j), isBeliefs_sqBelOfAssoc G hfin hμ⟩,
+      fun i T b' hb' => ?_, fun n j => sqBehOfAssoc G (βs n j),
+      fun n => isCompletelyMixed_sqBehOfAssoc G (hcm n), tendsto_sqBehOfAssoc G hlim,
+      fun j T l' hl' => ?_⟩
+    · obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G i).2 T
+      rw [← sqBehOfAssoc_assocBehOfSq G hb', sqBehOfAssoc_update, condExpPayoff_sqBehOfAssoc G hfin,
+        condExpPayoff_sqBehOfAssoc G hfin]
+      exact hSR i S _ (isBehavioral_assocBehOfSq G hb')
+    · obtain ⟨S, rfl⟩ := (sqInfoOfAssoc_bijective G j).2 T
+      obtain ⟨l, hl, rfl⟩ := hl'
+      have e : (fun n => bayesBeliefs (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G)
+          (fun k => sqBehOfAssoc G (βs n k)) j (sqInfoOfAssoc G S) (sqOfAssoc E l)) =
+          fun n => bayesBeliefs (assocForm G) (assoc_finite G hfin) (assoc_h0 G)
+            (assocPayoff G) (βs n) j S l :=
+        funext fun n => bayesBeliefs_sqBehOfAssoc G hfin (βs n) S hl
+      rw [e, sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S hl).1.1]
+      exact hbel j S l hl
+  · rintro ⟨⟨hβ, hμ⟩, hSR, βs, hcm, hlim, hbel⟩
+    have hβa : ∀ j, (assocForm G).IsBehavioral j (β j) := fun j => by
+      have := isBehavioral_assocBehOfSq G (hβ j)
+      rwa [assocBehOfSq_sqBehOfAssoc G (hb0 j)] at this
+    have hμa : IsBeliefs (assocForm G) (assoc_finite G hfin) μ := by
+      intro j S
+      refine ⟨fun l hl => ?_, ?_⟩
+      · have := (hμ j (sqInfoOfAssoc G S)).1 _ (Set.mem_image_of_mem _ hl)
+        rwa [sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S hl).1.1] at this
+      · rw [← (hμ j (sqInfoOfAssoc G S)).2, sum_infoFinset_sqInfoOfAssoc G hfin]
+        exact Finset.sum_congr rfl fun l hl =>
+          (sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S ((mem_infoFinset S).mp hl)).1.1).symm
+    refine ⟨⟨hβa, hμa⟩, fun i S b hb => ?_, fun n j => assocBehOfSq G (βs n j),
+      fun n => isCompletelyMixed_assocBehOfSq G (hcm n), ?_, fun j S l hl => ?_⟩
+    · have := hSR i (sqInfoOfAssoc G S) _ (isBehavioral_sqBehOfAssoc G hb)
+      rwa [sqBehOfAssoc_update, condExpPayoff_sqBehOfAssoc G hfin,
+        condExpPayoff_sqBehOfAssoc G hfin] at this
+    · have := tendsto_assocBehOfSq G hlim
+      rwa [show (fun j => assocBehOfSq G (sqBehOfAssoc G (β j))) = β from
+        funext fun j => assocBehOfSq_sqBehOfAssoc G (hb0 j)] at this
+    · have e : ∀ n, bayesBeliefs (assocForm G) (assoc_finite G hfin) (assoc_h0 G)
+          (assocPayoff G) (fun k => assocBehOfSq G (βs n k)) j S l =
+          bayesBeliefs (sqForm G) (sq_finite G hfin) (sq_h0 G) (sqPayoff G) (βs n) j
+            (sqInfoOfAssoc G S) (sqOfAssoc E l) := by
+        intro n
+        have e2 : (fun k => sqBehOfAssoc G (assocBehOfSq G (βs n k))) = βs n :=
+          funext fun k => sqBehOfAssoc_assocBehOfSq G ((hcm n).1 k)
+        rw [← bayesBeliefs_sqBehOfAssoc G hfin _ S hl, e2]
+      rw [funext e, ← sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S hl).1.1]
+      exact hbel j _ _ (Set.mem_image_of_mem _ hl)
+
+/-- **Proposition 234.1** (O&R, p. 234), one mover per history, obtained from the general
+version `proposition_234_1_general` through `isSeqEquilibrium_assoc_iff_sq`: the conclusion of
+`proposition_234_1`. If `(β, µ)` is a sequential equilibrium of the associated game, there are
+`σ` and common beliefs `µ'` (probability measures) with `β = assocBehav G σ`,
+`µ(I(θᵢ, h))(θ, h) = ∏_{j ≠ i} µ'ⱼ(h)(θⱼ)`, and `((σᵢ), (µ'ᵢ))` a perfect Bayesian
+equilibrium. -/
+theorem proposition_234_1_of_general
+    {β : (j : N) → (assocForm G).InfoSet j → AssocAct Θ A → ℝ}
+    {μ : (j : N) → (assocForm G).InfoSet j → List (AssocAct Θ A) → ℝ}
+    (hSE : IsSeqEquilibrium (assocForm G) (assoc_finite G hfin) (assoc_h0 G) (assocPayoff G) β μ) :
+    ∃ σ : (j : N) → Θ j → List A → A → ℝ, (∀ i, assocBehav G σ i = β i) ∧
+      ∃ μ' : (j : N) → List A → Θ j → ℝ,
+        (∀ j h, h ∈ E.H → (∀ t, 0 ≤ μ' j h t) ∧ ∑ t, μ' j h t = 1) ∧
+        (∀ i (S : (assocForm G).InfoSet i) θ h, assocHist θ h ∈ S.1 →
+          μ i S (assocHist θ h) = ∏ j ∈ Finset.univ.erase i, μ' j h (θ j)) ∧
+        IsPBE G hfin σ μ' := by
+  have hβ := hSE.1.1
+  have hb0 : ∀ j S θ, β j S (Sum.inl θ) = 0 := fun j S θ =>
+    (hβ j S).2.1 _ (inl_not_mem_actionsAt_assoc G S θ)
+  obtain ⟨σ, hσ, μ', hμ', hbel, hP⟩ := proposition_234_1_general_toSimultaneous G hfin
+    ((isSeqEquilibrium_assoc_iff_sq G hfin hb0).mp hSE)
+  refine ⟨σ, fun i => funext fun S => funext fun a => ?_, μ', hμ', fun i S θ h hm => ?_, hP⟩
+  · rcases a with θ | x
+    · exact (hb0 i S θ).symm
+    · have e := hσ i S x
+      rw [sqBehOfAssoc_self] at e
+      exact e.symm
+  · have e := hbel i S _ hm
+    rwa [sqBelOfAssoc_sqOfAssoc G μ S (movesAt_of_mem S hm).1.1, prodBelief_assocHist] at e
+
+end OR.PerfectBayesian
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
 # Example 234.3: a perfect Bayesian equilibrium that is not a sequential equilibrium
 
 Osborne and Rubinstein, *A Course in Game Theory*, Chapter 12, §12.3, pp. 234-235 (Example
@@ -12102,6 +15831,232 @@ set_option linter.style.longLine false
 #print axioms OR.PerfectBayesian.proposition_234_1
 #print axioms OR.PerfectBayesian.exercise_234_2
 #print axioms OR.PerfectBayesian.claim_12_3_i
+#print axioms OR.PerfectBayesian.SqAct
+#print axioms OR.PerfectBayesian.sqXOf
+#print axioms OR.PerfectBayesian.sqX
+#print axioms OR.PerfectBayesian.sqTrailStep
+#print axioms OR.PerfectBayesian.sqTrail
+#print axioms OR.PerfectBayesian.sqHead
+#print axioms OR.PerfectBayesian.sqX_append
+#print axioms OR.PerfectBayesian.sqX_map_comp
+#print axioms OR.PerfectBayesian.sqTrail_map_comp
+#print axioms OR.PerfectBayesian.sqTrail_append_map_comp
+#print axioms OR.PerfectBayesian.sqTrail_append_asm
+#print axioms OR.PerfectBayesian.sqMovers
+#print axioms OR.PerfectBayesian.nodup_sqMovers
+#print axioms OR.PerfectBayesian.mem_sqMovers
+#print axioms OR.PerfectBayesian.sqComps
+#print axioms OR.PerfectBayesian.length_sqComps
+#print axioms OR.PerfectBayesian.sqBlock
+#print axioms OR.PerfectBayesian.sqBlock_eq
+#print axioms OR.PerfectBayesian.length_sqBlock
+#print axioms OR.PerfectBayesian.sqSteps
+#print axioms OR.PerfectBayesian.sqSteps_append
+#print axioms OR.PerfectBayesian.sqHist
+#print axioms OR.PerfectBayesian.sqHist_nil
+#print axioms OR.PerfectBayesian.sqHist_append
+#print axioms OR.PerfectBayesian.sqPos
+#print axioms OR.PerfectBayesian.sqPos_zero
+#print axioms OR.PerfectBayesian.sqPos_full
+#print axioms OR.PerfectBayesian.sqHist_append_eq_sqPos
+#print axioms OR.PerfectBayesian.sqPos_succ
+#print axioms OR.PerfectBayesian.sqHead_sqHist_append
+#print axioms OR.PerfectBayesian.sqX_sqHist
+#print axioms OR.PerfectBayesian.sqTrail_sqHist
+#print axioms OR.PerfectBayesian.sqX_sqPos
+#print axioms OR.PerfectBayesian.sqTrail_sqPos
+#print axioms OR.PerfectBayesian.sqHist_inj
+#print axioms OR.PerfectBayesian.take_sqComps_eq_iff
+#print axioms OR.PerfectBayesian.sqPos_inj
+#print axioms OR.PerfectBayesian.sqPos_congr
+#print axioms OR.PerfectBayesian.sq_not_mem_take_of_getElem_opt
+#print axioms OR.PerfectBayesian.sq_eq_of_getElem_opt_eq
+#print axioms OR.PerfectBayesian.sqH
+#print axioms OR.PerfectBayesian.sqHist_eq_append
+#print axioms OR.PerfectBayesian.sq_lt_of_getElem_opt_eq_some
+#print axioms OR.PerfectBayesian.sq_append_mem
+#print axioms OR.PerfectBayesian.sqPos_mem
+#print axioms OR.PerfectBayesian.sqH_dropLast
+#print axioms OR.PerfectBayesian.sqH_prefix
+#print axioms OR.PerfectBayesian.sqPlayer
+#print axioms OR.PerfectBayesian.sqExt
+#print axioms OR.PerfectBayesian.mem_sqExt
+#print axioms OR.PerfectBayesian.sqExt_player_nil
+#print axioms OR.PerfectBayesian.sqExt_player_sqPos
+#print axioms OR.PerfectBayesian.sqHist_mem
+#print axioms OR.PerfectBayesian.exists_comp_agree
+#print axioms OR.PerfectBayesian.sqPos_append_mem_iff
+#print axioms OR.PerfectBayesian.sqPos_full_append_mem
+#print axioms OR.PerfectBayesian.sqBase
+#print axioms OR.PerfectBayesian.sq_nonempty_profiles
+#print axioms OR.PerfectBayesian.movesAt_sq_iff
+#print axioms OR.PerfectBayesian.isChanceHistory_sq_iff
+#print axioms OR.PerfectBayesian.sqBase_chance_nil
+#print axioms OR.PerfectBayesian.sqBase_chance_of_ne_nil
+#print axioms OR.PerfectBayesian.sqBase_chance_assembly
+#print axioms OR.PerfectBayesian.sqForm
+#print axioms OR.PerfectBayesian.sqForm_base
+#print axioms OR.PerfectBayesian.info_sqPos
+#print axioms OR.PerfectBayesian.mem_info_sqPos_iff
+#print axioms OR.PerfectBayesian.claim_12_3_b_general
+#print axioms OR.PerfectBayesian.sq_finite
+#print axioms OR.PerfectBayesian.sq_chanceFullSupport
+#print axioms OR.PerfectBayesian.movesAt_sqPos_iff
+#print axioms OR.PerfectBayesian.past_sqPos_eq_past_sqHist
+#print axioms OR.PerfectBayesian.past_sqPos_congr
+#print axioms OR.PerfectBayesian.past_sqHist_congr
+#print axioms OR.PerfectBayesian.sq_hasPerfectRecall
+#print axioms OR.PerfectBayesian.sqInfoRep
+#print axioms OR.PerfectBayesian.sqInfoRep_infoOf
+#print axioms OR.PerfectBayesian.sqProfile
+#print axioms OR.PerfectBayesian.sqProfile_infoOf
+#print axioms OR.PerfectBayesian.behavAt_sqProfile
+#print axioms OR.PerfectBayesian.sum_sqAct
+#print axioms OR.PerfectBayesian.mem_actionsAt_sq
+#print axioms OR.PerfectBayesian.isBehavioral_sqProfile
+#print axioms OR.PerfectBayesian.exists_sqProfile
+#print axioms OR.PerfectBayesian.sqBelief
+#print axioms OR.PerfectBayesian.sqBelief_sqHist_append
+#print axioms OR.PerfectBayesian.sqBelief_sqPos
+#print axioms OR.PerfectBayesian.sqBelief_sqPos_append
+#print axioms OR.PerfectBayesian.sqLayer
+#print axioms OR.PerfectBayesian.mem_sqLayer
+#print axioms OR.PerfectBayesian.sqLayer_zero
+#print axioms OR.PerfectBayesian.sqLayer_succ
+#print axioms OR.PerfectBayesian.sum_actionSetOf_behav
+#print axioms OR.PerfectBayesian.sum_sqLayer
+#print axioms OR.PerfectBayesian.infoFinset_sq
+#print axioms OR.PerfectBayesian.isBeliefs_sqBelief
+#print axioms OR.PerfectBayesian.sum_sqBelief_type
+#print axioms OR.PerfectBayesian.claim_12_3_c_general
+#print axioms OR.PerfectBayesian.sqCompLists
+#print axioms OR.PerfectBayesian.ncard_sqCompLists
+#print axioms OR.PerfectBayesian.take_sqComps_mem
+#print axioms OR.PerfectBayesian.exists_take_sqComps
+#print axioms OR.PerfectBayesian.info_sqPos_eq_image
+#print axioms OR.PerfectBayesian.ncard_info_sq
+#print axioms OR.PerfectBayesian.ncard_info_sq_first
+#print axioms OR.PerfectBayesian.sqSteps_append_list
+#print axioms OR.PerfectBayesian.sqHist_append_list
+#print axioms OR.PerfectBayesian.sqHist_prefix
+#print axioms OR.PerfectBayesian.sqHist_prefix_sqPos
+#print axioms OR.PerfectBayesian.sqPos_prefix_sqPos
+#print axioms OR.PerfectBayesian.sqPos_prefix_sqHist_append
+#print axioms OR.PerfectBayesian.sqPos_prefix_sqHist
+#print axioms OR.PerfectBayesian.exists_sqPos_append
+#print axioms OR.PerfectBayesian.sq_isFiniteTerminal_iff
+#print axioms OR.PerfectBayesian.prod_sqMovers
+#print axioms OR.PerfectBayesian.sq_h0
+#print axioms OR.PerfectBayesian.sqPayoff
+#print axioms OR.PerfectBayesian.liftPayoff_sq
+#print axioms OR.PerfectBayesian.sq_isFiniteTerminal_cases
+#print axioms OR.PerfectBayesian.sq_termSet
+#print axioms OR.PerfectBayesian.pathProb_sqPos_of
+#print axioms OR.PerfectBayesian.pathProb_sqHist_of
+#print axioms OR.PerfectBayesian.pathProb_sq
+#print axioms OR.PerfectBayesian.pathProb_sqPos
+#print axioms OR.PerfectBayesian.pathProb_sqPos_sqHist
+#print axioms OR.PerfectBayesian.behavOutcome_sqPos_of
+#print axioms OR.PerfectBayesian.behavOutcome_sq
+#print axioms OR.PerfectBayesian.behavOutcome_sqPos
+#print axioms OR.PerfectBayesian.sqProfile_update
+#print axioms OR.PerfectBayesian.sqBelief_update
+#print axioms OR.PerfectBayesian.condExpPayoff_sq_update
+#print axioms OR.PerfectBayesian.condExpPayoff_sq
+#print axioms OR.PerfectBayesian.condExpPayoff_sq_dev
+#print axioms OR.PerfectBayesian.stepsProb_eq_prod_typeLikelihood
+#print axioms OR.PerfectBayesian.sqTypeWeight
+#print axioms OR.PerfectBayesian.sqTypeWeight_nonneg
+#print axioms OR.PerfectBayesian.behavOutcome_sqPos_eq_weight
+#print axioms OR.PerfectBayesian.sqBelief_eq_bayes
+#print axioms OR.PerfectBayesian.sqBelief_eq_bayes_of_mem
+#print axioms OR.PerfectBayesian.sqTypeLikelihood_pos
+#print axioms OR.PerfectBayesian.sqTypeWeight_append_of_mem
+#print axioms OR.PerfectBayesian.sqTypeWeight_append_of_not
+#print axioms OR.PerfectBayesian.sqTypePosterior
+#print axioms OR.PerfectBayesian.sqTypePosterior_of_mem
+#print axioms OR.PerfectBayesian.sqTypePosterior_of_not_mem
+#print axioms OR.PerfectBayesian.sum_sqTypePosterior
+#print axioms OR.PerfectBayesian.sqTypePosterior_nil
+#print axioms OR.PerfectBayesian.sqTypePosterior_append_of_not
+#print axioms OR.PerfectBayesian.sqTypePosterior_append_congr
+#print axioms OR.PerfectBayesian.sqTypePosterior_append
+#print axioms OR.PerfectBayesian.sum_sqTypeWeight_pos
+#print axioms OR.PerfectBayesian.sqTypePosterior_mem_Icc
+#print axioms OR.PerfectBayesian.infoReach_pos_sq
+#print axioms OR.PerfectBayesian.condExpPayoff_congr_sq
+#print axioms OR.PerfectBayesian.proposition_234_1_general
+#print axioms OR.PerfectBayesian.exercise_234_2_general
+#print axioms OR.PerfectBayesian.claim_12_3_i_general
+#print axioms OR.PerfectBayesian.isWeakPBE_of_conditions_general
+#print axioms OR.PerfectBayesian.isWeakPBE_of_isPBE_general
+#print axioms OR.PerfectBayesian.isTPBE_of_isPBE_general
+#print axioms OR.PerfectBayesian.sqMovers_toSimultaneous
+#print axioms OR.PerfectBayesian.sqBlock_toSimultaneous
+#print axioms OR.PerfectBayesian.sqHist_toSimultaneous_append
+#print axioms OR.PerfectBayesian.sqPos_one_toSimultaneous
+#print axioms OR.PerfectBayesian.sqMovers_toSimultaneous_getElem_opt
+#print axioms OR.PerfectBayesian.sqMovers_toSimultaneous_zero
+#print axioms OR.PerfectBayesian.sqOfAssoc
+#print axioms OR.PerfectBayesian.sqOfAssoc_nil
+#print axioms OR.PerfectBayesian.sqOfAssoc_assocHist
+#print axioms OR.PerfectBayesian.sqOfAssoc_mem
+#print axioms OR.PerfectBayesian.sqOfAssoc_injOn
+#print axioms OR.PerfectBayesian.isFiniteTerminal_sqOfAssoc_iff
+#print axioms OR.PerfectBayesian.sq_isFiniteTerminal_sqOfAssoc
+#print axioms OR.PerfectBayesian.movesAt_sqOfAssoc_iff
+#print axioms OR.PerfectBayesian.movesAt_sqOfAssoc
+#print axioms OR.PerfectBayesian.sq_mem_cases_toSimultaneous
+#print axioms OR.PerfectBayesian.sq_chance_nil_eq_assoc
+#print axioms OR.PerfectBayesian.image_info_sqOfAssoc
+#print axioms OR.PerfectBayesian.sqInfoOfAssoc
+#print axioms OR.PerfectBayesian.sqInfoOfAssoc_val
+#print axioms OR.PerfectBayesian.sqInfoOfAssoc_infoOf
+#print axioms OR.PerfectBayesian.sqInfoOfAssoc_infoOf_sqPos
+#print axioms OR.PerfectBayesian.mem_sqInfoOfAssoc_iff
+#print axioms OR.PerfectBayesian.sqInfoOfAssoc_bijective
+#print axioms OR.PerfectBayesian.sqInfoEquivAssoc
+#print axioms OR.PerfectBayesian.liftPayoff_sqOfAssoc
+#print axioms OR.PerfectBayesian.sqProfile_sqInfoOfAssoc
+#print axioms OR.PerfectBayesian.sqProfile_sqInfoOfAssoc_zero
+#print axioms OR.PerfectBayesian.sqBelief_sqOfAssoc
+#print axioms OR.PerfectBayesian.sq_termSet_eq_image
+#print axioms OR.PerfectBayesian.behavOutcome_sqOfAssoc
+#print axioms OR.PerfectBayesian.condExpPayoff_sqOfAssoc
+#print axioms OR.PerfectBayesian.sq_agrees_assoc
+#print axioms OR.PerfectBayesian.isWeakPBE_of_isPBE_toSimultaneous
+#print axioms OR.PerfectBayesian.proposition_234_1_general_toSimultaneous
+#print axioms OR.PerfectBayesian.assocHist_of_mem
+#print axioms OR.PerfectBayesian.inl_not_mem_actionsAt_assoc
+#print axioms OR.PerfectBayesian.sqComp_inj
+#print axioms OR.PerfectBayesian.mem_actionsAt_sqInfoOfAssoc_iff
+#print axioms OR.PerfectBayesian.sqBehOfAssoc
+#print axioms OR.PerfectBayesian.assocBehOfSq
+#print axioms OR.PerfectBayesian.assocOfSq
+#print axioms OR.PerfectBayesian.sqBelOfAssoc
+#print axioms OR.PerfectBayesian.sqInfoEquivAssoc_symm_apply
+#print axioms OR.PerfectBayesian.assocOfSq_sqOfAssoc
+#print axioms OR.PerfectBayesian.sqBehOfAssoc_self
+#print axioms OR.PerfectBayesian.sqBehOfAssoc_ne
+#print axioms OR.PerfectBayesian.sqBelOfAssoc_sqOfAssoc
+#print axioms OR.PerfectBayesian.sqBehOfAssoc_update
+#print axioms OR.PerfectBayesian.isBehavioral_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.isBehavioral_assocBehOfSq
+#print axioms OR.PerfectBayesian.sqBehOfAssoc_assocBehOfSq
+#print axioms OR.PerfectBayesian.assocBehOfSq_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.isCompletelyMixed_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.isCompletelyMixed_assocBehOfSq
+#print axioms OR.PerfectBayesian.tendsto_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.tendsto_assocBehOfSq
+#print axioms OR.PerfectBayesian.infoFinset_sqInfoOfAssoc
+#print axioms OR.PerfectBayesian.sum_infoFinset_sqInfoOfAssoc
+#print axioms OR.PerfectBayesian.pathProb_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.behavOutcome_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.bayesBeliefs_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.condExpPayoff_sqBehOfAssoc
+#print axioms OR.PerfectBayesian.isBeliefs_sqBelOfAssoc
+#print axioms OR.PerfectBayesian.isSeqEquilibrium_assoc_iff_sq
+#print axioms OR.PerfectBayesian.proposition_234_1_of_general
 #print axioms OR.PerfectBayesian.prof2
 #print axioms OR.PerfectBayesian.prof2_zero
 #print axioms OR.PerfectBayesian.prof2_one

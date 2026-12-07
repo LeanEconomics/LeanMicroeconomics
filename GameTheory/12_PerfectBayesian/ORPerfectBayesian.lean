@@ -7,6 +7,12 @@ import ORPerfectBayesian.Basic
 import ORPerfectBayesian.Associated
 import ORPerfectBayesian.Bridges
 import ORPerfectBayesian.SEtoPBE
+import ORPerfectBayesian.AssociatedGeneral
+import ORPerfectBayesian.InfoCountGeneral
+import ORPerfectBayesian.PayoffGeneral
+import ORPerfectBayesian.SEtoPBEGeneral
+import ORPerfectBayesian.BridgesGeneral
+import ORPerfectBayesian.AgreementGeneral
 import ORPerfectBayesian.Examples
 import ORPerfectBayesian.NoReversal
 import ORPerfectBayesian.Bargaining

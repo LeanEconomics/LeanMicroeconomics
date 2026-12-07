@@ -43,8 +43,20 @@ an argument or state hypotheses explicitly.
    every game of the chapter), and prove two properties the book uses silently for Proposition 234.1:
    perfect recall (`assoc_hasPerfectRecall`) and chance moves with full support
    (`assoc_chanceFullSupport`, from pᵢ(θᵢ) > 0). With simultaneous moves the movers would have to be
-   sequentialised inside information sets (as project 11's `fig248sForm` does for one game); this
-   general construction is OPEN. Lean: `assocForm`, `claim_12_3_b`, `claim_12_3_c`.
+   sequentialised inside information sets (as project 11's `fig248sForm` does for one game). This
+   general construction is now built for every Γ (`sqForm`, AssociatedGeneral): after `(θ, h)` the
+   movers in `P(h)` choose their components one after another in the fixed order
+   `sqMovers F h = (movers F h).toList`, each later mover's information set
+   `I(θᵢ, h, r)` not distinguishing the earlier movers' components (nor others' types), and a
+   chance *assembly* step then records the action vector `x ∈ A(h)` (Dirac; `x` is unique by
+   `comp_inj`); the assembly step also covers `P(h) = ∅`, where `A(h)` is a singleton. Its
+   information sets have `|Θ₋ᵢ| · ∏_{earlier k} |Aₖ(h)|` members (`ncard_info_sq`; `|Θ₋ᵢ|` for the
+   first mover, `ncard_info_sq_first`). Perfect recall and full chance support are proved
+   (`sq_hasPerfectRecall`, `sq_chanceFullSupport`). For one mover per history the general game
+   is the old one with a deterministic chance step after every move (`sq_agrees_assoc`), and its
+   sequential equilibria correspond (`isSeqEquilibrium_assoc_iff_sq`). Lean: `assocForm`,
+   `claim_12_3_b`, `claim_12_3_c` (one mover); `sqForm`, `claim_12_3_b_general`,
+   `claim_12_3_c_general` (general).
 
 7. **Proposition 234.1, p. 234: quantifiers of the product formula.** The book requires
    µ(I(θᵢ, h))(θ, h) = ∏_{j≠i} µⱼ(h)(θⱼ) "for all θ ∈ Θ and h ∈ H", but I(θᵢ, h) exists only for
@@ -55,8 +67,9 @@ an argument or state hypotheses explicitly.
 
 8. **Proposition 234.1, p. 234: class of games.** Stated and proved for Bayesian extensive games
    with observable actions whose game form has one mover per history (`E.toSimultaneous`), the
-   class for which the associated game is built (item 6); the simultaneous-move case is
-   OPEN with the associated game. The associated game's perfect recall (not stated by the book)
+   class for which the associated game is built in Associated (item 6). The general case is
+   `proposition_234_1_general` on `sqForm` (item 27); the old statement is also re-derived from it
+   (`proposition_234_1_of_general`). The associated game's perfect recall (not stated by the book)
    enters through `condExpPayoff_assoc` (no absent-mindedness); it is proved, not assumed
    (`assoc_hasPerfectRecall`). Lean: `proposition_234_1`, `claim_12_3_i`.
 
@@ -230,3 +243,15 @@ an argument or state hypotheses explicitly.
     equilibrium pooling on `3`. The intuitive criterion of Example 244.2 (MWG's (13.AA.4)) is not
     enough here: the pure equilibrium pooling on `5` passes it. Lean: `exercise_246_2_c`,
     `exercise_246_2_c_ic`.
+
+27. **Proposition 234.1, p. 234, with simultaneous moves: beliefs inside the sequentialised
+    information sets.** In the sequentialised associated game (item 6) the information set of
+    the r-th mover `i` after `h` contains `(θ', h)` followed by every choice of components of the
+    earlier movers. Consistency then forces
+    `µ(I)(θ, h, a₁, …, a_r) = ∏_{j≠i} µ'ⱼ(h)(θⱼ) · ∏_{k earlier} σₖ(θₖ)(h)(aₖ)` (the earlier
+    movers' strategies weight their components), and the book's formula
+    `µ(I(θᵢ, h))(θ, h) = ∏_{j≠i} µ'ⱼ(h)(θⱼ)` holds for the marginal on `(θ, h)` (the sum over the
+    members with type profile `θ`). Both are proved, with the PBE conclusion, for every finite
+    BEGOA. The MWG and Tirole bridges use the same belief system `sqBelief G σ µ`. Lean:
+    `sqBelief`, `sum_sqBelief_type`, `proposition_234_1_general`, `exercise_234_2_general`,
+    `claim_12_3_i_general`, `isWeakPBE_of_isPBE_general`, `isTPBE_of_isPBE_general`.

@@ -13,11 +13,13 @@ and Example 236.1, the bargaining Exercise 237.1, signaling games and Spence's e
 (Example 237.2, Exercise 238.1 on finite grids), the Kreps-Wilson chain store (Example 239.1,
 Exercise 243.1 and the claims of pp. 240-243), and the refinements of §12.4: Example 244.1,
 Beer or Quiche (Example 244.2), Example 246.1 and the pre-trial negotiation (Exercise 246.2). The
-audit passed **653 theorems and 887 declarations across 15 modules**. Every numbered item and
+audit passed **847 theorems and 1113 declarations across 21 modules**. Every numbered item and
 exercise subpart is formalised; of the 38 unnumbered claims, the verbal ones (interpretations,
 motivation, Figure 242.1, citations) are listed as such in the [source map](docs/source-map.md),
-and the associated game and Proposition 234.1 are proved for game forms with one mover per
-history (every game of the chapter), the case with simultaneous moves being OPEN. O&R's perfect
+and the associated game and Proposition 234.1 are proved both for game forms with one mover per
+history (every game of the chapter) and, with the simultaneous movers sequentialised inside
+information sets, for every Bayesian extensive game with observable actions (the general
+construction reduces to the one-mover one, sequential equilibria included). O&R's perfect
 Bayesian equilibrium implies MWG's weak perfect Bayesian equilibrium and Tirole's perfect
 Bayesian equilibrium on the associated game (the converses fail), and agrees with MWG's
 signaling-game PBE for pure profiles. Departures from the printed text are in
@@ -46,6 +48,12 @@ come in transitively. See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [Associated](ORPerfectBayesian/Associated.lean) | 36 | §12.3: the associated extensive game (claim 12.3.b), perfect recall, full support, candidates as assessments (claim 12.3.c) |
 | [Bridges](ORPerfectBayesian/Bridges.lean) | 49 | §12.3: O&R PBE ⇒ MWG weak PBE and Tirole PBE (converses fail), signaling games ⇔ MWG Chapter 13 `SignalingGame.IsPBE` |
 | [SEtoPBE](ORPerfectBayesian/SEtoPBE.lean) | 17 | §12.3: Proposition 234.1, Exercise 234.2, claim 12.3.i |
+| [AssociatedGeneral](ORPerfectBayesian/AssociatedGeneral.lean) | 77 | §12.3: the associated game with simultaneous moves (`sqForm`, claim 12.3.b general: movers sequentialised, chance assembly step), perfect recall, full support, strategies and beliefs (claim 12.3.c general) |
+| [InfoCountGeneral](ORPerfectBayesian/InfoCountGeneral.lean) | 6 | §12.3: the size of the information sets of the general associated game |
+| [PayoffGeneral](ORPerfectBayesian/PayoffGeneral.lean) | 32 | §12.3: payoffs, path probabilities, outcomes, conditional expected payoffs and Bayes' rule on the general associated game |
+| [SEtoPBEGeneral](ORPerfectBayesian/SEtoPBEGeneral.lean) | 17 | §12.3: Proposition 234.1, Exercise 234.2, claim 12.3.i with simultaneous moves (correction 27) |
+| [BridgesGeneral](ORPerfectBayesian/BridgesGeneral.lean) | 3 | §12.3: O&R PBE ⇒ MWG weak PBE and Tirole PBE on the general associated game |
+| [AgreementGeneral](ORPerfectBayesian/AgreementGeneral.lean) | 59 | §12.3: with one mover per history the general associated game agrees with the old one (histories, information sets, payoffs, beliefs, sequential equilibria); old Proposition 234.1 from the general one |
 | [Examples](ORPerfectBayesian/Examples.lean) | 78 | §12.3: Example 234.3 (a)-(c), claims 12.3.j, k (each off-path belief from its own trembles); a PBE with suitable trembles is a sequential equilibrium |
 | [NoReversal](ORPerfectBayesian/NoReversal.lean) | 44 | §12.3: the no-reversal refinement (claim 12.3.l), Example 236.1 (SE and PBE), claims 12.3.m, n |
 | [Bargaining](ORPerfectBayesian/Bargaining.lean) | 90 | §12.3: Exercise 237.1 (two-period bargaining, a pure sequential equilibrium) |
