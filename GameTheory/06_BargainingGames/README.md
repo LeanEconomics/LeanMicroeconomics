@@ -19,9 +19,10 @@ horizon chance game with its outcome lottery, the example after (130.1) and the 
 limit through MWG Chapter 22 (Exercise 130.2) (§7.4.4); and three players (the four-state
 construction showing that every agreement is an SPE outcome for `δ ≥ 1/2`, Exercise 131.1)
 (§7.4.5).
-The audit passed **819 theorems and 1082 declarations across 9 modules**. Every numbered item and
-exercise part is formalised. OPEN: the Fishburn-Rubinstein representation theorem (claim 7.2.f:
-the converse is proved, and the representation `δᵗuᵢ` is a hypothesis wherever it is used).
+The audit passed **878 theorems and 1148 declarations across 12 modules**. Every numbered item and
+exercise part is formalised. The Fishburn-Rubinstein representation (claim 7.2.f) is false as
+printed (counterexample) and is proved with Fishburn and Rubinstein's zero-agreement condition or
+with full stationarity; it discharges the representation hypothesis under A2 and in Example 120.1.
 Verbal passages are listed in the
 [source map](docs/source-map.md). Departures from the printed text are in
 [corrections](docs/corrections.md): among them counterexamples to Proposition 122.1 and to the
@@ -50,7 +51,10 @@ chapters they require, and LeanEconomics. See [third-party notices](THIRD_PARTY_
 
 | Module | Theorems | Contents |
 | --- | ---: | --- |
-| [AlternatingOffers](ORBargainingGames/AlternatingOffers.lean) | 68 | §7.1-§7.2: the game form (types I-IV, player function, cells `(x, t)` and `D`), conditions C1-C4 (`IsBargainingPref`), discounted representations, `AlternatingOffersGame`, split-the-pie, claims 7.2.a-j (7.2.f: converse only), Example 120.1 |
+| [AlternatingOffers](ORBargainingGames/AlternatingOffers.lean) | 68 | §7.1-§7.2: the game form (types I-IV, player function, cells `(x, t)` and `D`), conditions C1-C4 (`IsBargainingPref`), discounted representations, `AlternatingOffersGame`, split-the-pie, claims 7.2.a-j (7.2.f: converse; existence in FishburnRubinstein*), Example 120.1 |
+| [FishburnRubinstein](ORBargainingGames/FishburnRubinstein.lean) | 27 | §7.2: claim 7.2.f false as printed (`claim_7_2_f_printed_false`), full stationarity, a zero agreement gives full stationarity |
+| [FishburnRubinsteinRep](ORBargainingGames/FishburnRubinsteinRep.lean) | 15 | §7.2: the representation `δᵗuᵢ` for every `δ` under full stationarity (Debreu utility, fundamental domain) |
+| [FishburnRubinsteinCorollaries](ORBargainingGames/FishburnRubinsteinCorollaries.lean) | 17 | §7.2-§7.3: claim 7.2.f corrected (also Euclidean), common `δ` under A2, Proposition 122.1 without the representation hypothesis, Example 120.1 existence |
 | [OneDeviation](ORBargainingGames/OneDeviation.lean) | 41 | §7.2-§7.3: the one deviation property for infinite games continuous at infinity, Exercise 123.1, Nash equilibria of claims 7.2.k-o (7.2.l corrected) |
 | [Rubinstein](ORBargainingGames/Rubinstein.lean) | 122 | §7.3.1: A1-A4, Pareto frontier, the stationary profile and its subgame perfection, Proposition 122.1 (existence and characterisation, corrected), Steps 1-3, (123.2), (124.1), claims 7.3.a, e-s |
 | [SplitThePie](ORBargainingGames/SplitThePie.lean) | 120 | §7.3.1: claims 7.3.c, d (corrected), Example 125.1, bridges to MWG Chapters 9 and 22, split-the-pie instances of Proposition 122.1, per-period costs (claim 7.3.t, Exercise 125.2 (a) for all `c₁ < c₂`, corrected for `c₁ > 1`, (b)) |

@@ -12,3 +12,6 @@ import ORBargainingGames.Procedures
 import ORBargainingGames.OptingOut
 import ORBargainingGames.Breakdown
 import ORBargainingGames.ThreePlayers
+import ORBargainingGames.FishburnRubinstein
+import ORBargainingGames.FishburnRubinsteinRep
+import ORBargainingGames.FishburnRubinsteinCorollaries

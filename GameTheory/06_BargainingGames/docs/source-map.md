@@ -22,9 +22,11 @@ exercise part (10 units; Exercise 125.2 has parts (a), (b) and Exercise 128.1 pa
 formalised. Unnumbered definitions and claims are named `claim_<chapter>_<section>_<letter>` in
 order of appearance (C1-C4 and A1-A4 have rows of their own; 110 rows in all, 5 of them verbal
 only and 9 more with a verbal remainder or illustrated by a theorem). Items marked
-**listed (verbal)** have no mathematical content. OPEN: the Fishburn-Rubinstein representation
-theorem (claim 7.2.f, used in Example 120.1; the converse is proved and the representation is a
-hypothesis wherever it is used). Departures from the
+**listed (verbal)** have no mathematical content. Claim 7.2.f (the Fishburn-Rubinstein
+representation) is false as printed (C1-C4 do not suffice); it is proved with Fishburn and
+Rubinstein's extra condition (an agreement indifferent to `D`, as under A2 and in Example 120.1) or
+with full stationarity, and the representation hypotheses of the later sections are discharged
+under A2. Departures from the
 printed text are in [corrections](corrections.md).
 
 ## Chapter opener (p. 117)
@@ -49,14 +51,14 @@ printed text are in [corrections](corrections.md).
 | Claim 7.2.d, p. 119 | Player function: P(h) = 1 if h empty or of type I/II with t odd, P(h) = 2 if of type I/II with t even | `altPlayer`, `claim_7_2_d`, `altPlayer_rounds`, `altPlayer_rounds_propose` |
 | Claim 7.2.e, p. 119 | Partition of terminal histories into cells (x, t) (type III with xᵗ = x) and D (type IV); preferences induced from ≿ᵢ on (X × T) ∪ {D} | `agreementOf`, `agreementOf_accept`, `claim_7_2_e`, `altOffersExtGame`, `altOffersExtGame_pref`, `claim_7_2_e_indifferent` |
 | Conditions C1-C4, p. 119 | No agreement worse than D; time is valuable (strict if (x,0) ≻ᵢ D); stationarity; continuity | `IsBargainingPref` |
-| Claim 7.2.f, p. 119 | C1-C4 imply, for every δ ∈ (0,1), a continuous uᵢ with (x,t) ≿ᵢ (y,s) iff δᵗuᵢ(x) ≥ δˢuᵢ(y) (Fishburn-Rubinstein) | OPEN: Fishburn-Rubinstein theorem (no proof in book; used as hypothesis `IsDiscountedRep`/`IsDiscountedRepD`). Converse proved: `claim_7_2_f`; also `nonneg_of_isDiscountedRep`, `isDiscountedRepD_of_isDiscountedRep`, `IsDiscountedRepD.isDiscountedRep` |
+| Claim 7.2.f, p. 119 | C1-C4 imply, for every δ ∈ (0,1), a continuous uᵢ with (x,t) ≿ᵢ (y,s) iff δᵗuᵢ(x) ≥ δˢuᵢ(y) (Fishburn-Rubinstein) | FALSE as printed: `claim_7_2_f_printed_false` (`frCexPref` on `X = [1, 2]`: C1-C4 hold, no `δ ∈ (0,1)`, `u` represents). Corrected: `claim_7_2_f_corrected` (C1-C4 + some `(x₀, 0) ∼ᵢ D`, via `isFullyStationary_of_indifferent_disagreement`), `claim_7_2_f_of_isFullyStationary` (C1, C2, C4 + `IsFullyStationary`, via `exists_isDiscountedRepD_of_isFullyStationary`), Euclidean forms `claim_7_2_f_corrected_euclidean`, `claim_7_2_f_of_isFullyStationary_euclidean`; common `δ` under A2: `exists_commonRep_of_assumptionA2`, `exists_rubinsteinHyp_of_assumptions`, `proposition_122_1_of_topology`, `claim_7_3_s_of_topology`. Converse: `claim_7_2_f`; also `nonneg_of_isDiscountedRep`, `isDiscountedRepD_of_isDiscountedRep`, `IsDiscountedRepD.isDiscountedRep` |
 | Claim 7.2.g, p. 119 | If δᵗuᵢ(x) represents ≿ᵢ then so does εᵗvᵢ(x), vᵢ = uᵢ^{ln ε / ln δ}, for every ε ∈ (0,1) | `claim_7_2_g`, `claim_7_2_g_disagreement`, `rescale_identity`, `rescale_exponent_pos` |
 | Claim 7.2.h, p. 119 | Hence δ > ε in two representations does not mean the first relation is more patient unless vᵢ = uᵢ | `claim_7_2_h` (every discount factor represents the same relation); rest listed (verbal) |
 | Claim 7.2.i, p. 120 | Figure 120.1: first two periods; x⁰, x¹ are one of many available proposals | `claim_7_2_i` |
 | Claim 7.2.j, p. 120 | The bargaining game of alternating offers ⟨X, (≿ᵢ)⟩ | `AlternatingOffersGame`, `AlternatingOffersGame.toExtensiveGame`, `claim_7_2_j` |
 | Example 120.1, p. 120 | Split-the-pie: X = {(x₁,x₂): xᵢ ≥ 0, x₁ + x₂ = 1}; (x,t) ≿ᵢ (y,t) iff xᵢ ≥ yᵢ; D ∼₁ ((0,1),0), D ∼₂ ((1,0),0) | `pieSet`, `Pie`, `pieOf`, `IsSplitThePiePref`, `isCompact_pieSet`, `isConnected_pieSet` |
 | Example 120.1, p. 120 | δᵢᵗwᵢ(xᵢ) with 0 < δᵢ < 1, wᵢ increasing continuous, wᵢ(0) = 0 gives such preferences (C1-C4 + split-the-pie) | `splitPiePref`, `example_120_1`, `splitThePieGame`, instances `splitPiePref_half_id`, `splitThePieHalf` |
-| Example 120.1, p. 120 | "Thus ≿ᵢ can be represented by δᵢᵗwᵢ(xᵢ)" | `example_120_1_rep` (every δᵗu representation is of this form); existence of a representation = Fishburn-Rubinstein (OPEN, see Claim 7.2.f) |
+| Example 120.1, p. 120 | "Thus ≿ᵢ can be represented by δᵢᵗwᵢ(xᵢ)" | `example_120_1_rep` (every δᵗu representation is of this form); existence for every δ ∈ (0,1): `example_120_1_exists`, `example_120_1_eq` (`≿ᵢ = splitPiePref δ w i`), `example_120_1_game`; also `splitThePie_exists_rubinsteinHyp`, `splitThePie_spe_iff_of_isSplitThePiePref` |
 | Claim 7.2.k, p. 121 | For every x* there is a NE with immediate agreement on x*: always propose x*, accept iff x = x* | `claim_7_2_k` (`acceptOnlyProfile`; outcome lemmas `exists_of_agreementOf_outcome`, `agreementOf_outcomeFrom_accept`, `outcomeFrom_rounds_propose`, `outcomeFrom_propose_reject`) |
 | Claim 7.2.l, p. 121 | Alternatively each i accepts x in period t iff (x,t) ≿ᵢ (x*,t) | `claim_7_2_l` (corrected: needs `hx`), `claim_7_2_l_splitThePie`, `splitThePie_pref_of_pref_other`, `claim_7_2_l_instance`; printed claim false for inefficient x*: `claim_7_2_l_printed_false` (`player1ShareGame`) |
 | Claim 7.2.m, p. 121 | Split-the-pie: for every x and t a NE with outcome (x,t) (demand whole pie and reject through t−1, then propose and accept only x) | `claim_7_2_m` (`delayProfile`, `delayProfile_outcome`), `claim_7_2_m_instance` |

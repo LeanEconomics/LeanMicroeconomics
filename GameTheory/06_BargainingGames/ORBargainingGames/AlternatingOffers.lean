@@ -58,8 +58,9 @@ game with perfect information in project 05's framework (`ExtensiveGameForm`, `E
   results that use them, and `Nonempty X` (part of connectedness) is assumed where a type I
   history must be nonterminal.
 * Fishburn and Rubinstein's representation theorem (C1-C4 imply a representation `δᵗ uᵢ(x)` for
-  every `δ ∈ (0, 1)`), quoted without proof, is not proved: it is used as a hypothesis
-  (`IsDiscountedRep`/`IsDiscountedRepD`), and its converse is `claim_7_2_f`.
+  every `δ ∈ (0, 1)`) is false as printed; the counterexample and the corrected theorems are in
+  `FishburnRubinstein*`. Here it is used as a hypothesis (`IsDiscountedRep`/`IsDiscountedRepD`),
+  and its converse is `claim_7_2_f`.
 * The rescaling claim needs `uᵢ ≥ 0` (for real powers); it follows from C2
   (`nonneg_of_isDiscountedRep`).
 * In Example 120.1 "increasing" is read on `[0, 1]` (`StrictMonoOn`), and continuity likewise.
@@ -618,8 +619,8 @@ theorem isDiscountedRepD_of_isDiscountedRep [TopologicalSpace X] {δ : ℝ} (hδ
 /-- **Claim** (O&R, §7.2, p. 119), converse direction of the representation: if `0 < δ < 1`
 and `u : X → ℝ` is continuous and nonnegative, the relation represented by `δᵗ u(x)` on
 `X × T` with `D` valued `0` satisfies the four conditions C1-C4. (The direct direction, that
-C1-C4 imply such a representation for every `δ ∈ (0, 1)`, is Fishburn and Rubinstein's
-theorem, which the book quotes without proof; it is used as a hypothesis.) -/
+C1-C4 imply such a representation for every `δ ∈ (0, 1)`, is false as printed and is proved
+with an extra condition in `FishburnRubinsteinCorollaries`, `claim_7_2_f_corrected`.) -/
 theorem claim_7_2_f [TopologicalSpace X] {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) {u : X → ℝ}
     (hu : Continuous u) (hu0 : ∀ x, 0 ≤ u x) {r : Option (X × ℕ) → Option (X × ℕ) → Prop}
     (hr : IsDiscountedRepD δ u r) : IsBargainingPref r := by
@@ -870,7 +871,7 @@ theorem example_120_1 {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) {w : ℝ → �
 /-- **Example 120.1** (O&R, p. 120), "thus `≿ᵢ` can be represented by `δᵢᵗ wᵢ(xᵢ)`": every
 representation `δᵗ u(x)` (with `D` valued `0`, `u` continuous) of a split-the-pie preference of
 player `i` has this form, `u(x) = w(xᵢ)` with `w` increasing and continuous and `w(0) = 0`.
-The existence of a representation is Fishburn and Rubinstein's theorem (`claim_7_2_f`). -/
+The existence of a representation is `example_120_1_exists` (FishburnRubinsteinCorollaries). -/
 theorem example_120_1_rep {δ : ℝ} {i : Fin 2} {u : Pie → ℝ} (hu : Continuous u)
     {r : Option (Pie × ℕ) → Option (Pie × ℕ) → Prop} (hs : IsSplitThePiePref i r)
     (hr : IsDiscountedRepD δ u r) :

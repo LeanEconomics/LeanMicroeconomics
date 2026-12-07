@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-03T05:19:55.705330+00:00",
-  "theorems": 819,
+  "checked_at_utc": "2026-12-07T01:29:42.042313+00:00",
+  "theorems": 878,
   "module_theorems": {
     "ORBargainingGames/AlternatingOffers.lean": 68,
     "ORBargainingGames/OneDeviation.lean": 41,
@@ -10,9 +10,12 @@
     "ORBargainingGames/Procedures.lean": 80,
     "ORBargainingGames/OptingOut.lean": 104,
     "ORBargainingGames/Breakdown.lean": 118,
-    "ORBargainingGames/ThreePlayers.lean": 130
+    "ORBargainingGames/ThreePlayers.lean": 130,
+    "ORBargainingGames/FishburnRubinstein.lean": 27,
+    "ORBargainingGames/FishburnRubinsteinRep.lean": 15,
+    "ORBargainingGames/FishburnRubinsteinCorollaries.lean": 17
   },
-  "audited_declarations": 1082,
+  "audited_declarations": 1148,
   "declarations": [
     {
       "name": "OR.BargainingGames.rounds",
@@ -5423,6 +5426,336 @@
       "name": "OR.BargainingGames.exercise_131_1_printed_false",
       "kind": "theorem",
       "module": "ORBargainingGames/ThreePlayers.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsFullyStationary",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsFullyStationary.shift",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsFullyStationary.stationary_succ",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsFullyStationary.stationary_same",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexShift",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexVal",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_none_right",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexVal_continuous",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_isBargainingPref",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexOne",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexTwo",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_one_one_two_two",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_not_two_one_one_zero",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_not_isFullyStationary",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frCexPref_not_isDiscountedRep",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_2_f_printed_false",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_congr",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_add",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.indifferent_disagreement_of_zero",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.isSeqClosed_pref_left",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.isSeqClosed_pref_right",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.isClosed_pref_left",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.isClosed_pref_right",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_indifferent_of_between",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_delayed_equiv_of_pref",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_delayed_equiv",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.delayed_equiv_propagate",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_delayed_equiv_iff",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_iterate_iff",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.indifferent_iterate",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_iff_iterate",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.isFullyStationary_of_indifferent_disagreement",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinstein.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsFullyStationary.indifferent_shift",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frLevel",
+      "kind": "def",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frLevel_lo",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frLevel_hi",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frLevel_le_frLevel_iff",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.frLevel_inv",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.exists_pow_mul_eq_pow_mul",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.not_strict_of_forall_pref",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.lt_of_fundamental",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.pref_iff_frLevel",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.continuous_of_isDiscountedRepD",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_fundamental",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_time_zero_utility",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_zero",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_strict",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.exists_isDiscountedRepD_of_isFullyStationary",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinRep.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_2_f_of_isFullyStationary",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_2_f_corrected",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_2_f_corrected_euclidean",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_2_f_of_isFullyStationary_euclidean",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.exists_commonRep_of_indifferent_disagreement",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.AssumptionA2.exists_indifferent_disagreement",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.exists_commonRep_of_assumptionA2",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.exists_rubinsteinHyp_of_assumptions",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.proposition_122_1_of_topology",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.claim_7_3_s_of_topology",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.compactSpace_pie",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.connectedSpace_pie",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.example_120_1_exists",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.example_120_1_eq",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.example_120_1_game",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.splitThePie_exists_rubinsteinHyp",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
+    },
+    {
+      "name": "OR.BargainingGames.splitThePie_spe_iff_of_isSplitThePiePref",
+      "kind": "theorem",
+      "module": "ORBargainingGames/FishburnRubinsteinCorollaries.lean"
     }
   ],
   "full_build": "passed",
@@ -10513,10 +10846,315 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "OR.BargainingGames.IsFullyStationary": [],
+    "OR.BargainingGames.IsFullyStationary.shift": [],
+    "OR.BargainingGames.IsFullyStationary.stationary_succ": [
+      "propext"
+    ],
+    "OR.BargainingGames.IsFullyStationary.stationary_same": [
+      "propext"
+    ],
+    "OR.BargainingGames.frCexShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_none_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexVal_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_isBargainingPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_one_one_two_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_not_two_one_one_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_not_isFullyStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frCexPref_not_isDiscountedRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_2_f_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.indifferent_disagreement_of_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.isSeqClosed_pref_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.isSeqClosed_pref_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.isClosed_pref_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.isClosed_pref_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_indifferent_of_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_delayed_equiv_of_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_delayed_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.delayed_equiv_propagate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_delayed_equiv_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_iterate_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.indifferent_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_iff_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.isFullyStationary_of_indifferent_disagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsFullyStationary.indifferent_shift": [],
+    "OR.BargainingGames.frLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frLevel_lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frLevel_hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frLevel_le_frLevel_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.frLevel_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.exists_pow_mul_eq_pow_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.not_strict_of_forall_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.lt_of_fundamental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.pref_iff_frLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.continuous_of_isDiscountedRepD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_fundamental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_time_zero_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.IsBargainingPref.exists_isDiscountedRepD_of_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.exists_isDiscountedRepD_of_isFullyStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_2_f_of_isFullyStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_2_f_corrected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_2_f_corrected_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_2_f_of_isFullyStationary_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.exists_commonRep_of_indifferent_disagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.AssumptionA2.exists_indifferent_disagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.exists_commonRep_of_assumptionA2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.exists_rubinsteinHyp_of_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.proposition_122_1_of_topology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.claim_7_3_s_of_topology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.compactSpace_pie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.connectedSpace_pie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.example_120_1_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.example_120_1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.example_120_1_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.splitThePie_exists_rubinsteinHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.BargainingGames.splitThePie_spe_iff_of_isSplitThePiePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
-    "ORBargainingGames/AlternatingOffers.lean": "e966d0b51d6c58abf183f4ecdbffa8cac6f93785f8e8eb45684786a13c8f3749",
+    "ORBargainingGames/AlternatingOffers.lean": "3b1862ab9f1d6d9fe7dbb054c193dcbbc1cc1e0279defd9eef6f81cfa274f4a4",
     "ORBargainingGames/OneDeviation.lean": "48a03b7feb3aebad9e734934682afd65c630d20b6903b32013140de2693c9496",
     "ORBargainingGames/Rubinstein.lean": "7ea7a74d88712c76a7bae0b676aef7dc0adb9154fd24010a852baa55b343317e",
     "ORBargainingGames/SplitThePie.lean": "f79992df79290857f92f875380bda163c00af07d5d49579adca2006e85ce9dbd",
@@ -10525,15 +11163,18 @@
     "ORBargainingGames/OptingOut.lean": "681bb478f3fda1d837d64563508200f3cb76e487249cc8d0670f5bb21e321011",
     "ORBargainingGames/Breakdown.lean": "b15c0bfa4db61a5c9dac41c24130caf89288604b9b2f215b4363dc95cbe5d439",
     "ORBargainingGames/ThreePlayers.lean": "d7dd1ecba290e5237a3741b22364574e98fba1d8387018f8213c2a124b6943a2",
-    "ORBargainingGames.lean": "57ff54e0298b6c9d1fde18e0d8d3164c62ef134abb918933ad545088c3cf6bb1",
+    "ORBargainingGames/FishburnRubinstein.lean": "1a1a51fdf69b859c75574fbfdac2f81ad5957faed61ce353a4dfe1931199728f",
+    "ORBargainingGames/FishburnRubinsteinRep.lean": "f2a89f46a0a1fee51eee5046823c9c5a098240ec351c0b36fe82d69ead47928f",
+    "ORBargainingGames/FishburnRubinsteinCorollaries.lean": "6779415beeb2796c70b2b0f17ab6d7d2f80a12abbed27b22cd04d6989cfba0fd",
+    "ORBargainingGames.lean": "354ec36585f1c709f779dafa48dad7e7ef89bc39ccd8cfad302e0370e94bd5ed",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "4c3aaa3a4a92d00b906a659dffb56f72f193e7fd37151e69fea4f78dbb7cea34",
     "lake-manifest.json": "11b8e22039c72337214eb97214527b704e0e362a3be1b68efccc027a6a35bb37",
-    "proof-manifest.json": "4c6fcb873588230404d9db142548496e3461c552ebaa8b54b68b5d8c3e97d9a1",
+    "proof-manifest.json": "94f589caeefad3d58d71ab61020307d8349fc5ee4fd1c96f5abab9a25339d451",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "92d50a11429c4d6294008ec00520b1d9b08765ccbe40602cf5e69c7d888b9e07",
+  "fresh_audit_sha256": "1b23b5d2ac45b157821e8305d70a818b25b46123ad07f7d51f079cc92de90364",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein, Chapter 7: the bargaining game of alternating offers, its subgame perfect equilibrium, and variations (procedure, payoffs, risk of breakdown, more than two players).",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), Chapter 7. Exact scope: docs/source-map.md."
