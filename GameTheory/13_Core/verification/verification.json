@@ -1,0 +1,4334 @@
+{
+  "checked_at_utc": "2026-12-05T19:32:16.725486+00:00",
+  "theorems": 280,
+  "module_theorems": {
+    "ORCore/Basic.lean": 31,
+    "ORCore/Examples.lean": 20,
+    "ORCore/Exercises13_2.lean": 19,
+    "ORCore/Balanced.lean": 23,
+    "ORCore/Market.lean": 25,
+    "ORCore/MarketEquilibrium.lean": 38,
+    "ORCore/ReplicatedMarket.lean": 12,
+    "ORCore/Exchange.lean": 47,
+    "ORCore/Replica.lean": 24,
+    "ORCore/Exercise274.lean": 32,
+    "ORCore/ExchangeExistence.lean": 9
+  },
+  "audited_declarations": 430,
+  "declarations": [
+    {
+      "name": "OR.Core.TUGame",
+      "kind": "structure",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.mk",
+      "kind": "constructor",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.N",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.v",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.v_empty",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.definition_257_1",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.IsCoalition",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.coalitionSum",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.coalitionSum_eq",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.coalitionSum_empty",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.coalitionSum_union",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.isCoalition_self",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsCohesive",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.definition_258_1",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsSuperadditive",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.sum_le_of_superadditive",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_1_a",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.ofWeights",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.ofWeights_isSuperadditive",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsSFeasible",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsFeasible",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.Blocks",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.core",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.definition_258_2",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.blocks_iff",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_2_a",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.mem_core_iff",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_2_b",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.ofWeights_mem_core",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.labelEmb",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.labelEmb_mem",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.map_labelEmb_subset",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.exists_map_labelEmb",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.univ_map_labelEmb",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toMWG",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toMWGPayoff",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.core_iff_mem_tuCore",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toMWGPayoff_surjective",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.tuCore_toMWG_eq_image",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame",
+      "kind": "structure",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.mk",
+      "kind": "constructor",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.N",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.V",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.pref",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.pref_total",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.pref_trans",
+      "kind": "projection",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.StrictPref",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.Blocks",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.core",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.definition_268_2",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.definition_268_3",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toNTU",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toNTU_strictPref",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_5_a",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_5_b",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toNTU_N",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_5_c",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.IsRepresentedBy",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.toNTU_isRepresentedBy",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.toMWG",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.utilVec",
+      "kind": "def",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.CoalitionalGame.core_iff_mem_ntuCore",
+      "kind": "theorem",
+      "module": "ORCore/Basic.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.worth_le_sum_of_mem_core",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.mem_core_congr",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.core_eq_tuCore_of_N_univ",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.majority3Game",
+      "kind": "def",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_259_1_a",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_259_1_b",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.treasureGame",
+      "kind": "def",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.pair_constraints_sum",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.treasureGame_pair",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_259_2_a",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_259_2_b",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.prodGame",
+      "kind": "def",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.increments_mul_le_of_concave",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.exercise_259_3",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.exercise_259_3_concave",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.indivGame",
+      "kind": "def",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.sum_split_buyers_sellers",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.indivGame_core_facts",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_260_1",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.indivGame_glove_v",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_260_1_glove",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.exercise_260_2",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.majorityGame",
+      "kind": "def",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.majorityGame_core_eq_empty",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.example_260_3",
+      "kind": "theorem",
+      "module": "ORCore/Examples.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsConvex",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.isConvexGame_of_isConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_260_4",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_260_4_nonempty",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.squareGame",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.squareGame_isConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsSimple",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsVeto",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.core_eq_of_isSimple",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_1_a",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_1_b",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.majority3Game_one_isSimple_noVeto",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.unanimityGame",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.unanimityGame_isSimple_veto",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsZerosum",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsAdditive",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_2",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.majority3Game_one_zerosum_not_additive",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.lakePayoff",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.lakePayoff_isGreatest",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.lakeGame",
+      "kind": "def",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_3_a",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.lake_sub_mul_nonneg",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.lakeGame_v_N",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_3_b_nonempty",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_3_b_singleton",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_3_b_not_singleton",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.exercise_261_3_b",
+      "kind": "theorem",
+      "module": "ORCore/Exercises13_2.lean"
+    },
+    {
+      "name": "OR.Core.coalitions",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.mem_coalitions",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.charVec",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.sum_filter_mem_eq",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.sum_smul_charVec_apply",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.sum_coalitions_swap",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.IsBalancedCollection",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.isBalancedCollection_iff",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.isBalancedCollection_of_nonneg",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.IsBalanced",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_3_a",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_3_b",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.isBalanced_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.isBalanced_of_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.isBalanced_iff_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.proposition_262_1",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.bondareva_shapley",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.balancingCone",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.balancingRay",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.balancingDot",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.balancingDot_sum",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.balancingDot_charVec",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.charVec_mem_balancingCone",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_3_e",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_3_e_core",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_3_e_separation",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise263Game",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise263Weights",
+      "kind": "def",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise263Weights_support",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise_263_2_balanced",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise_263_2_not_balanced",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.exercise_263_2",
+      "kind": "theorem",
+      "module": "ORCore/Balanced.lean"
+    },
+    {
+      "name": "OR.Core.market_mem_orthant_iff",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket",
+      "kind": "structure",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.mk",
+      "kind": "constructor",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.N",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.h\u2113",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.\u03c9",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.\u03c9_mem",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.f",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.f_nonneg",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.f_cont",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.f_mono",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.f_concave",
+      "kind": "projection",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.allocSet",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.IsAllocation",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.output",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.worth",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.worth_eq_of_max",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.worth_empty",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.allocSet_nonempty",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.isCompact_allocSet",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.continuousOn_output",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_a",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_a_nonneg",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.game",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.eq_264_1",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.core",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_a_superadditive",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.game_isCohesive",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.game_isBalanced",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.proposition_264_2",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.minMarket",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.minMarket_worth",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example265Endow",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example265Endow_mem",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example265Market",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example_265_1_a",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example_265_1_b",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.TUGame.core_congr",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.example_265_1_c",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise265Endow",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise265Market",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise_265_2_a_worth",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise_265_2_a",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.syndicateBlocks",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.syndicateGame",
+      "kind": "def",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.syndicateGame_worth",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.syndicate_sum",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise_265_2_b_core",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.exercise_265_2_b",
+      "kind": "theorem",
+      "module": "ORCore/Market.lean"
+    },
+    {
+      "name": "OR.Core.market_dot_sum_sub",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_dot_le_dot",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.sum_dot_alloc",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.SolvesAgentProblem",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.IsCompEq",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.compPayoff",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_g",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.proposition_267_1",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.avgEndow",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.splitOn",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.card_smul_avgEndow",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.avgEndow_mem",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.splitOn_mem",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.sum_dot_sub_avg",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_c",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_c_split",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.IsSupergradientAt",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.IsSupergradientAt.nonneg",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_d",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_e",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_isOpen_posNeg",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_not_mem_interior",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_clm_apply",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.sepPrice",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.sepPrice_apply",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_supporting_hyperplane",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_d_exists",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market_sqrt_beats_line",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_d_no_tangent",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.oneInputMarket",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.oneInputMarket_alloc",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.oneInputMarket_payoff",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.marketSqrt",
+      "kind": "abbrev",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_h_printed_false",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.marketLin",
+      "kind": "abbrev",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_e_printed_false",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.prodSet",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.aggProdSet",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.upperSet267",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.IsSolution267",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.MarketWeaklySeparates",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.topUp",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.topUp_spec",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.solvesAgentProblem_add",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_solution_exists",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.TPMarket.convex_aggProdSet",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_not_disjoint",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_separation",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_prices",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_ce_of_alloc",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.marketZero",
+      "kind": "abbrev",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market267Hyperplane",
+      "kind": "def",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.market267Hyperplane_apply",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.exercise_267_2_printed_false",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_4_h",
+      "kind": "theorem",
+      "module": "ORCore/MarketEquilibrium.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp",
+      "kind": "structure",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.mk",
+      "kind": "constructor",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.nonneg",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.cont",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.mono",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.concave",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.zero_left",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.one_zero",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.lim",
+      "kind": "projection",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.exercise268Hyp_min",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.endow268",
+      "kind": "def",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.intAllocSet268",
+      "kind": "def",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.market268ToReal",
+      "kind": "def",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.intWorth268",
+      "kind": "def",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.market268ToReal_eq",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.endow268_zero",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.endow268_one",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.sum_endow268",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.market268_mem_orthant",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.Exercise268Hyp.mono_one",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.intWorth268_eq",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.indivGame268",
+      "kind": "def",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.exercise_268_1_a_fhat",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.exercise_268_1_a",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.market268_mul_increment_small",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.exercise_268_1",
+      "kind": "theorem",
+      "module": "ORCore/ReplicatedMarket.lean"
+    },
+    {
+      "name": "OR.Core.PrefNondecreasing",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy",
+      "kind": "structure",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.mk",
+      "kind": "constructor",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.h\u2113",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.\u03c9",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.\u03c9_mem",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.total_pos",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref_rational",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref_nondecreasing",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref_cont",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref_quasiConcave",
+      "kind": "projection",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.nonempty",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.strict_of_pref_of_strict",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.pref_of_le",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exch_prefMonotone_of_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exch_lns_of_prefMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.prefStronglyMonotone_of_strictlyConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.IsAllocation",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.IsCompEq",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.eq_269_1",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.IsCompAlloc",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_e",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.BundleProfile",
+      "kind": "abbrev",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.game",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.core",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.Blocks",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_f",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.mem_core_iff",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_g",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.core_pref_endowment",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.core_not_dominated",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_h",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.proposition_272_1",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.proposition_272_1_alloc",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_j",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.toMWG",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.isFeasible_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.core_subset_toMWG_core",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.isCompEq_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.walras_price_nonneg",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.walras_price_ne_zero",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.walras_price_pos",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.walras_isAllocation",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.isCompEq_iff_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.isCompAlloc_iff_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.core_eq_toMWG_core",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.toMWG_standing",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.replica",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.replica_toMWG",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.exists_compEq_of_walras",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.generalExistenceHyp",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_utility",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinU",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinU_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinU_prefConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.linearExchange",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.linearExchange_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exch_sqrtU_strictlyConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exch_sqrtU_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.sqrtExchange",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.sqrtExchange_standing",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchUnitEndow",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchUnitEndow_mem",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchUnitEndow_total",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinearBox",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchSwapAlloc",
+      "kind": "def",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchSwapAlloc_injective",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinearBox_compEq",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_d",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_example",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_utility_example",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.exchLinearBox_core_eq",
+      "kind": "theorem",
+      "module": "ORCore/Exchange.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.replica_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.replica_core_eq_mwg",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.lemma_272_2",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.lemma_272_2_types",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.repTypeAvg",
+      "kind": "def",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.sum_typeAlloc",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_m_sum",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_m_worst",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_m_strict",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.isAllocation_typeAlloc_iff",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.mem_core_of_typeAlloc",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.typeAlloc_core_mono",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_n",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.mem_CN_iff",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.proposition_273_1",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_q",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.proposition_273_1_iff",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_o_pos",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_o_eps",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_o_alloc",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_o_theta",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_p",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_p_assoc",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.repOnesEndow",
+      "kind": "def",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.repSqrtEconomy",
+      "kind": "def",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.repSqrtEconomy_hyp",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.repSqrtEconomy_noTrade_compAlloc",
+      "kind": "theorem",
+      "module": "ORCore/Replica.lean"
+    },
+    {
+      "name": "OR.Core.ex274Lin",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274Min",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274U",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_prefConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274U_concave",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274U_continuous",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274U_mono",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274Economy",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_not_strictlyConvex",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274Emb",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_sum_apply",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_sum_coalition",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_total",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_total_lin",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_strict0",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_strict1",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.Ex274Form",
+      "kind": "def",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274Form_iff",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_opt0",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_opt1",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_compEq_imp",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_compEq",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_compAlloc",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_compAlloc_one",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_blocks",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_lin_ge",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_diag",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_sum",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_min_le",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_pair",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_core_min_eq",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_core_subset",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_core",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274_sum_one",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.exercise_274_1_core_one",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_k",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_p_printed_false",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ex274Form_half",
+      "kind": "theorem",
+      "module": "ORCore/Exercise274.lean"
+    },
+    {
+      "name": "OR.Core.ExchangeEconomy.exists_compEq_of_priv",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_indecomposable",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchZeroEndow",
+      "kind": "def",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchZeroEndow_mem",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchZeroEndow_total",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_stronglyMonotone_example",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchCrossU",
+      "kind": "def",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchCrossU_prefConvex",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchCrossBox",
+      "kind": "def",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchCrossD",
+      "kind": "def",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.exchCrossBox_not_stronglyMonotone",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    },
+    {
+      "name": "OR.Core.claim_13_6_b_indecomposable_example",
+      "kind": "theorem",
+      "module": "ORCore/ExchangeExistence.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.Core.TUGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.v_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.definition_257_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.IsCoalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.coalitionSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.coalitionSum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.coalitionSum_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.coalitionSum_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.isCoalition_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsCohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.definition_258_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsSuperadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.sum_le_of_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.ofWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.ofWeights_isSuperadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsSFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.Blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.definition_258_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.blocks_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.mem_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.ofWeights_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.labelEmb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.labelEmb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.map_labelEmb_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exists_map_labelEmb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.univ_map_labelEmb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toMWGPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.core_iff_mem_tuCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toMWGPayoff_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.tuCore_toMWG_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.mk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.N": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.V": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.pref": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.pref_total": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.pref_trans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.StrictPref": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.Blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.definition_268_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.definition_268_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toNTU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toNTU_strictPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toNTU_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.IsRepresentedBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.toNTU_isRepresentedBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.utilVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.CoalitionalGame.core_iff_mem_ntuCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.worth_le_sum_of_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.mem_core_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.core_eq_tuCore_of_N_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.majority3Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_259_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_259_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.treasureGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.pair_constraints_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.treasureGame_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_259_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_259_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.prodGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.increments_mul_le_of_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_259_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_259_3_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.indivGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_split_buyers_sellers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.indivGame_core_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_260_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.indivGame_glove_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_260_1_glove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_260_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.majorityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.majorityGame_core_eq_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_260_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.isConvexGame_of_isConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_260_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_260_4_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.squareGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.squareGame_isConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsSimple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsVeto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.core_eq_of_isSimple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.majority3Game_one_isSimple_noVeto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.unanimityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.unanimityGame_isSimple_veto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsZerosum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsAdditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.majority3Game_one_zerosum_not_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lakePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lakePayoff_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lakeGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lake_sub_mul_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lakeGame_v_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_3_b_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_3_b_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_3_b_not_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_261_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.coalitions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.mem_coalitions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.charVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_filter_mem_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_smul_charVec_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_coalitions_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.IsBalancedCollection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.isBalancedCollection_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.isBalancedCollection_of_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.IsBalanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.isBalanced_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.isBalanced_of_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.isBalanced_iff_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_262_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.bondareva_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.balancingCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.balancingRay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.balancingDot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.balancingDot_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.balancingDot_charVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.charVec_mem_balancingCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_3_e_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_3_e_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise263Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise263Weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise263Weights_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_263_2_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_263_2_not_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_263_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_mem_orthant_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.h\u2113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.\u03c9_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.f_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.f_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.f_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.f_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.IsAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.worth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.worth_eq_of_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.worth_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.allocSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.isCompact_allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.continuousOn_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_a_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.eq_264_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_a_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.game_isCohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.game_isBalanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_264_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.minMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.minMarket_worth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example265Endow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example265Endow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example265Market": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_265_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_265_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TUGame.core_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.example_265_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise265Endow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise265Market": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_265_2_a_worth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_265_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.syndicateBlocks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.Core.syndicateGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.syndicateGame_worth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.syndicate_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_265_2_b_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_265_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_dot_sum_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_dot_le_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.sum_dot_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.SolvesAgentProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.IsCompEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.compPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_267_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.avgEndow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.splitOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.card_smul_avgEndow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.avgEndow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.splitOn_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.sum_dot_sub_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_c_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.IsSupergradientAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.IsSupergradientAt.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_isOpen_posNeg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_not_mem_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_clm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sepPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sepPrice_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_supporting_hyperplane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_d_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market_sqrt_beats_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_d_no_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.oneInputMarket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.oneInputMarket_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.oneInputMarket_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.marketSqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_h_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.marketLin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_e_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.prodSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.aggProdSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.upperSet267": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.IsSolution267": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.MarketWeaklySeparates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.topUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.topUp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.solvesAgentProblem_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_solution_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.TPMarket.convex_aggProdSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_not_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_ce_of_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.marketZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market267Hyperplane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market267Hyperplane_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_267_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.zero_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.one_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.lim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise268Hyp_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.endow268": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.intAllocSet268": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market268ToReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.intWorth268": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market268ToReal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.endow268_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.endow268_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_endow268": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market268_mem_orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Exercise268Hyp.mono_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.intWorth268_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.indivGame268": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_268_1_a_fhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_268_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.market268_mul_increment_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_268_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.PrefNondecreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.h\u2113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.\u03c9_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.total_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref_nondecreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref_quasiConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.strict_of_pref_of_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.pref_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exch_prefMonotone_of_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exch_lns_of_prefMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.prefStronglyMonotone_of_strictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.IsAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.IsCompEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.eq_269_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.IsCompAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.BundleProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.Blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.mem_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.core_pref_endowment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.core_not_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_272_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_272_1_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.isFeasible_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.core_subset_toMWG_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.isCompEq_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.walras_price_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.walras_price_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.walras_price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.walras_isAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.isCompEq_iff_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.isCompAlloc_iff_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.core_eq_toMWG_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.toMWG_standing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.replica": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.replica_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.exists_compEq_of_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.generalExistenceHyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinU_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinU_prefConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.linearExchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.linearExchange_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exch_sqrtU_strictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exch_sqrtU_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sqrtExchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sqrtExchange_standing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchUnitEndow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchUnitEndow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchUnitEndow_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinearBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchSwapAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchSwapAlloc_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinearBox_compEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_utility_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchLinearBox_core_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.replica_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.replica_core_eq_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lemma_272_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.lemma_272_2_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.repTypeAvg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.sum_typeAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_m_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_m_worst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_m_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.isAllocation_typeAlloc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.mem_core_of_typeAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.typeAlloc_core_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.mem_CN_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_273_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.proposition_273_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_o_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_o_eps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_o_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_o_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_p_assoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.repOnesEndow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.repSqrtEconomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.repSqrtEconomy_hyp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.repSqrtEconomy_noTrade_compAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_prefConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274U_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274U_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274U_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Economy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_not_strictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Emb": [],
+    "OR.Core.ex274_sum_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_sum_coalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_total_lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_strict0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_strict1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.Ex274Form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Form_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_opt0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_opt1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_compEq_imp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_compEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_compAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_compAlloc_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_lin_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_min_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_core_min_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_core_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274_sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exercise_274_1_core_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_p_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ex274Form_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.ExchangeEconomy.exists_compEq_of_priv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_indecomposable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchZeroEndow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchZeroEndow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchZeroEndow_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_stronglyMonotone_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchCrossU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchCrossU_prefConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchCrossBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.exchCrossD": [],
+    "OR.Core.exchCrossBox_not_stronglyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.Core.claim_13_6_b_indecomposable_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORCore/Basic.lean": "51891deecd0438acf60ad2c0c3fce75a7d51b3662cc79af820b046e7f03566ad",
+    "ORCore/Examples.lean": "a73002a686a174976aadb8c7dc540c3344cc1f8da769a080d75e217d14c0de68",
+    "ORCore/Exercises13_2.lean": "e63f5e273d5839f85bdc2b93c9865e5cdc2611dfb124976ad2887d53c771d09c",
+    "ORCore/Balanced.lean": "bb539a059219868f78d1cd76beb61c3adec8a9edb72a1c4e81a851e59595c6bb",
+    "ORCore/Market.lean": "d86a1e42dd0c8b3187271ba9da6a8519f4e7e96ec701e09e23b774d6a905081e",
+    "ORCore/MarketEquilibrium.lean": "df0c695295c15d4302716f3e2ce230a0266edfb6c34d69e70f0eddfa0e3c8d54",
+    "ORCore/ReplicatedMarket.lean": "41e5339a6c623e70339ca5a7c10792610dd13fb859053a287bdb484c3824d8ff",
+    "ORCore/Exchange.lean": "6887e7cc3c61a180a83e152dada72f6866f0286d06e84e63bd8b843a288c0a8d",
+    "ORCore/Replica.lean": "3eec413d91b24271a13139984bb2270494d2339f437d3e99d6a05c54429f236b",
+    "ORCore/Exercise274.lean": "0533aa48fe8efc1023a21055934801bd22e1a848d04e1f2f8ab2bda3d69a0789",
+    "ORCore/ExchangeExistence.lean": "d6f56f30d9216472d4794addd2c52b72e5c812becc65f8deee4db49c6df893c0",
+    "ORCore.lean": "8019d02b268e7b5d66df4a06c192e91a28149a06540dc2d9c6bf817a89346221",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ae6ed3735294014463a80826acd9da33f802195400801fdfa4b2b62018993d5f",
+    "lake-manifest.json": "8b51420f3b4066ba25788d9c972a4b084ef6d60f17e695ec197c3cea2553a059",
+    "proof-manifest.json": "1a35d8b1c83aac7b4021882fff92b78fe022c8b81bc918b966f1832f738ac78d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "f14e68713fbf7b01982ea34ad2c87d766a7681c6a91d537caefb38fd256da1b1",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 13 (The Core), pp. 257-275",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 13. Exact scope: docs/source-map.md."
+}

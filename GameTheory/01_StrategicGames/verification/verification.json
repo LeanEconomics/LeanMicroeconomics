@@ -1,0 +1,5835 @@
+{
+  "checked_at_utc": "2026-12-02T07:54:28.205526+00:00",
+  "theorems": 413,
+  "module_theorems": {
+    "ORStrategicGames/Basic.lean": 55,
+    "ORStrategicGames/NashEquilibrium.lean": 42,
+    "ORStrategicGames/BayesianGame.lean": 30,
+    "ORStrategicGames/Examples.lean": 34,
+    "ORStrategicGames/AuctionsAttrition.lean": 53,
+    "ORStrategicGames/Location.lean": 66,
+    "ORStrategicGames/Existence.lean": 35,
+    "ORStrategicGames/StrictlyCompetitive.lean": 51,
+    "ORStrategicGames/BayesianExamples.lean": 47
+  },
+  "audited_declarations": 606,
+  "declarations": [
+    {
+      "name": "OR.StrategicGames.IsPreference",
+      "kind": "structure",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.mk",
+      "kind": "constructor",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.complete",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.refl",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.trans",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_f",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isPreference_iff_rational",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isPreference_of_represents",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_irrefl",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_of_strict_of_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_of_pref_of_strict",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_trans",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.indifferent_refl",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.indifferent_symm",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.indifferent_trans",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.indifferent_equivalence",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.not_pref_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_iff_not_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.pref_iff_strict_or_indifferent",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPreference.strict_or_indifferent_or_strict",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel",
+      "kind": "structure",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel.mk",
+      "kind": "constructor",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel.conseq",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel.pref",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel.isPreference",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_4_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.argmaxOn",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.RationalChoiceModel.optimal",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_4_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_4_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.expectedUtility",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.savageValue",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_4_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_4_d_choice",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.CoordGe",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.CoordGt",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.nonnegOrthant",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_a_gt_ne_lt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IncreasingFn",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.NondecreasingFn",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ConcaveFn",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.Profile",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.OthersProfile",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.others",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.combine",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.others_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.combine_self",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.combine_of_ne",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.others_combine",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.combine_others",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.others_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.SeqContinuousPref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_g",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.seqContinuousPref_iff_continuousPreference",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.seqContinuousPref_of_represents",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.QuasiConcavePref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrictlyQuasiConcavePref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_h",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsPartitionOf",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_i",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ParetoEfficient",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StronglyParetoEfficient",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_k",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_k_empty",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_k_converse_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsFinAddProb",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfProb",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfProb_isFinAddProb",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsFinAddProb.eq_sum",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_l",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hyperfilterProb",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_1_7_l_printed_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame",
+      "kind": "structure",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.mk",
+      "kind": "constructor",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.pref",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isPreference",
+      "kind": "projection",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsStrategicGameData",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.definition_11_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsFiniteGame",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.ofPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.definition_11_1_example",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsPayoffRep",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.ofPayoff_isPayoffRep",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isPayoffRep_iff_eq_ofPayoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.PrintedPayoffRep",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_d_printed_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_d_corrected",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.consequencePref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.ofConsequences",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lotteryPref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfLotteryPref",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.figure_13_1",
+      "kind": "def",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_1_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Basic.lean"
+    },
+    {
+      "name": "OR.StrategicGames.others_eq_others_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eq_of_others_eq_of_apply_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.combine_others_self",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eq_update_of_others_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsNashEquilibrium",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.definition_14_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_iff_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_iff_not_strict",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsNashEquilibrium.pref_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.bestResponse",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.claim_2_2_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.mem_bestResponse_iff_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.claim_2_2_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.claim_2_2_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.bestResponseCorr",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.mem_bestResponseCorr",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.claim_2_4_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.claim_2_6_f",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.bestResponse_ofPayoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsPayoffRep.isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsPayoffRep.isNashEquilibrium_iff_of_isPayoffRep",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.ofPayoff_comp_strictMono",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_comp",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.trueGame",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.trueGame_bestResponse_isNashEquilibrium",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prof2",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prof2_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prof2_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eq_prof2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.update_prof2_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.update_prof2_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prof2Equiv",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_prof2_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsStrictlyCompetitive",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.definition_21_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsStrictlyCompetitive.strict_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isStrictlyCompetitive_iff_represents_neg",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isStrictlyCompetitive_of_isPayoffRep",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isZeroSum2_iff_isZeroSum",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ofPayoff_isStrictlyCompetitive",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.scaledPennies",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.strictlyCompetitive_not_zeroSum",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eInf",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eInf_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.le_eInf_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eInf_eq_of_isLeast",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.securityLevel\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.securityLevel\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsMaxminimizer\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsMaxminimizer\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.definition_21_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isMaxminimizer\u2081_of_forall_exists_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isMaxminimizer\u2081_iff_forall_exists_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.scaledPennies_isMaxminimizer",
+      "kind": "theorem",
+      "module": "ORStrategicGames/NashEquilibrium.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmf_map_apply_of_injective",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmf_map_apply_of_notMem_range",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfExpectation",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfExpectation_eq_expectedUtility",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfExpectation_map_of_injective",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfExpectation_const",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame",
+      "kind": "structure",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.mk",
+      "kind": "constructor",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.signal",
+      "kind": "projection",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.prior",
+      "kind": "projection",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.prior_pos",
+      "kind": "projection",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.pref",
+      "kind": "projection",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.isPreference",
+      "kind": "projection",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsBayesianGameData",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfProb_pos_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.definition_25_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.typeProb",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.typeProb_ne_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.typeProb_ne_top",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.exists_mem_support",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.signal_surjective",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.nonempty_state",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.posterior",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.posterior_apply_of_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.posterior_apply_of_ne",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.posterior_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.claim_2_6_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.claim_2_6_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.pmf_map_combine_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.claim_2_6_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.claim_2_6_c_product",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.outcome",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.lottery",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.lottery_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.agentForm",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.IsNashEquilibrium",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.definition_26_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.claim_2_6_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.agentForm_isStrategicGameData",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.agentForm_not_isStrategicGameData",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.pmfExpectation_lottery",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.pmfExpectation_lottery_own",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.ofExpectedPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.isNashEquilibrium_ofExpectedPayoff_own",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.coinGame",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.coinGame_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.isNashEquilibrium_iff_isBNE",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianGame.lean"
+    },
+    {
+      "name": "OR.StrategicGames.payoffTable",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.payoffTable_payoff_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.payoffTable_payoff_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prof2_inj",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.strict_ofPayoff_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pref_payoffTable_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pref_payoffTable_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isNashEquilibrium_payoffTable_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BoS.bach",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BoS.stravinsky",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosU\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bos",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_15_3",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_15_3_preferences",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.Coord.mozart",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.Coord.mahler",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.coordinationU",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.coordinationPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.coordination",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.PD.dontConfess",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.PD.confess",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemmaU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemmaU\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemmaPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemma",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemmaYears",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_2_story",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_2_dominance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemma_pref_iff_mwg",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.prisonersDilemma_isNashEquilibrium_iff_mwg",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.HD.dove",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.HD.hawk",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDoveU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDoveU\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDovePayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDove",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_3",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_16_3_ordering",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.MP.head",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.MP.tail",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesU\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesGame",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesPayoff_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_17_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesPayoff_eq_mwg",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_j",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_m",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsSymmetric",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsSymmetricEquilibrium",
+      "kind": "def",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_i",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isSymmetric_ofPayoff_payoffTable",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsSymmetric.isNashEquilibrium_swap",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDoveU\u2082_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.hawkDove_isSymmetric",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchingPenniesGame_not_isSymmetric",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_4_2_hawkDove",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_4_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Examples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_iff_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsWeaklyDominantAction",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isWeaklyDominantAction_iff_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsWinner",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isWinner_iff_isLeast",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsWinner.unique",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exists_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_18_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.winner",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isWinner_winner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isWinner_iff_eq_winner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isWinner_update_self_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.highestOtherBid",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.le_highestOtherBid",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.highestOtherBid_le_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.highestOtherBid_update_self",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exists_eq_highestOtherBid",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsAuctionValuation",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isAuctionValuation_example",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPriceU",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPricePayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPriceAuction",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPricePayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceAuction",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPriceU_of_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPriceU_of_not_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU_of_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU_of_not_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_18_1_firstPrice",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_3_e_tie",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.firstPriceAuction_isNash_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_2_1_game",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.auction_one_le_of_ne_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.auction_pos_of_ne_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_2_1_explicit",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_2_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_2_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_2_example",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU_update_of_isWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU_update_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceU_update_truthful",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPrice_isNash_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_1_valuation",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_1_strict",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_1_one_bidder_indifferent",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_1_strict_one_bidder_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_3_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.attritionU",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.warOfAttritionPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.warOfAttrition",
+      "kind": "def",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.attritionU_of_lt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.attritionU_of_gt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.attritionU_self",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.warOfAttritionPayoff_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.warOfAttritionPayoff_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_18_4",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_5_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.attritionU_best_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.warOfAttrition_isNash_prof2_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_5_2_set",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_5_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_5_no_tie",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_18_5_example",
+      "kind": "theorem",
+      "module": "ORStrategicGames/AuctionsAttrition.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF",
+      "kind": "structure",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.mk",
+      "kind": "constructor",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.continuous",
+      "kind": "projection",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.monotone",
+      "kind": "projection",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.strictMonoOn",
+      "kind": "projection",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.map_zero",
+      "kind": "projection",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsCitizenCDF.map_one",
+      "kind": "projection",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isCitizenCDF_uniform",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isCitizenCDF_of_density",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenStieltjes",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenStieltjes_coe",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure_Ioo",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure_Icc",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure_Icc_zero_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.abs_sub_lt_abs_sub_iff_of_lt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.abs_sub_lt_abs_sub_iff_of_gt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRegion",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.zero_le_locLo",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mid_le_locLo",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_le_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_le_mid",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.le_locHi",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_eq_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_eq_mid",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_eq_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_eq_mid",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_le_locLo",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_le_locHi",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_le_locLo_of_subset",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locHi_le_locHi_of_near",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locLo_le_locHi",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.Ioo_subset_locRegion",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRegion_subset_Icc",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure_locRegion",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMeasure_locRegion_toReal",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.LocAction",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locPos",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mem_locPos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mem_locPos_of",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mem_Icc_of_mem_locPos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locCount",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locCount_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_of_eq_none",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_of_eq_some",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_congr",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsLocWinner",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsLocUniqueWinner",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_of_eq_none",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_of_isLocUniqueWinner",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_of_tie",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_of_lose",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_le_two",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_eq_three",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_eq_two",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locRank_eq_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locationGame",
+      "kind": "def",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locationGame_isNash_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isLocWinner_of_isNash",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_eq_of_isNash",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_of_forall_none",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_of_common",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mem_locPos_update_allAt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locCount_update_allAt_self",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locCount_update_allAt_other",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_update_allAt_left",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.locVotes_update_allAt_right",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_allAt_of_lt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_allAt_of_gt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_leftmost",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_rightmost",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.not_isNash_of_two_positions",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_18_6",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exists_citizenMedian",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.citizenMedian_unique",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_2_set",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_3",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_3_set",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_19_1_uniform",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Location.lean"
+    },
+    {
+      "name": "OR.StrategicGames.SeqClosedGraph",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.seqClosedGraph_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.seqClosedGraph_singleton",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_20_1_normed",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_20_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_20_1_printed_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_20_1_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_i",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_ii",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_iii_corr",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_iii",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_iv_corr",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_2_iv",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileVal",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileMk",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileVal_profileMk",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileVal_mem",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileVal_injective",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.continuous_profileVal",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.profileVal_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.tendsto_profile_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.IsQuasiConcaveOn",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.isQuasiConcaveOn_iff_update",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.StrategicGame.SatisfiesProp203",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bestResponse_seqClosed",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_f",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_20_3",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_20_3_euclidean",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.satisfiesProp203_ofPayoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_20_3_payoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_20_3_payoff_of_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_g",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_h",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pointGame",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_4_h_printed_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_4",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.quadU",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.quadGame",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.quadGame_satisfiesProp203",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.quadGame_isSymmetric",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.zeroIcc",
+      "kind": "def",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.quadGame_isSymmetricEquilibrium_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_20_4_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/Existence.lean"
+    },
+    {
+      "name": "OR.StrategicGames.game2",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.game2_payoff_zero",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.game2_payoff_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isNashEquilibrium_game2_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eSup",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.le_eSup",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eSup_le_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.eSup_eq_of_isGreatest",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ereal_neg_iSup",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ereal_neg_iInf",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_f",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.ceilingLevel\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsMinmaximizer\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.securityLevel\u2082_eq_neg_ceilingLevel\u2081",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_22_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.lemma_22_1_attained",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isNashEquilibrium_zeroSum_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_b_payoffs",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.zeroSumOf",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isZeroSum2_zeroSumOf",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_a_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_d",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isMaxminimizer\u2082_iff_forall_exists_le",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_e_strictMono",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_e_wlog",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.jumpAtZero",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.unattainedPayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_e_needs_attainment",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_c",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_g",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_h",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_i",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_i_real",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.IsValue",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_k",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_k_eqm",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_l",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_a_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_b_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_c_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddleU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddlePayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddleU\u2081'",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddlePayoff'",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddlePayoff_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.saddlePayoff_pref_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_a_pref",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_a_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.restrict\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_b_remove",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_b_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.matchU\u2082",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.raiseU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.raiseU\u2081'",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_c_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.commitU\u2081",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_24_1_c_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.mixedExt",
+      "kind": "def",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isMixedNash_iff_mixedExt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.isZeroSum2_mixedExt",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_5_h_mixed",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.proposition_22_2_b_mixed",
+      "kind": "theorem",
+      "module": "ORStrategicGames/StrictlyCompetitive.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.lottery_map_snd",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_6_e",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_6_e_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.sum_posterior_mul",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.typeProb_toReal_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.isNashEquilibrium_ofExpectedPayoff_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.agentForm_pref_ofExpectedPayoff_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.pmfExpectation_lottery_fintype",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.iidPrior",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.iidPrior_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.iidPrior_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.secondPriceBayes",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_27_1_weaklyDominant",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_27_1",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.example_27_1_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosSignal",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosTypePayoff",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBayes",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosState",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBelief",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBelief_nonneg",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBelief_compl",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBelief_le_one",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBayes_signal",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBayes_expectedPayoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBayes_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_27_2_a",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosSignal_bosState",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosUniform_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.bosBelief_uniform",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_27_2_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmf_sum_toReal",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.sum_ite_fst_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.sum_ite_snd_eq",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangeSignal",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangePrior",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangePrior_apply",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangePrior_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangeGame",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangeGain",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangeGame_sum",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exchangeGame_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_1_b",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_1_b_exchange",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_1_b_attained",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_1_weak_reading_false",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_1_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoType",
+      "kind": "abbrev",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoSignal",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoF",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoU",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfo_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoGame",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoGame_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoGame_existsUnique",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoGame_payoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoComplete",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoComplete_isNashEquilibrium_iff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.moreInfoComplete_payoff",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.exercise_28_2",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.BayesianGame.Knows",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.knowSignal",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_6_h",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.pmfExpectation_pure",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.knowSignal_pos",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.knowGame",
+      "kind": "def",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    },
+    {
+      "name": "OR.StrategicGames.claim_2_6_h_instance",
+      "kind": "theorem",
+      "module": "ORStrategicGames/BayesianExamples.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.StrategicGames.IsPreference": [],
+    "OR.StrategicGames.IsPreference.mk": [],
+    "OR.StrategicGames.IsPreference.complete": [],
+    "OR.StrategicGames.IsPreference.refl": [],
+    "OR.StrategicGames.IsPreference.trans": [],
+    "OR.StrategicGames.claim_1_7_f": [],
+    "OR.StrategicGames.isPreference_iff_rational": [
+      "propext"
+    ],
+    "OR.StrategicGames.isPreference_of_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsPreference.strict_irrefl": [],
+    "OR.StrategicGames.IsPreference.strict_of_strict_of_pref": [],
+    "OR.StrategicGames.IsPreference.strict_of_pref_of_strict": [],
+    "OR.StrategicGames.IsPreference.strict_trans": [],
+    "OR.StrategicGames.IsPreference.indifferent_refl": [],
+    "OR.StrategicGames.IsPreference.indifferent_symm": [],
+    "OR.StrategicGames.IsPreference.indifferent_trans": [],
+    "OR.StrategicGames.IsPreference.indifferent_equivalence": [],
+    "OR.StrategicGames.IsPreference.not_pref_iff": [],
+    "OR.StrategicGames.IsPreference.strict_iff_not_pref": [],
+    "OR.StrategicGames.IsPreference.pref_iff_strict_or_indifferent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsPreference.strict_or_indifferent_or_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.RationalChoiceModel": [],
+    "OR.StrategicGames.RationalChoiceModel.mk": [],
+    "OR.StrategicGames.RationalChoiceModel.conseq": [],
+    "OR.StrategicGames.RationalChoiceModel.pref": [],
+    "OR.StrategicGames.RationalChoiceModel.isPreference": [],
+    "OR.StrategicGames.claim_1_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.argmaxOn": [],
+    "OR.StrategicGames.claim_1_7_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.RationalChoiceModel.optimal": [],
+    "OR.StrategicGames.claim_1_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.savageValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_4_d_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.CoordGe": [],
+    "OR.StrategicGames.CoordGt": [],
+    "OR.StrategicGames.nonnegOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_a_gt_ne_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IncreasingFn": [],
+    "OR.StrategicGames.NondecreasingFn": [],
+    "OR.StrategicGames.claim_1_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ConcaveFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.Profile": [],
+    "OR.StrategicGames.OthersProfile": [],
+    "OR.StrategicGames.others": [],
+    "OR.StrategicGames.combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.others_apply": [],
+    "OR.StrategicGames.combine_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.combine_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.others_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.combine_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.others_update": [
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.SeqContinuousPref": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.seqContinuousPref_iff_continuousPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.seqContinuousPref_of_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.QuasiConcavePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrictlyQuasiConcavePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsPartitionOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ParetoEfficient": [],
+    "OR.StrategicGames.StronglyParetoEfficient": [],
+    "OR.StrategicGames.claim_1_7_k": [],
+    "OR.StrategicGames.claim_1_7_k_empty": [],
+    "OR.StrategicGames.claim_1_7_k_converse_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsFinAddProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfProb_isFinAddProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsFinAddProb.eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hyperfilterProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_1_7_l_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame": [],
+    "OR.StrategicGames.StrategicGame.mk": [],
+    "OR.StrategicGames.StrategicGame.pref": [],
+    "OR.StrategicGames.StrategicGame.isPreference": [],
+    "OR.StrategicGames.IsStrategicGameData": [],
+    "OR.StrategicGames.definition_11_1": [],
+    "OR.StrategicGames.IsFiniteGame": [],
+    "OR.StrategicGames.claim_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.ofPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.definition_11_1_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.ofPayoff_isPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isPayoffRep_iff_eq_ofPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.PrintedPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_1_d_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_1_d_corrected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.consequencePref": [],
+    "OR.StrategicGames.claim_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.ofConsequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lotteryPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfLotteryPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.figure_13_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.others_eq_others_iff": [
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eq_of_others_eq_of_apply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.combine_others_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eq_update_of_others_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsNashEquilibrium": [],
+    "OR.StrategicGames.StrategicGame.definition_14_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_iff_not_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsNashEquilibrium.pref_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.bestResponse": [],
+    "OR.StrategicGames.StrategicGame.claim_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.mem_bestResponse_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.claim_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.claim_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.bestResponseCorr": [],
+    "OR.StrategicGames.StrategicGame.mem_bestResponseCorr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.claim_2_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.claim_2_6_f": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.bestResponse_ofPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsPayoffRep.isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsPayoffRep.isNashEquilibrium_iff_of_isPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.ofPayoff_comp_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.trueGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.trueGame_bestResponse_isNashEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prof2": [
+      "propext"
+    ],
+    "OR.StrategicGames.prof2_zero": [
+      "propext"
+    ],
+    "OR.StrategicGames.prof2_one": [
+      "propext"
+    ],
+    "OR.StrategicGames.eq_prof2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.update_prof2_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.update_prof2_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prof2Equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_prof2_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsStrictlyCompetitive": [
+      "propext"
+    ],
+    "OR.StrategicGames.definition_21_1": [
+      "propext"
+    ],
+    "OR.StrategicGames.StrategicGame.IsStrictlyCompetitive.strict_iff": [
+      "propext"
+    ],
+    "OR.StrategicGames.StrategicGame.isStrictlyCompetitive_iff_represents_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isStrictlyCompetitive_of_isPayoffRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isZeroSum2_iff_isZeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ofPayoff_isStrictlyCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.scaledPennies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.strictlyCompetitive_not_zeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eInf_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.le_eInf_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eInf_eq_of_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.securityLevel\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.securityLevel\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsMaxminimizer\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsMaxminimizer\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.definition_21_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isMaxminimizer\u2081_of_forall_exists_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isMaxminimizer\u2081_iff_forall_exists_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.scaledPennies_isMaxminimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmf_map_apply_of_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmf_map_apply_of_notMem_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfExpectation_eq_expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfExpectation_map_of_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfExpectation_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.signal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.prior_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsBayesianGameData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfProb_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.definition_25_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.typeProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.typeProb_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.typeProb_ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.exists_mem_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.signal_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.nonempty_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.posterior_apply_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.posterior_apply_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.posterior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.claim_2_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.claim_2_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.pmf_map_combine_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.claim_2_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.claim_2_6_c_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.lottery_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.agentForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.IsNashEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.definition_26_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.claim_2_6_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.agentForm_isStrategicGameData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.agentForm_not_isStrategicGameData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.pmfExpectation_lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.pmfExpectation_lottery_own": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.ofExpectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.isNashEquilibrium_ofExpectedPayoff_own": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.coinGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.coinGame_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.isNashEquilibrium_iff_isBNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.payoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.payoffTable_payoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.payoffTable_payoff_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prof2_inj": [
+      "propext"
+    ],
+    "OR.StrategicGames.StrategicGame.strict_ofPayoff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pref_payoffTable_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pref_payoffTable_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isNashEquilibrium_payoffTable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BoS.bach": [
+      "propext"
+    ],
+    "OR.StrategicGames.BoS.stravinsky": [
+      "propext"
+    ],
+    "OR.StrategicGames.bosU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_15_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_15_3_preferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.Coord.mozart": [
+      "propext"
+    ],
+    "OR.StrategicGames.Coord.mahler": [
+      "propext"
+    ],
+    "OR.StrategicGames.coordinationU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.coordinationPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.coordination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.PD.dontConfess": [
+      "propext"
+    ],
+    "OR.StrategicGames.PD.confess": [
+      "propext"
+    ],
+    "OR.StrategicGames.prisonersDilemmaU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemmaU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemmaPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemmaYears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_2_story": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_2_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemma_pref_iff_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.prisonersDilemma_isNashEquilibrium_iff_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.HD.dove": [
+      "propext"
+    ],
+    "OR.StrategicGames.HD.hawk": [
+      "propext"
+    ],
+    "OR.StrategicGames.hawkDoveU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hawkDoveU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hawkDovePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hawkDove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_16_3_ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.MP.head": [
+      "propext"
+    ],
+    "OR.StrategicGames.MP.tail": [
+      "propext"
+    ],
+    "OR.StrategicGames.matchingPenniesU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesPayoff_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_17_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesPayoff_eq_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsSymmetric": [
+      "propext"
+    ],
+    "OR.StrategicGames.StrategicGame.IsSymmetricEquilibrium": [
+      "propext"
+    ],
+    "OR.StrategicGames.claim_2_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isSymmetric_ofPayoff_payoffTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsSymmetric.isNashEquilibrium_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hawkDoveU\u2082_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.hawkDove_isSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchingPenniesGame_not_isSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_4_2_hawkDove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isNashEquilibrium_ofPayoff_iff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsWeaklyDominantAction": [],
+    "OR.StrategicGames.StrategicGame.isWeaklyDominantAction_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsWinner": [
+      "propext"
+    ],
+    "OR.StrategicGames.isWinner_iff_isLeast": [
+      "propext"
+    ],
+    "OR.StrategicGames.IsWinner.unique": [
+      "propext"
+    ],
+    "OR.StrategicGames.exists_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_18_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isWinner_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isWinner_iff_eq_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isWinner_update_self_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.highestOtherBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.le_highestOtherBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.highestOtherBid_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.highestOtherBid_update_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exists_eq_highestOtherBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsAuctionValuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isAuctionValuation_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPriceU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPricePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPriceAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPricePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPriceU_of_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPriceU_of_not_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU_of_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU_of_not_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_18_1_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_3_e_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.firstPriceAuction_isNash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_2_1_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.auction_one_le_of_ne_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.auction_pos_of_ne_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_2_1_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_2_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU_update_of_isWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU_update_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceU_update_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPrice_isNash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_1_valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_1_one_bidder_indifferent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_1_strict_one_bidder_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.attritionU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.warOfAttritionPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.warOfAttrition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.attritionU_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.attritionU_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.attritionU_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.warOfAttritionPayoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.warOfAttritionPayoff_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_18_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.attritionU_best_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.warOfAttrition_isNash_prof2_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_5_2_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_5_no_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_18_5_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.map_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsCitizenCDF.map_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isCitizenCDF_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isCitizenCDF_of_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenStieltjes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenStieltjes_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure_Icc_zero_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.abs_sub_lt_abs_sub_iff_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.abs_sub_lt_abs_sub_iff_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRegion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.zero_le_locLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mid_le_locLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_le_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.le_locHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_eq_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_eq_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_le_locLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_le_locHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_le_locLo_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locHi_le_locHi_of_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locLo_le_locHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.Ioo_subset_locRegion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRegion_subset_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure_locRegion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMeasure_locRegion_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.LocAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mem_locPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mem_locPos_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mem_Icc_of_mem_locPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locCount_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_of_eq_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_of_eq_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsLocWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsLocUniqueWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_of_eq_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_of_isLocUniqueWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_of_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_of_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_le_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_eq_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_eq_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locRank_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locationGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locationGame_isNash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isLocWinner_of_isNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_eq_of_isNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_of_forall_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_of_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mem_locPos_update_allAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locCount_update_allAt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locCount_update_allAt_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_update_allAt_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.locVotes_update_allAt_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_allAt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_allAt_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_leftmost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_rightmost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.not_isNash_of_two_positions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_18_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exists_citizenMedian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.citizenMedian_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_2_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_3_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_19_1_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.SeqClosedGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.seqClosedGraph_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.seqClosedGraph_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_20_1_normed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_20_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_20_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_20_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_iii_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_iv_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.profileVal": [],
+    "OR.StrategicGames.profileMk": [],
+    "OR.StrategicGames.profileVal_profileMk": [],
+    "OR.StrategicGames.profileVal_mem": [],
+    "OR.StrategicGames.profileVal_injective": [
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.continuous_profileVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.profileVal_update": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.tendsto_profile_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.IsQuasiConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.isQuasiConcaveOn_iff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.StrategicGame.SatisfiesProp203": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bestResponse_seqClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_20_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_20_3_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.satisfiesProp203_ofPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_20_3_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_20_3_payoff_of_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pointGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_4_h_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.quadU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.quadGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.quadGame_satisfiesProp203": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.quadGame_isSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.zeroIcc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.quadGame_isSymmetricEquilibrium_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_20_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.game2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.game2_payoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.game2_payoff_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isNashEquilibrium_game2_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.le_eSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eSup_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.eSup_eq_of_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ereal_neg_iSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ereal_neg_iInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.ceilingLevel\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsMinmaximizer\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.securityLevel\u2082_eq_neg_ceilingLevel\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_22_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.lemma_22_1_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isNashEquilibrium_zeroSum_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_b_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.zeroSumOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isZeroSum2_zeroSumOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isMaxminimizer\u2082_iff_forall_exists_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_e_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_e_wlog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.jumpAtZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.unattainedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_e_needs_attainment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_i_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.IsValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_k_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_a_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_b_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_c_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddleU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddlePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddleU\u2081'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddlePayoff'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddlePayoff_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.saddlePayoff_pref_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_a_pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.restrict\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_b_remove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.matchU\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.raiseU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.raiseU\u2081'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_c_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.commitU\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_24_1_c_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.mixedExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isMixedNash_iff_mixedExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.isZeroSum2_mixedExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_5_h_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.proposition_22_2_b_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.lottery_map_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_6_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_6_e_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.sum_posterior_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.typeProb_toReal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.isNashEquilibrium_ofExpectedPayoff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.agentForm_pref_ofExpectedPayoff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.pmfExpectation_lottery_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.iidPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.iidPrior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.iidPrior_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.secondPriceBayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_27_1_weaklyDominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_27_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.example_27_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosSignal": [
+      "propext"
+    ],
+    "OR.StrategicGames.bosTypePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosState": [
+      "propext"
+    ],
+    "OR.StrategicGames.bosBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBelief_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBelief_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBelief_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBayes_signal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBayes_expectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBayes_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_27_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosSignal_bosState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosUniform_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.bosBelief_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_27_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmf_sum_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.sum_ite_fst_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.sum_ite_snd_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangeSignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangePrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangePrior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangePrior_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangeGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangeGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangeGame_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exchangeGame_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_1_b_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_1_b_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_1_weak_reading_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoType": [
+      "propext"
+    ],
+    "OR.StrategicGames.moreInfoSignal": [
+      "propext"
+    ],
+    "OR.StrategicGames.moreInfoF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoGame_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoGame_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoGame_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoComplete_isNashEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.moreInfoComplete_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.exercise_28_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.BayesianGame.Knows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.knowSignal": [
+      "propext"
+    ],
+    "OR.StrategicGames.claim_2_6_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.pmfExpectation_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.knowSignal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.knowGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StrategicGames.claim_2_6_h_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORStrategicGames/Basic.lean": "d121105bc75dd844876eac1b386698c954ee72d1698a9d280c848c29e437e0ce",
+    "ORStrategicGames/NashEquilibrium.lean": "756693f0a94a3e534626f51e8163b796def06d8b858eae29354028e3a00005de",
+    "ORStrategicGames/BayesianGame.lean": "117ebbcdcaf4b0475a0ae9c4c48f1058ee0128f849fa0dfdcebbe75ddc9b6767",
+    "ORStrategicGames/Examples.lean": "1f8e86ba192f812ac3fd908477424f99c866d80f1b8659b05e37753c5c698627",
+    "ORStrategicGames/AuctionsAttrition.lean": "a670699584d16f4910cfe239ff5d93ee04ae169d488e27c0b57a7f1f7c2aed02",
+    "ORStrategicGames/Location.lean": "c6a00b4ac1672d2a1a4fee59c4f35ae45c98d96481efbf9a8e6e87be05e63de6",
+    "ORStrategicGames/Existence.lean": "7cc5004bfa00938b31faf034e88067ab9df1daceb4ad3b59dba0e7537e4af86f",
+    "ORStrategicGames/StrictlyCompetitive.lean": "c50f0cf0ea0e8d2d8eeae0c8030b774a50bb7d23f060b57520cd86820c13020a",
+    "ORStrategicGames/BayesianExamples.lean": "05c29a451fed6ff527f3fa64bfb17428991d69ee9c514991c888ef88b7d9824a",
+    "ORStrategicGames.lean": "ad27249f98060fb538d92ee45bff5ab67ccff06aa89c97bc1b90db22f88a196e",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "1928c377e6e653e630a2fe77c4569d9b686f7d314531aac2673b2cd11b4f3c69",
+    "lake-manifest.json": "27f27c2bfa93324b765052a1e10d227f63cb02553c102a80e2d323f7f28bc561",
+    "proof-manifest.json": "890d155af7b371698ba135b40ac255815eae3d233ce05acae0051e8036cb46a8",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "72734873845270035e92ab6eb3fec655220f2f3509434b753ec93ca623b688bd",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, Chapters 1-2: strategic games, Nash equilibrium, existence, strictly competitive games and Bayesian games.",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), Chapters 1-2. Exact scope: docs/source-map.md."
+}

@@ -1,0 +1,4940 @@
+{
+  "checked_at_utc": "2026-12-07T02:21:04.717720+00:00",
+  "theorems": 351,
+  "module_theorems": {
+    "ORMachineGames/MachineGame.lean": 34,
+    "ORMachineGames/Examples.lean": 55,
+    "ORMachineGames/BestResponse.lean": 51,
+    "ORMachineGames/Structure.lean": 64,
+    "ORMachineGames/Lexicographic.lean": 90,
+    "ORMachineGames/ExtensiveConstituent.lean": 31,
+    "ORMachineGames/ArbitraryActions.lean": 26
+  },
+  "audited_declarations": 520,
+  "declarations": [
+    {
+      "name": "OR.MachineGames.opp",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.opp_zero",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.opp_one",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.opp_ne",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.opp_opp",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.eq_or_eq_opp",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.MMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.def_9_2_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_2_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.machine_hom_act",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.relabel",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.relabel_act",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.pad",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.pad_act",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.toRMachines",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mState",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.def_9_2_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.def_9_2_b_unique",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mState_eq_state",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath_congr",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffU",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffU_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffU_congr",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.FinMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.complexity",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.MProfile",
+      "kind": "abbrev",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.machinesOf",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.toFinMachine",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.def_9_2_c",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_update_of_act_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.exists_pad",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.PrintedClause",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.JointlyMonotone",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.printedClause_iff_jointlyMonotone",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.IsMachineGame",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.definition_165_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.definition_165_1_nash",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.IsMachineGame.no_better_simpler",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.additiveGame",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.definition_165_1_additive",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.additiveGame_isNE_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexMachinePref",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.isPreference_lexMachinePref",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexGame",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.strict_lexMachinePref_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.definition_165_1_lex",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexGame_isNE_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffGame",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffGame_isNE_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffGame_not_isMachineGame",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_2_e",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.pd5U",
+      "kind": "def",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.figure_166_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.pd5U_minmax",
+      "kind": "theorem",
+      "module": "ORMachineGames/MachineGame.lean"
+    },
+    {
+      "name": "OR.MachineGames.tendsto_bellmanSum",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.disc_le_of_bellman",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.disc_eq_of_bellman",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mStrategies",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mStrategies_apply",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath_eq_outcome",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_eq_discValue",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mStrategies_update",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_update",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.payoffGame_isNE_of_isNE",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_machine",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.disc_le_machine",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.four_le_card_of_replicate",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.PDA",
+      "kind": "abbrev",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pdTab",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pd5U_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pd5U_abs_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.prof2_const",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pd_ext",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.discValue_eq_discPayoff",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.grimM",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.grimPair",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.grimP",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.allCM",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.allCN",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath_grimPair",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_allC_grim",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_grimP",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_1_i",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_1_i_sharp",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_1_ii",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_1_iii",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmM",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmPair",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmP",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmState",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmState_of_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_cases",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmState_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmM_out_pmState",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath_pmPair",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmV",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmE",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmGap",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmE_out",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmE_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmGap_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmE_nonneg",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmV_abs",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_hyp_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_pmP",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.discValue_pmPair",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_bound",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_four",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_gap",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_i",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_ii",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_ii_delta",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_iii",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_iv",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.allDM",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.allDN",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2_iii_boundary",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.example_166_2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.oppTrigger",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.oppTrigger_state_on",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.oppTrigger_state_off",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.trigPair",
+      "kind": "def",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_trigPair",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.trigPair_deviation",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_2_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/Examples.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf_self",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf_opp",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_update_of_onPath",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brReward",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brObj",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bellmanOp",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brActions",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brSlack",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brState",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bellmanOp_dist_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bellmanOp_contracting",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.exists_bellman_fixedPoint",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bellman_fixedPoint_unique",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brSlack_nonneg",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.mem_brActions_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.exists_brPolicy",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.abs_le_sum_abs",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_payoff_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_payoff_le_value",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_payoff_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_conserving",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brMachine",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_brMachine",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_payoff_brMachine",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.update_opp_follows",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.br_isGreatest",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_c_if",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_c",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_d",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bookObj",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.bookM",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.uB",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.followAndZero",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.followAndZero_zero",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.followAndZero_opp",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_followAndZero",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.brReward_uB",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_c_book_set_false",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.grim0",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_c_printed_false",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.discPayoff_lt_of_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.UI",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.uI",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.trapM",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_b_printed_false",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.restrictM",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.restrictM_trans_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_168_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.abs_u_le_sum",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.exists_brFinMachine",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_168_2",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_168_2_br",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.Others",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.othersOf",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.NMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.NFinMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.NProfile",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nStrat",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nPath",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nU",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nComplexity",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nPath_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nStrat_update",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.IsNMachineGame",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nLexPref",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.isPreference_nLexPref",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nLexGame",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.strict_nLexPref_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nLexGame_isNMachineGame",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.nLexGame_isNE_iff",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.B3",
+      "kind": "abbrev",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.u3",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.altM",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.constM",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.P3",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.par",
+      "kind": "def",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.altM_act",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_alt",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.outcome_one",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.u3_abs_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.u3_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_169_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/BestResponse.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_simPath",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_not_nash_of_sim",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_cast_app",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strCast",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strCast_app",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strMerge",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strMerge_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strMergeM",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_170_1_swapped",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_170_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_mState_add",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_reduce",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_repeat",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_no_skip",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.proposition_171_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.proposition_171_1_printed_trivial",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_exists_repeat",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycleStart",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycleEnd",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.def_9_3_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_intro_once",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_cycle_once",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_reduce2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_cycle_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_l",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_k",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_fin2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_k_pd",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.restartAt",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.IsNashAfterEveryHistory",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.restartAt_nil",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.mState_restartAt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_n",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strAllD",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.restartAt_strAllD",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.strAllD_isNashAfterEveryHistory",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_hyp_instance",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figNext",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figM",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figO1",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figO2",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169M1",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169M2",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169P",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figSt",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figSt_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figSt_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figO1_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figO2_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.mPath_fig169",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_e",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figSt_zero",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV_zero",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV_Q",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV_conf",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV_dev",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figV_abs",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_dev_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_path_value",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figO_vals",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figW1",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figW2",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_poly",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_pow_k",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_pows",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_D_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figW1_hyps",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figW2_hyps",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_o_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig_o_lt'",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_f",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_f_exists",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169M1'",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figPi",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figPi_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figNext_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169M1'_trans_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figPi_out",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figPi_trans",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.fig169N1'",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_g",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figW2_base",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.figN2",
+      "kind": "def",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.str_outcome_pd",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_h",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_j",
+      "kind": "theorem",
+      "module": "ORMachineGames/Structure.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_card_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_bellman",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_nash_of_values",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.brReward_pd",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexM",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexPair",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexP",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexSt",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexSt_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexSt_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexO",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexW",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexV",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexNum",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_slack",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexNum_out",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexNum_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.figure_173_1",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_hs",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexP_isNE",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_173_1_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_173_2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_outcome_const",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_pd0",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_pdTab_D",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_allD_outcome",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_d",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexM2",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexPair2",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexP2",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexSt_succ2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lex_run2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexW2",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.mgU_lexP2",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexDevSt",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexDevSt_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexM2_state_rep",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexX",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexP2_allD",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_173_1_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftM",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftPair",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftP",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftSt",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftSt_cases",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftSt_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftW",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftV",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift\u03c3",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftNum",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_slack",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftNum_\u03c3",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftNum_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftP_isNE",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_h",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftP_cycleStart",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_f_one_one",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_g",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_i",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexCycle",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexP_cycle",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_c",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_b_special",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_e",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_of_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_add",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_succ",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycStF",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycNext",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycNext_val",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycM",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycPair",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycP",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycV",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_geom_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_geom_mul",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_shift",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC_bellman",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC_add",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC_add_mul",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycV_cycSt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycV_zero",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycV_bellman",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycRew",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycRew_add",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycRew_of_lt",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_slack",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_window",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC_bounds",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_main",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_intro",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_sep",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_bernoulli",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycZero",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycPair_sym",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_isNE_sym",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycSt_K_add",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cyc_word_min",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.pdTab_diag_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.pdTab_dev_ge",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexBO",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexBP",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexBP_isNE",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.lexBP_cycle",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycC_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_key",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_thr",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftO0",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftO1",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftPun0",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftPun1",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftGP",
+      "kind": "def",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.pdTab_nonneg",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_sum",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.cycV_K0",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftO_vals",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_pos0",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.gift_pos1",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftO_flip",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.giftGP_isNE",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_f",
+      "kind": "theorem",
+      "module": "ORMachineGames/Lexicographic.lean"
+    },
+    {
+      "name": "OR.MachineGames.u174",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.figure_174_2",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf_zero_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.mkProf_one_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.u174_abs_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_174_1_a",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.brReward_174",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.pm_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exV",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ex_slack_out",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ex_slack_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ex_slack_nonneg",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.pmP_isNE_174",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.strAllD_isNE_174",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_174_1_b_special",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_174_1_b",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.Term174",
+      "kind": "abbrev",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.termOf",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.uExt",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_174_1_c_strategicForm",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.EMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.EFinMachine",
+      "kind": "abbrev",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.EProfile",
+      "kind": "abbrev",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.toMM",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.toMP",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.eU",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.IsExtLexNE",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.toMP_update",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.isExtLexNE_of_lex",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.extK",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.extAllB",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.toMP_extAllB",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.fromMM1",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.toMM_fromMM1",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_eq_K",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_c_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_value",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.extMergeM",
+      "kind": "def",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_merge",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_terms",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_dev_eU",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_both_eU",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_pos",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.ext_unique",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.exercise_174_1_c",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_4_j",
+      "kind": "theorem",
+      "module": "ORMachineGames/ExtensiveConstituent.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbB",
+      "kind": "abbrev",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbU",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbSim",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_sim",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbSim_update",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbRestrict",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbSim_restrict",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_restrict_run",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbExt",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbSim_ext",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbUndominated",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbUndominated_of_nash",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbUndominated_restrict",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbDom",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbPref",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.isPreference_arbPref",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbGame",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbGame_isMachineGame",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbGame_nash",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_reduce",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbRanges",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbRanges_finite",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_170_1_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.proposition_171_1_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_k_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_l_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.claim_9_3_n_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_168_2_arbitrary_complexity",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_discPayoff_le_of_eq",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_outcome_update_of_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbCount",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbCount_state",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbCount_act",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_dev_le",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.lemma_168_2_arbitrary",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbZeroU",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arbConstP",
+      "kind": "def",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    },
+    {
+      "name": "OR.MachineGames.arb_hyp_instance",
+      "kind": "theorem",
+      "module": "ORMachineGames/ArbitraryActions.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.MachineGames.opp": [
+      "propext"
+    ],
+    "OR.MachineGames.opp_zero": [
+      "propext"
+    ],
+    "OR.MachineGames.opp_one": [
+      "propext"
+    ],
+    "OR.MachineGames.opp_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.opp_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.eq_or_eq_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.MMachine": [
+      "propext"
+    ],
+    "OR.MachineGames.def_9_2_a": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.machine_hom_act": [
+      "Quot.sound"
+    ],
+    "OR.MachineGames.relabel": [
+      "Quot.sound"
+    ],
+    "OR.MachineGames.relabel_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pad": [],
+    "OR.MachineGames.pad_act": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.toRMachines": [
+      "propext"
+    ],
+    "OR.MachineGames.mState": [
+      "propext"
+    ],
+    "OR.MachineGames.mPath": [
+      "propext"
+    ],
+    "OR.MachineGames.def_9_2_b": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.def_9_2_b_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mState_eq_state": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mPath_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffU_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffU_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.FinMachine": [
+      "propext"
+    ],
+    "OR.MachineGames.complexity": [
+      "propext"
+    ],
+    "OR.MachineGames.MProfile": [
+      "propext"
+    ],
+    "OR.MachineGames.machinesOf": [
+      "propext"
+    ],
+    "OR.MachineGames.mgU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.toFinMachine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.def_9_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_update_of_act_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exists_pad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.PrintedClause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.JointlyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.printedClause_iff_jointlyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.IsMachineGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.definition_165_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.definition_165_1_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.IsMachineGame.no_better_simpler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.additiveGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.definition_165_1_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.additiveGame_isNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexMachinePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.isPreference_lexMachinePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strict_lexMachinePref_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.definition_165_1_lex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexGame_isNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffGame_isNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffGame_not_isMachineGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pd5U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figure_166_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pd5U_minmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.tendsto_bellmanSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.disc_le_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.disc_eq_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mStrategies": [
+      "propext"
+    ],
+    "OR.MachineGames.mStrategies_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mPath_eq_outcome": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_eq_discValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mStrategies_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.payoffGame_isNE_of_isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_machine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.disc_le_machine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.four_le_card_of_replicate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.PDA": [],
+    "OR.MachineGames.pdTab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pd5U_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pd5U_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.prof2_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pd_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.discValue_eq_discPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.grimM": [
+      "propext"
+    ],
+    "OR.MachineGames.grimPair": [
+      "propext"
+    ],
+    "OR.MachineGames.grimP": [
+      "propext"
+    ],
+    "OR.MachineGames.allCM": [
+      "propext"
+    ],
+    "OR.MachineGames.allCN": [
+      "propext"
+    ],
+    "OR.MachineGames.mPath_grimPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_allC_grim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_grimP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_1_i_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_1_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmM": [
+      "propext"
+    ],
+    "OR.MachineGames.pmPair": [
+      "propext"
+    ],
+    "OR.MachineGames.pmP": [
+      "propext"
+    ],
+    "OR.MachineGames.pmState": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmState_of_ge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_cases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmState_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmM_out_pmState": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mPath_pmPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmE_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmE_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmGap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmE_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmV_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_hyp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_pmP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.discValue_pmPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2_ii_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.allDM": [
+      "propext"
+    ],
+    "OR.MachineGames.allDN": [
+      "propext"
+    ],
+    "OR.MachineGames.example_166_2_iii_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.example_166_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.oppTrigger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.oppTrigger_state_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.oppTrigger_state_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.trigPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_trigPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.trigPair_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_update_of_onPath": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brReward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.bellmanOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brActions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brSlack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brState": [
+      "propext"
+    ],
+    "OR.MachineGames.bellmanOp_dist_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.bellmanOp_contracting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exists_bellman_fixedPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.bellman_fixedPoint_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brSlack_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mem_brActions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exists_brPolicy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.abs_le_sum_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_payoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_payoff_le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_conserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brMachine": [
+      "propext"
+    ],
+    "OR.MachineGames.outcome_brMachine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_payoff_brMachine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.update_opp_follows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.br_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_c_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.bookObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.bookM": [
+      "propext"
+    ],
+    "OR.MachineGames.uB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.followAndZero": [
+      "propext"
+    ],
+    "OR.MachineGames.followAndZero_zero": [
+      "propext"
+    ],
+    "OR.MachineGames.followAndZero_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_followAndZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brReward_uB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_c_book_set_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.grim0": [
+      "propext"
+    ],
+    "OR.MachineGames.claim_9_3_c_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.discPayoff_lt_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.UI": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.uI": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.trapM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_b_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.restrictM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.restrictM_trans_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_168_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.abs_u_le_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exists_brFinMachine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_168_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_168_2_br": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.Others": [],
+    "OR.MachineGames.othersOf": [],
+    "OR.MachineGames.NMachine": [],
+    "OR.MachineGames.NFinMachine": [],
+    "OR.MachineGames.NProfile": [],
+    "OR.MachineGames.nStrat": [],
+    "OR.MachineGames.nPath": [],
+    "OR.MachineGames.nU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nComplexity": [],
+    "OR.MachineGames.nPath_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nStrat_update": [
+      "Quot.sound"
+    ],
+    "OR.MachineGames.IsNMachineGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nLexPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.isPreference_nLexPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nLexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strict_nLexPref_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nLexGame_isNMachineGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.nLexGame_isNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.B3": [],
+    "OR.MachineGames.u3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.altM": [
+      "propext"
+    ],
+    "OR.MachineGames.constM": [
+      "propext"
+    ],
+    "OR.MachineGames.P3": [
+      "propext"
+    ],
+    "OR.MachineGames.par": [
+      "propext"
+    ],
+    "OR.MachineGames.altM_act": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_alt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.outcome_one": [
+      "propext"
+    ],
+    "OR.MachineGames.u3_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.u3_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_169_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_simPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_not_nash_of_sim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_cast_app": [],
+    "OR.MachineGames.strCast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strCast_app": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strMerge": [],
+    "OR.MachineGames.strMerge_val": [],
+    "OR.MachineGames.strMergeM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_170_1_swapped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_170_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_mState_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_reduce": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_repeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_no_skip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.proposition_171_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.proposition_171_1_printed_trivial": [
+      "propext"
+    ],
+    "OR.MachineGames.str_exists_repeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycleStart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycleEnd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.def_9_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_intro_once": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_cycle_once": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_reduce2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_cycle_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_fin2": [],
+    "OR.MachineGames.claim_9_3_k_pd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.restartAt": [
+      "propext"
+    ],
+    "OR.MachineGames.IsNashAfterEveryHistory": [
+      "propext"
+    ],
+    "OR.MachineGames.restartAt_nil": [
+      "propext"
+    ],
+    "OR.MachineGames.mState_restartAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strAllD": [
+      "propext"
+    ],
+    "OR.MachineGames.restartAt_strAllD": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strAllD_isNashAfterEveryHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_hyp_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figNext": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figM": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figO1": [
+      "propext"
+    ],
+    "OR.MachineGames.figO2": [
+      "propext"
+    ],
+    "OR.MachineGames.fig169M1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169M2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169P": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figSt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figSt_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figSt_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figO1_lt": [
+      "propext"
+    ],
+    "OR.MachineGames.figO2_lt": [
+      "propext"
+    ],
+    "OR.MachineGames.mPath_fig169": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figSt_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV_Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV_conf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV_dev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figV_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_dev_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_path_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figO_vals": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figW1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figW2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_poly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_pow_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_pows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_D_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figW1_hyps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figW2_hyps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig_o_lt": [
+      "propext"
+    ],
+    "OR.MachineGames.fig_o_lt'": [
+      "propext"
+    ],
+    "OR.MachineGames.claim_9_3_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_f_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169M1'": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figPi": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figPi_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figNext_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169M1'_trans_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figPi_out": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figPi_trans": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fig169N1'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figW2_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figN2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.str_outcome_pd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_nash_of_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brReward_pd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexM": [
+      "propext"
+    ],
+    "OR.MachineGames.lexPair": [
+      "propext"
+    ],
+    "OR.MachineGames.lexP": [
+      "propext"
+    ],
+    "OR.MachineGames.lexSt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexSt_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexSt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexO": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexNum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexNum_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexNum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figure_173_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_hs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexP_isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_173_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_173_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_outcome_const": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_pd0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_pdTab_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_allD_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexM2": [
+      "propext"
+    ],
+    "OR.MachineGames.lexPair2": [
+      "propext"
+    ],
+    "OR.MachineGames.lexP2": [
+      "propext"
+    ],
+    "OR.MachineGames.lexSt_succ2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lex_run2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexW2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mgU_lexP2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexDevSt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexDevSt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexM2_state_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexP2_allD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_173_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftM": [
+      "propext"
+    ],
+    "OR.MachineGames.giftPair": [
+      "propext"
+    ],
+    "OR.MachineGames.giftP": [
+      "propext"
+    ],
+    "OR.MachineGames.giftSt": [
+      "propext"
+    ],
+    "OR.MachineGames.giftSt_cases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftSt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift\u03c3": [
+      "propext"
+    ],
+    "OR.MachineGames.giftNum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftNum_\u03c3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftNum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftP_isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftP_cycleStart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_f_one_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_i": [
+      "propext"
+    ],
+    "OR.MachineGames.claim_9_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexCycle": [
+      "propext"
+    ],
+    "OR.MachineGames.lexP_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_b_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt": [],
+    "OR.MachineGames.cycSt_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt_of_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycStF": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycNext": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycNext_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycM": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycP": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_geom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_geom_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC_add_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycV_cycSt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycV_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycV_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycRew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycRew_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycRew_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt_ge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_intro": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_sep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycPair_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_isNE_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycSt_K_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cyc_word_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pdTab_diag_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pdTab_dev_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexBO": [
+      "propext"
+    ],
+    "OR.MachineGames.lexBP": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexBP_isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lexBP_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycC_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_key": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_thr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftO0": [
+      "propext"
+    ],
+    "OR.MachineGames.giftO1": [
+      "propext"
+    ],
+    "OR.MachineGames.giftPun0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftPun1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftGP": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pdTab_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.cycV_K0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftO_vals": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_pos0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.gift_pos1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.giftO_flip": [
+      "propext"
+    ],
+    "OR.MachineGames.giftGP_isNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.u174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.figure_174_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf_zero_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.mkProf_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.u174_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_174_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.brReward_174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pm_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ex_slack_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ex_slack_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ex_slack_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.pmP_isNE_174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.strAllD_isNE_174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_174_1_b_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_174_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.Term174": [],
+    "OR.MachineGames.termOf": [
+      "propext"
+    ],
+    "OR.MachineGames.uExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_174_1_c_strategicForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.EMachine": [],
+    "OR.MachineGames.EFinMachine": [],
+    "OR.MachineGames.EProfile": [],
+    "OR.MachineGames.toMM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.toMP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.eU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.IsExtLexNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.toMP_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.isExtLexNE_of_lex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.extK": [
+      "propext"
+    ],
+    "OR.MachineGames.extAllB": [
+      "propext"
+    ],
+    "OR.MachineGames.toMP_extAllB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.fromMM1": [
+      "propext"
+    ],
+    "OR.MachineGames.toMM_fromMM1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_eq_K": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_c_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.extMergeM": [
+      "propext"
+    ],
+    "OR.MachineGames.ext_merge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_dev_eU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_both_eU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.ext_pos": [],
+    "OR.MachineGames.ext_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.exercise_174_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_4_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbB": [],
+    "OR.MachineGames.arbU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbSim": [
+      "propext"
+    ],
+    "OR.MachineGames.arb_run": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_sim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbSim_update": [
+      "propext"
+    ],
+    "OR.MachineGames.arbRestrict": [
+      "propext"
+    ],
+    "OR.MachineGames.arbSim_restrict": [
+      "propext"
+    ],
+    "OR.MachineGames.arb_restrict_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbSim_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbUndominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbUndominated_of_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbUndominated_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbDom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.isPreference_arbPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbGame_isMachineGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbGame_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_reduce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbRanges": [
+      "propext"
+    ],
+    "OR.MachineGames.arbRanges_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_170_1_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.proposition_171_1_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_k_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_l_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.claim_9_3_n_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_168_2_arbitrary_complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_discPayoff_le_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_outcome_update_of_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbCount": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbCount_state": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbCount_act": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_dev_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.lemma_168_2_arbitrary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbZeroU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arbConstP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.MachineGames.arb_hyp_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORMachineGames/MachineGame.lean": "b23a99c3363dd2088eb58bad7a99c5565a24314b49eec23285b03ac3b98a23eb",
+    "ORMachineGames/Examples.lean": "8552b0015d31f102782eda0354b6541418ac33d3b4d6ab1f8f70369345ce05a4",
+    "ORMachineGames/BestResponse.lean": "f83c1861e929415f4eaefad481e5c4565b4ea526491ded24553f964262b5b5b8",
+    "ORMachineGames/Structure.lean": "ebf243d2d64c06b3495abb4c67a06f2f6b83bb03e637a47bdb5eaa6b19e00bf6",
+    "ORMachineGames/Lexicographic.lean": "e2045f04a26dcaba5fee5cfb5cfe22fd4763672745911519f6a1ee77a49f9ef0",
+    "ORMachineGames/ExtensiveConstituent.lean": "f3f32ae879d3a5e14927b9b9a62ba14e2d8b67459a9cbf6250a4105c3ee073fa",
+    "ORMachineGames/ArbitraryActions.lean": "b24cd5f9163f2cc077cc7f6eb4e047dd44520f631aeca918f2e109dd7d54d8b9",
+    "ORMachineGames.lean": "c56269fa2ec6884aa3edeb5000cfd2be5ed3bbe5008d17b7d0acab67bec97208",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ccc7d83f316db03b1c2f66d43a20b928520363729b943d96a69c906b40889d80",
+    "lake-manifest.json": "7a959e95b2daa7f70bde8d5245bde6527fc910373d8c7c757ecf3577891777dc",
+    "proof-manifest.json": "b30e2e12f15a421b75279ee28b1ac0240cc368d431edb86c95350d73e57349d0",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "d73054b2a57002a0ee46b5dcae8cb2764bf77422a93bd7b2639c3a3b1f0b42fb",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein Chapter 9, Complexity Considerations in Repeated Games",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 9. Exact scope: docs/source-map.md."
+}

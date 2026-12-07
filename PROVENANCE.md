@@ -109,6 +109,12 @@ LeanEconomics through those chapters at the same pin, and the same Mathlib-famil
 revisions. Phase 0 tested it with the Chapter 0 scaffold project itself, which requires
 MWG Chapter 14.
 
+## Osborne and Rubinstein dependency arrangement (Phase 0, 2026-12-02)
+
+The Osborne and Rubinstein programme (`GameTheory/`) uses the same arrangement: Lake `path`
+requirements on MWG chapters (`../../MicroeconomicTheory/NN_Project`), on Tirole Chapter 11
+(`../../IndustrialOrganization/11_GameTheoryManual`) and on earlier `GameTheory/` projects,
+LeanEconomics at the same pin, and the same Mathlib-family revisions.
 ## Kreps Chapters 7–16 continuation (2026-12-03)
 
 At the user's request, the remaining Kreps chapters are developed by dedicated chapter
@@ -151,7 +157,7 @@ check does not imply that an external researcher or reference-project maintainer
 the economics.
 
 The MWG programme is developed with Claude Code (Anthropic) under the user's direction,
-with the same review caveats. So is the Tirole programme.
+with the same review caveats. So are the Tirole and the Osborne and Rubinstein programmes.
 
 Original project material is Apache 2.0 licensed. Lean, Mathlib, copied verification code
 and other dependencies retain their notices. See the chapter `THIRD_PARTY_NOTICES.md`
@@ -163,7 +169,9 @@ Kreps's book remains copyrighted by its rights holders. The repository cites pri
 pages, result numbers and bibliographic details, and keeps the locally supplied PDF
 outside version control. It does not distribute the textbook or its figures.
 The same applies to Mas-Colell, Whinston and Green's *Microeconomic Theory* (1995) and to
-Tirole's *The Theory of Industrial Organization* (1988).
+
+Tirole's *The Theory of Industrial Organization* (1988), and to Osborne and Rubinstein's
+*A Course in Game Theory* (1994).
 
 ## Kreps Chapter 16 Student's Guide
 
@@ -172,3 +180,4 @@ SG-16.16–18, was consulted on 2026-12-03 for Problem 16.15's firm objective an
 subsequent-owner technology qualification. The formal subtree-splicing condition,
 proofs and supplementary counterexample are this repository's implementation.
 The guide remains an external source; its PDF and prose are not distributed here.
+

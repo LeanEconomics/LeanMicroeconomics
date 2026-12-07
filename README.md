@@ -137,6 +137,38 @@ copying them, and each audits only its own modules.
 
 Tirole Chapters 0–11 are implemented.
 
+## Osborne and Rubinstein, *A Course in Game Theory*
+
+A fourth programme formalizes Martin J. Osborne and Ariel Rubinstein, *A Course in Game
+Theory* (MIT Press, 1994), under `GameTheory/`, in sixteen projects that follow the book's
+chapters in order. The [proposal](PROPOSAL-GameTheory.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project `GameTheory/NN_Project/`, with
+Lake library `OR<Project>` and namespace `OR.<Project>`. Declarations carry the book's own
+page-based numbers (`proposition_20_3`, `exercise_35_1`), and every exercise is formalised.
+Projects depend on MWG chapters, Tirole Chapter 11 and earlier projects through Lake
+requirements, bridging to their definitions rather than duplicating them.
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
+| [GameTheory/01_StrategicGames](GameTheory/01_StrategicGames/README.md) | 1–2. Introduction; Nash Equilibrium | 413 theorems / 606 declarations; fresh audit passed | [Project overview](GameTheory/01_StrategicGames/README.md) |
+| [GameTheory/02_MixedCorrelatedEvolutionary](GameTheory/02_MixedCorrelatedEvolutionary/README.md) | 3. Mixed, Correlated, and Evolutionary Equilibrium | 419 theorems / 583 declarations; fresh audit passed | [Project overview](GameTheory/02_MixedCorrelatedEvolutionary/README.md) |
+| [GameTheory/03_Rationalizability](GameTheory/03_Rationalizability/README.md) | 4. Rationalizability and Iterated Elimination of Dominated Actions | 281 theorems / 402 declarations; fresh audit passed | [Project overview](GameTheory/03_Rationalizability/README.md) |
+| [GameTheory/04_KnowledgeEquilibrium](GameTheory/04_KnowledgeEquilibrium/README.md) | 5. Knowledge and Equilibrium | 396 theorems / 540 declarations; fresh audit passed | [Project overview](GameTheory/04_KnowledgeEquilibrium/README.md) |
+| [GameTheory/05_PerfectInformation](GameTheory/05_PerfectInformation/README.md) | 6. Extensive Games with Perfect Information | 862 theorems / 1247 declarations; fresh audit passed | [Project overview](GameTheory/05_PerfectInformation/README.md) |
+| [GameTheory/06_BargainingGames](GameTheory/06_BargainingGames/README.md) | 7. Bargaining Games | 878 theorems / 1148 declarations; fresh audit passed | [Project overview](GameTheory/06_BargainingGames/README.md) |
+| [GameTheory/07_RepeatedGames](GameTheory/07_RepeatedGames/README.md) | 8. Repeated Games | 570 theorems / 780 declarations; fresh audit passed | [Project overview](GameTheory/07_RepeatedGames/README.md) |
+| [GameTheory/08_MachineGames](GameTheory/08_MachineGames/README.md) | 9. Complexity Considerations in Repeated Games | 351 theorems / 520 declarations; fresh audit passed | [Project overview](GameTheory/08_MachineGames/README.md) |
+| [GameTheory/09_Implementation](GameTheory/09_Implementation/README.md) | 10. Implementation Theory | 342 theorems / 588 declarations; fresh audit passed | [Project overview](GameTheory/09_Implementation/README.md) |
+| [GameTheory/10_ImperfectInformation](GameTheory/10_ImperfectInformation/README.md) | 11. Extensive Games with Imperfect Information | 531 theorems / 963 declarations; fresh audit passed | [Project overview](GameTheory/10_ImperfectInformation/README.md) |
+| [GameTheory/11_SequentialEquilibrium](GameTheory/11_SequentialEquilibrium/README.md) | 12. Sequential Equilibrium (12.1, 12.2, 12.5) | 720 theorems / 991 declarations; fresh audit passed | [Project overview](GameTheory/11_SequentialEquilibrium/README.md) |
+| [GameTheory/12_PerfectBayesian](GameTheory/12_PerfectBayesian/README.md) | 12. Perfect Bayesian Equilibrium and Refinements (12.3, 12.4) | 847 theorems / 1113 declarations; fresh audit passed | [Project overview](GameTheory/12_PerfectBayesian/README.md) |
+| [GameTheory/13_Core](GameTheory/13_Core/README.md) | 13. The Core | 280 theorems / 430 declarations; fresh audit passed | [Project overview](GameTheory/13_Core/README.md) |
+| [GameTheory/14_StableSetsNucleolus](GameTheory/14_StableSetsNucleolus/README.md) | 14. Stable Sets, the Bargaining Set, Kernel and Nucleolus (14.1-14.3) | 343 theorems / 435 declarations; fresh audit passed | [Project overview](GameTheory/14_StableSetsNucleolus/README.md) |
+| [GameTheory/15_ShapleyValue](GameTheory/15_ShapleyValue/README.md) | 14. The Shapley Value (14.4) | 282 theorems / 384 declarations; fresh audit passed | [Project overview](GameTheory/15_ShapleyValue/README.md) |
+| [GameTheory/16_NashSolution](GameTheory/16_NashSolution/README.md) | 15. The Nash Solution | 466 theorems / 629 declarations; fresh audit passed | [Project overview](GameTheory/16_NashSolution/README.md) |
+
+Osborne and Rubinstein projects 01–16 are implemented.
+
 ## Build and verify
 
 From an implemented chapter directory:

@@ -1,0 +1,3883 @@
+{
+  "checked_at_utc": "2026-12-07T02:24:14.020936+00:00",
+  "theorems": 282,
+  "module_theorems": {
+    "ORShapleyValue/Basic.lean": 31,
+    "ORShapleyValue/BalancedContributions.lean": 21,
+    "ORShapleyValue/Axioms.lean": 83,
+    "ORShapleyValue/Examples.lean": 47,
+    "ORShapleyValue/Limits.lean": 51,
+    "ORShapleyValue/RandomProposer.lean": 15,
+    "ORShapleyValue/RandomProposerSPE.lean": 12,
+    "ORShapleyValue/RandomProposerStationary.lean": 22
+  },
+  "audited_declarations": 384,
+  "declarations": [
+    {
+      "name": "OR.ShapleyValue.IsValue",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.subgame",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.subgame_N",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.subgame_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_c",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsObjectionOne",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsObjectionTwo",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsCounterobjectionOne",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsCounterobjectionTwo",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.HasCounterobjections",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_d",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.BalancedContributionsAt",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.HasBalancedContributions",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.definition_291_1",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.balancedContributionsAt_self",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.hasBalancedContributions_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_f_game",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_f",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.margContrib",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_g",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.Ordering",
+      "kind": "abbrev",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.predecessors",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mem_predecessors",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.notMem_predecessors",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.card_ordering",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.definition_291_2",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_of_notMem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_h",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.labelEmb_apply",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.orderingEquivPerm",
+      "kind": "def",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.toMWG_empty",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.toMWG_univ",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.map_preds_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.margContrib_toMWG",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.sum_eq_sum_labels",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_labelEmb",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_mwg",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.sum_margContrib_ordering",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_efficient",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_isValue",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_i",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.powerset_eq_map_labels",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_sum_subsets",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Basic.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.bcAlpha",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.bcBeta",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.bcGamma",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.bc_sum_powerset_erase_split",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_sum_split",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_j",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_k",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_l_delta",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_l_coef",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_l",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_291_3_shapley",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_291_3_unique",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_291_3",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_291_3_existsUnique",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.subgame_subgame",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.subgame_self",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsValueOnSubgames",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.BalancedContributionsOnSubgames",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsValue.onSubgames",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.HasBalancedContributions.onSubgames",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.bcFamily",
+      "kind": "def",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.isEgalitarianSolution_bcFamily",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_m",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_m_shapley",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_bcFamily_isEgalitarian",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_subgame_eq_shapleyFamily",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_subgame_eq_mwg_subgame",
+      "kind": "theorem",
+      "module": "ORShapleyValue/BalancedContributions.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsValueOn",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.gameAdd",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.zeroGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.gameSum",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.tuGame_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.SatisfiesADD",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.SatisfiesADD.zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.SatisfiesADD.sum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.nonemptySubsets",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mem_nonemptySubsets",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseB",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsDummy",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsInterchangeable",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsInterchangeableNonempty",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.SatisfiesSYM",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.SatisfiesDUM",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_n",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_n_axioms",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsInterchangeable.symm",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsInterchangeable.singleton",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_o",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimityGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_null",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_margContrib_eq_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_margContrib_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.isDummy_of_null",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_isDummy_of_notMem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.predecessors_subset_erase",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.coe_mem_predecessors",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.swapOrdering",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.swapOrdering_apply",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.swapOrderingEquiv",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_q",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_of_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_293_1_sym",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_r",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_293_1_dum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_s",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_293_1_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_isValueOn",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.harsanyi",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.harsanyi_empty",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.powerset_map_labels",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.dividend_toMWG",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.harsanyi_sum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_t_exists",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_inter",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.restrictGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_t_game",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_sub",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_t_linearIndependent",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_t_unique",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_t",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_u",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.dummyOnly",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.isDummy_of_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.unanimity_pair_not_dummy",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_u_needs_efficiency",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.outsideGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.value_eq_restrict",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.harsanyiPos",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.harsanyiNeg",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_v_game",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_v_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_293_1_unique",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposition_293_1",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.MWGIsORDummy",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.MWGIsORInterchangeable",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.MWGORSym",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.MWGORDum",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mwg_null_iff_orDummy",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.coopDummy_of_mwgORDum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mwgORDum_strictly_stronger",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.map_swap_of_mwgIsORInterchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mwgORSym_of_coopSymmetric",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mwgORSym_of_mwgSymmetric",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mwgORSym_not_symmetric",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.null_iff_isDummy_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.firstOrderings",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.firstOrderings_nonempty",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mem_firstOrderings_iff",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.card_firstOrderings",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.notMem_predecessors_first",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseA",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_a_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_a_dum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_a_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_a_not_sym",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_b_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_b_sym",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_b_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_b_not_dum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.dummySet",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseC",
+      "kind": "def",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.mem_dummySet",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseC_of_mem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseC_of_notMem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.sum_singletons_of_all_dummies",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_c_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_c_sym",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_c_dum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exerciseC_two",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_c_not_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_294_2_singleton",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_w",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_x_dum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_x_sym",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_x_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.claim_14_4_o_printed_false",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Axioms.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_intSum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_of_intSum_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.card_predecessors",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_avg_card",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.sum_eq_sum_univ_ite",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.wmGame_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.wm294Weight",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.wm294",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.wm294Int",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.wm294_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_1_a_subsets",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_1_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_1_shapley",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.ex294Coalition",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.ex294CoefInt",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.ex294Coef",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_1_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_1_c",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.market294",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.market294Int",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.market294_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_3_worths",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_3_seller",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_3_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_3_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.zamir",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.zamirInt",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.zamir_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_1_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_1_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_1_c",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodGame_N",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodGame_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodGame_v_N",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodGame_v_insert_worker",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodGame_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_a_capitalist",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_a_capitalist_book",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_a_worker",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_b_iff",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodF",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prodF_book",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prod295",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.prod295_shapley",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_eq_prodNucPoint_one",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_c_one",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_2_c_differ",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.partyWeight",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.partyGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.partyWeight_sum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_margContrib",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_ordering",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_book",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_count",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_small",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.partyGame_three",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_295_3_aunt",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_5",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Examples.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_card_inter_eq_sum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_card_powersetCard_mem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_card_powersetCard_mem_two",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_card_inter",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_card_inter_sq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_var_bound",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_chebyshev",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_card_inter_add",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_a_seller",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_a_buyer",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_choose_mul_weight",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_weights",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_one_sub_shapley_seller",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_shapley_seller_le_one",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_b_bound",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_market_eventually",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_buyers_interchangeable",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_shapley_buyer_nonneg",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_b_buyer",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.marketBuyers",
+      "kind": "def",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.marketSellers",
+      "kind": "def",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.market_facts",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.example_294_4_b_tendsto",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlWeight",
+      "kind": "def",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlGame",
+      "kind": "def",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlSmall",
+      "kind": "def",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlSmall_card",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.zero_notMem_parlSmall",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.one_notMem_parlSmall",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlWeight_small",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlWeight_large",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_sum_small",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_quota_iff",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_strict_iff",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_sum",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parlGame_v_eq_one_iff",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_tie",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_margContrib_small",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_margContrib_large",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_powerset_card",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_formula",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_range_succ",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.lim_sum_range_rev",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_even",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_odd",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_a_bound",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_a",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_shapley_one_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_a_one",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.parl_sum_small_shapley",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_b_merged",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_b_small",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_295_4_b_limit",
+      "kind": "theorem",
+      "module": "ORShapleyValue/Limits.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.avgProposal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rejectValue",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposerRejectValue",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsHMCFamily",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposerPayoff",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.responderPayoff",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.sum_avgProposal",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.proposer_payoff_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_accepted",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_responder",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_proposer",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_hmc_recursion",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.hmcShapleyFamily",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.shapley_sum_erase",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.hmcShapleyFamily_self",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.avgProposal_hmcShapleyFamily",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_b",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_c",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_d",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_d_tendsto",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_unique",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposer.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent",
+      "kind": "structure",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.mk",
+      "kind": "constructor",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.active",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.proposer",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.offer",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.answers",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPEvent.stay",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPStrategy",
+      "kind": "structure",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPStrategy.mk",
+      "kind": "constructor",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPStrategy.propose",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.RPStrategy.respond",
+      "kind": "projection",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpOutcome",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStationary",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStatValue",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rp_proposer_node",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rp_responder_node",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rp_deviation_le",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_stationary",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpTail",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpTail_mem",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpTail_tendsto",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_le_of_fallback",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rp_deviation_eventually",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rp_deviation_eventually_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_spe",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_c_spe",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_a_needs_superadditive",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerSPE.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpRejectVal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpValFn",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPStationary",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPValue",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPProposerOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPSeqResponderOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPSimResponderOptimal",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.IsRPStationarySPE",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpValueFamily",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_one_eq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpOutcome_congr",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_value_const",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpPay_tendsto_value",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStationary_isStationarySPE",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpStationary_isSimResponderOptimal",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_all_accept",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_proposer_ge",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_outcome",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_efficient_step",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSeq_efficient",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_stationary",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSimGame",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSimProfile",
+      "kind": "def",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_zero",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_univ",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_v_nonneg",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_outcome",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_reject3",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.rpSim_term",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_simultaneous_false",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    },
+    {
+      "name": "OR.ShapleyValue.exercise_296_1_e_simultaneous_not_seq",
+      "kind": "theorem",
+      "module": "ORShapleyValue/RandomProposerStationary.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "OR.ShapleyValue.IsValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.subgame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.subgame_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.subgame_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsObjectionOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsObjectionTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsCounterobjectionOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsCounterobjectionTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.HasCounterobjections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.BalancedContributionsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.HasBalancedContributions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.definition_291_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.balancedContributionsAt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.hasBalancedContributions_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_f_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.margContrib": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.Ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.predecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mem_predecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.notMem_predecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.card_ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.definition_291_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.labelEmb_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.orderingEquivPerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.toMWG_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.toMWG_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.map_preds_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.margContrib_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.sum_eq_sum_labels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_labelEmb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.sum_margContrib_ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_isValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.powerset_eq_map_labels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_sum_subsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.bcAlpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.bcBeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.bcGamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.bc_sum_powerset_erase_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_sum_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_l_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_l_coef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_291_3_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_291_3_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_291_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_291_3_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.subgame_subgame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.subgame_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsValueOnSubgames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.BalancedContributionsOnSubgames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsValue.onSubgames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.HasBalancedContributions.onSubgames": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.bcFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.isEgalitarianSolution_bcFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_m_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_bcFamily_isEgalitarian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_subgame_eq_shapleyFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_subgame_eq_mwg_subgame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsValueOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.gameAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.zeroGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.gameSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.tuGame_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.SatisfiesADD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.SatisfiesADD.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.SatisfiesADD.sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.nonemptySubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mem_nonemptySubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsDummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsInterchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsInterchangeableNonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.SatisfiesSYM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.SatisfiesDUM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_n_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsInterchangeable.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsInterchangeable.singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_margContrib_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_margContrib_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.isDummy_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_isDummy_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.predecessors_subset_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.coe_mem_predecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.swapOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.swapOrdering_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.swapOrderingEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_of_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_293_1_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_293_1_dum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_293_1_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_isValueOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.harsanyi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.harsanyi_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.powerset_map_labels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.dividend_toMWG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.harsanyi_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_t_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.restrictGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_t_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_t_linearIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_t_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.dummyOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.isDummy_of_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.unanimity_pair_not_dummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_u_needs_efficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.outsideGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.value_eq_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.harsanyiPos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.harsanyiNeg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_v_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_v_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_293_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposition_293_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.MWGIsORDummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.MWGIsORInterchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.MWGORSym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.MWGORDum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mwg_null_iff_orDummy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.coopDummy_of_mwgORDum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mwgORDum_strictly_stronger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.map_swap_of_mwgIsORInterchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mwgORSym_of_coopSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mwgORSym_of_mwgSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mwgORSym_not_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.null_iff_isDummy_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.firstOrderings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.firstOrderings_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mem_firstOrderings_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.card_firstOrderings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.notMem_predecessors_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_a_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_a_dum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_a_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_a_not_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_b_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_b_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_b_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_b_not_dum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.dummySet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.mem_dummySet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseC_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseC_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.sum_singletons_of_all_dummies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_c_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_c_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_c_dum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exerciseC_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_c_not_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_294_2_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_x_dum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_x_sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_x_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.claim_14_4_o_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_intSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_of_intSum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.card_predecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_avg_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.sum_eq_sum_univ_ite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.wmGame_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.wm294Weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.wm294": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.wm294Int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.wm294_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_1_a_subsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_1_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.ex294Coalition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.ex294CoefInt": [
+      "propext"
+    ],
+    "OR.ShapleyValue.ex294Coef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.market294": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.market294Int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.market294_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_3_worths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_3_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.zamir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.zamirInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.zamir_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodGame_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodGame_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodGame_v_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodGame_v_insert_worker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodGame_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_a_capitalist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_a_capitalist_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_a_worker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_b_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prodF_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prod295": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.prod295_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_eq_prodNucPoint_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_c_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_2_c_differ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.partyWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.partyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.partyWeight_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_margContrib": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.partyGame_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_295_3_aunt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_card_inter_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_card_powersetCard_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_card_powersetCard_mem_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_card_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_card_inter_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_var_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_chebyshev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_card_inter_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_a_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_a_buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_choose_mul_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_one_sub_shapley_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_shapley_seller_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_b_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_market_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_buyers_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_shapley_buyer_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_b_buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.marketBuyers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.marketSellers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.market_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.example_294_4_b_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlSmall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlSmall_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.zero_notMem_parlSmall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.one_notMem_parlSmall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlWeight_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlWeight_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_sum_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_quota_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parlGame_v_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_margContrib_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_margContrib_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_powerset_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_range_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.lim_sum_range_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_a_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_shapley_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_a_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.parl_sum_small_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_b_merged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_b_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_295_4_b_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.avgProposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rejectValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposerRejectValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsHMCFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.responderPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.sum_avgProposal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.proposer_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_accepted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_responder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_proposer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_hmc_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.hmcShapleyFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.shapley_sum_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.hmcShapleyFamily_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.avgProposal_hmcShapleyFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_d_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.proposer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.offer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.answers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPEvent.stay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPStrategy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPStrategy.propose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.RPStrategy.respond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStatValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rp_proposer_node": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rp_responder_node": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rp_deviation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpTail_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpTail_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_le_of_fallback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rp_deviation_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rp_deviation_eventually_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_c_spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_a_needs_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpRejectVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpValFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPStationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPProposerOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPSeqResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPSimResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.IsRPStationarySPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpValueFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpOutcome_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_value_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpPay_tendsto_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStationary_isStationarySPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpStationary_isSimResponderOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_all_accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_proposer_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_efficient_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSeq_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSimGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSimProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_v_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_reject3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.rpSim_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_simultaneous_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.ShapleyValue.exercise_296_1_e_simultaneous_not_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "ORShapleyValue/Basic.lean": "f1d80ef0a59f899aed9295cd9e34e8fe4662f8c377000b47cd131cd8d7c214d9",
+    "ORShapleyValue/BalancedContributions.lean": "94a8be7777946dc89711da1696921dfd4d771ab67aafd46b8e497bac12471374",
+    "ORShapleyValue/Axioms.lean": "5594156d93bb05781a17bc1cacb32d2c919cecf402e4f64dcd1ac44c5705be12",
+    "ORShapleyValue/Examples.lean": "bf7cd7c9bb7df282c5386433e78c8d8c799b2ed6f94ceebfb41e98bd27a1fbf0",
+    "ORShapleyValue/Limits.lean": "9b46cd27aec1fdef3695eaac4ab5d49aca4d416a0c0e8539b898f56890b1d052",
+    "ORShapleyValue/RandomProposer.lean": "d6650e7107e501466671dc445f3d7f2589ca208b0ac08e3e6cda172f5f1c264d",
+    "ORShapleyValue/RandomProposerSPE.lean": "e00514c5591eadc088cd2c8711a6c34bfc23b308d9d45aa5ab0f171f0024d981",
+    "ORShapleyValue/RandomProposerStationary.lean": "683812430fab39752ac03f4ba08cd26f353e97a4659b6026f5b335f8cf4e88cc",
+    "ORShapleyValue.lean": "bd982570536196acd577238648ee69d4baa3a8e8e489004051d1f2009a40d246",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "6c0333105de9dedf32abda64b35388bafacc8edbdfa0d92457dde575e64e0cd2",
+    "lake-manifest.json": "9cd266ece52b5524954e81707880d3964e3467d393068a9b6fa0347c620dc8f3",
+    "proof-manifest.json": "28dcc40ea462c537d1e04dda819db22c27b82dacbccaaee40988bf7d9a148ed9",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "77f9d1474116782c5f66f053683fe3764a2d83e9b6fbd390fe7b065675e82cb6",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 14, Section 14.4 (the Shapley value), pp. 289-298",
+  "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 14. Exact scope: docs/source-map.md."
+}
