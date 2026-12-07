@@ -1,0 +1,121 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import TimeAndUncertainty.FinancialMarkets
+import TimeAndUncertainty.Information
+import TimeAndUncertainty.StatePrices
+import TimeAndUncertainty.CompleteMarkets
+import TimeAndUncertainty.PricingCone
+import TimeAndUncertainty.ConstrainedWelfare
+import TimeAndUncertainty.DynamicEconomy
+import TimeAndUncertainty.Viability
+import TimeAndUncertainty.EquilibriumConsequences
+import TimeAndUncertainty.BudgetSlack
+
+import TimeAndUncertainty.EventTree
+import TimeAndUncertainty.InformationTree
+import TimeAndUncertainty.PresentValue
+import TimeAndUncertainty.SecurityPricing
+import TimeAndUncertainty.ReverseEquilibrium
+import TimeAndUncertainty.CompleteEquivalence
+
+import TimeAndUncertainty.FuturesBudgets
+import TimeAndUncertainty.FuturesEquilibria
+import TimeAndUncertainty.CashClaims
+
+import TimeAndUncertainty.RealDividends
+import TimeAndUncertainty.InsatiabilityExamples
+import TimeAndUncertainty.Figure16
+import TimeAndUncertainty.MarketCounts
+import TimeAndUncertainty.ExchangeWelfare
+
+import TimeAndUncertainty.PriceIndeterminacy
+import TimeAndUncertainty.FullClaims
+import TimeAndUncertainty.TreeTransfers
+import TimeAndUncertainty.RollingClaims
+import TimeAndUncertainty.SecuritiesAssumptions
+
+import TimeAndUncertainty.SubtreeCashFlows
+import TimeAndUncertainty.SuccessorRank
+
+import TimeAndUncertainty.GeneralEquilibrium.Basic
+import TimeAndUncertainty.GeneralEquilibrium.PriceProperties
+import TimeAndUncertainty.ProductionWelfare
+import TimeAndUncertainty.StampedProduction
+import TimeAndUncertainty.DynamicPriceSigns
+
+import TimeAndUncertainty.MonetaryRescaling
+import TimeAndUncertainty.ExpectedUtility
+import TimeAndUncertainty.ExpectedInsatiability
+import TimeAndUncertainty.LocalDividendBasis
+
+import TimeAndUncertainty.StateClaims
+import TimeAndUncertainty.InformationStateClaims
+import TimeAndUncertainty.DebtExamples
+
+import TimeAndUncertainty.HypotheticalPreferences
+import TimeAndUncertainty.HypotheticalDemand
+import TimeAndUncertainty.ExpectedDynamicChoice
+import TimeAndUncertainty.DelayedProduction
+
+import TimeAndUncertainty.ShiftedLogUtility
+import TimeAndUncertainty.EquityExchange
+import TimeAndUncertainty.AliceBob
+import TimeAndUncertainty.AliceBobWelfare
+import TimeAndUncertainty.LogarithmBounds
+import TimeAndUncertainty.AliceBobNumerics
+import TimeAndUncertainty.AliceBobRegularity
+import TimeAndUncertainty.EquityCompleteness
+
+import TimeAndUncertainty.TerminalSpanning
+import TimeAndUncertainty.CallOptions
+
+import TimeAndUncertainty.TreeConditioning
+import TimeAndUncertainty.MartingalePricing
+import TimeAndUncertainty.MartingaleInformation
+
+import TimeAndUncertainty.MartingaleExamples
+
+import TimeAndUncertainty.FinancedEquity
+
+import TimeAndUncertainty.ProductiveAliceBob
+import TimeAndUncertainty.ProductiveWelfare
+
+import TimeAndUncertainty.GeneralEquilibrium.LogExchangeDemand
+
+import TimeAndUncertainty.SevenLogEconomy
+
+import TimeAndUncertainty.SevenSecurities
+import TimeAndUncertainty.SevenDynamicEquilibria
+
+import TimeAndUncertainty.PolynomialNull
+import TimeAndUncertainty.GenericMatrixRank
+import TimeAndUncertainty.TerminalDividendMarkets
+import TimeAndUncertainty.GenericFinancialMarkets
+import TimeAndUncertainty.SecurityCurrencyChange
+import TimeAndUncertainty.GenericRealMarkets
+
+import TimeAndUncertainty.ConstrainedProduction
+import TimeAndUncertainty.ConstrainedProductionExample
+
+import TimeAndUncertainty.FirmFinancing
+import TimeAndUncertainty.InitialEquity
+
+import TimeAndUncertainty.FirmFinancingExample
+
+import TimeAndUncertainty.FirmConsumerBudgets
+import TimeAndUncertainty.ProductionEquilibrium
+import TimeAndUncertainty.ProductionEquilibriumCorrespondence
+
+import TimeAndUncertainty.ProductionEquilibriumExample
+
+import TimeAndUncertainty.SubsequentOwners
+import TimeAndUncertainty.SubsequentOwnersExample
+
+/-!
+# Chapter 16: General Equilibrium, Time, and Uncertainty
+
+Partial development; see `docs/source-map.md` for completed and outstanding source obligations.
+-/

@@ -1,0 +1,121 @@
+[
+  {
+    "module": "GeneralEquilibrium.FixedPoint.BrouwerRetraction",
+    "source_repository": "https://github.com/LeanEconomics/LeanEconomics",
+    "source_revision": "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a",
+    "source_path": "LeanEconomics/FixedPoint/BrouwerRetraction.lean",
+    "source_url": "https://raw.githubusercontent.com/LeanEconomics/LeanEconomics/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/BrouwerRetraction.lean",
+    "source_sha256": "32f85e74176c234b9344a721abb485201baf2a1dc69684c2f0cfb4ad4b401f8b",
+    "adapted_path": "GeneralEquilibrium/FixedPoint/BrouwerRetraction.lean",
+    "adapted_sha256": "b9f62f6629b1fbbe535190c435f6dc7c55b694aa889981a2c39da5c7973996c3",
+    "adaptations": [
+      "Namespace and internal import paths relocated under Kreps.GeneralEquilibrium.FixedPoint.",
+      "Umbrella Mathlib import replaced with focused imports; downstream imports made explicit."
+    ],
+    "original_imports": [
+      "import Mathlib"
+    ],
+    "adapted_imports": [
+      "import Mathlib.MeasureTheory.Function.Jacobian",
+      "import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+      "import Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "import Mathlib.Analysis.Calculus.MeanValue",
+      "import Mathlib.LinearAlgebra.Matrix.Polynomial",
+      "import Mathlib.LinearAlgebra.Lagrange",
+      "import Mathlib.Topology.ContinuousMap.StoneWeierstrass",
+      "import Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+      "import Mathlib.Analysis.InnerProductSpace.PiL2",
+      "import Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "import Mathlib.Analysis.Convex.Topology",
+      "import Mathlib.Tactic"
+    ],
+    "declarations_and_proofs_identical_after_namespace_normalization": true
+  },
+  {
+    "module": "GeneralEquilibrium.FixedPoint.BrouwerBall",
+    "source_repository": "https://github.com/LeanEconomics/LeanEconomics",
+    "source_revision": "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a",
+    "source_path": "LeanEconomics/FixedPoint/BrouwerBall.lean",
+    "source_url": "https://raw.githubusercontent.com/LeanEconomics/LeanEconomics/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/BrouwerBall.lean",
+    "source_sha256": "cc01e3418040c23826844237194a51cbd612db76a122788bfc5749f2c8556593",
+    "adapted_path": "GeneralEquilibrium/FixedPoint/BrouwerBall.lean",
+    "adapted_sha256": "2e5b6813ff9203c1ec14792c35fcb161897e9c086b92550c0e5e53428222a473",
+    "adaptations": [
+      "Namespace and internal import paths relocated under Kreps.GeneralEquilibrium.FixedPoint.",
+      "Umbrella Mathlib import replaced with focused imports; downstream imports made explicit."
+    ],
+    "original_imports": [
+      "import LeanEconomics.FixedPoint.BrouwerRetraction"
+    ],
+    "adapted_imports": [
+      "import GeneralEquilibrium.FixedPoint.BrouwerRetraction",
+      "import Mathlib.Analysis.InnerProductSpace.Calculus"
+    ],
+    "declarations_and_proofs_identical_after_namespace_normalization": true
+  },
+  {
+    "module": "GeneralEquilibrium.FixedPoint.Brouwer",
+    "source_repository": "https://github.com/LeanEconomics/LeanEconomics",
+    "source_revision": "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a",
+    "source_path": "LeanEconomics/FixedPoint/Brouwer.lean",
+    "source_url": "https://raw.githubusercontent.com/LeanEconomics/LeanEconomics/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/Brouwer.lean",
+    "source_sha256": "904af99a584f10f0699e2d66733ec13548bce8ced04ebb03e9f30d6fe76234d7",
+    "adapted_path": "GeneralEquilibrium/FixedPoint/Brouwer.lean",
+    "adapted_sha256": "e081c79b4bb7c529557a2e63ad3b2f8bce4e6968548664e056ea7d7afacc0257",
+    "adaptations": [
+      "Namespace and internal import paths relocated under Kreps.GeneralEquilibrium.FixedPoint.",
+      "Umbrella Mathlib import replaced with focused imports; downstream imports made explicit."
+    ],
+    "original_imports": [
+      "import LeanEconomics.FixedPoint.BrouwerBall"
+    ],
+    "adapted_imports": [
+      "import GeneralEquilibrium.FixedPoint.BrouwerBall",
+      "import Mathlib.Analysis.InnerProductSpace.EuclideanDist"
+    ],
+    "declarations_and_proofs_identical_after_namespace_normalization": true
+  },
+  {
+    "module": "GeneralEquilibrium.FixedPoint.Schauder",
+    "source_repository": "https://github.com/LeanEconomics/LeanEconomics",
+    "source_revision": "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a",
+    "source_path": "LeanEconomics/FixedPoint/Schauder.lean",
+    "source_url": "https://raw.githubusercontent.com/LeanEconomics/LeanEconomics/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/Schauder.lean",
+    "source_sha256": "9efbad4ce6c4fdb85e346299d01b0e1673dd4f16981b34b765e7e4aaaced220b",
+    "adapted_path": "GeneralEquilibrium/FixedPoint/Schauder.lean",
+    "adapted_sha256": "ad01bc74471ffad106593ed51af85de3d7e2d9257fe669e8b244e491f3e60010",
+    "adaptations": [
+      "Namespace and internal import paths relocated under Kreps.GeneralEquilibrium.FixedPoint.",
+      "Umbrella Mathlib import replaced with focused imports; downstream imports made explicit."
+    ],
+    "original_imports": [
+      "import LeanEconomics.FixedPoint.Brouwer"
+    ],
+    "adapted_imports": [
+      "import GeneralEquilibrium.FixedPoint.Brouwer",
+      "import Mathlib.Analysis.Convex.TotallyBounded"
+    ],
+    "declarations_and_proofs_identical_after_namespace_normalization": true
+  },
+  {
+    "module": "GeneralEquilibrium.FixedPoint.Kakutani",
+    "source_repository": "https://github.com/LeanEconomics/LeanEconomics",
+    "source_revision": "04deccaf63f7e95d0d23c50fed44c7ea69f57e5a",
+    "source_path": "LeanEconomics/FixedPoint/Kakutani.lean",
+    "source_url": "https://raw.githubusercontent.com/LeanEconomics/LeanEconomics/04deccaf63f7e95d0d23c50fed44c7ea69f57e5a/LeanEconomics/FixedPoint/Kakutani.lean",
+    "source_sha256": "0fcc19cd599a577ff0436eee14b61a509c54bb18cfaecf3181aac49c557909ff",
+    "adapted_path": "GeneralEquilibrium/FixedPoint/Kakutani.lean",
+    "adapted_sha256": "046690da1bf5d16a623579db4a445bc87f2ce9299d12893effa8ebebc7075aab",
+    "adaptations": [
+      "Namespace and internal import paths relocated under Kreps.GeneralEquilibrium.FixedPoint.",
+      "Umbrella Mathlib import replaced with focused imports; downstream imports made explicit."
+    ],
+    "original_imports": [
+      "import LeanEconomics.FixedPoint.Schauder"
+    ],
+    "adapted_imports": [
+      "import GeneralEquilibrium.FixedPoint.Schauder"
+    ],
+    "declarations_and_proofs_identical_after_namespace_normalization": true
+  }
+]

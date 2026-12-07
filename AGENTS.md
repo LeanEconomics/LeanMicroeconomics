@@ -2,7 +2,9 @@
 
 This repository formalizes David M. Kreps, *Microeconomic Foundations I*, chapter by
 chapter. The user sets the mathematical scope. Chapters 1–6 have completed their source
-reviews and proof audits. Chapters 7–16 remain planned.
+reviews and proof audits. Chapters 8–10, 12 and 15 have also completed source reviews and
+proof audits. Chapters 7, 11, 13, 14 and 16 have audited partial checkpoints and remain in
+parallel development. The chapter source maps identify all remaining obligations.
 Keep status claims tied to the actual statements and completed verification, rather than
 declaration counts alone.
 

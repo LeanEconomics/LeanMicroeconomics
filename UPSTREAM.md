@@ -133,3 +133,76 @@ finite minimum of affine functions already used in Chapter 4. A reuse review sho
 compare the probability and convex-order APIs and the existing Hahn–Banach interfaces
 before proposing any generalization. See the [separation theorem](Volume1/06_UtilityForMoney/UtilityForMoney/CouplingSeparation.lean)
 and [coupling construction](Volume1/06_UtilityForMoney/UtilityForMoney/SupermartingaleCoupling.lean).
+
+## Candidates from the continuing Kreps chapters
+
+Chapter 12 proves that a real correspondence ordered across distinct arguments has
+at most countably many nontrivial fibers, without continuity or single-valuedness
+assumptions. The proof reduces the exceptional arguments to disjoint nonempty open
+intervals and uses Mathlib's second-countability theorem. See
+[CountableExceptions](Volume1/12_ProducerConsumerSurplus/ProducerConsumerSurplus/CountableExceptions.lean).
+A possible upstream API should be checked against the existing monotone-function and
+ordered-correspondence results before proposing a generalization.
+
+Chapter 10 proves that comprehensive convexification preserves closed sets in the
+nonnegative orthant and preserves closed graphs for parameterized families. Its proof
+uses fixed-size Carathéodory representations and compact weighted coordinates, retaining
+nonnegative residuals from weights tending to zero. The explicit counterexamples separate
+the roles of upward comprehensiveness and a nonnegative domain. See
+[ClosedHull](Volume1/10_ExpenditureMinimization/ExpenditureMinimization/ClosedHull.lean). Its cost-envelope and
+separation support reuse the existing MWG formalization; those proofs are attributed
+prerequisites, not new upstream candidates. No submission has been made.
+
+Chapter 11 derives a constrained value derivative at a degenerate feasible set:
+at zero income, budget-feasible selections are bounded by the parameter displacement,
+so the primitive utility remainder stays little-o along optimizing selections. The
+value derivative is the optimized linearized utility. See
+[ZeroIncomeEnvelope](Volume1/11_ClassicDemandTheory/ClassicDemandTheory/ZeroIncomeEnvelope.lean).
+The proof uses the pinned Mathlib's asymptotic composition and constrained derivative
+APIs. A reusable result should first separate the budget-specific bound from a general
+moving-set envelope theorem and compare existing optimization envelope interfaces.
+
+Chapter 7 extends the project's one-sided extended-expectation convergence to
+almost-sure limits in
+[AlmostSureConvergence](Volume1/07_DynamicChoice/DynamicChoice/AlmostSureConvergence.lean).
+The pinned Mathlib already provides almost-sure monotone convergence for nonnegative
+integrals; the addition transports it through signed extended utility and explicit
+one-sided bounds. An upstream review should assess whether a general extended-integral
+interface would subsume these wrappers. The economic transience counterexample and
+the Hessian proofs copied from the MWG formalization are not novelty claims.
+
+Chapter 13 derives a common affine form for differentiable component functions from
+invariance of their finite sum under redistribution of the arguments. See
+[AffineEngelCurves](Volume1/13_Aggregation/Aggregation/AffineEngelCurves.lean).
+The proof uses the pinned Mathlib's derivative chain rules and
+`IsOpen.is_const_of_deriv_eq_zero`; a search found no result named for Pexider or
+distribution independence. A broader functional-equation search and review of
+weaker regularity assumptions are needed before any upstream proposal. The weighted
+income-product proof uses Mathlib's existing AM–GM inequality and equality criterion;
+those results are reused, not claimed as new. No upstream submission has been made.
+
+Chapter 16 proves that a nonzero real multivariate polynomial has a null zero set
+under a finite product of sigma-finite laws with null singletons. See
+[PolynomialNull](Volume1/16_TimeAndUncertainty/TimeAndUncertainty/PolynomialNull.lean)
+and [GenericMatrixRank](Volume1/16_TimeAndUncertainty/TimeAndUncertainty/GenericMatrixRank.lean).
+The pinned Mathlib revision `5ed2965256430c3649e86755f9576b54eca72435` was searched
+for polynomial zero-set, measure and analytic-function results. The proof uses
+`Polynomial.finite_setOfPred_isRoot`, `MvPolynomial.finSuccEquiv`,
+`MvPolynomial.continuous_eval`, product-measure Fubini and measure-preserving
+finite-product reindexing. No existing multivariate polynomial null-set theorem
+was located in that search. The block-minor application provides an explicit
+identity-matrix evaluation and simultaneous almost-sure full rank. An upstream
+review should check broader existing zero-set APIs and the appropriate generality
+and namespace; this is a reuse candidate, not a novelty claim or submission.
+
+Chapter 7 packages binary controlled transitions and Bellman verification in
+[BinaryControl](Volume1/07_DynamicChoice/DynamicChoice/BinaryControl.lean) and
+[BinaryControlPaths](Volume1/07_DynamicChoice/DynamicChoice/BinaryControlPaths.lean).
+The pinned Mathlib revision `5ed2965256430c3649e86755f9576b54eca72435` was searched
+for Bellman-named declarations; none were found. The path construction reuses
+`Kernel.traj`, its finite marginal and composition theorems, and `lintegral_tsum`.
+The additions provide a reusable bridge from elementary branching expectations
+to actual infinite-path reward integrals and prove bounded-candidate verification
+for arbitrary history dependence. A broader Markov-reward API review, general
+transition kernels and an appropriate namespace should precede any upstream
+proposal. This is a reuse candidate, not a novelty claim or submission.

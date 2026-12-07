@@ -1,6 +1,7 @@
 """Regression tests for chapter reuse and the shared pinned environment."""
 
 from pathlib import Path
+import hashlib
 import json
 import shutil
 import tempfile
@@ -15,13 +16,23 @@ ROOT = Path(__file__).resolve().parents[1]
 class ConsistencyTests(unittest.TestCase):
     def test_current_copy_inventory_and_parity(self):
         manifest = json.loads((ROOT / "consistency/copies.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["copies"]), 48)
+        self.assertEqual(len(manifest["copies"]), 302)
         destinations = [entry["destination"] for entry in manifest["copies"]]
-        self.assertEqual(len(set(destinations)), 48)
+        self.assertEqual(len(set(destinations)), 302)
         consistency.check_copies(ROOT)
 
     def test_current_environment_matches_across_all_chapters(self):
         consistency.check_environment(ROOT)
+
+    def test_joint_snapshot_covers_external_copy_sources(self):
+        inventory = json.loads((ROOT / "consistency/copies.json").read_text(encoding="utf-8"))
+        external = {entry["source"] for entry in inventory["copies"]
+                    if not entry["source"].startswith("Volume1/")}
+        self.assertTrue(external, "This regression needs an original outside the Kreps chapters")
+        _, _, hashes, _, _, _ = consistency.collect_joint_sources(ROOT)
+        for name in external:
+            with self.subTest(source=name):
+                self.assertEqual(hashes[name], hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
 
     def test_documentation_and_declared_namespace_changes_are_ignored(self):
         source = "namespace Source\ndef condition (x : Nat) := x <= 1\nend Source"

@@ -1,0 +1,97 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import CompetitiveFirms.Basic
+import CompetitiveFirms.Consumer.Prerequisites
+import CompetitiveFirms.Consumer.BudgetSets
+import CompetitiveFirms.ConsumerChoice.Commodities
+import CompetitiveFirms.ConsumerChoice.WalrasianBudget
+import CompetitiveFirms.ConsumerChoice.DemandBasics
+import CompetitiveFirms.Preference.Basic
+import CompetitiveFirms.ClassicalDemand.Basic
+import CompetitiveFirms.ConsumerChoice.AppendixMA
+import CompetitiveFirms.ClassicalDemand.DualitySupport
+import CompetitiveFirms.ClassicalDemand.PrefProperties
+import CompetitiveFirms.ClassicalDemand.AppendixMC
+import CompetitiveFirms.Preference.StrictPreference
+import CompetitiveFirms.Preference.CountableUtility
+import CompetitiveFirms.Preference.ContinuousPreference
+import CompetitiveFirms.Preference.OrthantRepresentation
+import CompetitiveFirms.Preference.Monotonicity
+import CompetitiveFirms.Preference.Lexicographic
+import CompetitiveFirms.Preference.ContinuousUtility
+import CompetitiveFirms.Preference.DensePreferenceRanks
+import CompetitiveFirms.Preference.RankCutUtility
+import CompetitiveFirms.Preference.GeneralContinuousRepresentation
+import CompetitiveFirms.Preference.DiagonalBounds
+import CompetitiveFirms.Preference.DiagonalRepresentation
+import CompetitiveFirms.ClassicalDemand.UtilityRepresentation
+import CompetitiveFirms.Consumer.ConsumerProblem
+import CompetitiveFirms.Consumer.CorrespondenceMaximum
+import CompetitiveFirms.Consumer.BudgetContinuity
+import CompetitiveFirms.Consumer.IndirectUtility
+import CompetitiveFirms.ClassicalDemand.UMPBasic
+import CompetitiveFirms.ClassicalDemand.ExpBasic
+import CompetitiveFirms.ConsumerChoice.DemandCalculus
+import CompetitiveFirms.ConsumerChoice.Aggregation
+import CompetitiveFirms.ConsumerChoice.WeakAxiom
+import CompetitiveFirms.ConsumerChoice.MatrixDefiniteness
+import CompetitiveFirms.ConsumerChoice.Slutsky
+import CompetitiveFirms.ClassicalDemand.RelationsBasic
+import CompetitiveFirms.Profit
+import CompetitiveFirms.ProductionProperties
+import CompetitiveFirms.SupplySymmetry
+import CompetitiveFirms.Recession
+import CompetitiveFirms.FiniteProductionData
+import CompetitiveFirms.ProfitExistence
+import CompetitiveFirms.ClassicalDemand.ExpContinuity
+import CompetitiveFirms.ClassicalDemand.IntegrabilityBasic
+import CompetitiveFirms.ProfitContinuity
+import CompetitiveFirms.ProductionDuality
+import CompetitiveFirms.CandidateProfit
+import CompetitiveFirms.ProfitFOC
+import CompetitiveFirms.Cost
+import CompetitiveFirms.InputCosts
+import CompetitiveFirms.CostDuality
+import CompetitiveFirms.ProfitEnvelope
+import CompetitiveFirms.CostRegularity
+import CompetitiveFirms.GeneralSupport
+import CompetitiveFirms.GlobalCandidate
+import CompetitiveFirms.InputGeometry
+import CompetitiveFirms.InputGeometryExamples
+import CompetitiveFirms.VaryingOutputCosts
+import CompetitiveFirms.JumpingInputCosts
+import CompetitiveFirms.LiteralTechnologyExamples
+
+import CompetitiveFirms.ProfitDomainExamples
+
+import CompetitiveFirms.ProfitDomainContinuity
+
+import CompetitiveFirms.SqrtProfitExample
+
+import CompetitiveFirms.AdditiveProduction
+
+import CompetitiveFirms.ProjectedSupply
+
+import CompetitiveFirms.UpperTechnologyRecession
+
+import CompetitiveFirms.SmoothCriteria
+
+import CompetitiveFirms.InputData
+
+import CompetitiveFirms.InputImprovement
+
+import CompetitiveFirms.RecoveredContinuity
+
+import CompetitiveFirms.ProductionFunctions
+
+import CompetitiveFirms.NortheastBoundary
+
+/-!
+# Competitive firms
+
+Audited partial formalization of Kreps, Chapter 9. See `docs/source-map.md`
+for exact coverage, local-finiteness qualifications and remaining obligations.
+-/

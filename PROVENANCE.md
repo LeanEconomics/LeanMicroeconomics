@@ -115,6 +115,36 @@ The Osborne and Rubinstein programme (`GameTheory/`) uses the same arrangement: 
 requirements on MWG chapters (`../../MicroeconomicTheory/NN_Project`), on Tirole Chapter 11
 (`../../IndustrialOrganization/11_GameTheoryManual`) and on earlier `GameTheory/` projects,
 LeanEconomics at the same pin, and the same Mathlib-family revisions.
+## Kreps Chapters 7–16 continuation (2026-12-03)
+
+At the user's request, the remaining Kreps chapters are developed by dedicated chapter
+agents in parallel, with joint integration and source review. The independent-package
+arrangement and Lean/Mathlib pins are unchanged. Reuse now also includes attributed local
+copies of the existing MWG formalization at repository commit
+`1d3b13bce9f3aa3e46f1499167cfcfe5708b1d83`. These are copies within the receiving Kreps
+namespace, not additional Lake dependencies. Selected proofs retain their originating
+file and revision in module headers and chapter third-party notices.
+
+The root copy inventory records complete-file mappings and the exact namespace/import
+adaptations. Joint verification hashes both originals and copies, including MWG originals
+outside the jointly compiled Kreps libraries. It also checks substantive compositions
+between the independently defined chapter interfaces. The chapter source maps distinguish
+audited partial results from complete source coverage; copied theorem counts do not count
+as newly formalized Kreps results.
+
+Chapter 14 additionally copies five fixed-point proof modules from LeanEconomics at
+`04deccaf63f7e95d0d23c50fed44c7ea69f57e5a`. The local declarations are freshly compiled
+and axiom-audited alongside the chapter. Its
+[fixed-point provenance ledger](Volume1/14_GeneralEquilibrium/docs/fixed-point-provenance.json)
+records immutable raw-source URLs, original and adapted SHA256 hashes, and the focused
+import adaptations. Integration independently checked all five original Git blobs and
+the equality of proof bodies after removing imports and normalizing namespaces.
+These external files are separate from the root inventory of in-repository full copies.
+
+For concurrent integration, a detached worktree freezes the published chapter snapshots
+and the completed new packages. It permits ongoing chapter work without changing the
+sources under a joint audit. Verification records refer to the exact source hashes
+published in the resulting commit, rather than uncommitted continuation work.
 
 ## Authorship, licenses and review
 
@@ -139,5 +169,15 @@ Kreps's book remains copyrighted by its rights holders. The repository cites pri
 pages, result numbers and bibliographic details, and keeps the locally supplied PDF
 outside version control. It does not distribute the textbook or its figures.
 The same applies to Mas-Colell, Whinston and Green's *Microeconomic Theory* (1995) and to
+
 Tirole's *The Theory of Industrial Organization* (1988), and to Osborne and Rubinstein's
 *A Course in Game Theory* (1994).
+
+## Kreps Chapter 16 Student's Guide
+
+The public [Princeton University Press Chapter 16 guide](https://pup-assets.s3.amazonaws.com/public/resources/9780691155838/microeconomic-foundations-1-chap16guide.pdf),
+SG-16.16–18, was consulted on 2026-12-03 for Problem 16.15's firm objective and
+subsequent-owner technology qualification. The formal subtree-splicing condition,
+proofs and supplementary counterexample are this repository's implementation.
+The guide remains an external source; its PDF and prose are not distributed here.
+
