@@ -16,9 +16,9 @@ sorted excess vector (Lemma 286.2), Lemma 287.1, the nested-argmin characterisat
 nonemptiness and uniqueness (Propositions 288.1, 288.4, Corollary 288.3) for games with
 imputations, Exercises 289.1 and 289.2, and a bridge to MWG Exercise 22.F.5's three-player
 nucleolus (`MWGWelfareBargaining.Nucleolus`, reached through ORCore). Items marked VERBAL (also
-CITED or GRAPHICAL) are listed only (interpretation, motivation, figure or citation); OPEN items
-state what is missing (Lucas's game without a stable set, claim 14.2 e); departures and book
-errors are in
+CITED or GRAPHICAL) are listed only (interpretation, motivation, figure or citation); Lucas's
+game without a stable set (claim 14.2 e) is proved, for Lucas's printed game and its
+superadditive cover; no item is OPEN. Departures and book errors are in
 [corrections](corrections.md).
 
 ## §14.1 Two approaches (pp. 277-278)
@@ -41,7 +41,7 @@ errors are in
 | Proposition 279.2 (b), p. 279 | No stable set is a proper subset of another | `proposition_279_2_b` (proof uses internal stability of the larger set too, correction 3) |
 | Proposition 279.2 (c), p. 279 | Core stable ⇒ it is the only stable set | `proposition_279_2_c`; instance `ofWeights_core_isStableSet` (additive game; also `ofWeights_imputations_isStableSet`, `ofWeights_mem_imputations_iff`) |
 | §14.2, p. 279 (claim 14.2 d) | A game may have more than one stable set (indeed infinitely many); a stable set may contain many imputations | `claim_14_2_d` (`Y ≠ Y_{3,0}`, both stable), `claim_14_2_d_infinite`, `claim_14_2_d_large` (with `majority3Yic_two_mem`) |
-| §14.2, p. 279 (claim 14.2 e) | Some game has no stable set (Lucas 1969, ten-player game) | OPEN (cited; Lucas's example not formalised) |
+| §14.2, p. 279 (claim 14.2 e) | Some game has no stable set (Lucas 1969, ten-player game) | `claim_14_2_e` (Lucas's game made superadditive by Gillies's cover, `lucasCoverGame`, `lucasCoverGame_isSuperadditive`), `claim_14_2_e_printed` = `lucasGame_not_exists_stableSet` (Lucas's printed game `lucasGame`); Lucas's steps (I) `lucas_step_I`, (II) `lucas_step_II`, (III) `lucas_step_III` (steps (15)-(18) in `lucas_step_III_aux`); transfer `lucas_isStableSet_cover_iff`, `lucasCoverGame_v_eq_of_pos`. Source: Lucas, RAND RM-5543 (1968) = Trans. AMS 137 (1969); its misprints (case (i) coalition printed `{2,4,6,8,10}` for `{1,3,5,7,9}`, `F_135` case `= 0` for `= 1`) and its unproved "Dom G_j(z) ⊇ G_i(z)" are handled in the modules |
 | §14.2, p. 279 (claim 14.2 f) | Stable sets as von Neumann–Morgenstern "standards of behavior" | VERBAL (interpretation) |
 | Example 279.3, p. 279 (setup) | Three-player majority game (`majority3Game 1`): imputations are the nonnegative profiles summing to 1; domination = two players both gain | `majority3_mem_imputations`, `majority3_dominates_iff` (helpers `stable_fin3_eq_or`, `stable_fin3_others`, `stable_fin3_sum`) |
 | Example 279.3 (a), p. 279 | `Y = {(½,½,0), (½,0,½), (0,½,½)}` is a stable set | `majority3Y`, `example_279_3_a` (with `majority3Y_vals`, `majority3Y_zero_unique`, `majority3Y_subset`) |

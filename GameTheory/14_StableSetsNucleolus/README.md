@@ -12,10 +12,12 @@ set (Definition 282.1, Examples 282.2 and 282.3, Exercise 283.1, and an NTU vers
 and counterobjections (Definition 286.1) and shown equal to the set of lexicographic minimisers
 of the sorted excess vector (Lemma 286.2), Lemma 287.1, equation (288.2), nonemptiness and
 uniqueness (Propositions 288.1 and 288.4, Corollary 288.3) and Exercises 289.1 and 289.2. The
-audit passed **273 theorems and 343 declarations across 9 modules**. Every numbered item and
+audit passed **343 theorems and 435 declarations across 12 modules**. Every numbered item and
 exercise subpart is formalised; verbal, graphical and cited items are listed as such in the
-[source map](docs/source-map.md), and one item is OPEN: Lucas's game without a stable set,
-which the book cites (claim 14.2 e). Exercise 289.2 (Peleg's theorem) is proved in general for
+[source map](docs/source-map.md). Lucas's ten-player game without a stable set, which the book
+cites (claim 14.2 e), is formalised from Lucas's proof (RAND RM-5543 = Trans. AMS 137, 1969):
+`claim_14_2_e` for its superadditive (Gillies) cover and `claim_14_2_e_printed` for the printed
+game; no item is OPEN. Exercise 289.2 (Peleg's theorem) is proved in general for
 a positive quota, including its least core step (`wm_leastCoreUnique`).
 Departures from the printed text are in [corrections](docs/corrections.md): among them the
 reversed inequality in the proof of Lemma 287.1, the non sequitur in the proof of Lemma 286.2,
@@ -44,6 +46,9 @@ Exercise 280.5). See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [NucleolusExistence](ORStableSetsNucleolus/NucleolusExistence.lean) | 31 | §14.3.3: equation (288.2), Proposition 288.1, Corollary 288.3, claim 14.3 o, Proposition 288.4 (correction 15) |
 | [NucleolusBridge](ORStableSetsNucleolus/NucleolusBridge.lean) | 16 | Bridge to MWG Exercise 22.F.5's three-player nucleolus, with a counterexample to agreement in general (correction 21) |
 | [NucleolusExercises](ORStableSetsNucleolus/NucleolusExercises.lean) | 33 | §14.3.3: Exercises 289.1 and 289.2 (weighted majority games), the aunt game's nucleolus, Notes (corrections 17-20) |
+| [LucasGame](ORStableSetsNucleolus/LucasGame.lean) | 28 | §14.2, claim 14.2 e: Lucas's ten-player game, its imputations, core and regions B, E, F, the coalitions that can dominate, and Lucas's step (I) |
+| [LucasNoStableSet](ORStableSetsNucleolus/LucasNoStableSet.lean) | 13 | §14.2, claim 14.2 e: Lucas's steps (II) and (III) ((15)-(18)); Lucas's game has no stable set |
+| [LucasSuperadditive](ORStableSetsNucleolus/LucasSuperadditive.lean) | 29 | §14.2, claim 14.2 e: Gillies's superadditive cover (same imputations, dominance and stable sets), `claim_14_2_e` |
 
 From this directory, run:
 

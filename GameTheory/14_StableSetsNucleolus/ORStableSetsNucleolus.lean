@@ -12,3 +12,6 @@ import ORStableSetsNucleolus.Nucleolus
 import ORStableSetsNucleolus.NucleolusExistence
 import ORStableSetsNucleolus.NucleolusBridge
 import ORStableSetsNucleolus.NucleolusExercises
+import ORStableSetsNucleolus.LucasGame
+import ORStableSetsNucleolus.LucasNoStableSet
+import ORStableSetsNucleolus.LucasSuperadditive

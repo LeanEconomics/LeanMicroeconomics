@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-05T23:00:50.374102+00:00",
-  "theorems": 273,
+  "checked_at_utc": "2026-12-07T02:03:04.741125+00:00",
+  "theorems": 343,
   "module_theorems": {
     "ORStableSetsNucleolus/Basic.lean": 29,
     "ORStableSetsNucleolus/StableExamples.lean": 27,
@@ -10,9 +10,12 @@
     "ORStableSetsNucleolus/Nucleolus.lean": 48,
     "ORStableSetsNucleolus/NucleolusExistence.lean": 31,
     "ORStableSetsNucleolus/NucleolusBridge.lean": 16,
-    "ORStableSetsNucleolus/NucleolusExercises.lean": 33
+    "ORStableSetsNucleolus/NucleolusExercises.lean": 33,
+    "ORStableSetsNucleolus/LucasGame.lean": 28,
+    "ORStableSetsNucleolus/LucasNoStableSet.lean": 13,
+    "ORStableSetsNucleolus/LucasSuperadditive.lean": 29
   },
-  "audited_declarations": 343,
+  "audited_declarations": 435,
   "declarations": [
     {
       "name": "OR.StableSetsNucleolus.imputations",
@@ -1728,6 +1731,466 @@
       "name": "OR.StableSetsNucleolus.aunt_nucleolus_eq_kernel",
       "kind": "theorem",
       "module": "ORStableSetsNucleolus/NucleolusExercises.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasOdd",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasPairs",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasThrees",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasTwos",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasPositive",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_univ",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_odd",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_pair",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_three",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_two",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_mem_positive_of_pos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_sum_univ",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_sum_odd",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_mem_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasB",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasB_bounds",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasB_sum_pair",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_mem_core_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_core_subset_B",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_mem_core_of_B",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCyclic",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasEi",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasE",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasFjk",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasFp",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasF79",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasF135",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasF",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasVec",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasVec_of_mem_odd",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasVec_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_raise",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dom_pair",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_step_I",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasMid",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dominates_coalition",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dominates_Ei",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasE_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasE_B",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasF_B",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_core_not_E",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_E_not_F",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasGame.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dom_Ei_unpack",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_B_mk",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasEi_E",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasE_nonempty",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_step_II",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasG",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dom_E_char",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dom_E_mk",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCyclic_next",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dominators_eq_G",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasG_nonempty",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_step_III_aux",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_step_III",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasGame_not_exists_stableSet",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasNoStableSet.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverFamilies",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_mem_coverFamilies",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_empty_mem_coverFamilies",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverV",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_sum_le_coverV",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_coverV_attained",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_empty_not_mem_positive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_le_coverV",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_coverV_eq_zero",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasV_empty",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame",
+      "kind": "def",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame_v",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasGame_v",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasGame_v_le_cover",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_coverV_le_of_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_c0_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverV_univ",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverV_singleton",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame_isSuperadditive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame_isCohesive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCover_imputations",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_dominates_cover_of_dominates",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_exists_dominates_of_dominates_cover",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_exists_dominates_cover_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_isStableSet_cover_iff",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame_not_exists_stableSet",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_c7_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucas_c9_mem_core",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasCoverGame_v_eq_of_pos",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.lucasGame_not_isSuperadditive",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_e",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
+    },
+    {
+      "name": "OR.StableSetsNucleolus.claim_14_2_e_printed",
+      "kind": "theorem",
+      "module": "ORStableSetsNucleolus/LucasSuperadditive.lean"
     }
   ],
   "full_build": "passed",
@@ -3427,6 +3890,461 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasOdd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasThrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasTwos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_mem_positive_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_sum_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_sum_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_mem_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasB_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasB_sum_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_mem_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_core_subset_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_mem_core_of_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCyclic": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.lucasEi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasFjk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasFp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasF79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasF135": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasVec_of_mem_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasVec_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dom_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_step_I": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasMid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dominates_coalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dominates_Ei": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasE_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasF_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_core_not_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_E_not_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dom_Ei_unpack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_B_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasEi_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasE_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_step_II": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dom_E_char": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dom_E_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCyclic_next": [
+      "propext"
+    ],
+    "OR.StableSetsNucleolus.lucas_dominators_eq_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasG_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_step_III_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_step_III": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasGame_not_exists_stableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverFamilies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_mem_coverFamilies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_empty_mem_coverFamilies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_sum_le_coverV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_coverV_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_empty_not_mem_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_le_coverV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_coverV_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasV_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasGame_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasGame_v_le_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_coverV_le_of_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_c0_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverV_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverV_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame_isSuperadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame_isCohesive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCover_imputations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_dominates_cover_of_dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_exists_dominates_of_dominates_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_exists_dominates_cover_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_isStableSet_cover_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame_not_exists_stableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_c7_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucas_c9_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasCoverGame_v_eq_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.lucasGame_not_isSuperadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OR.StableSetsNucleolus.claim_14_2_e_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -3439,15 +4357,18 @@
     "ORStableSetsNucleolus/NucleolusExistence.lean": "e6a2a4085c0798174a2307168373df9a2b94785db4750f174cfb1960c58ccac8",
     "ORStableSetsNucleolus/NucleolusBridge.lean": "1ee2e745095d4f3022d27bff45e44be59cc536541748cce002f6b4ce22b8b045",
     "ORStableSetsNucleolus/NucleolusExercises.lean": "ba838f6bd3d1f40d8e42752b7a81ffcde66d828553554d5b0375232ed79f414a",
-    "ORStableSetsNucleolus.lean": "0899df3e01ced3d50be2982a53fbae12153b152f045627183256643e71553e76",
+    "ORStableSetsNucleolus/LucasGame.lean": "5b8591a281989ecd1c3cb496511646dbb3031d0d239c8b9946ef5ddec11dfead",
+    "ORStableSetsNucleolus/LucasNoStableSet.lean": "038a0417b60aa41a39ab9cfb57895cfb948599ea5ef7a0213a0a4aeaea4d66e4",
+    "ORStableSetsNucleolus/LucasSuperadditive.lean": "6edc88d272085ab8695ad18f772bd075282b8ccdc5867f27d45059a7aed38d19",
+    "ORStableSetsNucleolus.lean": "0ec807a9fe3e3d7988074506011025fc312db8790a1c2d4c1583b1b15646d0ce",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "105d8eba28fafed8ed10fa8a532e03cac6f4f4ab87aa128b312ef68ee826e9f7",
     "lake-manifest.json": "4faff8f13cfdfee11eb71df2d0383205a7e6940976334110063eff41ade21618",
-    "proof-manifest.json": "fa3ede672725d35c432f8742280cbaf63bdf27bece6f6846fab71e2779dd6469",
+    "proof-manifest.json": "eefc5356b404874762ebe270d33dc96a1e8d373efe2eccc4a3c95949ce17ddbc",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "04e69bcf12226b58ab54ed8b64dba86bff85d29904b88a9d7253f744da26b87d",
+  "fresh_audit_sha256": "cf46a4c7e551f1e359a0e28dfc591c3ce971fc4149b8db95046081938df0ad6f",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Osborne and Rubinstein, A Course in Game Theory, Chapter 14, Sections 14.1-14.3 (stable sets, the bargaining set, the kernel and the nucleolus), pp. 277-289",
   "source": "Martin J. Osborne and Ariel Rubinstein, A Course in Game Theory (MIT Press, 1994), 14. Exact scope: docs/source-map.md."
