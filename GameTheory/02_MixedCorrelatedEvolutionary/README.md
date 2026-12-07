@@ -11,13 +11,14 @@ Air strike in all three regimes; the extended and perturbed games of §3.2.3-§3
 Harsanyi's Theorem 5, approachability and Exercise 42.1 (a)-(c); correlated equilibrium
 (Definition 45.1, Propositions 45.3, 46.2 and 47.1, Examples 46.1 and 46.3, Exercise 48.1,
 §3.3); and evolutionarily stable strategies (Definition 49.1, Example 49.2, the game of
-Figure 50.2, Exercise 51.1, §3.4). The audit passed **397 theorems and 549 declarations across
-12 modules**. Every numbered item and exercise part is formalised. Glicksberg's theorem is proved
+Figure 50.2, Exercise 51.1, §3.4). The audit passed **419 theorems and 583 declarations across
+13 modules**. Every numbered item and exercise part is formalised. Glicksberg's theorem is proved
 for compact metrizable action sets (through LeanEconomics' Fan–Glicksberg theorem), the agreement
 result of §5.3 behind the remark on p. 48 for finite state spaces, and the failure of fictitious
-play outside strictly competitive games (Notes) with an example of our own. OPEN are Harsanyi's
-Theorems 2 and 7, Robinson's theorem and non-convergence in Shapley's own game (statements
-recorded). Verbal passages are listed in the [source map](docs/source-map.md).
+play outside strictly competitive games (Notes) with an example of our own; Robinson's theorem
+(fictitious play in zero-sum games: every cluster point of the beliefs is an equilibrium) is
+proved. OPEN are Harsanyi's Theorems 2 and 7 and non-convergence in Shapley's own game
+(statements recorded). Verbal passages are listed in the [source map](docs/source-map.md).
 Departures from the printed text are in [corrections](docs/corrections.md): among them
 counterexamples to Exercise 35.1 for one player, to Exercise 36.3 with empty sets and to the
 uniqueness claim for Figure 50.2 at `γ = 1`, the sign of the hint to Exercise 36.3, the missing
@@ -55,6 +56,7 @@ Chapter 7 (`MWGNoncooperativeGames`: `NormalForm`, `IsMixedStrategy`, `mixedPayo
 | [GuessAverage](ORMixedCorrelatedEvolutionary/GuessAverage.lean) | 19 | Exercise 35.1 (Guess the average) |
 | [InfiniteAction](ORMixedCorrelatedEvolutionary/InfiniteAction.lean) | 38 | Mixed strategies as probability measures, claims 3.1 (f) and (j), Exercise 35.2 (investment race) |
 | [Purification](ORMixedCorrelatedEvolutionary/Purification.lean) | 27 | §3.2.3-§3.2.4: extended games (claims 3.2 (c)-(d)), perturbed games `G(ε)` (claim 3.2 (e)), Harsanyi's Theorem 5 (claim 3.2 (g)), approachability; fictitious play (Notes): claim (d) with an example, Robinson and Shapley statements |
+| [FictitiousPlay](ORMixedCorrelatedEvolutionary/FictitiousPlay.lean) | 22 | Notes, claim (c): Robinson's theorem (`robinson_theorem`, `claim_3_notes_c`) via Robinson's vector systems |
 | [PerturbedExamples](ORMixedCorrelatedEvolutionary/PerturbedExamples.lean) | 60 | Claim 3.2 (h), Exercise 42.1 (a)-(c): cutoff equilibria of perturbed 2×2 games and their limits |
 | [Glicksberg](ORMixedCorrelatedEvolutionary/Glicksberg.lean) | 8 | Claim 3.1 (g): Glicksberg's theorem for compact metrizable action sets via Fan–Glicksberg (weak topology, embedding into a locally convex space) |
 

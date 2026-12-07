@@ -31,9 +31,10 @@ Notes (p. 52).
   strategy Nash equilibria, for every finite game; hence approachable profiles are equilibria
   (`isMixedNE_of_isApproachable`).
 * **Statements only (OPEN):** Harsanyi's Theorems 2 and 7 (`HarsanyiTheorems2And7`, with the
-  regularity conditions `IsHarsanyiAdmissible`), Robinson's theorem on fictitious play
-  (`RobinsonTheorem`, with `IsFictitiousPlay` and `empiricalProfile`) and Shapley's
-  non-convergence example (`ShapleyNonConvergence`, `shapleyGame`).
+  regularity conditions `IsHarsanyiAdmissible`) and Shapley's non-convergence example
+  (`ShapleyNonConvergence`, `shapleyGame`). Robinson's theorem on fictitious play
+  (`RobinsonTheorem`, with `IsFictitiousPlay` and `empiricalProfile`) is stated here and proved in
+  `FictitiousPlay.lean` (`robinson_theorem`).
 * **Claim Notes (d)** (`claim_3_notes_d`): outside strictly competitive games fictitious play
   need not approach equilibrium. In `fpGame` (player 1 wants to match, player 2 is indifferent;
   not strictly competitive) player 2 plays `k mod 2` in the periods `[10ᵏ, 10ᵏ⁺¹)` and player 1
@@ -507,10 +508,10 @@ def IsFictitiousPlay [∀ i, DecidableEq (A i)] (N : NormalForm ι A) (a : ℕ �
   ∀ n i (y : A i), expectedPayoff N (update (empiricalProfile a n) i (degenerate y)) i ≤
     expectedPayoff N (update (empiricalProfile a n) i (degenerate (a (n + 1) i))) i
 
-/-- **Claim** (O&R, Notes, p. 52; Robinson 1951), *statement only* (OPEN, not proved here): in a
-finite two-player zero-sum game every fictitious play converges in beliefs to the mixed strategy
-Nash equilibria: every cluster point of the empirical frequencies is a mixed strategy Nash
-equilibrium. -/
+/-- **Claim** (O&R, Notes, p. 52; Robinson 1951), the statement (proved as `robinson_theorem` in
+`FictitiousPlay.lean`): in a finite two-player zero-sum game every fictitious play converges in
+beliefs to the mixed strategy Nash equilibria: every cluster point of the empirical frequencies
+is a mixed strategy Nash equilibrium. -/
 def RobinsonTheorem {B : Fin 2 → Type*} [∀ i, Fintype (B i)] [∀ i, DecidableEq (B i)]
     (N : NormalForm (Fin 2) B) : Prop :=
   (∀ b, N.payoff 1 b = -N.payoff 0 b) → ∀ a : ℕ → Profile B, IsFictitiousPlay N a →

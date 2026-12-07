@@ -19,9 +19,9 @@ Figure 50.2 and Exercise 51.1. Every numbered item (5 definitions, 1 lemma, 4 pr
 have no mathematical content. Glicksberg's theorem (claim 3.1 (g)) is proved for
 compact metrizable action sets through LeanEconomics' Fan–Glicksberg theorem, the agreement
 result behind claim 3.3 (g) is proved for finite state spaces, and claim Notes (d) is proved
-with an example of our own. **OPEN:** Harsanyi's Theorems 2 and 7 (claim 3.2 (f); Theorem 5 is
-proved), Robinson's theorem (claim Notes (c)) and the non-convergence of fictitious play in
-Shapley's own game (statements recorded, not proved). Departures from the printed text are in [corrections](corrections.md).
+with an example of our own, and Robinson's theorem (claim Notes (c)) is proved in zero-sum form.
+**OPEN:** Harsanyi's Theorems 2 and 7 (claim 3.2 (f); Theorem 5 is proved) and the
+non-convergence of fictitious play in Shapley's own game (statements recorded, not proved). Departures from the printed text are in [corrections](corrections.md).
 
 ## Chapter opener and §3.1.1 Mixed strategy Nash equilibrium: definitions (pp. 31-34)
 
@@ -202,6 +202,6 @@ Shapley's own game (statements recorded, not proved). Departures from the printe
 | Claim Notes (b), p. 51 | Nash (1951) proves Proposition 33.1 with Brouwer's fixed point theorem instead of Kakutani's | listed (verbal): the result is `proposition_33_1` / `proposition_33_1_via_20_3`; the Brouwer proof route is not formalised |
 | Notes, p. 52 | Exercise 35.1 from Moulin (1986); Exercise 36.3 from Arrow, Barankin and Blackwell (1953); non-expected-utility mixed equilibrium: Crawford (1990) | listed (verbal) |
 | Notes, p. 52 | Dynamic adjustment not addressed; evolution and learning literature (Battigalli, Gilli and Molinari 1992) | listed (verbal) |
-| Claim Notes (c), p. 52 | Fictitious play (Brown 1951): each player best-responds to the empirical frequencies of the others' past actions | `IsFictitiousPlay`, `empiricalProfile` (definitions) |
+| Claim Notes (c), p. 52 | Robinson (1951): fictitious play converges to mixed NE in every strictly competitive game | `robinson_theorem` (alias `claim_3_notes_c`) proves `RobinsonTheorem`: in a finite two-player zero-sum game every cluster point of the empirical frequencies of a fictitious play is a mixed NE (corrections 29, 33). Robinson's proof: vector systems `FpSys`, the gap bound `fp_main` (`max U L - min V L ≤ C + εL`, induction on the number of rows plus columns via `FpSys.restrict`, all-eligible blocks via `FpSys.exists_le`, `FpSys.row_elig`, `FpSys.col_elig`), fictitious play as a vector system `fp_isFpSys`, `fp_gap`, `fp_clusterPt_le` |
 | Claim Notes (c), p. 52 | Robinson (1951): fictitious play converges to mixed NE in every strictly competitive game | OPEN: statement recorded as `RobinsonTheorem` (zero-sum form, cluster points of beliefs are mixed NE), not proved; Robinson's inductive argument on accumulated payoff vectors is long and not attempted |
 | Claim Notes (d), p. 52 | Shapley (1964, §5): fictitious play need not converge in games that are not strictly competitive | `claim_3_notes_d`: in `fpGame` (not strictly competitive: player 1 wants to match, player 2 is indifferent) `fpPlay` is a fictitious play (`fpPlay_isFictitiousPlay`) whose empirical frequencies have a cluster point that is not a mixed NE, so Robinson's conclusion fails (lag estimates `fpB_of_mem`, `fp_card_add`, `fpB_odd_block`, `fpB_even_block`, `fpA_lag`, `fp_mem`, `fp_emp_zero`, `fp_emp_one`). Shapley's own game with strict best responses: OPEN, statement `ShapleyNonConvergence` (empirical frequencies do not converge) with `shapleyGame` (`u₁ = I`, `u₂` the cyclic permutation matrix; Fudenberg-Levine 1998 §2.8's table after relabelling player 2's actions `y ↦ y + 1`), not proved; it needs Shapley's analysis of the best-response cycle with run lengths growing geometrically along every fictitious play from a non-equilibrium start |

@@ -223,3 +223,11 @@ state hypotheses explicitly.
    response); non-convergence in Shapley's game, where best responses are strict, remains OPEN
    (`ShapleyNonConvergence`). `shapleyGame` is `u₁ = I`, `u₂` the cyclic permutation matrix,
    which is Fudenberg and Levine's (1998, §2.8) table after relabelling player 2's actions.
+
+33. **p. 52, Notes, claim (c) (Robinson): "strictly competitive" read as zero-sum.** As in
+   correction 29, Robinson's theorem is stated and proved for finite two-player zero-sum games
+   (`u₂ = -u₁`; `RobinsonTheorem`, `robinson_theorem`), Robinson's (1951) own setting. Fictitious
+   play is read as in `IsFictitiousPlay`: the first actions are arbitrary, and from period 2 on each
+   player best-responds to the empirical frequencies of the past play; ties are broken
+   arbitrarily. "Converges" is read as: every cluster point of the empirical frequencies is a
+   mixed strategy Nash equilibrium (the frequencies themselves need not converge).
