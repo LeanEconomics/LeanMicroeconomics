@@ -23,8 +23,8 @@ strongly monotonic solutions as monotone-path solutions (Exercise 22.E.5(b), cor
 consistency (Exercises 22.E.7-22.E.8), Rubinstein bargaining with concave utilities (Exercise
 22.E.11) (22.E); the nucleolus (Exercise 22.F.5), Example 22.F.1 and the regulated firm and
 Boiteux problems (Exercises 22.F.6-22.F.7) (22.F). The fresh-source audit passes **502 theorems
-and 701 audited declarations across 30 modules**. Coverage, including the items left
-OPEN, is in the [source map](docs/source-map.md); departures are in
+and 701 audited declarations across 30 modules**. Coverage, including the one item left
+OPEN (Debreu's separability theorem without the solvability hypothesis), is in the [source map](docs/source-map.md); departures are in
 [corrections](docs/corrections.md) (false printed claims refuted: the sign in Example 22.B.2,
 Exercise 22.D.5's inheritance claim, Exercise 22.D.6(b), the Maskin remark of p. 838, the
 transformation `h` of Example 22.C.4 for `ρ > 1`, Harsanyi's form in Exercise 22.C.3(d), Debreu's separability claim with MWG's weak

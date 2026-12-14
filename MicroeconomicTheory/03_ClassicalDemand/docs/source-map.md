@@ -15,7 +15,7 @@ results are named with their package: Kreps Ch. 2 `PreferenceProperties` (Debreu
 `maximum_theorem`/`consumer_maximum_theorem`, `cobbDouglas_demand`), MWG Ch. 2
 `MWGConsumerChoice` (`budgetSet_smul`, `convex_budgetSet`, `gradientVec`,
 `fderiv_apply_eq_gradient_dot`, `NegSemidef`/`NegDef`), all at the worktree's current commit.
-Items marked OPEN are listed in the last table. Modules `AppendixMCHessian`, `UtilityMore`, `UMPMore` close several items left open in the first pass.
+Items marked OPEN below record the state when each part was written; later parts closed most of them, and each such row now names the closing theorems. The current open items are those in the "Open items" table at the top. Modules `AppendixMCHessian`, `UtilityMore`, `UMPMore` close several items left open in the first pass.
 
 
 ## Open items (current status of the whole chapter)
@@ -27,6 +27,7 @@ whose sections give the Lean names.
 | Source | Item | What is missing |
 | --- | --- | --- |
 | Footnote 29, p. 91 | The area variation can misrank two equal-revenue taxes even for small taxes | An explicit example; Cobb-Douglas preserves the ranking at leading order. A candidate three-good example and the remaining steps are in Part G. The footnote's Cobb-Douglas computation and the Figure 3.I.8 comparison are proved. |
+| Section 3.I, p. 91 | `h̃` gives an adequate approximation to the deadweight loss for small changes (better than the area variation) | The ratio statement against the deadweight loss. Proved: `h̃` is a second-order expansion of `e` (`equation_3_I_9_second_order`); with `last_ratio_limit` this should give the ratio limit, but no theorem states it. |
 
 ## Section 3.A-3.B: preference relations
 
@@ -62,7 +63,7 @@ whose sections give the Lean names.
 | Definition 3.C.1, p. 46 | Continuity (sequential, on `X`) | `PrefContinuous`; `prefContinuous_iff_continuousPreference` (Kreps `proposition_1_14a`) |
 | Section 3.C, p. 47 | Continuity ⇒ closed contour sets | `PrefContinuous.isClosed_contours` |
 | Example 3.C.1 continued, p. 47 | Lexicographic not continuous | `example_3_C_1_not_continuous` |
-| Proposition 3.C.1, p. 47 | Continuous rational `≿` has a continuous utility | `proposition_3_C_1` (`ℝ^L_+`, Kreps `proposition_2_9`), `proposition_3_C_1_convex` (any convex `X`); general `X` OPEN |
+| Proposition 3.C.1, p. 47 | Continuous rational `≿` has a continuous utility | `proposition_3_C_1` (`ℝ^L_+`, Kreps `proposition_2_9`), `proposition_3_C_1_convex` (any convex `X`); general `X`: `proposition_3_C_1_general` (Part F2) |
 | Proof of Prop. 3.C.1, pp. 47-49 (incl. small type) | Diagonal utility `α(x)e ∼ x`, represents, continuous | `proposition_3_C_1_monotone` (Kreps `DiagonalUtility`, `diagonalUtility_continuous`) |
 | Section 3.C, p. 49 | Increasing transformations represent; discontinuous representations exist | `representsOn_comp_strictMono`, `discontinuous_representation` |
 | Figure 3.C.3, p. 49 | Leontief preferences: no differentiable utility | `figure_3_C_3`, `leontiefUtility`, `directional_deriv_zero_of_const` |
@@ -75,7 +76,7 @@ whose sections give the Lean names.
 | Exercise 3.C.3, p. 96 | Closed contour sets ⇒ continuous | `exercise_3_C_3` (rational `≿`); `exercise_3_C_3_needs_rationality` (correction 3) |
 | Exercise 3.C.4, p. 96 | Representable but not continuous | `exercise_3_C_4` |
 | Exercise 3.C.5(a), p. 96 | Homothetic ⟺ HD1 utility | `exercise_3_C_5a_only_if` (monotone, `L ≥ 1`), `exercise_3_C_5a_if`, `HomogeneousOneOn` |
-| Exercise 3.C.5(b), p. 96 | Quasilinear ⟺ `x₁ + φ(x₋₁)` | "if": `exercise_3_C_5b_if`; "only if" OPEN |
+| Exercise 3.C.5(b), p. 96 | Quasilinear ⟺ `x₁ + φ(x₋₁)` | "if": `exercise_3_C_5b_if`; "only if": `exercise_3_C_5b_only_if` (Part E) |
 | Exercise 3.C.5, last sentence | Forms are cardinal | `exercise_3_C_5_cardinal_homogeneous`, `exercise_3_C_5_cardinal_quasilinear` |
 | Exercise 3.C.6(a), p. 97 | CES at `ρ = 1` is linear | `exercise_3_C_6a` |
 | Exercise 3.C.6(b), p. 97 | CES → Cobb-Douglas as `ρ → 0` | `exercise_3_C_6b`, `exercise_3_C_6b_transform`, `rpow_sub_one_div_tendsto` |
@@ -113,9 +114,9 @@ whose sections give the Lean names.
 | Exercise 3.D.4(a), p. 97 | Quasilinear: goods 2..L wealth-independent, unit wealth effect on good 1 | `exercise_3_D_4a`, `exercise_3_D_4a_independent` (utility `x₁ + φ`) |
 | Exercise 3.D.4(b), p. 97 | `v = w + φ(p)` | `exercise_3_D_4b` |
 | Exercise 3.D.4(c), p. 97 | Nonnegative numeraire; when the constraint is irrelevant | `exercise_3_D_4c_high`, `exercise_3_D_4c_low`, `exercise_3_D_4c_irrelevant`, `concave_mono_left_of_max` (proved directly; Kreps `QuasiLinearWealth` not needed) |
-| Exercise 3.D.5(a)-(d), p. 97 | CES demand, properties, limits, elasticity of substitution | OPEN |
-| Exercise 3.D.6(a)-(c), p. 98 | Linear expenditure system | OPEN |
-| Exercise 3.D.7(a)-(e), p. 98 | Revealed-preference regions (graphical) | OPEN |
+| Exercise 3.D.5(a)-(d), p. 97 | CES demand, properties, limits, elasticity of substitution | Closed in Part E: `exercise_3_D_5a_demand`, `exercise_3_D_5a_indirect`, `exercise_3_D_5b_*`, `exercise_3_D_5c_*`, `exercise_3_D_5d` |
+| Exercise 3.D.6(a)-(c), p. 98 | Linear expenditure system | Closed in Part E: `exercise_3_D_6a`, `exercise_3_D_6b_demand`, `exercise_3_D_6b_indirect`, `exercise_3_D_6c_demand`, `exercise_3_D_6c_indirect` |
+| Exercise 3.D.7(a)-(e), p. 98 | Revealed-preference regions (graphical) | Closed in Part F2 ((a)-(c), (e): `exercise_3_D_7a`, `exercise_3_D_7b`, `exercise_3_D_7c`, `exercise_3_D_7e`) and Part G ((d): `exercise_3_D_7d_iff`) |
 | Exercise 3.D.8, p. 98 | `w ∂v/∂w = -p·∇_p v` | `exercise_3_D_8` |
 
 ## Mathematical Appendix M.C: concave and quasiconcave functions
@@ -168,7 +169,7 @@ whose sections give the Lean names.
 | Theorem M.K.1, (M.K.2)-(M.K.3), p. 956 | Lagrange multipliers under rank condition | `theorem_M_K_1`, `equation_M_K_2` (strict differentiability, correction 7) |
 | Figure M.K.1, pp. 957-958 | CQ indispensable | `figure_M_K_1` |
 | Section M.K, p. 958 | Lagrangian and its FOCs | `lagrangian`, `lagrangian_hasFDerivAt_x`, `lagrangian_hasDerivAt_lam`, `lagrangian_stationary_iff` |
-| Section M.K, p. 958 | Second-order conditions on the tangent subspace | OPEN |
+| Section M.K, p. 958 | Second-order conditions on the tangent subspace | Closed: sufficiency `theorem_M_K_second_order_sufficient` (Part E), necessity `theorem_M_K_second_order_necessary` (Part F1) |
 | (M.K.4), pp. 958-959 | Inequality-constrained problem, CQ on binding constraints | `kktConstraintSet` |
 | Theorem M.K.2, p. 959 | Kuhn-Tucker conditions | `theorem_M_K_2` (general `M`, `K`), `mk_curve`, `mk_range_pi_eq_top` |
 | (M.K.8), pp. 960-961 | Nonnegativity constraints | `equation_M_K_8_iff` |
@@ -178,11 +179,13 @@ whose sections give the Lean names.
 | Figure M.K.4, p. 962 | (M.K.9) indispensable | `figure_M_K_4` |
 | Theorem M.K.4, p. 962; footnote 26 | At most one maximizer; convex set of maximizers | `theorem_M_K_4`, `theorem_M_K_4_no_existence` (correction 8), `footnote_M_K_26` |
 | Small type (i)-(ii), pp. 962-963 | Dropping constraints | `drop_constraint_i`, `drop_constraint_ii` |
-| Theorem M.K.5, p. 963; footnote 27 | Shadow prices | `theorem_M_K_5` (equality constraints); inequality constraints OPEN |
+| Theorem M.K.5, p. 963; footnote 27 | Shadow prices | `theorem_M_K_5` (equality constraints); inequality constraints `theorem_M_K_5_inequality` (Part E) |
 | Theorem M.K.6, p. 963 | Theorem of the maximum | `theorem_M_K_6` (Kreps `maximum_theorem`; correction 9) |
-| Small type, p. 964 | `x₁ + x₂` example: uhc but not continuous; fails on `[0,1]²` | OPEN |
+| Small type, p. 964 | `x₁ + x₂` example: uhc but not continuous; fails on `[0,1]²` | Closed in Part E: `example_M_K_964_argmax`, `example_M_K_964_closed_graph`, `example_M_K_964_not_lhc`, `example_M_K_964_boundary` |
 
-## OPEN items
+## OPEN items (when part A was written)
+
+All closed later: Proposition 3.C.1 general `X` in Part F2; Exercise 3.C.5(b), 3.D.5, 3.D.6, M.K.5 and p. 964 in Part E; Exercise 3.D.7 in Parts F2 and G; M.K.1/M.K.2 for differentiable functions and the second-order conditions in Parts E and F1.
 
 | Item | What is missing |
 | --- | --- |
@@ -259,7 +262,7 @@ marked OPEN are collected in the last table; departures are in
 | Section 3.F, p. 66; footnote 14 | `ξ(p) = p·x̄ - μ_K(p)` is minimized at `p̄`; differentiable only if the minimizer is unique | `footnote_3_F_14` |
 | Section 3.F, p. 66 | The expenditure function is the support function of `{u ≥ ū}`; HD1 and concavity follow | `expenditure_eq_supportFn`, `proposition_3_E_2_i`, `proposition_3_E_2_iii` |
 | Small type, pp. 66-67; Figure 3.F.4 | Strictly convex `K`, unique minimizer `(1, 1)` at `(½, ½)`, slope 1 | Listed (graphical); the instance is Example 3.E.1 with `α = ½`, `ū = 1` |
-| Small type, pp. 66-67; Figure 3.F.5 | Kink; one-sided derivatives equal the range of minimizers | OPEN |
+| Small type, pp. 66-67; Figure 3.F.5 | Kink; one-sided derivatives equal the range of minimizers | Closed in Part E: `proposition_3_F_small_type`, `closerDuality_right_derivative`, `closerDuality_left_derivative` |
 | Exercise 3.F.1, p. 99 | Closed convex set = intersection of half-spaces | `exercise_3_F_1`, `exercise_3_F_1_halfspaces` (`L ≥ 1`) |
 | Exercise 3.F.2, p. 99 | Separation fails for nonconvex sets; some `x ∉ K` cannot be separated | `exercise_3_F_2_example` (`K = {0, 2} ⊆ ℝ`), `exercise_3_F_2` (closedness not needed) |
 
@@ -298,7 +301,7 @@ marked OPEN are collected in the last table; departures are in
 | Exercise 3.E.3 | EMP solution exists | `exercise_3_E_3` |
 | Exercise 3.E.4 | Convex `≿` ⇒ `h` convex; strictly convex ⇒ single-valued | `exercise_3_E_4_convex`, `exercise_3_E_4_unique`; as printed false: `exercise_3_E_4_printed_counterexample`, `exercise_3_E_4_utility` (correction B3) |
 | Exercise 3.E.5 | HD1 `u` ⇒ `h(p, ū) = ū h(p, 1)`, `e(p, ū) = ū e(p, 1)` | `exercise_3_E_5_hicksian`, `exercise_3_E_5_expenditure`, `exp_homogeneousOneOn_zero` |
-| Exercise 3.E.6 | CES Hicksian demand and expenditure function | OPEN |
+| Exercise 3.E.6 | CES Hicksian demand and expenditure function | Closed in Part E: `exercise_3_E_6_hicksian`, `exercise_3_E_6_expenditure`, `exercise_3_E_6_hicks_properties` |
 | Exercise 3.E.7 | Quasilinear: `h_l`, `l ≠ 1`, independent of `ū`; form of `e` | `exercise_3_E_7`, `exercise_3_E_7_expenditure`, `hicksianDemandOn` (utility `x_k + φ(x)`) |
 | Exercise 3.E.8 | Cobb-Douglas (3.E.1), (3.E.4); `e` inverts `v` | `exercise_3_E_8_values`, `exercise_3_E_8_demands` |
 | Exercise 3.E.9 | Prop. 3.D.3 ⟺ Prop. 3.E.2 via (3.E.1) | `exercise_3_E_9_forward`, `exercise_3_E_9_backward`, `equation_3_E_1_instance`; continuity: `proposition_3_E_2_iv` (from 3.D.3(iv)) |
@@ -306,29 +309,29 @@ marked OPEN are collected in the last table; departures are in
 | Exercise 3.F.1 | Half-space representation | `exercise_3_F_1`, `exercise_3_F_1_halfspaces` |
 | Exercise 3.F.2 | Nonconvex sets | `exercise_3_F_2`, `exercise_3_F_2_example` |
 | Exercise 3.G.1 | Proposition 3.G.1 from Roy's identity | `exercise_3_G_1` |
-| Exercise 3.G.2 | Cobb-Douglas satisfies all of Section 3.G | OPEN |
-| Exercise 3.G.3(a)-(e) | Linear expenditure system | OPEN |
-| Exercise 3.G.4(a) | Additive separability is cardinal, preserved only by linear transformations | Partial: `exercise_3_G_4a_affine`, `exercise_3_G_4a_not_ordinal`; "only" OPEN |
+| Exercise 3.G.2 | Cobb-Douglas satisfies all of Section 3.G | Closed in Part E: `exercise_3_G_2` |
+| Exercise 3.G.3(a)-(e) | Linear expenditure system | Closed in Part E: `exercise_3_G_3a`, `exercise_3_G_3b`, `exercise_3_G_3c`, `exercise_3_G_3d`, `exercise_3_G_3e` |
+| Exercise 3.G.4(a) | Additive separability is cardinal, preserved only by linear transformations | Partial: `exercise_3_G_4a_affine`, `exercise_3_G_4a_not_ordinal`; "only": `exercise_3_G_4a_only_affine` (Part E) |
 | Exercise 3.G.4(b) | Ordering on a group independent of the other goods | `exercise_3_G_4b`; the converse (Debreu 1960) is not asked |
-| Exercise 3.G.4(c)-(d) | No inferior goods; gross substitutes | OPEN |
-| Exercise 3.G.5(a)-(c) | Hicksian composite commodities | OPEN |
+| Exercise 3.G.4(c)-(d) | No inferior goods; gross substitutes | Closed in Part E: `exercise_3_G_4c`, `exercise_3_G_4d` |
+| Exercise 3.G.5(a)-(c) | Hicksian composite commodities | (a): `exercise_3_G_5a` (Part E); (b)-(c): `exercise_3_G_5b`, `exercise_3_G_5b_actual`, `exercise_3_G_5b_roy`, `exercise_3_G_5c_E3`, `exercise_3_G_5c_G1`, `exercise_3_G_5c_G2`, `exercise_3_G_5c_G3` (Part G) |
 | Exercise 3.G.6(a) | Demand for good 3 | `exercise_3_G_6a` |
 | Exercise 3.G.6(b) | Homogeneity | `exercise_3_G_6b`, `exercise_3_G_6_x1`, `exercise_3_G_6_x2` |
-| Exercise 3.G.6(c)-(e) | Restrictions; indifference curves (draw); form of `u` | OPEN ((d) graphical) |
+| Exercise 3.G.6(c)-(e) | Restrictions; indifference curves (draw); form of `u` | (c): `exercise_3_G_6c`, (e): `exercise_3_G_6e` (Part E); (d) graphical, listed |
 | Exercise 3.G.7 | `g(x) = ∇u/(x·∇u)`, `x(p) = ∇v/(p·∇v)` | `exercise_3_G_7_indirect_demand`, `exercise_3_G_7_demand` |
 | Exercise 3.G.8 | Log-homogeneous `v` ⇒ `x(p, 1) = -∇_p v(p, 1)` | `exercise_3_G_8` |
-| Exercise 3.G.9 | Slutsky matrix from `v` | OPEN |
-| Exercise 3.G.10 | Conditions on Gorman `a(·)`, `b(·)` | OPEN |
+| Exercise 3.G.9 | Slutsky matrix from `v` | Closed in Part E: `exercise_3_G_9` |
+| Exercise 3.G.10 | Conditions on Gorman `a(·)`, `b(·)` | Closed in Part E: `exercise_3_G_10_homogeneous`, `exercise_3_G_10_wealth`, `exercise_3_G_10_prices`, `exercise_3_G_10_continuous` |
 | Exercise 3.G.11 | Gorman form ⇒ linear expansion paths | `exercise_3_G_11`, `relations_partial_price_eq` |
-| Exercise 3.G.12 | Gorman form for homothetic and quasilinear preferences | OPEN |
+| Exercise 3.G.12 | Gorman form for homothetic and quasilinear preferences | Closed in Part E: `exercise_3_G_12_homothetic`, `exercise_3_G_12_quasilinear` |
 | Exercise 3.G.13 | Polynomial `v` ⇒ expansion path in a subspace of dimension `≤ n + 1` | `exercise_3_G_13`; interpretation listed |
 | Exercise 3.G.14 | Complete the substitution matrix; properties | `exercise_3_G_14`, `exercise_3_G_14_matrix` |
-| Exercise 3.G.15(a)-(d) | `u = 2x₁^{1/2} + 4x₂^{1/2}` | OPEN |
-| Exercise 3.G.16(a)-(c) | Given expenditure function | OPEN |
+| Exercise 3.G.15(a)-(d) | `u = 2x₁^{1/2} + 4x₂^{1/2}` | Closed in Part E: `exercise_3_G_15a`, `exercise_3_G_15b`, `exercise_3_G_15c`, `exercise_3_G_15d_indirect`, `exercise_3_G_15d_roy` |
+| Exercise 3.G.16(a)-(c) | Given expenditure function | (a)-(b) and Roy in (c): Part E (`exercise_3_G_16a_homogeneous`, `exercise_3_G_16b`, `exercise_3_G_16c_roy`); Slutsky in (c): `exercise_3_G_16c_slutsky` (Part F2) |
 | Exercise 3.G.17(a) | Local demand by Roy's identity | `exercise_3_G_17a`, `exercise_3_G_17_v` |
 | Exercise 3.G.17(b) | Local expenditure function | `exercise_3_G_17b`, `exercise_3_G_17_e` |
 | Exercise 3.G.17(c) | Local Hicksian demand `∂e/∂p₁` | `exercise_3_G_17c` |
-| Exercise 3.G.18 | Chains of substitutes | OPEN |
+| Exercise 3.G.18 | Chains of substitutes | Closed in Part E: `exercise_3_G_18` |
 
 ### Mathematical Appendix M.E: the implicit function theorem
 
@@ -341,7 +344,7 @@ marked OPEN are collected in the last table; departures are in
 | Section M.E, p. 942 | Inverse function theorem as a special case | `inverse_function_theorem_M_E` |
 | Section M.E, pp. 942-943; Figure M.E.2 | (M.E.2) generic | Listed (verbal) |
 | Definition M.E.2, p. 943 | Regular system | `RegularSystemAt` |
-| Theorem M.E.2, p. 943; footnote 11 | Transversality theorem | OPEN |
+| Theorem M.E.2, p. 943; footnote 11 | Transversality theorem | Closed in Part F1: `theorem_M_E_2`, `theorem_M_E_2_ae`, `theorem_M_E_2_regular` |
 
 ### Mathematical Appendix M.G: convex sets and separating hyperplanes
 
@@ -352,7 +355,7 @@ marked OPEN are collected in the last table; departures are in
 | Section M.G, p. 946; Figure M.G.1 | Hypograph of a concave function convex; intersections convex, unions not | `convex_hypograph_M_G`, `convex_sInter_M_G`, `union_not_convex_M_G` |
 | Definition M.G.2, p. 946; Figure M.G.2 | Convex hull; as convex combinations | `definition_M_G_2`, `convexHull_eq_combinations` |
 | Definition M.G.3, p. 946; Figure M.G.3 | Extreme point | `definition_M_G_3` (Mathlib `extremePoints`); as printed: `ExtremePointPrinted`, `definition_M_G_3_printed_vacuous` (correction B5); figure listed |
-| Theorem M.G.1, p. 947 | Compact convex `B`: every point a convex combination of `≤ N + 1` extreme points | Partial: `caratheodory_M_G_1`, `theorem_M_G_1_closure`; exact statement OPEN |
+| Theorem M.G.1, p. 947 | Compact convex `B`: every point a convex combination of `≤ N + 1` extreme points | Partial: `caratheodory_M_G_1`, `theorem_M_G_1_closure`; exact statement `theorem_M_G_1` (Part E) |
 | Definition M.G.4, p. 947; Figure M.G.4 | Hyperplane, half-spaces above and below; convex | `hyperplane`, `halfSpace`, `halfSpaceBelow`, `convex_halfSpaceBelow`, `convex_halfSpace`, `convex_hyperplane` |
 | Theorem M.G.2, p. 948; Figure M.G.5 | Separating hyperplane theorem (point and closed convex set; disjoint convex sets) | `theorem_M_G_2_i` (`N ≥ 1`), `theorem_M_G_2_ii` (nonempty sets), `theorem_M_G_2_i_needs_dimension`, `theorem_M_G_2_ii_needs_nonempty` (correction B6), `appendixMG_exists_ne_zero_vec` |
 | Proof of M.G.2, footnote 15, p. 948 | Closest-point construction | Listed (proof via Mathlib's Hahn-Banach) |
@@ -366,9 +369,11 @@ marked OPEN are collected in the last table; departures are in
 | (M.L.1), p. 964; footnote 28 | Parametrized constrained problem; value function | Statement data of `theorem_M_L_1`; footnote 28 listed |
 | (M.L.2)-(M.L.3), pp. 964-965 | One variable, no constraints: `dv/dq = ∂f/∂q` | `equation_M_L_3` (any dimension) |
 | Section M.L, p. 965; Figure M.L.1 | Envelope: `f(x̄; ·) ≤ v` touching at `q̄` | `envelope_tangency`, `envelope_objective_only` |
-| Theorem M.L.1, (M.L.4)-(M.L.5), pp. 965-966; footnote 29 | Envelope theorem with multipliers | `theorem_M_L_1` (along a differentiable feasible maximizer path, the book's proof); with only `v` differentiable OPEN; footnote 29 listed |
+| Theorem M.L.1, (M.L.4)-(M.L.5), pp. 965-966; footnote 29 | Envelope theorem with multipliers | `theorem_M_L_1` (along a differentiable feasible maximizer path, the book's proof); with only `v` differentiable `theorem_M_L_1_value` (Part F1); footnote 29 listed |
 
-### OPEN items
+### OPEN items (when part B was written)
+
+All closed later, in Part E, except Exercise 3.G.5(b)-(c) (Part G), Exercise 3.G.16(c) Slutsky (Part F2), Theorem M.E.2 and Theorem M.L.1 with only `v` differentiable (Part F1).
 
 | Item | What is missing |
 | --- | --- |
@@ -487,7 +492,9 @@ worktree's current commit. Items marked OPEN are listed in the last table.
 | Figure M.H.3, p. 952 | A continuous correspondence | `figure_M_H_3`, `figure_M_H_3_continuous` |
 | Bridges (Kreps App. 4, Mathlib) | Closed graph = Kreps `SequentialUpper`; lhc = Kreps `SequentialLower` = Mathlib `LowerHemicontinuous`; uhc ⇒ Mathlib `UpperHemicontinuous` | `hasClosedGraph_iff_sequentialUpper`, `lhc_iff_sequentialLower`, `lhc_iff_lowerHemicontinuous`, `upperHemicontinuous_of_uhc` |
 
-### OPEN (part C, stage 1)
+### OPEN (part C, stage 1; since closed)
+
+Exercise 3.AA.2 was closed in Part E (Appendix 3.A rows) and Part F2 (`exercise_3_AA_2_boundary_counterexample`).
 
 | Source | Claim | What is missing |
 | --- | --- | --- |
@@ -511,8 +518,8 @@ in [corrections-D](corrections.md).
 | Source | Claim | Lean |
 | --- | --- | --- |
 | Section 3.H, p. 75 | HD0, Walras' law, symmetric n.s.d. `S` are necessary | Parts A-B (`proposition_3_D_2_i`, `walrasLawCorr_walrasianDemand`, `slutsky_matrix_properties`) |
-| Section 3.H, pp. 75-76 | They are also sufficient ("all of its consequences") | `integrability_of_pde` (given a solution of (3.H.2)), `integrability_theorem`; existence of the solution OPEN for `L > 2` |
-| Section 3.H, p. 76 | WA + HD0 + Walras rationalizable iff `S` symmetric | "only if": `no_rationalization_of_asymmetric_slutsky` (part B), `section_3_H_no_solution`; "if": `integrability_of_pde`, `integrability_two_goods` (conditional, see OPEN) |
+| Section 3.H, pp. 75-76 | They are also sufficient ("all of its consequences") | `integrability_of_pde` (given a solution of (3.H.2)), `integrability_theorem`; existence of the solution for `L > 2`: `frob_3_H_2_exists`, `integrability_general` (Part F3) |
+| Section 3.H, p. 76 | WA + HD0 + Walras rationalizable iff `S` symmetric | "only if": `no_rationalization_of_asymmetric_slutsky` (part B), `section_3_H_no_solution`; "if": `integrability_of_pde`, `integrability_two_goods`, `integrability_two_goods_global` (`L = 2`, Part F1), `integrability_general` (any `L`, Part F3) |
 | Section 3.H, p. 76 | Practical motivations; two-step plan | Listed (verbal) |
 | Section 3.H, p. 76 | `e` has the properties of Prop. 3.E.2 and is differentiable (3.F.1, 3.G.1) | Part B: `proposition_3_E_2_*`, `proposition_3_G_1` |
 | Section 3.H, p. 77 | `V_u` and `e(p, u) = Min {p·x : x ∈ V_u}` | `recoveredSet`, `HD1OnPos`, `MonotoneOnPos`, `posPrices` |
@@ -526,24 +533,24 @@ in [corrections-D](corrections.md).
 | Small type, p. 78 | Proposition 3.H.1 holds without differentiability | `proposition_3_H_1_general` (for `e(·, u)` continuous), `integ_exists_supergradient` |
 | Small type, p. 78; Figure 3.H.2 | `V_u` generates `e` for the actual (possibly nonconvex) preference | `recoveredSet_generates_expenditure`, `subset_recoveredSet` |
 | Small type, p. 78 | `V_u` is the convex hull of the actual at-least-as-good set | `recoveredSet_eq_closure_convexHull` (closed convex hull, upward-closed sets; correction D2) |
-| Small type, p. 78 | `e` differentiable ⇒ every generating preference is convex | Partial: `exercise_3_H_2`; the convexity conclusion OPEN |
+| Small type, p. 78 | `e` differentiable ⇒ every generating preference is convex | Partial: `exercise_3_H_2`; the convexity conclusion `exercise_3_H_2_convex`, `exercise_3_H_2_prefConvex` (Part F2) |
 | Section 3.H, p. 78 | Recovering `e` from demand: assumptions WL, HD0, single-valued | Hypotheses of `integrability_of_pde`, `integrability_two_goods` |
 | Equation (3.H.1), p. 78 | `e'(p₁) = x₁(p₁, 1, e(p₁))`, `e(p₁⁰) = w⁰` | `equation_3_H_1_local_exists` (local existence) |
 | Section 3.H, p. 78 | A solution of (3.H.1) is the expenditure function at `u⁰` | `integrability_recovers_expenditure`, `pde_solution_unique`, `expenditure_solvesPDE` (uniqueness for `C¹` demand); `twoGoodsLift_solvesPDE` (from (3.H.1) to (3.H.2)) |
 | Footnote 18, p. 78 | (3.H.1) is an autonomous system in the `(p₁, e)` plane | The proof of `equation_3_H_1_local_exists` (Picard-Lindelöf on `(1, x₁(p₁, e))`) |
 | Section 3.H, p. 79 | Solution continuous; nondecreasing since `x₁ ≥ 0` | `equation_3_H_1_local_exists` (differentiable), `equation_3_H_1_monotone` |
 | Section 3.H, p. 79 | `e'' = s₁₁ ≤ 0`, so `e` concave | `equation_3_H_1_concave` |
-| Section 3.H, p. 79; Figure 3.H.3 | "A few weak regularity assumptions guarantee that a solution exists for any initial condition" | Local existence `equation_3_H_1_local_exists`; global existence OPEN |
+| Section 3.H, p. 79; Figure 3.H.3 | "A few weak regularity assumptions guarantee that a solution exists for any initial condition" | Local existence `equation_3_H_1_local_exists`; global existence `footnote_3_18_global`, `footnote_3_18_unique` (Part F1) |
 | Equation (3.H.2), p. 79 | The system `∂e/∂p_l = x_l(p, e(p))` | `SolvesPDE` |
 | Section 3.H, p. 79 | Existence not guaranteed for `L > 2` | `section_3_H_no_solution` (Exercise 2.F.15 demand) |
 | Section 3.H, pp. 79-80 | `D²e(p) = D_p x + D_w x xᵀ = S(p, e(p))`; symmetry necessary | `pde_hessian_eq_slutsky`, `pde_jacobian_eq_slutsky`, `pde_chain`, `pde_slutsky_symmetric` |
-| Section 3.H, p. 80 | Frobenius: symmetry sufficient for a solution | OPEN for `L > 2` |
+| Section 3.H, p. 80 | Frobenius: symmetry sufficient for a solution | `L > 2`: `frobenius_ray_family`, `frob_3_H_2_exists`, `integrability_general` (Part F3) |
 | Section 3.H, p. 80 | With `S` n.s.d. a solution has the properties of an expenditure function | `pde_concave`, `pde_hd1`, `pde_monotone`, `pde_line_le` |
 | Section 3.H, p. 80 | Necessary and sufficient condition: symmetric n.s.d. `S` | `integrability_of_pde` (sufficiency given a solution); necessity `pde_slutsky_symmetric` |
 | Footnote 19, p. 80 | "Minor technical requirements" | Listed |
-| Section 3.H, p. 80 | WA ⇒ n.s.d. (2.F); `L = 2` ⇒ symmetric; `L = 2` always rationalizable | `proposition_2_F_2`, `exercise_2_F_11` (MWG Ch. 2); `integrability_two_goods` (given the global flow of (3.H.1), see OPEN) |
+| Section 3.H, p. 80 | WA ⇒ n.s.d. (2.F); `L = 2` ⇒ symmetric; `L = 2` always rationalizable | `proposition_2_F_2`, `exercise_2_F_11` (MWG Ch. 2); `integrability_two_goods_global` (from primitive hypotheses, Part F1) |
 | Section 3.H, p. 80 | `L > 2`: WA demand need not have symmetric `S` | `section_3_H_no_solution` (`exercise_2_F_15_weakAxiom`, `exercise_2_F_15_not_symm`) |
-| Small type, p. 80 | Solving (3.H.2) one price at a time; path dependence without symmetry | `exercise_3_I_7b` (explicit path dependence); `twoGoodsLift_solvesPDE` (`L = 2`); general construction OPEN |
+| Small type, p. 80 | Solving (3.H.2) one price at a time; path dependence without symmetry | `exercise_3_I_7b` (explicit path dependence); `twoGoodsLift_solvesPDE` (`L = 2`); general construction `frob_one_price_at_a_time`, `frob_one_price_at_a_time_exists` (Part F3) |
 
 ### Section 3.I: welfare evaluation of economic changes
 
@@ -581,19 +588,19 @@ in [corrections-D](corrections.md).
 | Section 3.I, p. 89 | Normal good: `CV ≤ AV ≤ EV`; inferior: reversed | `normal_good_cv_le_av_le_ev`, `inferior_good_ev_le_av_le_cv` |
 | Section 3.I, p. 89 | AV can misrank several price changes | `exercise_3_I_10` |
 | Section 3.I, p. 89 | Marshall's argument; Vives; fallacy of composition | Listed (verbal) |
-| Section 3.I, pp. 89-90; Figure 3.I.8 | Error of AV small relative to CV but not to DWL for small changes | OPEN (asymptotic comparison) |
+| Section 3.I, pp. 89-90; Figure 3.I.8 | Error of AV small relative to CV but not to DWL for small changes | Relative to CV: `welfare_av_relative_error` (Part F2); not relative to the DWL: `figure_3_I_8` (Part G) |
 | Footnote 27, p. 89 | Same for EV | Listed |
-| Footnote 28, p. 90 | Derivatives of CV, EV, AV in `p¹₁` at `p⁰₁` equal `x₁(p⁰, w)` | `footnote_3_I_28_ev`, `footnote_3_I_28_av`; the CV part OPEN |
-| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN |
+| Footnote 28, p. 90 | Derivatives of CV, EV, AV in `p¹₁` at `p⁰₁` equal `x₁(p⁰, w)` | `footnote_3_I_28_ev`, `footnote_3_I_28_av`; the CV part `footnote_3_I_28_cv` (Part F2) |
+| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (top table); the Cobb-Douglas computation: `footnote_3_I_29_mixed` (Part G) |
 | Equation (3.I.9), pp. 90-91; Figure 3.I.9 | `h̃(p, u⁰) = x(p⁰, w) + S(p⁰, w)(p - p⁰)`, first-order approximation of `h` | `equation_3_I_9` |
-| Section 3.I, p. 91 | `h̃` better than AV for small changes; either can be better for large | OPEN (asymptotic comparison); listed |
+| Section 3.I, p. 91 | `h̃` better than AV for small changes; either can be better for large | Second-order accuracy `equation_3_I_9_second_order` (Part F2); the comparison itself OPEN (top table) |
 
 ### Exercises 3.H and 3.I (pp. 102-104)
 
 | Source | Claim | Lean |
 | --- | --- | --- |
 | Exercise 3.H.1 | `u(x) = sup {u : x ∈ V_u}` generates `e` | `exercise_3_H_1`, `exercise_3_H_1_pos`, `mem_recoveredSet_iff`, `le_recoveredUtility`, `exists_of_lt_recoveredUtility`; as printed: `exercise_3_H_1_min_not_attained`, `exercise_3_H_1_sup_empty`, `integExpFamily` (correction D1) |
-| Exercise 3.H.2 | `e` differentiable ⇒ no (strongly monotone) nonconvex preference generates `e` | Partial: `exercise_3_H_2` (unique minimizer `∇e` in the actual set and in `V_u`); convexity OPEN |
+| Exercise 3.H.2 | `e` differentiable ⇒ no (strongly monotone) nonconvex preference generates `e` | Partial: `exercise_3_H_2` (unique minimizer `∇e` in the actual set and in `V_u`); convexity `exercise_3_H_2_convex`, `exercise_3_H_2_prefConvex` (Part F2) |
 | Exercise 3.H.3 | Recover `v` from `e` | `exercise_3_H_3` |
 | Exercise 3.H.4 | Recover `≿` from the indirect demand `g(x)`, `L = 2` | `exercise_3_H_4` (indifference curves solve `φ' = -g₁/g₂`); procedure verbal |
 | Exercise 3.H.5 | Recover `e` and `u` from `v` | `exercise_3_H_5_expenditure`, `exercise_3_H_5_utility` |
@@ -610,7 +617,7 @@ in [corrections-D](corrections.md).
 | Exercise 3.I.7(c) | `EV` vs `EV₁ + EV₂` | `exercise_3_I_7c` (`EV - (EV₁ + EV₂) = -c`); interpretation verbal |
 | Exercise 3.I.7(d) | `DW` vs `DW₁ + DW₂` | `exercise_3_I_7d`, `linDeadweight` |
 | Exercise 3.I.7(e) | Optimal taxes for small revenue `R` | `exercise_3_I_7e`, `exercise_3_I_7e_deadweight` (revenue linearized) |
-| Exercise 3.I.8(a) | Most general utilities with wealth-independent demand for goods 1, 2 | "if": `exercise_3_I_8a` (quasilinear in good 3); "only if" OPEN |
+| Exercise 3.I.8(a) | Most general utilities with wealth-independent demand for goods 1, 2 | "if": `exercise_3_I_8a` (quasilinear in good 3); "only if": `exercise_3_I_8a_only_if`, `exercise_3_I_8a_only_if_all` (Part G) |
 | Exercise 3.I.8(b) | Restrictions from utility maximization | `exercise_3_I_8b` |
 | Exercise 3.I.8(c) | Welfare measure from `p` to `p'` | `exercise_3_I_8c` |
 | Exercise 3.I.8(d) | `EV₁`, `EV₂`, `EV₃`; when `EV₃ = EV₁ + EV₂` | `exercise_3_I_8d` (correction D7) |
@@ -619,7 +626,9 @@ in [corrections-D](corrections.md).
 | Exercise 3.I.11 | `(p¹ - p⁰)·x¹ > 0` ⇒ worse off; `p⁰·(x¹ - x⁰) < 0`; first-order approximation at `p¹` | `exercise_3_I_11`; the `(x₁, x₂)` picture listed |
 | Exercise 3.I.12 | EV, CV and the partial-information test for `(p⁰, w⁰) → (p¹, w¹)` | `exercise_3_I_12`, `equivalentVariationPW`, `compensatingVariationPW` |
 
-### OPEN
+### OPEN (when part D was written)
+
+All closed later (Parts F1, F2, F3, G) except footnote 29 and the p. 91 comparison, which are in the top table.
 
 | Source | Claim | What is missing |
 | --- | --- | --- |
@@ -702,7 +711,9 @@ the Lean names that close it, or OPEN with what is missing. Departures are in
 | Exercise 3.AA.2, p. 95 | "even if we replace minimum by infimum and allow `p = 0`" | `exercise_3_AA_2_inf_continuous` (`e(·, ū)` continuous on all of `ℝ^L_+`, any `u`). Joint continuity in `(p, ū)` at boundary prices: OPEN (lower semicontinuity in `ū` at prices with zero components not proved) |
 | Exercise 3.AA.2, p. 95 | Conditions for differentiability of `h` | `exercise_3_AA_2_differentiable` (`h` differentiable at `p̄` iff `∇_p e` is) |
 
-### OPEN items
+### OPEN items (after part E)
+
+All closed later: Proposition 3.C.1, Exercises 3.D.7(a)-(c),(e), 3.G.16(c) and 3.AA.2 in Part F2; M.K.1/M.K.2, the second-order necessary conditions, M.E.2 and M.L.1 in Part F1; Exercises 3.D.7(d) and 3.G.5(b)-(c) in Part G.
 
 | Item | What is missing |
 | --- | --- |
@@ -737,7 +748,9 @@ Departures are in `docs/corrections-F1.md`.
 | Theorem M.L.1, (M.L.4)-(M.L.5), pp. 965-966 | Envelope theorem with only `v` differentiable | `theorem_M_L_1_value` (with the constraint qualification, F1-2); `hardEnv_range_pi_eq_top`; the constraint qualification is needed: `theorem_M_L_1_needs_CQ` |
 | Theorem M.E.2, p. 943; footnote 11 | Transversality theorem: regular for almost every `q̄ ∈ B` | `theorem_M_E_2` (bad set has Lebesgue measure zero), `theorem_M_E_2_ae`, `theorem_M_E_2_regular` (`RegularSystemAt` a.e. for `A = ℝ^N`, `B = ℝ^M`); local step `hardSard_local`, `hardSard_exists_complement_map`, `hardSard_isInvertible_of_injective`. Uses Mathlib's equal-dimension Sard lemma `addHaar_image_eq_zero_of_det_fderivWithin_eq_zero` in charts of the zero set (inverse function theorem); no unequal-dimension Sard theorem is needed |
 
-### Items still OPEN
+### Items still OPEN (after part F1)
+
+Both closed in Part F3.
 
 | Source | Item | What remains |
 | --- | --- | --- |
@@ -813,7 +826,7 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Exercise 3.D.7(a), p. 98 | Any (locally nonsatiated) preference maximization: region `t < 6`; Afriat-type utility `min(p⁰·x - 8, c(p¹·x - 26) + s - 8)` | `exercise_3_D_7a_necessary`, `exercise_3_D_7a`, `econ_affine_concaveOn` |
 | Exercise 3.D.7(b), p. 98 | Quasilinear in good 1: region `t ≤ 4`; `φ(τ) = min(4τ, 3t + τ, 3t + 4)` | `exercise_3_D_7b`, `econQL` |
 | Exercise 3.D.7(c), p. 98 | Quasilinear in good 2: region `x¹₁ ≥ 4` (`t ≤ 11/2`); `φ(τ) = min(τ, 3 + τ/4, 3 + x¹₁/4)` | `exercise_3_D_7c` |
-| Exercise 3.D.7(d), p. 98 | Both goods normal: necessarily `t ≤ 11/2` | `exercise_3_D_7d`; sufficiency OPEN (below) |
+| Exercise 3.D.7(d), p. 98 | Both goods normal: necessarily `t ≤ 11/2` | `exercise_3_D_7d`; sufficiency `exercise_3_D_7d_iff` (Part G) |
 | Exercise 3.D.7(e), p. 98 | Homothetic: region `t ≤ 26/5`; `u = min(p⁰·x, (2/5)p¹·x)` | `exercise_3_D_7e` |
 | Exercise 3.D.7, hint | Pictures | Listed only (graphical) |
 
@@ -841,9 +854,9 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Section 3.I, p. 89, footnote 27 | For small price changes the AV error (and the EV-CV gap) is small as a fraction of the welfare change | `welfare_av_relative_error`, `welfare_ev_relative_error` |
 | Section 3.I, p. 89 | The same holds for any measure with the same first derivative | `econ_relative_error_of_deriv` |
 | Section 3.I, pp. 90-91, (3.I.9) | The `h̃` approximation is a second-order expansion of `e`: error `o((p¹_l - p⁰_l)²)` | `equation_3_I_9_second_order`, `econ_second_order_taylor` |
-| Section 3.I, p. 90, Figure 3.I.8 | The AV error need not be small relative to the deadweight loss | OPEN (below) |
-| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (below) |
-| Section 3.I, p. 91 | `h̃` better than AV for small changes; "adequate approximation to the deadweight loss" | Second-order accuracy proved (`equation_3_I_9_second_order`); the ratio statement against the deadweight loss OPEN (below) |
+| Section 3.I, p. 90, Figure 3.I.8 | The AV error need not be small relative to the deadweight loss | `figure_3_I_8`, `figure_3_I_8_ev`, `figure_3_I_8_cv` (Part G) |
+| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (top table); Cobb-Douglas computation `footnote_3_I_29_mixed` (Part G) |
+| Section 3.I, p. 91 | `h̃` better than AV for small changes; "adequate approximation to the deadweight loss" | Second-order accuracy proved (`equation_3_I_9_second_order`); the ratio statement against the deadweight loss OPEN (top table) |
 
 ### Appendix 3.A: Exercise 3.AA.2 (module `EconBoundary`)
 
@@ -852,6 +865,8 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Exercise 3.AA.2, p. 95 | `e(p, ū)` continuous "allowing `p = 0`": false jointly at boundary prices | `exercise_3_AA_2_boundary_counterexample`, `econBoundaryUtility`, `econBoundaryPrice`, `econBoundaryUtility_continuousOn`, `econBoundaryUtility_lns`, `econBoundaryPrice_dot` (correction F2-1); corrected statements `exercise_3_AA_2_continuous`, `exercise_3_AA_2_inf_continuous` (earlier module) |
 
 ### OPEN after part F2
+
+All closed in Part G except footnote 29's misranking claim.
 
 | Source | Item | What remains |
 | --- | --- | --- |

@@ -44,7 +44,7 @@ Section M.N). See [third-party notices](THIRD_PARTY_NOTICES.md).
 | [Stationary](MWGEquilibriumTime/Stationary.lean) | 14 | Definitions 20.E.1-20.E.2, Propositions 20.E.1-20.E.2, Exercises 20.E.1, 20.E.2, 20.E.9 |
 | [SteadyStates](MWGEquilibriumTime/SteadyStates.lean) | 28 | Ramsey-Solow steady states, golden rule efficiency, (20.E.1), Exercises 20.E.3-20.E.8 |
 | [Closer20E](MWGEquilibriumTime/Closer20E.lean) | 3 | Golden rule efficiency in the multisector model (p. 758) |
-| [Dynamics](MWGEquilibriumTime/Dynamics.lean) | 21 | Section 20.F, Example 20.F.1, Exercises 20.F.1-20.F.5 |
+| [Dynamics](MWGEquilibriumTime/Dynamics.lean) | 21 | Section 20.F, Example 20.F.1, Exercises 20.F.1 (Engel-curve part), 20.F.2-20.F.5 |
 | [Several](MWGEquilibriumTime/Several.lean) | 11 | Definition 20.G.1, Propositions 20.G.1-20.G.2, (20.G.6), Exercises 20.G.1, 20.G.5 |
 | [Closer20G](MWGEquilibriumTime/Closer20G.lean) | 12 | Exercise 20.G.2 (marginal utilities of wealth at a Pareto optimum), footnote 32 and Exercise 20.G.4 (repetitions of static equilibria), Exercise 20.G.3(a)-(b) (Negishi) |
 | [Closer20B](MWGEquilibriumTime/Closer20B.lean) | 6 | Exercise 20.B.5: uniqueness of the additive form up to positive affine maps |

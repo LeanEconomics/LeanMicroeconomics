@@ -6,7 +6,8 @@ Signaling, and Screening", pp. 436-476, with Appendix A. Printed pages; Lean nam
 `SignalingGame`). Types follow a probability measure `μ` on `ℝ` concentrated on `[θ̲, θ̄]`.
 The games of 13.C, 13.D and Appendix A are bespoke models; their equilibrium conditions use
 Chapter 8's `IsNashEquilibrium` for the firms' or responders' stage (corrections, item 5).
-No item is **OPEN**. Departures are
+No item is **OPEN**; two equivalence remarks the book states without proof (footnotes 20 and
+23) are not formalized. Departures are
 in [corrections](corrections.md).
 
 ## Section 13.A and 13.B: adverse selection
@@ -76,7 +77,7 @@ in [corrections](corrections.md).
 | Source | Claim | Lean |
 | --- | --- | --- |
 | p. 460, footnotes 21-22 | Model | `SigModel` with `r = 0`; footnote 21 verbal; footnote 22 is Exercise 13.D.1 (`exercise_13_D_1`) |
-| p. 461, footnotes 23-24 | Two-stage game, tie-breaking rules | `util`, `ValidMenu`, `Chooses`, `share`, `typeProfit`, `screenProfit`, `IsScreenEq`, `chooses_unique`, `exists_chooses`, `chooses_of_strict`, `typeProfit_of_chooses`, `typeProfit_of_not`, `typeProfit_empty`, `typeProfit_capture`, `typeProfit_add`, `share_add`, `share_nonneg`, `share_le_one`, `screenProfit_empty`; footnote 23 (SPNE = PBE = SE) not formalized; footnote 24 is Exercise 13.D.4 (`exercise_13_D_4`) |
+| p. 461, footnotes 23-24 | Two-stage game, tie-breaking rules | `util`, `ValidMenu`, `Chooses`, `share`, `typeProfit`, `screenProfit`, `IsScreenEq`, `chooses_unique`, `exists_chooses`, `chooses_of_strict`, `typeProfit_of_chooses`, `typeProfit_of_not`, `typeProfit_empty`, `typeProfit_capture`, `typeProfit_add`, `share_add`, `share_nonneg`, `share_le_one`, `screenProfit_empty`; footnote 23 (SPNE = PBE = SE) not formalized (stated without proof in the book); footnote 24 is Exercise 13.D.4 (`exercise_13_D_4`) |
 | Proposition 13.D.1, pp. 461-462, Figure 13.D.1 | Observable types: `(θ_i, 0)`, zero profits | `IsTypeEq`, `IsTypeEq.symm`, `proposition_13_D_1`, `proposition_13_D_1_exists` |
 | p. 462, Figure 13.D.2 | The full-information outcome cannot arise; break-even lines | verbal |
 | p. 462 | Both types accept some contract in any equilibrium | `IsScreenEq.exists_bothEmployed` (`BothEmployed` now only names the chosen contracts) |

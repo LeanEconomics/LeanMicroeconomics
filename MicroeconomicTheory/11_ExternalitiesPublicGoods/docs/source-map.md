@@ -6,7 +6,8 @@ Andreu Mas-Colell, Michael D. Whinston and Jerry R. Green, *Microeconomic Theory
 type and footnotes included), Appendix A and every end-of-chapter exercise subpart (11.B.1-11.E.7;
 the only in-text exercise is 11.E.4) are covered. Purely verbal discussion and figures are
 identified below. No item is OPEN; two cited results of Chapter 23 (Myerson-Satterthwaite in
-footnote 18, the Green-Laffont characterization behind p. 374) are left to that chapter
+footnote 18, the Green-Laffont characterization behind p. 374) are proved there
+(`proposition_23_E_1`, `proposition_23_C_5`)
 (correction 18). Departures are numbered as in [corrections](corrections.md). Results imported
 from Chapter 10 (`MWGCompetitiveMarkets`: `IsFOCSol`, `isFOCSol_unique`, `foc_max_iff`,
 `foc_max_necessary`, `foc_local_necessary`, `foc_tangent_le`) and Chapter 8

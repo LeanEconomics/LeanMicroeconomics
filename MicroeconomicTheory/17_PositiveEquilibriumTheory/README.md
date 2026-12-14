@@ -15,8 +15,10 @@ quasiequilibrium in a general production economy by Kakutani (Proposition 17.BB.
 passed **983 theorems and 1344 declarations across 78 modules**. Coverage is in the
 [source map](docs/source-map.md), which lists the OPEN items (chiefly the index theorem for
 `L ≥ 3`, which needs Brouwer degree theory, the transversality theorem with fewer equations than
-unknowns, Proposition 17.E.4, strict convexity in the SMD construction, and four existence
-exercises). Departures from the printed text, including refutations of Exercise 17.D.1,
+unknowns, Proposition 17.E.4, strict convexity in the SMD construction, three existence exercises (17.C.3(b), 17.BB.3,
+17.BB.8(b)) and the state-dependent existence claim of p. 639; also footnote 28, Exercise
+17.F.16(g) for `N ≥ 2`, Exercise 17.H.3's index step, the general linearization claims of p. 624
+and the production sketch of p. 630). Departures from the printed text, including refutations of Exercise 17.D.1,
 Proposition 17.H.2, the general case of Exercise 17.F.6, Exercise 17.F.14(b), and the
 eigenvalue characterization of local stability, are in [corrections](docs/corrections.md).
 

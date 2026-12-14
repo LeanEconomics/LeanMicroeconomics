@@ -14,9 +14,11 @@ Proposition 17.D.2 and footnote 16 for `L ≥ 3` and the homotopy argument of pp
 with fewer equations than unknowns (Sard's theorem between different dimensions; the
 application only uses `M = N`); strict convexity of the preferences in Proposition 17.E.3
 (convex preferences are proved); Proposition 17.E.4 (proof omitted in the book) and footnote
-28; Exercise 17.F.16(g) for `N ≥ 2` (index theorem); the general linearization claims of p. 624
+28; Exercise 17.F.16(g) for `N ≥ 2` (index theorem) and the step "unique ⟹ index `+1`" of
+Exercise 17.H.3 for `L = 3` (index theorem; Cobb-Douglas is proved); the general linearization claims of p. 624
 (Hartman-Grobman, and "negative real parts imply local stability" beyond negative definite
-`Dẑ` and `L = 2`, which needs the Lyapunov matrix equation); the production sketch of p. 630; Exercises 17.C.3(b), 17.BB.3 and
+`Dẑ` and `L = 2`, which needs the Lyapunov matrix equation, and instability from an
+eigenvalue with positive real part beyond `L = 2`); the production sketch of p. 630; Exercises 17.C.3(b), 17.BB.3 and
 17.BB.8(b) and the state-dependent generalization of p. 639 (existence arguments not built).
 Dependencies used: Chapter 16 (`MWGWelfareTheorems`), Chapter 15
 (`MWGGeneralEquilibriumExamples`), Chapters 10, 5, 3 (including `theorem_M_E_1`,
@@ -431,7 +433,7 @@ Normalization `p_L = 1` with `L = n + 1`; `p̂ ∈ ℝ^{L-1}` is a normalized pr
 | p. 624, footnote 64 | Lyapunov functions | the function `wNormSq c (p - λp*)` of `tat_lyapunov_core`; definition listed (verbal) |
 | p. 624 | Normalized dynamics `p_L = 1`, `ẑ`; local stability: `‖p(0) - p*‖ < ε ⟹ p(t) → p*` | `IsNormTatPath`, `NormLocallyStable` |
 | p. 624 | Near a regular `p*` the behaviour is controlled by the linearization `CDẑ(p*)` | listed (verbal); OPEN in general (Hartman-Grobman) |
-| p. 624 | `p*` locally stable iff all eigenvalues of `CDẑ(p*)` have negative real parts | "only if" FALSE: `tat_eigen_counterexample` (`cxZ`, `cxF`, `cxJ`, `cxZ_props`, `normED_cxZ`, `cxF_hasFDerivAt`, `cxZ_regular`, `cxJ_eigen`, `cxZ_converges`); "if": `n = 1` in `tat_two_locally_stable`, negative definite `Dẑ` in `tat_local_stable_of_negDef`, general: OPEN (Lyapunov matrix equation) (corrections 47) |
+| p. 624 | `p*` locally stable iff all eigenvalues of `CDẑ(p*)` have negative real parts | "only if" FALSE: `tat_eigen_counterexample` (`cxZ`, `cxF`, `cxJ`, `cxZ_props`, `normED_cxZ`, `cxF_hasFDerivAt`, `cxZ_regular`, `cxJ_eigen`, `cxZ_converges`); "if": `n = 1` in `tat_two_locally_stable`, negative definite `Dẑ` in `tat_local_stable_of_negDef`, general: OPEN (Lyapunov matrix equation); an eigenvalue with positive real part implies instability: `L = 2` only (`tat_two_locally_totally_unstable`), general OPEN (corrections 47) |
 | p. 624 | `p*` locally stable for all speeds if `Dẑ(p*)` is negative definite | `tat_local_stable_of_negDef` (`tat_negDef_uniform`, `tat_dot_le`, `tat_exp_decay`, `tat_norm_lt_of_wNormSq`, `tat_wNormSq_le`); instance `tat_local_stable_cd1` |
 | p. 624, footnote 65 | How could we know the speeds? | listed (verbal) |
 | p. 624, footnote 66 | The property of Proposition 17.H.1 implies negative semidefiniteness of `Dẑ(p*)` | `footnote_17_66` |
@@ -458,7 +460,7 @@ Normalization `p_L = 1` with `L = n + 1`; `p̂ ∈ ℝ^{L-1}` is a normalized pr
 | Exercise 17.H.2(c), p. 648 | Joint dynamics; phase diagram; trajectories spiral in the typical case | `exercise_17_H_2c`, `ex17H2J`; phase diagram listed (graphical) |
 | Exercise 17.H.2(d), p. 648 | With the technology of (b), the joint system is locally stable iff Marshallian stable | `exercise_17_H_2d`; fails without small `ε`: `exercise_17_H_2d_small_needed` |
 | Exercise 17.H.2(e), p. 648 | Constant returns and constant excess demand: phase diagram; quantities responding to excess demand are stabilizing | `exercise_17_H_2e_circles`, `exercise_17_H_2e_stabilizing`; diagram listed (graphical) |
-| Exercise 17.H.3, p. 648 | Draw (`L = 3`) a unique, locally totally unstable equilibrium; could it be a saddle? | drawing listed (graphical); not a saddle: `exercise_17_H_3`, instance `exercise_17_H_3_cd`, via `figure_17_H_2_index` (a locally totally unstable equilibrium has index `+1`, a saddle `-1`) (corrections 52) |
+| Exercise 17.H.3, p. 648 | Draw (`L = 3`) a unique, locally totally unstable equilibrium; could it be a saddle? | drawing listed (graphical); not a saddle given index `+1`: `exercise_17_H_3`, via `figure_17_H_2_index` (a locally totally unstable equilibrium has index `+1`, a saddle `-1`); that a unique equilibrium has index `+1` is Proposition 17.D.2 for `L = 3`: OPEN, except Cobb-Douglas (`exercise_17_H_3_cd`) (corrections 52) |
 
 ## 17.I Large economies and nonconvexities
 
