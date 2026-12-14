@@ -5370,8 +5370,10 @@ surplus `c(k) = f(k) - k` and rate of interest `r(k) = f'(k) - 1`; the golden ru
   20.E.8** (growth golden rule `r = n`).
 
 Not formalised: the possibility of several modified golden rules in the two-sector model
-(Figure 20.E.3, a graphical claim without explicit data), and the efficiency of the golden rule in
-the general `(N+1)`-sector model (asserted without proof, "we could also prove").
+(Figure 20.E.3, a graphical claim without explicit data). The efficiency of the golden rule in
+the general `(N+1)`-sector model (asserted without proof, "we could also prove") is proved in
+`Closer20E` (`golden_rule_multisector_efficient`) under a quadratic-margin hypothesis
+(correction 25).
 -/
 
 open Filter Topology
@@ -6621,10 +6623,11 @@ endowment streams `ω i` and shares `θ i t ≥ 0` of period-`t` profits (`∑_i
 * **(20.G.6)** (`eq_20_G_6`), **Exercise 20.G.5** (`exercise_20_G_5`), and the dampening criterion
   `|dk_{t+1}/dk_t|, |dk_{t+1}/dk_{t-1}| < 1/2` (`dampening_of_small_coefficients`).
 
-OPEN: Exercise 20.G.2 (Pareto optima equalize the marginal utilities of wealth across periods),
-Exercise 20.G.3 (the Negishi equation and generic finiteness, Kehoe-Levine), Exercise 20.G.4 and
-footnote 32, and the existence of robust continua of equilibria with externalities (no explicit
-example is given in MWG).
+Exercises 20.G.2, 20.G.3(a)-(b) (the Negishi equation for two consumers), 20.G.4 and footnote 32
+are proved in `Closer20G` (`exercise_20_G_2`, `exercise_20_G_3a`, `exercise_20_G_3b`,
+`exercise_20_G_4_repetition`, `exercise_20_G_4_static`). OPEN: Exercise 20.G.3(c) (generic
+finiteness, Kehoe-Levine), the Negishi equations for general `I`, and the existence of robust
+continua of equilibria with externalities (no explicit example is given in MWG).
 -/
 
 open Filter Topology
@@ -9564,8 +9567,9 @@ MWG, Chapter 20, Section 20.I and Exercise 20.I.1 (p. 786).
 * **Learning**: by Walras' law (20.I.2) is (20.I.3) (`learning_walras`), and the adaptive dynamics
   reverse the equilibrium dynamics (`learning_reverses`, footnote 44).
 
-OPEN: global tâtonnement stability of the short-run equilibrium, the effect of patience on `λ_i`
-(heuristic), and the stability-determinacy correspondences (stated with "we neglect borderline
+Global tâtonnement stability of the short-run equilibrium is proved in `Closer20I`
+(`tatonnement_global_stable`, correction 23). Not formalised: the effect of patience on `λ_i`
+(heuristic) and the stability-determinacy correspondences (stated with "we neglect borderline
 cases").
 -/
 

@@ -30,8 +30,10 @@ surplus `c(k) = f(k) - k` and rate of interest `r(k) = f'(k) - 1`; the golden ru
   20.E.8** (growth golden rule `r = n`).
 
 Not formalised: the possibility of several modified golden rules in the two-sector model
-(Figure 20.E.3, a graphical claim without explicit data), and the efficiency of the golden rule in
-the general `(N+1)`-sector model (asserted without proof, "we could also prove").
+(Figure 20.E.3, a graphical claim without explicit data). The efficiency of the golden rule in
+the general `(N+1)`-sector model (asserted without proof, "we could also prove") is proved in
+`Closer20E` (`golden_rule_multisector_efficient`) under a quadratic-margin hypothesis
+(correction 25).
 -/
 
 open Filter Topology

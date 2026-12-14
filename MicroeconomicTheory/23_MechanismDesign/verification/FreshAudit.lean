@@ -12173,9 +12173,11 @@ gross of the transfer; then raising `t` by `c` preserves incentive compatibility
 rationality and raises the objective by `αc`, so for `α > 0` there is no optimum
 (`exercise_23_F_6b_printed_unbounded`). We use consumer surplus net of the transfer,
 `S(p) - t + απ` (as in Baron-Myerson). **Departures.** Prices are restricted to `p ≥ 0`
-(MWG: `p > 0`). Exercise 23.F.7: the reduction of the planner's expected welfare to the expected
-virtual welfare (the two-firm analogue of (23.F.4)) is not formalised; we prove the pointwise
-characterisation and its monotonicity.
+(MWG: `p > 0`). Exercise 23.F.7: the pointwise characterisation and its monotonicity are proved
+here; the reduction of the planner's expected welfare to the expected virtual welfare (the
+two-firm analogue of (23.F.4)) and optimality are in `DanaSpier` (`exercise_23_F_7_reduction`,
+`exercise_23_F_7_optimal`), and the general completion by transfers is in `EnvelopeCompletion`
+(`exercise_23_F_7_general`).
 -/
 
 namespace MWG.MechanismDesign
