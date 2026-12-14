@@ -184,7 +184,7 @@ mathematical claim; "OPEN" marks a claim not formalised, with the reason. Depart
 | Proposition 20.G.1, footnote 29, p. 766 | First welfare theorem | `FeasibleAlloc`, `sum_wealthI`, `exists_better_of_slack`, `proposition_20_G_1` |
 | Proposition 20.G.2, footnote 30, p. 767 | Representative consumer with Negishi weights | `negishiUtility`, `weighted_supergradient`, `negishiUtility_props`, `proposition_20_G_2` (correction 18) |
 | pp. 767-768 | Internal and external properties | Verbal |
-| p. 768, footnote 31 | Negishi equations, generic finiteness | OPEN (Kehoe-Levine; infinite-horizon transversality theorem) |
+| p. 768, footnote 31 | Negishi equations, generic finiteness | For `I = 2`: `exercise_20_G_3a`, `exercise_20_G_3b` (see Exercise 20.G.3); general `I` and generic finiteness OPEN (Kehoe-Levine; infinite-horizon transversality theorem; cf. Exercise 20.G.3(c)) |
 | Footnote 32, Exercise 20.G.4 | Equilibria are repetitions of static equilibria, `p_t = δ^t p̄` | `StaticWalrasEq` (instance `staticWalrasEq_noTrade`), `static_foc`, `exercise_20_G_4_repetition`, `strictConcave_lt_fderiv`, `exercise_20_G_4_static` (correction 19) |
 | (20.G.5)-(20.G.6), p. 769 | Externalities; implicit derivative | `eq_20_G_6` |
 | p. 769 | `|dk_{t+1}/dk_t|, |dk_{t+1}/dk_{t-1}| < 1/2` ⇒ perturbations dampen | `dampening_of_small_coefficients` |

@@ -9,7 +9,7 @@ city, the representative-consumer and monopolistic competition models, repeated 
 interaction with Nash reversion, entry and welfare, strategic precommitment, and Appendix A
 (Nash reversion, Friedman's theorem, severer punishments, the folk theorem with exact payoffs and
 pure strategies, Example 12.AA.1), and Appendix B (strategic entry deterrence and accommodation). Items marked **not formalized** or **OPEN** are listed with
-the reason; corrections are in [corrections](corrections.md).
+the reason; only the Kreps-Scheinkman theorem (p. 395, cited without proof) is not formalized, and no item is OPEN; corrections are in [corrections](corrections.md).
 
 ## 12.B Monopoly pricing
 

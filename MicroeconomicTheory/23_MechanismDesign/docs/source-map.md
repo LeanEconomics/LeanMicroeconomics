@@ -265,7 +265,7 @@ formalised elsewhere. No Mathematical Appendix section belongs to this chapter.
 | Remark (1), p. 905 | Asymmetric bidders: not ex post efficient | `example_23_F_2_remark1`, `oa_uniform_cdf`, `oa_uniform_virtualValue` |
 | Remark (2), p. 905 | Symmetric, `J(θ̲) > 0`: first- and second-price auctions optimal | `example_23_F_2_remark2_pointwise`, `example_23_F_2_remark2` |
 | Remark (3), p. 905 | `I = 1`: posted price with `J(p*) = 0`; FOC `1 - Φ - pφ = 0` | `example_23_F_2_remark3_pointwise`, `example_23_F_2_remark3_foc`, `example_23_F_2_remark3_foc_iff`, `example_23_F_2_instance`, `oaPostY`, `oaPostT`, `oa_uniform01_virtualValue` |
-| (23.F.10), p. 905 | Interdependent values: BIC with `uᵢ(x, θ)` | Not formalised as a general definition (`BayesianIC` has private values). Its only use, Example 23.F.3, has one informed agent, and there (23.F.10) is (23.F.15)-(23.F.16): `BasSCF.ICH`, `BasSCF.ICL` |
+| (23.F.10), p. 905 | Interdependent values: BIC with `uᵢ(x, θ)` | Not formalised as a general definition (`BayesianIC` has private values). Its only use, Example 23.F.3, has one informed agent, and there (23.F.10) is (23.F.15)-(23.F.16): `BasSCF.ICH`, `BasSCF.ICL` (not an OPEN claim: no result depends on the general form) |
 | Example 23.F.3, (23.F.11)-(23.F.14), p. 906 | Seller with two qualities; IR constraints | `BasSCF`, `BasSCF.U1L`, `BasSCF.U1H`, `BasSCF.U2`, `BasSCF.U1`, `BasSCF.Prob`, `BasSCF.IR1L`, `BasSCF.IR1H`, `BasSCF.IR2` |
 | Footnote 52, p. 906 | No waste of good or numeraire | `BasSCF` (trade probability and one transfer per type) |
 | Example 23.F.3, p. 906 | Ex post efficiency means `y_L = y_H = 1` (Exercise 23.F.8) | `exercise_23_F_8`, `BasPairEfficient`, `BasExPostEfficient`, `basPairEfficient_iff` |

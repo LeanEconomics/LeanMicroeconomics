@@ -11,8 +11,8 @@ perfection (Appendix B). The hard results are proved: the one-shot deviation pri
 finite trees and, for consistent assessments, with perfect recall; every extensive form
 trembling-hand perfect equilibrium is a sequential equilibrium; existence of sequential
 equilibrium and of subgame perfect equilibrium (Kreps-Wilson, Selten). The audit passed
-**653 theorems and 953 declarations across 37 modules**. Coverage, including the items left
-OPEN, is in the [source map](docs/source-map.md); departures from the printed text are in
+**653 theorems and 953 declarations across 37 modules**. Coverage, including the item left
+OPEN (Exercise 9.C.6 for the game of 9.C.5), is in the [source map](docs/source-map.md); departures from the printed text are in
 [corrections](docs/corrections.md).
 
 This is a Lake project pinned to Lean and Mathlib `v4.34.0`. It imports (Lake requirement, no

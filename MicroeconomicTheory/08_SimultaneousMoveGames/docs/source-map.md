@@ -5,8 +5,8 @@ pp. 235-266 (text pp. 235-261, exercises pp. 262-266), with Appendix A of the ch
 (pp. 260-261) and Mathematical Appendix Section M.I, "Fixed Point Theorems" (pp. 952-953).
 Printed pages; Lean names relative to `MWG.SimultaneousMoveGames`. Every definition, numbered
 result and example, precise claim of the text, footnote with mathematical content and
-exercise subpart is listed; verbal items are marked as such, and items not formalized are
-marked OPEN with the reason. Statements were checked against the page images. Departures are
+exercise subpart is listed; verbal items are marked as such; items marked "Listed" are remarks or the continuum case of
+footnote 8, not claims requiring proof. No item is OPEN. Statements were checked against the page images. Departures are
 numbered as in [corrections](corrections.md).
 
 Dependencies (Lake requirements, imported, not copied): `MWGNoncooperativeGames` (Chapter 7:

@@ -27,8 +27,9 @@ MWG, Chapter 20, Section 20.I and Exercise 20.I.1 (p. 786).
 * **Learning**: by Walras' law (20.I.2) is (20.I.3) (`learning_walras`), and the adaptive dynamics
   reverse the equilibrium dynamics (`learning_reverses`, footnote 44).
 
-OPEN: global tâtonnement stability of the short-run equilibrium, the effect of patience on `λ_i`
-(heuristic), and the stability-determinacy correspondences (stated with "we neglect borderline
+Global tâtonnement stability of the short-run equilibrium is proved in `Closer20I`
+(`tatonnement_global_stable`, correction 23). Not formalised: the effect of patience on `λ_i`
+(heuristic) and the stability-determinacy correspondences (stated with "we neglect borderline
 cases").
 -/
 

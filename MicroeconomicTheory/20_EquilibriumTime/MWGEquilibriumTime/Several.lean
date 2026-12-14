@@ -24,10 +24,11 @@ endowment streams `ω i` and shares `θ i t ≥ 0` of period-`t` profits (`∑_i
 * **(20.G.6)** (`eq_20_G_6`), **Exercise 20.G.5** (`exercise_20_G_5`), and the dampening criterion
   `|dk_{t+1}/dk_t|, |dk_{t+1}/dk_{t-1}| < 1/2` (`dampening_of_small_coefficients`).
 
-OPEN: Exercise 20.G.2 (Pareto optima equalize the marginal utilities of wealth across periods),
-Exercise 20.G.3 (the Negishi equation and generic finiteness, Kehoe-Levine), Exercise 20.G.4 and
-footnote 32, and the existence of robust continua of equilibria with externalities (no explicit
-example is given in MWG).
+Exercises 20.G.2, 20.G.3(a)-(b) (the Negishi equation for two consumers), 20.G.4 and footnote 32
+are proved in `Closer20G` (`exercise_20_G_2`, `exercise_20_G_3a`, `exercise_20_G_3b`,
+`exercise_20_G_4_repetition`, `exercise_20_G_4_static`). OPEN: Exercise 20.G.3(c) (generic
+finiteness, Kehoe-Levine), the Negishi equations for general `I`, and the existence of robust
+continua of equilibria with externalities (no explicit example is given in MWG).
 -/
 
 open Filter Topology

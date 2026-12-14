@@ -8,7 +8,7 @@ strategic precommitment (12.G); Appendix A on infinitely repeated games, includi
 reversion, Friedman's theorem, severer (stick-and-carrot) punishments and the folk theorem with
 exact average payoffs in pure strategies; and Appendix B on entry deterrence and accommodation.
 The audit passed **661 theorems and 866 declarations across 43 modules**. Everything in the chapter is formalized except the Kreps-Scheinkman theorem
-(p. 395), which MWG cites without proof; verbal and graphical items are listed as such in the
+(p. 395), which MWG cites without proof; no item is OPEN; verbal and graphical items are listed as such in the
 [source map](docs/source-map.md). Departures from the printed text are in
 [corrections](docs/corrections.md): among them counterexamples to Lemma 12.AA.1's "only if",
 Propositions 12.AA.1, 12.AA.2 and 12.AA.4 as printed, Exercise 12.AA.1, Proposition 12.D.2's first
