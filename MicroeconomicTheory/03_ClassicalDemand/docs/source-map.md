@@ -26,7 +26,7 @@ whose sections give the Lean names.
 
 | Source | Item | What is missing |
 | --- | --- | --- |
-| Footnote 29, p. 91 | The area variation can misrank two equal-revenue taxes even for small taxes | An explicit example; Cobb-Douglas preserves the ranking at leading order. A candidate three-good example and the remaining steps are in Part G. The footnote's Cobb-Douglas computation and the Figure 3.I.8 comparison are proved. |
+| — | No open items in the current chapter scope | Footnote 29 is closed by `footnote_3_I_29_ev` and `footnote_3_I_29_cv`; the `h̃` relative-error comparison is closed by `equation_3_I_9_dwl_relative_error`. |
 
 ## Section 3.A-3.B: preference relations
 
@@ -590,9 +590,9 @@ in [corrections-D](corrections.md).
 | Section 3.I, pp. 89-90; Figure 3.I.8 | Error of AV small relative to CV but not to DWL for small changes | Relative to CV: `welfare_av_relative_error` (Part F2); not relative to the DWL: `figure_3_I_8` (Part G) |
 | Footnote 27, p. 89 | Same for EV | Listed |
 | Footnote 28, p. 90 | Derivatives of CV, EV, AV in `p¹₁` at `p⁰₁` equal `x₁(p⁰, w)` | `footnote_3_I_28_ev`, `footnote_3_I_28_av`; the CV part `footnote_3_I_28_cv` (Part F2) |
-| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (top table); the Cobb-Douglas computation: `footnote_3_I_29_mixed` (Part G) |
+| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | `footnote_3_I_29_ev`, `footnote_3_I_29_cv`; the Cobb-Douglas computation: `footnote_3_I_29_mixed` (Part G) |
 | Equation (3.I.9), pp. 90-91; Figure 3.I.9 | `h̃(p, u⁰) = x(p⁰, w) + S(p⁰, w)(p - p⁰)`, first-order approximation of `h` | `equation_3_I_9` |
-| Section 3.I, p. 91 | `h̃` better than AV for small changes; either can be better for large | Second-order accuracy `equation_3_I_9_second_order` (Part F2); the comparison itself OPEN (top table) |
+| Section 3.I, p. 91 | `h̃` better than AV for small changes; either can be better for large | Second-order accuracy `equation_3_I_9_second_order` (Part F2); relative-error comparison `equation_3_I_9_dwl_relative_error`, AV comparison `figure_3_I_8` |
 
 ### Exercises 3.H and 3.I (pp. 102-104)
 
@@ -803,7 +803,7 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Exercise 3.H.2 / p. 78 | Differentiable `e` ⇒ every generating preference convex | CLOSED: `exercise_3_H_2_convex`, `exercise_3_H_2_prefConvex` |
 | Exercise 3.I.8(a) | "Only if": wealth-independent demand ⇒ quasilinear utility | OPEN |
 | Footnote 28, p. 90 | CV part | CLOSED: `footnote_3_I_28_cv` |
-| pp. 89-91, footnote 29 | Asymptotic comparisons of CV, EV, AV | Partly CLOSED (relative errors, second-order accuracy of (3.I.9)); comparison with the deadweight loss and footnote 29 OPEN |
+| pp. 89-91, footnote 29 | Asymptotic comparisons of CV, EV, AV | CLOSED: relative errors and second-order accuracy of (3.I.9), plus `footnote_3_I_29_ev`, `footnote_3_I_29_cv`, `equation_3_I_9_dwl_relative_error` |
 | Exercise 3.AA.2 | Joint continuity of `e(p, ū)` at boundary prices | CLOSED by counterexample: `exercise_3_AA_2_boundary_counterexample` (correction F2-1) |
 
 ### Section 3.C: Proposition 3.C.1 (module `EconDebreu`)
@@ -854,7 +854,7 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Section 3.I, p. 89 | The same holds for any measure with the same first derivative | `econ_relative_error_of_deriv` |
 | Section 3.I, pp. 90-91, (3.I.9) | The `h̃` approximation is a second-order expansion of `e`: error `o((p¹_l - p⁰_l)²)` | `equation_3_I_9_second_order`, `econ_second_order_taylor` |
 | Section 3.I, p. 90, Figure 3.I.8 | The AV error need not be small relative to the deadweight loss | `figure_3_I_8`, `figure_3_I_8_ev`, `figure_3_I_8_cv` (Part G) |
-| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (top table); Cobb-Douglas computation `footnote_3_I_29_mixed` (Part G) |
+| Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | `footnote_3_I_29_ev`, `footnote_3_I_29_cv`; Cobb-Douglas computation `footnote_3_I_29_mixed` (Part G) |
 | Section 3.I, p. 91 | `h̃` better than AV for small changes; "adequate approximation to the deadweight loss" | `equation_3_I_9_dwl_relative_error`, `econ_dwl_second_order`, `econ_ratio_limit_of_quadratic`; AV comparison `figure_3_I_8` (Part G) |
 
 ### Appendix 3.A: Exercise 3.AA.2 (module `EconBoundary`)
@@ -891,7 +891,7 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-G.md](correcti
 | Exercise 3.G.5(b)-(c), p. 100 | Propositions 3.D.2, 3.G.4 for `x(p, α, w)`, `z(p, α, w)`; 3.E.3, 3.G.1-3.G.3 for the Hicksian demand of `ũ` | CLOSED: `exercise_3_G_5b`, `exercise_3_G_5b_actual`, `exercise_3_G_5b_roy`, `exercise_3_G_5c_E3`, `exercise_3_G_5c_G1`, `exercise_3_G_5c_G2`, `exercise_3_G_5c_G3` (correction G-3) |
 | Exercise 3.I.8(a), p. 103 | "Only if": wealth-independent demand ⇒ quasilinear utility | CLOSED: `exercise_3_I_8a_only_if`, `exercise_3_I_8a_only_if_all` (correction G-4) |
 | Section 3.I, p. 90, Figure 3.I.8 | The AV deadweight loss can be far off as a fraction of the deadweight loss, even for small price changes | CLOSED: `figure_3_I_8`, `figure_3_I_8_ev`, `figure_3_I_8_cv` |
-| Footnote 29, p. 90 | Cobb-Douglas computation with limit `-α/(α+1)` | CLOSED for the measure that gives this limit: `footnote_3_I_29_mixed` (correction G-2). The footnote's own claim (misranking of two equal-revenue taxes) remains OPEN (last table) |
+| Footnote 29, p. 90 | Cobb-Douglas computation with limit `-α/(α+1)` | CLOSED for the measure that gives this limit: `footnote_3_I_29_mixed` (correction G-2). The footnote's misranking claim is closed by `footnote_3_I_29_ev`, `footnote_3_I_29_cv` |
 
 ### Section 3.D: Exercise 3.D.7(d) (module `LastRevealed`)
 
@@ -957,4 +957,4 @@ Cobb-Douglas `x₁^α x₂^{1-α}`, `α ∈ (0, 1)`, `p⁰ ≫ 0`, `w > 0`; the 
 
 | Source | Item | What remains |
 | --- | --- | --- |
-| Footnote 29, p. 90 | "The area variation measure need not give the correct ranking even for small taxes" (two taxed goods, equal revenue `T`) | Cobb-Douglas cannot show it: with taxes on goods of shares `α₁, α₂` and equal revenue, both rankings are by `α_l` at leading order. A three-good example that works at leading order: `u = x₁^α (x₃ + 2β√x₂)^{1-α}` (full income `W = w + β²/p₂`, `x₁ = αW/p₁`, `x₂ = β²/p₂²`, good 2 without wealth effect) at `p = (1, 1, 1)` with `α < 1/5` and `max(2β²/(1-α), (1-α)β²/(2α)) < W < β²/(2α)` (e.g. `α = 1/10`, `β = 1`, `W = 4.75`): then `DWL₁ ≈ R²(1-α)/(2αW) < DWL₂ ≈ R²/β² < AV-DWL₁ ≈ R²/(2αW)`. Missing: the EMP/UMP closed forms for this utility on `ℝ³_+` (corner `x₃ = 0` at low wealth), the equal-revenue tax rates as functions of `T` (inverting `τ x_l(p + τe_l)`), and the second-order expansions in `T` |
+| Footnote 29, p. 90 | "The area variation measure need not give the correct ranking even for small taxes" (two taxed goods, equal revenue `T`) | CLOSED by the global three-good example: `fn29_walrasianDemand_eq`, `fn29_hicksianDemand_eq`, `fn29_expenditure_eq`, `footnote_3_I_29_ev`, `footnote_3_I_29_cv`, `fn29DwlEV1T_expansion`, `fn29DwlCV1T_expansion`, `fn29DwlAV1T_expansion` (corner `x₃ = 0` included) |

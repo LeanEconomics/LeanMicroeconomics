@@ -82,3 +82,8 @@ import MWGClassicalDemand.LastWelfare
 import MWGClassicalDemand.LastQuasilinear
 import MWGClassicalDemand.LastComposite
 import MWGClassicalDemand.LastCompositeApps
+import MWGClassicalDemand.Footnote29Utility
+import MWGClassicalDemand.Footnote29Optimal
+import MWGClassicalDemand.Footnote29Basic
+import MWGClassicalDemand.Footnote29Dual
+import MWGClassicalDemand.Footnote29
