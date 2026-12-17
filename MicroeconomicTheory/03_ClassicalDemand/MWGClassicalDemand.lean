@@ -66,6 +66,7 @@ import MWGClassicalDemand.HardHalkin
 import MWGClassicalDemand.HardSecondOrder
 import MWGClassicalDemand.HardEnvelope
 import MWGClassicalDemand.HardSard
+import MWGClassicalDemand.ODEParameter
 import MWGClassicalDemand.FrobeniusDependence
 import MWGClassicalDemand.FrobeniusTheorem
 import MWGClassicalDemand.FrobeniusIntegrability
@@ -81,3 +82,8 @@ import MWGClassicalDemand.LastWelfare
 import MWGClassicalDemand.LastQuasilinear
 import MWGClassicalDemand.LastComposite
 import MWGClassicalDemand.LastCompositeApps
+import MWGClassicalDemand.Footnote29Utility
+import MWGClassicalDemand.Footnote29Optimal
+import MWGClassicalDemand.Footnote29Basic
+import MWGClassicalDemand.Footnote29Dual
+import MWGClassicalDemand.Footnote29

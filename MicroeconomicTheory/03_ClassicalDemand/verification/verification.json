@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-13T02:19:19.818345+00:00",
-  "theorems": 949,
+  "checked_at_utc": "2026-12-17T22:47:22.705859+00:00",
+  "theorems": 1073,
   "module_theorems": {
     "MWGClassicalDemand/Basic.lean": 18,
     "MWGClassicalDemand/PrefProperties.lean": 16,
@@ -65,6 +65,7 @@
     "MWGClassicalDemand/HardSecondOrder.lean": 3,
     "MWGClassicalDemand/HardEnvelope.lean": 3,
     "MWGClassicalDemand/HardSard.lean": 6,
+    "MWGClassicalDemand/ODEParameter.lean": 2,
     "MWGClassicalDemand/FrobeniusDependence.lean": 2,
     "MWGClassicalDemand/FrobeniusTheorem.lean": 8,
     "MWGClassicalDemand/FrobeniusIntegrability.lean": 12,
@@ -73,15 +74,20 @@
     "MWGClassicalDemand/EconIntegrability.lean": 7,
     "MWGClassicalDemand/EconGivenExpenditure.lean": 5,
     "MWGClassicalDemand/EconBoundary.lean": 4,
-    "MWGClassicalDemand/EconWelfare.lean": 7,
+    "MWGClassicalDemand/EconWelfare.lean": 10,
     "MWGClassicalDemand/EconRevealed.lean": 10,
     "MWGClassicalDemand/LastRevealed.lean": 12,
     "MWGClassicalDemand/LastWelfare.lean": 23,
     "MWGClassicalDemand/LastQuasilinear.lean": 5,
     "MWGClassicalDemand/LastComposite.lean": 14,
-    "MWGClassicalDemand/LastCompositeApps.lean": 9
+    "MWGClassicalDemand/LastCompositeApps.lean": 9,
+    "MWGClassicalDemand/Footnote29Utility.lean": 15,
+    "MWGClassicalDemand/Footnote29Optimal.lean": 13,
+    "MWGClassicalDemand/Footnote29Basic.lean": 5,
+    "MWGClassicalDemand/Footnote29Dual.lean": 18,
+    "MWGClassicalDemand/Footnote29.lean": 68
   },
-  "audited_declarations": 1152,
+  "audited_declarations": 1306,
   "declarations": [
     {
       "name": "MWG.ClassicalDemand.euclidDist",
@@ -4964,6 +4970,16 @@
       "module": "MWGClassicalDemand/HardSard.lean"
     },
     {
+      "name": "MWG.uniform_taylor_on_compact_convex",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/ODEParameter.lean"
+    },
+    {
+      "name": "MWG.hasFDerivAt_endpoint_of_parametric_ode",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/ODEParameter.lean"
+    },
+    {
       "name": "MWG.ClassicalDemand.frob_uniform_taylor",
       "kind": "theorem",
       "module": "MWGClassicalDemand/FrobeniusDependence.lean"
@@ -5385,6 +5401,21 @@
     },
     {
       "name": "MWG.ClassicalDemand.equation_3_I_9_second_order",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/EconWelfare.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.econ_dwl_second_order",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/EconWelfare.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.econ_ratio_limit_of_quadratic",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/EconWelfare.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.equation_3_I_9_dwl_relative_error",
       "kind": "theorem",
       "module": "MWGClassicalDemand/EconWelfare.lean"
     },
@@ -5842,6 +5873,751 @@
       "name": "MWG.ClassicalDemand.last_composite_instance",
       "kind": "theorem",
       "module": "MWGClassicalDemand/LastCompositeApps.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29FullIncome",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Const",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29CritWealth",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29IndirectCorner",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Indirect",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29CritUtil",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Exp",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Hicks",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Const_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Kc_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29CritWealth_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29CritUtil_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_nonneg",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_continuous",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_continuousOn",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_monotone",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_lns",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_sqrt_concave",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_sqrt_strictConcave",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_pos_parts",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_strictlyQuasiconcaveOn_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_quasiconcaveOn",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_prefConvex",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Utility.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dotProduct",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_vec3_zero",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_vec3_one",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_vec3_two",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_corner",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_interior",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_zero_wealth",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_mem_budgetSet",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_pos_parts",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_sqrt_one",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_log_sub_log_le",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_corner_coeff_le",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_le_demand",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Optimal.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_walrasianDemand_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Basic.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_log_Kc",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Basic.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_log_const",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Basic.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Utility_demand_eq_indirect",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Basic.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_indirectUtility_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Basic.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29IndirectCorner_critWealth",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29IndirectInterior_critWealth",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29ExpCorner_rpow",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Exp_corner_spec",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29IndirectCorner_strictMono",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29IndirectInterior_strictMono",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Exp_interior_spec",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Indirect_strictMonoOn",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Indirect_exp",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_hicksianDemand_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_expenditure_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_hicksianOf_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_convex_empConstraintSet",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_shephard_line",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_shephard_line_hicksianOf",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Demand_corner_eq_interior",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Indirect_continuousAt_critWealth",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29Indirect_hasDerivAt_critWealth",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29Dual.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03b1",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03b2",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p0",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29w",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p1",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p2",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c41",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c42",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03b1_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03b1_lt",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03b2_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29w_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p0_one",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p0_two",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p0_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p1_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29p2_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_fullIncome_p0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_critWealth_p0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_w_gt_crit",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c41_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c41_le",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c42_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c42_le",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29\u03c42_rationalized",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_one_add_\u03c41",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_one_add_\u03c42_inv",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_crit_p1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_crit_p2_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_crit_p2",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_demand1_line",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_demand2_line",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_demand1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_demand1_zero",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_demand2_one",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_revenue1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_revenue2",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV1",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV1",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV1",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV2",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV2",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV2",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_self_p0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_const_p1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_indirect_p0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_indirect_p1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_indirect_p2",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_p0_of_p2",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_p0_of_p1",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_p1_u0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_p1_u0_exp",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_ev1_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_hicks1_zero",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_cv1_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_av1_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_av1_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_ev2_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_exp_p2_u0",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_hicks2_one",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_cv2_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_av2_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_dwl_av2_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV1T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV1T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV1T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV2T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV2T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV2T",
+      "kind": "def",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_one_sub_z_pos",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV1T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV1T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV1T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV2T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV2T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV2T_eq",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_u_hasDerivAt",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29_v_hasDerivAt",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV1T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV1T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV1T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlCV2T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlEV2T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.fn29DwlAV2T_expansion",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.eventually_lt_of_taylor2",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.exists_pos_forall_Ioo_of_eventually",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.footnote_3_I_29_ev",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
+    },
+    {
+      "name": "MWG.ClassicalDemand.footnote_3_I_29_cv",
+      "kind": "theorem",
+      "module": "MWGClassicalDemand/Footnote29.lean"
     }
   ],
   "full_build": "passed",
@@ -10690,6 +11466,16 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "MWG.uniform_taylor_on_compact_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.hasFDerivAt_endpoint_of_parametric_ode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "MWG.ClassicalDemand.frob_uniform_taylor": [
       "propext",
       "Classical.choice",
@@ -11111,6 +11897,21 @@
       "Quot.sound"
     ],
     "MWG.ClassicalDemand.equation_3_I_9_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.econ_dwl_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.econ_ratio_limit_of_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.equation_3_I_9_dwl_relative_error": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -11569,6 +12370,751 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29FullIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29CritWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29IndirectCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29CritUtil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Hicks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Const_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Kc_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29CritWealth_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29CritUtil_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_lns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_sqrt_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_sqrt_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_pos_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_strictlyQuasiconcaveOn_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_quasiconcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_prefConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_vec3_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_vec3_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_vec3_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_zero_wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_mem_budgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_pos_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_sqrt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_log_sub_log_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_corner_coeff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_le_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_walrasianDemand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_log_Kc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_log_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Utility_demand_eq_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_indirectUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29IndirectCorner_critWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29IndirectInterior_critWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29ExpCorner_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Exp_corner_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29IndirectCorner_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29IndirectInterior_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Exp_interior_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Indirect_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Indirect_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_hicksianDemand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_expenditure_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_hicksianOf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_convex_empConstraintSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_shephard_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_shephard_line_hicksianOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Demand_corner_eq_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Indirect_continuousAt_critWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29Indirect_hasDerivAt_critWealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03b2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03b1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03b1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03b2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29w_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p0_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p0_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p0_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29p2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_fullIncome_p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_critWealth_p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_w_gt_crit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c41_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c41_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c42_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c42_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29\u03c42_rationalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_one_add_\u03c41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_one_add_\u03c42_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_crit_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_crit_p2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_crit_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_demand1_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_demand2_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_demand1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_demand1_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_demand2_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_revenue1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_revenue2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_self_p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_const_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_indirect_p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_indirect_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_indirect_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_p0_of_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_p0_of_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_p1_u0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_p1_u0_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_ev1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_hicks1_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_cv1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_av1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_av1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_ev2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_exp_p2_u0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_hicks2_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_cv2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_av2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_dwl_av2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV1T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV1T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV1T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV2T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV2T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV2T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_one_sub_z_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV1T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV1T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV1T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV2T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV2T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV2T_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_u_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29_v_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV1T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV1T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV1T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlCV2T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlEV2T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.fn29DwlAV2T_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.eventually_lt_of_taylor2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.exists_pos_forall_Ioo_of_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.footnote_3_I_29_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MWG.ClassicalDemand.footnote_3_I_29_cv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -11635,7 +13181,8 @@
     "MWGClassicalDemand/HardSecondOrder.lean": "594e2337af1b98a9d7dc187b6991c1b12785fa048127f0fa4decfd6a9f5230f4",
     "MWGClassicalDemand/HardEnvelope.lean": "01988100520fbb54ab3ca27a14819817f7df8f0a5ea1f60366fd8b30814096bb",
     "MWGClassicalDemand/HardSard.lean": "221d99b4ff4883005047bcbb0b9d425cb5dbcd8d47ca34bf084f838d52fb62f4",
-    "MWGClassicalDemand/FrobeniusDependence.lean": "ad6f7c4015828193e6026884b13096c199cf39f0200bbb0d20027e6134ef90ea",
+    "MWGClassicalDemand/ODEParameter.lean": "d306f22067b8ecb31a4be31254c82cd8cf52df1ec9dbac65387ed616e0b5a49a",
+    "MWGClassicalDemand/FrobeniusDependence.lean": "0e3cf89c5e2e4dc25ac44993b959e19bc6ceef4eefb3ceef6e1db4391027c518",
     "MWGClassicalDemand/FrobeniusTheorem.lean": "e9c99e66ecffc1c376b7542ac25312ea5217174a41bc10cdeb8de8733866639f",
     "MWGClassicalDemand/FrobeniusIntegrability.lean": "13994c11db3d1bc25e5f8501e320cccd4c261768616d95118e89a045593d50a4",
     "MWGClassicalDemand/FrobeniusOnePrice.lean": "881fd9103da56b559b8b63281b6206da990d806a8fc7bab8d5a3e9774596a619",
@@ -11643,22 +13190,27 @@
     "MWGClassicalDemand/EconIntegrability.lean": "41dce194b19c3c156f2f2d610c477ef1f0a6374d4be16b1af202eda7c6d2c720",
     "MWGClassicalDemand/EconGivenExpenditure.lean": "685c87e1ffb668772bb507e8fef40a36ed20fa273dcdac4894d732e3032bb892",
     "MWGClassicalDemand/EconBoundary.lean": "6249c6372c91ecee1862f8eaf7ccbc31e3fda0eed5392b8ec7b128d66e320971",
-    "MWGClassicalDemand/EconWelfare.lean": "2510332aafe1cb082dee133114f3cd689b52d6f13e18f32a022dedd6a85ac1ab",
+    "MWGClassicalDemand/EconWelfare.lean": "6710b8a99a585624b1190c9c2f001f0ecf5b3ac81609f1f2a6cbc21ffd6a9245",
     "MWGClassicalDemand/EconRevealed.lean": "41725ad47f9b5d2871b33a0479c5d2befdb85ec53528d37abc02df55447b05fc",
     "MWGClassicalDemand/LastRevealed.lean": "e94da98c014de242dc7295b99f4fd234f3ef9369655e86a4c3d7d0c47dcbb3d7",
-    "MWGClassicalDemand/LastWelfare.lean": "17a27d56da1c78b49f1aebb57060d2a27ff353531ae4fe87499feec25b5a2265",
+    "MWGClassicalDemand/LastWelfare.lean": "db96ae8a6f683524d699927263669e6c31f6d19e5d23bd07d932fcf52a4c187b",
     "MWGClassicalDemand/LastQuasilinear.lean": "f6a5401a0eb29f5e54683de1735e43945b8731a79d98f3f861122b045a732a1f",
     "MWGClassicalDemand/LastComposite.lean": "b43bdadcf194d242ac939f9c504f2df5367f7d7e48c1947d45865bf043193420",
     "MWGClassicalDemand/LastCompositeApps.lean": "122f1bed4dbceade2f61de1fef56a035e173136233073f5f028fb696df361400",
-    "MWGClassicalDemand.lean": "ba39c84fcb12a1006075e4719b27ee77691787694ff8387fcf56a8326e89ade7",
+    "MWGClassicalDemand/Footnote29Utility.lean": "22c01c469cf8d5100aa9de74148d5af0bb1e2ee2eaf61e755e983d3542832255",
+    "MWGClassicalDemand/Footnote29Optimal.lean": "0b00e10359973b3b63b935fbf71f813d9c15ad8e53f13f6c06b4886070bc9152",
+    "MWGClassicalDemand/Footnote29Basic.lean": "336c5fc9944b5634f9a292e9c8c33cd335b7a3015118a94fd5bf04bb6e6623f7",
+    "MWGClassicalDemand/Footnote29Dual.lean": "b612cbecfc4c9f63ac7d3d7b1f191e66d5b5cea1d21ee2df3d5e7365591acb16",
+    "MWGClassicalDemand/Footnote29.lean": "86e26b1b78588d52d6d1ad804a731013eed49aef785e80be75991288b606cc59",
+    "MWGClassicalDemand.lean": "7930523f692ae9ebad952b67e7d5045c71b7efcb1a7f02c2d0051601274ce51d",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "f718696d24591c274b13c1bff0c835eb629d6104ea795081a404caf7dfb886a5",
     "lake-manifest.json": "11bd6eec4d62457b8a761e1a14513e31276cc74b1dc3f296479263b6c1dcbfc9",
-    "proof-manifest.json": "3ce0b758843fae4a71bc4f7baf8cbefdb75fff509acbd56140cb16e8f08c49c0",
+    "proof-manifest.json": "199b3d30785c19df3fa0f3b556614349aba26744542b156beec3eaaf8625c6e1",
     "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "28b8bdc7b49d82d9c13fb0d918eae8fad5f69388c09b7bc96ae0cfd46229259c",
+  "fresh_audit_sha256": "5bf7cb6811b402da75e4a0e67a0772eb4c7ec6073e1a6e5452245c4dde2e4724",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "MWG Chapter 3, parts A and B (pp. 40-75 and Exercises 3.B.1-3.G.18, pp. 96-102): preference properties, preference and utility, the utility and expenditure minimization problems, duality, and the relations between demand, indirect utility and expenditure functions; Mathematical Appendix M.C, M.E, M.F, M.G, M.J, M.K and M.L. Part C (3.H-3.J, Appendix 3.A) is added by later modules.",
   "source": "Mas-Colell, Whinston and Green, Microeconomic Theory (Oxford University Press, 1995), Chapter 3. Exact scope: docs/source-map.md and docs/source-map-B.md."
