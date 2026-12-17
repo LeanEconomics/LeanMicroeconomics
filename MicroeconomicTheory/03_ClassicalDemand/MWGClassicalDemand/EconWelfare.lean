@@ -25,7 +25,9 @@ MWG, Section 3.I, pp. 89-91, footnote 28.
   `h̃` of the Hicksian demand is a second-order expansion of the expenditure function:
   `e(p¹, u⁰) - e(p⁰, u⁰) - [h_l (s - p⁰_l) + ½ ∂h_l/∂p_l (s - p⁰_l)²] = o((s - p⁰_l)²)`
   (`equation_3_I_9_second_order`), from a general second-order Taylor lemma
-  (`econ_second_order_taylor`).
+  (`econ_second_order_taylor`). The corresponding deadweight losses have the same nonzero
+  second-order leading term, so the relative error of the `h̃` approximation tends to zero
+  (`equation_3_I_9_dwl_relative_error`).
 -/
 
 namespace MWG.ClassicalDemand
@@ -307,5 +309,85 @@ theorem equation_3_I_9_second_order {u : (Fin L → ℝ) → ℝ}
   refine this.congr_left fun s => ?_
   simp only [hself]
   ring
+
+/-- If `E` has the second-order expansion determined by `H` and `H' = σ`, then the
+Hicksian deadweight loss `E s - E a - (s - a) * H s` has leading term `-σ / 2`. -/
+theorem econ_dwl_second_order {E H : ℝ → ℝ} {a σ : ℝ}
+    (hE : (fun s => E s - E a - H a * (s - a) - σ / 2 * (s - a) ^ 2) =o[𝓝 a]
+      fun s => (s - a) ^ 2) (hH : HasDerivAt H σ a) :
+    (fun s => (E s - E a - (s - a) * H s) - (-σ / 2) * (s - a) ^ 2) =o[𝓝 a]
+      fun s => (s - a) ^ 2 := by
+  have hr : (fun s => H s - H a - σ * (s - a)) =o[𝓝 a] fun s => s - a := by
+    simpa [smul_eq_mul, mul_comm] using (hasDerivAt_iff_isLittleO.mp hH)
+  have hr2 := hr.mul_isBigO (isBigO_refl (fun s : ℝ => s - a) (𝓝 a))
+  have hr2' : (fun s => (H s - H a - σ * (s - a)) * (s - a)) =o[𝓝 a]
+      fun s => (s - a) ^ 2 := by
+    simpa only [pow_two] using hr2
+  exact (hE.sub hr2').congr_left fun s => by ring
+
+/-- If `F ≈ c(s - a)²` with `c ≠ 0` and `G ≈ d(s - a)²`, then `(G - F)/F → (d - c)/c`. -/
+theorem econ_ratio_limit_of_quadratic {F G : ℝ → ℝ} {a c d : ℝ} (hc : c ≠ 0)
+    (hF : (fun s => F s - c * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2)
+    (hG : (fun s => G s - d * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2) :
+    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) := by
+  have h1 := (hF.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
+  have h2 := (hG.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
+  have hF' : Tendsto (fun s => F s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 c) := by
+    have := h1.add_const c
+    rw [zero_add] at this
+    refine this.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
+  have hG' : Tendsto (fun s => G s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 d) := by
+    have := h2.add_const d
+    rw [zero_add] at this
+    refine this.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
+  refine ((hG'.sub hF').div hF' hc).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+  change (G s / (s - a) ^ 2 - F s / (s - a) ^ 2) / (F s / (s - a) ^ 2) = _
+  rw [← sub_div, div_div_div_cancel_right₀ this]
+
+/-- **Equation (3.I.9)** (MWG, p. 91), adequacy for the deadweight loss. The deadweight
+loss computed with the first-order Hicksian approximation `h̃` has the same nonzero
+second-order leading term as the true deadweight loss, so its relative error tends to zero. -/
+theorem equation_3_I_9_dwl_relative_error {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hrep : RepresentsOn (nonnegOrthant L) u r)
+    (hu : ContinuousOn u (nonnegOrthant L)) (hlns : LocallyNonsatiated (nonnegOrthant L) r)
+    (hq : StrictlyQuasiconcaveOn (nonnegOrthant L) u) {xs : DemandFunction L}
+    (hxs : ∀ q w, StrictlyPositive q → 0 ≤ w → xs q w ∈ walrasianDemand u q w)
+    {p₀ : Fin L → ℝ} (hp₀ : StrictlyPositive p₀) (l : Fin L) {ub : ℝ} (hub : u 0 < ub)
+    (hne : ∃ x ∈ nonnegOrthant L, ub ≤ u x) {σ : ℝ}
+    (hσ : HasDerivAt (fun t => hicksianOf u xs (priceLine p₀ l t) ub l) σ (p₀ l))
+    (hσ0 : σ ≠ 0) :
+    Tendsto (fun s =>
+      let t := s - p₀ l
+      let h₀ := hicksianOf u xs p₀ ub l
+      let ht := h₀ + σ * t
+      let approx := h₀ * t + σ / 2 * t ^ 2 - t * ht
+      let actual := expenditure u (priceLine p₀ l s) ub - expenditure u p₀ ub -
+        t * hicksianOf u xs (priceLine p₀ l s) ub l
+      (approx - actual) / actual) (𝓝[≠] (p₀ l)) (𝓝 0) := by
+  have hself : priceLine p₀ l (p₀ l) = p₀ := by simp [priceLine]
+  have hE := equation_3_I_9_second_order hrep hu hlns hq hxs hp₀ l hub hne hσ
+  have hE' : (fun s => expenditure u (priceLine p₀ l s) ub - expenditure u p₀ ub -
+      hicksianOf u xs p₀ ub l * (s - p₀ l) - σ / 2 * (s - p₀ l) ^ 2) =o[𝓝 (p₀ l)]
+      fun s => (s - p₀ l) ^ 2 := hE.congr_left fun s => by ring
+  have hF := econ_dwl_second_order
+    (E := fun s => expenditure u (priceLine p₀ l s) ub)
+    (H := fun s => hicksianOf u xs (priceLine p₀ l s) ub l)
+    (by simpa only [hself] using hE') hσ
+  have hG : (fun s =>
+      (hicksianOf u xs p₀ ub l * (s - p₀ l) + σ / 2 * (s - p₀ l) ^ 2 -
+        (s - p₀ l) * (hicksianOf u xs p₀ ub l + σ * (s - p₀ l))) -
+        (-σ / 2) * (s - p₀ l) ^ 2) =o[𝓝 (p₀ l)] fun s => (s - p₀ l) ^ 2 :=
+    (isLittleO_zero _ _).congr_left fun s => by ring
+  have hr := econ_ratio_limit_of_quadratic (div_ne_zero (neg_ne_zero.mpr hσ0) (by norm_num))
+    hF hG
+  simpa only [hself, sub_self, zero_div] using hr
 
 end MWG.ClassicalDemand

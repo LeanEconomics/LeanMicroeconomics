@@ -27,7 +27,6 @@ whose sections give the Lean names.
 | Source | Item | What is missing |
 | --- | --- | --- |
 | Footnote 29, p. 91 | The area variation can misrank two equal-revenue taxes even for small taxes | An explicit example; Cobb-Douglas preserves the ranking at leading order. A candidate three-good example and the remaining steps are in Part G. The footnote's Cobb-Douglas computation and the Figure 3.I.8 comparison are proved. |
-| Section 3.I, p. 91 | `h̃` gives an adequate approximation to the deadweight loss for small changes (better than the area variation) | The ratio statement against the deadweight loss. Proved: `h̃` is a second-order expansion of `e` (`equation_3_I_9_second_order`); with `last_ratio_limit` this should give the ratio limit, but no theorem states it. |
 
 ## Section 3.A-3.B: preference relations
 
@@ -856,7 +855,7 @@ relative to `MWG.ClassicalDemand`. Departures are in [corrections-F2.md](correct
 | Section 3.I, pp. 90-91, (3.I.9) | The `h̃` approximation is a second-order expansion of `e`: error `o((p¹_l - p⁰_l)²)` | `equation_3_I_9_second_order`, `econ_second_order_taylor` |
 | Section 3.I, p. 90, Figure 3.I.8 | The AV error need not be small relative to the deadweight loss | `figure_3_I_8`, `figure_3_I_8_ev`, `figure_3_I_8_cv` (Part G) |
 | Footnote 29, p. 90 | AV can misrank equal-revenue taxes even for small taxes | OPEN (top table); Cobb-Douglas computation `footnote_3_I_29_mixed` (Part G) |
-| Section 3.I, p. 91 | `h̃` better than AV for small changes; "adequate approximation to the deadweight loss" | Second-order accuracy proved (`equation_3_I_9_second_order`); the ratio statement against the deadweight loss OPEN (top table) |
+| Section 3.I, p. 91 | `h̃` better than AV for small changes; "adequate approximation to the deadweight loss" | `equation_3_I_9_dwl_relative_error`, `econ_dwl_second_order`, `econ_ratio_limit_of_quadratic`; AV comparison `figure_3_I_8` (Part G) |
 
 ### Appendix 3.A: Exercise 3.AA.2 (module `EconBoundary`)
 

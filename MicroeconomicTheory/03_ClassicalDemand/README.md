@@ -8,7 +8,7 @@ Shephard's lemma, the Slutsky equation and Roy's identity (3.G), integrability (
 welfare evaluation (3.I), the strong axiom (3.J), Appendix 3.A on continuity and
 differentiability of Walrasian demand, the end-of-chapter exercises, and Mathematical
 Appendix Sections M.C, M.E, M.F, M.G, M.H, M.J, M.K and M.L. The audit passed
-**949 theorems and 1152 declarations across 78 modules**. Coverage is in the
+**954 theorems and 1157 declarations across 79 modules**. Coverage is in the
 [source map](docs/source-map.md); its first section lists the items still OPEN.
 Departures from the printed text are in [corrections](docs/corrections.md).
 
@@ -98,6 +98,7 @@ Walrasian demand correspondence `walrasianDemand` and the indirect utility `indi
 | [HardSecondOrder](MWGClassicalDemand/HardSecondOrder.lean) | 3 | Second-order necessary conditions, p. 958 |
 | [HardEnvelope](MWGClassicalDemand/HardEnvelope.lean) | 3 | Theorem M.L.1 with only v differentiable; the constraint qualification is needed |
 | [HardSard](MWGClassicalDemand/HardSard.lean) | 6 | Theorem M.E.2, the transversality theorem |
+| [ODEParameter](MWGClassicalDemand/ODEParameter.lean) | 2 | Uniform Taylor remainder on compact convex sets in normed spaces; differentiable ODE endpoint dependence on parameters over arbitrary closed intervals and proper normed state spaces |
 | [FrobeniusDependence](MWGClassicalDemand/FrobeniusDependence.lean) | 2 | Uniform first-order Taylor remainder on compact convex sets; differentiable dependence of an ODE solution on a parameter, given a solution of the variational equation (two Gronwall estimates) |
 | [FrobeniusTheorem](MWGClassicalDemand/FrobeniusTheorem.lean) | 8 | Frobenius' theorem (sufficiency) for `∂Z/∂q = f(q, Z)` on `ℝ^L × ℝ` by integration along rays: global existence, uniqueness, differentiability via the variational equation and the integrability condition; family strictly increasing, onto and continuous in the initial value |
 | [FrobeniusIntegrability](MWGClassicalDemand/FrobeniusIntegrability.lean) | 12 | (3.H.2) in logarithmic coordinates; symmetry of `S` as the integrability condition; existence of solutions of (3.H.2) for any `L` (`frob_3_H_2_exists`, `frob_expenditure_family`); the integrability theorem from primitive hypotheses (`integrability_general`) |
@@ -106,7 +107,7 @@ Walrasian demand correspondence `walrasianDemand` and the indirect utility `indi
 | [EconIntegrability](MWGClassicalDemand/EconIntegrability.lean) | 7 | Exercise 3.H.2 and p. 78: differentiable `e` ⇒ `K = V_ū` convex, generating preferences convex |
 | [EconGivenExpenditure](MWGClassicalDemand/EconGivenExpenditure.lean) | 5 | Exercise 3.G.16(c): Hicksian and Walrasian demands, Slutsky equation |
 | [EconBoundary](MWGClassicalDemand/EconBoundary.lean) | 4 | Exercise 3.AA.2: `e` not jointly continuous at boundary prices (counterexample) |
-| [EconWelfare](MWGClassicalDemand/EconWelfare.lean) | 7 | Footnote 28 (CV); relative errors of AV and EV (p. 89); (3.I.9) second-order accuracy; Peano second-order Taylor lemma |
+| [EconWelfare](MWGClassicalDemand/EconWelfare.lean) | 10 | Footnote 28 (CV); relative errors of AV and EV (p. 89); (3.I.9) second-order accuracy and deadweight-loss relative error; Peano Taylor and quadratic ratio lemmas |
 | [EconRevealed](MWGClassicalDemand/EconRevealed.lean) | 10 | Exercise 3.D.7(a)-(e): regions of permissible choices and rationalizing utilities |
 | [LastRevealed](MWGClassicalDemand/LastRevealed.lean) | 12 | Exercise 3.D.7(d): iff `t ≤ 11/2`; normal demand function for `x₂ + min(x₁, 3 + x₁/4, 3 + x¹₁/4)` on `ℝ²_+`; the earlier hypothesis is unsatisfiable |
 | [LastWelfare](MWGClassicalDemand/LastWelfare.lean) | 23 | Figure 3.I.8: Cobb-Douglas closed forms of (3.I.5), (3.I.6) and the AV deadweight loss, second-order expansions, relative error `→ α/(1-α)`; footnote 29 computation (`-α/(α+1)`, mixed measure) |

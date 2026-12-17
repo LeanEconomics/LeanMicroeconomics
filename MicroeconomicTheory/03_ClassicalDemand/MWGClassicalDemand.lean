@@ -66,6 +66,7 @@ import MWGClassicalDemand.HardHalkin
 import MWGClassicalDemand.HardSecondOrder
 import MWGClassicalDemand.HardEnvelope
 import MWGClassicalDemand.HardSard
+import MWGClassicalDemand.ODEParameter
 import MWGClassicalDemand.FrobeniusDependence
 import MWGClassicalDemand.FrobeniusTheorem
 import MWGClassicalDemand.FrobeniusIntegrability

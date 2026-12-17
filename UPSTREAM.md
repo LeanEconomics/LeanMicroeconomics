@@ -116,6 +116,22 @@ including boundary points. Existing `Analysis/Convex/Deriv.lean` slope results a
 analysis. Any upstream proposal should first check duplication and harmonize the
 interface with existing convex analysis. No upstream submission has been made.
 
+### ODE parameter differentiability and uniform Taylor remainders
+
+On 17 December 2026 we searched the pinned Mathlib `5ed2965256430c3649e86755f9576b54eca72435`
+and the then-current Mathlib master, including `Analysis/ODE`, calculus Taylor and mean-value
+results, and open pull requests. The local
+[ODEParameter](MicroeconomicTheory/03_ClassicalDemand/MWGClassicalDemand/ODEParameter.lean)
+module generalizes the Frobenius argument to arbitrary proper normed state spaces and closed
+intervals, while retaining a caller-supplied solution of the variational equation. No directly
+applicable parameter-differentiability theorem or compact-convex uniform first-order Taylor
+remainder was found. Open PRs #34288 (autonomous local smooth flow) and #44681 (linearization at
+a fixed point of an autonomous flow) have different hypotheses and conclusions and are unmerged.
+These are candidates for API review, not novelty or acceptance claims. Before an upstream
+proposal, recheck the PRs and current library, review whether `ProperSpace` can be weakened,
+compare the endpoint formulation with `IsIntegralCurveOn`, and build a standalone module with
+Mathlib-style names. No upstream submission has been made.
+
 ## Candidates from Chapters 5–6
 
 The mixture-space theorem and its economic preference axioms belong to this project.
