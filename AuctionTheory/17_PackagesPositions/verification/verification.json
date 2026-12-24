@@ -1,0 +1,2750 @@
+{
+  "checked_at_utc": "2026-12-24T11:38:38.588232+00:00",
+  "theorems": 192,
+  "module_theorems": {
+    "KrishnaPackagesPositions/GrossSubstitutes.lean": 19,
+    "KrishnaPackagesPositions/IndirectUtility.lean": 10,
+    "KrishnaPackagesPositions/PriceProcess.lean": 3,
+    "KrishnaPackagesPositions/CoalitionSurplus.lean": 21,
+    "KrishnaPackagesPositions/ProxyAuction.lean": 19,
+    "KrishnaPackagesPositions/ProxyEquilibrium.lean": 11,
+    "KrishnaPackagesPositions/ProxyExamples.lean": 11,
+    "KrishnaPackagesPositions/ComplementsExample.lean": 17,
+    "KrishnaPackagesPositions/CoreOfAuction.lean": 8,
+    "KrishnaPackagesPositions/Positions.lean": 20,
+    "KrishnaPackagesPositions/PositionsVCG.lean": 13,
+    "KrishnaPackagesPositions/PositionClock.lean": 17,
+    "KrishnaPackagesPositions/PositionEquilibrium.lean": 8,
+    "KrishnaPackagesPositions/GeneralizedSecondPrice.lean": 10,
+    "KrishnaPackagesPositions/GSPEquilibria.lean": 5
+  },
+  "audited_declarations": 269,
+  "declarations": [
+    {
+      "name": "Krishna.PackagesPositions.netProfit",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsDemand",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.GrossSubstitutes",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.GrossSubstitutesAll",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.GrossSubstitutesAll.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_isDemand",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_insert",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_erase",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsDemand.mem_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsDemand.notMem_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsDemand.max_zero",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isDemand_of_max_zero",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.grossSubstitutes_iff_all",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.HasExchange",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.grossSubstitutes_of_exchange",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.marginal_antitone",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.hasExchange_identical",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.grossSubstitutes_zero",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.grossSubstitutes_additive",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_bound",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_2_all",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_2",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_identical",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.threeGoods",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_stronger",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GrossSubstitutes.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsDemand.eq_indirect",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_anti",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_update_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_update_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_update_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_drop",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_submodular",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/IndirectUtility.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.facedPrice",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProcessState",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProcessState.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProcessState.nonneg",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProcessState.keep",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.processState_start",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.processState_step",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_near_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PriceProcess.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.le_surplus",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_surplus",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_empty",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_univ",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_erase",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_mono",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_singleton",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgPayoff",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.equation_17_1",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgPayoff_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.sum_alloc",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_le_dual",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_dual_price",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isSubstitutes_of_pairs",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.lemma_17_1",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.lemma_17_1_lattice",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgPayoff_le_marginal",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.identicalSurplus",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_counts",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.identicalSurplus_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_swap",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_4",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoalitionSurplus.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsSellerRule",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_sellerRule",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.minBid",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.start",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.step",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsFinalRound",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyPayoff",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyBids",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyBids_isRun",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.minBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.le_succ",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.le_value",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.empty",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.sum_succ",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.exists_finalRound",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.profitLevel",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.bid_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_profitLevel",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.best_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.level_succ",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.bid_gap",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_proxy_bids",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.final_profit",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.revenue_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.equation_17_3",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsProxyRun.revenue_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.sum_erase_const",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.level_ge_of_loser",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_provisional_winner",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.bid_profit_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyPayoff_ge",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxy_efficient",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_1",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_welfare_gap",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_1_limit",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_1_unique",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.grossSubstitutes_twoGoods",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_priorityRule",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IntegerRound",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isProxyRun_of_integer",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.smallValues",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.smallReport",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.smallValues_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.smallValues_vcg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.smallValues_ok",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_provisional_winner_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsItemOutcome",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exposureValues",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_1",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_1_packages",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_1_endpoint",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ProxyExamples.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.not_grossSubstitutes_used",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.usedValue_pos",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.usedValuesLiteral_mem",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_3_a",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.start",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.mono",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.le_add",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.rise",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.conflict",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.revenue",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.invariant",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRace.final_bid",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.used_conflict",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.used_revenue",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.lowReport",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.lowReport_wins",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isRace_literal",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.truthful_payoff_literal",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_3_b",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyBids_useless",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyBids_round",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxyBids_equal",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isRace_monotone",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_3_b_monotone",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/ComplementsExample.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsCore",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsCore.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsCore.total",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsCore.bidders",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsCore.coalition",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isCore_seller",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_core_largest",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgRevenue_eq_surplus",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_core_seller",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_core_seller_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.sum_vcgPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_core_vcg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proxy_near_core",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/CoreOfAuction.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.pos",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.anti",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.zero",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isPositions_example",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.lt_succ",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsPositions.le_of_le",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menuPrice",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menuPrice_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menuPrice_step",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menuPrice_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menu_diff",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menu_optimal",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.menu_strict",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionPay",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionPay_eq_menu",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posValue",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posValue_singleton",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posValue_empty",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isPackageValue_pos",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking",
+      "kind": "structure",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.mk",
+      "kind": "constructor",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.inj",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.anti",
+      "kind": "projection",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.image",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.exists_rank",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.sum_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_ranking",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posAlloc",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.posAlloc_apply",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/Positions.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionPrices",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_position",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionPay_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.netProfit_le_rank",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.indirectUtility_rank",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_eq_of_support",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positions_support",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positions_efficient",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.surplus_without_rank",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgPayoff_positions",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgPay_positions",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positions_unique",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.equation_17_4",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_vcg_dominant",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionsVCG.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.firstLeavers",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsTieRule",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_tieRule",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.leaver",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionStep",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionStage",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionWinner",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.unitPrice",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.clockPayoff",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.clockPayment",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.leaver_spec",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.active_step",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.card_active",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionWinner_active",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.stage_pred",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.active_pred",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.unitPrice_pred",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.active_mono",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionWinner_inj",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_position",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.clockPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionBid",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionStrategy",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.equation_17_6_indifferent",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionBid_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionBid_total",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionClock.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.followers_state",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.lowest",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.rival_rank",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.deviation_payoff",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_2_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.clockAlloc",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_2_outcome",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_2",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.positionGame",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.proposition_17_2_noRegret",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/PositionEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.le_other",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.next_bid",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.unique",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRanking.exists_bids",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isRanking_of_strict",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsRankingRule",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.exists_rankingRule",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.gspPayoff",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.gspPayment",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.gspPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.IsGSPEquilibrium",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.gspGame",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.isGSPEquilibrium_iff_isNash",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_gsp_nash_iff",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.vcgBid",
+      "kind": "def",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.claim_17_gsp_vcg",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GeneralizedSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_5_b_top",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GSPEquilibria.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_5_a",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GSPEquilibria.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_5_b_iff",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GSPEquilibria.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_5_b_inefficient",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GSPEquilibria.lean"
+    },
+    {
+      "name": "Krishna.PackagesPositions.problem_17_5_b_not_unique",
+      "kind": "theorem",
+      "module": "KrishnaPackagesPositions/GSPEquilibria.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.PackagesPositions.netProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.GrossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.GrossSubstitutesAll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.GrossSubstitutesAll.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_isDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsDemand.mem_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsDemand.notMem_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsDemand.max_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isDemand_of_max_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.grossSubstitutes_iff_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.HasExchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.grossSubstitutes_of_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.marginal_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.hasExchange_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.grossSubstitutes_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.grossSubstitutes_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_2_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.threeGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_stronger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsDemand.eq_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_update_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_update_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_update_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.facedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProcessState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProcessState.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProcessState.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProcessState.keep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.processState_start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.processState_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_near_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.le_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.equation_17_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgPayoff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.sum_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_le_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_dual_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isSubstitutes_of_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.lemma_17_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.lemma_17_1_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgPayoff_le_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.identicalSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.identicalSurplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsSellerRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_sellerRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.minBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsFinalRound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyBids_isRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.minBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.le_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.sum_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.exists_finalRound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.profitLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.bid_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_profitLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.best_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.level_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.bid_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_proxy_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.final_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.revenue_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.equation_17_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsProxyRun.revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.sum_erase_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.level_ge_of_loser": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_provisional_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.bid_profit_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyPayoff_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxy_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_welfare_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_1_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.grossSubstitutes_twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_priorityRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IntegerRound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isProxyRun_of_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.smallValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.smallReport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.smallValues_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.smallValues_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.smallValues_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_provisional_winner_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsItemOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exposureValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_1_packages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_1_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.not_grossSubstitutes_used": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.usedValue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.usedValuesLiteral_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.le_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.rise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRace.final_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.used_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.used_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.lowReport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.lowReport_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isRace_literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.truthful_payoff_literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyBids_useless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyBids_round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxyBids_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isRace_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_3_b_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsCore.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsCore.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsCore.bidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsCore.coalition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isCore_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_core_largest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgRevenue_eq_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_core_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_core_seller_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.sum_vcgPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_core_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proxy_near_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isPositions_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.lt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsPositions.le_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menuPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menuPrice_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menuPrice_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menuPrice_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menu_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menu_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.menu_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionPay_eq_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posValue_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posValue_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isPackageValue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.exists_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.sum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.posAlloc_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionPay_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.netProfit_le_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.indirectUtility_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_eq_of_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positions_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positions_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.surplus_without_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgPayoff_positions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgPay_positions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positions_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.equation_17_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_vcg_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.firstLeavers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsTieRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_tieRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.leaver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionStage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionWinner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.unitPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.clockPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.clockPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.leaver_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.active_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.card_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionWinner_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.stage_pred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.active_pred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.unitPrice_pred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.active_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionWinner_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.clockPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.equation_17_6_indifferent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionBid_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionBid_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.followers_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.rival_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.deviation_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_2_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.clockAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_2_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.positionGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.proposition_17_2_noRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.le_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.next_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRanking.exists_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isRanking_of_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsRankingRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.exists_rankingRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.gspPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.gspPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.gspPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.IsGSPEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.gspGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.isGSPEquilibrium_iff_isNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_gsp_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.vcgBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.claim_17_gsp_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_5_b_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_5_b_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_5_b_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PackagesPositions.problem_17_5_b_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaPackagesPositions/GrossSubstitutes.lean": "2f36a1e2cd9680109541536088ba07c6b790ac96b7d4c7367af351a65900634b",
+    "KrishnaPackagesPositions/IndirectUtility.lean": "de2f3fc5f7eaceb227ae0f4ebc80981ccc8657a759e919c7e1eae503e30d3dd3",
+    "KrishnaPackagesPositions/PriceProcess.lean": "e6a88fac57fbe201528b8a521d6f39b7de59c0254ccade0ac9161a8a34065d03",
+    "KrishnaPackagesPositions/CoalitionSurplus.lean": "303f54a6f37c9c1a66f06d72806838baa4a6bc23f5c10357ec7824d6a3455604",
+    "KrishnaPackagesPositions/ProxyAuction.lean": "1d21b3d68d239c2a95908f16f005696c5327c0f758324dc1d907893782525ee5",
+    "KrishnaPackagesPositions/ProxyEquilibrium.lean": "f8d22f78485c57bf8d507b15a28df3100c0bbe84e611b34c10220ba1c5c4c1d4",
+    "KrishnaPackagesPositions/ProxyExamples.lean": "5c11e0759cb6bbb2accee3f2afec9ab93e0daae73151b223cce1e7e77f3171ee",
+    "KrishnaPackagesPositions/ComplementsExample.lean": "f0c985e867830a286a05d923f1c86355943c48d96926984050c7cb59d324f2e4",
+    "KrishnaPackagesPositions/CoreOfAuction.lean": "6a91792a5e4c1727d7b432051ac6090ac44bdcce7a60f4f8c3ac7aab5a4b5c02",
+    "KrishnaPackagesPositions/Positions.lean": "5f7ab7e33e097b04d14850e042c63387f03bad0cbadc7b6ea7dbed991bf5583b",
+    "KrishnaPackagesPositions/PositionsVCG.lean": "7864422a6b978257ce10a1b5f72d34659e435cf7da0ae52eec9d11a4d5dc2ac9",
+    "KrishnaPackagesPositions/PositionClock.lean": "fb8e9bce65135e94d86901af86375fcce2950bf3c4b0f57d98f81af3d49b742e",
+    "KrishnaPackagesPositions/PositionEquilibrium.lean": "902a33f443bef7eca6fb3d4d04b9c801f07625c55fa6ce37c52e15431e44cd8b",
+    "KrishnaPackagesPositions/GeneralizedSecondPrice.lean": "9964fc03e0c69ea7e6f6e212122da12f1393a7f8ba30343d5fa12d3fb408533a",
+    "KrishnaPackagesPositions/GSPEquilibria.lean": "89a2ee253a5033ed631f25050763a2feeba6eec78aecde3efdacb603a057248b",
+    "KrishnaPackagesPositions.lean": "4bec8155ed69e0bf40bf2be1157f6f20d34c8bdb98dbd7551beba7ef345771dd",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "6d731aff4d28349682860ce84b189e6b5dc5a67632bfea65cec8fc1d6c693f2d",
+    "lake-manifest.json": "05738684ba208f0b21fe26974ffe07e0600b44361d2b1f07fae71a21bebeea7b",
+    "proof-manifest.json": "bd913c124eeee8ce1a38f2d31032c6e159787d045c61eea80412854c961fa45d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "9f98b30d216b0e30310b47c8cdfc0d9669cbfdb1c617fe807621d1d1a9167b70",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 17: gross substitutes, the ascending proxy auction, and auctions of positions.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 17, pp. 239-249. Exact scope: docs/source-map.md."
+}
