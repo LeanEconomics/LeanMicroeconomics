@@ -1,0 +1,4348 @@
+{
+  "checked_at_utc": "2026-12-24T11:02:36.075780+00:00",
+  "theorems": 319,
+  "module_theorems": {
+    "KrishnaAsymmetries/UniformSignals.lean": 24,
+    "KrishnaAsymmetries/TwoBidderSecondPrice.lean": 22,
+    "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean": 15,
+    "KrishnaAsymmetries/ThreeBiddersEnglish.lean": 22,
+    "KrishnaAsymmetries/PublicInformation.lean": 14,
+    "KrishnaAsymmetries/CommonValueEquilibria.lean": 11,
+    "KrishnaAsymmetries/DiscontinuousEquilibria.lean": 20,
+    "KrishnaAsymmetries/InformedBidder.lean": 22,
+    "KrishnaAsymmetries/ExclusionPrinciple.lean": 29,
+    "KrishnaAsymmetries/ReserveBenefits.lean": 17,
+    "KrishnaAsymmetries/EntryFeeEquilibria.lean": 22,
+    "KrishnaAsymmetries/EntryFeeExclusion.lean": 11,
+    "KrishnaAsymmetries/ReservePriceBids.lean": 16,
+    "KrishnaAsymmetries/MixtureValues.lean": 12,
+    "KrishnaAsymmetries/BidderNumberModel.lean": 21,
+    "KrishnaAsymmetries/BidderNumberBids.lean": 17,
+    "KrishnaAsymmetries/NoMonotoneEquilibrium.lean": 24
+  },
+  "audited_declarations": 429,
+  "declarations": [
+    {
+      "name": "Krishna.Asymmetries.unitLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_unitLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.unitSignals",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.cubeLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.unitSignals_prior",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_cubeLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_unitLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_cubeLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_unitLaw_mem",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_unitLaw_ne",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_cubeLaw_mem",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_cubeLaw_ne",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.cubeLaw_eq_restrict",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.cubeLaw_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_cubeLaw_linear",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integrable_cubeLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_cubeLaw_succ",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_cubeLaw_one",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_square",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_cube",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_of_cdf",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_deviation",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_cut",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_quartic",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_eq_quartic",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_two_quartics",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_max",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.Sig",
+      "kind": "abbrev",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sigLow",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sigTop",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sigLow_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.le_sigTop",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.secondPrice_two_payoff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_neg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_win",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_lose",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_tie",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_value",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_payoff_one",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_payoff_two",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_noRegret",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_interimIntegrable",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_cap",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_floor",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duelProfit_between",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_undominated_iff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.duel_undominated_iff_two",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_2_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_2_never_drops",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_2_dominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_2_never_drops_dominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/TwoBidderSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.linearBids",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_linearBids",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_threeValue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_dominant",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeProfit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_threeProfit",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.secondPrice_three_payoff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeAuction_interim_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threePi",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeAuction_interim",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_payoff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeAuction_interim_neg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_best_reply",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threePrice",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_threePrice",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threePrice_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.priceCdf",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_price_law",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_revenue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.partner",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeValuations",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.tablePlan",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_table",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_1_break_even",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.partner_cases",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.threeValue_partner",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pathExit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.tablePlan_regular_common",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.tablePlan_regular_private",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.tablePlan_regular",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.english_outcome_common",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.english_outcome_private",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_english_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_english_noRegret",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.englishPayment",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sum_englishPayment",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_english_outcome",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_max'",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_payment_common",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_payment",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.abs_ite_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_square_congr",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_english_payments",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1_english_integrals",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_1",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ThreeBiddersEnglish.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.publicValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.openAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hiddenAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.cappedBids",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hiddenAuction_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_cappedBids",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_publicValue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lt_cappedBid_iff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_open",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_hidden",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_2_two_thirds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_regret_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.secondPrice_two_revenue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_price",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_min_line",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_conditional",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2_conditional_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hiddenRevenue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.openRevenue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_2",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/PublicInformation.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue",
+      "kind": "structure",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.mk",
+      "kind": "constructor",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.nonneg",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.left",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.right",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.meas",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.CommonValue.mono",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.commonValue_average",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.commonBids",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.commonBids_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.commonBids_symm",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ontoIso",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.commonBids_noRegret",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_3_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_3_bounds_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_3",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_3_asymmetric",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.powerIso",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.powerIso_apply",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_3_continuum",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/CommonValueEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues",
+      "kind": "structure",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.mk",
+      "kind": "constructor",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.nonneg",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.own",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.other",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.cont",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.crossing",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.figureValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.figureValue_symmetricValues",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_one_in",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_one_out",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_two_in",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_two_out",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.SymmetricValues.mono",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.not_mem_gap",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_inside",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_test",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sig_neBot_left",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sig_neBot_right",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_discontinuous",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_inefficient",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.gapBids_undominated_iff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_undominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sigQuarter",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sigThreeQuarters",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_dominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_bounds_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_4_continuum",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/DiscontinuousEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.firstPrice_two_payoff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedProfit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.uninformedProfit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsInformedEq",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedProfit_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.uninformedProfit_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedBid",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.uninformedLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedBid_measurable",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_uninformedLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.equation_8_2",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedProfit_eq_interim",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_informed_profit",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.equation_8_3",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.informedBid_of_ge",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.uninformedProfit_informedBid",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.uninformedLaw_support",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_zero_profit",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.proposition_8_1",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_high_bids",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_winning",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_pos_of_ae_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_same_as_private",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_signal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_no_pure",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_3_pure_loss",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/InformedBidder.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_inv_quartic",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_ite_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.halfOpenSquare",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionDens",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_density",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionDens_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.one_le_inv_cube",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionDens_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_exclusionDens",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lowFactor",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_exclusion_slice",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionDens_low",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionDens_high",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.intervalIntegrable_exclusion",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integrable_exclusion_slice",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_marginal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusion_marginal_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integrable_exclusionDens",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionPair",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_truthful",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.secondPrice_two_payment",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_exclusion_payment",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_condCdf",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_payment",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_payment_split",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionPayment",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integrable_payment_dens",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionPayment_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_exAnte",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_derivative",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5_derivative_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_5",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ExclusionPrinciple.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.singleAbove",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.aboveSide",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurableSet_aboveSide",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measureReal_singleAbove",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.independentLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_marginal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.independentLaw_box",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.affiliated_box_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_4_rarer",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.allHigh",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurableSet_allHigh",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterDens",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterDens_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterDens_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_clusterDens",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterLaw_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterLaw_real",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.unitLaw_half",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.cubeLaw_box",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_clusterLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.clusterLaw_marginal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_4_rarer_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReserveBenefits.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitSquare",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitDens",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurableSet_splitSquare",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_6_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitTypes",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitLow",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitLow_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitDens_slice",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_split_slice",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.split_marginal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitPair",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_6_conditional",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.grossProfit",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitAuction_interim",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitAuction_out",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_6_truthful",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.grossProfit_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_grossProfit",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.abs_grossProfit_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.intervalIntegrable_grossProfit",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_step",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_6_payoffs",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMonotonic",
+      "kind": "structure",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMonotonic.mk",
+      "kind": "constructor",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMonotonic.enter",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMonotonic.out",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMonotonic.mono",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_6",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.upperEntry",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.upperEntry_spec",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.splitBid",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_splitBid",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_6_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.example_8_6_monotonic",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeEquilibria.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_diagonal",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sameValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sameValueAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sameValueAuction_interim",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.withEntryFee_payoff",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sameValue_revenue_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ae_sameValue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_4_entry_fee",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.loneEntry",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_4_entry_fee_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusionFeeAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.small_fee_entry",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exclusion_low_probability",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.secondPrice_revenue_pair",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.claim_8_4_small_fee",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/EntryFeeExclusion.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessValue_of_ge",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessValue_of_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessValue_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessValue_mono",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.measurable_excessValue",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessModel",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessModel_reduced",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessModel_regular",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessBid",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.reserveStrategy",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.reserveStrategy_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.reserveStrategy_of_ge",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.equation_8_4",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessBid_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessBid_monotone",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.excessBid_strict",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.reserveStrategy_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.deviation_le_mimic",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_1",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/ReservePriceBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.affiliated_mixture",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixtureDens",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture",
+      "kind": "structure",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.mk",
+      "kind": "constructor",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.same",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.bounded",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.aff",
+      "kind": "projection",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.left",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.IsMixture.right",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integrable_prod_density",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixtureModel",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_private",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_marg",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_pairMass",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_finiteAt",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_types",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_highestCdf",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_hazard",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mixture_cdf_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/MixtureValues.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hasDerivAt_expCdf",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.tendsto_expCdf_zero",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mem_unit_openSupport",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.expDist",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.expDist_f",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.expDist_f_out",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.expDist_F",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lowDist",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.highDist",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.likelihood",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.highDist_f",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_2_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberMixture",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sumExp",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.sumExp_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hasDerivAt_sumExp",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.continuousAt_lossWeight",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel_hazard",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.continuousAt_hazard",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel_types",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel_hazard_int",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel_regular",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberModel_lossCdf",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberBid",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_2_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.numberBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberModel.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exists_lower_bid",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.continuousOn_lossWeight",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_drop",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.hasDerivAt_log_lossWeight",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exists_drop",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exp_nineteen_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.exists_drop_two_three",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.mul_exp_neg_le",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.log_twenty_bounds",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.logWeight",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_gain",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.weighted_average_pos",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_monotone",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.average_bound_low",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.average_bound_high",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.lossWeight_average",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_2",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/BidderNumberBids.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedProfile",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.signalLevel",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.signalLevel_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedMass",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3_affiliated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.coinLaw",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.ofReal_add_compl",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.isProbabilityMeasure_coinLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.integral_coinLaw",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedPrior",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedPosterior",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedPrior_singleton",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedSignals",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedValue",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.signalLevel_zero",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedAuction",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.bidPayoff",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.bidPayoff_win",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.bidPayoff_lose",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.bidPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.highestRival_zero",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.highestRival_const",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3_undominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.undominated_value",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.undominated_bidder_one",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedAuction_interim",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.competing_bids",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3_bids",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedBids",
+      "kind": "def",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedBids_isBNE",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.pairedBids_undominated",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.Asymmetries.problem_8_3_sharp",
+      "kind": "theorem",
+      "module": "KrishnaAsymmetries/NoMonotoneEquilibrium.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.Asymmetries.unitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_unitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.unitSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.cubeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.unitSignals_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_cubeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_unitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_cubeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_unitLaw_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_unitLaw_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_cubeLaw_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_cubeLaw_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.cubeLaw_eq_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.cubeLaw_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_cubeLaw_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integrable_cubeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_cubeLaw_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_cubeLaw_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_quartic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_eq_quartic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_two_quartics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.Sig": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sigLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sigTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sigLow_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.le_sigTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.secondPrice_two_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_payoff_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_payoff_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_noRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_interimIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duelProfit_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_undominated_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.duel_undominated_iff_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_2_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_2_never_drops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_2_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_2_never_drops_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.linearBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_linearBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_threeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_threeProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.secondPrice_three_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeAuction_interim_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threePi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeAuction_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeAuction_interim_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_best_reply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_threePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threePrice_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.priceCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_price_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.partner": [
+      "propext"
+    ],
+    "Krishna.Asymmetries.threeValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.threeValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.tablePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_1_break_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.partner_cases": [
+      "propext"
+    ],
+    "Krishna.Asymmetries.threeValue_partner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pathExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.tablePlan_regular_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.tablePlan_regular_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.tablePlan_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.english_outcome_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.english_outcome_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_english_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_english_noRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.englishPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sum_englishPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_english_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_max'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_payment_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.abs_ite_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_square_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_english_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1_english_integrals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.publicValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.openAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hiddenAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.cappedBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hiddenAuction_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_cappedBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_publicValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lt_cappedBid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_hidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_2_two_thirds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_regret_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.secondPrice_two_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_min_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2_conditional_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hiddenRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.openRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.CommonValue.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.commonValue_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.commonBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.commonBids_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.commonBids_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ontoIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.commonBids_noRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_3_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_3_bounds_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_3_asymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.powerIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.powerIso_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_3_continuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.own": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.figureValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.figureValue_symmetricValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_one_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_one_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_two_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_two_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.SymmetricValues.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.not_mem_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sig_neBot_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sig_neBot_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_discontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.gapBids_undominated_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sigQuarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sigThreeQuarters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_bounds_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_4_continuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.firstPrice_two_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.uninformedProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsInformedEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.uninformedProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.uninformedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedBid_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_uninformedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.equation_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedProfit_eq_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_informed_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.equation_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.informedBid_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.uninformedProfit_informedBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.uninformedLaw_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_zero_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.proposition_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_high_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_winning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_pos_of_ae_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_same_as_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_signal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_no_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_3_pure_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_inv_quartic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_ite_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.halfOpenSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionDens_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.one_le_inv_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionDens_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_exclusionDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lowFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_exclusion_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionDens_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionDens_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.intervalIntegrable_exclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integrable_exclusion_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusion_marginal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integrable_exclusionDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.secondPrice_two_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_exclusion_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_condCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_payment_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integrable_payment_dens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionPayment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_exAnte": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5_derivative_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.singleAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.aboveSide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurableSet_aboveSide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measureReal_singleAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.independentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.independentLaw_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.affiliated_box_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_4_rarer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.allHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurableSet_allHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterDens_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterDens_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_clusterDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterLaw_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterLaw_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.unitLaw_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.cubeLaw_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_clusterLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.clusterLaw_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_4_rarer_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurableSet_splitSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_6_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitLow_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitDens_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_split_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.split_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_6_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.grossProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitAuction_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitAuction_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_6_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.grossProfit_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_grossProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.abs_grossProfit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.intervalIntegrable_grossProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_6_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMonotonic.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMonotonic.enter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMonotonic.out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMonotonic.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.upperEntry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.upperEntry_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.splitBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_splitBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_6_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.example_8_6_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sameValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sameValueAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sameValueAuction_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.withEntryFee_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sameValue_revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ae_sameValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_4_entry_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.loneEntry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_4_entry_fee_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusionFeeAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.small_fee_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exclusion_low_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.secondPrice_revenue_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.claim_8_4_small_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessValue_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessValue_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessValue_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessValue_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.measurable_excessValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessModel_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessModel_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.reserveStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.reserveStrategy_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.reserveStrategy_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.equation_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessBid_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessBid_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.excessBid_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.reserveStrategy_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.deviation_le_mimic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.affiliated_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixtureDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.aff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.IsMixture.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integrable_prod_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixtureModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_pairMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_finiteAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_highestCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mixture_cdf_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hasDerivAt_expCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.tendsto_expCdf_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mem_unit_openSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.expDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.expDist_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.expDist_f_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.expDist_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lowDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.highDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.highDist_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_2_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sumExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.sumExp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hasDerivAt_sumExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.continuousAt_lossWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.continuousAt_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel_hazard_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberModel_lossCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_2_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.numberBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exists_lower_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.continuousOn_lossWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.hasDerivAt_log_lossWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exists_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exp_nineteen_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.exists_drop_two_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.mul_exp_neg_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.log_twenty_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.logWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.weighted_average_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.average_bound_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.average_bound_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.lossWeight_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedProfile": [
+      "propext"
+    ],
+    "Krishna.Asymmetries.signalLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.signalLevel_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3_affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.coinLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.ofReal_add_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.isProbabilityMeasure_coinLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.integral_coinLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedPrior_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.signalLevel_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.bidPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.bidPayoff_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.bidPayoff_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.bidPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.highestRival_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.highestRival_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.undominated_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.undominated_bidder_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedAuction_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.competing_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedBids_isBNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.pairedBids_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.Asymmetries.problem_8_3_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaAsymmetries/UniformSignals.lean": "4167a2c7a508be0c9b1a1e6dfb8fb247b767f31429c7516fd599c89427c60ff8",
+    "KrishnaAsymmetries/TwoBidderSecondPrice.lean": "a296256fddec06caf9eec29a9f8610f611446d6e4791ba512bdf7bdf3cc49c40",
+    "KrishnaAsymmetries/ThreeBiddersSecondPrice.lean": "8f3b83b5d8237e07f37f97aa0bcb485a56e46273ea324f62cba57dafda1a34a7",
+    "KrishnaAsymmetries/ThreeBiddersEnglish.lean": "b1fdcacaf5fc916428c3281de161c83c0a8c67d68028946ed6b2a4e9c7890369",
+    "KrishnaAsymmetries/PublicInformation.lean": "b7ffa765f5de88b1976fbf66681b9e6cdb25cb6ee54f510c30358529b3711eae",
+    "KrishnaAsymmetries/CommonValueEquilibria.lean": "9fc68f4e3197124e6ffd90ecb64faa85e2e382da333e83ee2e8eaded15e81153",
+    "KrishnaAsymmetries/DiscontinuousEquilibria.lean": "8a083c11044712efe0526f24db97a0f912905b5158bf4a1c8a3b1420a6b208f3",
+    "KrishnaAsymmetries/InformedBidder.lean": "e0c65ec0e88af1a4a90e8ecac1f4269ab55527c009496402a8765819a47f8cd8",
+    "KrishnaAsymmetries/ExclusionPrinciple.lean": "0d2dc4e3aa667f817c42c02f7a8e517d64576fa3804b477465f5776ebddcdd11",
+    "KrishnaAsymmetries/ReserveBenefits.lean": "eb9966d0795467adde4210d326ffe6bd9ede2def86373f76b4a395298b0f7ac2",
+    "KrishnaAsymmetries/EntryFeeEquilibria.lean": "c3a8fc0cfd172894ff04a90dbf70e46d9e9c0de375a04b61361e78ed8616b075",
+    "KrishnaAsymmetries/EntryFeeExclusion.lean": "de739d28cc211b4e4bad88e322a51c8a511a055062879623d656b57c1b3b3025",
+    "KrishnaAsymmetries/ReservePriceBids.lean": "42f75219d7f5f838f19c4502feeffdaf4b659463ce0b2851c872edfc67f0467e",
+    "KrishnaAsymmetries/MixtureValues.lean": "55348c5ffd935f6cfc0c496853001807c572e1131c5962fe1e71bcd08d8c1d51",
+    "KrishnaAsymmetries/BidderNumberModel.lean": "75bfcf559c040e6c0b874f57b24dbfb0d7ba483bc7940dc0d5dc54da1f9bc7e3",
+    "KrishnaAsymmetries/BidderNumberBids.lean": "8639b8ea91176e2d21b4f6b964862c49bbc85804eaf15ed4adb908b2a9ac00a2",
+    "KrishnaAsymmetries/NoMonotoneEquilibrium.lean": "7be68ee773b2ac87f800656094dc266743583ff9211db8894ab7a8c833cba52a",
+    "KrishnaAsymmetries.lean": "64ab99adef415dc8d3a46e4254601e8c5887960906336f958a214ab96b6bdff8",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "330a6b9169ce67cea1f71f68d8cf4a02f33f3bf90ce03cd02617f13ce7283cb3",
+    "lake-manifest.json": "8d3a01e7dd3467be270d26546f481b355c90bbf2ba66517e780660813aa20890",
+    "proof-manifest.json": "b5b8e189482193c9240c667c4d4c5f3a404594fd3bd27fd756a1e096364ede80",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "4d6ed5f567880edaee87eca2b781134af8609a87512deb9b5bbe5371a68bab07",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 8: asymmetric bidders, asymmetric equilibria, informed bidders, reserve prices and entry fees.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 8, pp. 113-127. Exact scope: docs/source-map.md."
+}
