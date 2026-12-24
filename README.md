@@ -190,8 +190,9 @@ through Lake requirements rather than duplicating them.
 | [AuctionTheory/07_LinkagePrinciple](AuctionTheory/07_LinkagePrinciple/README.md) | Chapter 7 | 269 theorems / 355 declarations; fresh audit passed | [Project overview](AuctionTheory/07_LinkagePrinciple/README.md) |
 | [AuctionTheory/08_Asymmetries](AuctionTheory/08_Asymmetries/README.md) | Chapter 8 | 319 theorems / 429 declarations; fresh audit passed | [Project overview](AuctionTheory/08_Asymmetries/README.md) |
 | [AuctionTheory/09_EnglishEfficiency](AuctionTheory/09_EnglishEfficiency/README.md) | Chapter 9, Appendix E | 218 theorems / 314 declarations; fresh audit passed | [Project overview](AuctionTheory/09_EnglishEfficiency/README.md) |
+| [AuctionTheory/10_InterdependentMechanisms](AuctionTheory/10_InterdependentMechanisms/README.md) | Chapter 10 | 173 theorems / 262 declarations; fresh audit passed | [Project overview](AuctionTheory/10_InterdependentMechanisms/README.md) |
 
-Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09.
+Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10.
 
 ## Build and verify
 
