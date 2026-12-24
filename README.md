@@ -219,8 +219,9 @@ economic thought, has no project; its models return in the later chapters.
 | [IncentiveTheory/04_MoralHazard](IncentiveTheory/04_MoralHazard/README.md) | Chapter 4 | 286 theorems / 417 declarations; fresh audit passed | [Project overview](IncentiveTheory/04_MoralHazard/README.md) |
 | [IncentiveTheory/05_MoralHazardConstraints](IncentiveTheory/05_MoralHazardConstraints/README.md) | Chapter 5 | 318 theorems / 548 declarations; fresh audit passed | [Project overview](IncentiveTheory/05_MoralHazardConstraints/README.md) |
 | [IncentiveTheory/06_NonVerifiability](IncentiveTheory/06_NonVerifiability/README.md) | Chapter 6 | 142 theorems / 244 declarations; fresh audit passed | [Project overview](IncentiveTheory/06_NonVerifiability/README.md) |
+| [IncentiveTheory/07_MixedModels](IncentiveTheory/07_MixedModels/README.md) | Chapter 7 | 296 theorems / 603 declarations; fresh audit passed | [Project overview](IncentiveTheory/07_MixedModels/README.md) |
 
-Implemented Laffont-Martimort projects: 02, 03, 04, 05, 06.
+Implemented Laffont-Martimort projects: 02, 03, 04, 05, 06, 07.
 
 ## Build and verify
 

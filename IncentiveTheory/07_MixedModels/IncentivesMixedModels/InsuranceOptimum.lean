@@ -1,0 +1,763 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import IncentivesMixedModels.Insurance
+
+/-!
+# Insurance with adverse selection and moral hazard: the optimum (Section 7.2.3)
+
+Laffont and Martimort, pp. 268-274. The marginal cost of utility is `dh`, the derivative of the
+inverse utility `h`.
+
+* the first-order condition (7.44) and the exact conditions under which the constraint (7.43) and
+  the high-risk agent's participation constraint are slack: `equation_7_44`,
+  `equation_7_43_slack_iff`, `participation_slack_iff`; (7.45) is sufficient: `equation_7_45`;
+* the pure moral hazard contracts and (7.38);
+* pure adverse selection (effort verifiable) solved among all its feasible menus, (7.47);
+* the comparison of the risk borne by the low-risk agent: `claim_7_more_risk`.
+
+Corrections. The counterexamples are in `InsuranceExamples`.
+* `Δu^SB > Δu^AS` needs `h'` strictly convex. With `u = √`, `h'` is affine and the two risks can be
+  equal (`claim_7_more_risk_printed_false`).
+* The high-risk agent's participation constraint can bind (`participation_slack_printed_false`).
+* Without `π(θ̄, 1) ≤ π(θ, 0)` the solution of the reduced problem can violate the omitted
+  constraint (7.31): the low-risk agent lies and shirks (`claim_7_joint_deviation`).
+-/
+
+namespace Incentives.MixedModels
+
+open Incentives.MoralHazard
+
+/-! ### Convex functions on an interval -/
+
+/-- A convex function lies above its tangent. -/
+theorem convex_tangent {s : Set ℝ} {f : ℝ → ℝ} (hf : ConvexOn ℝ s f) {x y f' : ℝ} (hx : x ∈ s)
+    (hy : y ∈ s) (hd : HasDerivAt f f' x) : f x + f' * (y - x) ≤ f y := by
+  rcases lt_trichotomy x y with h | rfl | h
+  · have := hf.le_slope_of_hasDerivAt hx hy h hd
+    rw [slope_def_field, le_div_iff₀ (sub_pos.2 h)] at this
+    linarith
+  · simp
+  · have := hf.slope_le_of_hasDerivAt hy hx h hd
+    rw [slope_def_field, div_le_iff₀ (sub_pos.2 h)] at this
+    linarith
+
+/-- The minimum of a convex differentiable function on an interval in terms of its slope. -/
+theorem minOn_iff_slope {f f' : ℝ → ℝ} {a b g : ℝ} (hf : ConvexOn ℝ (Set.Icc a b) f)
+    (hd : ∀ x ∈ Set.Icc a b, HasDerivAt f (f' x) x) (hg : g ∈ Set.Icc a b) :
+    MinOn f a b g ↔ (g < b → 0 ≤ f' g) ∧ (a < g → f' g ≤ 0) := by
+  constructor
+  · rintro ⟨-, hm⟩
+    constructor
+    · intro hlt
+      by_contra hneg
+      obtain ⟨y, hy, hyb⟩ : ∃ y, f y < f g ∧ y ∈ Set.Ioo g b := by
+        have h1 := (hasDerivAt_iff_tendsto_slope.1 (hd g hg)).eventually
+          (gt_mem_nhds (not_le.1 hneg))
+        have h2 : ∀ᶠ y in nhdsWithin g (Set.Ioi g), slope f g y < 0 :=
+          h1.filter_mono (nhdsWithin_mono _ fun y hy => (ne_of_gt hy : y ≠ g))
+        obtain ⟨y, h3, h4⟩ := (h2.and (Ioo_mem_nhdsGT hlt)).exists
+        rw [slope_def_field, div_neg_iff] at h3
+        rcases h3 with h3 | h3
+        · exact absurd h3.2 (by linarith [h4.1])
+        · exact ⟨y, by linarith [h3.1], h4⟩
+      exact absurd (hm y ⟨hg.1.trans hyb.1.le, hyb.2.le⟩) (not_le.2 hy)
+    · intro hlt
+      by_contra hpos
+      obtain ⟨y, hy, hyb⟩ : ∃ y, f y < f g ∧ y ∈ Set.Ioo a g := by
+        have h1 := (hasDerivAt_iff_tendsto_slope.1 (hd g hg)).eventually
+          (lt_mem_nhds (not_le.1 hpos))
+        have h2 : ∀ᶠ y in nhdsWithin g (Set.Iio g), 0 < slope f g y :=
+          h1.filter_mono (nhdsWithin_mono _ fun y hy => (ne_of_lt hy : y ≠ g))
+        obtain ⟨y, h3, h4⟩ := (h2.and (Ioo_mem_nhdsLT hlt)).exists
+        rw [slope_def_field, div_pos_iff] at h3
+        rcases h3 with h3 | h3
+        · exact absurd h3.2 (by linarith [h4.2])
+        · exact ⟨y, by linarith [h3.1], h4⟩
+      exact absurd (hm y ⟨hyb.1.le, hyb.2.le.trans hg.2⟩) (not_le.2 hy)
+  · rintro ⟨h1, h2⟩
+    refine ⟨hg, fun y hy => ?_⟩
+    have ht := convex_tangent hf hg hy (hd g hg)
+    rcases lt_trichotomy g y with h | rfl | h
+    · nlinarith [h1 (h.trans_le hy.2)]
+    · exact le_rfl
+    · nlinarith [h2 (hy.1.trans_lt h)]
+
+namespace InsuranceModel
+
+variable (M : InsuranceModel) {dh : ℝ → ℝ}
+
+/-- `dh` is the derivative of the inverse utility at interior levels, and the levels without
+insurance are interior. -/
+structure Smooth (M : InsuranceModel) (dh : ℝ → ℝ) : Prop where
+  deriv : ∀ v ∈ interior M.U.levels, HasDerivAt M.U.h (dh v) v
+  inner : M.autarky.InSet (interior M.U.levels)
+
+/-- With a differentiable utility of wealth, `dh = 1/u'(h)`. -/
+theorem smooth_of_marginal {du : ℝ → ℝ} (hdu : M.U.HasMarginal du)
+    (hi : M.autarky.InSet (interior M.U.levels)) : M.Smooth fun v => 1 / du (M.U.h v) :=
+  ⟨fun _ hv => M.U.hasDerivAt_h hdu hv, hi⟩
+
+variable {M}
+
+theorem Smooth.mem (hs : M.Smooth dh) {v : ℝ} (h1 : M.autarky.lo ≤ v) (h2 : v ≤ M.autarky.hi) :
+    v ∈ interior M.U.levels :=
+  (M.U.levels_convex.interior.ordConnected).out hs.inner.2 hs.inner.1 ⟨h1, h2⟩
+
+/-- `h' > 0`. -/
+theorem Smooth.pos (hs : M.Smooth dh) {v : ℝ} (hv : v ∈ interior M.U.levels) : 0 < dh v := by
+  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.1 isOpen_interior v hv
+  have hw : v - ε / 2 ∈ interior M.U.levels := hb (by
+    rw [Metric.mem_ball, Real.dist_eq, show v - ε / 2 - v = -(ε / 2) by ring, abs_neg,
+      abs_of_pos (half_pos hε)]
+    exact half_lt_self hε)
+  have h1 := convex_tangent M.U.h_convex (interior_subset hv) (interior_subset hw) (hs.deriv v hv)
+  have h2 := M.U.h_strictMono (interior_subset hw) (interior_subset hv) (by linarith)
+  nlinarith
+
+/-- `h'` is strictly increasing. -/
+theorem Smooth.lt (hs : M.Smooth dh) {v w : ℝ} (hv : v ∈ interior M.U.levels)
+    (hw : w ∈ interior M.U.levels) (h : v < w) : dh v < dh w :=
+  Utility.deriv_lt_of_strictConvex M.riskAverse (interior_subset hv) (interior_subset hw) h
+    (hs.deriv v hv) (hs.deriv w hw)
+
+variable (M)
+
+/-- The derivative of the expected wealth left to the agents with respect to the risk `g` of the
+low-risk agent. -/
+noncomputable def riskSlope (dh : ℝ → ℝ) (g : ℝ) : ℝ :=
+  (1 - M.ν) * (M.p1 * (1 - M.p1)) * (dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo) -
+    M.ν * (M.p1 - M.r1) * (M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo)
+
+variable {M}
+
+theorem Smooth.menuAt_mem (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc M.kLow M.stakeGap) :
+    (M.menuAt g).H.InSet (interior M.U.levels) ∧ (M.menuAt g).L.InSet (interior M.U.levels) := by
+  obtain ⟨⟨a1, a2, a3⟩, b1, b2, b3⟩ := M.menuAt_between hg.1 hg.2
+  exact ⟨⟨hs.mem (b1.trans b2) (b3.trans a3), hs.mem b1 (b2.trans (b3.trans a3))⟩,
+    hs.mem (a1.trans a2) a3, hs.mem a1 (a2.trans a3)⟩
+
+theorem Smooth.riskCost_deriv (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc M.kLow M.stakeGap) :
+    HasDerivAt M.riskCost (M.riskSlope dh g) g := by
+  obtain ⟨m1, m2⟩ := hs.menuAt_mem hg
+  have key : ∀ (c a : ℝ) (f : ℝ → ℝ), (∀ x, f x = c + a * x) → f g ∈ interior M.U.levels →
+      HasDerivAt (fun x => M.U.h (f x)) (dh (f g) * a) g := by
+    intro c a f hf hm
+    have h1 : HasDerivAt f a g := by
+      rw [funext hf]
+      simpa using ((hasDerivAt_id g).const_mul a).const_add c
+    exact (hs.deriv _ hm).comp g h1
+  have k1 := key (M.base + (1 - M.r1) * M.kHigh) (-(M.p1 - M.r1)) (fun x => (M.menuAt x).H.hi)
+    (fun x => by simp only [menuAt]; ring) m1.1
+  have k2 := key (M.base - M.r1 * M.kHigh) (-(M.p1 - M.r1)) (fun x => (M.menuAt x).H.lo)
+    (fun x => by simp only [menuAt]; ring) m1.2
+  have k3 := key M.base (1 - M.p1) (fun x => (M.menuAt x).L.hi)
+    (fun x => by simp only [menuAt]) m2.1
+  have k4 := key M.base (-M.p1) (fun x => (M.menuAt x).L.lo)
+    (fun x => by simp only [menuAt]; ring) m2.2
+  have := (((k1.const_mul M.r1).add (k2.const_mul (1 - M.r1))).const_mul M.ν).add
+    (((k3.const_mul M.p1).add (k4.const_mul (1 - M.p1))).const_mul (1 - M.ν))
+  refine this.congr_deriv ?_
+  simp only [riskSlope]
+  ring
+
+theorem Smooth.min_iff (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc M.kLow M.stakeGap) :
+    MinOn M.riskCost M.kLow M.stakeGap g ↔
+      (g < M.stakeGap → 0 ≤ M.riskSlope dh g) ∧ (M.kLow < g → M.riskSlope dh g ≤ 0) :=
+  minOn_iff_slope M.riskCost_strictConvex.convexOn (fun _ hx => hs.riskCost_deriv hx) hg
+
+/-- The printed form of the first-order condition. -/
+theorem riskSlope_zero_iff {g : ℝ} : M.riskSlope dh g = 0 ↔
+    dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo =
+      M.ν / (1 - M.ν) * ((M.p1 - M.r1) / (M.p1 * (1 - M.p1))) *
+        (M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo) := by
+  have h1 := (sub_pos.2 M.ν_lt).ne'
+  have h2 := M.p1_pos.ne'
+  have h3 := (sub_pos.2 M.p1_lt).ne'
+  rw [riskSlope, sub_eq_zero]
+  field_simp
+
+/-- **(7.44)** (Laffont-Martimort, p. 273). A risk strictly between the two bounds is optimal iff it
+satisfies the first-order condition. -/
+theorem equation_7_44 (hs : M.Smooth dh) {g : ℝ} (h1 : M.kLow < g) (h2 : g < M.stakeGap) :
+    MinOn M.riskCost M.kLow M.stakeGap g ↔
+      dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo =
+        M.ν / (1 - M.ν) * ((M.p1 - M.r1) / (M.p1 * (1 - M.p1))) *
+          (M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo) := by
+  rw [hs.min_iff ⟨h1.le, h2.le⟩, ← riskSlope_zero_iff]
+  constructor
+  · rintro ⟨h, h'⟩; exact le_antisymm (h' h1) (h h2)
+  · intro h; exact ⟨fun _ => h.ge, fun _ => h.le⟩
+
+/-- **When (7.43) is slack.** The low-risk agent's moral hazard constraint is slack at the optimum
+iff the cost falls with the risk at `ψ/Δπ(θ)`. -/
+theorem equation_7_43_slack_iff (hs : M.Smooth dh) {g : ℝ}
+    (hg : MinOn M.riskCost M.kLow M.stakeGap g) (hlt : M.kLow < M.stakeGap) :
+    M.kLow < g ↔ M.riskSlope dh M.kLow < 0 := by
+  have hk : M.kLow ∈ Set.Icc M.kLow M.stakeGap := ⟨le_rfl, hlt.le⟩
+  constructor
+  · intro h
+    by_contra hc
+    have : MinOn M.riskCost M.kLow M.stakeGap M.kLow :=
+      (hs.min_iff hk).2 ⟨fun _ => not_lt.1 hc, fun h' => absurd h' (lt_irrefl _)⟩
+    exact h.ne (M.risk_existsUnique.unique this hg)
+  · intro h
+    refine lt_of_le_of_ne hg.1.1 fun he => ?_
+    rw [← he] at hg
+    exact absurd (((hs.min_iff hk).1 hg).1 hlt) (not_le.2 h)
+
+/-- **When the high-risk agent's participation constraint is slack** (Laffont-Martimort, p. 272,
+corrected: the book states that it always is, and refers to (7.26) instead of (7.25)). It is slack
+iff the low-risk agent keeps some insurance, `g < u(w) - u(w - d)`, which holds iff the cost
+increases with the risk at the no-insurance contract. -/
+theorem participation_slack_iff (hs : M.Smooth dh) {g : ℝ}
+    (hg : MinOn M.riskCost M.kLow M.stakeGap g) (hlt : M.kLow < M.stakeGap) :
+    (M.reserveHigh < M.vHigh (M.menuAt g).H true ↔ g < M.stakeGap) ∧
+      (g < M.stakeGap ↔ 0 < M.riskSlope dh M.stakeGap) := by
+  have hk : M.stakeGap ∈ Set.Icc M.kLow M.stakeGap := ⟨hlt.le, le_rfl⟩
+  refine ⟨?_, fun h => ?_, fun h => ?_⟩
+  · have h1 := M.reserveHigh_eq
+    have h2 := (M.menuAt_mean g).2.1
+    have h3 := sub_pos.2 M.risk
+    simp only [vHigh, pHigh, cost, ↓reduceIte, h2]
+    constructor
+    · intro h; by_contra hc; nlinarith [not_lt.1 hc]
+    · intro h; nlinarith
+  · by_contra hc
+    have : MinOn M.riskCost M.kLow M.stakeGap M.stakeGap :=
+      (hs.min_iff hk).2 ⟨fun h' => absurd h' (lt_irrefl _), fun _ => not_lt.1 hc⟩
+    exact h.ne (M.risk_existsUnique.unique hg this)
+  · refine lt_of_le_of_ne hg.1.2 fun he => ?_
+    rw [he] at hg
+    exact absurd (((hs.min_iff hk).1 hg).2 hlt) (not_le.2 h)
+
+/-! ### Pure moral hazard -/
+
+variable (M)
+
+/-- The moral hazard problem with a known low-risk agent. -/
+noncomputable def binLow (h : 0 ≤ M.p0) : Binary := ⟨M.p0, M.p1, M.ψ, h, M.p_lt, M.p1_lt, M.ψ_pos⟩
+
+/-- The moral hazard problem with a known high-risk agent. -/
+noncomputable def binHigh : Binary := ⟨M.r0, M.r1, M.ψ, M.r0_nonneg, M.r_lt, M.r1_lt, M.ψ_pos⟩
+
+theorem p0_nonneg : 0 ≤ M.p0 := M.r0_nonneg.trans M.r0_lt_p0.le
+
+/-- The levels `A^MH` of the high-risk agent under pure moral hazard. -/
+noncomputable def levelsA : Pair :=
+  ⟨M.reserveHigh + M.ψ + (1 - M.r1) * M.ψ / (M.r1 - M.r0),
+    M.reserveHigh + M.ψ - M.r1 * M.ψ / (M.r1 - M.r0)⟩
+
+/-- The levels `B^MH` of the low-risk agent under pure moral hazard. -/
+noncomputable def levelsB : Pair :=
+  ⟨M.reserveLow + M.ψ + (1 - M.p1) * M.ψ / (M.p1 - M.p0),
+    M.reserveLow + M.ψ - M.p1 * M.ψ / (M.p1 - M.p0)⟩
+
+theorem levelsB_eq : M.levelsB = (M.menuAt M.kLow).L := by
+  simp only [levelsB, menuAt, base_eq, kLow, mul_div_assoc]
+
+theorem levelsA_eq : M.levelsA = (M.menuAt M.stakeGap).H := by
+  simp only [levelsA, menuAt, kHigh, mul_div_assoc, M.reserveHigh_eq]
+
+/-- **Pure moral hazard** (Laffont-Martimort, pp. 270-271). When the risk of the agent is known, the
+levels `A^MH` and `B^MH` are the unique cheapest ones that induce effort and participation; both
+give partial insurance only. -/
+theorem claim_7_pure_moral_hazard :
+    ((M.binHigh).IsCostMin M.U M.reserveHigh (M.levelsA.map M.U.h) ∧
+      ∀ c, (M.binHigh).IsCostMin M.U M.reserveHigh c → c = M.levelsA.map M.U.h) ∧
+    ((M.binLow M.p0_nonneg).IsCostMin M.U M.reserveLow (M.levelsB.map M.U.h) ∧
+      ∀ c, (M.binLow M.p0_nonneg).IsCostMin M.U M.reserveLow c → c = M.levelsB.map M.U.h) ∧
+    M.levelsA.lo < M.levelsA.hi ∧ M.levelsB.lo < M.levelsB.hi := by
+  have e1 : (M.binHigh).binding M.reserveHigh = M.levelsA := by
+    simp only [Binary.binding, binHigh, Binary.dp, levelsA, mul_div_assoc]
+  have e2 : (M.binLow M.p0_nonneg).binding M.reserveLow = M.levelsB := by
+    simp only [Binary.binding, binLow, Binary.dp, levelsB, mul_div_assoc]
+  have b1 := (M.menuAt_mem M.kLow_le_stake le_rfl).1
+  have b2 := (M.menuAt_mem le_rfl M.kLow_le_stake).2
+  rw [← levelsA_eq, ← e1] at b1
+  rw [← levelsB_eq, ← e2] at b2
+  have h1 := Binary.proposition_4_4 M.riskAverse b1
+  have h2 := Binary.proposition_4_4 M.riskAverse b2
+  simp only [Binary.bindingContract, e1] at h1
+  simp only [Binary.bindingContract, e2] at h2
+  refine ⟨⟨h1.1, h1.2.1⟩, ⟨h2.1, h2.2.1⟩, ?_, ?_⟩
+  · have := (M.menuAt_mean M.stakeGap).2.2.2.2
+    rw [levelsA_eq]; linarith [M.kHigh_pos]
+  · have := (M.menuAt_mean M.kLow).2.2.2.1
+    rw [levelsB_eq]; linarith [M.kLow_pos]
+
+/-- **(7.38)** (Laffont-Martimort, p. 271). What the high-risk agent gains by taking `B^MH` with
+effort. With the book's weak inequality (7.27) the gain is only nonnegative; it is positive iff
+(7.27) is strict for the low-risk agent. In that case the pair of pure moral hazard contracts is not
+incentive compatible. -/
+theorem equation_7_38 :
+    M.vHigh M.levelsB true =
+        M.reserveLow - (M.p1 - M.r1) * M.ψ / (M.p1 - M.p0) ∧
+      M.vHigh M.levelsA true = M.reserveHigh ∧
+      M.reserveLow - M.reserveHigh = (M.p1 - M.r1) * (M.U.u M.w - M.U.u (M.w - M.d)) ∧
+      M.vHigh M.levelsA true ≤ M.vHigh M.levelsB true ∧
+      (M.vHigh M.levelsA true < M.vHigh M.levelsB true ↔ M.kLow < M.stakeGap) ∧
+      (M.kLow < M.stakeGap → ¬ M.LevelFeasible ⟨M.levelsA, M.levelsB⟩) := by
+  have h3 := sub_pos.2 M.risk
+  have hr := M.reserveHigh_eq
+  have hb := M.base_eq
+  have e1 : M.vHigh M.levelsB true = M.reserveLow - (M.p1 - M.r1) * M.kLow := by
+    rw [levelsB_eq]
+    simp only [vHigh, pHigh, cost, ↓reduceIte, (M.menuAt_mean M.kLow).2.2.1]
+    linarith
+  have e2 : M.vHigh M.levelsA true = M.reserveHigh := by
+    rw [levelsA_eq]
+    simp only [vHigh, pHigh, cost, ↓reduceIte, (M.menuAt_mean M.stakeGap).2.1]
+    linarith
+  have e3 : M.reserveLow - M.reserveHigh = (M.p1 - M.r1) * M.stakeGap := by linarith
+  have e4 : M.vHigh M.levelsA true < M.vHigh M.levelsB true ↔ M.kLow < M.stakeGap := by
+    rw [e1, e2]
+    constructor
+    · intro h; by_contra hc; nlinarith [not_lt.1 hc]
+    · intro h; nlinarith
+  refine ⟨?_, e2, e3, ?_, e4, fun h hf => ?_⟩
+  · rw [e1, kLow, mul_div_assoc]
+  · rw [e1, e2]; nlinarith [M.kLow_le_stake]
+  · exact absurd (hf.2.2.2.1 true) (not_le.2 (e4.2 h))
+
+variable {M}
+
+/-- **(7.45)** (Laffont-Martimort, p. 273), "we let the reader check". The printed condition at the
+pure moral hazard levels implies that (7.43) is slack at the optimum. -/
+theorem equation_7_45 (hs : M.Smooth dh) {g : ℝ} (hg : MinOn M.riskCost M.kLow M.stakeGap g)
+    (hlt : M.kLow < M.stakeGap)
+    (h : dh M.levelsB.hi - dh M.levelsB.lo <
+      M.ν / (1 - M.ν) * ((M.p1 - M.r1) / (M.p1 * (1 - M.p1))) *
+        (M.r1 * dh M.levelsA.hi + (1 - M.r1) * dh M.levelsA.lo)) : M.kLow < g := by
+  rw [equation_7_43_slack_iff hs hg hlt]
+  have h1 := sub_pos.2 M.ν_lt
+  have h2 := M.p1_pos
+  have h3 := sub_pos.2 M.p1_lt
+  have h4 := sub_pos.2 M.risk
+  have hk : M.kLow ∈ Set.Icc M.kLow M.stakeGap := ⟨le_rfl, hlt.le⟩
+  have hG : M.stakeGap ∈ Set.Icc M.kLow M.stakeGap := ⟨hlt.le, le_rfl⟩
+  have m1 := (hs.menuAt_mem hk).1
+  have m2 := (hs.menuAt_mem hG).1
+  rw [levelsB_eq, levelsA_eq] at h
+  have hmul := mul_lt_mul_of_pos_left hlt h4
+  have d1 := hs.lt m2.1 m1.1 (by simp only [menuAt]; linarith)
+  have d2 := hs.lt m2.2 m1.2 (by simp only [menuAt]; linarith)
+  have d3 := mul_lt_mul_of_pos_left d1 M.r1_pos
+  have d4 := mul_lt_mul_of_pos_left d2 (sub_pos.2 M.r1_lt)
+  have h5 := mul_lt_mul_of_pos_left h (mul_pos h1 (mul_pos h2 h3))
+  have e : (1 - M.ν) * (M.p1 * (1 - M.p1)) *
+      (M.ν / (1 - M.ν) * ((M.p1 - M.r1) / (M.p1 * (1 - M.p1))) *
+        (M.r1 * dh (M.menuAt M.stakeGap).H.hi + (1 - M.r1) * dh (M.menuAt M.stakeGap).H.lo)) =
+      M.ν * (M.p1 - M.r1) *
+        (M.r1 * dh (M.menuAt M.stakeGap).H.hi + (1 - M.r1) * dh (M.menuAt M.stakeGap).H.lo) := by
+    have := h1.ne'
+    have := h2.ne'
+    have := h3.ne'
+    field_simp
+  rw [e] at h5
+  have h6 := mul_lt_mul_of_pos_left (add_lt_add d3 d4) (mul_pos M.ν_pos h4)
+  simp only [riskSlope]
+  linarith
+
+/-- **p. 269 and p. 271: second-order and first-order losses.** Moving the low-risk agent along his
+indifference curve, the insurer's expected cost of his contract has derivative
+`p(1-p)(h'(u_n) - h'(u_a))` in the risk `g`: it vanishes at full insurance and is positive at the
+pure moral hazard contract `B^MH`. -/
+theorem claim_7_first_order_loss (hs : M.Smooth dh) {g : ℝ} (h0 : 0 ≤ g) (h1 : g ≤ M.stakeGap) :
+    HasDerivAt (fun x => ((M.menuAt x).L.map M.U.h).mean M.p1)
+        (M.p1 * (1 - M.p1) * (dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo)) g ∧
+      (g = 0 → M.p1 * (1 - M.p1) * (dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo) = 0) ∧
+      (0 < g → 0 < M.p1 * (1 - M.p1) * (dh (M.menuAt g).L.hi - dh (M.menuAt g).L.lo)) := by
+  have hp := M.p1_pos
+  have hp1 := sub_pos.2 M.p1_lt
+  have hb : M.base = M.autarky.lo + M.p1 * M.stakeGap ∧
+      M.base = M.autarky.hi - (1 - M.p1) * M.stakeGap := by
+    simp only [base, stakeGap, Pair.mean, autarky]; constructor <;> ring
+  have e1 := mul_le_mul_of_nonneg_left h1 hp.le
+  have e2 := mul_le_mul_of_nonneg_left h1 hp1.le
+  have e3 := mul_nonneg hp.le h0
+  have e4 := mul_nonneg hp1.le h0
+  have m1 : (M.menuAt g).L.hi ∈ interior M.U.levels :=
+    hs.mem (by simp only [menuAt]; linarith [hb.1]) (by simp only [menuAt]; linarith [hb.2])
+  have m2 : (M.menuAt g).L.lo ∈ interior M.U.levels :=
+    hs.mem (by simp only [menuAt]; linarith [hb.1]) (by simp only [menuAt]; linarith [hb.2])
+  refine ⟨?_, fun h => by simp [menuAt, h], fun h => ?_⟩
+  · have a1 : HasDerivAt (fun x => (M.menuAt x).L.hi) (1 - M.p1) g := by
+      simpa [menuAt] using ((hasDerivAt_id g).const_mul (1 - M.p1)).const_add M.base
+    have a2 : HasDerivAt (fun x => (M.menuAt x).L.lo) (-M.p1) g := by
+      simpa [menuAt] using ((hasDerivAt_id g).const_mul M.p1).const_sub M.base
+    have := (((hs.deriv _ m1).comp g a1).const_mul M.p1).add
+      (((hs.deriv _ m2).comp g a2).const_mul (1 - M.p1))
+    refine this.congr_deriv ?_
+    ring
+  · exact mul_pos (mul_pos hp hp1) (sub_pos.2 (hs.lt m2 m1 (by simp only [menuAt]; linarith)))
+
+/-! ### Pure adverse selection -/
+
+variable (M)
+
+/-- **Pure adverse selection** (Laffont-Martimort, pp. 268-269): effort is verifiable and required,
+so the constraints are participation and truth with effort. -/
+def ASFeasible (x : LevelMenu) : Prop :=
+  (x.H.InSet M.U.levels ∧ x.L.InSet M.U.levels) ∧
+    (M.reserveHigh ≤ M.vHigh x.H true ∧ M.reserveLow ≤ M.vLow x.L true) ∧
+    M.vHigh x.L true ≤ M.vHigh x.H true ∧ M.vLow x.H true ≤ M.vLow x.L true
+
+/-- An optimal menu under pure adverse selection. -/
+def ASOptimal (x : LevelMenu) : Prop :=
+  M.ASFeasible x ∧ ∀ y, M.ASFeasible y → M.levelCost x ≤ M.levelCost y
+
+/-- Full insurance for the high-risk agent, who is indifferent between the contracts; the low-risk
+agent bears the risk `g` and gets his reservation utility. -/
+def menuAS (g : ℝ) : LevelMenu :=
+  ⟨Pair.const (M.base - (M.p1 - M.r1) * g), ⟨M.base + (1 - M.p1) * g, M.base - M.p1 * g⟩⟩
+
+/-- The expected wealth left to the agents by `menuAS g`. -/
+def riskCostAS (g : ℝ) : ℝ := M.levelCost (M.menuAS g)
+
+/-- The derivative of `riskCostAS`. -/
+def riskSlopeAS (dh : ℝ → ℝ) (g : ℝ) : ℝ :=
+  (1 - M.ν) * (M.p1 * (1 - M.p1)) * (dh (M.menuAS g).L.hi - dh (M.menuAS g).L.lo) -
+    M.ν * (M.p1 - M.r1) * dh (M.base - (M.p1 - M.r1) * g)
+
+theorem menuAS_between {g : ℝ} (h0 : 0 ≤ g) (h1 : g ≤ M.stakeGap) :
+    (M.autarky.lo ≤ M.base - (M.p1 - M.r1) * g ∧ M.base - (M.p1 - M.r1) * g ≤ M.autarky.hi) ∧
+      (M.autarky.lo ≤ M.base + (1 - M.p1) * g ∧ M.base + (1 - M.p1) * g ≤ M.autarky.hi) ∧
+      M.autarky.lo ≤ M.base - M.p1 * g ∧ M.base - M.p1 * g ≤ M.autarky.hi := by
+  have hp := M.p1_pos
+  have hp1 := sub_pos.2 M.p1_lt
+  have hb : M.base = M.autarky.lo + M.p1 * M.stakeGap ∧
+      M.base = M.autarky.hi - (1 - M.p1) * M.stakeGap := by
+    simp only [base, stakeGap, Pair.mean, autarky]; constructor <;> ring
+  have e1 := mul_le_mul_of_nonneg_left h1 hp.le
+  have e2 := mul_le_mul_of_nonneg_left h1 hp1.le
+  have e3 := mul_nonneg hp.le h0
+  have e4 := mul_nonneg hp1.le h0
+  have e5 := mul_nonneg M.r1_pos.le h0
+  have e6 := mul_nonneg (sub_pos.2 M.risk).le h0
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith [hb.1, hb.2]
+
+theorem menuAS_mem {g : ℝ} (h0 : 0 ≤ g) (h1 : g ≤ M.stakeGap) :
+    (M.menuAS g).H.InSet M.U.levels ∧ (M.menuAS g).L.InSet M.U.levels := by
+  obtain ⟨a, b, c⟩ := M.menuAS_between h0 h1
+  have key : ∀ v, M.autarky.lo ≤ v ∧ v ≤ M.autarky.hi → v ∈ M.U.levels :=
+    fun v h => M.U.mem_of_between M.autarky_mem.2 M.autarky_mem.1 h.1 h.2
+  exact ⟨⟨key _ a, key _ a⟩, key _ b, key _ c⟩
+
+theorem menuAS_mean (g : ℝ) : (M.menuAS g).L.mean M.p1 = M.base ∧
+    (M.menuAS g).L.mean M.r1 = M.base - (M.p1 - M.r1) * g := by
+  simp only [menuAS, Pair.mean]
+  constructor <;> ring
+
+theorem menuAS_feasible {g : ℝ} (h0 : 0 ≤ g) (h1 : g ≤ M.stakeGap) :
+    M.ASFeasible (M.menuAS g) := by
+  obtain ⟨m1, m2⟩ := M.menuAS_mean g
+  have hr := M.reserveHigh_eq
+  have hb := M.base_eq
+  have e1 := mul_le_mul_of_nonneg_left h1 (sub_pos.2 M.risk).le
+  have e2 := mul_nonneg (sub_pos.2 M.risk).le h0
+  refine ⟨M.menuAS_mem h0 h1, ⟨?_, ?_⟩, ?_, ?_⟩
+  · simp only [vHigh, pHigh, cost, ↓reduceIte, menuAS, Pair.mean_const]; linarith
+  · simp only [vLow, pLow, cost, ↓reduceIte, m1]; linarith
+  · simp only [vHigh, pHigh, cost, ↓reduceIte, m2]
+    simp only [menuAS, Pair.mean_const, le_refl]
+  · simp only [vLow, pLow, cost, ↓reduceIte, m1]
+    simp only [menuAS, Pair.mean_const]; linarith
+
+/-- Full insurance is the cheapest way to leave a mean utility of at least `m`. -/
+theorem cheapest_const {U : Utility} (hU : U.RiskAverse) {p m : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
+    (hm : m ∈ U.levels) {v : Pair} (hv : v.InSet U.levels) (h : m ≤ v.mean p) :
+    U.h m ≤ (v.map U.h).mean p ∧ ((v.map U.h).mean p ≤ U.h m → v = Pair.const m) := by
+  obtain ⟨j1, j2⟩ := U.jensen_pair hp0.le hp1.le hv
+  have h1 := (U.h_le_iff hm j1).2 h
+  refine ⟨h1.trans j2, fun hle => ?_⟩
+  have heq : v.hi = v.lo := by
+    by_contra hne
+    linarith [hU.jensen_pair_lt hp0 hp1 hv hne]
+  have h2 : v.mean p = m := le_antisymm ((U.h_le_iff j1 hm).1 (j2.trans hle)) h
+  obtain ⟨a, b⟩ := v
+  obtain rfl : a = b := heq
+  have : a = m := by rw [← h2]; simp only [Pair.mean]; ring
+  rw [this]; rfl
+
+/-- Every feasible menu of the pure adverse selection problem costs at least as much as one of the
+menus `menuAS g`, and strictly more unless it is that menu. -/
+theorem as_lower {x : LevelMenu} (hx : M.ASFeasible x) :
+    ∃ g, 0 ≤ g ∧ g ≤ M.stakeGap ∧ M.riskCostAS g ≤ M.levelCost x ∧
+      (M.levelCost x ≤ M.riskCostAS g → x = M.menuAS g) := by
+  obtain ⟨⟨mH, mL⟩, ⟨pH, pL⟩, iH, -⟩ := hx
+  have hpr := sub_pos.2 M.risk
+  have hG := M.stakeGap_pos
+  set y := x.L.hi - x.L.lo with hy
+  have h1 : 0 ≤ max 0 (min y M.stakeGap) := le_max_left _ _
+  have h2 : max 0 (min y M.stakeGap) ≤ M.stakeGap := max_le hG.le (min_le_right _ _)
+  have hb := M.menuAS_mem h1 h2
+  have hmL : M.base ≤ x.L.mean M.p1 := by
+    have := M.base_eq
+    simp only [vLow, pLow, cost, ↓reduceIte] at pL
+    linarith
+  have hrL : x.L.mean M.r1 = x.L.mean M.p1 - (M.p1 - M.r1) * y := by
+    rw [hy]; simp only [Pair.mean]; ring
+  have hmH : M.base - (M.p1 - M.r1) * max 0 (min y M.stakeGap) ≤ x.H.mean M.r1 := by
+    have h3 := M.reserveHigh_eq
+    simp only [vHigh, pHigh, cost, ↓reduceIte] at pH iH
+    rcases le_total y 0 with h0 | h0
+    · rw [max_eq_left ((min_le_left _ _).trans h0)]; nlinarith
+    · rw [max_eq_right (le_min h0 hG.le)]
+      rcases le_total y M.stakeGap with hc | hc
+      · rw [min_eq_left hc]; linarith
+      · rw [min_eq_right hc]; linarith
+  obtain ⟨cH, uH⟩ := cheapest_const M.riskAverse M.r1_pos M.r1_lt hb.1.1 mH hmH
+  have hLL : (((M.menuAS (max 0 (min y M.stakeGap))).L.map M.U.h).mean M.p1 ≤
+      (x.L.map M.U.h).mean M.p1) ∧ ((x.L.map M.U.h).mean M.p1 ≤
+        ((M.menuAS (max 0 (min y M.stakeGap))).L.map M.U.h).mean M.p1 →
+          x.L = (M.menuAS (max 0 (min y M.stakeGap))).L) := by
+    rcases le_or_gt y 0 with h0 | h0
+    · have e0 : max 0 (min y M.stakeGap) = 0 := max_eq_left ((min_le_left _ _).trans h0)
+      have e1 : (M.menuAS (max 0 (min y M.stakeGap))).L = Pair.const M.base := by
+        rw [e0]; simp [menuAS, Pair.const]
+      rw [e1] at hb ⊢
+      have := cheapest_const M.riskAverse M.p1_pos M.p1_lt hb.2.1 mL hmL
+      rwa [show ((Pair.const M.base).map M.U.h).mean M.p1 = M.U.h M.base from
+        Pair.mean_const M.p1 (M.U.h M.base)]
+    · have e0 : max 0 (min y M.stakeGap) = min y M.stakeGap :=
+        max_eq_right (le_min h0.le hG.le)
+      rw [e0] at hb ⊢
+      exact cheapest_pair M.riskAverse M.p1_pos M.p1_lt (lt_min h0 hG) hb.2 mL
+        (min_le_left _ _) hmL
+  obtain ⟨cL, uL⟩ := hLL
+  set g := max 0 (min y M.stakeGap)
+  have hν := M.ν_pos
+  have hν1 := sub_pos.2 M.ν_lt
+  have cH' := mul_le_mul_of_nonneg_left cH hν.le
+  have cL' := mul_le_mul_of_nonneg_left cL hν1.le
+  have hcost : M.riskCostAS g = M.ν * M.U.h (M.base - (M.p1 - M.r1) * g) +
+      (1 - M.ν) * ((M.menuAS g).L.map M.U.h).mean M.p1 := by
+    have : ((M.menuAS g).H.map M.U.h).mean M.r1 = M.U.h (M.base - (M.p1 - M.r1) * g) :=
+      Pair.mean_const M.r1 (M.U.h (M.base - (M.p1 - M.r1) * g))
+    rw [riskCostAS, levelCost, this]
+  refine ⟨g, h1, h2, by rw [hcost]; exact add_le_add cH' cL', fun hle => ?_⟩
+  rw [hcost, levelCost] at hle
+  change M.ν * M.U.h (M.base - (M.p1 - M.r1) * g) ≤ _ at cH'
+  have h5 := uH (le_of_mul_le_mul_left (by
+    change _ ≤ M.ν * M.U.h (M.base - (M.p1 - M.r1) * g); linarith) hν)
+  have h6 := uL (le_of_mul_le_mul_left (by linarith) hν1)
+  obtain ⟨H, L⟩ := x
+  exact congrArg₂ LevelMenu.mk h5 h6
+
+/-- **The optimum under pure adverse selection** among all its feasible menus: the high-risk agent
+is fully insured, and the low-risk agent bears the risk that minimises `riskCostAS` on
+`[0, u(w) - u(w - d)]`. -/
+theorem as_optimal_iff (x : LevelMenu) : M.ASOptimal x ↔
+    ∃ g, MinOn M.riskCostAS 0 M.stakeGap g ∧ x = M.menuAS g := by
+  constructor
+  · rintro ⟨hf, hm⟩
+    obtain ⟨g, h1, h2, -, h4⟩ := M.as_lower hf
+    have hg := h4 (hm _ (M.menuAS_feasible h1 h2))
+    refine ⟨g, ⟨⟨h1, h2⟩, fun y hy => ?_⟩, hg⟩
+    have := hm _ (M.menuAS_feasible hy.1 hy.2)
+    rwa [hg] at this
+  · rintro ⟨g, ⟨⟨h1, h2⟩, hm⟩, rfl⟩
+    refine ⟨M.menuAS_feasible h1 h2, fun y hy => ?_⟩
+    obtain ⟨g', h1', h2', h3, -⟩ := M.as_lower hy
+    exact (hm g' ⟨h1', h2'⟩).trans h3
+
+/-- **p. 274, strengthened.** Under pure adverse selection the insurer's objective is strictly
+concave in the risk without any restriction on the difference between the types. -/
+theorem riskCostAS_strictConvex :
+    StrictConvexOn ℝ (Set.Icc 0 M.stakeGap) M.riskCostAS := by
+  refine ⟨convex_Icc _ _, fun x hx y hy hxy a b ha hb hab => ?_⟩
+  have mx := M.menuAS_mem hx.1 hx.2
+  have my := M.menuAS_mem hy.1 hy.2
+  have hh := M.U.h_convex
+  have hν := M.ν_pos
+  have hν1 := sub_pos.2 M.ν_lt
+  have hp := M.p1_pos
+  have hp1 := sub_pos.2 M.p1_lt
+  have c1 := hh.2 mx.1.1 my.1.1 ha.le hb.le hab
+  have c3 := M.riskAverse.2 mx.2.1 my.2.1 (by
+    simp only [menuAS]; intro h; exact hxy (mul_left_cancel₀ hp1.ne' (by linarith))) ha hb hab
+  have c4 := hh.2 mx.2.2 my.2.2 ha.le hb.le hab
+  have hb' : b = 1 - a := by linarith
+  have e1 : a • (M.menuAS x).H.hi + b • (M.menuAS y).H.hi = (M.menuAS (a • x + b • y)).H.hi := by
+    simp only [menuAS, Pair.const, smul_eq_mul, hb']; ring
+  have e3 : a • (M.menuAS x).L.hi + b • (M.menuAS y).L.hi = (M.menuAS (a • x + b • y)).L.hi := by
+    simp only [menuAS, smul_eq_mul, hb']; ring
+  have e4 : a • (M.menuAS x).L.lo + b • (M.menuAS y).L.lo = (M.menuAS (a • x + b • y)).L.lo := by
+    simp only [menuAS, smul_eq_mul, hb']; ring
+  rw [e1] at c1
+  rw [e3] at c3
+  rw [e4] at c4
+  have hH : ∀ z, ((M.menuAS z).H.map M.U.h).mean M.r1 = M.U.h (M.menuAS z).H.hi := fun z =>
+    Pair.mean_const M.r1 _
+  simp only [riskCostAS, levelCost, hH]
+  simp only [Pair.map, Pair.mean, smul_eq_mul] at c1 c3 c4 ⊢
+  have d1 := mul_le_mul_of_nonneg_left c1 hν.le
+  have d3 := mul_lt_mul_of_pos_left c3 (mul_pos hν1 hp)
+  have d4 := mul_le_mul_of_nonneg_left c4 (mul_pos hν1 hp1).le
+  linarith
+
+theorem riskCostAS_continuousOn : ContinuousOn M.riskCostAS (Set.Icc 0 M.stakeGap) := by
+  have key : ∀ f : ℝ → ℝ, Continuous f → (∀ g ∈ Set.Icc 0 M.stakeGap, f g ∈ M.U.levels) →
+      ContinuousOn (fun g => M.U.h (f g)) (Set.Icc 0 M.stakeGap) :=
+    fun f hf hm => M.U.h_continuousOn.comp hf.continuousOn hm
+  have k1 := key (fun g => (M.menuAS g).H.hi) (by simp only [menuAS, Pair.const]; fun_prop)
+    fun g hg => (M.menuAS_mem hg.1 hg.2).1.1
+  have k3 := key (fun g => (M.menuAS g).L.hi) (by simp only [menuAS]; fun_prop)
+    fun g hg => (M.menuAS_mem hg.1 hg.2).2.1
+  have k4 := key (fun g => (M.menuAS g).L.lo) (by simp only [menuAS]; fun_prop)
+    fun g hg => (M.menuAS_mem hg.1 hg.2).2.2
+  exact ((((k1.const_smul M.r1).add (k1.const_smul (1 - M.r1))).const_smul M.ν).add
+    (((k3.const_smul M.p1).add (k4.const_smul (1 - M.p1))).const_smul (1 - M.ν)))
+
+/-- The risk `Δu^AS` of pure adverse selection exists and is unique. -/
+theorem as_existsUnique : ∃! g, MinOn M.riskCostAS 0 M.stakeGap g :=
+  minOn_existsUnique M.stakeGap_pos.le M.riskCostAS_continuousOn M.riskCostAS_strictConvex
+
+variable {M}
+
+theorem Smooth.as_mem (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc 0 M.stakeGap) :
+    M.base - (M.p1 - M.r1) * g ∈ interior M.U.levels ∧
+      (M.menuAS g).L.InSet (interior M.U.levels) := by
+  obtain ⟨a, b, c⟩ := M.menuAS_between hg.1 hg.2
+  exact ⟨hs.mem a.1 a.2, hs.mem b.1 b.2, hs.mem c.1 c.2⟩
+
+theorem Smooth.riskCostAS_deriv (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc 0 M.stakeGap) :
+    HasDerivAt M.riskCostAS (M.riskSlopeAS dh g) g := by
+  obtain ⟨m1, m2⟩ := hs.as_mem hg
+  have a1 : HasDerivAt (fun x => M.base - (M.p1 - M.r1) * x) (-(M.p1 - M.r1)) g := by
+    simpa using ((hasDerivAt_id g).const_mul (M.p1 - M.r1)).const_sub M.base
+  have a2 : HasDerivAt (fun x => M.base + (1 - M.p1) * x) (1 - M.p1) g := by
+    simpa using ((hasDerivAt_id g).const_mul (1 - M.p1)).const_add M.base
+  have a3 : HasDerivAt (fun x => M.base - M.p1 * x) (-M.p1) g := by
+    simpa using ((hasDerivAt_id g).const_mul M.p1).const_sub M.base
+  have k1 := (hs.deriv _ m1).comp g a1
+  have k2 := (hs.deriv _ m2.1).comp g a2
+  have k3 := (hs.deriv _ m2.2).comp g a3
+  have := (((k1.const_mul M.r1).add (k1.const_mul (1 - M.r1))).const_mul M.ν).add
+    (((k2.const_mul M.p1).add (k3.const_mul (1 - M.p1))).const_mul (1 - M.ν))
+  refine this.congr_deriv ?_
+  simp only [riskSlopeAS, menuAS]
+  ring
+
+theorem Smooth.as_min_iff (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc 0 M.stakeGap) :
+    MinOn M.riskCostAS 0 M.stakeGap g ↔
+      (g < M.stakeGap → 0 ≤ M.riskSlopeAS dh g) ∧ (0 < g → M.riskSlopeAS dh g ≤ 0) :=
+  minOn_iff_slope M.riskCostAS_strictConvex.convexOn (fun _ hx => hs.riskCostAS_deriv hx) hg
+
+/-- **(7.47)** (Laffont-Martimort, p. 274). Under pure adverse selection the low-risk agent bears a
+positive risk, and when he keeps some insurance the risk satisfies the first-order condition. -/
+theorem equation_7_47 (hs : M.Smooth dh) {g : ℝ} (hg : MinOn M.riskCostAS 0 M.stakeGap g) :
+    0 < g ∧ (g < M.stakeGap → dh (M.menuAS g).L.hi - dh (M.menuAS g).L.lo =
+      M.ν / (1 - M.ν) * ((M.p1 - M.r1) / (M.p1 * (1 - M.p1))) *
+        dh (M.reserveLow + M.ψ - (M.p1 - M.r1) * g)) := by
+  have hpos : 0 < g := by
+    refine lt_of_le_of_ne hg.1.1 fun he => ?_
+    subst he
+    have h1 := ((hs.as_min_iff hg.1).1 hg).1 M.stakeGap_pos
+    have h2 := mul_pos (mul_pos M.ν_pos (sub_pos.2 M.risk)) (hs.pos (hs.as_mem hg.1).1)
+    have h3 : (M.menuAS 0).L.hi = (M.menuAS 0).L.lo := by simp [menuAS]
+    rw [riskSlopeAS, h3, sub_self, mul_zero] at h1
+    linarith
+  refine ⟨hpos, fun hlt => ?_⟩
+  obtain ⟨h1, h2⟩ := (hs.as_min_iff hg.1).1 hg
+  have h := le_antisymm (h2 hpos) (h1 hlt)
+  have d1 := (sub_pos.2 M.ν_lt).ne'
+  have d2 := M.p1_pos.ne'
+  have d3 := (sub_pos.2 M.p1_lt).ne'
+  rw [riskSlopeAS, sub_eq_zero, base_eq] at h
+  field_simp
+  linarith
+
+/-- The two slopes differ by the Jensen gap of `h'` at the high-risk agent's utility levels. -/
+theorem slope_compare (g : ℝ) : M.riskSlope dh g = M.riskSlopeAS dh g -
+    M.ν * (M.p1 - M.r1) * (M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo -
+      dh (M.base - (M.p1 - M.r1) * g)) := by
+  simp only [riskSlope, riskSlopeAS, menuAt, menuAS]
+  ring
+
+/-- **(7.46)** (Laffont-Martimort, p. 273), Jensen's inequality for `h'` at the high-risk agent's
+levels: weak when `h'` is convex, strict when it is strictly convex. -/
+theorem equation_7_46 (hs : M.Smooth dh) {g : ℝ} (hg : g ∈ Set.Icc M.kLow M.stakeGap) :
+    (ConvexOn ℝ (interior M.U.levels) dh → dh (M.base - (M.p1 - M.r1) * g) ≤
+      M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo) ∧
+    (StrictConvexOn ℝ (interior M.U.levels) dh → dh (M.base - (M.p1 - M.r1) * g) <
+      M.r1 * dh (M.menuAt g).H.hi + (1 - M.r1) * dh (M.menuAt g).H.lo) := by
+  have m := (hs.menuAt_mem hg).1
+  have e := (M.menuAt_mean g).2.1
+  simp only [Pair.mean] at e
+  constructor <;> intro hc
+  · have := hc.2 m.1 m.2 M.r1_pos.le (sub_pos.2 M.r1_lt).le (by ring)
+    simp only [smul_eq_mul, e] at this
+    exact this
+  · have hne : (M.menuAt g).H.hi ≠ (M.menuAt g).H.lo := by
+      have := (M.menuAt_mean g).2.2.2.2
+      have := M.kHigh_pos
+      intro h; linarith
+    have := hc.2 m.1 m.2 hne M.r1_pos (sub_pos.2 M.r1_lt) (by ring)
+    simp only [smul_eq_mul, e] at this
+    exact this
+
+/-- **The low-risk agent bears more risk with moral hazard than under pure adverse selection**
+(Laffont-Martimort, p. 274), comparing the two optima. If `h'` is convex he bears at least as much;
+if `h'` is strictly convex, and he keeps some insurance under pure adverse selection, he bears
+strictly more. The high-risk agent, fully insured under pure adverse selection, bears the risk
+`ψ/Δπ(θ̄)`. -/
+theorem claim_7_more_risk (hs : M.Smooth dh) {gAS gSB : ℝ}
+    (hA : MinOn M.riskCostAS 0 M.stakeGap gAS) (hS : MinOn M.riskCost M.kLow M.stakeGap gSB) :
+    (ConvexOn ℝ (interior M.U.levels) dh → gAS ≤ gSB) ∧
+      (StrictConvexOn ℝ (interior M.U.levels) dh → gAS < M.stakeGap → gAS < gSB) ∧
+      (M.menuAS gAS).H.hi = (M.menuAS gAS).H.lo ∧
+      0 < (M.menuAt gSB).H.hi - (M.menuAt gSB).H.lo := by
+  have hsub : ∀ g ∈ Set.Icc M.kLow M.stakeGap, g ∈ Set.Icc 0 M.stakeGap :=
+    fun g hg => ⟨M.kLow_pos.le.trans hg.1, hg.2⟩
+  have hw := mul_pos M.ν_pos (sub_pos.2 M.risk)
+  have hmono : gSB < gAS → M.riskSlopeAS dh gSB < M.riskSlopeAS dh gAS := fun h =>
+    Utility.deriv_lt_of_strictConvex M.riskCostAS_strictConvex (hsub _ hS.1) hA.1 h
+      (hs.riskCostAS_deriv (hsub _ hS.1)) (hs.riskCostAS_deriv hA.1)
+  refine ⟨fun hc => ?_, fun hc hlt => ?_, rfl, ?_⟩
+  · by_contra hcon
+    have h1 := not_le.1 hcon
+    have h2 := ((hs.min_iff hS.1).1 hS).1 (h1.trans_le hA.1.2)
+    have h3 := ((hs.as_min_iff hA.1).1 hA).2 ((M.kLow_pos.trans_le hS.1.1).trans h1)
+    have h4 := mul_nonneg hw.le (sub_nonneg.2 ((equation_7_46 hs hS.1).1 hc))
+    rw [slope_compare] at h2
+    linarith [hmono h1]
+  · by_contra hcon
+    have h1 := not_lt.1 hcon
+    have h2 := ((hs.min_iff hS.1).1 hS).1 (h1.trans_lt hlt)
+    have h3 := ((hs.as_min_iff hA.1).1 hA).2 (M.kLow_pos.trans_le (hS.1.1.trans h1))
+    have h4 := mul_pos hw (sub_pos.2 ((equation_7_46 hs hS.1).2 hc))
+    rw [slope_compare] at h2
+    rcases h1.lt_or_eq with h5 | h5
+    · linarith [hmono h5]
+    · rw [← h5] at h3; linarith
+  · rw [(M.menuAt_mean gSB).2.2.2.2]; exact M.kHigh_pos
+
+/-- **p. 271.** At the optimum the high-risk agent is indifferent between the two contracts, and the
+low-risk agent strictly prefers his own when `π(θ̄, 1) < π(θ, 0)`. The low-risk agent bears at least
+the risk of pure moral hazard, `g ≥ ψ/Δπ(θ)`, with the same expected utility. -/
+theorem claim_7_strict_preference (hsc : M.r1 < M.p0) {g : ℝ} (h1 : M.kLow ≤ g) :
+    M.vHigh (M.menuAt g).L true = M.vHigh (M.menuAt g).H true ∧
+      ∀ e, M.vLow (M.menuAt g).H e < M.vLow (M.menuAt g).L true := by
+  obtain ⟨m1, m2, m3, -, m5⟩ := M.menuAt_mean g
+  refine ⟨by simp only [vHigh, pHigh, ↓reduceIte, m2, m3], Bool.forall_bool.2 ⟨?_, ?_⟩⟩
+  · have e : (M.menuAt g).H.mean M.p0 = M.base - (M.p1 - M.r1) * g + (M.p0 - M.r1) * M.kHigh := by
+      rw [← m5, ← m2]; simp only [Pair.mean]; ring
+    have e1 := M.kLow_mul
+    have e2 := mul_lt_mul_of_pos_left M.kHigh_lt_kLow (sub_pos.2 hsc)
+    have e3 := mul_le_mul_of_nonneg_left h1 (sub_pos.2 M.risk).le
+    simp only [vLow, pLow, cost, ↓reduceIte, Bool.false_eq_true, m1, e]
+    nlinarith
+  · have e' : (M.menuAt g).H.mean M.p1 =
+        M.base - (M.p1 - M.r1) * g + (M.p1 - M.r1) * M.kHigh := by
+      rw [← m5, ← m2]; simp only [Pair.mean]; ring
+    have := mul_lt_mul_of_pos_left (M.kHigh_lt_kLow.trans_le h1) (sub_pos.2 M.risk)
+    simp only [vLow, pLow, cost, ↓reduceIte, m1, e']
+    linarith
+
+end InsuranceModel
+
+end Incentives.MixedModels
