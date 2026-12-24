@@ -1,0 +1,5546 @@
+{
+  "checked_at_utc": "2026-12-24T14:20:51.587315+00:00",
+  "theorems": 318,
+  "module_theorems": {
+    "IncentivesMoralHazardConstraints/ManyEfforts.lean": 24,
+    "IncentivesMoralHazardConstraints/EffortConditions.lean": 13,
+    "IncentivesMoralHazardConstraints/OverProvision.lean": 13,
+    "IncentivesMoralHazardConstraints/ContinuousEffort.lean": 12,
+    "IncentivesMoralHazardConstraints/EffortDensities.lean": 43,
+    "IncentivesMoralHazardConstraints/FirstOrderApproach.lean": 18,
+    "IncentivesMoralHazardConstraints/PrincipalEffort.lean": 7,
+    "IncentivesMoralHazardConstraints/FirstOrderExamples.lean": 24,
+    "IncentivesMoralHazardConstraints/MultiTask.lean": 23,
+    "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean": 19,
+    "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean": 22,
+    "IncentivesMoralHazardConstraints/MultiTaskEffort.lean": 17,
+    "IncentivesMoralHazardConstraints/Interlinking.lean": 8,
+    "IncentivesMoralHazardConstraints/VerticalIntegration.lean": 13,
+    "IncentivesMoralHazardConstraints/NonSeparable.lean": 14,
+    "IncentivesMoralHazardConstraints/MonetaryCost.lean": 22,
+    "IncentivesMoralHazardConstraints/Redistribution.lean": 8,
+    "IncentivesMoralHazardConstraints/PromisedUtility.lean": 18
+  },
+  "audited_declarations": 548,
+  "declarations": [
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.p",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.psi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.p_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.p_sum",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.payoff",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.Induces",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.Accepts",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.IsCostMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.IsLevelMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.profit",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.IsSecondBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.IsFirstBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_add",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_sub",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_mono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.profit_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.equation_5_1",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.pair",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.pair_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.Induces.levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible.contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.mean_h_u",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.isCostMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.isLevelMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.cost_ge_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.firstBest_cost",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.cost_gt_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible.mix",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.levelCost_mix_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.levelCost_mix_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.isLevelMin_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.isCompact_costSublevel",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.exists_isLevelMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.exists_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.farkas",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ManyEfforts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.tangent_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.meanL",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.kt_sufficient",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.equation_5_3",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.equation_5_4",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.secondBest_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.IsSecondBest.isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.exists_isSecondBest",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.firstBest_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.abel_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.cdf",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.claim_5_local_approach",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.tableOf",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.tableOf_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.tableOf_isLevelMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_strict_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortConditions.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.psi1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.psi2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p0_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.p2_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.psi1_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.psi_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.prob",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.prob_mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.table",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.ends",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.mean_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.levelFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_6_5_7",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_8_5_9",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.slope_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_10",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_5",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.proposition_5_1",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ThreeEfforts.claim_5_returns_exist_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.overExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.proposition_5_1_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_returns_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_local_approach_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/OverProvision.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.psi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.psi_zero",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.psi_cont",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1_zero",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1_cont",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1_top",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.hasDeriv1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.hasDeriv2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d2_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d2_mono",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.d1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.psi_strictConvex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.tangent_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.exists_d1_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.agent",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.Feasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.value",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.IsSecondBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.IsFirstBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.Feasible.participation",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.equation_5_15",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.cost_of_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.marginalCost_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.second_best",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.first_best",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortCost.equation_5_16_5_17",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.circleCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/ContinuousEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.a",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.b",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.top",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.fe",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dpsi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.a_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.top_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_meas",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.fe_meas",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_cont",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.fe_cont",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_mass",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_deriv",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi_zero",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi_cont",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi_convex",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi_deriv",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dpsi_zero",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dpsi_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dpsi_top",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.m",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.agent",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ae_of",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.density_bounds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.int_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.int_f",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.int_fe",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.int_of_f",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.const_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_add",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_sub",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_add",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_mono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.f_lipschitz",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_lipschitz",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.ev_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.fe_mass",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.agent_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Contract",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Profile",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Global",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Local",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.profit",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.IsSecondBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.IsRelaxedBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.IsLevelSecondBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.IsLevelRelaxedBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.agent_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.global_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.local_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.profit_congr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Contract.profile",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Profile.contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.levels_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.profit_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.exists_support",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.support_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.const_of_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.m_neBot",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.jensen",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.Profile.mix",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.relaxed_two_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.relaxed_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_22_levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_22",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.MLRP",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.mlrp_of_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.proposition_5_2",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/EffortDensities.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.integral_upper_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.integral_mul_le_bounded",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.integral_mul_le_of_monotone",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.cdf",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.CCDF",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.one_ind_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.cdf_eq_ev",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.cdf_ends",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.slice_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_24",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.claim_5_fosd",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_28",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.agent_concave",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.global_of_local",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.local_of_global",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.psi_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_const_zero",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.const_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.relaxation",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.proposition_5_3",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderApproach.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.exists_dual_pair",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.hasDerivAt_integral_of_lip_at",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.dev_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.exists_two_variations",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.cost_path",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_29",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortModel.equation_5_29_printed_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PrincipalEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.integral_unit",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linearModel",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linearModel_f_bounds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linearModel_mlrp",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linearModel_ccdf",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_meas",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_bound",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linInfo",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linInfo_ge",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linInfo_cont",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_ev",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linProfile",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linProfile_meas",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_mul_ev",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linRho_mul_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linProfile_facts",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linCost_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linReturn",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linReturn_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linReturn_ev",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.circle_bounds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.linearModel_solution",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.proposition_5_3_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_29_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.mirrleesExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_no_optimum",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_noise_ccdf",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_noise_impossible",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/FirstOrderExamples.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a1_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a2_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.a2_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b2_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi1_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.s1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.s2",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.s1_mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.s2_mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.table",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi_tt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi_tf",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi_ft",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi_ff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.mean_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.b2_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.psi2_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.p_tt_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.psi1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.psi2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p0_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.psi1_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.psi_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.two",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.table",
+      "kind": "abbrev",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.dp",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.dp_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.psi2_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.sym",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.sym_tt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.sym_tf",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.sym_ft",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.sym_ff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.feasible_sym_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.ret",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.mean_ret",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.second_best_choice",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.first_best_choice",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTask.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.llAgent",
+      "kind": "abbrev",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ll_mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ll_normalized",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.ll_induces_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costTwo",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costOne",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_31_5_33",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.shirk_bounds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costTwo_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costTwo_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costOne_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costZero_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.ll_second_best",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_30",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_36",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.costTwo_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_37",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_38",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.proposition_5_4",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.figure_5_2",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.claim_5_complements_ll",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.figureExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.figure_5_2_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.score1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.score2",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.info1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.info2",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.contract",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.info1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.info2_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.score1_facts",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.score2_facts",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.mean_contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.mean_contract_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.contract_cost",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.contract_lowest",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.contract_isLevelMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.proposition_5_7",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.info",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.optA",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.optB",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.optLevels",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.info_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.info1_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.info2_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.ratio_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.ratio_mul_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.opt_cases",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.proposition_5_5",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.opt_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_111_5_113",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_118_5_120",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_124_5_126",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.regimeExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.proposition_5_5_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.quad_isLevelMin_of_score",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.cost1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.cost2",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.costBoth",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.levels1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.levels2",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.equation_5_62",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.equation_5_63",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.zero_isLevelMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.ret",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.mean_ret",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.lowest_one",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.costBoth_gt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.figure_5_7",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.claim_5_noisier",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.claim_5_aggregate",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.asymExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.TwoTasks.figure_5_7_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.agency",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.quad_second_best",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_45_5_50",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_51_5_56",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.equation_5_56_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.proposition_5_6",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SymTasks.claim_5_economies",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MultiTaskEffort.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q11",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q01",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q10",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q00",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.psi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q00_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.effort0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.invest0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.invest1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.q11_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.complements",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.psi_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.increment_lt_of_strictConcave",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.invested",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.net",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.Verifiable",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.Unverifiable",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.verifiable_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.net_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.verContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.net_verContract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.equation_5_64_5_65",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.equation_5_69",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.claim_5_interlinking",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.example1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Tenancy.claim_5_interlinking_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Interlinking.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.psi1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.psi2",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.p0_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.p1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.psi1_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.substitutes",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.principal",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.agent",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.income",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.AgentFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.agentContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.agentFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.income_agentContract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.income_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.equation_5_70",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.equation_5_71_5_73",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.equation_5_74",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.claim_5_maintenance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.equation_5_75",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.claim_5_costlier",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.equation_5_76_5_77",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.claim_5_high_powered",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.claim_5_agent_owns",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.example1",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.Ownership.example1_levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/VerticalIntegration.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep",
+      "kind": "structure",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.U",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.u1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p0_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p1_lt",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.costly",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.mono",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.concave",
+      "kind": "projection",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.g",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.Feasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.cost",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.IsOptimal",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.g_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.g_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.levelFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.risk",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.mix",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.LevelFeasible.mix",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.claim_5_strictly_convex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.IsOptimal.ic_binds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.claim_5_optimum",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.NonSep.claim_5_slope",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.logNonSep",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.logNonSep_g",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_rent",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_separable",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.sepNonSep",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_separable_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/NonSeparable.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraU",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.premiumArg",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.riskPremium",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraU_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.one_le_premiumArg",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.riskPremium_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.riskPremium_zero",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_84",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_84_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.premiumArg_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.riskPremium_strictMonoOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.CaraFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.CaraInducible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraPower",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_85_5_86",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.exp_effort_gt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.cara_ic_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraPower_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_87_5_88",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_89_5_90",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_cara_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_translation",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_small_risk",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_small_risk_power",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.meanVariancePower",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_mean_variance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_mean_variance_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.caraInducible_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/MonetaryCost.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SchemeFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.IsBestScheme",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.fullInsurance_best",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_94",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.scheme_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_98_5_99",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.equation_5_96_5_97",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.scheme_marginals",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_less_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.claim_5_less_effort_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/Redistribution.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.promises",
+      "kind": "def",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.promises_convex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.promises_univ",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_isLeast",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_strictMonoOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.binding_mix",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_convexOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_strictConvexOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.SecondBest.cost_log_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_domain",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_selection",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_monotoneOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_convexOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_strict",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.EffortTable.promise_univ",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    },
+    {
+      "name": "Incentives.MoralHazardConstraints.promise_univ_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazardConstraints/PromisedUtility.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Incentives.MoralHazardConstraints.EffortTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.p_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.p_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.Induces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.Accepts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.IsCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.IsLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.IsSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.IsFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.equation_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.pair_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.Induces.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.mean_h_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.isCostMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.isLevelMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.cost_ge_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.firstBest_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.cost_gt_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.LevelFeasible.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.levelCost_mix_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.levelCost_mix_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.isLevelMin_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.isCompact_costSublevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.exists_isLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.exists_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.farkas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.tangent_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.meanL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.kt_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.equation_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.equation_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.secondBest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.IsSecondBest.isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.exists_isSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.firstBest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.abel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.claim_5_local_approach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.tableOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.tableOf_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.tableOf_isLevelMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_strict_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.psi2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p0_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.p2_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.psi1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.psi_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.prob_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.ends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.mean_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.levelFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_6_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_8_5_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.slope_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.equation_5_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.proposition_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ThreeEfforts.claim_5_returns_exist_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.overExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.proposition_5_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_returns_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_local_approach_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.psi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.psi_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.hasDeriv1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.hasDeriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d2_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.d1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.psi_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.tangent_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.exists_d1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.IsSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.IsFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.Feasible.participation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.equation_5_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.cost_of_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.marginalCost_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.second_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.first_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortCost.equation_5_16_5_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.circleCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.fe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dpsi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.a_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.top_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.fe_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.fe_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dpsi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dpsi_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dpsi_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ae_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.density_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.int_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.int_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.int_fe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.int_of_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.const_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.f_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.ev_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.fe_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.agent_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.IsSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.IsRelaxedBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.IsLevelSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.IsLevelRelaxedBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.agent_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.global_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.local_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.profit_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Contract.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Profile.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.levels_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.exists_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.support_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.const_of_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.m_neBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.Profile.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.relaxed_two_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.relaxed_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_22_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.MLRP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.mlrp_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.proposition_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.integral_upper_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.integral_mul_le_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.integral_mul_le_of_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.CCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.one_ind_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.cdf_eq_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.cdf_ends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.slice_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.claim_5_fosd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.agent_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.global_of_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.local_of_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.psi_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_const_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.const_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.relaxation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.proposition_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.exists_dual_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.hasDerivAt_integral_of_lip_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.dev_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.exists_two_variations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.cost_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortModel.equation_5_29_printed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.integral_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linearModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linearModel_f_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linearModel_mlrp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linearModel_ccdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linInfo_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linInfo_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linProfile_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_mul_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linRho_mul_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linProfile_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linCost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linReturn_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linReturn_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.circle_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.linearModel_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.proposition_5_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_29_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.mirrleesExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_no_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_noise_ccdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_noise_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a1_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a2_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.a2_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b2_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.s1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.s2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.s1_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.s2_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi_tt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi_tf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi_ft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi_ff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.mean_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.b2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.psi2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.p_tt_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.psi2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p0_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.psi1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.psi_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.dp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.dp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.psi2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.sym": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.sym_tt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.sym_tf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.sym_ft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.sym_ff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.feasible_sym_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.mean_ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.second_best_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.first_best_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.llAgent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ll_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ll_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.ll_induces_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_31_5_33": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.shirk_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costTwo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costTwo_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costOne_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costZero_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.ll_second_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.costTwo_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.proposition_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.figure_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.claim_5_complements_ll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.figureExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.figure_5_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.score1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.score2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.info1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.info2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.info1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.info2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.score1_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.score2_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.mean_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.mean_contract_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.contract_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.contract_lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.contract_isLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.proposition_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.optA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.optB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.optLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.info_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.info1_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.info2_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.ratio_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.ratio_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.opt_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.proposition_5_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.opt_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_111_5_113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_118_5_120": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_124_5_126": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.regimeExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.proposition_5_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.quad_isLevelMin_of_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.cost1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.cost2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.costBoth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.levels1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.levels2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.equation_5_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.equation_5_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.zero_isLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.mean_ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.lowest_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.costBoth_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.figure_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.claim_5_noisier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.claim_5_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.asymExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.TwoTasks.figure_5_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.agency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.quad_second_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_45_5_50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_51_5_56": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.equation_5_56_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.proposition_5_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SymTasks.claim_5_economies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q01": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q00": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q00_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.effort0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.invest0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.invest1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.q11_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.psi_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.increment_lt_of_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.invested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.net": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.Verifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.Unverifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.verifiable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.net_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.verContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.net_verContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.equation_5_64_5_65": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.equation_5_69": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.claim_5_interlinking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.example1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Tenancy.claim_5_interlinking_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.psi2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.p0_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.p1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.psi1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.principal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.AgentFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.agentContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.agentFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.income_agentContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.income_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.equation_5_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.equation_5_71_5_73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.equation_5_74": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.claim_5_maintenance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.equation_5_75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.claim_5_costlier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.equation_5_76_5_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.claim_5_high_powered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.claim_5_agent_owns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.example1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.Ownership.example1_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.u1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p0_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.costly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.g_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.g_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.levelFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.LevelFeasible.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.claim_5_strictly_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.IsOptimal.ic_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.claim_5_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.NonSep.claim_5_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.logNonSep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.logNonSep_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_rent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.sepNonSep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_separable_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.premiumArg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.riskPremium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraU_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.one_le_premiumArg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.riskPremium_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.riskPremium_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_84": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_84_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.premiumArg_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.riskPremium_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.CaraFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.CaraInducible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_85_5_86": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.exp_effort_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.cara_ic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraPower_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_87_5_88": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_89_5_90": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_cara_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_translation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_small_risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_small_risk_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.meanVariancePower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_mean_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_mean_variance_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.caraInducible_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SchemeFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.IsBestScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.fullInsurance_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_94": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.scheme_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_98_5_99": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.equation_5_96_5_97": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.scheme_marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_less_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.claim_5_less_effort_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.promises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.promises_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.promises_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.binding_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_strictConvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.SecondBest.cost_log_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.EffortTable.promise_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazardConstraints.promise_univ_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "IncentivesMoralHazardConstraints/ManyEfforts.lean": "c0276b296c4fc74b4d6bfd8ca9cef65b0cc3186d2f5c771f6e53592bc1bc704b",
+    "IncentivesMoralHazardConstraints/EffortConditions.lean": "72b30b872070b1e056e94c85c8ac309a2f39e9b0a5c20e0e105f70fa4c0eb148",
+    "IncentivesMoralHazardConstraints/OverProvision.lean": "e28b64e77bb21d959a18f6a89f26f3ae7ced7b62e78afbe0388d0ada0f0b6bb9",
+    "IncentivesMoralHazardConstraints/ContinuousEffort.lean": "6aa00b730ca82e6fe2fb3629db62ab55ef83b23f3fc404c34bf0c42f717e608b",
+    "IncentivesMoralHazardConstraints/EffortDensities.lean": "beddc5416000447f5ed8d8bd50ce991433d731142ee18ac8f76caf0351c4ad5c",
+    "IncentivesMoralHazardConstraints/FirstOrderApproach.lean": "44995cc5e0e2f7a650005cb42df49204e8a09ee5cbd407dcca42c499a86f971b",
+    "IncentivesMoralHazardConstraints/PrincipalEffort.lean": "5bfab0ab15d5f22f9eac6d747e38663612856292aaae82e81263389f71c57d20",
+    "IncentivesMoralHazardConstraints/FirstOrderExamples.lean": "123c9752ddf40698dc484fa9292aa19df5f6d7f1a46651e68e693f2e91bb5dc3",
+    "IncentivesMoralHazardConstraints/MultiTask.lean": "2f29bc0c47746b1216a9d384011a7ae8590561f2432e865136e49887c8714ebd",
+    "IncentivesMoralHazardConstraints/MultiTaskLimitedLiability.lean": "eb3fb5217e791a4961ce8fd4cfc1b83d5e1f02a5fc846e52822ee6054d928b1f",
+    "IncentivesMoralHazardConstraints/MultiTaskRiskAverse.lean": "2f12e696192440caac7649a478d2eed1698bccbdd7ecc4a3550b378e7c2bca1f",
+    "IncentivesMoralHazardConstraints/MultiTaskEffort.lean": "4897b080e361e1d2d8d5cae7ed678cc3cfc997297a735545c7625bf72c6527b2",
+    "IncentivesMoralHazardConstraints/Interlinking.lean": "c2cabc6d0d1b74c0219993d58e93e99f66f504f95ad6617b8873b0cb9de2388a",
+    "IncentivesMoralHazardConstraints/VerticalIntegration.lean": "ad3cc1802373309588542533846a2f9bb188e26b9b9234e6a54a2df160928e57",
+    "IncentivesMoralHazardConstraints/NonSeparable.lean": "d6ac4d49774102bdfc623dfba1dd9a17b004a7000358538f47c31ce0f620a6ea",
+    "IncentivesMoralHazardConstraints/MonetaryCost.lean": "42c15f0988c703761491cf10ecff7ca8c473db285ccd66fe53b62ac85644691c",
+    "IncentivesMoralHazardConstraints/Redistribution.lean": "8e0a886e4d633f06260b1d6699f7b3614a6f62c90d382e1169cb0aaf7ba349a1",
+    "IncentivesMoralHazardConstraints/PromisedUtility.lean": "8e3cef9913944e41f4ce5e75329e53a1bc51d38d6f937771d48ef2b0b729598a",
+    "IncentivesMoralHazardConstraints.lean": "488f9a26c887570ffc3e84b51731d30c1319327b8b605270e4a8c885c31c885d",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "229ccceb60bebdf4c04e0b4f5efa0e9e003ee790c456eb63105f674de5c68cfe",
+    "lake-manifest.json": "ef2e8e7b6d48adc51e3778ec9350dd037673078a3bff5eca40b71f5a4d8737b3",
+    "proof-manifest.json": "362f8bc6af65d62e5bfe24e21ed3038450a2dbe2cefd7ed4930aee9d5ef1729a",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "f56ca248f54d6f4e5c84fc1b2d0710febc7dd31e2ac5e7c64135418c7ba333d8",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Laffont and Martimort, The Theory of Incentives I, Chapter 5: incentive and participation constraints with moral hazard.",
+  "source": "Jean-Jacques Laffont and David Martimort, The Theory of Incentives I: The Principal-Agent Model, draft of 6 February 2001, Chapter 5, pp. 183-230. Exact scope: docs/source-map.md."
+}
