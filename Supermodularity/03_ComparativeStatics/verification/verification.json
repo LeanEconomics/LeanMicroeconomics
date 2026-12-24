@@ -1,0 +1,2326 @@
+{
+  "checked_at_utc": "2026-12-24T20:38:45.734399+00:00",
+  "theorems": 192,
+  "module_theorems": {
+    "TopkisComparativeStatics/ParameterizedProblems.lean": 18,
+    "TopkisComparativeStatics/IncreasingSolutions.lean": 35,
+    "TopkisComparativeStatics/IncreasingSelections.lean": 35,
+    "TopkisComparativeStatics/StrictlyIncreasingSelections.lean": 6,
+    "TopkisComparativeStatics/ProductConditions.lean": 8,
+    "TopkisComparativeStatics/ConsumptionStatics.lean": 16,
+    "TopkisComparativeStatics/NecessaryConditions.lean": 19,
+    "TopkisComparativeStatics/NecessaryConditionsSeparable.lean": 8,
+    "TopkisComparativeStatics/NecessaryConditionsExamples.lean": 10,
+    "TopkisComparativeStatics/SupermodularRepresentation.lean": 6,
+    "TopkisComparativeStatics/Equivalences.lean": 22,
+    "TopkisComparativeStatics/EquivalencesExamples.lean": 9
+  },
+  "audited_declarations": 239,
+  "declarations": [
+    {
+      "name": "Topkis.ComparativeStatics.argminOn",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_1_argmin",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.optimalSolutions",
+      "kind": "abbrev",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.minimalSolutions",
+      "kind": "abbrev",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.solvableSet",
+      "kind": "abbrev",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_minimal_eq",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_increasing_solvable_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_1_increasing_selection",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords_mem",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords_notMem",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords_coordProj",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.coordProj_joinCoords",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.coordProj_compl_joinCoords",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords_sup",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.joinCoords_inf",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.partialChoices",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.partialChoices_eq_sectionAt",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.partialChoices_nonempty_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_1_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.netUtility",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_1_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.availableChoices",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.availableChoices_eq_sectionAt",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.availableChoices_nonempty",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_1_3",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ParameterizedProblems.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_le",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_selection_monotone",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.problems_selection_antitone",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lemma_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lemma_2_8_1_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_lemma_pairwise",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_inequality",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_1_univ",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_1_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_1_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_1_min_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_decision_to_parameter",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_inequality_of_supermodular",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_2_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_lemma_iff_theorem_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_superfluous_conditions",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_lemma_without_theorem_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_lemma_without_theorem_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4_selection",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4_selection_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_4_selection_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_all_le_order",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_6",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_7",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_7_selection",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_6_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_7_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_transformation",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_conditions_not_necessary",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSolutions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes",
+      "kind": "structure",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.mk",
+      "kind": "constructor",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.nonempty",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.isSublattice",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.exists_isGreatest",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.exists_isLeast",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.monotone_greatest",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.IncreasingExtremes.monotone_least",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes",
+      "kind": "structure",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.mk",
+      "kind": "constructor",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.nonempty",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.isSublattice",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.exists_isGreatest",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.exists_isLeast",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.antitone_greatest",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.DecreasingExtremes.antitone_least",
+      "kind": "projection",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_greatest_le",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_least_le",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_subcomplete",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_subcomplete_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_argmax_nonempty_finite",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_argmax_compact",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_finite",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_finite_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_compact",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_of_compact_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_finite",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_compact",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_sublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_sublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_decreasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_min",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_increasing_instance",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_decreasing_instance",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_selection_sup",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_selection_inf",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.extremes_image_finite",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_b",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_3_b_sublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_finite",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_compact",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_b",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lechatelier_greatest_section",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lechatelier_least_section",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lechatelier_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_1_ordinal",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.lechatelier_ordinal_of_supermodular",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_1_exists",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/IncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.strict_derivative_le",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.strict_derivative_nonpos",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_strictIncreasingDiff_of_derivative",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_5_within",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_5",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_5_selection",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/StrictlyIncreasingSelections.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.conditions_monotoneOn_box",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.conditions_increasingDiff_box_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_product_conditions_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.conditions_interior_nonempty",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.conditions_increasingDiff_of_deriv2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.conditions_supermodular_of_deriv2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_derivatives_theorem_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_derivatives_theorem_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ProductConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_isSublattice_pairs",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_supermodular_pairs",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_continuous_joinCoords",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_isCompact_partialChoices",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_1_selections",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_netUtility_supermodular",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_netUtility_decreasingDiff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_2",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_2_selections",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_3",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.consumption_isCompact_availableChoices",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_3",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_3_selections",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_4",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/ConsumptionStatics.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.HasIncreasingSelectionOn",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.necessary_selection_pair_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_selection_of_solutions",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.necessary_pair_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.necessary_pairs_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.necessary_argmax_pair",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_8",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_8_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_8_solutions",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_10",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_11",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_13",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_13_univ",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_13_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_14",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_ordinal_characterization",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_10_solutions",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_11_solutions",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_10_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_converse_theorem_2_8_1",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditions.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.separable_two_points",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.separable_exists_pair_prod",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.separable_necessity",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_8_12_selections",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_12",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_12_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.separable_ratio",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_12_printed_false",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsSeparable.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.hiddenPointFunction",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_5_argmax",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_5",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_6",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_6_instance",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.anyActivityFunction",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.anyActivityFunction_mono",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_7_not_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_7",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_7_sets",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.anyActivityFunctionTwo",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_8",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.example_2_8_8_sets",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/NecessaryConditionsExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_9_closed",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.theorem_2_8_9",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.representation_argmax_subset",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.representation_argmax_compact",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_4",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.corollary_2_8_5",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/SupermodularRepresentation.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.fixedChoices",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.SolutionsIncreaseInFeasibleSet",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.SolutionsIncreaseInFixedLevels",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyA",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyB",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyC",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyD",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyE",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyF",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyG",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyH",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyI",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.PropertyJ",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.equivalences_mem_single",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.equivalences_fixedChoices_increasing",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_G_imp_H",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_H_sets_imp_G",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_G_iff_H",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_imp_A",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_A_iff_B",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_iff_C",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_iff_D",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_iff_E",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_iff_F",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_tfae_sublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_tfae",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_instance",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_E_fixed_levels",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_F_whole_set",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_B_imp_G",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_G_imp_J",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_perturbed",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_I_iff",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_H_imp_I",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_implications",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/Equivalences.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.tiedProducts",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.tiedProducts_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_A_not_imp_B",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.threeByThree",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.cornerUtility",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.cornerUtility_argmax",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_whole_set_not_enough",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.threeByTwo",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.reversalUtility",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.reversalUtility_argmax",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_IJ_not_imp_G",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.gridEmbedding",
+      "kind": "def",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.gridEmbedding_injective",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.gridEmbedding_sup_inf",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    },
+    {
+      "name": "Topkis.ComparativeStatics.claim_2_9_G_strictly_weaker",
+      "kind": "theorem",
+      "module": "TopkisComparativeStatics/EquivalencesExamples.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.ComparativeStatics.argminOn": [],
+    "Topkis.ComparativeStatics.claim_2_1_argmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.optimalSolutions": [],
+    "Topkis.ComparativeStatics.minimalSolutions": [],
+    "Topkis.ComparativeStatics.solvableSet": [],
+    "Topkis.ComparativeStatics.problems_minimal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.problems_increasing_solvable_iff": [],
+    "Topkis.ComparativeStatics.claim_2_1_increasing_selection": [],
+    "Topkis.ComparativeStatics.joinCoords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.joinCoords_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.joinCoords_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.joinCoords_coordProj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.coordProj_joinCoords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.coordProj_compl_joinCoords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.joinCoords_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.joinCoords_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.partialChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.partialChoices_eq_sectionAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.partialChoices_nonempty_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.netUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.availableChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.availableChoices_eq_sectionAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.availableChoices_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_1_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.problems_inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.problems_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.problems_selection_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.problems_selection_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.lemma_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.lemma_2_8_1_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_lemma_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_1_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_1_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_1_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_1_min_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_decision_to_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_inequality_of_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_2_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_lemma_iff_theorem_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_superfluous_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_lemma_without_theorem_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_lemma_without_theorem_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4_selection_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_4_selection_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_all_le_order": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_7_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_6_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_7_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_transformation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_conditions_not_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.IncreasingExtremes": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.mk": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.nonempty": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.isSublattice": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.exists_isGreatest": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.exists_isLeast": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.monotone_greatest": [],
+    "Topkis.ComparativeStatics.IncreasingExtremes.monotone_least": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.mk": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.nonempty": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.isSublattice": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.exists_isGreatest": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.exists_isLeast": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.antitone_greatest": [],
+    "Topkis.ComparativeStatics.DecreasingExtremes.antitone_least": [],
+    "Topkis.ComparativeStatics.extremes_greatest_le": [],
+    "Topkis.ComparativeStatics.extremes_least_le": [],
+    "Topkis.ComparativeStatics.extremes_of_subcomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_of_subcomplete_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_argmax_nonempty_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_argmax_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_of_finite_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_of_compact_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_finite_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_a_compact_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_increasing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_decreasing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_selection_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_selection_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.extremes_image_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_3_b_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_ordinal_selections_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.lechatelier_greatest_section": [],
+    "Topkis.ComparativeStatics.lechatelier_least_section": [],
+    "Topkis.ComparativeStatics.lechatelier_inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_1_ordinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.lechatelier_ordinal_of_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_1_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.strict_derivative_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.strict_derivative_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_strictIncreasingDiff_of_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_5_within": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_5_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.conditions_monotoneOn_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.conditions_increasingDiff_box_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_product_conditions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.conditions_interior_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.conditions_increasingDiff_of_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.conditions_supermodular_of_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_derivatives_theorem_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_derivatives_theorem_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_isSublattice_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_supermodular_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_continuous_joinCoords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_isCompact_partialChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_1_selections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_netUtility_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_netUtility_decreasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_2_selections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.consumption_isCompact_availableChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_3_selections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.HasIncreasingSelectionOn": [],
+    "Topkis.ComparativeStatics.necessary_selection_pair_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_selection_of_solutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.necessary_pair_isSublattice": [
+      "propext"
+    ],
+    "Topkis.ComparativeStatics.necessary_pairs_inducedLE": [
+      "propext"
+    ],
+    "Topkis.ComparativeStatics.necessary_argmax_pair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_8_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_8_solutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_13_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_13_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_14": [
+      "propext"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_ordinal_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_10_solutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_11_solutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_10_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_converse_theorem_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.separable_two_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.separable_exists_pair_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.separable_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_8_12_selections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_12_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.separable_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_12_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.hiddenPointFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_5_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.anyActivityFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.anyActivityFunction_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_7_not_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_7_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.anyActivityFunctionTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.example_2_8_8_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_9_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.theorem_2_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.representation_argmax_subset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.representation_argmax_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.corollary_2_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.fixedChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.SolutionsIncreaseInFeasibleSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.SolutionsIncreaseInFixedLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyI": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.PropertyJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.equivalences_mem_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.equivalences_fixedChoices_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_G_imp_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_H_sets_imp_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_G_iff_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_imp_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_A_iff_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_iff_C": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_iff_D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_iff_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_iff_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_tfae_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_tfae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_E_fixed_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_F_whole_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_B_imp_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_G_imp_J": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_perturbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_I_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_H_imp_I": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_implications": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.tiedProducts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.tiedProducts_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_A_not_imp_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.threeByThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.cornerUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.cornerUtility_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_whole_set_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.threeByTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.reversalUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.reversalUtility_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_IJ_not_imp_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.gridEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.gridEmbedding_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.gridEmbedding_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ComparativeStatics.claim_2_9_G_strictly_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisComparativeStatics/ParameterizedProblems.lean": "c62f6c5bf2e5fb84f2d641ee09187639281f1de4c506855ba63551e938bf8ff5",
+    "TopkisComparativeStatics/IncreasingSolutions.lean": "27c7f25c3c9a35239f252df84e1743ff35b47a5950dcb7c348b2a9eb205f6814",
+    "TopkisComparativeStatics/IncreasingSelections.lean": "8ae6ff18b15347453a64ebcd539c08dae9edf3bd9ffe595943768298aa6b9232",
+    "TopkisComparativeStatics/StrictlyIncreasingSelections.lean": "cd954458d916f94029cbfc94b7e6fdee0be44b5666cd28556c604d0e74ce01dc",
+    "TopkisComparativeStatics/ProductConditions.lean": "e409f04ae38b048ffec69a6edb33ba22329233a2a592426f9cf6214dae86711d",
+    "TopkisComparativeStatics/ConsumptionStatics.lean": "7c5fc9d198a05a3bfffa70b3625b2653e726c82ee0e97acf87306e83af918942",
+    "TopkisComparativeStatics/NecessaryConditions.lean": "cfc3254c21dbe6ee2cfff8359290c8bae35f3cd41891fe7082cd5bf7385947e4",
+    "TopkisComparativeStatics/NecessaryConditionsSeparable.lean": "9273b6ac626efb1b7ec5eb3a558eff96a6da786b2a5a1ab55e8a646c93c2d002",
+    "TopkisComparativeStatics/NecessaryConditionsExamples.lean": "c61b461c4aa6f6aa392721afb3f7ca7c9bae309a5622a6825fcc21e6cf196a9d",
+    "TopkisComparativeStatics/SupermodularRepresentation.lean": "99410e54766be743634ab7e520cf8071b38772ae0f2e174d530b863c6a61444c",
+    "TopkisComparativeStatics/Equivalences.lean": "5cef6c6bd5b651eef9e844b2841cf4b3fd1cf382aee42f6c141e6e5c9863b58c",
+    "TopkisComparativeStatics/EquivalencesExamples.lean": "a04f685c3fff2efbc46519cb134f7a027b7f8652638678ea84c112316f351084",
+    "TopkisComparativeStatics.lean": "fc49250cb8525895811e3c8046181e1c7deeb02fbc33bdee14e75d9ce65a0826",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "511316b6c2bc2fd4e9d1fef6d99caa07e8e45e0e72e39fd4d893af5f48cc0934",
+    "lake-manifest.json": "79a05d8a847e3cf6e0d2af52ddfca4f1d7242cb775d126d30362b3beee29e99d",
+    "proof-manifest.json": "47b7040e80de7cada482aa09f879b78b7305655c5eb006fe30fd4287c8037614",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "1d0e9307173138fbeb45674fee4f158407005eef84a8813affee2aa76dbb2638",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 2.1, 2.8 and 2.9: increasing optimal solutions and complementarity.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 2.1, 2.8 and 2.9, pp. 7-11 and 74-93. Exact scope: docs/source-map.md."
+}

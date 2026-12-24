@@ -238,8 +238,9 @@ project.
 | --- | --- | --- | --- |
 | [Supermodularity/01_Lattices](Supermodularity/01_Lattices/README.md) | Sections 2.2-2.5 | 286 theorems / 336 declarations; fresh audit passed | [Project overview](Supermodularity/01_Lattices/README.md) |
 | [Supermodularity/02_SupermodularFunctions](Supermodularity/02_SupermodularFunctions/README.md) | Sections 2.6-2.7 | 381 theorems / 430 declarations; fresh audit passed | [Project overview](Supermodularity/02_SupermodularFunctions/README.md) |
+| [Supermodularity/03_ComparativeStatics](Supermodularity/03_ComparativeStatics/README.md) | Sections 2.1, 2.8-2.9 | 192 theorems / 239 declarations; fresh audit passed | [Project overview](Supermodularity/03_ComparativeStatics/README.md) |
 
-Implemented Topkis projects: 01, 02.
+Implemented Topkis projects: 01, 02, 03.
 
 ## Build and verify
 
