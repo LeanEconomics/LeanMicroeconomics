@@ -1,0 +1,2987 @@
+{
+  "checked_at_utc": "2026-12-24T19:37:56.040738+00:00",
+  "theorems": 286,
+  "module_theorems": {
+    "TopkisLattices/Basics.lean": 3,
+    "TopkisLattices/Orders.lean": 21,
+    "TopkisLattices/Sublattices.lean": 40,
+    "TopkisLattices/SublatticeStructure.lean": 32,
+    "TopkisLattices/GeneratingFunctions.lean": 29,
+    "TopkisLattices/InequalitySystems.lean": 13,
+    "TopkisLattices/IncreasableCovers.lean": 19,
+    "TopkisLattices/Completeness.lean": 27,
+    "TopkisLattices/IntervalTopology.lean": 28,
+    "TopkisLattices/InducedOrder.lean": 48,
+    "TopkisLattices/FixedPoints.lean": 22,
+    "TopkisLattices/DavisConverse.lean": 4
+  },
+  "audited_declarations": 336,
+  "declarations": [
+    {
+      "name": "Topkis.Lattices.InducedLE",
+      "kind": "def",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.WeakInducedLE",
+      "kind": "def",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IncreasingCorrOn",
+      "kind": "def",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.DecreasingCorrOn",
+      "kind": "def",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.sectionAt",
+      "kind": "def",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete",
+      "kind": "structure",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.mk",
+      "kind": "constructor",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.isSublattice",
+      "kind": "projection",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.exists_isLUB",
+      "kind": "projection",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.exists_isGLB",
+      "kind": "projection",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.inducedLE_self_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IncreasingCorrOn.isSublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_sectionAt",
+      "kind": "theorem",
+      "module": "TopkisLattices/Basics.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_lt_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_dual",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_covers_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_chain_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_1_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_1_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_1_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.indicatorVector",
+      "kind": "def",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_1_d",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.LexLE",
+      "kind": "def",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lexLE_iff_toLex_le",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_1_e",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_maximal_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_greatest_maximal",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_greatest_unique",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_any_number_of_maximal",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_maximal_unordered",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_finite_maximal",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_increasing",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_nondecreasing_not_increasing",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_increasing_set_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_increasing_set_indicator",
+      "kind": "theorem",
+      "module": "TopkisLattices/Orders.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_d",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_d_apply",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_3_e",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_isSublattice_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_sublattice_is_lattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_sublattice_trans",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fourPoints",
+      "kind": "def",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fourPoints_mem",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_4",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_5_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_5_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_5_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_5_d",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_5_e",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_closure",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.continuousSup_continuousInf_pi",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_closure_real",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.budgetSet",
+      "kind": "def",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.cumulativeBudgetSet",
+      "kind": "def",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.partialSums",
+      "kind": "def",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_6_unit_vectors",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_6_not_sublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_6_sublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.partialSums_eq_add",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.partialSums_pred",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_6_bijection",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_maximal_is_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_1",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_1_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_compact_maximal_of_strictMono",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_compact_maximal",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_no_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_projection_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_3_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_3_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_3_b_fst",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_3_a_fst",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isSublattice_image_eval",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isSublattice_image_pair",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_convex_analogues",
+      "kind": "theorem",
+      "module": "TopkisLattices/Sublattices.lean"
+    },
+    {
+      "name": "Topkis.Lattices.bivariateSet",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBivariateSet",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isSublattice_bivariateSet",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.exists_apply_eq_pair",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_bivariate_sublattice_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_of_forall_pair",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_iff_forall_pair",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_4_projections",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.card_unordered_pairs",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.card_ordered_pairs",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.out_fst_ne_out_snd",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.forall_unordered_pairs_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_4",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.bimonotoneHull\u2081",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.bimonotoneHull\u2082",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_bimonotoneHull\u2081",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_bimonotoneHull\u2082",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.subset_bimonotoneHull",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotone",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_bimonotone_iff_hull",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_hull_bimonotone",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_hull_minimal",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_bimonotone_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_hull_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_hull_not_sublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_5_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_5_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_5_b_interval",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_5_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneSet",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isBimonotoneSet_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneSet.isSublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_iff_forall_hull",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.pairHull",
+      "kind": "def",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.mem_pairHull",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.pairHull_spec",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_1_hulls",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_1",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_1_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/SublatticeStructure.lean"
+    },
+    {
+      "name": "Topkis.Lattices.levelSet",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsGeneralizedIndicator",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsPointwiseInf",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isGeneralizedIndicator_ite",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_indicator",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_generalizedIndicator_levelSets",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_generalizedIndicator_levelSets_printed_false",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_levelSet_of_set",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSublatticeGenerating",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isSublatticeGenerating_iff_min_le",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isSublatticeGenerating_iff_lt",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_generalizedIndicator_sublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsPointwiseInf.levelSet_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_6_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_6_b_necessity",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_6_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsUnivariate",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBivariate",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneIn",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneFun",
+      "kind": "def",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_dependsOn_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_bimonotone_fun_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneFun.isBivariate",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_indicator_bivariate",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_indicator_bimonotone",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_levelSet_bimonotone",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_d",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_e",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.exists_isLUB_of_exists_isGLB",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.exists_envelope",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_a_explicit",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_b_explicit",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_2_f",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_generating_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/GeneratingFunctions.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSeparable",
+      "kind": "def",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.separable_sum_update_pair",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.separable_pair_opposite",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_2_7",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.real_exists_isGLB",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsBimonotoneTwo",
+      "kind": "def",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_a_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_a_converse",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_a_system",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.system_isSublattice_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.linear_isSublatticeGenerating_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_2_7_d",
+      "kind": "theorem",
+      "module": "TopkisLattices/InequalitySystems.lean"
+    },
+    {
+      "name": "Topkis.Lattices.CorrespondsTo",
+      "kind": "def",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsIncreasable",
+      "kind": "def",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsIncreasableCover",
+      "kind": "def",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsIncreasableCover.eq_of_subset",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.CorrespondsTo.apply_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.correspondsTo_setOf_lt",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isIncreasable_empty",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_increasableCover_iff_covBy",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_increasable_sublattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.exists_increasableCover_subset",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsIncreasableCover.eq_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isIncreasableCover_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.isIncreasable_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_3_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_3_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_2_3_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_cover_univ",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_cover_bivariate",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_cover_real",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_corresponds_not_covBy",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_cover_equal_components",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.quadrantAndDiagonal",
+      "kind": "def",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_2_cover_depends_on_point",
+      "kind": "theorem",
+      "module": "TopkisLattices/IncreasableCovers.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn",
+      "kind": "structure",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn.mk",
+      "kind": "constructor",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn.exists_sup",
+      "kind": "projection",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn.exists_inf",
+      "kind": "projection",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn.exists_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsCompleteLatticeOn.exists_isLeast",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.exists_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.exists_isLeast",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.isLUB_mem",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.isGLB_mem",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_empty",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSubcomplete.inter",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_pi",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_finite_subcomplete",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_sublattice_of_finite",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_finite_complete",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_univ",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_univ_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_complete_iff_completeLattice",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.completeness_on_iff_subtype",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_complete_greatest_least",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_sup_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_inf_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_subcomplete_complete",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_inter_Ici",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_inter_Iic",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_inter_Icc",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_closed_interval",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_closed_interval_empty_printed_false",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_complete_not_subcomplete",
+      "kind": "theorem",
+      "module": "TopkisLattices/Completeness.lean"
+    },
+    {
+      "name": "Topkis.Lattices.intervalSubbasis",
+      "kind": "abbrev",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.intervalTopology",
+      "kind": "abbrev",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsClosedInterval",
+      "kind": "def",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_isClosed_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_isClosed_interval",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_interval_topology_closed",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_product_topology_closed",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_isClosed_of_interval",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_interval_topology_chain",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_isCompact_of_subbasis",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_exists_isLUB",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_isSubcomplete_of_isCompact",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_interval_subcomplete_iff_compact",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_frink",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_birkhoff",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_product_subbasis",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_product_subcomplete_iff_compact",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.topology_subcomplete_iff_compact_chains",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_3_1",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_3_1_chain",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_compact_sup_inf_eq",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_3_1_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_3_1_least",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_3_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_interval_closed_relatively_closed",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.gapSet",
+      "kind": "abbrev",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_gap_complete",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_gap_compact",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_gap_relatively_closed",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_interval_closed_product_closed",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_frink_product",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_3_half_plane",
+      "kind": "theorem",
+      "module": "TopkisLattices/IntervalTopology.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_4_1_antisymm",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_4_1_trans",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_not_antisymm",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_not_transitive",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.nonemptySublattices",
+      "kind": "abbrev",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_reflexive_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.inducedPartialOrder",
+      "kind": "abbrev",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_1",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_increasing_iff_monotone",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IncreasingCorrOn.mono",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.induced_decreasing_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.induced_singleton_corr",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.induced_iInter",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.induced_inter",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_2_inter",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_Ici_increasing",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_Iic_increasing",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_4_1_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_4_1_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_4_1_c",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_4_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.IsSelectionOn",
+      "kind": "def",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_4_2_sup",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_4_2_inf",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_least",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_subcomplete",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_finite",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_compact",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_3_compact_general",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_4_sup",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_4_inf",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_exists_ordered_selection",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_all_selections_ordered",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_selection_orders_strict",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_5_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_5_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_increasing_iff_sections",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example243Set",
+      "kind": "abbrev",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_4_3",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.lemma_2_4_3",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_6",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_weak_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_weak_refl",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_weak_trans",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_weak_not_antisymm",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_induced_weak",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_4_weak_not_induced",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_7",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_4_7_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/InducedOrder.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_fixed_point_singleton",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fixedPoint_greatest",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fixedPoint_least",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_1_a_greatest_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_1_a_least_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_1_b_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_1_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_1_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_1_a_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_1_b_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_1_a",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_1_b",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example251Fun",
+      "kind": "def",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.example_2_5_1",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fixedPoint_corr_left",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_2_a_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_2_b_greatest_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_2_b_least_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.fixedPoint_strict",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_2_c_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.theorem_2_5_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_2_on",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.corollary_2_5_2",
+      "kind": "theorem",
+      "module": "TopkisLattices/FixedPoints.lean"
+    },
+    {
+      "name": "Topkis.Lattices.davis_wellOrdered_cofinal",
+      "kind": "theorem",
+      "module": "TopkisLattices/DavisConverse.lean"
+    },
+    {
+      "name": "Topkis.Lattices.davis_exists_isLUB",
+      "kind": "theorem",
+      "module": "TopkisLattices/DavisConverse.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_davis",
+      "kind": "theorem",
+      "module": "TopkisLattices/DavisConverse.lean"
+    },
+    {
+      "name": "Topkis.Lattices.claim_2_5_davis_iff",
+      "kind": "theorem",
+      "module": "TopkisLattices/DavisConverse.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.Lattices.InducedLE": [],
+    "Topkis.Lattices.WeakInducedLE": [],
+    "Topkis.Lattices.IncreasingCorrOn": [],
+    "Topkis.Lattices.DecreasingCorrOn": [],
+    "Topkis.Lattices.sectionAt": [],
+    "Topkis.Lattices.IsSubcomplete": [],
+    "Topkis.Lattices.IsSubcomplete.mk": [],
+    "Topkis.Lattices.IsSubcomplete.isSublattice": [],
+    "Topkis.Lattices.IsSubcomplete.exists_isLUB": [],
+    "Topkis.Lattices.IsSubcomplete.exists_isGLB": [],
+    "Topkis.Lattices.inducedLE_self_iff": [],
+    "Topkis.Lattices.IncreasingCorrOn.isSublattice": [],
+    "Topkis.Lattices.mem_sectionAt": [],
+    "Topkis.Lattices.claim_2_2_lt_iff": [],
+    "Topkis.Lattices.claim_2_2_dual": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_covers_iff": [],
+    "Topkis.Lattices.claim_2_2_chain_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_1_c": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.indicatorVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.LexLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lexLE_iff_toLex_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_maximal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_greatest_maximal": [],
+    "Topkis.Lattices.claim_2_2_greatest_unique": [],
+    "Topkis.Lattices.claim_2_2_any_number_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_maximal_unordered": [],
+    "Topkis.Lattices.claim_2_2_finite_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_increasing": [],
+    "Topkis.Lattices.claim_2_2_nondecreasing_not_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_increasing_set_iff": [],
+    "Topkis.Lattices.claim_2_2_increasing_set_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_3_b": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_3_d": [
+      "propext"
+    ],
+    "Topkis.Lattices.example_2_2_3_d_apply": [],
+    "Topkis.Lattices.example_2_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_3_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_isSublattice_iff": [],
+    "Topkis.Lattices.claim_2_2_sublattice_is_lattice": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_2_sublattice_trans": [
+      "propext"
+    ],
+    "Topkis.Lattices.fourPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.fourPoints_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_5_b": [
+      "propext"
+    ],
+    "Topkis.Lattices.example_2_2_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_5_d": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_5_e": [],
+    "Topkis.Lattices.claim_2_2_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.continuousSup_continuousInf_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_closure_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.budgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.cumulativeBudgetSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.partialSums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_6_unit_vectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_6_not_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_6_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.partialSums_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.partialSums_pred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_6_bijection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_maximal_is_greatest": [],
+    "Topkis.Lattices.lemma_2_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_1_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_compact_maximal_of_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_compact_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_no_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_projection_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_3_a": [
+      "propext"
+    ],
+    "Topkis.Lattices.lemma_2_2_3_b": [],
+    "Topkis.Lattices.lemma_2_2_3_b_fst": [],
+    "Topkis.Lattices.lemma_2_2_3_a_fst": [
+      "propext"
+    ],
+    "Topkis.Lattices.isSublattice_image_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.isSublattice_image_pair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_convex_analogues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.bivariateSet": [],
+    "Topkis.Lattices.IsBivariateSet": [],
+    "Topkis.Lattices.isSublattice_bivariateSet": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.exists_apply_eq_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_bivariate_sublattice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.mem_of_forall_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.mem_iff_forall_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_4_projections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.card_unordered_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.card_ordered_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.out_fst_ne_out_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.forall_unordered_pairs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.bimonotoneHull\u2081": [],
+    "Topkis.Lattices.bimonotoneHull\u2082": [],
+    "Topkis.Lattices.mem_bimonotoneHull\u2081": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.mem_bimonotoneHull\u2082": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.subset_bimonotoneHull": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsBimonotone": [],
+    "Topkis.Lattices.claim_2_2_bimonotone_iff_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_hull_bimonotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_hull_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_bimonotone_chains": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_2_hull_chains": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_hull_not_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_5_a": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_5_b": [
+      "propext"
+    ],
+    "Topkis.Lattices.lemma_2_2_5_b_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_5_c": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsBimonotoneSet": [],
+    "Topkis.Lattices.isBimonotoneSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsBimonotoneSet.isSublattice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.mem_iff_forall_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.pairHull": [],
+    "Topkis.Lattices.mem_pairHull": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.pairHull_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_1_hulls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_1_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.levelSet": [],
+    "Topkis.Lattices.IsGeneralizedIndicator": [],
+    "Topkis.Lattices.IsPointwiseInf": [],
+    "Topkis.Lattices.isGeneralizedIndicator_ite": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_2_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_generalizedIndicator_levelSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_generalizedIndicator_levelSets_printed_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_levelSet_of_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSublatticeGenerating": [],
+    "Topkis.Lattices.isSublatticeGenerating_iff_min_le": [
+      "propext"
+    ],
+    "Topkis.Lattices.isSublatticeGenerating_iff_lt": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_2_generalizedIndicator_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsPointwiseInf.levelSet_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_6_a": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_6_b_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsUnivariate": [],
+    "Topkis.Lattices.IsBivariate": [],
+    "Topkis.Lattices.IsBimonotoneIn": [],
+    "Topkis.Lattices.IsBimonotoneFun": [],
+    "Topkis.Lattices.claim_2_2_dependsOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_bimonotone_fun_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsBimonotoneFun.isBivariate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_indicator_bivariate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_indicator_bimonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_levelSet_bimonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_c": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.exists_isLUB_of_exists_isGLB": [],
+    "Topkis.Lattices.exists_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_a_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_b_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_generating_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.separable_sum_update_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.separable_pair_opposite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.real_exists_isGLB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsBimonotoneTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_a_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_a_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_a_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.system_isSublattice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.linear_isSublatticeGenerating_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_2_7_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.CorrespondsTo": [
+      "propext"
+    ],
+    "Topkis.Lattices.IsIncreasable": [
+      "propext"
+    ],
+    "Topkis.Lattices.IsIncreasableCover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsIncreasableCover.eq_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.CorrespondsTo.apply_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.correspondsTo_setOf_lt": [
+      "propext"
+    ],
+    "Topkis.Lattices.isIncreasable_empty": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_2_increasableCover_iff_covBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_increasable_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.exists_increasableCover_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsIncreasableCover.eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.isIncreasableCover_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.isIncreasable_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_cover_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_cover_bivariate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_cover_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_corresponds_not_covBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_cover_equal_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.quadrantAndDiagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_2_cover_depends_on_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsCompleteLatticeOn": [],
+    "Topkis.Lattices.IsCompleteLatticeOn.mk": [],
+    "Topkis.Lattices.IsCompleteLatticeOn.exists_sup": [],
+    "Topkis.Lattices.IsCompleteLatticeOn.exists_inf": [],
+    "Topkis.Lattices.IsCompleteLatticeOn.exists_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsCompleteLatticeOn.exists_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSubcomplete.exists_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSubcomplete.exists_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSubcomplete.isLUB_mem": [],
+    "Topkis.Lattices.IsSubcomplete.isGLB_mem": [],
+    "Topkis.Lattices.completeness_empty": [],
+    "Topkis.Lattices.completeness_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSubcomplete.inter": [],
+    "Topkis.Lattices.completeness_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_finite_subcomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_sublattice_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_finite_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.completeness_univ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.completeness_univ_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_complete_iff_completeLattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.completeness_on_iff_subtype": [],
+    "Topkis.Lattices.claim_2_3_complete_greatest_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_sup_eq": [],
+    "Topkis.Lattices.claim_2_3_inf_eq": [],
+    "Topkis.Lattices.claim_2_3_subcomplete_complete": [],
+    "Topkis.Lattices.claim_2_5_inter_Ici": [],
+    "Topkis.Lattices.claim_2_5_inter_Iic": [],
+    "Topkis.Lattices.claim_2_5_inter_Icc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_closed_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_closed_interval_empty_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_complete_not_subcomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.intervalSubbasis": [],
+    "Topkis.Lattices.intervalTopology": [],
+    "Topkis.Lattices.IsClosedInterval": [],
+    "Topkis.Lattices.topology_isClosed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_isClosed_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_interval_topology_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_product_topology_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_isClosed_of_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_interval_topology_chain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_isCompact_of_subbasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_exists_isLUB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_isSubcomplete_of_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_interval_subcomplete_iff_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_frink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_birkhoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_product_subbasis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_product_subcomplete_iff_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.topology_subcomplete_iff_compact_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_3_1_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_compact_sup_inf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_3_1_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_3_1_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_interval_closed_relatively_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.gapSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_gap_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_gap_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_gap_relatively_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_interval_closed_product_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_frink_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_3_half_plane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_singleton": [
+      "propext"
+    ],
+    "Topkis.Lattices.lemma_2_4_1_antisymm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_4_1_trans": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_4_not_antisymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_not_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.nonemptySublattices": [],
+    "Topkis.Lattices.claim_2_4_reflexive_iff": [],
+    "Topkis.Lattices.inducedPartialOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_increasing_iff_monotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IncreasingCorrOn.mono": [],
+    "Topkis.Lattices.induced_decreasing_iff": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.induced_singleton_corr": [
+      "propext"
+    ],
+    "Topkis.Lattices.induced_iInter": [
+      "propext"
+    ],
+    "Topkis.Lattices.induced_inter": [],
+    "Topkis.Lattices.theorem_2_4_2": [
+      "propext"
+    ],
+    "Topkis.Lattices.theorem_2_4_2_inter": [],
+    "Topkis.Lattices.claim_2_4_Ici_increasing": [],
+    "Topkis.Lattices.claim_2_4_Iic_increasing": [],
+    "Topkis.Lattices.example_2_4_1_a": [],
+    "Topkis.Lattices.example_2_4_1_b": [],
+    "Topkis.Lattices.example_2_4_1_c": [],
+    "Topkis.Lattices.example_2_4_2": [
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.IsSelectionOn": [],
+    "Topkis.Lattices.lemma_2_4_2_sup": [],
+    "Topkis.Lattices.lemma_2_4_2_inf": [],
+    "Topkis.Lattices.theorem_2_4_3_greatest": [],
+    "Topkis.Lattices.theorem_2_4_3_least": [],
+    "Topkis.Lattices.theorem_2_4_3_subcomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_3_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_3_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_3_compact_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_4_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_4_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_exists_ordered_selection": [],
+    "Topkis.Lattices.claim_2_4_all_selections_ordered": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_4_selection_orders_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_5_a": [
+      "propext"
+    ],
+    "Topkis.Lattices.theorem_2_4_5_b": [
+      "propext"
+    ],
+    "Topkis.Lattices.claim_2_4_increasing_iff_sections": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example243Set": [
+      "propext"
+    ],
+    "Topkis.Lattices.example_2_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.lemma_2_4_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_weak_iff": [],
+    "Topkis.Lattices.claim_2_4_weak_refl": [],
+    "Topkis.Lattices.claim_2_4_weak_trans": [],
+    "Topkis.Lattices.claim_2_4_weak_not_antisymm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_4_induced_weak": [],
+    "Topkis.Lattices.claim_2_4_weak_not_induced": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_4_7": [],
+    "Topkis.Lattices.theorem_2_4_7_iff": [],
+    "Topkis.Lattices.claim_2_5_fixed_point_singleton": [],
+    "Topkis.Lattices.fixedPoint_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.fixedPoint_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_1_a_greatest_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_1_a_least_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_1_b_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_1_a_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_1_b_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example251Fun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.example_2_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.fixedPoint_corr_left": [],
+    "Topkis.Lattices.theorem_2_5_2_a_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_2_b_greatest_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_2_b_least_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.fixedPoint_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_2_c_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.theorem_2_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_2_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.corollary_2_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.davis_wellOrdered_cofinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.davis_exists_isLUB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_5_davis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.Lattices.claim_2_5_davis_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisLattices/Basics.lean": "5ec29de8bb0a0ec801d16714914f3d79768afbe5dd2f1f5b5d528512de949845",
+    "TopkisLattices/Orders.lean": "5575b7e5c9942141d0684546ab8466c4aebccb72bc4ef37cc2d12f7d794a3020",
+    "TopkisLattices/Sublattices.lean": "b087d1f72769338271ecd4b9b9fff3279eaa4852fd1c1dbfa8189f330f1eb59f",
+    "TopkisLattices/SublatticeStructure.lean": "7e65c465dca1deb544ad02b604031808ef39e73e7e7c95e9c86a17a1bf32aba6",
+    "TopkisLattices/GeneratingFunctions.lean": "1330d1b78217aa21b03e2cb66fc2ec29af4ecc64d8b2bf164d80e84c4e112edd",
+    "TopkisLattices/InequalitySystems.lean": "2be5cba6293dcea5848c680c2ccf69ea28e407e9f2a555b813a78edb3442134b",
+    "TopkisLattices/IncreasableCovers.lean": "129d0e7e3e1e92f6bc544fee3f1aa4efe241a8369aac1a1d92c4cf4c8bdf821f",
+    "TopkisLattices/Completeness.lean": "4609eb84f1c4f933fb73ab7c30fb9ea094bfa04c903039b5272e27f295f66959",
+    "TopkisLattices/IntervalTopology.lean": "eb7dedea410f3637790e1e1c3fd610a3d76b5637a69ebe7e519a9ecaccf3a996",
+    "TopkisLattices/InducedOrder.lean": "a433b14c9854ecfadfc4c6e03f47e89be1344c33a21a39ca3f15f0ab00f0f962",
+    "TopkisLattices/FixedPoints.lean": "fd94b85b9dd2d58b0b6d2a51b868c9c3cc781ccf150f8b895a394281810656bc",
+    "TopkisLattices/DavisConverse.lean": "f176c16161fddf412da767cd9391c5b8124d54683d1f75a5aaf36a25276d743e",
+    "TopkisLattices.lean": "17be1fb848025d228df84c5df983c1df60dc377a948688a06e9ddc1a91b077b7",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "4fdf2aa20e93ee59ab9cb7b156b03ea916ab4c16c1079f6808f56a92ae1d321f",
+    "lake-manifest.json": "cdfb6f23de8b56c7417d802e62ba1064ae10cf8546cfcb21948b7856321293e0",
+    "proof-manifest.json": "8098bf69d7525c77cd896bc44874b59dbe24b753af1786ce455ebdd5c11579be",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "e39fab3bf8709e53a95acb83b617835bd359d95c914818e567dd4f45a2fc6204",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 2.2-2.5: lattices, sublattices, the induced set order and fixed points.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 2.2-2.5, pp. 11-41. Exact scope: docs/source-map.md."
+}

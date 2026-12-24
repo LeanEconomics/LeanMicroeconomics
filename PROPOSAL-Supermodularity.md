@@ -16,7 +16,7 @@ about twenty unnumbered worked models. There are no exercises.
 
 **Target.** This repository, in a new top-level folder `Supermodularity/`.
 
-**Status.** All nine decisions in section 6 approved 25 December 2026. No Lean has been written yet.
+**Status.** All nine decisions in section 6 approved 25 December 2026. Progress is in the README.
 
 ---
 
