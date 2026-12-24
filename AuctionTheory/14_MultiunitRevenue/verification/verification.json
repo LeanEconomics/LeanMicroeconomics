@@ -1,0 +1,3038 @@
+{
+  "checked_at_utc": "2026-12-24T12:37:02.046762+00:00",
+  "theorems": 236,
+  "module_theorems": {
+    "KrishnaMultiunitRevenue/SubgradientIntegrals.lean": 9,
+    "KrishnaMultiunitRevenue/AuctionForms.lean": 16,
+    "KrishnaMultiunitRevenue/PayoffEquivalence.lean": 23,
+    "KrishnaMultiunitRevenue/UniformBidFunction.lean": 29,
+    "KrishnaMultiunitRevenue/SecondUnitModel.lean": 20,
+    "KrishnaMultiunitRevenue/TwoBidAuctions.lean": 24,
+    "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean": 9,
+    "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean": 15,
+    "KrishnaMultiunitRevenue/ThreeBidAuctions.lean": 11,
+    "KrishnaMultiunitRevenue/UniformExample.lean": 18,
+    "KrishnaMultiunitRevenue/PositiveRevenue.lean": 10,
+    "KrishnaMultiunitRevenue/UniformSignals.lean": 8,
+    "KrishnaMultiunitRevenue/SingleUnitRevenue.lean": 10,
+    "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean": 10,
+    "KrishnaMultiunitRevenue/StrongBidderExample.lean": 13,
+    "KrishnaMultiunitRevenue/FlatDemandExample.lean": 11
+  },
+  "audited_declarations": 298,
+  "declarations": [
+    {
+      "name": "Krishna.MultiunitRevenue.IsSubgradientOn",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.subgradient_convexOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.abs_dotProduct_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.subgradient_lipschitz",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.subgradient_path",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.subgradient_ray",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.subgradient_ae_unique",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_convex_line",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_convex_line_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_normal",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SubgradientIntegrals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm",
+      "kind": "structure",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.lottery",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.pay",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.nonneg",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.sum_one",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.feasible",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.winProb",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.winProb_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.payoff",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.game",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.footnote_14_1",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.allocProb",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.expPay",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular",
+      "kind": "structure",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.lottery_meas",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.pay_meas",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.pay_int",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.winProb_meas",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.IsRegular.winProb_int",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.allocProb_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.abs_allocProb_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.AuctionForm.interim_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_sum",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_winProb",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_game",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_winProb_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ofFormat_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.pay_bounds",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.isRegular_of_bounded",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/AuctionForms.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.maxPayoff",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.maxPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.valueVectors",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.typeOf",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.typeOf_spec",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.maxPayoff_subgradient",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.payoff_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.smul_mem_valueSet",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.convex_valueSet",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.allocVec",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.allocVec_coe",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.abs_allocVec_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_1",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_2",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_3",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_payoff_convex",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_4",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_5",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_path_independent",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_selection",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.proposition_14_1",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.proposition_14_1_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.valueSet_volume_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.proposition_14_1_ae",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.expRevenue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.expRevenue_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_direct",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PayoffEquivalence.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.omega_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.tail_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.tail_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.mem_openSupport_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.tailInv_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.tailInv_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_of_nonpos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_of_ge",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_lt",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_monotone",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_measurable",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_lt_self",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_9",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_surjOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.integrable_mul_density",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.integrable_uniformBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformBid_equation",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_9_unique",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_integral_unique",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_integrating_factor",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_10",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformBidFunction.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.threeValue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.threeValue_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_firstValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_secondValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_threeValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw",
+      "kind": "structure",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.prob",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.top",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.cdf",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.map_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.ae_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsSecondUnitLaw.pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.aestronglyMeasurable_of_monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.secondUnit_integral",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.secondUnit_prob",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_sub_ge",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_sub_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_optimal",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform_top",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform_f",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform_F",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform_isSecondUnitLaw",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SecondUnitModel.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.extraUnit",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.extraUnit_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.extraUnit_add",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.extraUnit_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_extraUnit",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.extraAlloc",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBidForm",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsPricing",
+      "kind": "structure",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsPricing.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsPricing.meas",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.IsPricing.bound",
+      "kind": "projection",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.vickreyPay",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformPay",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryPay",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.isPricing_vickrey",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.isPricing_uniform",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.isPricing_discriminatory",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_winProb",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBidGame",
+      "kind": "abbrev",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_integral",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_rivalSecond",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_interim",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_allocProb",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_expPay",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_isBNE",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_interim_at",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.exists_cutoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.padBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.tieAverage_totalValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.twoBid_eq_format",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_vickrey_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_vickrey_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_6",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformStrategy",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_uniformStrategy",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformPay_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_uniform_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_8",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.zeroBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.zeroType",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_7",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_uniform_unique",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.one_add_F_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid_mul",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowMean_continuous",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid_continuous",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryBid_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryStrategy",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_discriminatoryStrategy",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_interim",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_flat_demand",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_flat_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_discriminatory_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_12",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_11",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_13",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.totalValue_three",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniformThree",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_padBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_uniform_threeBids",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_vickrey_threeBids",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryThree",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_threePayoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_discriminatoryThree",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryThree_interim",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatoryThree_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_discriminatory_threeBids",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_discriminatory_threeBids_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/ThreeBidAuctions.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_extraUnit_pair",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_pays",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.revenue_of_payment",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_same_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.lowerUniform_integral",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_uniformBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_uniform",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_payment",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_discriminatoryBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_discriminatory",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_payments",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_exAnte",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_lowest",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_vickrey_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_uniform_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.equation_14_10_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.example_14_1_exAnte_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_formatPay",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.integrable_formatPay",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.expRevenue_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.single_le_totalValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_bids_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.competing_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_revenue_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_revenue_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.vickrey_revenue_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_example_13_1",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/PositiveRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitLaw",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitLaw_prob",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitLaw_ae",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitLaw_integral",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitLaw_Iic",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitClamp",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitClamp_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unitClamp_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_unitClamp",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.le_of_unitClamp_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/UniformSignals.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.ae_interval_pos_right",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.totalValue_oneUnitBid_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.oneUnit_pay_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.oneUnit_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.zeroValue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_single_equilibria",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_single_allocation",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_single_payments",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_single_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.single_instance",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_multiunit_inefficient",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/SingleUnitRevenue.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.rival_ne",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.competing_two",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.totalValue_two",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.sweep_units",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.sum_two",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.sweep_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flatBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_flatBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.discriminatory_interim_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.uniform_deviation_le",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.shiftedValue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_shiftedValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strongValue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strongBid",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_strongValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_strongBid",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.pairLaw",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.pairLaw_prob",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strongValue_bounds",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_sweep",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_uniform_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_uniform_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_vickrey_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.weak_lt_two",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_discriminatory_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.pairLaw_mean",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.strong_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/StrongBidderExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_uniform_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_uniform_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_discriminatory_optimal",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flatValue",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flatStrategy",
+      "kind": "def",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_flatValue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.measurable_flatStrategy",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_discriminatory_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_inner_max",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_inner_min",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.unit_pair_integral",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.flat_example_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    },
+    {
+      "name": "Krishna.MultiunitRevenue.claim_14_no_ranking",
+      "kind": "theorem",
+      "module": "KrishnaMultiunitRevenue/FlatDemandExample.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.MultiunitRevenue.IsSubgradientOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.subgradient_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.abs_dotProduct_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.subgradient_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.subgradient_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.subgradient_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.subgradient_ae_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_convex_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_convex_line_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.winProb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.footnote_14_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.allocProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.expPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.lottery_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.pay_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.pay_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.winProb_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.IsRegular.winProb_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.allocProb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.abs_allocProb_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.AuctionForm.interim_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_winProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ofFormat_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.pay_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.isRegular_of_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.maxPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.maxPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.valueVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.typeOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.typeOf_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.maxPayoff_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.payoff_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.smul_mem_valueSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.convex_valueSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.allocVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.allocVec_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.abs_allocVec_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_payoff_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_path_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.proposition_14_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.proposition_14_1_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.valueSet_volume_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.proposition_14_1_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.expRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.expRevenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.omega_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.tail_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.tail_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.mem_openSupport_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.tailInv_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.tailInv_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_lt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_surjOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.integrable_mul_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.integrable_uniformBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformBid_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_9_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_integral_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_integrating_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.threeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.threeValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_firstValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_secondValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_threeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.map_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.ae_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsSecondUnitLaw.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.aestronglyMeasurable_of_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.secondUnit_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.secondUnit_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_sub_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform_isSecondUnitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.extraUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.extraUnit_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.extraUnit_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.extraUnit_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_extraUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.extraAlloc": [
+      "propext"
+    ],
+    "Krishna.MultiunitRevenue.twoBidForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsPricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsPricing.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsPricing.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.IsPricing.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.vickreyPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.isPricing_vickrey": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.isPricing_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.isPricing_discriminatory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBidGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_rivalSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_allocProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_expPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_isBNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_interim_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.exists_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.padBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.tieAverage_totalValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.twoBid_eq_format": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_vickrey_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_vickrey_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_uniformStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformPay_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_uniform_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.zeroBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.zeroType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_uniform_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.one_add_F_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowMean_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryBid_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_discriminatoryStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_flat_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_flat_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_discriminatory_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.totalValue_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniformThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_padBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_uniform_threeBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_vickrey_threeBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_threePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_discriminatoryThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryThree_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatoryThree_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_discriminatory_threeBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_discriminatory_threeBids_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_extraUnit_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_pays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.revenue_of_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_same_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.lowerUniform_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_uniformBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_discriminatoryBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_discriminatory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_exAnte": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_vickrey_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_uniform_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.equation_14_10_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.example_14_1_exAnte_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_formatPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.integrable_formatPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.expRevenue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.single_le_totalValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_bids_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.competing_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_revenue_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_revenue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.vickrey_revenue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_example_13_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitLaw_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitLaw_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitLaw_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitLaw_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitClamp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitClamp_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unitClamp_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_unitClamp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.le_of_unitClamp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.ae_interval_pos_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.totalValue_oneUnitBid_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.oneUnit_pay_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.oneUnit_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.zeroValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_single_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_single_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_single_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_single_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.single_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_multiunit_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.rival_ne": [
+      "propext"
+    ],
+    "Krishna.MultiunitRevenue.competing_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.totalValue_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.sweep_units": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.sum_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.sweep_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flatBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_flatBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.discriminatory_interim_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.uniform_deviation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.shiftedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_shiftedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strongValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strongBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_strongValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_strongBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.pairLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.pairLaw_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strongValue_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_sweep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_uniform_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_uniform_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_vickrey_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.weak_lt_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_discriminatory_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.pairLaw_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.strong_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_uniform_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_uniform_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_discriminatory_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flatValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flatStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_flatValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.measurable_flatStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_discriminatory_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_inner_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_inner_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.unit_pair_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.flat_example_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultiunitRevenue.claim_14_no_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaMultiunitRevenue/SubgradientIntegrals.lean": "67fd383455a2b7e04080087452ddcdd55a4e307105afa29e2c874def21b582d9",
+    "KrishnaMultiunitRevenue/AuctionForms.lean": "eb19582718126e470aaa6d26b64b17210e0105e7e63bc7236f2b812b876c26cf",
+    "KrishnaMultiunitRevenue/PayoffEquivalence.lean": "4f6ecfa3da680cce6f72a1210fb3844484f3fb1a8070baf0c6bd99d2956f5d84",
+    "KrishnaMultiunitRevenue/UniformBidFunction.lean": "a9c7846ecf23eb1b1be9114d41e0f6621f5b0bc8aa0742d16f331486b11fd3d9",
+    "KrishnaMultiunitRevenue/SecondUnitModel.lean": "9f5e4ffc3c3bc153eaa592ba84404eab99494026bc2e6502bb9882599df4f768",
+    "KrishnaMultiunitRevenue/TwoBidAuctions.lean": "d0cd8fd88fccd681b0318c632596d453822c2cf3308a797d39ab648b37209bf2",
+    "KrishnaMultiunitRevenue/UniformPriceEquilibrium.lean": "8698149cba659d66adc05de05591a52598108e9c3162607095675b91a007725a",
+    "KrishnaMultiunitRevenue/DiscriminatoryEquilibrium.lean": "0d8ea114dca3278bbb877005c3a9116e20b67cf3846e295d03b597965547a480",
+    "KrishnaMultiunitRevenue/ThreeBidAuctions.lean": "f37d6a62dc26028633208cd29888daae10e08dc5fbd235d87d85d25260509e43",
+    "KrishnaMultiunitRevenue/UniformExample.lean": "37c4c06ed80c453294b4189c6d3037360939a9c2b03094eccbf4a2e0a33510c0",
+    "KrishnaMultiunitRevenue/PositiveRevenue.lean": "d47d0beae88dfa96a04ba69cb9c09742975bcff9ed4b975080c1c7bfc4a73aee",
+    "KrishnaMultiunitRevenue/UniformSignals.lean": "fda583b6c4d55f68a427051438861d799cd45f79d2bd73a3cea6ef2750a3302c",
+    "KrishnaMultiunitRevenue/SingleUnitRevenue.lean": "9e5e0d5ac7d6d98e52527d71fa87bd632be8c9000149ed14809989463430a778",
+    "KrishnaMultiunitRevenue/TwoUnitOutcomes.lean": "c2e0a118a101262636cb57a74dd249f2862a045f3aebc202a6be93cff5073d2b",
+    "KrishnaMultiunitRevenue/StrongBidderExample.lean": "d79910900601f5fa0d9a4c2f8cdd5251ba33fd4e7331f37895e4316860afaffa",
+    "KrishnaMultiunitRevenue/FlatDemandExample.lean": "e1452f4735d258f42b526a28da7d89e030a82f95b4072cfdf34edd7f5fbf4808",
+    "KrishnaMultiunitRevenue.lean": "538f84e9f399fb7ab806c6d07c7a0e7fe3b2aa770873586888de12c5aff1522f",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "db19b56ac4ee53a392d964f687c76144f9f6b959ef7fd0423acf9983f4916ace",
+    "lake-manifest.json": "5d03bd566ac000f02b3ebe4c4a29bf334baaa9a255edd9b46e4da1736d6993b5",
+    "proof-manifest.json": "90f569e72cb6ac8ea804739476d7fdb97827990a3c31dbfb3a51ca94157d1a25",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "57b8cc116670d2cf9593dd1b9c1c6416bfb1394598af70aaa7a3f290385d6f59",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 14: revenue equivalence and revenue comparisons for multiunit auctions.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 14, pp. 203-211. Exact scope: docs/source-map.md."
+}

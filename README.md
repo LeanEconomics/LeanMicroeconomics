@@ -193,12 +193,13 @@ through Lake requirements rather than duplicating them.
 | [AuctionTheory/10_InterdependentMechanisms](AuctionTheory/10_InterdependentMechanisms/README.md) | Chapter 10 | 173 theorems / 262 declarations; fresh audit passed | [Project overview](AuctionTheory/10_InterdependentMechanisms/README.md) |
 | [AuctionTheory/11_BiddingRings](AuctionTheory/11_BiddingRings/README.md) | Chapter 11 | 269 theorems / 317 declarations; fresh audit passed | [Project overview](AuctionTheory/11_BiddingRings/README.md) |
 | [AuctionTheory/13_MultiunitPrivate](AuctionTheory/13_MultiunitPrivate/README.md) | Chapters 12-13 | 665 theorems / 881 declarations; fresh audit passed | [Project overview](AuctionTheory/13_MultiunitPrivate/README.md) |
+| [AuctionTheory/14_MultiunitRevenue](AuctionTheory/14_MultiunitRevenue/README.md) | Chapter 14 | 236 theorems / 298 declarations; fresh audit passed | [Project overview](AuctionTheory/14_MultiunitRevenue/README.md) |
 | [AuctionTheory/15_SequentialSales](AuctionTheory/15_SequentialSales/README.md) | Chapter 15 | 383 theorems / 480 declarations; fresh audit passed | [Project overview](AuctionTheory/15_SequentialSales/README.md) |
 | [AuctionTheory/16_NonidenticalObjects](AuctionTheory/16_NonidenticalObjects/README.md) | Chapter 16 | 194 theorems / 319 declarations; fresh audit passed | [Project overview](AuctionTheory/16_NonidenticalObjects/README.md) |
 | [AuctionTheory/17_PackagesPositions](AuctionTheory/17_PackagesPositions/README.md) | Chapter 17 | 192 theorems / 269 declarations; fresh audit passed | [Project overview](AuctionTheory/17_PackagesPositions/README.md) |
 | [AuctionTheory/19_EquilibriumExistence](AuctionTheory/19_EquilibriumExistence/README.md) | Appendix G | 153 theorems / 183 declarations; fresh audit passed | [Project overview](AuctionTheory/19_EquilibriumExistence/README.md) |
 
-Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 13, 15, 16, 17, 19.
+Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 13, 14, 15, 16, 17, 19.
 
 ## Build and verify
 
