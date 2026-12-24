@@ -260,8 +260,9 @@ decisions. Each project is an independent Lean/Mathlib project
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
 | [RevealedPreferenceTheory/01_Foundations](RevealedPreferenceTheory/01_Foundations/README.md) | Chapter 1 | 169 theorems / 230 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/01_Foundations/README.md) |
+| [RevealedPreferenceTheory/02_AbstractChoice](RevealedPreferenceTheory/02_AbstractChoice/README.md) | Chapter 2 | 188 theorems / 253 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/02_AbstractChoice/README.md) |
 
-Implemented Chambers-Echenique projects: 01.
+Implemented Chambers-Echenique projects: 01, 02.
 
 ## Build and verify
 
