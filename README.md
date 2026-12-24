@@ -202,6 +202,21 @@ through Lake requirements rather than duplicating them.
 
 Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 13, 14, 15, 16, 17, 18, 19.
 
+## Laffont and Martimort, *The Theory of Incentives*
+
+A further programme formalizes Jean-Jacques Laffont and David Martimort, *The Theory of
+Incentives I: The Principal-Agent Model*, from the authors' draft of 6 February 2001, under
+`IncentiveTheory/`, with one project for each of Chapters 2-9. The
+[proposal](PROPOSAL-IncentiveTheory.md) gives the project plan and decisions. Each project is an
+independent Lean/Mathlib project `IncentiveTheory/NN_Project/`, with Lake library
+`Incentives<Project>` and namespace `Incentives.<Project>`. Chapter 1, a history of incentives in
+economic thought, has no project; its models return in the later chapters.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Laffont-Martimort project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

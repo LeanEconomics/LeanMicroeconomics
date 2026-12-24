@@ -31,6 +31,11 @@ It also formalizes Krishna, *Auction Theory*, under `AuctionTheory/`; see the Kr
 below and [PROPOSAL-AuctionTheory.md](PROPOSAL-AuctionTheory.md). The MWG section applies to
 it, with the differences listed there.
 
+It also formalizes Laffont and Martimort, *The Theory of Incentives I*, under
+`IncentiveTheory/`; see the Laffont-Martimort section below and
+[PROPOSAL-IncentiveTheory.md](PROPOSAL-IncentiveTheory.md). The MWG section applies to it, with
+the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -186,6 +191,25 @@ Everything in the MWG section applies, with these differences:
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - The local text layer drops minus signs, superscripts and fraction bars. Check every formula
   against the page image; extraction faults are never textbook corrections.
+
+## Laffont-Martimort (`IncentiveTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `IncentiveTheory/NN_Project/`, one for each of Chapters 2-9. The Lake package and
+  library are `Incentives<Project>` and the namespace is `Incentives.<Project>`.
+- The source is the authors' draft of 6 February 2001. Page and item numbers, and all
+  corrections, refer to that draft, not to the published edition.
+- Declarations carry the book's number: `proposition_2_1`, `definition_2_1`, `equation_2_28`. An
+  unnumbered claim is `claim_<chapter>_<descriptive name>`, with the page in the docstring:
+  `**Proposition 2.1** (Laffont-Martimort, p. 50)`.
+- An "optimal contract" is optimal among all incentive-feasible contracts of the stated problem.
+  Constraints that the book drops are checked, existence is proved, and first-order conditions
+  are derived.
+- A verbal proposition is stated as the precise claim that its model supports.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops underlines, overbars and fraction bars. Check every formula against
+  the page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 

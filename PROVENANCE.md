@@ -126,6 +126,16 @@ Chapter 11. The programme is developed with Claude Code (Anthropic) under the us
 Vijay Krishna's *Auction Theory* (2nd edition, 2010) remains copyrighted by its rights holders
 and is not distributed.
 
+## Laffont-Martimort dependency arrangement (Phase 0, 2026-12-25)
+
+The Laffont-Martimort programme (`IncentiveTheory/`) uses the same arrangement: Lake `path`
+requirements on MWG chapters, Tirole and Osborne-Rubinstein projects and earlier
+`IncentiveTheory/` projects, LeanEconomics through those projects at the same pin, and the same
+Mathlib-family revisions. The programme is developed with Claude Code (Anthropic) under the
+user's direction. Jean-Jacques Laffont and David Martimort's *The Theory of Incentives I: The
+Principal-Agent Model* (draft of 6 February 2001) remains copyrighted by its rights holders and
+is not distributed.
+
 ## Kreps Chapters 7–16 continuation (2026-12-03)
 
 At the user's request, the remaining Kreps chapters are developed by dedicated chapter
