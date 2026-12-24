@@ -181,8 +181,9 @@ through Lake requirements rather than duplicating them.
 
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
+| [AuctionTheory/00_Foundations](AuctionTheory/00_Foundations/README.md) | Appendices A–D and F | 637 theorems / 798 declarations; fresh audit passed | [Project overview](AuctionTheory/00_Foundations/README.md) |
 
-No Krishna project is implemented yet.
+Implemented Krishna projects: 00.
 
 ## Build and verify
 
