@@ -1,0 +1,3235 @@
+{
+  "checked_at_utc": "2026-12-24T11:38:00.852197+00:00",
+  "theorems": 194,
+  "module_theorems": {
+    "KrishnaNonidenticalObjects/Packages.lean": 37,
+    "KrishnaNonidenticalObjects/Mechanisms.lean": 17,
+    "KrishnaNonidenticalObjects/VCGMechanism.lean": 21,
+    "KrishnaNonidenticalObjects/EfficientMechanisms.lean": 16,
+    "KrishnaNonidenticalObjects/Substitutes.lean": 10,
+    "KrishnaNonidenticalObjects/Bundling.lean": 23,
+    "KrishnaNonidenticalObjects/BundlingExamples.lean": 22,
+    "KrishnaNonidenticalObjects/AllocationProblem.lean": 8,
+    "KrishnaNonidenticalObjects/LinearOrder.lean": 12,
+    "KrishnaNonidenticalObjects/BudgetAuctions.lean": 28
+  },
+  "audited_declarations": 319,
+  "declarations": [
+    {
+      "name": "Krishna.NonidenticalObjects.PackageValue",
+      "kind": "abbrev",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsPackageValue",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsPackageValue.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsPackageValue.empty",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsPackageValue.mono",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsPackageValue.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isPackageValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.closed",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.convex",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.zero_mem",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.value",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isTypeSet_all",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsTypeSet.smul_mem",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAllocation",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAllocation.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAllocation.cover",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAllocation.disj",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.Allocation",
+      "kind": "abbrev",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.ofAssign",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.mem_ofAssign",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_owner",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.owner",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.mem_alloc_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocationEquiv",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_assign",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_card_allocations",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.giveAll",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.giveAll_self",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.giveAll_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.nonempty_allocation",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.othersWelfare",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsEfficient",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.othersWelfare_update",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_update",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_update_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_le_max",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_efficient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_2",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isEfficient_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_eq_of",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.sum_le_maxWelfare",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_zero_eq_others",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.othersWelfare_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_absent",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.AllocationRule",
+      "kind": "abbrev",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.EfficientOn",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_efficient_rule",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcgPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.update_mem",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_4",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_5",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_5_truthful",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_zero_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcgPay_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcgPay_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_empty_pays_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcgRevenue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcgRevenue_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Packages.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.ray_integral",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.dot",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.dot_smul",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.dot_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.ray_envelope",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.DirectMechanism",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.DirectMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.DirectMechanism.alloc",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.DirectMechanism.pay",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocProb",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.interimPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsRegular",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsRegular.meas",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsRegular.integ",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsCarried",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsIC",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsIR",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsCarried.ae_all",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_alloc_comp",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integrable_alloc_comp",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integral_value_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.interimPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocProb_nonneg_sum",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_1",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocProb_congr",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_1",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.lottery",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.pay",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.nonneg",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.sum_one",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.value",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.allocProb",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.interimPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.IsRegular",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.meas",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.integ",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.IsIC",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.integrable_lottery",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.RandomMechanism.interimPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.footnote_16_1_payoff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.footnote_16_1",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Mechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcg",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcg_strategyProof",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_dominant",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.oneGood",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isPackageValue_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isEfficient_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.update_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.oneGood_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_5_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_value",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurableSet_efficient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_measurable_rule",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_joint",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_vcgPay",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcg_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.interimPayoff_mono",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_vcg_ic",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.vcg_payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_vcg_ir",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_maxWelfare",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integrable_gain",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.efficient_ray",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/VCGMechanism.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.efficient_subgradient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.efficient_ray_dot",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.efficient_payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.efficient_payoff_ge",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_2",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.NoTies",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_2_noTies",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurePreserving_report",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integral_report",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.expectedRevenue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integrable_own_value",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.integrable_vcgPay",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_2_revenue",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_2_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.uniformGood",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.measurable_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.eq_oneGood",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.noTies_instance",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.footnote_16_1_efficient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSubstitutes",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSubmodular",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsComplements",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSupermodular",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSubadditive",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSuperadditive",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAdditive",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSubstitutes.marginal_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_7",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_3",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isComplements_iff_neg",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_9",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_subadditive",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_superadditive",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_additive",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_unrelated",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_identical",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Substitutes.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.bundleValue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isPackageValue_bundle",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exists_bundle",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.bundle_unique",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.bundleValue_univ",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.unbundle",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsBundled",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isBundled_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_unbundle",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_constrained_efficient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_bundle_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.bundle_update_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_discrete",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.revenue_discrete",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.alloc_eq_giveAll",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_giveAll",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_second_price",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.singleBundle",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.singleBundle_parts",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.two_buyers_absent",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.two_buyers_revenue",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_10",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.single_bundle_revenue",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_3",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_3_individually",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_3_strict",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.proposition_16_3_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/Bundling.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.twoGoods",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isPackageValue_twoGoods",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.twoGoods_apply",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.twoGoods_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.twoGoods_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_twoGoods",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.update_twoGoods",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.giveTwo",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.owner_giveTwo",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.eq_giveTwo",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.maxWelfare_twoGoods",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.single_bundle_second_price",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exValues",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.example_16_1_complements",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.example_16_1_welfare",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.example_16_1",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_bundling_inefficient",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_three_buyers",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.lowRevenueValues",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_1_a",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_1_b",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedPackage",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedValue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedValues",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedValuesLiteral",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedAlloc",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.used_arith",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.usedPackage_bounds",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_2_general",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_2_a",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.problem_16_2_a_literal",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BundlingExamples.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsLPFeasible",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsLPFeasible.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsLPFeasible.nonneg",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsLPFeasible.buyer",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsLPFeasible.object",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsIPFeasible",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.objective",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.pair_le_one",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocVar",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocVar_eq_one",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.allocVar_feasible",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.equation_16_11",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_size",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.welfare_additive",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_additive_alloc",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_identical_alloc",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/AllocationProblem.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsAdjacentOnly",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.block",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.mem_block",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.truncValue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.prefixWelfare",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.prefixWelfare_add_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.objectPrice",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.sum_objectPrice",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.value_le_prices",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.objective_le_maxWelfare",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_linear_order",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_linear_order_unique",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.adjacentPairs",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.adjacentValue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.adjacentValue_spec",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.cyclePackage",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.cycleVar",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.cycleVar_feasible",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.objective_cycleVar",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_linear_order_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_relaxation_gap",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/LinearOrder.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_win",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_lose",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_tie",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_congr",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_dominant",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.clockPay_strict",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.rival",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.heldAfter",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.spentAfter",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.marginalB",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.secondPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsDominantSecond",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsDominantSecond.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsDominantSecond.nonneg",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsDominantSecond.afford",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsDominantSecond.best",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.firstPay",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq",
+      "kind": "structure",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.mk",
+      "kind": "constructor",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.nonneg",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.afford",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.second",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.nash",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.IsSequentialEq.undominated",
+      "kind": "projection",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.salesRevenue",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.isDominantSecond_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_second_bid",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_second_bid_top",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.salesValues",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.noBudgets",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exBudgets",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.marginalB_sales",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.secondPay_zero",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.secondPay_one",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.firstPay_noBudgets",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.noBudgets_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_no_budgets",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_no_budgets_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgetBid",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.winPayTwo",
+      "kind": "def",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.winPayTwo_le",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.exBudgets_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgetBid_iff",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgetBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.firstPay_budgets",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_stay_in",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgets_bidder_one",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgets_second",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.budgets_exists",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_budgets",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_budgets_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    },
+    {
+      "name": "Krishna.NonidenticalObjects.claim_16_single_object",
+      "kind": "theorem",
+      "module": "KrishnaNonidenticalObjects/BudgetAuctions.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.NonidenticalObjects.PackageValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsPackageValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsPackageValue.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsPackageValue.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsPackageValue.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsPackageValue.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isPackageValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isTypeSet_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsTypeSet.smul_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAllocation.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAllocation.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAllocation.disj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.Allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.ofAssign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.mem_ofAssign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_owner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.owner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.mem_alloc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocationEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_assign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_card_allocations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.giveAll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.giveAll_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.giveAll_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.nonempty_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.othersWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.othersWelfare_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_update_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_le_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isEfficient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_eq_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.sum_le_maxWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_zero_eq_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.othersWelfare_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_absent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.AllocationRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.EfficientOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_efficient_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcgPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.update_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_5_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_zero_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcgPay_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcgPay_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_empty_pays_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcgRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcgRevenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.ray_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.dot_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.dot_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.ray_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.DirectMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.DirectMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.DirectMechanism.alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.DirectMechanism.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.interimPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsRegular.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsRegular.integ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsCarried": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsCarried.ae_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_alloc_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integrable_alloc_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integral_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.interimPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocProb_nonneg_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocProb_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.allocProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.interimPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.IsRegular.integ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.IsIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.integrable_lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.RandomMechanism.interimPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.footnote_16_1_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.footnote_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcg_strategyProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isPackageValue_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isEfficient_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.update_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.oneGood_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurableSet_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_measurable_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_vcgPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcg_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.interimPayoff_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_vcg_ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.vcg_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_vcg_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_maxWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integrable_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.efficient_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.efficient_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.efficient_ray_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.efficient_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.efficient_payoff_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.NoTies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_2_noTies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurePreserving_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integral_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.expectedRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integrable_own_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.integrable_vcgPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_2_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.uniformGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.measurable_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.eq_oneGood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.noTies_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.footnote_16_1_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsComplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSubadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSuperadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAdditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSubstitutes.marginal_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isComplements_iff_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_subadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_unrelated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.bundleValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isPackageValue_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exists_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.bundle_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.bundleValue_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.unbundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsBundled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isBundled_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_unbundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_constrained_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_bundle_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.bundle_update_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_discrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.revenue_discrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.alloc_eq_giveAll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_giveAll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.singleBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.singleBundle_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.two_buyers_absent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.two_buyers_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.single_bundle_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_3_individually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_3_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.proposition_16_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isPackageValue_twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.twoGoods_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.twoGoods_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.twoGoods_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.update_twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.giveTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.owner_giveTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.eq_giveTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.maxWelfare_twoGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.single_bundle_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.example_16_1_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.example_16_1_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.example_16_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_bundling_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_three_buyers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.lowRevenueValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedPackage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedValuesLiteral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.used_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.usedPackage_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.problem_16_2_a_literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsLPFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsLPFeasible.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsLPFeasible.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsLPFeasible.buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsLPFeasible.object": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsIPFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.pair_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocVar_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.allocVar_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.equation_16_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.welfare_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_additive_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_identical_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsAdjacentOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.mem_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.truncValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.prefixWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.prefixWelfare_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.objectPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.sum_objectPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.value_le_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.objective_le_maxWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_linear_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_linear_order_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.adjacentPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.adjacentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.adjacentValue_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.cyclePackage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.cycleVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.cycleVar_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.objective_cycleVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_linear_order_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_relaxation_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.clockPay_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.rival": [
+      "propext"
+    ],
+    "Krishna.NonidenticalObjects.heldAfter": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.spentAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.marginalB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.secondPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsDominantSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsDominantSecond.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsDominantSecond.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsDominantSecond.afford": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsDominantSecond.best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.firstPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.afford": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.IsSequentialEq.undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.salesRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.isDominantSecond_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_second_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_second_bid_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.salesValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.noBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.marginalB_sales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.secondPay_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.secondPay_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.firstPay_noBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.noBudgets_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_no_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_no_budgets_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgetBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.winPayTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.winPayTwo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.exBudgets_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgetBid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgetBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.firstPay_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_stay_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgets_bidder_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgets_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.budgets_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_budgets_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.NonidenticalObjects.claim_16_single_object": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaNonidenticalObjects/Packages.lean": "501ad39e85e29d80bf72d588c19ea466ab1ec5e6ac2aaa29dbc11a2004a87b22",
+    "KrishnaNonidenticalObjects/Mechanisms.lean": "0a5ae03d143de3198754709c7ceac24c3285c666c49ceeb33d8376a3407b8188",
+    "KrishnaNonidenticalObjects/VCGMechanism.lean": "208525948b0316d78f82e3f0a0c66d482af18d939b2ca34e0d2c2ac5c6fddc7c",
+    "KrishnaNonidenticalObjects/EfficientMechanisms.lean": "cf9e9fc1dd0c95c476088163a71e4396147e885d1c13542ab2016f8814d822a2",
+    "KrishnaNonidenticalObjects/Substitutes.lean": "82e3bcd0ab0138cc9b417d8b5af64c516debe048cebb11a2ca092b23b347e3c7",
+    "KrishnaNonidenticalObjects/Bundling.lean": "5072a40efabfcf3127aa61ce56569b7672f3d19659cf2a27f5d633f2323b1222",
+    "KrishnaNonidenticalObjects/BundlingExamples.lean": "fcb79207f0f0eb1aeb44b679dc185a77af69fe7fbc64d31eb6538ec133c4fb72",
+    "KrishnaNonidenticalObjects/AllocationProblem.lean": "0d38e29da4d7d42ead0a88cc0cc04e593504949c713dfadbec480e8622b185cf",
+    "KrishnaNonidenticalObjects/LinearOrder.lean": "bb4361e02a1985111ef8362f772b749a20b7ec99067076f095def26cf6bb7ba0",
+    "KrishnaNonidenticalObjects/BudgetAuctions.lean": "81ff70dd8c5abbec043f62dcb6729817042c1226660c4560a7474e9f9b5721bf",
+    "KrishnaNonidenticalObjects.lean": "8b43f1a96a173b0b5311c08b5d6246b90d582938e9b2bad200e49df553d7a9b9",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "edf9b02dc4c775b1e410dad652324406633a2246ac68123f9a4c10fee0d4d034",
+    "lake-manifest.json": "ab27111b19e969be62525e835e856575a53e02235975878b8121c6e8b254389f",
+    "proof-manifest.json": "5412de5562219daf7593441096fa67fdca9b04d357d60d2e19d37da692e388a1",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "38c90fea478fe2ca23472b1931344f5e905d857a8163a3f28e6abe99d9779d7e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 16: package values, revenue equivalence, the VCG mechanism, substitutes and complements, bundling, the allocation problem, and budget constraints.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 16, pp. 227-238. Exact scope: docs/source-map.md."
+}
