@@ -248,6 +248,20 @@ project.
 
 Implemented Topkis projects: 01, 02, 03, 04, 05, 06, 07, 08, 09.
 
+## Chambers and Echenique, *Revealed Preference Theory*
+
+A further programme formalizes Christopher P. Chambers and Federico Echenique, *Revealed
+Preference Theory* (Cambridge University Press, 2016), under `RevealedPreferenceTheory/`, in
+eleven projects. The [proposal](PROPOSAL-RevealedPreference.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project
+`RevealedPreferenceTheory/NN_Project/`, with Lake library `CE<Project>` and namespace
+`CE.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Chambers-Echenique project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

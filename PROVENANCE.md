@@ -144,6 +144,15 @@ programme is developed with Claude Code (Anthropic) under the user's direction. 
 Topkis's *Supermodularity and Complementarity* (Princeton University Press, 1998) remains
 copyrighted by its rights holders and is not distributed.
 
+## Chambers-Echenique dependency arrangement (Phase 0, 2026-12-25)
+
+The Chambers-Echenique programme (`RevealedPreferenceTheory/`) uses the same arrangement: Lake
+`path` requirements on Kreps and MWG chapters, `Supermodularity/` projects and earlier
+`RevealedPreferenceTheory/` projects, and the same Mathlib-family revisions. The programme is
+developed with Claude Code (Anthropic) under the user's direction. Christopher P. Chambers and
+Federico Echenique's *Revealed Preference Theory* (Cambridge University Press, 2016) remains
+copyrighted by its rights holders and is not distributed.
+
 ## Kreps Chapters 7–16 continuation (2026-12-03)
 
 At the user's request, the remaining Kreps chapters are developed by dedicated chapter

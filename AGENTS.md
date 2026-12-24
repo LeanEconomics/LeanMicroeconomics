@@ -40,6 +40,11 @@ It also formalizes Topkis, *Supermodularity and Complementarity*, under `Supermo
 the Topkis section below and [PROPOSAL-Supermodularity.md](PROPOSAL-Supermodularity.md). The MWG
 section applies to it, with the differences listed there.
 
+It also formalizes Chambers and Echenique, *Revealed Preference Theory*, under
+`RevealedPreferenceTheory/`; see the Chambers-Echenique section below and
+[PROPOSAL-RevealedPreference.md](PROPOSAL-RevealedPreference.md). The MWG section applies to it,
+with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -231,6 +236,21 @@ Everything in the MWG section applies, with these differences:
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - The local text layer drops primes, brackets, order signs and "not equal" signs. Check every
   formula against the page image; extraction faults are never textbook corrections.
+
+## Chambers-Echenique (`RevealedPreferenceTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `RevealedPreferenceTheory/NN_Project/`, one for each block of chapters in the
+  proposal. The Lake package and library are `CE<Project>` and the namespace is `CE.<Project>`.
+- Declarations carry the book's number: `theorem_2_19`, `lemma_1_12`, `proposition_2_22`; parts
+  get suffixes. An unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the
+  docstring: `**Theorem 2.19** (Chambers-Echenique, p. 26)`.
+- Preferences are plain relations `X → X → Prop`, and order pairs are those of project 01.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- A result that the book only cites is attempted in project 11, and is marked open until proved.
+- The local text layer drops primes and preference symbols. Check every formula against the page
+  image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 
