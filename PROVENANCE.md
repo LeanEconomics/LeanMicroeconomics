@@ -136,6 +136,14 @@ user's direction. Jean-Jacques Laffont and David Martimort's *The Theory of Ince
 Principal-Agent Model* (draft of 6 February 2001) remains copyrighted by its rights holders and
 is not distributed.
 
+## Topkis dependency arrangement (Phase 0, 2026-12-25)
+
+The Topkis programme (`Supermodularity/`) uses the same arrangement: Lake `path` requirements on
+MWG chapters and earlier `Supermodularity/` projects, and the same Mathlib-family revisions. The
+programme is developed with Claude Code (Anthropic) under the user's direction. Donald M.
+Topkis's *Supermodularity and Complementarity* (Princeton University Press, 1998) remains
+copyrighted by its rights holders and is not distributed.
+
 ## Kreps Chapters 7–16 continuation (2026-12-03)
 
 At the user's request, the remaining Kreps chapters are developed by dedicated chapter

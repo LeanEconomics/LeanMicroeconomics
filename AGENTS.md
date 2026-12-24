@@ -36,6 +36,10 @@ It also formalizes Laffont and Martimort, *The Theory of Incentives I*, under
 [PROPOSAL-IncentiveTheory.md](PROPOSAL-IncentiveTheory.md). The MWG section applies to it, with
 the differences listed there.
 
+It also formalizes Topkis, *Supermodularity and Complementarity*, under `Supermodularity/`; see
+the Topkis section below and [PROPOSAL-Supermodularity.md](PROPOSAL-Supermodularity.md). The MWG
+section applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -210,6 +214,23 @@ Everything in the MWG section applies, with these differences:
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - The local text layer drops underlines, overbars and fraction bars. Check every formula against
   the page image; extraction faults are never textbook corrections.
+
+## Topkis (`Supermodularity/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `Supermodularity/NN_Project/`, one for each block of sections in the proposal. The
+  Lake package and library are `Topkis<Project>` and the namespace is `Topkis.<Project>`.
+- Declarations carry the book's number: `theorem_2_8_1`, `lemma_2_6_2`, `corollary_3_9_1`,
+  `example_2_2_7`; parts get suffixes (`theorem_2_4_5_a`). An unnumbered claim is
+  `claim_<section>_<descriptive name>`, with the page in the docstring:
+  `**Theorem 2.8.1** (Topkis, p. 76)`.
+- Results are stated for general lattices and partially ordered sets wherever the book does so.
+- The order on sets is the induced set order `InducedLE` of project 01. The book leaves implicit
+  that ordered sets are nonempty sublattices; a theorem says so where it needs it.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops primes, brackets, order signs and "not equal" signs. Check every
+  formula against the page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 

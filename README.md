@@ -225,6 +225,20 @@ economic thought, has no project; its models return in the later chapters.
 
 Implemented Laffont-Martimort projects: 02, 03, 04, 05, 06, 07, 08, 09.
 
+## Topkis, *Supermodularity and Complementarity*
+
+A further programme formalizes Donald M. Topkis, *Supermodularity and Complementarity* (Princeton
+University Press, 1998), under `Supermodularity/`, in nine projects that follow the book's
+sections. The [proposal](PROPOSAL-Supermodularity.md) gives the project plan and decisions. Each
+project is an independent Lean/Mathlib project `Supermodularity/NN_Project/`, with Lake library
+`Topkis<Project>` and namespace `Topkis.<Project>`. Chapter 1 is a verbal introduction and has no
+project.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Topkis project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:
