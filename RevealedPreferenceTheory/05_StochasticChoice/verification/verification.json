@@ -1,0 +1,4635 @@
+{
+  "checked_at_utc": "2026-12-24T22:31:19.630871+00:00",
+  "theorems": 332,
+  "module_theorems": {
+    "CEStochasticChoice/Definitions.lean": 0,
+    "CEStochasticChoice/StochasticPreferences.lean": 15,
+    "CEStochasticChoice/BlockMarschak.lean": 22,
+    "CEStochasticChoice/Cylinders.lean": 25,
+    "CEStochasticChoice/RevealedStochastic.lean": 16,
+    "CEStochasticChoice/Luce.lean": 16,
+    "CEStochasticChoice/LuceRationalizable.lean": 17,
+    "CEStochasticChoice/IndependentUtility.lean": 5,
+    "CEStochasticChoice/DrawExperiment.lean": 12,
+    "CEStochasticChoice/Gumbel.lean": 9,
+    "CEStochasticChoice/LogitModel.lean": 9,
+    "CEStochasticChoice/McFaddenUniqueness.lean": 12,
+    "CEStochasticChoice/GumbelComplete.lean": 6,
+    "CEStochasticChoice/LotteryBasics.lean": 25,
+    "CEStochasticChoice/ConePolyhedral.lean": 11,
+    "CEStochasticChoice/LotteryMeasure.lean": 5,
+    "CEStochasticChoice/ExpectedNecessity.lean": 22,
+    "CEStochasticChoice/ExpectedSufficiency.lean": 35,
+    "CEStochasticChoice/ExpectedCountable.lean": 12,
+    "CEStochasticChoice/ExpectedCounterexamples.lean": 24,
+    "CEStochasticChoice/LotteryExtension.lean": 12,
+    "CEStochasticChoice/RandomContinuous.lean": 22
+  },
+  "audited_declarations": 457,
+  "declarations": [
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities",
+      "kind": "structure",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.mk",
+      "kind": "constructor",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.P",
+      "kind": "projection",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.nonneg",
+      "kind": "projection",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.eq_zero",
+      "kind": "projection",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.sum_eq_one",
+      "kind": "projection",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.Regular",
+      "kind": "def",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.LIIA",
+      "kind": "def",
+      "module": "CEStochasticChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.StrictUtility",
+      "kind": "abbrev",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strictUtility_nonempty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strictUtility_ext_of_lt",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strictUtility_existsUnique_of_injective",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_strict_preferences",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_strict_preferences_converse",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_utilities_one_to_n",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData",
+      "kind": "structure",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData.mk",
+      "kind": "constructor",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData.P",
+      "kind": "projection",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData.nonneg",
+      "kind": "projection",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData.sum_eq_one",
+      "kind": "projection",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.restrict",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsPreferenceDistribution",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Rationalizes",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.BudgetData.Rationalizable",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ChoiceProbabilities.Rationalizable",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rationalizes_iff_indicator",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.RevealedStochasticPreference",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.RevealedStochasticPreference.exists_preference",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.existsUnique_best",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_best_indicator",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.inducedSystem",
+      "kind": "def",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.inducedSystem_rationalizes",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.eq_inducedSystem",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.uniform_isPreferenceDistribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.observation_7_1_budgets",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.observation_7_1",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/StochasticPreferences.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak",
+      "kind": "def",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak_eq_sum_powerset",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak_empty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_blockMarschak_singleton",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_blockMarschak_singleton_nonneg",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_powerset_eq_add_ssubsets",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.moebius_insert",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.moebius_sum",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_blockMarschak",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lemma_7_4_I",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.alternating_sum_eq_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_blockMarschak_compl",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lemma_7_4_II",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lemma_7_4_II_empty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lemma_7_4_II_univ",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lemma_7_4_II_printed_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rankedAfter",
+      "kind": "def",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strictlyAbove",
+      "kind": "def",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_rankedAfter_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.best_compl_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_best_eq_sum_rankedAfter",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_1",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_3",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.footnote_2_binomial",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.footnote_2",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/BlockMarschak.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cylinder",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.dSequences",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_dSequences",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_strictlyAbove",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_cylinder_cons",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strictlyAbove_eq_of_mem_cylinder",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cylinder_eq_singleton",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_cylinder_eq_sum_cons",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.pathWeight",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.pathDistribution",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.pathWeight_eq_prod",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_cylinder_pathDistribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.upperEvent",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_sorting",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_upperEvent",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_rankedAfter",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_upperEvent_eq_sum_rankedAfter",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.notMem_strictlyAbove",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.pathDistribution_isPreferenceDistribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_rankedAfter_pathDistribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.pathDistribution_flow",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.falmagneStep",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_falmagneStep",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.falmagneStep_nonneg",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak_eq_mul_falmagneStep",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.falmagneDistribution",
+      "kind": "def",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.falmagneDistribution_flow",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_2_III_I",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_2",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_3",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_5_to_7_7",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_4",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Cylinders.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.choiceMatrix",
+      "kind": "def",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.choiceVector",
+      "kind": "def",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rationalizes_iff_linear_system",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_8_7_9",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_10",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_add_budget_constant",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_remove_negative",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_natural_weights",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.revealedStochasticPreference_of_rationalizable",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_violation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.remark_7_5",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_axiom_iff_linear_system",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_2_I_II",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_2_I_III",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_2",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.regularExampleWeight",
+      "kind": "def",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_regularExampleWeight",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.regularExample",
+      "kind": "def",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.regularExampleWeight_mono",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_1_regular_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RevealedStochastic.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.LuceIndex",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.LuceModel",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luce_index_pos",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceSystem",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceSystem_index",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.binaryProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.binaryProb_swap",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_liia_iff_ratio",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_sum_ratio",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_ratio_eq_index",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_11",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_luce_iff_liia",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.deterministicPair",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_positivity_needed",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.StochasticallyPreferred",
+      "kind": "def",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_index_represents",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_preference_relation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_intensity",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_index_unique",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_test",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_bus",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_bus_second_bus_needed",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Luce.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceStep",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceDistribution",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_luceStep",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceFactor",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak_luce",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceFactor_pos",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.blockMarschak_luce_pos",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_6_distribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_6",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rankedAt",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rankedAt_value",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.luceDistribution_eq_prod",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_product_formula",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_series",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_product_steps",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_finite_random_utility",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.halmosTable",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.halmosProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.halmosUtility",
+      "kind": "def",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_halmosProb",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.halmosProb_nonneg",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.halmosUtility_injective",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_halmos",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_bus_rationalizable",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LuceRationalizable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_random_utility",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/IndependentUtility.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_random_utility_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/IndependentUtility.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.footnote_3",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/IndependentUtility.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.iid_probability",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/IndependentUtility.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.canonical_shocks",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/IndependentUtility.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawEvent",
+      "kind": "def",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawPrefix",
+      "kind": "def",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_drawPrefix_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawPrefix_congr",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawPrefix_unique",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawPrefix_step",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.measurableSet_drawPrefix",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.hasSum_drawPrefix",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.drawEvent_eq_iUnion",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_drawEvent",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_drawEvent_partition",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_draw_distribution",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_6_draws",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_drawEvent_not_cover",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/DrawExperiment.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbelMeasure",
+      "kind": "def",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isProbabilityMeasure_gumbel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.integral_expMeasure",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.integral_gumbel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_real_Iic",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cdf_gumbel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.eq_gumbel_of_cdf",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_gumbel_is_cdf",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_noAtoms",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_exp_neg_gumbel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/Gumbel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_logistic_is_cdf",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_logistic",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.equation_7_12",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.weak_choice_eq_integral",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.strict_choice_eq_integral",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_choice_probability",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_7",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_7_exists",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_2_gumbel_difference",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LogitModel.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.GeneratedFrom",
+      "kind": "def",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.TranslationComplete",
+      "kind": "def",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.TranslationCompleteAE",
+      "kind": "def",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.TranslationCompleteAE.translationComplete",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.GeneratedFrom.weak",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.GeneratedFrom.integral",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.eq_of_frequently_right",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.eq_zero_of_ae_of_right",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.integral_cdf_pow",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cdf_functional_equation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cdf_zero_mem_Ioo",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cdf_eq_of_functional_equation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_8",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_8_ae",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_generates",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/McFaddenUniqueness.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.laplace_continuous_transform",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.laplace_unique",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_translationComplete",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.gumbel_translationCompleteAE",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_8_instance",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.proposition_7_8_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/GumbelComplete.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Lottery",
+      "kind": "abbrev",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mixSet",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cell",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.hull",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.expect",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.LinearRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ExtremeRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.MixtureContinuous",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_dot",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_apply",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_mem_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mixSet_nonempty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_one",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mixSet_one",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mixSet_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_left_cancel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mix_right_cancel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.continuous_mix",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cell_subset_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cell_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet_singleton",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cell_disjoint",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_hull",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.extreme_of_mem_cell",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ExtremeRule.eq_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.extremeRule_of_eq_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.not_extreme_of_two",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ExtremeRule.sum_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_scale_translation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_independence",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryBasics.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.normalCone",
+      "kind": "def",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet_eq_normalCone",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsPolyhedralCone",
+      "kind": "def",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_convex_cone",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_translate",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_cone_representation",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_polyhedral",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_pointed_cone_printed_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_closed_cone_printed_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.posHull",
+      "kind": "def",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_pos_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_scale_into_hull",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.weightedSum",
+      "kind": "def",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_weighted_eq_inter",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_weights_invariant",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ConePolyhedral.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.compactSpace_lottery",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.choiceMeasure",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.choiceMeasure_apply",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_borel_measure",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.integral_choiceMeasure",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.choiceProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_mixtureContinuous_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryMeasure.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb",
+      "kind": "structure",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.mk",
+      "kind": "constructor",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.nonneg",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.univ",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.add",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.empty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.inter_add_diff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.mono",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.compl",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.inter_of_one",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.sum_biUnion",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSets",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optAlgebra",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isSetAlgebra_optAlgebra",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.uniqueMax",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.LotteryRule",
+      "kind": "abbrev",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes",
+      "kind": "structure",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.mk",
+      "kind": "constructor",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.prob",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.eq",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.regular",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizable",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet_mem",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cell_mem",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.uniqueMax_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.uniqueMax_mem",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.cells_disjoint",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSet_inter_uniqueMax",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.iUnion_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.cell_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.sum_inter",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.monotone",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.linear",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.extreme",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.expect_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.mixtureContinuous",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_regular_automatic",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedNecessity.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prob_le_of_subset_hull",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_coeff_of_optSet_subset",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_mix_eq_bary",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prob_le_of_optSet_subset",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_wellDefined",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.extreme_iff_cell_nonempty",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ExtremeRule.eq_zero_of_cell",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.half",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.half_pos'",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.half_lt_one'",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mixSet_half_comm",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prob_mix_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.expect_mix_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_separating",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_mix_half",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Decides",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Decides.mixSet_left",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Decides.mixSet_right",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Decides.compl",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Decides.union",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.decides_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_decides",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass_mixSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass_eq_mass",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass_nonneg",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mass_union",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rationalizingProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.rationalizingProb_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_sufficiency",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_unique",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_open_interval_automatic",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isOpen_cell",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_intersection_null",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_additive",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_sketch_vertex",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_one_prize",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedSufficiency.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSigma",
+      "kind": "abbrev",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.OptMeasure",
+      "kind": "abbrev",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes",
+      "kind": "structure",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.mk",
+      "kind": "constructor",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.prob",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.eq",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.regular",
+      "kind": "projection",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizable",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.measurable_of_optAlgebra",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isFinAddProb_of_measure",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.finAdd",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_countable_necessity",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.measurableSet_borel_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optSigma_le_borel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.countablyRationalizable_of_borel",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ofProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ofProb_apply",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ofProb_rationalizes",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.mem_uniqueMax_of_ne",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.volume_indifference",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_uniform_instance",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCountable.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.eventually_affine",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lex_dot",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lex_decided",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexProb_eq_one",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexProb_eq_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isFinAddProb_lexProb",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexProb_uniqueMax",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexRule_rationalizes",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexRule_pair",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prizeVec",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prizeVec_dot",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lottery_ext_three",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexThree",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.triLottery",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.triLottery_dot",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexThree_axioms",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexThree_not_countably",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_printed_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.Vertical",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.lexSep",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.signRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.signRule_axioms",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.signRule_zero",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.prob_le_one",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ruleUp",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ruleUp'",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ruleDown",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.coinRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.coinRule_regular",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.coinRule_linear",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.coinRule_extreme",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.coinRule_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_open_interval_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/ExpectedCounterexamples.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.LinearVec",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.TranslationInvariant",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.ScaleInvariant",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_linear_iff",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.logitLine",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_linear_recast_printed_false",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.zeroSum",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_hyperplane_dimension",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.displacement",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.shiftBy",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.shiftBy_apply",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.displacement_shiftBy",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.displacement_injective",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FitsAt",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_fitsAt",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FitsAt.mono",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.copyProb",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.copyProb_mix",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.copyProb_eq",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_extension",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.uniformRule",
+      "kind": "def",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_wellDefined_needs_extreme",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/LotteryExtension.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.SetContinuous",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.SetContinuous.mixtureContinuous",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.abs_dot_sub_le",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.tendsto_maximizer",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.tendsto_expect_of_random",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.CountablyRationalizes.setContinuous",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.IsFinAddProb.biUnion_le",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sureLottery",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sureLottery_dot",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.constVec",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.FinAddRationalizes.const_null",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_sure_gt",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isClosed_optSet",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.smallWeight",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.tendsto_smallWeight",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_closed_inner_cell",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_closed_inner",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.optAlgebra_affine",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.normalizedVec",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.isCompact_normalizedVec",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_normalized",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.sum_geometric_bound",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.exists_small_of_antitone",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.probContent",
+      "kind": "def",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.countablyRationalizable_of_setContinuous",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.theorem_7_9_countably_additive",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_lex_not_setContinuous",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    },
+    {
+      "name": "CE.StochasticChoice.claim_7_3_setContinuous_instance",
+      "kind": "theorem",
+      "module": "CEStochasticChoice/RandomContinuous.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.StochasticChoice.ChoiceProbabilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.Regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.LIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.StrictUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strictUtility_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strictUtility_ext_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strictUtility_existsUnique_of_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_strict_preferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_strict_preferences_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_utilities_one_to_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsPreferenceDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.BudgetData.Rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ChoiceProbabilities.Rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rationalizes_iff_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.RevealedStochasticPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.RevealedStochasticPreference.exists_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.existsUnique_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_best_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.inducedSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.inducedSystem_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.eq_inducedSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.uniform_isPreferenceDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.observation_7_1_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.observation_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak_eq_sum_powerset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_blockMarschak_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_blockMarschak_singleton_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_powerset_eq_add_ssubsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.moebius_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.moebius_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_blockMarschak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lemma_7_4_I": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.alternating_sum_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_blockMarschak_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lemma_7_4_II": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lemma_7_4_II_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lemma_7_4_II_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lemma_7_4_II_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rankedAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strictlyAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_rankedAfter_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.best_compl_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_best_eq_sum_rankedAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.footnote_2_binomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.footnote_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.dSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_dSequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_strictlyAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_cylinder_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strictlyAbove_eq_of_mem_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cylinder_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_cylinder_eq_sum_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.pathWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.pathDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.pathWeight_eq_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_cylinder_pathDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.upperEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_sorting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_upperEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_rankedAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_upperEvent_eq_sum_rankedAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.notMem_strictlyAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.pathDistribution_isPreferenceDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_rankedAfter_pathDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.pathDistribution_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.falmagneStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_falmagneStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.falmagneStep_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak_eq_mul_falmagneStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.falmagneDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.falmagneDistribution_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_2_III_I": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_5_to_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.choiceMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.choiceVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rationalizes_iff_linear_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_8_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_add_budget_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_remove_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_natural_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.revealedStochasticPreference_of_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.remark_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_axiom_iff_linear_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_2_I_II": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_2_I_III": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.regularExampleWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_regularExampleWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.regularExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.regularExampleWeight_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_1_regular_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.LuceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.LuceModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luce_index_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceSystem_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.binaryProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.binaryProb_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_liia_iff_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_sum_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_ratio_eq_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_luce_iff_liia": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.deterministicPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_positivity_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.StochasticallyPreferred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_index_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_preference_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_intensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_index_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_bus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_bus_second_bus_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_luceStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak_luce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceFactor_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.blockMarschak_luce_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_6_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rankedAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rankedAt_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.luceDistribution_eq_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_product_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_product_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_finite_random_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.halmosTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.halmosProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.halmosUtility": [
+      "propext"
+    ],
+    "CE.StochasticChoice.sum_halmosProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.halmosProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.halmosUtility_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_halmos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_bus_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_random_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_random_utility_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.footnote_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.iid_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.canonical_shocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.drawEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.drawPrefix": [],
+    "CE.StochasticChoice.mem_drawPrefix_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.drawPrefix_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.drawPrefix_unique": [
+      "propext"
+    ],
+    "CE.StochasticChoice.drawPrefix_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.measurableSet_drawPrefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.hasSum_drawPrefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.drawEvent_eq_iUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_drawEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_drawEvent_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_draw_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_6_draws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_drawEvent_not_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbelMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isProbabilityMeasure_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.integral_expMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.integral_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_real_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cdf_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.eq_gumbel_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_gumbel_is_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_noAtoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_exp_neg_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_logistic_is_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_logistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.equation_7_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.weak_choice_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.strict_choice_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_choice_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_7_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_2_gumbel_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.GeneratedFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.TranslationComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.TranslationCompleteAE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.TranslationCompleteAE.translationComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.GeneratedFrom.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.GeneratedFrom.integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.eq_of_frequently_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.eq_zero_of_ae_of_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.integral_cdf_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cdf_functional_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cdf_zero_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cdf_eq_of_functional_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_8_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.laplace_continuous_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.laplace_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_translationComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.gumbel_translationCompleteAE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.proposition_7_8_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.LinearRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ExtremeRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.MixtureContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_mem_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mixSet_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mixSet_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mixSet_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_left_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mix_right_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.continuous_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cell_subset_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cell_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cell_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.extreme_of_mem_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ExtremeRule.eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.extremeRule_of_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.not_extreme_of_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ExtremeRule.sum_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_scale_translation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.normalCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet_eq_normalCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsPolyhedralCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_convex_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_cone_representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_polyhedral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_pointed_cone_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_closed_cone_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.posHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_pos_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_scale_into_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.weightedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_weighted_eq_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_weights_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.compactSpace_lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.choiceMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.choiceMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_borel_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.integral_choiceMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.choiceProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_mixtureContinuous_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.inter_add_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.inter_of_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.sum_biUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isSetAlgebra_optAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.uniqueMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.LotteryRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cell_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.uniqueMax_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.uniqueMax_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.cells_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSet_inter_uniqueMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.iUnion_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.cell_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.sum_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.expect_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.mixtureContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_regular_automatic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prob_le_of_subset_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_coeff_of_optSet_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_mix_eq_bary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prob_le_of_optSet_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_wellDefined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.extreme_iff_cell_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ExtremeRule.eq_zero_of_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.half_pos'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.half_lt_one'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mixSet_half_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prob_mix_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.expect_mix_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_mix_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Decides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Decides.mixSet_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Decides.mixSet_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Decides.compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Decides.union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.decides_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_decides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass_mixSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass_eq_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mass_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rationalizingProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.rationalizingProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_open_interval_automatic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isOpen_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_intersection_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_sketch_vertex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_one_prize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.OptMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.measurable_of_optAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isFinAddProb_of_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.finAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_countable_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.measurableSet_borel_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optSigma_le_borel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.countablyRationalizable_of_borel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ofProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ofProb_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ofProb_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.mem_uniqueMax_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.volume_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_uniform_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.eventually_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lex_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lex_decided": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexProb_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexProb_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isFinAddProb_lexProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexProb_uniqueMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexRule_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexRule_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prizeVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prizeVec_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lottery_ext_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.triLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.triLottery_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexThree_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexThree_not_countably": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.Vertical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.lexSep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.signRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.signRule_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.signRule_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.prob_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ruleUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ruleUp'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ruleDown": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.coinRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.coinRule_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.coinRule_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.coinRule_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.coinRule_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_open_interval_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.LinearVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.TranslationInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.ScaleInvariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.logitLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_linear_recast_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.zeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_hyperplane_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.displacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.shiftBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.shiftBy_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.displacement_shiftBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.displacement_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FitsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_fitsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FitsAt.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.copyProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.copyProb_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.copyProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.uniformRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_wellDefined_needs_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.SetContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.SetContinuous.mixtureContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.abs_dot_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.tendsto_maximizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.tendsto_expect_of_random": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.CountablyRationalizes.setContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.IsFinAddProb.biUnion_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sureLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sureLottery_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.constVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.FinAddRationalizes.const_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_sure_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isClosed_optSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.smallWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.tendsto_smallWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_closed_inner_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_closed_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.optAlgebra_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.normalizedVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.isCompact_normalizedVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.sum_geometric_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.exists_small_of_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.probContent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.countablyRationalizable_of_setContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.theorem_7_9_countably_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_lex_not_setContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.StochasticChoice.claim_7_3_setContinuous_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEStochasticChoice/Definitions.lean": "0389fb78589d069de31229240d92d1a270c634914f20340df370a14594a42eb4",
+    "CEStochasticChoice/StochasticPreferences.lean": "2a8e2e00129351e99fb3e707795b0aa720b0038abeb7ee58acd4045e3e269803",
+    "CEStochasticChoice/BlockMarschak.lean": "ac1db3b5c97573089e344d775371bc99bdffe70aab0dbb2ee388d329cefee434",
+    "CEStochasticChoice/Cylinders.lean": "392249d384471a709b6b5fdfea58439f9107ff2c2d14e05d50dc25011d353c12",
+    "CEStochasticChoice/RevealedStochastic.lean": "598590d8ab0e2a1e8aeeb9ce8115fcfebd59e7a618a6c723c52d1e8fb6df98d0",
+    "CEStochasticChoice/Luce.lean": "4d74aec0619eeba32bb4e868d0cec4cdcac65684eb9e32ac25b573345cb3c919",
+    "CEStochasticChoice/LuceRationalizable.lean": "dd1b4535df855669e82329f9c3b199532568ef0022b0e5116145fc53e826e746",
+    "CEStochasticChoice/IndependentUtility.lean": "8a6981cc86e53da923acb0ebb06c4099d7e1d969e1597a1f1c239e6b500c171d",
+    "CEStochasticChoice/DrawExperiment.lean": "fb4b1c34e86ba0a7ba287efc26d9cd688b71aafa4ba88651cdb873a816e19eb8",
+    "CEStochasticChoice/Gumbel.lean": "7d4b70293e3c10b7a629d8d08c609a2af36100fae2498a0b2f84910e2b70a2aa",
+    "CEStochasticChoice/LogitModel.lean": "a58c6b3fcfe32ed099fee748ecbe5f9bd1cbba1863472cc4cfc0b2c6b03620c9",
+    "CEStochasticChoice/McFaddenUniqueness.lean": "03ce7ee64e4e7d20508af6503dd2c1b65c87e16952670a7d9ed7bf2c0aa13b9b",
+    "CEStochasticChoice/GumbelComplete.lean": "a93a9f962bef7dc5fed6e539fbba0044d8821bb5032dad58b64efddae884a36a",
+    "CEStochasticChoice/LotteryBasics.lean": "8e8dcbdf3abce8db9f9106aaaa2baa3a90994e5c643bf1d67612f993271aec88",
+    "CEStochasticChoice/ConePolyhedral.lean": "fdabd0ea63f2c91d6fc2a6581b185b0efc079420ebc27c5e1b646b8b12fe5c74",
+    "CEStochasticChoice/LotteryMeasure.lean": "09080b1cc734370f9a6835736fc2b1d7610c79f0795a3755df9a6de938f491dc",
+    "CEStochasticChoice/ExpectedNecessity.lean": "a5aa034a67099c0dc3831dd9d8612dcb8a0046ea3b596e8e6ea43b7825518759",
+    "CEStochasticChoice/ExpectedSufficiency.lean": "4627ff91bda6cb55f695e157a3c9f01595dd1a7a1c8e33c508fcd7885c00f19a",
+    "CEStochasticChoice/ExpectedCountable.lean": "5449fdcd277c91c7fd77216d929adc4bcad2f10875e9c5f9b181a9f6e4e7a3d8",
+    "CEStochasticChoice/ExpectedCounterexamples.lean": "855d616760161627598dc1509dfe24800c271ffa657455ceb79b470d6f0c03f6",
+    "CEStochasticChoice/LotteryExtension.lean": "b89a0886dbfef2bbf6029ee44cc87002f010c11a7969da802bc6b26cc6316602",
+    "CEStochasticChoice/RandomContinuous.lean": "b9ac96f9bde955f9ea13639df993945f6fe693fbe7c2aa5dfc68773ff11ec195",
+    "CEStochasticChoice.lean": "51a63292776322bbb95fba1a85e06f892bb2b5a015e745697871069a31676de3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "35ef685665dce077e804abf7488b4e3b6fce75c2959c76425e03d5b4b226d795",
+    "lake-manifest.json": "739a0ba45043b674957422ad670f8308e005b6fbedefa16fa2afb904f4998a71",
+    "proof-manifest.json": "d703e5fa140e0019445a507283c2cc158e2d457cbfe549cda9b06a628ea33a5c",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "90eab53c6ac7bc1287191a9f6c10b14c1f33e3d211a5ef0f648af288b78a016e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 7: random utility, Block-Marschak polynomials, Luce's model, the logit model and random expected utility.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 7, pp. 95-113. Exact scope: docs/source-map.md."
+}
