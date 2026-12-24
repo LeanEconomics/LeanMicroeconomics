@@ -1,0 +1,4870 @@
+{
+  "checked_at_utc": "2026-12-24T12:30:21.501756+00:00",
+  "theorems": 383,
+  "module_theorems": {
+    "KrishnaSequentialSales/SequentialGame.lean": 37,
+    "KrishnaSequentialSales/HighestRemoved.lean": 33,
+    "KrishnaSequentialSales/BidFunctions.lean": 32,
+    "KrishnaSequentialSales/CappedStrategies.lean": 13,
+    "KrishnaSequentialSales/FirstPriceSequential.lean": 18,
+    "KrishnaSequentialSales/SecondPriceSequential.lean": 20,
+    "KrishnaSequentialSales/EquilibriumPath.lean": 23,
+    "KrishnaSequentialSales/Beliefs.lean": 11,
+    "KrishnaSequentialSales/PriceMartingale.lean": 21,
+    "KrishnaSequentialSales/SalePeriods.lean": 15,
+    "KrishnaSequentialSales/BidFormulas.lean": 27,
+    "KrishnaSequentialSales/ExpectedPayments.lean": 17,
+    "KrishnaSequentialSales/PaymentEquivalence.lean": 13,
+    "KrishnaSequentialSales/TwoUnits.lean": 18,
+    "KrishnaSequentialSales/MarginalBids.lean": 5,
+    "KrishnaSequentialSales/OptionValue.lean": 8,
+    "KrishnaSequentialSales/UncertainSupply.lean": 8,
+    "KrishnaSequentialSales/SequentialExamples.lean": 18,
+    "KrishnaSequentialSales/TwoUnitDemand.lean": 22,
+    "KrishnaSequentialSales/MultiunitDemandProblems.lean": 24
+  },
+  "audited_declarations": 480,
+  "declarations": [
+    {
+      "name": "Krishna.SequentialSales.active",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.announced",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.mem_active",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.active_nil",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.active_append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.announced_nil",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.announced_append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.length_announced",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topBidders",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.mem_topBidders",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topBidders_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topBidders_eq_singleton",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topBidders_congr",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.PriceRule",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstRule",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondRule",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsLocalRule",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isLocalRule_first",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isLocalRule_second",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_zero",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_succ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_succ_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_succ_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_congr",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.card_active_append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profit",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profit_append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profit_of_mem_active",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_profit_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_profit_win",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.Strategy",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.plansAt",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.plansAt_self",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.plansAt_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.continuationPayoff",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsSymmetricEq",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRecord",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableHistory",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurablePlan",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableStrategy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRule",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurableRule_first",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurableRule_second",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRecord.const",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRecord.append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRecord.announced",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableRecord.active_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurableSet_mem_topBidders",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_expect",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_profit",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_plansAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsMeasurableStrategy.plan",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_expect_profit",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialGame.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.Below",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.mem_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.below_univ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurableSet_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measure_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measureReal_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.below_congr_ae",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurePreserving_replace",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TopAt",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurableSet_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_injective",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.below_ae_eq_iUnion_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pairwiseDisjoint_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.update_mem_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_integrableOn_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrableOn_topAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrableOn_topAt_of_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_integrable_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.exists_kth_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_congr",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_univ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_one_of_forall_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_succ_of_forall_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.update_le_of_mem_below",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_one_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_update_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurePreserving_restrict",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/HighestRemoved.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condBelow_of_nonpos",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.F_mul_condBelow",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction",
+      "kind": "structure",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.mk",
+      "kind": "constructor",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.cont",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.mono",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.strict",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.zero",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isBidFunction_id",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.intervalIntegrable_mul_f",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condBelow_mem_Ioo",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condBelow_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condBelow_increment",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsBidFunction.condBelow",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_zero",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_succ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_succ_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isBidFunction_restMean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_succ_mem_Ioo",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.restMean_lt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_restMean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_weight_mul",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_weight",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_weight_one",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_weight_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.prob_below_Iio",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_kth_aux",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_kth_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_kth_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstBid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondBid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondBid_eq_firstBid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondBid_last",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isBidFunction_firstBid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isBidFunction_secondBid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstBid_mem_Ioo",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFunctions.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.revealed",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cap",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cappedStrategy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.revealed_nil",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cap_eq_self",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.bddBelow_insert_revealed",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cap_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cap_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.Iio_cap_subset",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.lowerBounds_subset_Iic_cap",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.Iio_subset_lowerBounds_append",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.cappedStrategy_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurableStrategy_capped",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.rival_bid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_top_win",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_top_lose",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/CappedStrategies.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstStrategy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurable_firstStrategy",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_mem_support",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_gain",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_gain_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_sub_kth_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_sub_kth_update_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_gain_update_of_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_gain_update_succ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_profit_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_integrable",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_interimPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstStrategy_isSymmetricEq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.belief",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integral_belief",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.card_active",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstStrategy_sequentially_optimal",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/FirstPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStrategy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurable_secondStrategy",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_rival_bid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondRule_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winWeight",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winWeight_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_step",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_price_next",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_lose_integral",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_le_top",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondRule_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_abs_profit_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_integrable_comp",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_sum_abs",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.le_sum_abs",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_integrable",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_integrable_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_eq_top",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_interimPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStrategy_isSymmetricEq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topBelief",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStrategy_sequentially_optimal",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SecondPriceSequential.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.saleRecord",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.saleRecord_succ",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.saleRecord_zero",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.length_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.saleRecord_congr",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.mem_active_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.exists_isRanking",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.value",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.injOn",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.exists_rank",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.lt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.mem_active",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.self_mem_active",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.sold_in_order",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_path",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_path",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.priceAt",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.priceAt_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pricePath",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_pricePath",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_pricePath",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.wonBy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.wonBy_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.allocated_efficiently",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_efficient",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_efficient",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/EquilibriumPath.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.merge",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.merge_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.merge_notMem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.merge_merge",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.merge_self",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_merge",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurePreserving_merge",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.KnownBelow",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurableSet_knownBelow",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_posterior",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_revealed",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_belief_first",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_belief_second",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/Beliefs.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_kths",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_restMean_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_rank",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topInfo",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_topVec",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topInfo_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_topInfo",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topInfo_mono",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condExp_orderStat",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condExp_of_projections",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.martingale_natural",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_pricePath",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_price_condExp",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_price_condExp",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.stronglyMeasurable_first_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.stronglyMeasurable_second_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_bid_orderStat",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_price_martingale",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_price_martingale",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_next_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_next_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expected_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PriceMartingale.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.WinsAt",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurableSet_winsAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winsAt_zero",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_comp_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_winsAt_aux",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_winsAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measureReal_kth_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_lt_ae_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measureReal_winsAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winsAt_pos",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_winsAt_restMean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_winsAt_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condWin",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condWin_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condWin_kth",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condWin_restMean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_next_lt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SalePeriods.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.card_rivals",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_10",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_9",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_9_integral",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_6",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_3",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_5",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winsAt_first",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_2",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_2_highest",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.hasDerivAt_primitive",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_ode_product",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_ode",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_ratio",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_1",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_4",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_ode_unique",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_11_unique",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_bids_increase",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_second_higher",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_bids_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstStrategy_apply",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstStrategy_on_path",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_second_period",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.proposition_15_1",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.proposition_15_2",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.proposition_15_3",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/BidFormulas.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paidIn",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paidIn_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paymentIn",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paymentTotal",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.plansAt_eq_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.card_filter",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsRanking.eq_iff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.filter_rivals",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.mem_winsAt_iff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_rivals",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.kth_update_self",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.winsAt_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_paidIn_ae",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_paymentIn",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_paymentIn",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_payments_equal",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.sum_setIntegral_winsAt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_total_payments",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_expected_revenue",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.won",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profit_eq",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.expect_linear",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.payment",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.AllocatesEfficiently",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.efficientProb",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.efficientProb_mono",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.interimPayoff_efficient",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_payment_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.won_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.paid_saleRecord",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.won_ranking",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.increasing_allocatesEfficiently",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_allocatesEfficiently",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_allocatesEfficiently",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.first_payment",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_efficient_payment",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/PaymentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.last_auction",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_ne",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.setIntegral_last_auction",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_last_payoff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_overbid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pretendFirst",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pretendFirst_self",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isMeasurablePlan_pretendFirst",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pretendFirst_mem",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_pretendFirst",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_min_gain",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_deviation",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.highFormula",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.lowFormula",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_deviation_high",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_deviation_low",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_focs",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_first_ode",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_first_necessary",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_second_ode",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_second_necessary",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnits.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.tendsto_right_slope",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MarginalBids.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_7",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MarginalBids.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.equation_15_8",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MarginalBids.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.two_in_interval_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MarginalBids.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_two_in_interval",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MarginalBids.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_price_step",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.rivalBid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.last_second_price",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.rivalBid_update",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_last_dominant",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_last_dominant_strict",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.rivalPlans",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.rivalPlans_payoff",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_none_dominant",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_equilibrium_not_dominant",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/OptionValue.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertainBid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertainStrategy",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertainPayoff",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isBidFunction_uncertainBid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topTwo",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertainProfit",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.topTwo_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertain_pointwise",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_winWeight",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_uncertain_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_uncertain_higher",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uncertain_prices",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.claim_15_uncertain_declining",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/UncertainSupply.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.powerSlope",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower",
+      "kind": "structure",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower.mk",
+      "kind": "constructor",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower.pos",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower.support",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower.cdf",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsPower.density",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isPower_uniform",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isPower_square",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.power_restMean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.uniform_slope",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_1",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_1_last",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_1_figure",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_2",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_2_figure",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.power_integrable",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.example_15_1_2_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.squareDist",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_1_a",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_1_b",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.linear_price_cdf",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.square_prices",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_1_c",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_1_c_mean",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.second_prices_riskier",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/SequentialExamples.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TwoUnitPlan",
+      "kind": "structure",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TwoUnitPlan.mk",
+      "kind": "constructor",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TwoUnitPlan.first",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TwoUnitPlan.afterWin",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.TwoUnitPlan.afterLoss",
+      "kind": "projection",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStage",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitWin",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitLose",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.twoUnitProfit",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStage_truthful",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondStage_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.drawType",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_drawType",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.typeLaw",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isProbabilityMeasure_typeLaw",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_typeLaw",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integral_typeLaw",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integral_typeLaw_high",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integral_typeLaw_low",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.twoUnitPayoff",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.IsTwoUnitEq",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.truthfulSecond",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.bestWin",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.bestLose",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitWin_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitLose_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitWin_truthful",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.profitLose_truthful",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.bestProfit",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.twoUnitProfit_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.twoUnitProfit_truthful",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_bestProfit",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.isTwoUnitEq_of_first",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstPriceOf",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondPriceOf",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pairLaw",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integral_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.firstPriceOf_swap",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.secondPriceOf_swap",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_firstPriceOf",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_secondPriceOf",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.condExp_secondPrice",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/TwoUnitDemand.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_3_a_ex_post",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_fst_typeLaw",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_3_a",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unitDist",
+      "kind": "abbrev",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_integrable",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_law",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_ae",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_integral_Iio",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_integral_Ioi",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.halfBid",
+      "kind": "def",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.measurable_halfBid",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.lose_integral",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.half_integral",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_2_a_rival",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_2_a",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.typeLaw_ne",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.pairLaw_ne",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.ae_pairLaw",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.unit_openSupport",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.integrable_secondPrice",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.half_prices",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_2_b",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_3_b_lt",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_3_b_le",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.low_prices",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    },
+    {
+      "name": "Krishna.SequentialSales.problem_15_3_b",
+      "kind": "theorem",
+      "module": "KrishnaSequentialSales/MultiunitDemandProblems.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.SequentialSales.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.announced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.mem_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.active_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.active_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.announced_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.announced_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.length_announced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topBidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.mem_topBidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topBidders_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topBidders_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topBidders_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.PriceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsLocalRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isLocalRule_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isLocalRule_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_succ_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_succ_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.card_active_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profit_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profit_of_mem_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_profit_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_profit_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.Strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.plansAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.plansAt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.plansAt_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.continuationPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsSymmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurablePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurableRule_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurableRule_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRecord.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRecord.append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRecord.announced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableRecord.active_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurableSet_mem_topBidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_plansAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsMeasurableStrategy.plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_expect_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.Below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.mem_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.below_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurableSet_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measure_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measureReal_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.below_congr_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurePreserving_replace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TopAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurableSet_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.below_ae_eq_iUnion_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pairwiseDisjoint_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.update_mem_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_integrableOn_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrableOn_topAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrableOn_topAt_of_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_integrable_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.exists_kth_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_one_of_forall_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_succ_of_forall_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.update_le_of_mem_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_one_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_update_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurePreserving_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condBelow_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.F_mul_condBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isBidFunction_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.intervalIntegrable_mul_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condBelow_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condBelow_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condBelow_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsBidFunction.condBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isBidFunction_restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_succ_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.restMean_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_weight_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_weight_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_weight_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.prob_below_Iio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_kth_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_kth_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_kth_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondBid_eq_firstBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondBid_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isBidFunction_firstBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isBidFunction_secondBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstBid_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cappedStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.revealed_nil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cap_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.bddBelow_insert_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cap_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.Iio_cap_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.lowerBounds_subset_Iic_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.Iio_subset_lowerBounds_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.cappedStrategy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurableStrategy_capped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.rival_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_top_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_top_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurable_firstStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_mem_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_gain_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_sub_kth_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_sub_kth_update_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_gain_update_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_gain_update_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_profit_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_interimPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstStrategy_isSymmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integral_belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.card_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstStrategy_sequentially_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurable_secondStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_rival_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondRule_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winWeight_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_price_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_lose_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_le_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondRule_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_abs_profit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_integrable_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_sum_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.le_sum_abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_integrable_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_eq_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_interimPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStrategy_isSymmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStrategy_sequentially_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.saleRecord_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.saleRecord_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.length_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.saleRecord_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.mem_active_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.exists_isRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.exists_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.mem_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.self_mem_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.sold_in_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.priceAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.priceAt_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pricePath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_pricePath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_pricePath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.wonBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.wonBy_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.allocated_efficiently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.merge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.merge_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.merge_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.merge_merge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.merge_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_merge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurePreserving_merge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.KnownBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurableSet_knownBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_belief_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_belief_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_kths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_restMean_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_topVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topInfo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_topInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topInfo_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condExp_orderStat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condExp_of_projections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.martingale_natural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_pricePath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_price_condExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_price_condExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.stronglyMeasurable_first_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.stronglyMeasurable_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_bid_orderStat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_price_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_price_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_next_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_next_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expected_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.WinsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurableSet_winsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winsAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_comp_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_winsAt_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_winsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measureReal_kth_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_lt_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measureReal_winsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winsAt_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_winsAt_restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_winsAt_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condWin_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condWin_kth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condWin_restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_next_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.card_rivals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_9_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winsAt_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_2_highest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.hasDerivAt_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_ode_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_ode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_ode_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_11_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_bids_increase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_second_higher": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_bids_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstStrategy_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstStrategy_on_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_second_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.proposition_15_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.proposition_15_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.proposition_15_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paidIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paidIn_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paymentIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paymentTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.plansAt_eq_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.card_filter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsRanking.eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.filter_rivals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.mem_winsAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_rivals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.kth_update_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.winsAt_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_paidIn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_paymentIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_paymentIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_payments_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.sum_setIntegral_winsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_total_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_expected_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.won": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.expect_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.AllocatesEfficiently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.efficientProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.efficientProb_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.interimPayoff_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_payment_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.won_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.paid_saleRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.won_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.increasing_allocatesEfficiently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_allocatesEfficiently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_allocatesEfficiently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.first_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_efficient_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.last_auction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.setIntegral_last_auction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_last_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_overbid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pretendFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pretendFirst_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isMeasurablePlan_pretendFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pretendFirst_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_pretendFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_min_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.highFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.lowFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_deviation_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_deviation_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_focs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_first_ode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_first_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_second_ode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_second_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.tendsto_right_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.equation_15_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.two_in_interval_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_two_in_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_price_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.rivalBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.last_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.rivalBid_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_last_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_last_dominant_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.rivalPlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.rivalPlans_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_none_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_equilibrium_not_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertainBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertainStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertainPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isBidFunction_uncertainBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertainProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.topTwo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertain_pointwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_winWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_uncertain_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_uncertain_higher": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uncertain_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.claim_15_uncertain_declining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.powerSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower.cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsPower.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isPower_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isPower_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.power_restMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.uniform_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_1_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_1_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_2_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.power_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.example_15_1_2_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.squareDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.linear_price_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.square_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_1_c_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.second_prices_riskier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TwoUnitPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TwoUnitPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TwoUnitPlan.first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TwoUnitPlan.afterWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.TwoUnitPlan.afterLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitLose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.twoUnitProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStage_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondStage_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.drawType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_drawType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.typeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isProbabilityMeasure_typeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_typeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integral_typeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integral_typeLaw_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integral_typeLaw_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.twoUnitPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.IsTwoUnitEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.truthfulSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.bestWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.bestLose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitWin_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitLose_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitWin_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.profitLose_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.bestProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.twoUnitProfit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.twoUnitProfit_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_bestProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.isTwoUnitEq_of_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstPriceOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondPriceOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pairLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integral_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.firstPriceOf_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.secondPriceOf_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_firstPriceOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_secondPriceOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.condExp_secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_3_a_ex_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_fst_typeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unitDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_integral_Iio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_integral_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.halfBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.measurable_halfBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.lose_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.half_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_2_a_rival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.typeLaw_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.pairLaw_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.ae_pairLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.unit_openSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.integrable_secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.half_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_3_b_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_3_b_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.low_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.SequentialSales.problem_15_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaSequentialSales/SequentialGame.lean": "e60d52b9df38320de131d64079a1bb750cd427a1ef326293ebc63884a19f0ce5",
+    "KrishnaSequentialSales/HighestRemoved.lean": "37edb9fe4b990ffd3e4c7a7b8c698e5093a68fcd370ed3a707722547ed7baa30",
+    "KrishnaSequentialSales/BidFunctions.lean": "bd4a92cb6e1173853d2676dfc7a5c8f52ea025957d0a4a2fe8e760e3f6877fc5",
+    "KrishnaSequentialSales/CappedStrategies.lean": "0b664680e6345ea6bf4a4fa24c98b02789148c46861cb86da363f7a8c66e28e7",
+    "KrishnaSequentialSales/FirstPriceSequential.lean": "df83a3e7d31f92e43c709bf2dede5637d3720a3c36ee6fd4aa1aaeb6f9c50fb2",
+    "KrishnaSequentialSales/SecondPriceSequential.lean": "dd83c9371207cad344dc3d41c4278d309a3cd6dc62ccb24d93a40344bc167e23",
+    "KrishnaSequentialSales/EquilibriumPath.lean": "f67bc84999d479c499944f34e452fd67a925d750776356d1668df9be40bc8e5f",
+    "KrishnaSequentialSales/Beliefs.lean": "a2dc680df3ab7b7d5a10608deed55bf641962f790c4b9471204da5545487d784",
+    "KrishnaSequentialSales/PriceMartingale.lean": "de9694f40b7c007d03385437589c109fd7820c7a1d104f5b741432647043096e",
+    "KrishnaSequentialSales/SalePeriods.lean": "3d03ccb642bf78ba7fab2dd69f8e349dbbe43663b36e80de03afa5f623874e04",
+    "KrishnaSequentialSales/BidFormulas.lean": "46b5413800977d8b8975d307ee1c60dc792e8c53d0268fb8e721db18f396a871",
+    "KrishnaSequentialSales/ExpectedPayments.lean": "b7484693c51ae9aa610ff9e5ac44f33ee2216dbc0131809af74202b999f41974",
+    "KrishnaSequentialSales/PaymentEquivalence.lean": "371ac711ec24fb5597d3a9834b50cbb242bed59dafa6212ec1cc6ab69d06606f",
+    "KrishnaSequentialSales/TwoUnits.lean": "4ae35b70d2fcf10da8954ff98665f093adb950e77ba51f642bd29ec1e17fc6aa",
+    "KrishnaSequentialSales/MarginalBids.lean": "e473c9ab5ca647c03f4a341f33ee794035b20ea6d7ce35f225fcba9bfeead4e2",
+    "KrishnaSequentialSales/OptionValue.lean": "e235d620ff96d886000e3aa04370017da1a55229945e51544ba4c5d69e02f308",
+    "KrishnaSequentialSales/UncertainSupply.lean": "b0e7c125284e73df43f225bf68ce9e443dbc4dd37b630e0d9a31c36015ec32da",
+    "KrishnaSequentialSales/SequentialExamples.lean": "4a046ff309b068f088154b66bc5fe5dc97226af80ad96487b38f998133f8d87d",
+    "KrishnaSequentialSales/TwoUnitDemand.lean": "a9631169c0eaf21c39fcebe9106fb6cf38f4c8f3705497099b1a3e9d3d831e1c",
+    "KrishnaSequentialSales/MultiunitDemandProblems.lean": "351202e1bdb2555111fccfb13fea7a3452eea12c95c7c580127912957123a2fe",
+    "KrishnaSequentialSales.lean": "bdb333404b384511d7f4f838f866b121e5cc5fb5b243ef6a1e71877830d98211",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "691f3e667a3b678e9c72de37761a29d46317d39927166c2aeb5cf55a0cfc7e38",
+    "lake-manifest.json": "edd83817403d39de5480575714b52389b620ae7264ce9a141c6e870ea83980de",
+    "proof-manifest.json": "c5a25cc8ddf427a6402f4677dc2a3cdc0a9e7ee3d40b0649eada7fb0d2334007",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "207e558b8f4be01665fb2a47c29a9d35a5f3ff9be9a3a8d117df42ec2caa221c",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 15: sequential first-price and second-price auctions of identical objects.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 15, pp. 213-226. Exact scope: docs/source-map.md."
+}
