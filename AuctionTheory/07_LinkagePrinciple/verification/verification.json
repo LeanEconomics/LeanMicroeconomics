@@ -1,0 +1,3614 @@
+{
+  "checked_at_utc": "2026-12-24T10:31:55.630771+00:00",
+  "theorems": 269,
+  "module_theorems": {
+    "KrishnaLinkagePrinciple/ExpectedPayments.lean": 14,
+    "KrishnaLinkagePrinciple/LinkagePrinciple.lean": 16,
+    "KrishnaLinkagePrinciple/DiagonalRates.lean": 5,
+    "KrishnaLinkagePrinciple/FirstPriceLowest.lean": 13,
+    "KrishnaLinkagePrinciple/StandardAuctions.lean": 22,
+    "KrishnaLinkagePrinciple/IndependentEquivalence.lean": 10,
+    "KrishnaLinkagePrinciple/AllPayAuction.lean": 16,
+    "KrishnaLinkagePrinciple/PublicModel.lean": 29,
+    "KrishnaLinkagePrinciple/PublicRevenue.lean": 12,
+    "KrishnaLinkagePrinciple/PublicSecondPrice.lean": 14,
+    "KrishnaLinkagePrinciple/ModelComparison.lean": 4,
+    "KrishnaLinkagePrinciple/PublicFirstPrice.lean": 25,
+    "KrishnaLinkagePrinciple/PublicFirstRevenue.lean": 3,
+    "KrishnaLinkagePrinciple/HiddenModel.lean": 6,
+    "KrishnaLinkagePrinciple/BilinearSignals.lean": 24,
+    "KrishnaLinkagePrinciple/LinkageExamples.lean": 20,
+    "KrishnaLinkagePrinciple/PublicExample.lean": 36
+  },
+  "audited_declarations": 355,
+  "declarations": [
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.strict",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.sold",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.eq",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.pay_int",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.revenue_int",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurableSet_rival_lt",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.map_highestRival_post",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestLaw_Iio",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winning_probability",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.ae_winProb",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integrable_val_post",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.interim_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay_eq_mul_winPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.incentive",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.mimicPay_self",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.expRevenue_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.signalLaw_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.ae_signal_open",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.expRevenue_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ExpectedPayments.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.nonneg_of_linear_ode",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.diag_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integrable_v_density",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hasDerivAt_winValue",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hasDerivAt_highestCdf",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncentive",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncreasingEq.isIncentive",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsIncentive.isLocalMax",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.equation_7_7",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_foc",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.equation_7_1",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.equation_7_3",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.payments_le_of_linkage",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.prices_le_of_linkage",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.proposition_7_1",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.proposition_7_2",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkagePrinciple.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.pairE_swap_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/DiagonalRates.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.pairE_ne_zero_of_posDiag",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/DiagonalRates.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.marg_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/DiagonalRates.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.ae_exists_lower",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/DiagonalRates.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.ae_diag_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/DiagonalRates.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_le_of_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.rateBid_le_of_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.tendsto_integral_left",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.payment_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.price_growth",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_marg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_pairE_uncurry",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_density_diag",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.tendsto_highestCdf_diag",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPriceBid_le_price",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPrice_revenue_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_le_payment",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/FirstPriceLowest.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.aestronglyMeasurable_payment",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integrable_val_law",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.isIncreasingEq_of_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.placeOwn",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.ownFirst_placeOwn",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestRival_placeOwn",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.placeOwn_ne",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.setIntegral_post",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.setIntegral_belief",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.conditional_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_linkage",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_le_value",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_tendsto_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPrice_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.secondPrice_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPrice_isIncreasingEq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.secondPrice_isIncreasingEq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_secondPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.secondPrice_linkage",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_firstPrice_lowest",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_secondPrice_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/StandardAuctions.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.eq_of_product_bound",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.belief_independent",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay_independent",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestLaw_independent",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winPrice_independent",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue_growth_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.payments_eq_of_independent",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_revenue_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay_tendsto_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_revenue_equivalence_winnerPays",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/IndependentEquivalence.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPay",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPay_payment",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPay_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay_allPay",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.mimicPay_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestCdf_antitone",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_payment_linkage_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestCdf_mul_kernel_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPrice_payment_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_firstPrice_strict",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPayBid",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular.types",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular.posDiag",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular.mono",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.AllPayRegular.density_pos",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integrableOn_allPay",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPayBid_properties",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPay_mimic_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_lower_bound",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/AllPayAuction.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.\u03c9S",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.\u03c9",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.\u03c9_pos",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_meas",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_nonneg",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_one",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_symm",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_aff",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_zero",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_meas",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_symm",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_mono",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_zero",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_int",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_int_slice",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.stateDensity",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.states",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.f_int",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.states_subset",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.u_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.uf_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.integrable_f",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.ae_states",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_stateDensity",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurableSet_states",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.givenValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.givenValue_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.givenValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.cons_ne_zero_ae",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.given",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.\u03c9_eq",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.int",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.int_u",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.off",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.density",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.value",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.profile",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_profile",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_profile_slice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.profile_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.profile_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicMass",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicMass_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.pairMass_given",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.mem_pairs_given",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.equation_7_5",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.profile_mem_cube",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.integrableOn_of_mass",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.integrableOn_value",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicValue_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_joint",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.pairMass_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.equation_7_4",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.publicValue_mul",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.equation_7_6",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.lintegral_fin_cons",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicRevenue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicRevenue_eq_joint",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.revenue_le_public",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.ae_states_swap",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.integral_law_given",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.integral_law_model",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.ae_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.englishAmount",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_englishAmount",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.consTop_mem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.englishAmount_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.english_step",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_public_english",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_block",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_publicMass",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_publicValue",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.mass_off",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicValue_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_publicValue_state",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_diag",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.secondPrice_step",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.secondAmount",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_secondAmount",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.secondAmount_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.top_mem_open",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.secondAmount_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.lintegral_payment_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_public_secondPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.pairE_mul_le_of_likelihood",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ModelComparison.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hazard_le_of_likelihood",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ModelComparison.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPriceBid_ae_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ModelComparison.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPriceBid_le_of_likelihood",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/ModelComparison.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_indicator_of_monotoneOn_set",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.rivalsBelow",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurableSet_rivalsBelow",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.isSublattice_rivalsBelow",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.highestCdf_mul_marg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.winValue_mul_marg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicBid",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicBid_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicBid_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.likelihood_given",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicBid",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicBid_formula",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_publicBid_state",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.wonMass",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.wonValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.wonMass_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.measurable_state_cons",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.won_incentive",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.won_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_slice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mass",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_value",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.won_off",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mono_bounded",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.publicPrice",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_publicBid",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicPrice_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_publicPrice_ge",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstPrice.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.continuousAt_publicBid",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.exists_measurable_publicBid",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.claim_7_public_firstPrice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicFirstRevenue.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.int",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.int_u",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.off",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.pos",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.int_slice",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.mean_mono_profile",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.hiddenValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.hiddenValue_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.hiddenValue_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.hiddenValue_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.HasHidden.value_mul",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.hidden",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.PublicModel.isHidden_hidden",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/HiddenModel.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear",
+      "kind": "structure",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.mk",
+      "kind": "constructor",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2080",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2081",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2082",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.det",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.total",
+      "kind": "projection",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinearMass",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_bilinear",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.setIntegral_bilinear",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_bilinear",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_bilinear_total",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.le_bound",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.affiliated",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.integrable_slice",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.integral_eq_one",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.pairData",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.IsBilinear.mass_pos",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinearModel",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_open",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_closed",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_value",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_value_strict",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_marg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_types",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_highestDensity",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_highestCdf",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinearRate",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.continuousOn_bilinearRate",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_regular",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_allPayRegular",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/BilinearSignals.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_near",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.differentiable_bilinearMass",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.differentiable_bilinearMass_one",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_cdf_differentiable",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_density_continuousAt",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_bid_differentiable",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_cdf_pos",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_secondPrice_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_secondPrice_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_secondPrice_differentiable",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.deriv_nonneg_of_local_mono",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.proposition_7_1_example",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_allPay_differentiable",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.allPay_example_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPrice_example_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.proposition_7_2_example",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.isBilinear_mixed",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.isBilinear_uniform",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_strict_example",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_allPay_strict_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/LinkageExamples.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateKernel",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateKernel_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateKernel_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_stateKernel",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateKernel_bounds",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.affiliated_stateKernel",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_stateSignals",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals_le",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.isBilinear_state",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals_eq",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals_off",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateSignals_zero",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_stateSignals",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integral_state",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateValue",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.stateValue_bound",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.measurable_stateValue",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.integrable_stateSignals",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPriceRegular_congr",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.firstPriceBid_congr",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.closedSupport_one",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_states",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_given_f",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_given_\u03c9",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.cons_ne_zero_of_pos",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_hasHidden",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hiddenExample",
+      "kind": "def",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hiddenExample_f",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hiddenExample_\u03c9",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hiddenExample_regular",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_regular",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_strict",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.hiddenExample_strict",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_public_example",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_private",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.bilinear_wonMass",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.publicExample_bid",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    },
+    {
+      "name": "Krishna.LinkagePrinciple.claim_7_publicPrice_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaLinkagePrinciple/PublicExample.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.LinkagePrinciple.mimicPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.sold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.pay_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.revenue_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurableSet_rival_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.map_highestRival_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestLaw_Iio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winning_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.ae_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integrable_val_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.interim_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.mimicPay_eq_mul_winPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.incentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.mimicPay_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.expRevenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.signalLaw_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.ae_signal_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.expRevenue_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.nonneg_of_linear_ode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.diag_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integrable_v_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hasDerivAt_winValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hasDerivAt_highestCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncreasingEq.isIncentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsIncentive.isLocalMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.equation_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.equation_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.equation_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.payments_le_of_linkage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.prices_le_of_linkage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.proposition_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.proposition_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.pairE_swap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.pairE_ne_zero_of_posDiag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.marg_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.ae_exists_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.ae_diag_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_le_of_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.rateBid_le_of_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.tendsto_integral_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.payment_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.price_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_pairE_uncurry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_density_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.tendsto_highestCdf_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPriceBid_le_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPrice_revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_le_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.aestronglyMeasurable_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integrable_val_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.isIncreasingEq_of_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.placeOwn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.ownFirst_placeOwn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestRival_placeOwn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.placeOwn_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.setIntegral_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.setIntegral_belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.conditional_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_linkage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPrice_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.secondPrice_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPrice_isIncreasingEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.secondPrice_isIncreasingEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.secondPrice_linkage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_firstPrice_lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_secondPrice_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.eq_of_product_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.belief_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.mimicPay_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestLaw_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winPrice_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue_growth_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.payments_eq_of_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_revenue_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.mimicPay_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_revenue_equivalence_winnerPays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPay_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPay_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.mimicPay_allPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.mimicPay_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestCdf_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_payment_linkage_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestCdf_mul_kernel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPrice_payment_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_firstPrice_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPayBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular.types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular.posDiag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.AllPayRegular.density_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integrableOn_allPay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPayBid_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPay_mimic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.\u03c9S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.\u03c9_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_aff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_int_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.stateDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.f_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.states_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.u_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.uf_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.integrable_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.ae_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_stateDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurableSet_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.givenValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.givenValue_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.givenValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.cons_ne_zero_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.given": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.\u03c9_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.int_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_profile_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.profile_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.profile_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicMass_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.pairMass_given": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.mem_pairs_given": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.equation_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.profile_mem_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.integrableOn_of_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.integrableOn_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicValue_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.pairMass_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.equation_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.publicValue_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.equation_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.lintegral_fin_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicRevenue_eq_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.revenue_le_public": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.ae_states_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.integral_law_given": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.integral_law_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.ae_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.englishAmount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_englishAmount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.consTop_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.englishAmount_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.english_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_public_english": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_publicMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_publicValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.mass_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_publicValue_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.secondPrice_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.secondAmount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_secondAmount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.secondAmount_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.top_mem_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.secondAmount_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.lintegral_payment_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_public_secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.pairE_mul_le_of_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hazard_le_of_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPriceBid_ae_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPriceBid_le_of_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_indicator_of_monotoneOn_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.rivalsBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurableSet_rivalsBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.isSublattice_rivalsBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.highestCdf_mul_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.winValue_mul_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicBid_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicBid_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.likelihood_given": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicBid_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_publicBid_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.wonMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.wonValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.wonMass_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.measurable_state_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.won_incentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.won_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.won_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mono_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.average_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.publicPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.IsHidden.integrable_publicBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicPrice_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_publicPrice_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.continuousAt_publicBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.exists_measurable_publicBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.claim_7_public_firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.int_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.int_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.mean_mono_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.hiddenValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.hiddenValue_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.hiddenValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.hiddenValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.HasHidden.value_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.hidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.PublicModel.isHidden_hidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2080": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.nonneg\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinearMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_bilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.setIntegral_bilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_bilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_bilinear_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.le_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.affiliated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.integrable_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.integral_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.pairData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.IsBilinear.mass_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinearModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_value_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_marg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_highestDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_highestCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinearRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.continuousOn_bilinearRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_allPayRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.differentiable_bilinearMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.differentiable_bilinearMass_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_cdf_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_density_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_bid_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_cdf_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_secondPrice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_secondPrice_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_secondPrice_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.deriv_nonneg_of_local_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.proposition_7_1_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_allPay_differentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.allPay_example_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPrice_example_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.proposition_7_2_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.isBilinear_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.isBilinear_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_strict_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_allPay_strict_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateKernel_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateKernel_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_stateKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateKernel_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.affiliated_stateKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_stateSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.isBilinear_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateSignals_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_stateSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integral_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.stateValue_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.measurable_stateValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.integrable_stateSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPriceRegular_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.firstPriceBid_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.closedSupport_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_given_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_given_\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.cons_ne_zero_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_hasHidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hiddenExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hiddenExample_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hiddenExample_\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hiddenExample_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.hiddenExample_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_public_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.bilinear_wonMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.publicExample_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.LinkagePrinciple.claim_7_publicPrice_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaLinkagePrinciple/ExpectedPayments.lean": "bb93480f334f5ced950e176e616e1b52d5c2630edd3b7ebd9076ea6aaf4e5679",
+    "KrishnaLinkagePrinciple/LinkagePrinciple.lean": "dbef00ae07c9c7b925b5245756fa605d8138fc0e4043b64db1641736b734495a",
+    "KrishnaLinkagePrinciple/DiagonalRates.lean": "47c476c661184da15db7e2b145c5d80d8431f81990f3a9a225905edc3def4ab9",
+    "KrishnaLinkagePrinciple/FirstPriceLowest.lean": "2a254d77dbcaed5c1b98b961b6edd114f8ee36f459742fefae130dccf07b5b5b",
+    "KrishnaLinkagePrinciple/StandardAuctions.lean": "18a6d0364ff57c7bd18a1c64557792ca860baf904bc2816229aef2d2a8c30300",
+    "KrishnaLinkagePrinciple/IndependentEquivalence.lean": "e85207dc6572b73ff73690b4cbf6b1de8d165369fe52ff2921a8141e13b307ee",
+    "KrishnaLinkagePrinciple/AllPayAuction.lean": "62362e024c571bb0951852a9e745e6b2fa7fd101977caefe6d37fc6fd99da1f2",
+    "KrishnaLinkagePrinciple/PublicModel.lean": "41951a8a909ee0c7a4dffddf7e3e644fb0d252fcdc83f0a16578623d15092cc7",
+    "KrishnaLinkagePrinciple/PublicRevenue.lean": "fe23d8ffdcaf9b182e8dd726a4a00903ceaead33102222e62dc43bcdb1361025",
+    "KrishnaLinkagePrinciple/PublicSecondPrice.lean": "afcf1058b9b53aa7aa4b98dcabe7070380cbc168b5296500a29bca4ed704738c",
+    "KrishnaLinkagePrinciple/ModelComparison.lean": "feae8e8ffa3e3e969d7c359e8fb521683dabb99499cefd0d62f6f3dbfab75d6c",
+    "KrishnaLinkagePrinciple/PublicFirstPrice.lean": "d6c0183f7904425a95cdd844525be9929b6e922271af70e7ee77627fd9239f81",
+    "KrishnaLinkagePrinciple/PublicFirstRevenue.lean": "9d87c12c0a336f52a77b6eea47bf8765041cf7ad9a67be0c218e0352f3281939",
+    "KrishnaLinkagePrinciple/HiddenModel.lean": "185cc32b96efd7b464c840164bfc8e6d4a9e6666a5ff12334579a453347a1332",
+    "KrishnaLinkagePrinciple/BilinearSignals.lean": "bd8e122b64692c547301939b6ee41909f56a0b419c250a0bd388ae7cb5d2736e",
+    "KrishnaLinkagePrinciple/LinkageExamples.lean": "3a7508e67e5af188b75de76557fefa22fc29e1f6eb71094e5ab155145717ad87",
+    "KrishnaLinkagePrinciple/PublicExample.lean": "7c90327111f404fcb854a0b895b9c263bbc76b0832fee711d5c0f8fb5f5dd0a8",
+    "KrishnaLinkagePrinciple.lean": "61405a92f02a6d4e0fc1b35625f0e97e8e72c97e777a4c91e96a0d4f32bc3ebe",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d2aaeac894c0b4b86d8e3555bd90b46f6c3c0fbb6bc672ed9c88d90db7e01e43",
+    "lake-manifest.json": "7d9abdfdf2ff854af8965acdf7b9b3fb465acc0d0823f403a25058f3f6a8a274",
+    "proof-manifest.json": "49d7065612093b52542a7ebfa8a07e3394941eb216365d41c6ba069f251ea269",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "ebd8a58ad484e6d4ebf98c5f9bc3c61bf9c9ed8ee9de228c4d970f997367e0fc",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 7: the linkage principle, public information, and the all-pay auction.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 7, pp. 105-112. Exact scope: docs/source-map.md."
+}

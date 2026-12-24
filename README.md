@@ -187,8 +187,9 @@ through Lake requirements rather than duplicating them.
 | [AuctionTheory/04_Extensions](AuctionTheory/04_Extensions/README.md) | Chapter 4 | 590 theorems / 736 declarations; fresh audit passed | [Project overview](AuctionTheory/04_Extensions/README.md) |
 | [AuctionTheory/05_MechanismDesign](AuctionTheory/05_MechanismDesign/README.md) | Chapter 5 | 347 theorems / 517 declarations; fresh audit passed | [Project overview](AuctionTheory/05_MechanismDesign/README.md) |
 | [AuctionTheory/06_InterdependentValues](AuctionTheory/06_InterdependentValues/README.md) | Chapter 6 | 551 theorems / 771 declarations; fresh audit passed | [Project overview](AuctionTheory/06_InterdependentValues/README.md) |
+| [AuctionTheory/07_LinkagePrinciple](AuctionTheory/07_LinkagePrinciple/README.md) | Chapter 7 | 269 theorems / 355 declarations; fresh audit passed | [Project overview](AuctionTheory/07_LinkagePrinciple/README.md) |
 
-Implemented Krishna projects: 00, 02, 03, 04, 05, 06.
+Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07.
 
 ## Build and verify
 
