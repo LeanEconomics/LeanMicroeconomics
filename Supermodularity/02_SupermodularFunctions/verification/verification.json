@@ -1,0 +1,4302 @@
+{
+  "checked_at_utc": "2026-12-24T20:22:31.230812+00:00",
+  "theorems": 381,
+  "module_theorems": {
+    "TopkisSupermodularFunctions/Definitions.lean": 1,
+    "TopkisSupermodularFunctions/Algebra.lean": 75,
+    "TopkisSupermodularFunctions/IncreasingDifferences.lean": 49,
+    "TopkisSupermodularFunctions/SublatticeCharacterization.lean": 10,
+    "TopkisSupermodularFunctions/DerivativeCriteria.lean": 20,
+    "TopkisSupermodularFunctions/ConvexComposition.lean": 26,
+    "TopkisSupermodularFunctions/GeneralizedComposition.lean": 13,
+    "TopkisSupermodularFunctions/SetFunctions.lean": 13,
+    "TopkisSupermodularFunctions/SupermodularExamples.lean": 19,
+    "TopkisSupermodularFunctions/CostFunctions.lean": 25,
+    "TopkisSupermodularFunctions/OrdinalGeneralizations.lean": 28,
+    "TopkisSupermodularFunctions/LogSupermodular.lean": 22,
+    "TopkisSupermodularFunctions/Maximizers.lean": 15,
+    "TopkisSupermodularFunctions/MaximizerConverses.lean": 12,
+    "TopkisSupermodularFunctions/Preservation.lean": 20,
+    "TopkisSupermodularFunctions/ComplementaryProducts.lean": 14,
+    "TopkisSupermodularFunctions/Extensions.lean": 19
+  },
+  "audited_declarations": 430,
+  "declarations": [
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSupermodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubmodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSubmodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.ValuationOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.DecreasingDiffOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictDecreasingDiffOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffPiOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.QuasisupermodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SingleCrossingOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSingleCrossingOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.argmaxOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.mem_argmaxOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.submodularOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictSubmodularOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.submodularOn_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictSubmodularOn_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.decreasingDiffOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictDecreasingDiffOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.decreasingDiffOn_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.DecreasingDiffPiOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictDecreasingDiffPiOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.decreasingDiffPiOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.decreasingDiffPiOn_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_increasingDiff_symm",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_strictIncreasingDiff_symm",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_increasingDiff_sections",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_strictIncreasingDiff_sections",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSupermodularOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubmodularOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffPiOn.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.congr",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSupermodularOn.congr",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.add_eq_of_comparable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_of_unordered",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSupermodularOn.supermodularOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSubmodularOn.submodularOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.increasingDiffOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn.increasingDiffPiOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictSupermodularOn_of_linearOrder",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_a_real",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.comp_latticeHom",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubmodularOn.comp_latticeHom",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSupermodularOn.comp_latticeHom",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_image_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_comp_orderIso",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictSupermodularOn_comp_orderIso",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_dual_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictSupermodularOn_dual_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffOn.comp_monotone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_of_tendsto",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_a_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_b_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_c_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_a_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_b_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.add_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_strict_limit_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_const",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.const_mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubmodularOn.const_mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_sum",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.submodularOn_sum",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.sub",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubmodularOn.sub",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.ValuationOn.add",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.ValuationOn.neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.ValuationOn.const_mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_closed_convex_cone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_a_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_b_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_c_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_a_strictIncreasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_b_strictIncreasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_1_increasingDiffPi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_integral",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_2_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffOn_integral",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_concave_expected_value",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_concave_cone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Algebra.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.update_update_sup",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.update_update_inf",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_prod_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_prod_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_1_strictSubmodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.update_mem_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.piecewise_mem_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.isSublattice_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffPiOn_box_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictIncreasingDiffPiOn_box_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffPiOn.step_le",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn.step_lt",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodular_telescope",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_box_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.box_univ",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_strictSubmodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_2_prod_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_box_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_box_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_box_strictSubmodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_supermodular_iff_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_prod_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_prod_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_1_prod_strictSubmodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_pairwise",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_four_element",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.infinitelyManyOnes",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.infinitelyManyOnes_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SeparableOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SeparableOn.valuationOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.separableOn_of_increasingDiff_decreasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_4_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_sum_apply",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_linear",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_additional_utility",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_additional_utility_substitutes",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/IncreasingDifferences.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.exists_between_of_box_ne",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.split_pair_identities",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_3_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_3_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_3_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_3_strictSubmodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_four_points_iff_covers",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.jumpSet",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.isSublattice_jumpSet",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_covers_in_set_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SublatticeCharacterization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffOn_iff_deriv_param",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictIncreasingDiffOn_of_deriv_param",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.monotoneOn_iff_deriv_nonneg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffOn_iff_deriv2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictIncreasingDiffOn_of_deriv2_pos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialDeriv",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialDeriv_eq_fderiv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.differentiableAt_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialDeriv_neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialDeriv_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv2_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv2_box_decreasing",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.strictIncreasingDiffPiOn_of_deriv2_pos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.differentiableAt_partialDeriv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_supermodular_deriv2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_submodular_deriv2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffPiOn_of_interior",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_deriv2_interior",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/DerivativeCriteria.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.convexOn_increment",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.convexOn_of_midpoint",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IsAffineOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.isAffineOn_of_convexOn_concaveOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_affine_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_a_nonpos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_a_concave",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_b_general",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.linearForm_two_steps",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_c_general",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_c_neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_d_general",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_2_e",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_same_sign_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_opposite_sign_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_sign_necessary",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SuperadditiveOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SubadditiveOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.AdditiveOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.subadditiveOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.additiveOn_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.exists_additive_nowhere_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_additive_comp",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.not_convexOn_of_nowhere_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.not_concaveOn_of_nowhere_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ConvexComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increment_le_of_increasingDiff_convex",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_4_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_4_one",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.convex_four_point",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_convex_comp",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_convex_comp_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_concave_comp",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_convex_comp_convex",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.mul_four_point",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.SupermodularOn.mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_6_3_decreasing",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/GeneralizedComposition.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.indicatorIso",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_indicatorVector_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.indicatorHom",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.indicatorHom_injective",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_b_real",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_finset_iff_marginal",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_finset_iff_pair",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.update_indicatorVector",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.increasingDiffPiOn_indicator_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_marginal_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_marginal_infinite_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.minOver",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_f_sets",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_f_sets_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_i",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SetFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_apply",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.valuationOn_coord",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.mul_add_mul_le_sup_inf",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_c_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_e",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_f",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_f_perfect_complements",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.concave_sub_le_sup_inf",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supermodularOn_sum_concave_sub",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_g",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_h",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_2_h_distance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_no_regularity",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_3_net_value",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_5",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_5_deriv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/SupermodularExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.WeakCostComplementarity",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.CostComplementarity",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.EconomiesOfScope",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.Supportable",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.orthant_eq_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_disjoint_support",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.CostComplementarity.weak",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_decreasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_unit",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_deriv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_deriv_interior",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_submodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.CostComplementarity.concaveOn_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.continuousOn_update_orthant",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_concave",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_of_concave",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_iff_concave",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_deriv",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_subadditive_economiesOfScope",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_subadditive",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_economiesOfScope",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_natural_monopoly",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.supportable_of_submodular_concave",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.additive_ratio_not_antitone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_3_continuity_needed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_3_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/CostFunctions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.IncreasingDiffOn.singleCrossingOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.strictSingleCrossingOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.StrictSingleCrossingOn.singleCrossingOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_e",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_f",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_5_g",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_chain_range_needed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_strictMono_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_quasisupermodular_dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_strictMono_comp_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.joinComponents",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_singleCrossing_partition",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.milgromShannonExample",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_6_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_6",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_6_not_transformation",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_6_real_valued",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_lex_not_representable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_7",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.shannonTable",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_8",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_9",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.limitExample",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_10",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.exists_dot_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_5",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_6_6",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_sum_quasisupermodular_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/OrdinalGeneralizations.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.LogSupermodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.LogSubmodularOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSubmodular_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.logSupermodularOn_inv_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_log_chain",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.LogSupermodularOn.mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_const_mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_limit",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_sum_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.MultiplicativelySeparableOn",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_cobbDouglas_multiplicativelySeparable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.multiplicativelySeparableOn_iff_log",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_multiplicativelySeparable_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_6_cobbDouglas_log",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.mul_increment_nonneg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_6_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.lemma_2_6_6_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.priceElasticity",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_11_formula",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_11",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_11_of_logSupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_11_chain",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_6_11_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/LogSupermodular.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.maximizers_mem_argmaxOn_neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.maximizers_subset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_1_univ",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_1_min",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_5",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_5_min",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.maximizers_nonempty_of_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_1_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_1_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_1_a_greatest_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_1_b_greatest_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_7_concave_argmax_convex",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_7_strictConcave_argmax_subsingleton",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Maximizers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_separable_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_7_linear_separable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_add_separable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_four_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_pair_not_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_argmax_four",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_3_moreover",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_3_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.converses_exists_pair",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_4_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/MaximizerConverses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialSup",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialInf",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.preservation_section_nonempty",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialSup_isLUB",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialInf_isGLB",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialSup_eq_of_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.partialInf_eq_of_isLeast",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.preservation_map",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.preservation_map_strict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.preservation_image_section",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_isLUB",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_max",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_prod",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_finset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_7",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_7_partialSup",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_min_isGLB",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_6_min",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_7_min",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_7_concave_partialSup",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Preservation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.complementary_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.coordProj",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.optimizedUtility",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.netValue",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.complementary_mul_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_2_joint",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.complementary_netValue_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_2_convex",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.availableUtility",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_3_sublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.corollary_2_7_4_finset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/ComplementaryProducts.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.l1Dist",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_abs_max_min",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_abs_chain",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_l1_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.l1Dist_self",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.l1Dist_comm",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.l1Dist_triangle",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.dist_le_l1Dist",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.l1Dist_pos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_of_penalty",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_exists_penalty_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_8_of_penalty",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_8_lipschitz",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_8",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.claim_2_7_concave_extension",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.extension_two_chains",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.acyclicEdges",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.fullEdges",
+      "kind": "def",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.example_2_7_4_fin",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_9_closed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularFunctions.theorem_2_7_9",
+      "kind": "theorem",
+      "module": "TopkisSupermodularFunctions/Extensions.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.SupermodularFunctions.SupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubmodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSubmodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.ValuationOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.DecreasingDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictDecreasingDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffPiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.QuasisupermodularOn": [],
+    "Topkis.SupermodularFunctions.SingleCrossingOn": [],
+    "Topkis.SupermodularFunctions.StrictSingleCrossingOn": [],
+    "Topkis.SupermodularFunctions.argmaxOn": [],
+    "Topkis.SupermodularFunctions.mem_argmaxOn": [],
+    "Topkis.SupermodularFunctions.submodularOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictSubmodularOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.submodularOn_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictSubmodularOn_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.decreasingDiffOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictDecreasingDiffOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.decreasingDiffOn_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.DecreasingDiffPiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictDecreasingDiffPiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.decreasingDiffPiOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.decreasingDiffPiOn_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_increasingDiff_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_strictIncreasingDiff_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_increasingDiff_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_strictIncreasingDiff_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSupermodularOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubmodularOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffPiOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSupermodularOn.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.add_eq_of_comparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_of_unordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSupermodularOn.supermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSubmodularOn.submodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.increasingDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn.increasingDiffPiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictSupermodularOn_of_linearOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_a_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.comp_latticeHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubmodularOn.comp_latticeHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSupermodularOn.comp_latticeHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_image_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_comp_orderIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictSupermodularOn_comp_orderIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_dual_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictSupermodularOn_dual_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffOn.comp_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_of_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_a_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_b_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_c_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_a_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_b_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.add_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_strict_limit_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubmodularOn.const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.submodularOn_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubmodularOn.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.ValuationOn.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.ValuationOn.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.ValuationOn.const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_closed_convex_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_a_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_b_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_c_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_a_strictIncreasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_b_strictIncreasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_1_increasingDiffPi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_2_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffOn_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_concave_expected_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_concave_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.update_update_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.update_update_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_prod_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_prod_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_1_strictSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.update_mem_box": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.piecewise_mem_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.isSublattice_box": [
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffPiOn_box_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictIncreasingDiffPiOn_box_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffPiOn.step_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffPiOn.step_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodular_telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_box_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.box_univ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_strictSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_2_prod_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_box_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_box_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_box_strictSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_supermodular_iff_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_prod_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_prod_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_1_prod_strictSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_four_element": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.infinitelyManyOnes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.infinitelyManyOnes_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SeparableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SeparableOn.valuationOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.separableOn_of_increasingDiff_decreasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_4_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_sum_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_additional_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_additional_utility_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.exists_between_of_box_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.split_pair_identities": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_3_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_3_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_3_strictSubmodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_four_points_iff_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.jumpSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.isSublattice_jumpSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_covers_in_set_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffOn_iff_deriv_param": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictIncreasingDiffOn_of_deriv_param": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.monotoneOn_iff_deriv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffOn_iff_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictIncreasingDiffOn_of_deriv2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialDeriv_eq_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.differentiableAt_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialDeriv_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialDeriv_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv2_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv2_box_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.strictIncreasingDiffPiOn_of_deriv2_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.differentiableAt_partialDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_supermodular_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_submodular_deriv2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffPiOn_of_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_deriv2_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.convexOn_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.convexOn_of_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IsAffineOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.isAffineOn_of_convexOn_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_affine_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_a_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_a_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_b_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.linearForm_two_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_c_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_c_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_d_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_same_sign_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_opposite_sign_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_sign_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SuperadditiveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SubadditiveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.AdditiveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.subadditiveOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.additiveOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.exists_additive_nowhere_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_additive_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.not_convexOn_of_nowhere_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.not_concaveOn_of_nowhere_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increment_le_of_increasingDiff_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_4_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_4_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.convex_four_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_convex_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_convex_comp_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_concave_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_convex_comp_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.mul_four_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.SupermodularOn.mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_6_3_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.indicatorIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_indicatorVector_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.indicatorHom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.indicatorHom_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_b_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_finset_iff_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_finset_iff_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.update_indicatorVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.increasingDiffPiOn_indicator_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_marginal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_marginal_infinite_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.minOver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_f_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_f_sets_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.valuationOn_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.mul_add_mul_le_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_c_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_f_perfect_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.concave_sub_le_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supermodularOn_sum_concave_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_2_h_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_no_regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_3_net_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_5_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.WeakCostComplementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.CostComplementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.EconomiesOfScope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.Supportable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.orthant_eq_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_disjoint_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.CostComplementarity.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_decreasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_iff_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_deriv_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.CostComplementarity.concaveOn_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.continuousOn_update_orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_of_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_iff_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_subadditive_economiesOfScope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_costComplementarity_subadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_weakCostComplementarity_economiesOfScope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_natural_monopoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.supportable_of_submodular_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.additive_ratio_not_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_3_continuity_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_a": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_c": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.IncreasingDiffOn.singleCrossingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictIncreasingDiffOn.strictSingleCrossingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.StrictSingleCrossingOn.singleCrossingOn": [],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_f": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_5_g": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_chain_range_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_strictMono_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_quasisupermodular_dual": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_strictMono_comp_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.joinComponents": [],
+    "Topkis.SupermodularFunctions.claim_2_6_singleCrossing_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.milgromShannonExample": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_6_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_6_not_transformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_6_real_valued": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_lex_not_representable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.shannonTable": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.limitExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.exists_dot_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_sum_quasisupermodular_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.LogSupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.LogSubmodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSubmodular_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.logSupermodularOn_inv_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_log_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.LogSupermodularOn.mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_logSupermodular_sum_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.MultiplicativelySeparableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_cobbDouglas_multiplicativelySeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.multiplicativelySeparableOn_iff_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_multiplicativelySeparable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_6_cobbDouglas_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.mul_increment_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.lemma_2_6_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.priceElasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_11_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_11_of_logSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_11_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_6_11_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.maximizers_mem_argmaxOn_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.maximizers_subset": [],
+    "Topkis.SupermodularFunctions.theorem_2_7_2": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_1_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_1_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_5_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.maximizers_nonempty_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_1_a_greatest_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_1_b_greatest_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_7_concave_argmax_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_7_strictConcave_argmax_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.converses_separable_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_7_linear_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.converses_add_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.converses_four_isSublattice": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.converses_pair_not_isSublattice": [
+      "propext"
+    ],
+    "Topkis.SupermodularFunctions.converses_argmax_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_3_moreover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.converses_exists_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_4_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.preservation_section_nonempty": [],
+    "Topkis.SupermodularFunctions.partialSup_isLUB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialInf_isGLB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialSup_eq_of_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.partialInf_eq_of_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.preservation_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.preservation_map_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.preservation_image_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_isLUB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_7_partialSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_min_isGLB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_6_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_7_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_7_concave_partialSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.complementary_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.coordProj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.optimizedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.netValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.complementary_mul_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_2_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.complementary_netValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_2_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.availableUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_3_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.corollary_2_7_4_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.l1Dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_abs_max_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_abs_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_l1_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.l1Dist_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.l1Dist_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.l1Dist_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.dist_le_l1Dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.l1Dist_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_of_penalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_exists_penalty_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_8_of_penalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_8_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.claim_2_7_concave_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.extension_two_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.acyclicEdges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.fullEdges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.example_2_7_4_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_9_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularFunctions.theorem_2_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisSupermodularFunctions/Definitions.lean": "67b6a0e8eed52de3cc103054fe203c6175af0b82a4d7bd153f3005a1ac028b8a",
+    "TopkisSupermodularFunctions/Algebra.lean": "bc1ae8880f22660ab613e40cf6888fb4e1a450f5843aa90ddc66fc351e753ccd",
+    "TopkisSupermodularFunctions/IncreasingDifferences.lean": "4eba0d3e278c01b540f021e8b341c23a07f252da62bec190085b15caa39a4121",
+    "TopkisSupermodularFunctions/SublatticeCharacterization.lean": "7118d82250f85f5b95a3877899e716a7069b7ace9fad5d4717bca43228ac97f0",
+    "TopkisSupermodularFunctions/DerivativeCriteria.lean": "aab97f60e09ed73507c219cc2ab58251b39da8a5e11113e4b7c8312ca61d00e8",
+    "TopkisSupermodularFunctions/ConvexComposition.lean": "38074e41e2d8d99049a51b429754a117d792a7be2b8947721e8c89bb70249348",
+    "TopkisSupermodularFunctions/GeneralizedComposition.lean": "614900fa0fb5d6980aa3fc5b885dbbd63d838ffe27443a79376a2b9eae851fb2",
+    "TopkisSupermodularFunctions/SetFunctions.lean": "469e1bf4501494b8055492bd158a4007000e4c4ee52548f527d602dffcbe229b",
+    "TopkisSupermodularFunctions/SupermodularExamples.lean": "4144b0053f7233bcef2e3b253e35cd0caaebc673a75cedae98c26b9cc3a81913",
+    "TopkisSupermodularFunctions/CostFunctions.lean": "894631b1ea319f4549012e8897f6318082ed50ff2ad030b877eb2fbb6f0bae69",
+    "TopkisSupermodularFunctions/OrdinalGeneralizations.lean": "263a887366d32888dab6f94178142f7445187c3afc81513afae497db7b3c9756",
+    "TopkisSupermodularFunctions/LogSupermodular.lean": "8fa811188ce6e03acaa5c10a065d07f158018c7f69a18a0cf22b2aff5754e6a3",
+    "TopkisSupermodularFunctions/Maximizers.lean": "8242c26bb0e3ebeed26660e10cd5a1ce0682bed1733fbb1a279e56db05741618",
+    "TopkisSupermodularFunctions/MaximizerConverses.lean": "adc0aaf6996760e6086b68550ce01c70e25b10bf4bfc06564baa43a7d0d31cbb",
+    "TopkisSupermodularFunctions/Preservation.lean": "3b445c224f232a0d72a7913a466df18e4c881bb2e198867d8342dc70d8f760b2",
+    "TopkisSupermodularFunctions/ComplementaryProducts.lean": "e4f39727d0609f15e62afa0373f529c8b696c3e9ddb787c01e7157feb4269e56",
+    "TopkisSupermodularFunctions/Extensions.lean": "3601deab33de599e621070fc0dd74932f871d34882fa947b15e9c5d6d96aeeff",
+    "TopkisSupermodularFunctions.lean": "6ee106606e78028b592df4b095763a64b18a92de4818946fbec9e2a35cad0104",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "98cabc09a94ee4f42e0e921ba0b141375df3154f349318ca3b9c9a91a3c21b3b",
+    "lake-manifest.json": "7a45c4378df8cbd072686ffcf74a42f85c0fbbf5298dd8ec7700057029936720",
+    "proof-manifest.json": "0f13a7659ed7c3ace7fc7dc27e95347ebe6e172bc1ab4e31dd2f4d5b6fa7c4a9",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "7321982d9634afc016d277c43f17f1d9431e5c775b5e75f7167752f4236939af",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 2.6-2.7: supermodular functions, complementarity, and sets of maximizers.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 2.6-2.7, pp. 42-73. Exact scope: docs/source-map.md."
+}
