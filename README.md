@@ -191,10 +191,11 @@ through Lake requirements rather than duplicating them.
 | [AuctionTheory/08_Asymmetries](AuctionTheory/08_Asymmetries/README.md) | Chapter 8 | 319 theorems / 429 declarations; fresh audit passed | [Project overview](AuctionTheory/08_Asymmetries/README.md) |
 | [AuctionTheory/09_EnglishEfficiency](AuctionTheory/09_EnglishEfficiency/README.md) | Chapter 9, Appendix E | 218 theorems / 314 declarations; fresh audit passed | [Project overview](AuctionTheory/09_EnglishEfficiency/README.md) |
 | [AuctionTheory/10_InterdependentMechanisms](AuctionTheory/10_InterdependentMechanisms/README.md) | Chapter 10 | 173 theorems / 262 declarations; fresh audit passed | [Project overview](AuctionTheory/10_InterdependentMechanisms/README.md) |
+| [AuctionTheory/11_BiddingRings](AuctionTheory/11_BiddingRings/README.md) | Chapter 11 | 269 theorems / 317 declarations; fresh audit passed | [Project overview](AuctionTheory/11_BiddingRings/README.md) |
 | [AuctionTheory/16_NonidenticalObjects](AuctionTheory/16_NonidenticalObjects/README.md) | Chapter 16 | 194 theorems / 319 declarations; fresh audit passed | [Project overview](AuctionTheory/16_NonidenticalObjects/README.md) |
 | [AuctionTheory/17_PackagesPositions](AuctionTheory/17_PackagesPositions/README.md) | Chapter 17 | 192 theorems / 269 declarations; fresh audit passed | [Project overview](AuctionTheory/17_PackagesPositions/README.md) |
 
-Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 16, 17.
+Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 16, 17.
 
 ## Build and verify
 
