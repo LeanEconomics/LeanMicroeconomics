@@ -169,6 +169,21 @@ requirements, bridging to their definitions rather than duplicating them.
 
 Osborne and Rubinstein projects 01–16 are implemented.
 
+## Krishna, *Auction Theory*
+
+A further programme formalizes Vijay Krishna, *Auction Theory* (2nd edition, Academic Press,
+2010), under `AuctionTheory/`, in eighteen projects that follow the book's chapters (the
+appendices used later come first). The [proposal](PROPOSAL-AuctionTheory.md) gives the project
+plan and decisions. Each project is an independent Lean/Mathlib project
+`AuctionTheory/NN_Project/`, with Lake library `Krishna<Project>` and namespace
+`Krishna.<Project>`. Projects depend on MWG chapters, Tirole Chapter 11 and earlier projects
+through Lake requirements rather than duplicating them.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Krishna project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

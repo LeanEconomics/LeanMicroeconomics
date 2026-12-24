@@ -27,6 +27,10 @@ It also formalizes Osborne and Rubinstein, *A Course in Game Theory*, under `Gam
 see the Osborne and Rubinstein section below and [PROPOSAL-GameTheory.md](PROPOSAL-GameTheory.md).
 The MWG section applies to it, with the differences listed there.
 
+It also formalizes Krishna, *Auction Theory*, under `AuctionTheory/`; see the Krishna section
+below and [PROPOSAL-AuctionTheory.md](PROPOSAL-AuctionTheory.md). The MWG section applies to
+it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -164,6 +168,24 @@ Everything in the MWG section applies, with these differences:
   payoff representations; definitions shared with MWG are bridged, not duplicated.
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - Cite as `O&R, Proposition 20.3, p. 20` or `O&R, Exercise 35.1, p. 35`.
+
+## Krishna (`AuctionTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `AuctionTheory/NN_Project/`; the project plan is in the proposal, and `00` holds
+  Appendices A-D and F. The Lake package and library are `Krishna<Project>` and the namespace is
+  `Krishna.<Project>`.
+- Declarations carry the book's number: `proposition_2_2`, `lemma_9_1`, `example_4_3`,
+  `equation_6_4`, `problem_2_5` (subparts `problem_2_5_a`). An unnumbered claim is
+  `claim_<chapter>_<letter>` (`claim_2_a`), or has a descriptive name, with the page in the
+  docstring: `**Proposition 2.2** (Krishna, p. 15)`.
+- Ties are broken uniformly at random and are part of the model. "Symmetric equilibrium" means
+  optimal against all bids, not only bids in the range of the strategy.
+- Results of MWG, Tirole and Osborne-Rubinstein are imported, and Krishna's version derived.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops minus signs, superscripts and fraction bars. Check every formula
+  against the page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 
