@@ -214,8 +214,9 @@ economic thought, has no project; its models return in the later chapters.
 
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
+| [IncentiveTheory/04_MoralHazard](IncentiveTheory/04_MoralHazard/README.md) | Chapter 4 | 286 theorems / 417 declarations; fresh audit passed | [Project overview](IncentiveTheory/04_MoralHazard/README.md) |
 
-No Laffont-Martimort project is implemented yet.
+Implemented Laffont-Martimort projects: 04.
 
 ## Build and verify
 

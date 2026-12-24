@@ -1,0 +1,4230 @@
+{
+  "checked_at_utc": "2026-12-24T13:23:06.005158+00:00",
+  "theorems": 286,
+  "module_theorems": {
+    "IncentivesMoralHazard/Basic.lean": 34,
+    "IncentivesMoralHazard/Model.lean": 29,
+    "IncentivesMoralHazard/RiskNeutral.lean": 13,
+    "IncentivesMoralHazard/LimitedLiability.lean": 13,
+    "IncentivesMoralHazard/RiskAversion.lean": 25,
+    "IncentivesMoralHazard/Quadratic.lean": 13,
+    "IncentivesMoralHazard/Finite.lean": 26,
+    "IncentivesMoralHazard/FiniteLimitedLiability.lean": 14,
+    "IncentivesMoralHazard/FiniteRiskAversion.lean": 22,
+    "IncentivesMoralHazard/Signals.lean": 13,
+    "IncentivesMoralHazard/InformationStructures.lean": 19,
+    "IncentivesMoralHazard/LaborContracts.lean": 11,
+    "IncentivesMoralHazard/FinancialContracts.lean": 10,
+    "IncentivesMoralHazard/InsuranceContracts.lean": 18,
+    "IncentivesMoralHazard/Continuum.lean": 26
+  },
+  "audited_declarations": 417,
+  "declarations": [
+    {
+      "name": "Incentives.MoralHazard.Utility",
+      "kind": "structure",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.transfers",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.levels",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.transfers_convex",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u_mem",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_mem",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_u",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u_h",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_strictMono",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_convex",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.RiskAverse",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.Normalized",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.DeepPunishment",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.ClosedSublevels",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.HasMarginal",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.levels_convex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.mem_of_between",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.transfer_mem_of_between",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.DeepPunishment.mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_le_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_lt_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u_concave",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.RiskAverse.u_strictConcave",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.Normalized.zero_level",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.Normalized.h_zero",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.h_mem_interior",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.hasDerivAt_h",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.deriv_lt_of_strictConvex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.inv_marginal_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.inv_marginal_lt_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.inv_marginal_eq_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.inv_marginal_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.closedSublevels_of_deep",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.closedSublevels_of_min",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.ofConcave",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.ofConcave_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.restrict",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.restrict_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.riskNeutral",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility_normalized",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility_deep",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility_closed",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.logUtility_marginal",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.cara_strictConcave",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility_normalized",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility_marginal",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility_deep",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.caraUtility_closed",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Basic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair",
+      "kind": "structure",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.hi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.lo",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.mean",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.map",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.const",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.InSet",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.mean_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.mean_sub_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.jensen_pair",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.RiskAverse.jensen_pair_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary",
+      "kind": "structure",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.psi",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p0_lt_p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p1_lt_one",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.psi_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.instanceA",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.dp",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.dp_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.p0_lt_one",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.prob",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.disutility",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.prob_mem",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.agentUtility",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IC",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.PC",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IncentiveFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsCostMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.profit",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.profit_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.benefit",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsOptimalInducing",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.isOptimalInducing_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.Induces",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.Accepts",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.induces_true_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsOptimalPolicy",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsSecondBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsFirstBest",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IncentiveFeasible.levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.LevelFeasible.contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.map_h_map_u",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.map_u_map_h",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.claim_4_change_of_variables",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.level_ic_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.effort_choice",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.IsOptimalPolicy.cost_min",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.accepts_cost",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.accepts_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.induces_false_cost",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.claim_4_first_best_contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_5_4_6",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.first_best_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_9",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.second_best_effort",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.second_best_of_infeasible",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.outputCdf",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.claim_4_fosd",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Model.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.spread_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_spread",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.dp_mul_spread",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_constraints",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.rn_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.rn_binding_cost_min",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.rn_cost_min_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_12_4_13",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_1",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.salePrice",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.remark_4_2_residual_claimant",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskNeutral.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.limitedLiability",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.ll_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_17_redundant",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.llContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.llThreshold",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.llContract_mean",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.ll_cost_lower",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_2",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_2_all",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_2_binding_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_2_rent_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.llCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.ll_cost_min",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.ll_zero_level",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_22_4_23",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_3",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.appendix_4_1_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.chord_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.chord_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_lt",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_between",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_hi_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.bindingContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.secondBestCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.secondBestCost_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_cheapest",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_levelFeasible",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.binding_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.proposition_4_4",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.claim_4_full_insurance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.feasible_iff_of_deep",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.proposition_4_4_bounded_utility",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.no_optimum_of_open_levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_26_4_31",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_27_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_34",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.equation_4_36",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.proposition_4_5",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.proposition_4_5_risk_neutral",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.claim_4_10_reinsurance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.scale",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.scale_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_5_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_4_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.secondBestCost_log",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadUtility",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadUtility_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadUtility_normalized",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadUtility_closed",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadUtility_marginal",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.footnote_4_6",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quad_cost",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_37",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_37_outside_range",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_38",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.quadAgencyCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_39",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_agency_cost_monotone",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_eta_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_variance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Quadratic.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure",
+      "kind": "structure",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p0_sum",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1_sum",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.dp",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lr",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.dp_sum",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1_mul_lr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.sum_dp_mul",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.sum_p1_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.sum_p0_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1_le_one",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.IncentiveFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.IsCostMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.levelCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.implementationCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.IncentiveFeasible.levels",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.levelCost_u",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LevelFeasible.contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isCostMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isCostMin_h_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.jensen",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.jensen_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.firstBest_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.costs_bddBelow",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.IsCostMin.cost_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.effort_choice_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.footnote_4_14",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.footnote_4_8",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Pair.toFun",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.toInfo",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.toInfo_p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.toInfo_sum1",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.toInfo_sum0",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.levelFeasible_iff_info",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.incentiveFeasible_iff_info",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.isCostMin_iff_info",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.toInfo_lr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Finite.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lln_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lln_participation",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.exists_dp_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lr_pos_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lln_isCostMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lln_bang_bang",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.equation_4_43",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.MLRP",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_6",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.footnote_4_9",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.tieExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_6_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.nonMonotoneExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.nonMonotoneExample_p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.example_4_6_not_mlrp",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.example_4_6_optimal",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.example_4_6_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteLimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.exists_multipliers",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.RiskAverse.two_slopes",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.IsLevelMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isCostMin_iff_levelMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isLevelMin_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LevelFeasible.mix",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isLevelMin_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.isCostMin_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LevelFeasible.not_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.ic_binds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.pc_binds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.exists_lower_of_interior",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.exists_isLevelMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.exists_isCostMin",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.feasible_iff_of_univ",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.equation_4_46_4_48",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.kt_sufficient",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.kt_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.claim_4_payment_order",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.claim_4_monotone_iff_mlrp",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.section_4_6_2",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.example_4_6_risk_averse",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_kuhn_tucker",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FiniteRiskAversion.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.withSignal",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.withNoise",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.marginal",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.marginal_sum",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.levelFeasible_ignore_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.levelCost_ignore",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_7_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.lr_indep_iff_sufficient",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.withSignal_lr_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_7",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_7_value",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.equation_4_53",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.uninformative_no_value",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_7_needs_risk_aversion",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.binarySignal",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_49_4_52",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.proposition_4_7_marginal_reading_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Signals.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.Blackwell",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.WeaklyMoreEfficient",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.garble_sum",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.equation_4_54",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_8",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.proposition_4_8_optimal",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.decisionValue",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.decisionValue_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.probVectors",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.probVectors_convex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.probVectors_compact",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.garblings_closed_convex",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.claim_4_blackwell_decision",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LRSpread",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.LRConvexOrder",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.p1_mul_one_sub_lr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.decisionValue_eq_lr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.kim_tfae",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.InfoStructure.kim_ranking",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.implementationCost_eq",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Binary.of",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.exp_nat_mul_log",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.kim_direction_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.cost_example",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.kim_formula_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_8_converse_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InformationStructures.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_efficiency_wage",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_efficiency_wage_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_60_4_61",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.shareContract",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_62_4_64",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_share_comparative_statics",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_65_4_66",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_sharecropping_fixed_fee",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.wholesaleProfit",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_wholesale",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_wholesale_foc",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_wholesale_price_exists",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_wholesale_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/LaborContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.netPayment",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.IsOptimalLoan",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_financial_change_of_variables",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_69_4_70",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_71_corrected",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_71_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_credit_rationing",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_loan_violates_limited_liability",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_debt_contract",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_72_reversed",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_72_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_73_4_75",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/FinancialContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.uninsured",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.noInsurance",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.footnote_4_16",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_76_4_79",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.agencyCost",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_80",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_80_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_prudence",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.footnote_4_17",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.CompetitiveFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.IsCompetitive",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.profit_nonneg_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_87",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.secondBestCost_strictMono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.competitive_exists",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.equation_4_83_4_86",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.competitive_kt_sufficient",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_first_best_insurance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_competitive_loss",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_no_breakdown",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_market_breakdown",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_social_value_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.claim_4_social_value",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/InsuranceContracts.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities",
+      "kind": "structure",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.mk",
+      "kind": "constructor",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.m",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f0",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f0_meas",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1_meas",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1_pos",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f0_mass",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1_mass",
+      "kind": "projection",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.ofInterval",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Utility.u_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.exists_measurable_extension",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.lr",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f0_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.IncentiveFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.IsCostMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.IsLevelMin",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.continuum_change_of_variables",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.f1_mul_lr",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.continuum_sufficient",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.integral_pos_of_nonneg_ne",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.abs_h_le",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.continuum_unique",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.core",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.core_mono",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.core_exhausts",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.core_measurable",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.variations",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.core_bounds",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.bounded_mul_int",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.variation_foc",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.ae_of_variations",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.variations_linear",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.ae_m_neBot",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.LevelFeasible.not_ae_const",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.mean_mem_interior",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.continuum_foc",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.appendix_4_2",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.claim_4_continuum_monotone",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.uniformExample",
+      "kind": "def",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    },
+    {
+      "name": "Incentives.MoralHazard.Densities.appendix_4_2_instance",
+      "kind": "theorem",
+      "module": "IncentivesMoralHazard/Continuum.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Incentives.MoralHazard.Utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.transfers_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.RiskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.Normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.DeepPunishment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.ClosedSublevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.HasMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.levels_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.mem_of_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.transfer_mem_of_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.DeepPunishment.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.RiskAverse.u_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.Normalized.zero_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.Normalized.h_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.h_mem_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.hasDerivAt_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.deriv_lt_of_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.inv_marginal_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.inv_marginal_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.inv_marginal_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.inv_marginal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.closedSublevels_of_deep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.closedSublevels_of_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.ofConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.ofConcave_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.restrict_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.riskNeutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility_deep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.logUtility_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.cara_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility_deep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.caraUtility_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.InSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.mean_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.mean_sub_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.jensen_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.RiskAverse.jensen_pair_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p0_lt_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p1_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.psi_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.instanceA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.dp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.dp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.p0_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.disutility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.prob_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.agentUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.PC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IncentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.benefit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsOptimalInducing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.isOptimalInducing_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.Induces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.Accepts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.induces_true_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsOptimalPolicy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsSecondBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IncentiveFeasible.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.LevelFeasible.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.map_h_map_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.map_u_map_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.claim_4_change_of_variables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.level_ic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.effort_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.IsOptimalPolicy.cost_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.accepts_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.accepts_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.induces_false_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.claim_4_first_best_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_5_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.first_best_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.second_best_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.second_best_of_infeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.outputCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.claim_4_fosd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.spread_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.dp_mul_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.rn_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.rn_binding_cost_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.rn_cost_min_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_12_4_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.salePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.remark_4_2_residual_claimant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.limitedLiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.ll_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_17_redundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.llContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.llThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.llContract_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.ll_cost_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_2_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_2_binding_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_2_rent_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.llCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.ll_cost_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.ll_zero_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_22_4_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.appendix_4_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.chord_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.chord_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_hi_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.bindingContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.secondBestCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.secondBestCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_cheapest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_levelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.binding_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.proposition_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.claim_4_full_insurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.feasible_iff_of_deep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.proposition_4_4_bounded_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.no_optimum_of_open_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_26_4_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_27_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_34": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.equation_4_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.proposition_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.proposition_4_5_risk_neutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.claim_4_10_reinsurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.scale_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.secondBestCost_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadUtility_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadUtility_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadUtility_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadUtility_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.footnote_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quad_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_37_outside_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.quadAgencyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_agency_cost_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_eta_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p0_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.dp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.dp_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1_mul_lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.sum_dp_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.sum_p1_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.sum_p0_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.IncentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.IsCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.levelCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.implementationCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.IncentiveFeasible.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.levelCost_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LevelFeasible.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isCostMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isCostMin_h_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.jensen_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.firstBest_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.costs_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.IsCostMin.cost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.effort_choice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.footnote_4_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.footnote_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Pair.toFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.toInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.toInfo_p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.toInfo_sum1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.toInfo_sum0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.levelFeasible_iff_info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.incentiveFeasible_iff_info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.isCostMin_iff_info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.toInfo_lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lln_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lln_participation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.exists_dp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lr_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lln_isCostMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lln_bang_bang": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.equation_4_43": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.MLRP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.footnote_4_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.tieExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.nonMonotoneExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.nonMonotoneExample_p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.example_4_6_not_mlrp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.example_4_6_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.example_4_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.exists_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.RiskAverse.two_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.IsLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isCostMin_iff_levelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isLevelMin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LevelFeasible.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isLevelMin_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.isCostMin_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LevelFeasible.not_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.ic_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.pc_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.exists_lower_of_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.exists_isLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.exists_isCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.feasible_iff_of_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.equation_4_46_4_48": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.kt_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.kt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.claim_4_payment_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.claim_4_monotone_iff_mlrp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.section_4_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.example_4_6_risk_averse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_kuhn_tucker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.withSignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.withNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.marginal_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.levelFeasible_ignore_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.levelCost_ignore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_7_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.lr_indep_iff_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.withSignal_lr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_7_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.equation_4_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.uninformative_no_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_7_needs_risk_aversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.binarySignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_49_4_52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.proposition_4_7_marginal_reading_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.Blackwell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.WeaklyMoreEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.garble_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.equation_4_54": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.proposition_4_8_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.decisionValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.decisionValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.probVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.probVectors_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.probVectors_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.garblings_closed_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.claim_4_blackwell_decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LRSpread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.LRConvexOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.p1_mul_one_sub_lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.decisionValue_eq_lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.kim_tfae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.InfoStructure.kim_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.implementationCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Binary.of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.exp_nat_mul_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.kim_direction_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.cost_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.kim_formula_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_8_converse_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_efficiency_wage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_efficiency_wage_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_60_4_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.shareContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_62_4_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_share_comparative_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_65_4_66": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_sharecropping_fixed_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.wholesaleProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_wholesale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_wholesale_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_wholesale_price_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_wholesale_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.netPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.IsOptimalLoan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_financial_change_of_variables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_69_4_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_71_corrected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_71_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_credit_rationing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_loan_violates_limited_liability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_debt_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_72_reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_72_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_73_4_75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.uninsured": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.noInsurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.footnote_4_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_76_4_79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.agencyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_80": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_80_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_prudence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.footnote_4_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.CompetitiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.IsCompetitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.profit_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_87": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.secondBestCost_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.competitive_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.equation_4_83_4_86": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.competitive_kt_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_first_best_insurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_competitive_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_no_breakdown": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_market_breakdown": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_social_value_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.claim_4_social_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f0_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f0_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.ofInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Utility.u_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.exists_measurable_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f0_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.IncentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.IsCostMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.IsLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.continuum_change_of_variables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.f1_mul_lr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.continuum_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.integral_pos_of_nonneg_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.abs_h_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.continuum_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.core_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.core_exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.core_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.variations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.core_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.bounded_mul_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.variation_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.ae_of_variations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.variations_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.ae_m_neBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.LevelFeasible.not_ae_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.mean_mem_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.continuum_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.appendix_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.claim_4_continuum_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.uniformExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MoralHazard.Densities.appendix_4_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "IncentivesMoralHazard/Basic.lean": "eecd27e83c936220a48aedc38a9c341f6af139446c70cdcca1cdc9049ebe12c0",
+    "IncentivesMoralHazard/Model.lean": "6f3aea587c33e55b32fd9534ee50fb64824f1a61af667a8a8a1eacea954fb7b2",
+    "IncentivesMoralHazard/RiskNeutral.lean": "c0a752225bc53b36e60e2ec09e656dd75f07a65cb3ff3835e2f16589407a0d48",
+    "IncentivesMoralHazard/LimitedLiability.lean": "35d27338c7b2298548a0d0c5abfe299c2749c37566106c0afbac17d42c22246c",
+    "IncentivesMoralHazard/RiskAversion.lean": "4d371defe5b3ca4ff7acd80f54b4f8954a9c4e59d05f53a8af11ee6daddf52a7",
+    "IncentivesMoralHazard/Quadratic.lean": "e0f8ab1609aadccb7056d076c3ab81485d9cea4c9cb712d6fff4b2f69f9d95ef",
+    "IncentivesMoralHazard/Finite.lean": "0cf120cfd30546ada711fc5833c05f5b639d467a83e3a2fc79a5f173debeb50d",
+    "IncentivesMoralHazard/FiniteLimitedLiability.lean": "16e96974e4f90cc7883757f234195aae00c7104e2b55768185020dcfe65409a8",
+    "IncentivesMoralHazard/FiniteRiskAversion.lean": "6d72a226de0d209b5dfdcd69664b4e8f8cf6a809e011a098ea924d83209bf0c0",
+    "IncentivesMoralHazard/Signals.lean": "d047858e12895cdca6dbdcb4c5fd5b4ad983c894f67775278e743c53a311b872",
+    "IncentivesMoralHazard/InformationStructures.lean": "610ade740cd9423d44b2fb89054686137fca851326352d709f4a8a90096f2adc",
+    "IncentivesMoralHazard/LaborContracts.lean": "e49bd83647e52f9e5db96a3acc9dcb8cf14dac654a72e2967947c328375c0e6e",
+    "IncentivesMoralHazard/FinancialContracts.lean": "61487f961c5255a63e59e003374f4a7b9bb3664871ed064ca1ef9072ad1e6ca0",
+    "IncentivesMoralHazard/InsuranceContracts.lean": "a29b9714b5ea56c03df4021670cffce7231e8970e2229a4b318f43e42224961e",
+    "IncentivesMoralHazard/Continuum.lean": "12d2daca6b87a275336a0e1290b1a5ad5ec27a7ff359fe8737323fb2a4ed4b52",
+    "IncentivesMoralHazard.lean": "7ebea5d584e1bff2adea98ec71e36cdbead69925b37c070a679ba4523cb288ed",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "19c178cd8006d6ff3860fb7e316da886fbf4431a6dad0f65cb6de0eaa4267171",
+    "lake-manifest.json": "fa06f7fb1ae3c65b2a78c38aa070a3987802a784627cf528540c41b8e204040c",
+    "proof-manifest.json": "9cfb288418dba3fdcac5530031336f8fe84a40d816f835e5f2219d56eb1847b4",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "2c60a42cdd8242aa243d2f252362819e6e3b550ce957b0a9d6d0b8fa78e7cd34",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Laffont and Martimort, The Theory of Incentives I, Chapter 4: moral hazard, the basic trade-offs.",
+  "source": "Jean-Jacques Laffont and David Martimort, The Theory of Incentives I: The Principal-Agent Model, draft of 6 February 2001, Chapter 4, pp. 147-182. Exact scope: docs/source-map.md."
+}
