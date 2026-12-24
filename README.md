@@ -241,8 +241,9 @@ project.
 | [Supermodularity/03_ComparativeStatics](Supermodularity/03_ComparativeStatics/README.md) | Sections 2.1, 2.8-2.9 | 192 theorems / 239 declarations; fresh audit passed | [Project overview](Supermodularity/03_ComparativeStatics/README.md) |
 | [Supermodularity/04_MatchingFirm](Supermodularity/04_MatchingFirm/README.md) | Sections 3.1-3.3 | 290 theorems / 476 declarations; fresh audit passed | [Project overview](Supermodularity/04_MatchingFirm/README.md) |
 | [Supermodularity/05_NetworksPlanning](Supermodularity/05_NetworksPlanning/README.md) | Sections 3.4-3.7 | 335 theorems / 430 declarations; fresh audit passed | [Project overview](Supermodularity/05_NetworksPlanning/README.md) |
+| [Supermodularity/07_SupermodularGames](Supermodularity/07_SupermodularGames/README.md) | Chapter 4 | 426 theorems / 574 declarations; fresh audit passed | [Project overview](Supermodularity/07_SupermodularGames/README.md) |
 
-Implemented Topkis projects: 01, 02, 03, 04, 05.
+Implemented Topkis projects: 01, 02, 03, 04, 05, 07.
 
 ## Build and verify
 
