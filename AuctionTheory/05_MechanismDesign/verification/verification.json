@@ -1,0 +1,5242 @@
+{
+  "checked_at_utc": "2026-12-24T10:02:23.162141+00:00",
+  "theorems": 347,
+  "module_theorems": {
+    "KrishnaMechanismDesign/DirectMechanisms.lean": 36,
+    "KrishnaMechanismDesign/RevelationPrinciple.lean": 12,
+    "KrishnaMechanismDesign/IncentiveExamples.lean": 3,
+    "KrishnaMechanismDesign/VirtualValues.lean": 21,
+    "KrishnaMechanismDesign/ExpectedRevenue.lean": 19,
+    "KrishnaMechanismDesign/EnvelopePayments.lean": 10,
+    "KrishnaMechanismDesign/OptimalMechanism.lean": 21,
+    "KrishnaMechanismDesign/OptimalSymmetric.lean": 11,
+    "KrishnaMechanismDesign/RevenueEquivalenceRedux.lean": 3,
+    "KrishnaMechanismDesign/OptimalDiscussion.lean": 15,
+    "KrishnaMechanismDesign/AuctionsNegotiations.lean": 14,
+    "KrishnaMechanismDesign/EfficientMechanisms.lean": 33,
+    "KrishnaMechanismDesign/BudgetBalance.lean": 12,
+    "KrishnaMechanismDesign/VCGSecondPrice.lean": 8,
+    "KrishnaMechanismDesign/BilateralTrade.lean": 26,
+    "KrishnaMechanismDesign/TradeVCG.lean": 13,
+    "KrishnaMechanismDesign/UniformValues.lean": 6,
+    "KrishnaMechanismDesign/ProblemSurplus.lean": 2,
+    "KrishnaMechanismDesign/ProblemOptimalAuction.lean": 16,
+    "KrishnaMechanismDesign/ProblemOffers.lean": 14,
+    "KrishnaMechanismDesign/TwoAgents.lean": 16,
+    "KrishnaMechanismDesign/ProblemPartnership.lean": 18,
+    "KrishnaMechanismDesign/ProblemExternality.lean": 18
+  },
+  "audited_declarations": 517,
+  "declarations": [
+    {
+      "name": "Krishna.MechanismDesign.Env",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.lo",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.X",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.\u03bc",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.prob",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.ordConnected",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.isLeast",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.carried",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.ofDists",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.IsProfile",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.lo_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.lo_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.Icc_subset",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.uIcc_subset",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.measurableSet_X",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.isProfile_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.prior",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.isProbabilityMeasure_prior",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.ae_isProfile",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.ae_prior",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.FiniteMeans",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.integrable_eval",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.measurePreserving_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.integral_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Env.ae_isProfile_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.Q",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.M",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.saleAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.q",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.m",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.payoff",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsRegular",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsRegular.allocInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsRegular.payInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIR",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.FeasibleOn",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_1",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_3",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_4",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_5",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.isIC_iff_linearIC",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.isIC_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.monotoneOn_q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.intervalIntegrable_q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_7",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.isGreatest_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.convexOn_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_6",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.differentiableAt_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_8_general",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.equation_5_8",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.q_congr",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.payoff_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.proposition_5_2",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.q_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.claim_5_ir_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.claim_5_ir_iff_m",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsIC.payoff_lipschitz",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/DirectMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.alloc",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.pay",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.direct",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.IsEquilibrium",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.play_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.direct_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.proposition_5_1",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.direct_isIR_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Mechanism.isIC_of_isEquilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.ofFormat",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_formats",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.ofFormat_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.isEquilibrium_ofFormat_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.firstPrice_direct_isIC",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_Q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_M",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.isIC_iff_monotone_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/IncentiveExamples.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.convex_absolutelyContinuous_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/IncentiveExamples.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.payoff_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/IncentiveExamples.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Regular",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.posSupport",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.mem_posSupport_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.openSupport_subset_posSupport",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue_eq_hazardRate",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue_lt",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue_top",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Regular.strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.regular_of_hazardRate",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformDist_virtualValue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformDist_regular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_primitive_law",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_virtualValue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_11",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.heavyDist",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_11_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.exists_virtualValue_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.reservePrice",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.reservePrice_spec",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.reservePrice_unique",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualValue_nonneg_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_2_12_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_marginal_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_disadvantaged",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VirtualValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.ofDists_finiteMeans",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.ae_posSupport",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.isProfile_of_posSupport",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.revenue",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.IsMeasurable",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.revenue_eq_integral_sum",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.DirectMechanism.congr_ae",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.saleAlloc_le_one",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.q_mem_Icc",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.ofDists_zero_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_expectedPayment",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_virtualValue_mul",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_9",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_12",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.maxVirtual",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.maxVirtual_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.le_maxVirtual",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.maxVirtual_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_maxVirtual",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_13_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.regular",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.measurable",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.feasible",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.ic",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.ir",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimal",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimal.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimal.admissible",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimal.revenue_le",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.Admissible.m_zero_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ExpectedRevenue.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.meas",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.mem_Icc",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.mono",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_M_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.integrable_primitive",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMonotoneRule.integrable_section",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_exPost",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_isIC",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_payoff_lo",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_m_zero",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_isIR",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EnvelopePayments.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.meas",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.feasible",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.win",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.sold",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.zero",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.sum_eq",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue_eq_of_allocation",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.isOptimal_of_allocation",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.posSupport_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.eq_one",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsOptimalAllocation.isMonotoneRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winSet",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.threshold",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winSet_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winSet_bddBelow",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.threshold_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.threshold_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_14_threshold",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_integral",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_payment",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson.alloc",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson.pay",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson.pay_zero",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.envelopeMechanism_admissible",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsMyerson.ae_eq_envelope",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_3",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_3_mechanisms",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.score",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.measurable_score",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualAuction",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.virtualAuction_isMyerson",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_3_exists",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.isOptimal_iff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalMechanism.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.highestRival_le_iff_of_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_M_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.measurable_secondPriceDirect_M",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winProb_mem_saleAlloc",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_admissible",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_symmetric_threshold",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_isMyerson",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_4",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_4_auction",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.optimalReserve_iff_reservePrice",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalSymmetric.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_same_allocation",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevenueEquivalenceRedux.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_revenue_equivalence",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevenueEquivalenceRedux.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_first_second",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/RevenueEquivalenceRedux.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.law_Ioo_pos",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.prior_box_pos",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.posSupport_of_box",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_no_sale",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_retention",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformDist_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformDist_mem_posSupport",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformDist_mem_closedSupport",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_misallocation",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_discrimination",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_surplus",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.positive_surplus_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_informational_rent",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.always_sell_not_optimal",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_3_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/OptimalDiscussion.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.offerMechanism",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.acceptRule",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.offerMechanism_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.offerMechanism_direct",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.offerMechanism_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_max_virtualValue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_17",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_18",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_prior_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_max_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_18_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.max_lt_integral_max",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.setIntegral_max_lt",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_conditional_accept",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_conditional_reject",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_auction_vs_negotiation",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/AuctionsNegotiations.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.BoundedAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.NonnegAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.saleAlloc_bounded",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.saleAlloc_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.meas",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.mem",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.opt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfareOthers",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_eq_add",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expWelfare",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_congr",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expWelfare_congr",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sum_update_eq",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.slope",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_update_eval",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.measurable_update_const",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_alloc_mul_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_alloc_mul",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsEfficientRule.bdd",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_welfare_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_welfare",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_welfareOthers_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_alloc_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integrable_expWelfare",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expWelfare_split",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcg",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.equation_5_22",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_payoff_report",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_isIC",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expWelfare_monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcg_convex_monotone",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_vcg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.efficient_payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.slopes_countable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.efficient_q_countable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_5",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue_eq_welfare",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_5_exAnte",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/EfficientMechanisms.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expOthers",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_balanced",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expOthers_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expOthers_integrable_prior",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agvConst",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_M_update",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_M_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.agv_isIC",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcgAt_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.efficient_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.regular",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.payInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.efficient",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.ic",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.ir",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.IsBalancedMechanism.balanced",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_6_general",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_6",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winProb_isEfficientRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_eq_max",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_efficient_unique",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_vcg_others",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_vcg_secondPrice",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_vcg_secondPriceDirect",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcg_positive_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_auction_balanced",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/VCGSecondPrice.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.vlo",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.vhi",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.clo",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.chi",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.\u03bcV",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.\u03bcC",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.v_lt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.c_lt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.probV",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.probC",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.carriedV",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.carriedC",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.fullV",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.fullC",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.p",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.P",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.R",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.buyerPayoff",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.sellerPayoff",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.meas",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.prob",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.buyerInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.sellerInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.payInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsRegular.recInt",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIC",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIC.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIC.buyer",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIC.seller",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIR",
+      "kind": "structure",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIR.mk",
+      "kind": "constructor",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIR.buyer",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsIR.seller",
+      "kind": "projection",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsEfficient",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.IsBalanced",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeAlloc_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeAlloc_bounded",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeRule",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeRule_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_trade",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_tradeRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeRule_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.vcg_trade_sum",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.trade_deficit_env",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.toEnv",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.finiteMeans",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.mp_pair",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.mp_V",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.mp_C",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_measurePreserving",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.toDirect",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.mem_X_one",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.p_bound",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.integrable_p_buyer",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.integrable_p_seller",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.toDirect_regular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.toDirect_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeMechanism.toDirect_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.TradeEnv.overlap_pos",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.trade_revenue_le",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.trade_deficit",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_7",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformTrade",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.proposition_5_7_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_agv_not_ir",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/BilateralTrade.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_eq_vcg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_gain",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.measurable_tradeVCG",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_bound",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.trade_payoff_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.tradeVCG_properties",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_trade_payoffs",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.buyer_payoff_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_trade_deficit",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.trade_deficit_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.claim_5_trade_other",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TradeVCG.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_uniform",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_quadratic",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_cutoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_m_zero",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.secondPriceDirect_expectedPayment",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/UniformValues.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.q_eq_zero_of_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemSurplus.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_1",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemSurplus.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.dist52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.dist52_integrable",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.dist52_regular",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_2_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.poly52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.value52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.value52_sub",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.value52_sub_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.corner_sub_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue52_le_corner",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue52_le_value",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue52_lt_corner",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.UniqueOptimal52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.optimal52_half",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.revenue52_corner",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.optimal52_corner",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.poly52_strictAnti",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_2_a",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.optimalAuction52",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.optimalAuction52_isMyerson",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_2_b",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOptimalAuction.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.acceptBoth",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers_feasible",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.fin_two_rev_ne",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers_dominant",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_sequential",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers_isEquilibrium",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sequentialOffers_interim",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_5_revenue",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.unif",
+      "kind": "abbrev",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.unif_F",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.unif_offer",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_5_ab",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.dist52_zero",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.standard_auction_uniform",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_5_c",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemOffers.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_rev",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_mul_sub",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_mul_max",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_scale",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.measurable_pick",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.sum_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.erase_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformPair",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformPair_mem",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformPair_lo",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.uniformPair_finiteMeans",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_uniformPair",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_two_pieces",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.integral_pick",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.exists_clamp",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_bid",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.partnershipAuction",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.partnershipAuction_balanced",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.thirdBid",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.partnership_interim",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_a",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_eq_winProb",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_isEfficientRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_b_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_b_ir",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_b_exPost",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.highestRival_two",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.pick_q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_c",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_c_not_ir",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.shareAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.shareAlloc_bounded",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.shareRule",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.shareRule_rev",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_shareRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.shareRule_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.expWelfare_shareRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_3_c_shares",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemPartnership.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseAuction",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseAlloc",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseRule",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseBid",
+      "kind": "def",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.winProb_eq_pick",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseAuction_eq",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.license_interim",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.license_direct",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseBid_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_4_a",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_4_a_unique",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseAlloc_bounded",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.license_welfare",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.welfare_licenseRule",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseRule_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.license_efficient_unique",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.licenseRule_q",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_4_b",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_4_b_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.license_expOthers",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    },
+    {
+      "name": "Krishna.MechanismDesign.problem_5_4_c",
+      "kind": "theorem",
+      "module": "KrishnaMechanismDesign/ProblemExternality.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.MechanismDesign.Env": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.\u03bc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.ordConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.carried": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.ofDists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.IsProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.lo_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.lo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.Icc_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.uIcc_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.measurableSet_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.isProfile_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.isProbabilityMeasure_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.ae_isProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.ae_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.FiniteMeans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.integrable_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.measurePreserving_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.integral_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Env.ae_isProfile_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.saleAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsRegular.allocInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsRegular.payInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.FeasibleOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.isIC_iff_linearIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.isIC_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.monotoneOn_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.intervalIntegrable_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.isGreatest_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.convexOn_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.differentiableAt_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_8_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.equation_5_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.q_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.payoff_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.proposition_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.q_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.claim_5_ir_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.claim_5_ir_iff_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsIC.payoff_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.IsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.play_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.direct_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.proposition_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.direct_isIR_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Mechanism.isIC_of_isEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.ofFormat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_formats": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.ofFormat_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.isEquilibrium_ofFormat_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.firstPrice_direct_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.isIC_iff_monotone_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.convex_absolutelyContinuous_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.payoff_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.posSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.mem_posSupport_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.openSupport_subset_posSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue_eq_hazardRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Regular.strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.regular_of_hazardRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformDist_virtualValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformDist_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_primitive_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_virtualValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.heavyDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_11_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.exists_virtualValue_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.reservePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.reservePrice_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.reservePrice_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualValue_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_2_12_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_marginal_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_disadvantaged": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.ofDists_finiteMeans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.ae_posSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.isProfile_of_posSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.IsMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.revenue_eq_integral_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.DirectMechanism.congr_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.saleAlloc_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.q_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.ofDists_zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_expectedPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_virtualValue_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.maxVirtual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.maxVirtual_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.le_maxVirtual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.maxVirtual_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_maxVirtual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_13_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimal.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimal.admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimal.revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.Admissible.m_zero_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_M_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.integrable_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMonotoneRule.integrable_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_exPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_payoff_lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_m_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_isIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.sold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.sum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue_eq_of_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.isOptimal_of_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.posSupport_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsOptimalAllocation.isMonotoneRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winSet_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winSet_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.threshold_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.threshold_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_14_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson.alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson.pay_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.envelopeMechanism_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsMyerson.ae_eq_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_3_mechanisms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.measurable_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.virtualAuction_isMyerson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_3_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.isOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.highestRival_le_iff_of_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_M_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.measurable_secondPriceDirect_M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winProb_mem_saleAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_symmetric_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_isMyerson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_4_auction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.optimalReserve_iff_reservePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_same_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_revenue_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_first_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.law_Ioo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.prior_box_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.posSupport_of_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_no_sale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_retention": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformDist_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformDist_mem_posSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformDist_mem_closedSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_misallocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_discrimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.positive_surplus_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_informational_rent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.always_sell_not_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.offerMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.acceptRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.offerMechanism_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.offerMechanism_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.offerMechanism_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_max_virtualValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_prior_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_max_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_18_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.max_lt_integral_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.setIntegral_max_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_conditional_accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_conditional_reject": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_auction_vs_negotiation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.BoundedAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.NonnegAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.saleAlloc_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.saleAlloc_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfareOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expWelfare_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sum_update_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_update_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.measurable_update_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_alloc_mul_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_alloc_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsEfficientRule.bdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_welfare_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_welfareOthers_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_alloc_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integrable_expWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expWelfare_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.equation_5_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_payoff_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expWelfare_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcg_convex_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.efficient_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.slopes_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.efficient_q_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue_eq_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_5_exAnte": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expOthers_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expOthers_integrable_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agvConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_M_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_M_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.agv_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcgAt_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.efficient_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.payInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.IsBalancedMechanism.balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_6_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winProb_isEfficientRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_eq_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_efficient_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_vcg_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_vcg_secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_vcg_secondPriceDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcg_positive_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_auction_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.vlo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.vhi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.clo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.\u03bcV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.\u03bcC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.v_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.c_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.probV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.probC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.carriedV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.carriedC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.fullV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.fullC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.R": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.buyerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.sellerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.buyerInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.sellerInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.payInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsRegular.recInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIC.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIC.buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIC.seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIR.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIR.buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsIR.seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.IsBalanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeAlloc_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeAlloc_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeRule_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_tradeRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeRule_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.vcg_trade_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.trade_deficit_env": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.toEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.finiteMeans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.mp_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.mp_V": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.mp_C": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.toDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.mem_X_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.p_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.integrable_p_buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.integrable_p_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.toDirect_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.toDirect_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeMechanism.toDirect_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.TradeEnv.overlap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.trade_revenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.trade_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformTrade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.proposition_5_7_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_agv_not_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_eq_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.measurable_tradeVCG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.trade_payoff_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.tradeVCG_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_trade_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.buyer_payoff_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_trade_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.trade_deficit_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.claim_5_trade_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_m_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.secondPriceDirect_expectedPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.q_eq_zero_of_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.dist52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.dist52_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.dist52_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_2_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.poly52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.value52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.value52_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.value52_sub_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.corner_sub_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue52_le_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue52_le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue52_lt_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.UniqueOptimal52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.optimal52_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.revenue52_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.optimal52_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.poly52_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.optimalAuction52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.optimalAuction52_isMyerson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sequentialOffers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.acceptBoth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sequentialOffers_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sequentialOffers_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.fin_two_rev_ne": [],
+    "Krishna.MechanismDesign.sequentialOffers_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_sequential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sequentialOffers_isEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sequentialOffers_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_5_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.unif": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.unif_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.unif_offer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_5_ab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.dist52_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.standard_auction_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_mul_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_mul_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.measurable_pick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.sum_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.erase_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformPair_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformPair_lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.uniformPair_finiteMeans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_uniformPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_two_pieces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.integral_pick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.exists_clamp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.partnershipAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.partnershipAuction_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.thirdBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.partnership_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_eq_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_isEfficientRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_b_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_b_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_b_exPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.highestRival_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.pick_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_c_not_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.shareAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.shareAlloc_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.shareRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.shareRule_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_shareRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.shareRule_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.expWelfare_shareRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_3_c_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.winProb_eq_pick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseAuction_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.license_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.license_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseBid_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_4_a_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseAlloc_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.license_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.welfare_licenseRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseRule_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.license_efficient_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.licenseRule_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_4_b_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.license_expOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MechanismDesign.problem_5_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaMechanismDesign/DirectMechanisms.lean": "17fc86d43b571a465675bd28fc3237e506cf92f50880e07e251d26b0e00f5795",
+    "KrishnaMechanismDesign/RevelationPrinciple.lean": "be219a6a3769535de65ad715b9aa330eba5b0841510b7418d9d52fa120b4d299",
+    "KrishnaMechanismDesign/IncentiveExamples.lean": "42ec4212615332306bd4d6748d98445661d28ba360549537531ccdeeb63eaa0f",
+    "KrishnaMechanismDesign/VirtualValues.lean": "7098b6c095d4b2c5a00d567b01041c16d7b6cba5851808837483488861924e97",
+    "KrishnaMechanismDesign/ExpectedRevenue.lean": "149bb44bfc24cd35c705af0a6966afb0a0d7cb1f9da74a798979e09e301a1af5",
+    "KrishnaMechanismDesign/EnvelopePayments.lean": "6046d7c546e5970603b96e99edd87a18a7da4213dd95f0a6a7b35e34e00cc173",
+    "KrishnaMechanismDesign/OptimalMechanism.lean": "7d6ff8199cc7c44564c36b2c7fe8b068b3468456ccaa3b2416afeb77a5f35690",
+    "KrishnaMechanismDesign/OptimalSymmetric.lean": "6775ba824f52462de98ae604b8bc481cabcf028d1e9c3fde25e5cc661e7b5b6e",
+    "KrishnaMechanismDesign/RevenueEquivalenceRedux.lean": "bb5298b033f13f3ae9e57c269e3e7d6e77b66060bf66206daf051bc30781d8ee",
+    "KrishnaMechanismDesign/OptimalDiscussion.lean": "76cf22d587a4676e08b24ea5bd42e7bf94edae7376965c4a5fd474336a68a35d",
+    "KrishnaMechanismDesign/AuctionsNegotiations.lean": "59b034953733a79037a6d8224fcb1215c85933e6773da247a9b16f27928a29c3",
+    "KrishnaMechanismDesign/EfficientMechanisms.lean": "c5464da74e2504d56f6122e086a367922586fabb694bb176d1c0a67cad7cd674",
+    "KrishnaMechanismDesign/BudgetBalance.lean": "f6eb608f3730f0d574b4180cb5bf5822169d6fc7bb70b46ca60c74168b6cffda",
+    "KrishnaMechanismDesign/VCGSecondPrice.lean": "03189692f76d0c550136733ac74201b8475faf04b840ab55373da8cfef51ddfd",
+    "KrishnaMechanismDesign/BilateralTrade.lean": "6e913e32f8e97140a7cadf046493efba1d9b48653d667609519b36addb07d053",
+    "KrishnaMechanismDesign/TradeVCG.lean": "fc07cb30dc0511438cb15870124d64b1b02f533c955b91bd7dec0dc3e6b9431c",
+    "KrishnaMechanismDesign/UniformValues.lean": "286da3bfbb5f4a753f20e0c7b06426846fa0a31357f74e81d72e50b63c54df40",
+    "KrishnaMechanismDesign/ProblemSurplus.lean": "b3fe680c158ad2401c4e4b26520f77a41d72df6f0085ed30f9e292829a80f64f",
+    "KrishnaMechanismDesign/ProblemOptimalAuction.lean": "175fad4e2ef6af0397ae81ae29b923379394fbbc258baebc2636a84b300f883d",
+    "KrishnaMechanismDesign/ProblemOffers.lean": "ca890b1d901bbfb16d977c5c1584a2c2c7fae9832cad79720160e1a94b409872",
+    "KrishnaMechanismDesign/TwoAgents.lean": "7d52301c9e2e7272a3f25a2f734358001d61fafa31c398b81202e0f066fd6eb9",
+    "KrishnaMechanismDesign/ProblemPartnership.lean": "73cf3aa61e47de65fda33ea767db1d3c171af1069a55b365143b0cbe2701820b",
+    "KrishnaMechanismDesign/ProblemExternality.lean": "83c2818dda7dac4779fdd91260ad5ee0cac6a7fa0d1c3f26feb39459bdebe1f4",
+    "KrishnaMechanismDesign.lean": "a5ea8134acb9431cf02ac50f0d5f30c3a6acdc31313efda0dc9b0580fc5209c2",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ad3fcf0b58a1003f8a5a9f4a022fc70be835b66c05520e2cf0d66a7f4dd50c5b",
+    "lake-manifest.json": "d26c929860d9393c49869f2c89c3e3e8f4d8bd8b44092abe8b8b56b5a5e52e30",
+    "proof-manifest.json": "0ff43a231576bfd30faeed158346db320f3e06061a2bfd459c8ff5f221567fe5",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "99190c9bfac8238528edf3a0b9da65e18ce876320b14ecf4431463811b7082bf",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 5: the revelation principle, revenue equivalence, optimal mechanisms, the VCG and AGV mechanisms, budget balance and bilateral trade.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 5, pp. 61-82. Exact scope: docs/source-map.md."
+}
