@@ -182,8 +182,9 @@ through Lake requirements rather than duplicating them.
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
 | [AuctionTheory/00_Foundations](AuctionTheory/00_Foundations/README.md) | Appendices A–D and F | 637 theorems / 798 declarations; fresh audit passed | [Project overview](AuctionTheory/00_Foundations/README.md) |
+| [AuctionTheory/02_PrivateValues](AuctionTheory/02_PrivateValues/README.md) | Chapters 1–2 | 365 theorems / 464 declarations; fresh audit passed | [Project overview](AuctionTheory/02_PrivateValues/README.md) |
 
-Implemented Krishna projects: 00.
+Implemented Krishna projects: 00, 02.
 
 ## Build and verify
 

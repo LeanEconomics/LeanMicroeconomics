@@ -1,0 +1,4698 @@
+{
+  "checked_at_utc": "2026-12-24T08:21:56.612240+00:00",
+  "theorems": 365,
+  "module_theorems": {
+    "KrishnaPrivateValues/Auctions.lean": 43,
+    "KrishnaPrivateValues/SymmetricModel.lean": 22,
+    "KrishnaPrivateValues/HighestRivalValue.lean": 30,
+    "KrishnaPrivateValues/SecondPrice.lean": 17,
+    "KrishnaPrivateValues/FirstPrice.lean": 24,
+    "KrishnaPrivateValues/FirstPriceExamples.lean": 13,
+    "KrishnaPrivateValues/DutchAuction.lean": 9,
+    "KrishnaPrivateValues/EnglishAuction.lean": 35,
+    "KrishnaPrivateValues/ThresholdAuctions.lean": 16,
+    "KrishnaPrivateValues/ReservePrices.lean": 17,
+    "KrishnaPrivateValues/RevenueComparison.lean": 31,
+    "KrishnaPrivateValues/PriceDistributions.lean": 17,
+    "KrishnaPrivateValues/OptimalReserve.lean": 37,
+    "KrishnaPrivateValues/EntryFees.lean": 17,
+    "KrishnaPrivateValues/PrivateValueProblems.lean": 19,
+    "KrishnaPrivateValues/ResaleProblem.lean": 18
+  },
+  "audited_declarations": 464,
+  "declarations": [
+    {
+      "name": "Krishna.PrivateValues.winners",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mem_winners",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_le_one",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_pos_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_of_lt_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_of_forall_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sum_winProb",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_eq_zero_of_forall_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mem_winners_comp_equiv",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_comp_equiv",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_winProb",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.le_highestRival",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.nonempty_rivals",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_lt_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_highestRival_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_update",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_highestRival",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_eq_orderStat_two",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_comp_equiv",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserve_le_of_mem_winners",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_le_of_mem_winners",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.reserve",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.payWin",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.payLose",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.payment",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.payoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.expUtility",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.expUtility_id",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.revenueAt",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.win",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.lose",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsAnonymous",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsAnonymous.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsAnonymous.win",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsAnonymous.lose",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.payoff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsAnonymous.outcome",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_payoff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_payoff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_isAnonymous",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_isAnonymous",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_a",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_b",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_revenueAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_revenueAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsEfficientAt",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.isEfficientAt_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/Auctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ae_pi_of_ae",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.aemeasurable_bids",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.aemeasurable_of_monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.law_eq_zero_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.law_lt_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_of_lt_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_ae_eq_indicator",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_eq_prod",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_symmetric'",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_of_forall_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_mono",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.game",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.interimPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.interimPayment",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.measurePreserving_indepPost_ne",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.interim_congr",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.interim_eq_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.integrable_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.interimPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsSymmetricEq",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.isSymmetricEq_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsSymmetricEq.congr",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.expRevenue",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.integral_payment_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.expRevenue_eq_sum",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsEfficient",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.isEfficient_of_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SymmetricModel.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_F_mul",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_of_nonpos",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_increment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_monotone",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_continuous",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_mul_eq_setIntegral",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_lt_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_le_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condMean_tendsto_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestPDF_integrable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist_law",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist_F",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist_integrable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist_one_law",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_eq_condMean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_eq_integral",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_eq_sub",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_F_mul",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_of_nonpos",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_mem_Ioo",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_monotone",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_continuous",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestDist_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_i",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_j",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/HighestRivalValue.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_payoff_self",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_payoff_le_self",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_payoff_lt_self",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPriceGame",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.coe_update",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1_unique",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1_one_bidder",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.abs_secondPrice_payoff_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_interimIntegrable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1_exPost",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_1_symmetricEq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.map_highestRival",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_1",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_1_bid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_1_winChance",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_isEfficient",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/SecondPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_interimPayoff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_interimPayoff_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_profit_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_loss",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_cover",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_2",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_2_profit",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_isEfficient",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_c",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_c_strict",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_d",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_eq_condition",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_eq_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_e",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_eq_increment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_2_unique",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.hasDerivAt_F_pow",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_2",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_3",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_2_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_g",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_h_mono",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_h",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPrice.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_power",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1_F",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1_bid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1_two",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1_power",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_1_tirole",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_2_bid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_2",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_2_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_2_million",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exp_neg_five_mul_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.example_2_2_lose",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/FirstPriceExamples.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.signals",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.left",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.right",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.payoff",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.StrategicallyEquivalent",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.StrategicallyEquivalent.refl",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.StrategicallyEquivalent.symm",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.StrategicallyEquivalent.trans",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.interim_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsMatching.isBNE_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.StrategicallyEquivalent.isBNE_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchPlan",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchPlan.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchPlan.stops",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchPlan.closed",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchPlan.bounded",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.dutchPrice",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.dutchClaimants",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.dutchPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.DutchMatch",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.dutchPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.dutchGame",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.cappedFirstPriceGame",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_a",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_b",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/DutchAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ClockState",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ClockState.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ClockState.exit",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ClockState.price",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.EnglishStrategy",
+      "kind": "abbrev",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishStart",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.planned",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.active",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mem_active",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.lowestExit",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exitAt",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishOutcome",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.price_le_planned",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.lowestExit_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_lowestExit",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.price_le_lowestExit",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.lowestExit_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mem_active_exitAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.card_active_exitAt_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_of_card_le_one",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_of_all_leave",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_of_some_stay",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_mem_Icc",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_of_not_active",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.rivalExitRun",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.rivalExit",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.rivalExitRun_of_empty",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.price_le_rivalExitRun",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.planned_update_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.rivalExitRun_update",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_round",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_price",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_truthful_run",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.active_englishStart",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_payoff_truthful",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_c",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.rivalExitRun_const",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_const",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_d",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_c_strict",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishGame",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_isAlwaysOptimal",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_isExPost",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.english_second_price_outcome",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishOutcome_two",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_f",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_no_swap",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.englishRun_single_exit",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_1_e",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EnglishAuction.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.thresholdPayment",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.intervalIntegrable_id_mul_highestPDF",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.thresholdPayment_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.thresholdPayment_self",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.thresholdPayment_zero",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.threshold_profit_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.threshold_loss",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.threshold_le_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.threshold_increment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.integral_max_highestPDF",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_mono_own",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestRival_comp",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ae_values_mem",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_ae_eq_highestRival",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.integral_winProb_mul",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winChance_approx",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.isSymmetricEq_of_threshold",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ThresholdAuctions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_k",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_9",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_of_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_F_mul",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_zero",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.reserveBid_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_interimPayment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_reserve_eq_general",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_reserve_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_10",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.eq_integral_of_increments",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_reserve_unique",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_l",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_l_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ReservePrices.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_revenueAt_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_revenueAt_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.orderStat_one_comp",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.IsMeasurable.revenueAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.aemeasurable_strategy",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_5",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.figure_2_3",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.lintegral_max_Iio",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePaymentENN",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_thresholdPayment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.lintegral_revenue_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.HasFiniteRevenue",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.hasFiniteRevenue_of_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.hasFiniteRevenue_iff",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.revenueIntegrand_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePaymentENN_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePayment",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePayment_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePaymentENN_eq_ofReal",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.integral_thresholdPayment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.expRevenue_eq_toReal",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_3_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_expRevenue_zero",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_6",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_6_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_3_lintegral",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_7",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_3",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.revenue_at_values",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.law_Ioo_pos",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.pi_Ioo_pos",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_n_first",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_n_second",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_m",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/RevenueComparison.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceLaw",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPriceLaw",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_firstRevenue",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_secondRevenue",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.revenue_ae",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceLaw_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPriceLaw_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.isProbabilityMeasure_priceLaws",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.condBelow_facts",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_measurable_inverse",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.highestLaw_ae_mem",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.map_prices_eq_compProd",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_8",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_4",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.proposition_2_4_dominance",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_w",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_x",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.priceLaw_cdf",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.figure_2_4",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PriceDistributions.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.sellerPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.prob_all_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.integrable_revenue_of_lintegral",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerPayoff_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePayment_eq_sub",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exAntePayment_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_11",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_o",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.deriv_sellerProfit",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_p",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_q",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit_zero_sub",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_r_deriv",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_r",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_small_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_s",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.IsOptimalReserve",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit_of_ge",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit_ge",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_sellerProfit_gt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_12",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.equation_2_12_sufficient",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_t",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.sellerProfit_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_optimal_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.heavyTail_exists",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.optimal_reserve_needs_mean",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_u",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_u_prob",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.uniformDist_hazardRate",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.uniformDist_openSupport",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.uniformDist_hasFiniteRevenue",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.uniform_optimal_reserve",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.figure_2_5",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.figure_2_5_revenue",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_v",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_v_excluded",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/OptimalReserve.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryCost",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.Format.withEntryFee",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.withEntryFee_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.measurable_entryCost",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.withEntryFee_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.payment_bounds",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.withEntryFee_interimPayment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFee_isSymmetricEq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryValueBid",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryValueBid_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryValueBid_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.secondPrice_entryFee_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFeeBid",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFeeBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFeeBid_F_mul",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFeeBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.entryFeeBid_strictMonoOn",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPrice_entryFee_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_y",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_y_loss",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.claim_2_z",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/EntryFees.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_1",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.pareto_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.paretoDist",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.paretoDist_\u03c9",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.paretoDist_F",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.paretoDist_f",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.paretoDist_bid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_2",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.pareto_integrals",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_2_revenue",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ratio_monotone",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.firstPriceBid_le_of_reverseHazardRate",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_3_a",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_3_a_support",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.quadraticDist",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.quadraticDist_facts",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_3_b",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.exists_powerCDF",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mixedAuction",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mixedBid",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mixedBid_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mixedBid_payment",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_4",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/PrivateValueProblems.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ResalePlan",
+      "kind": "structure",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ResalePlan.mk",
+      "kind": "constructor",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ResalePlan.bid",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ResalePlan.offer",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.ResalePlan.accept",
+      "kind": "projection",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resalePrice",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winnerPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.loserPayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resalePayoff",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resaleGame",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.inferredValue",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.inferredValue_bid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resaleOffer",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.offerValue",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resaleOffer_optimal",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.accept_optimal",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resaleStrategy",
+      "kind": "def",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winnerPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.loserPayoff_le",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.fin_two_rev",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.winProb_two",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resalePayoff_update",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resalePayoff_cases",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resale_interim",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.bid_breakeven",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.mean_le_of_forall_lt",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.integrable_posPart",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.resale_payoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_5_general",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_5",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_5_overbid",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    },
+    {
+      "name": "Krishna.PrivateValues.problem_2_5_offers_matter",
+      "kind": "theorem",
+      "module": "KrishnaPrivateValues/ResaleProblem.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.PrivateValues.winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mem_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_of_lt_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_of_forall_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sum_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_eq_zero_of_forall_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mem_winners_comp_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_comp_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.le_highestRival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.nonempty_rivals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_highestRival_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_highestRival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_eq_orderStat_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_comp_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserve_le_of_mem_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_le_of_mem_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.payWin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.payLose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.expUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.expUtility_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.revenueAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsAnonymous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsAnonymous.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsAnonymous.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsAnonymous.lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsAnonymous.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_isAnonymous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_isAnonymous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_revenueAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_revenueAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsEfficientAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.isEfficientAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ae_pi_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.aemeasurable_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.aemeasurable_of_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.law_eq_zero_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.law_lt_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_of_lt_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_ae_eq_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_eq_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_symmetric'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_of_forall_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.interimPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.measurePreserving_indepPost_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.interim_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.interim_eq_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.integrable_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.interimPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsSymmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.isSymmetricEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsSymmetricEq.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.expRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.integral_payment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.expRevenue_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.isEfficient_of_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_F_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_mul_eq_setIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_lt_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_le_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condMean_tendsto_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestPDF_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist_one_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_eq_condMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_F_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestDist_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_payoff_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_payoff_le_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_payoff_lt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPriceGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.coe_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1_one_bidder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.abs_secondPrice_payoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_interimIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1_exPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_1_symmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.map_highestRival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_1_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_1_winChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_isEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_interimPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_interimPayoff_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_2_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_isEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_c_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_eq_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_eq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_eq_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_2_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.hasDerivAt_F_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_2_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_h_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_1_tirole": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_2_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_2_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_2_million": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exp_neg_five_mul_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.example_2_2_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.signals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.StrategicallyEquivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.StrategicallyEquivalent.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.StrategicallyEquivalent.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.StrategicallyEquivalent.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.interim_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsMatching.isBNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.StrategicallyEquivalent.isBNE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchPlan.stops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchPlan.closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchPlan.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.dutchPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.dutchClaimants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.dutchPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.DutchMatch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.dutchPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.dutchGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.cappedFirstPriceGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ClockState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ClockState.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ClockState.exit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ClockState.price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.EnglishStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishStart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.planned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mem_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.lowestExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exitAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.price_le_planned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.lowestExit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_lowestExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.price_le_lowestExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.lowestExit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mem_active_exitAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.card_active_exitAt_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_of_card_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_of_all_leave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_of_some_stay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_of_not_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.rivalExitRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.rivalExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.rivalExitRun_of_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.price_le_rivalExitRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.planned_update_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.rivalExitRun_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_truthful_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.active_englishStart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_payoff_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.rivalExitRun_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_c_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_isAlwaysOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_isExPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.english_second_price_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishOutcome_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_no_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.englishRun_single_exit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_1_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.thresholdPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.intervalIntegrable_id_mul_highestPDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.thresholdPayment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.thresholdPayment_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.thresholdPayment_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.threshold_profit_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.threshold_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.threshold_le_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.threshold_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.integral_max_highestPDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_mono_own": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestRival_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ae_values_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winProb_ae_eq_highestRival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.integral_winProb_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winChance_approx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.isSymmetricEq_of_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_F_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.reserveBid_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_interimPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_reserve_eq_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_reserve_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.eq_integral_of_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_reserve_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_l_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_revenueAt_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_revenueAt_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.orderStat_one_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.IsMeasurable.revenueAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.aemeasurable_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.figure_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.lintegral_max_Iio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePaymentENN": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_thresholdPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.lintegral_revenue_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.HasFiniteRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.hasFiniteRevenue_of_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.hasFiniteRevenue_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.revenueIntegrand_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePaymentENN_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePayment_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePaymentENN_eq_ofReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.integral_thresholdPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.expRevenue_eq_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_3_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_expRevenue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_6_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_3_lintegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.revenue_at_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.law_Ioo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.pi_Ioo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_n_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_n_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPriceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_firstRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_secondRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.revenue_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceLaw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPriceLaw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.isProbabilityMeasure_priceLaws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.condBelow_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_measurable_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.highestLaw_ae_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.map_prices_eq_compProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.proposition_2_4_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.priceLaw_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.figure_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.sellerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.prob_all_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.integrable_revenue_of_lintegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerPayoff_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePayment_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exAntePayment_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.deriv_sellerProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit_zero_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_r_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_small_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.IsOptimalReserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_sellerProfit_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.equation_2_12_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.sellerProfit_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_optimal_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.heavyTail_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.optimal_reserve_needs_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_u_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.uniformDist_hazardRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.uniformDist_openSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.uniformDist_hasFiniteRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.uniform_optimal_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.figure_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.figure_2_5_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_v_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.Format.withEntryFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.withEntryFee_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.measurable_entryCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.withEntryFee_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.payment_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.withEntryFee_interimPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFee_isSymmetricEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryValueBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryValueBid_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryValueBid_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.secondPrice_entryFee_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFeeBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFeeBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFeeBid_F_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFeeBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.entryFeeBid_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPrice_entryFee_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_y_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.claim_2_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.pareto_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.paretoDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.paretoDist_\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.paretoDist_F": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.paretoDist_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.paretoDist_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.pareto_integrals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_2_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ratio_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.firstPriceBid_le_of_reverseHazardRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_3_a_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.quadraticDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.quadraticDist_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.exists_powerCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mixedAuction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mixedBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mixedBid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mixedBid_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ResalePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ResalePlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ResalePlan.bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ResalePlan.offer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.ResalePlan.accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resalePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winnerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.loserPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resalePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resaleGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.inferredValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.inferredValue_bid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resaleOffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.offerValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resaleOffer_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.accept_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resaleStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.winnerPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.loserPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.fin_two_rev": [],
+    "Krishna.PrivateValues.winProb_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resalePayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resalePayoff_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resale_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.bid_breakeven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.mean_le_of_forall_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.integrable_posPart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.resale_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_5_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_5_overbid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.PrivateValues.problem_2_5_offers_matter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaPrivateValues/Auctions.lean": "f3f4327b9287aabfc7254064e2e4877b3332b2f0cc63846c84f1430cce59e550",
+    "KrishnaPrivateValues/SymmetricModel.lean": "f2e5f2213f3f2875a766bcef9e91d186a8e2977c672859e3c1353daf9ba2f8ea",
+    "KrishnaPrivateValues/HighestRivalValue.lean": "e99a1afa940c36f774ea9fba8047996d5bdf4ed1d816948830ca89f1155b69cc",
+    "KrishnaPrivateValues/SecondPrice.lean": "66334153642e6b37b20179a55c37dff4da1f52f74fc37d723cbcd4cf212d18c9",
+    "KrishnaPrivateValues/FirstPrice.lean": "c32e21958db7561ad03ed07fdc2d2662879bc38ff031399e529503a67fba97d7",
+    "KrishnaPrivateValues/FirstPriceExamples.lean": "6fd563a60dd33a6a1b6c161e21fd713acec891295ca65a7d487cfbbc4f52cc05",
+    "KrishnaPrivateValues/DutchAuction.lean": "de99cad344f6bb5db0aa67850a9547fac20bb6b4cc5d0c2245005d8ffedd5a52",
+    "KrishnaPrivateValues/EnglishAuction.lean": "af08d7d72a014039e753fc1a48b146da9b23dbfcdaad014de7f7dc5ed9ce900b",
+    "KrishnaPrivateValues/ThresholdAuctions.lean": "70734b112d723c0ce85024447856160bbd5fb1c020732c10a953465295ab4ab8",
+    "KrishnaPrivateValues/ReservePrices.lean": "3c4249b1fb83aad6a06a194c22f471b42c2828352767da5834fb3da4c33eb735",
+    "KrishnaPrivateValues/RevenueComparison.lean": "8748e6b43c1d96a472d928a463cbb14f4a624adf3ee8c50156f70ec849fbccbb",
+    "KrishnaPrivateValues/PriceDistributions.lean": "d56d727a7c4b01cae142d0a66cdb75f5963fc701cb45d158e3bbbad434e15311",
+    "KrishnaPrivateValues/OptimalReserve.lean": "132ef580ce3a0b4a62572ab7e11ee473988088926dd1204bb3ad89bb0e86fc8e",
+    "KrishnaPrivateValues/EntryFees.lean": "d0f15f75a4e8448483adaac4075ba207f6401e5e807c9095dc3e37969efabbcc",
+    "KrishnaPrivateValues/PrivateValueProblems.lean": "fd107f8f3f5dad32987015e6892e24afefb663bfca9fe15fb92ce9f1348f70b9",
+    "KrishnaPrivateValues/ResaleProblem.lean": "14fec92a38931b359f60795bdda345348fe5392dbe4822081fa181d96c5548d6",
+    "KrishnaPrivateValues.lean": "ad76d9843a1c7eb8df714b0fea44bad57eaece95a29659d4baed07441855160c",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "6fe51b66ed48fd04252d33b4948956054ab347de046d247316955e29ef40a9c7",
+    "lake-manifest.json": "a607dcf4cf2d15afc059adaf32902079dcb528524c0de8e9d180f05556b50a9d",
+    "proof-manifest.json": "50bd56f31130334bc03e71a6404a768c93e3478b81604d7cbb518190cc51163f",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "37aef6feb4d9ff0bf7416669b64e078bc964af44450b6a3a42c976093d6b3338",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapters 1-2: auction formats as games, first-price, second-price, Dutch and English auctions with private values, revenue comparison, reserve prices and entry fees.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapters 1-2, pp. 1-26. Exact scope: docs/source-map.md."
+}
