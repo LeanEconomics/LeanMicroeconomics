@@ -242,8 +242,9 @@ project.
 | [Supermodularity/04_MatchingFirm](Supermodularity/04_MatchingFirm/README.md) | Sections 3.1-3.3 | 290 theorems / 476 declarations; fresh audit passed | [Project overview](Supermodularity/04_MatchingFirm/README.md) |
 | [Supermodularity/05_NetworksPlanning](Supermodularity/05_NetworksPlanning/README.md) | Sections 3.4-3.7 | 335 theorems / 430 declarations; fresh audit passed | [Project overview](Supermodularity/05_NetworksPlanning/README.md) |
 | [Supermodularity/07_SupermodularGames](Supermodularity/07_SupermodularGames/README.md) | Chapter 4 | 426 theorems / 574 declarations; fresh audit passed | [Project overview](Supermodularity/07_SupermodularGames/README.md) |
+| [Supermodularity/08_ConvexGames](Supermodularity/08_ConvexGames/README.md) | Sections 5.1-5.3 | 410 theorems / 553 declarations; fresh audit passed | [Project overview](Supermodularity/08_ConvexGames/README.md) |
 
-Implemented Topkis projects: 01, 02, 03, 04, 05, 07.
+Implemented Topkis projects: 01, 02, 03, 04, 05, 07, 08.
 
 ## Build and verify
 
