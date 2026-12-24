@@ -214,9 +214,10 @@ economic thought, has no project; its models return in the later chapters.
 
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
+| [IncentiveTheory/02_RentExtraction](IncentiveTheory/02_RentExtraction/README.md) | Chapter 2 | 400 theorems / 676 declarations; fresh audit passed | [Project overview](IncentiveTheory/02_RentExtraction/README.md) |
 | [IncentiveTheory/04_MoralHazard](IncentiveTheory/04_MoralHazard/README.md) | Chapter 4 | 286 theorems / 417 declarations; fresh audit passed | [Project overview](IncentiveTheory/04_MoralHazard/README.md) |
 
-Implemented Laffont-Martimort projects: 04.
+Implemented Laffont-Martimort projects: 02, 04.
 
 ## Build and verify
 
