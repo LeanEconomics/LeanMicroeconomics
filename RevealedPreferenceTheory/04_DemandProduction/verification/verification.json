@@ -1,0 +1,4896 @@
+{
+  "checked_at_utc": "2026-12-25T10:45:12.875802+00:00",
+  "theorems": 309,
+  "module_theorems": {
+    "CEDemandProduction/DiscreteRationalization.lean": 22,
+    "CEDemandProduction/HomotheticAxiom.lean": 11,
+    "CEDemandProduction/HomotheticRationalization.lean": 14,
+    "CEDemandProduction/QuasilinearRationalization.lean": 12,
+    "CEDemandProduction/AdditiveSeparability.lean": 7,
+    "CEDemandProduction/SeparablePreferences.lean": 5,
+    "CEDemandProduction/SeparableRationalization.lean": 11,
+    "CEDemandProduction/SeparableExamples.lean": 5,
+    "CEDemandProduction/GrossRational.lean": 14,
+    "CEDemandProduction/GrossComplements.lean": 19,
+    "CEDemandProduction/GrossSubstitutes.lean": 16,
+    "CEDemandProduction/PowerNested.lean": 7,
+    "CEDemandProduction/EfficiencyIndex.lean": 30,
+    "CEDemandProduction/EfficiencyDeletion.lean": 5,
+    "CEDemandProduction/MoneyPump.lean": 14,
+    "CEDemandProduction/PowerIndex.lean": 14,
+    "CEDemandProduction/EngelCorrection.lean": 13,
+    "CEDemandProduction/CostMinimization.lean": 14,
+    "CEDemandProduction/CostConcave.lean": 14,
+    "CEDemandProduction/ProductionSets.lean": 25,
+    "CEDemandProduction/ProfitMeasures.lean": 13,
+    "CEDemandProduction/PartialProduction.lean": 14,
+    "CEDemandProduction/PartialProductionInfinite.lean": 10
+  },
+  "audited_declarations": 490,
+  "declarations": [
+    {
+      "name": "CE.DemandProduction.DiscreteDataset",
+      "kind": "structure",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.x",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.B",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.budget_subset",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.mem",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.maximal",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.lower",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.finite",
+      "kind": "projection",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.bundle",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.Revealed",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.StrictlyRevealed",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.SARP",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.StronglyRationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.UtilityStronglyRationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.revealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.Revealed.of_le",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.Revealed.not_lt",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.transGen_revealed_of_le",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.chain_revealed_or_le",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.SARP.acyclic_with_order",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.StronglyRationalizes.sarp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.SARP.exists_monotonic",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.claim_4_1_theorem_3_9",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.UtilityStronglyRationalizes.exists_preference",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DiscreteDataset.SARP.exists_level",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.discrete_pow_inequality",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.raderUtility",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.raderUtility_eq",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.raderUtility_lt_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.discrete_rader_inequality",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.discrete_transform_inequalities",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_1_supermodular_transform",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_3_rader_submodular",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_1_increments",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_1",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_1_lattice",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.discreteExample",
+      "kind": "def",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_1_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/DiscreteRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsCone",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.HomotheticPref",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.HomotheticUtility",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.homotheticUtility_of_homogeneous",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.HARP",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GeneralHARP",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.HomotheticRevealed",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.HomotheticStrictlyRevealed",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.homotheticRevealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.generalHARP_iff_harp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.expenditure_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.expenditure_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ne_zero_of_normalized",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_homotheticRevealed",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.homotheticRevealed_acyclic",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.generalHARP_of_acyclic",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.exists_potential_of_cycles",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GeneralHARP.exists_numbers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticAxiom.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_utility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.normalizedDataset",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_normalization",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.exists_homothetic_utility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.remark_4_3",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_2",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_2_utility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_two_observations",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_supporting",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_harp_garp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_4_2",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_4_2_projected",
+      "kind": "def",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.isCone_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_figure",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_2_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.remark_4_3_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.remark_4_3_axiom_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/HomotheticRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.QuasilinearRationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.QuasilinearRationalizable",
+      "kind": "def",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.observedPrices",
+      "kind": "def",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.observedPrices_eq",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.observedPrices_cyclicallyMonotone_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.exists_quasilinear_utility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_6",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_6_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.quasilinearSum",
+      "kind": "def",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_6_potential",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_6_potential_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_quasilinear_budget",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_quasilinear_gradient",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.quasilinearRationalizes_of_constrained",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.remark_4_7",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.remark_4_7_needs_positive",
+      "kind": "theorem",
+      "module": "CEDemandProduction/QuasilinearRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.concave_perturbation",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.period",
+      "kind": "def",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.additiveUtility",
+      "kind": "def",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.AdditivelySeparable",
+      "kind": "def",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.AdditivelyRationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_additive_preference",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.dotProduct_period",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cyclicallyMonotone_of_additive",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.proposition_4_5",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_one_observation",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_additive_testable",
+      "kind": "theorem",
+      "module": "CEDemandProduction/AdditiveSeparability.lean"
+    },
+    {
+      "name": "CE.DemandProduction.firstGoods",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.secondGoods",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.productSpace",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pairBundle",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableInFirst",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.UtilitySeparableInFirst",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_separable_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.dotProduct_groups",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_subproblem",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.separableSecond_subutility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.utilitySeparableInFirst_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparablePreferences.lean"
+    },
+    {
+      "name": "CE.DemandProduction.secondData",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.macroData",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers",
+      "kind": "structure",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.value_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.sub_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.mult_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.sub_mult_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.ineq_4_1",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.ineq_4_2",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes",
+      "kind": "structure",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.sub_continuous",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.sub_concave",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.agg_concave",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.agg_strictMono",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.continuous",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.monotonic",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.rationalizes",
+      "kind": "projection",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.concave",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.macroData_excess",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.macroData_garp_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableNumbers.exists_utility",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.separable_multipliers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.convex_add_const_mem",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.isConsumptionSpace_productSpace",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.exists_multipliers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.exists_shift_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.SeparableRationalizes.exists_numbers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_4",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableRationalization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.separableExample",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.separableExample_ineq",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.separableExample_budget",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.printedSeparableData",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_4_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_4_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.quahData",
+      "kind": "def",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_3_quah",
+      "kind": "theorem",
+      "module": "CEDemandProduction/SeparableExamples.lean"
+    },
+    {
+      "name": "CE.DemandProduction.Orthant",
+      "kind": "abbrev",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GeneratesDemand",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.RationalDemand",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GeneratesIncomeDemand",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_demand_smul",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_homogeneous",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_demand_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_normalization",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ExhaustsIncome",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DemandWeakAxiom",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.demandData",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_generates",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_exhausts",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_sarp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_generates_of_sarp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_isUpperSet",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_rational_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.RationalDemand.exhausts",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.RationalDemand.weakAxiom",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.sarp_of_strictWarp_two_goods",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_rational_iff_weakAxiom",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossRational.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossComplements",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_complements_income",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_dot",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_larger_budget",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_no_opposite_changes",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossConditionOne",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossConditionTwo",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_strengthens_warp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossCompat",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossObservation",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_compat_of_conditions",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_extend",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_compat_unique",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_exists_demand",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_compat_mono",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_compat_weak",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_rational_of_compat",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_8_sufficiency",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_8_necessity",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_8",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.grossPair",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_extension",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_4_3_a",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_figure_4_3_a",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_4_3_c",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_figure_4_3_c",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_8_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossComplements.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossSubstitutes",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_substitutes_income",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ShareMonotone",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_substitutes_iff_share",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_segments",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.GrossSubstitutesCondition",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_9_necessity",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.shareDemand",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.shareDemand_spend",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.shareDemand_exhausts",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_share_weak",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_substitutes_rational",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_smooth_step",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_smooth_steps",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.gross_smooth_share",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_9_sufficiency",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_9",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_smooth_free",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_4_4",
+      "kind": "def",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_4_2_4_figure_4_4",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_4_9_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/GrossSubstitutes.lean"
+    },
+    {
+      "name": "CE.DemandProduction.powerBudget",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.observedBudget",
+      "kind": "abbrev",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.StrictlyInside",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.power_not_subset",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.power_garp_of_subset",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_nested",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_nested_interior",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_common_prices",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.touchingData",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_nested_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_nested_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerNested.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DeflatedRevealed",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DeflatedStrict",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DeflatedGARP",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficientFactors",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.afriatIndex",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflationDistance",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficientDistances",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.varianIndex",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficiency_cost_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflatedGARP_iff_matrix",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflatedGARP_one",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.DeflatedGARP.anti",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_theta_nonempty",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_small",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficientFactors_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficientFactors_bddAbove",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.afriatIndex_mem",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.afriatIndex_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_interval",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_garp_one",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_eq_one_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflationDistance_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficientDistances_bddBelow",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflationDistance_const",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflationDistance_coord",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_well_defined",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_garp_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_compare",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_zero_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.matrixGARP_bool",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.costRatio",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deflatedGARP_two",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_two",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_2_two",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.crossingData",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.crossing_indices",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.efficiency_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_figure_5_1",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_5_2_x",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.figure_5_2_z",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_figure_5_2_indices",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.boundaryViolation",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_1_one_not_garp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deleteObservations",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deletionNumbers",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.houtmanMaks",
+      "kind": "def",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deletion_garp_of_subsingleton",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.deletion_garp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_4_houtman_maks",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_4_houtman_maks_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_4_houtman_maks_figure_5_2",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EfficiencyDeletion.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsViolation",
+      "kind": "structure",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsViolation.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsViolation.weak",
+      "kind": "projection",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsViolation.strict",
+      "kind": "projection",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pumpedMoney",
+      "kind": "def",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.moneyPumpIndex",
+      "kind": "def",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pump_reach",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pump_not_matrixGARP",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_violation_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pumpedMoney_eq",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsViolation.expenditure_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_money_pump",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_bounds",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_average",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_weakest_link",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.pump_two",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_two",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_two_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_figure_5_2",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_1_3_positive_not_violation",
+      "kind": "theorem",
+      "module": "CEDemandProduction/MoneyPump.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetLine",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetUniform",
+      "kind": "abbrev",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.violatingChoices",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.bronarsIndex",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.power_violating_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetLine_measurable",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_le_one",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.power_ae_line",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.lineData",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_nested_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetShares",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_shares",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_second_method",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.shareBundle",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.shareBundle_eq",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetLine_eq_image",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_uniform_shares",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.budgetUniform_univ",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.power_ae_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_nested_two_goods",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.crossingPrices",
+      "kind": "def",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_1_crossing",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PowerIndex.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve",
+      "kind": "structure",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve.nonneg",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve.observed",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve.normal",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsEngelCurve.budget",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.isEngelCurve_ray",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_continuous",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.engel_cost_strictMono",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_income_equation",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment",
+      "kind": "structure",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.nonneg",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.base",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.before",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.after",
+      "kind": "projection",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_adjustment_unique",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.IsAdjustment.distinguished",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_chain",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.engel_income_before",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.engel_income_after",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.proposition_5_1_any",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.proposition_5_1",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.adjustedData",
+      "kind": "def",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_never_eliminates",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.nestedData",
+      "kind": "def",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_5_2_2_figure_5_3",
+      "kind": "theorem",
+      "module": "CEDemandProduction/EngelCorrection.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData",
+      "kind": "structure",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.y",
+      "kind": "projection",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.x",
+      "kind": "projection",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.p",
+      "kind": "projection",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.input_nonneg",
+      "kind": "projection",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.price_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_dot_lt",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_dot_le",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_dot_pos",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_numbers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.exists_strictMono_extension",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_sum_spec",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.CostRationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.CostAxiom",
+      "kind": "def",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.toDataset",
+      "kind": "def",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.CostRationalizes.costAxiom",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.CostAxiom.exists_numbers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.afriatUtility_cost",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.theorem_6_1",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.claim_6_1_garp",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.claim_6_1_garp_not_sufficient",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.claim_6_3_weakly_monotonic",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.claim_6_3_weakly_monotonic_weaker",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostMinimization.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_multiplier",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.ConcaveCostAxiom",
+      "kind": "def",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.NonnegCostAxiom",
+      "kind": "def",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.CostRationalizes.concave_bound",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.cost_sum_nonneg",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.cost_normalize",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.cost_sum_update",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.ConcaveCostAxiom.exists_multipliers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.NonnegCostAxiom.exists_multipliers",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.theorem_6_2",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.theorem_6_3",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.InputOutputData.NonnegCostAxiom.output",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.oneInputData",
+      "kind": "def",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.cost_one_input",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_1_one_input_example",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_1_concave_not_pairs",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_6_3_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/CostConcave.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData",
+      "kind": "structure",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.y",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.p",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.price_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ConstantReturns",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.comprehensiveHull",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_2_hull_least",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_2_hull_mem_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_2_hull_closed",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.Rationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.Rationalizable",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.ProfitAxiom",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.lowerProduction",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.upperProduction",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.comp",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.halfspaces_spec",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.upperProduction_spec",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.rationalizes_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.Rationalizes.profitAxiom",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.ProfitAxiom.upper",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.theorem_6_4",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.rationalizable_iff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_hull_rationalizes",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_lower_rationalizes",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.corollary_6_5",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.corollary_6_5_hull",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.corollary_6_5_hull_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_pairs",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.theorem_6_6",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_lower_subset_upper",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.theorem_6_7",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_constant_returns",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_cone",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.parabola",
+      "kind": "def",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.parabola_profitAxiom",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.figure_6_2",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.remark_6_8_lower_not_closed",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.theorem_6_7_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProductionSets.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData",
+      "kind": "structure",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.y",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.g",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.monotone",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.continuous",
+      "kind": "projection",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.NonlinearData.Rationalizes",
+      "kind": "def",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_6_9",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.toNonlinear",
+      "kind": "def",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.toNonlinear_rationalizes",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.EnvyFree",
+      "kind": "def",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_2_envyFree",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.theorem_6_9_instance",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.claim_6_2_1_profit_convex",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.profitMaximizers",
+      "kind": "def",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.profitMaximizers_lower",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_lower_optimal",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_bounds",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_axioms",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.varianMeasure",
+      "kind": "def",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_varian",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_varian_loss",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_varian_zero",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ProductionData.claim_6_2_2_varian_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/ProfitMeasures.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData",
+      "kind": "structure",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.mk",
+      "kind": "constructor",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.y",
+      "kind": "projection",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.p",
+      "kind": "projection",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.q",
+      "kind": "projection",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.p_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.q_pos",
+      "kind": "projection",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.ConicallyIndependent",
+      "kind": "def",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.complete",
+      "kind": "def",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.Rationalizable",
+      "kind": "def",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.claim_6_2_1_closed_convex",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.rationalizable_iff_solution",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.balance_of_solution",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.theorem_6_10",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.sum_mem_hull",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.corollary_6_11",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.claim_6_2_1_linearIndependent",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.conicallyIndependent_parabola",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.claim_6_2_1_conicallyIndependent_weaker",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.corollary_6_12",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.corollary_6_12_needs_goods",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.claim_6_2_1_restrictions",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.claim_6_2_1_birkhoff",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.corollary_6_12_perm",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProduction.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.BalancedOn",
+      "kind": "def",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.remark_6_8_theorem_6_10_necessary",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.remark_6_8_theorem_6_10_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.chooseSeq",
+      "kind": "def",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.exists_large_multiple",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.exists_next",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.remark_6_8_corollary_6_11_countable",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.cantor_sub",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.cantor_bounds",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.cantor_gap",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.cantor_close",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    },
+    {
+      "name": "CE.DemandProduction.PartialData.remark_6_8_corollary_6_11_printed_false",
+      "kind": "theorem",
+      "module": "CEDemandProduction/PartialProductionInfinite.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.DemandProduction.DiscreteDataset": [],
+    "CE.DemandProduction.DiscreteDataset.mk": [],
+    "CE.DemandProduction.DiscreteDataset.x": [],
+    "CE.DemandProduction.DiscreteDataset.B": [],
+    "CE.DemandProduction.DiscreteDataset.budget_subset": [],
+    "CE.DemandProduction.DiscreteDataset.mem": [],
+    "CE.DemandProduction.DiscreteDataset.maximal": [],
+    "CE.DemandProduction.DiscreteDataset.lower": [],
+    "CE.DemandProduction.DiscreteDataset.finite": [],
+    "CE.DemandProduction.DiscreteDataset.bundle": [],
+    "CE.DemandProduction.DiscreteDataset.Revealed": [],
+    "CE.DemandProduction.DiscreteDataset.StrictlyRevealed": [],
+    "CE.DemandProduction.DiscreteDataset.SARP": [],
+    "CE.DemandProduction.DiscreteDataset.StronglyRationalizes": [],
+    "CE.DemandProduction.DiscreteDataset.UtilityStronglyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.revealed_isOrderPair": [],
+    "CE.DemandProduction.DiscreteDataset.Revealed.of_le": [],
+    "CE.DemandProduction.DiscreteDataset.Revealed.not_lt": [],
+    "CE.DemandProduction.DiscreteDataset.transGen_revealed_of_le": [],
+    "CE.DemandProduction.DiscreteDataset.chain_revealed_or_le": [
+      "propext"
+    ],
+    "CE.DemandProduction.DiscreteDataset.SARP.acyclic_with_order": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.StronglyRationalizes.sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.SARP.exists_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.claim_4_1_theorem_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.UtilityStronglyRationalizes.exists_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DiscreteDataset.SARP.exists_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.discrete_pow_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.raderUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.raderUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.raderUtility_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.discrete_rader_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.discrete_transform_inequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_1_supermodular_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_3_rader_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_1_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_1_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.discreteExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.HomotheticPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.HomotheticUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.homotheticUtility_of_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.HARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GeneralHARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.HomotheticRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.HomotheticStrictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.homotheticRevealed_isOrderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.generalHARP_iff_harp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.expenditure_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.expenditure_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ne_zero_of_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_homotheticRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.homotheticRevealed_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.generalHARP_of_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.exists_potential_of_cycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GeneralHARP.exists_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.normalizedDataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.exists_homothetic_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.remark_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_2_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_two_observations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_supporting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_harp_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_4_2_projected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.isCone_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.remark_4_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.remark_4_3_axiom_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.QuasilinearRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.QuasilinearRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.observedPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.observedPrices_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.observedPrices_cyclicallyMonotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.exists_quasilinear_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.quasilinearSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_6_potential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_6_potential_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_quasilinear_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_quasilinear_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.quasilinearRationalizes_of_constrained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.remark_4_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.remark_4_7_needs_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.concave_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.additiveUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.AdditivelySeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.AdditivelyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_additive_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.dotProduct_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cyclicallyMonotone_of_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.proposition_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_one_observation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_additive_testable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.firstGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.secondGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.productSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pairBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableInFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.UtilitySeparableInFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_separable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.dotProduct_groups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_subproblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.separableSecond_subutility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.utilitySeparableInFirst_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.secondData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.macroData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.value_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.sub_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.mult_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.sub_mult_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.ineq_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.ineq_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.sub_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.sub_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.agg_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.agg_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.macroData_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.macroData_garp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableNumbers.exists_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.separable_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.convex_add_const_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.isConsumptionSpace_productSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.exists_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.exists_shift_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.SeparableRationalizes.exists_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.separableExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.separableExample_ineq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.separableExample_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.printedSeparableData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_4_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.quahData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_3_quah": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.Orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GeneratesDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.RationalDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GeneratesIncomeDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_demand_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_demand_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ExhaustsIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DemandWeakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.demandData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_generates_of_sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_isUpperSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_rational_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.RationalDemand.exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.RationalDemand.weakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.sarp_of_strictWarp_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_rational_iff_weakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossComplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_complements_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_larger_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_no_opposite_changes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossConditionOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossConditionTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_strengthens_warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossCompat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossObservation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_compat_of_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_compat_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_exists_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_compat_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_compat_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_rational_of_compat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_8_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_8_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.grossPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_4_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_figure_4_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_4_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_figure_4_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_substitutes_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ShareMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_substitutes_iff_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_segments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.GrossSubstitutesCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_9_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.shareDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.shareDemand_spend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.shareDemand_exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_share_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_substitutes_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_smooth_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_smooth_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.gross_smooth_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_9_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_smooth_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_4_2_4_figure_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_4_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.powerBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.observedBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.StrictlyInside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.power_not_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.power_garp_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_nested_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_common_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.touchingData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_nested_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_nested_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DeflatedRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DeflatedStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DeflatedGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficientFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.afriatIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflationDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficientDistances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.varianIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficiency_cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflatedGARP_iff_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflatedGARP_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.DeflatedGARP.anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_theta_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficientFactors_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficientFactors_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.afriatIndex_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.afriatIndex_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_garp_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflationDistance_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficientDistances_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflationDistance_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflationDistance_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_well_defined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_garp_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.matrixGARP_bool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.costRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deflatedGARP_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_2_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.crossingData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.crossing_indices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.efficiency_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_figure_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_5_2_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.figure_5_2_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_figure_5_2_indices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.boundaryViolation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_1_one_not_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deleteObservations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deletionNumbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.houtmanMaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deletion_garp_of_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.deletion_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_4_houtman_maks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_4_houtman_maks_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_4_houtman_maks_figure_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsViolation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsViolation.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsViolation.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsViolation.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pumpedMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.moneyPumpIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pump_reach": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pump_not_matrixGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_violation_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pumpedMoney_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsViolation.expenditure_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_money_pump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_weakest_link": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.pump_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_two_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_figure_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_1_3_positive_not_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.violatingChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.bronarsIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.power_violating_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetLine_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.power_ae_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.lineData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_nested_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetShares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_second_method": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.shareBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.shareBundle_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetLine_eq_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_uniform_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.budgetUniform_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.power_ae_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_nested_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.crossingPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_1_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve.observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve.normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsEngelCurve.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.isEngelCurve_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.engel_cost_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_income_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_adjustment_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.IsAdjustment.distinguished": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.engel_income_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.engel_income_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.proposition_5_1_any": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.proposition_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.adjustedData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_never_eliminates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.nestedData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_5_2_2_figure_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.input_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_dot_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_dot_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_dot_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.exists_strictMono_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_sum_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.CostRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.CostAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.toDataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.CostRationalizes.costAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.CostAxiom.exists_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.afriatUtility_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.theorem_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.claim_6_1_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.claim_6_1_garp_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.claim_6_3_weakly_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.claim_6_3_weakly_monotonic_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.ConcaveCostAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.NonnegCostAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.CostRationalizes.concave_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.cost_sum_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.cost_normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.cost_sum_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.ConcaveCostAxiom.exists_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.NonnegCostAxiom.exists_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.theorem_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.theorem_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.InputOutputData.NonnegCostAxiom.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.oneInputData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.cost_one_input": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_1_one_input_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_1_concave_not_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_6_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ConstantReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.comprehensiveHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_2_hull_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_2_hull_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_2_hull_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.Rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.Rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.ProfitAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.lowerProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.upperProduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.halfspaces_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.upperProduction_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.rationalizes_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.Rationalizes.profitAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.ProfitAxiom.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.theorem_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.rationalizable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_hull_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_lower_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.corollary_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.corollary_6_5_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.corollary_6_5_hull_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.theorem_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_lower_subset_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.theorem_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_constant_returns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_cone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.parabola": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.parabola_profitAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.figure_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.remark_6_8_lower_not_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.theorem_6_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.NonlinearData.Rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_6_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.toNonlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.toNonlinear_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.EnvyFree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_2_envyFree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.theorem_6_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.claim_6_2_1_profit_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.profitMaximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.profitMaximizers_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_lower_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.varianMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_varian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_varian_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_varian_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ProductionData.claim_6_2_2_varian_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.p_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.q_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.ConicallyIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.Rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.claim_6_2_1_closed_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.rationalizable_iff_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.balance_of_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.theorem_6_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.sum_mem_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.corollary_6_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.claim_6_2_1_linearIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.conicallyIndependent_parabola": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.claim_6_2_1_conicallyIndependent_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.corollary_6_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.corollary_6_12_needs_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.claim_6_2_1_restrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.claim_6_2_1_birkhoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.corollary_6_12_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.BalancedOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.remark_6_8_theorem_6_10_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.remark_6_8_theorem_6_10_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.chooseSeq": [],
+    "CE.DemandProduction.PartialData.exists_large_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.exists_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.remark_6_8_corollary_6_11_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.cantor_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.cantor_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.cantor_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.cantor_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.DemandProduction.PartialData.remark_6_8_corollary_6_11_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEDemandProduction/DiscreteRationalization.lean": "a725fbc0ed0cfa47818eb886f41574accf7e5a80833fc85089f39a187c412dc9",
+    "CEDemandProduction/HomotheticAxiom.lean": "d9bf4c6cf7392a56eac57657fb1f2eec4e8519b1e86b975570e80623e03a0e7f",
+    "CEDemandProduction/HomotheticRationalization.lean": "e0c9677493d71549cb7efd332b8c20dccdf0bb08fc7a04451de0d2b49ea413f9",
+    "CEDemandProduction/QuasilinearRationalization.lean": "2e57f4afc9cf80f2a58196899b5fb5225706acc6657fa1f988510ff278fc41d4",
+    "CEDemandProduction/AdditiveSeparability.lean": "d29e641b81121f47b2e3250d5205706b4069be1c3328e828bddafe22d078c3b4",
+    "CEDemandProduction/SeparablePreferences.lean": "afd133ba760c0e9eccded027e5b707100f1b2c33f92bef4aa85604dcf6dbe822",
+    "CEDemandProduction/SeparableRationalization.lean": "2a97649a232ce73ef4f53d573295b8ee22598724162d19a039e8e8bc6552946a",
+    "CEDemandProduction/SeparableExamples.lean": "856444699420f6b3c61bc654095a05a3baccfc7d307ace9b077d977151aa1b97",
+    "CEDemandProduction/GrossRational.lean": "4b7da26dd8aa67f121b6b9abe63e305146bcc49bdb68c55555fddcb468a584a1",
+    "CEDemandProduction/GrossComplements.lean": "4aca2e5ba8db881500d8cce7ab5a7bcbb20bd510097e348a943996e9bb99bd57",
+    "CEDemandProduction/GrossSubstitutes.lean": "b4e685f0df85130bbb0fb3aaec23b1d75360f300a372a33120a94421d8c81452",
+    "CEDemandProduction/PowerNested.lean": "a15cde7e44595ff43b54a8f891caa1e500814e6576d5cdbad7999993727b7da2",
+    "CEDemandProduction/EfficiencyIndex.lean": "b414602a628f8e74159c559e91f7e76668bd0b5840e2639b39b0d33b378a40b9",
+    "CEDemandProduction/EfficiencyDeletion.lean": "86924fe12bab2c9e6245d106a79ffbc73a27b1110e54a442fd909cd2b05fefb5",
+    "CEDemandProduction/MoneyPump.lean": "46ad3ed059cfe3f7e81c28975d0c7791ade74bd610be0489ac680429de07725c",
+    "CEDemandProduction/PowerIndex.lean": "6d9762dc683b40659e756457b28fef37d2090085b13b87eab8255766cb057feb",
+    "CEDemandProduction/EngelCorrection.lean": "db11a87958a133c8d3474716e37ca644528daa7a588394efbe1535a5e9dbdebc",
+    "CEDemandProduction/CostMinimization.lean": "4522c95d85a6684129f81a9dda5143819dea923718f0e11e41f8d71e1ee2fc5a",
+    "CEDemandProduction/CostConcave.lean": "5e5dc5e8c9e698b06b9e018cb90045b6dc2fbbf44b1de7d167b01ed230f8857d",
+    "CEDemandProduction/ProductionSets.lean": "d10fc4cab6537fd2f54d407a02ae232da873c1e0a57e6d6015df98670b2f1d41",
+    "CEDemandProduction/ProfitMeasures.lean": "b2dfb213f9f9b41213a48c960b9bb555734591b60ea9fd8bbe8c6249f8aeb388",
+    "CEDemandProduction/PartialProduction.lean": "380e9e2ca02b88812e2eebbf960cd03ef7a950e9537c1e8ab8371f6ff03babc8",
+    "CEDemandProduction/PartialProductionInfinite.lean": "107fbf1dabe289baafcaa02b79ec48fa518ec6abcb1d8bfe4c7e09435213ea1e",
+    "CEDemandProduction.lean": "4e46638c3036f9d5eb9a9a8c7309bc4d27cc5a72ac8337ac03b6b177137088f6",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ac6d034e3182660bf53b75363e23e9b4fb40f143a65ebc6ad6fdde5664fcaae4",
+    "lake-manifest.json": "c722141fd10aa8d105f6fdfae3400a544a53739e67076514ade139cdc6284419",
+    "proof-manifest.json": "d7ca276fd3e521071520da2daf543056d132dba4cd6b4d0fd074d6bf27deb32a",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "c5990328442e680ef8885ad052eb99f8066d140cc341ce0801605b1fb4c093a6",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapters 4-6: discrete goods, homothetic, separable and quasilinear utility, gross complements and substitutes, measures of violations of rationality, and production.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapters 4-6, pp. 57-94. Exact scope: docs/source-map.md."
+}
