@@ -333,8 +333,9 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
+| [DecisionTheory/01_UtilitySemiorders](DecisionTheory/01_UtilitySemiorders/README.md) | Chapter 7: utility and semi-orders | 130 theorems / 171 declarations; fresh audit passed | [Project overview](DecisionTheory/01_UtilitySemiorders/README.md) |
 
-No Gilboa project is implemented yet.
+Implemented Gilboa projects: 01.
 
 ## Build and verify
 
