@@ -10,6 +10,10 @@ theorems and lemmas), 58 definitions and 57 axioms.
 **Target.** This repository, new top-level folder `StochasticChoiceTheory/`.
 
 **Status.** All seven decisions in section 6 approved 25 December 2026.  Work started on 26 December 2026, after Börgers.
+**All thirteen projects are implemented (26 December 2026).** The source maps list what is open:
+Theorems 7.13, 7.14 and 9.11, the characterisation on p. 110 and the sufficiency of the axioms for
+dynamic logit (all cited from papers), uniqueness in Proposition 9.10, and Blackwell's theorem for
+general message spaces.
 (This replaces the draft of 25 December.)
 
 ---
