@@ -1,0 +1,39 @@
+name = "StrzaleckiStochasticRisk"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["StrzaleckiStochasticRisk"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "StrzaleckiRandomUtility"
+path = "../01_RandomUtility"
+
+[[require]]
+name = "CEFoundations"
+path = "../../RevealedPreferenceTheory/01_Foundations"
+
+[[require]]
+name = "CEStochasticChoice"
+path = "../../RevealedPreferenceTheory/05_StochasticChoice"
+
+[[require]]
+name = "MWGChoiceUnderUncertainty"
+path = "../../MicroeconomicTheory/06_ChoiceUnderUncertainty"
+
+[[require]]
+name = "ChoiceUnderUncertainty"
+path = "../../Volume1/05_ChoiceUnderUncertainty"
+
+[[lean_lib]]
+name = "StrzaleckiStochasticRisk"

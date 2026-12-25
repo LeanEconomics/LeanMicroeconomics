@@ -309,9 +309,10 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | --- | --- | --- | --- |
 | [StochasticChoiceTheory/01_RandomUtility](StochasticChoiceTheory/01_RandomUtility/README.md) | Chapters 1-2 | 271 theorems / 364 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/01_RandomUtility/README.md) |
 | [StochasticChoiceTheory/02_LogitMixtures](StochasticChoiceTheory/02_LogitMixtures/README.md) | Chapter 3: logit and mixtures | 228 theorems / 306 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/02_LogitMixtures/README.md) |
+| [StochasticChoiceTheory/05_StochasticRisk](StochasticChoiceTheory/05_StochasticRisk/README.md) | Chapter 4: risk | 388 theorems / 505 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/05_StochasticRisk/README.md) |
 | [StochasticChoiceTheory/08_DynamicChoice](StochasticChoiceTheory/08_DynamicChoice/README.md) | Chapter 7: dynamic choice | 159 theorems / 240 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/08_DynamicChoice/README.md) |
 
-Implemented Strzalecki projects: 01, 02, 08.
+Implemented Strzalecki projects: 01, 02, 05, 08.
 
 ## Build and verify
 
