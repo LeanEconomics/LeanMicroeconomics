@@ -1,0 +1,3202 @@
+{
+  "checked_at_utc": "2026-12-25T11:47:38.093174+00:00",
+  "theorems": 176,
+  "module_theorems": {
+    "CEEmpiricalContent/RelationalStructures.lean": 31,
+    "CEEmpiricalContent/FirstOrderAxioms.lean": 2,
+    "CEEmpiricalContent/RationalChoice.lean": 26,
+    "CEEmpiricalContent/ChoiceTheories.lean": 17,
+    "CEEmpiricalContent/NonFalsifiableClaims.lean": 38,
+    "CEEmpiricalContent/StatusQuo.lean": 12,
+    "CEEmpiricalContent/LinearCertificates.lean": 24,
+    "CEEmpiricalContent/Cournot.lean": 16,
+    "CEEmpiricalContent/PolynomialCertificates.lean": 10
+  },
+  "audited_declarations": 350,
+  "declarations": [
+    {
+      "name": "CE.EmpiricalContent.Language",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Language.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Language.Sym",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Language.arity",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Language.finite_sym",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Language.arity_pos",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure.carrier",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure.nonempty",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure.rel",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Dataset",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Dataset.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Dataset.obs",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Dataset.finite",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Embeds",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Isomorphic",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Rationalizes",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Embeds.refl",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Embeds.trans",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Isomorphic.refl",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Isomorphic.symm",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Isomorphic.trans",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Isomorphic.embeds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_rationalizes_iff_subset",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory.mem",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory.iso_closed",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theory_ext",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory.Sub",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Theory.inter",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Rationalizable",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Falsifies",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.ec",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.mem_ec_of_embeds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.mem_ec_iff_of_finite",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_subset_ec",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_ec_same_data",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_ec_greatest",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.ec_mono",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.ec_ec",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_same_ec_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Atom",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.atomHolds",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.numVars",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.atoms",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.atoms_ne",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.TrueIn",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.atomMap",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.atomHolds_map",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.mkAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.mkAxiom_trueIn",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.TrueIn.of_embeds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theoryOf",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.uncaf",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exists_uncaf_of_dataset",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_1",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_eq_ec_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.ecRel",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_display_13_2",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.corollary_13_2",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_relative_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_relative_axiomatized",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.binLang",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.binStr",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RelStructure.bin",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.bin_iff_rel",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.binStr_bin",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.bin_embeds_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.bin_isomorphic_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.binAtom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.binAtom_holds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RelationalStructures.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.firstOrderLang",
+      "kind": "def",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.firstOrderStructure",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.atomFormula",
+      "kind": "def",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.atomFormula_realize",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.UncafAxiom.sentence",
+      "kind": "def",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_uncaf_sentence",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/FirstOrderAxioms.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.fin_cycle_all",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.acyclic_iff_no_mixed_cycle",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.acyclic_iff_no_closing_cycle",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.swanLang",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.allWhite",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.someBlack",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_all_white_falsifiable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_some_black_not_falsifiable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.prefLang",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.weakOrderTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_axiomatization",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.utilityTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.prefStr",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.prefStr_mem",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_utility_ssubset",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_utility_same_data",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_utility_same_content",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.completeTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_completeness_not_falsifiable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_transitivity_falsifiable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.dataOne",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.dataTwo",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.letterStr",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_letters",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_data_one",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_letters_strict",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_data_two",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.cycleAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.cycleAxiom_trueIn",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.garpAxioms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.printedAxioms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.garpAxioms_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_display_13_1",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_garp",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_garp_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_garp_order_pair",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_display_13_1_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_not_uncaf",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_warp_axiom",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_0_all_white_content",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/RationalChoice.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceLang",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceLangSub",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceRelSub",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceRel",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStr",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStrSub",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceTheorySub",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.allChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.allChoiceSub",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStr_mem_all",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStrSub_mem_all",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choice_iso",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choice_iso_of_sub",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.stronglyRationalizes_of_iso",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.subChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.subChoice_choice",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.subChoice_embeds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.revealedAtoms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.congruenceAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.strRevealed",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.strStrictlyRevealed",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.revealedAtoms_holds",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.congruenceAxiom_trueIn",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.congruenceAxioms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStr_member",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceStr_revealed",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_1_congruence_uncaf",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.choiceTheory_of_axioms",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.preferenceChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_congruence",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.warpAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.warpAxiom_trueIn",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_warp_uncaf",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exampleRel",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exampleData",
+      "kind": "def",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.example_13_4",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/ChoiceTheories.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.extendBudget",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.some_mem_extendBudget",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.none_mem_extendBudget",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.extendBudget_injective",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addAt",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addAt_choice",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.Rich",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PrintedRich",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.SatisfiesAlpha",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_rich_printed",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_5",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.warpTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.warpTheory_facts",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.warpTheory_rich",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_5_greatest",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.NestedWeakAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedAxiom_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedTheory_facts",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addIsolated",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedTheory_printedRich",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedTheory_alpha",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.bestChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.bestChoice_rationalizes",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.nestedChoice_facts",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_5_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.relTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.relTheorySub",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addWorst",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addWorst_rationalizes",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.threeRel",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.threeChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.threeChoice_not_warp",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.relTheory_ne",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.completeClass",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.quasiClass",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.paretoClass",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addWorst_complete",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addWorst_strict_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.addWorst_strictPreference",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.threeRel_pareto",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.quasiClass_of_pareto",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.corollary_13_6_complete",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.corollary_13_6_quasitransitive",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.corollary_13_6_pareto",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starRel",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starRel_complete",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_star_choice",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starAlternatives",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starBudgets",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starBudgets_sub",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starBudgets_choice",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starSeen",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starBudgets_mono",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starBudgets_inj",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starSeen_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.proposition_13_7",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.proposition_13_7_as_printed",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.starTop",
+      "kind": "def",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_star_classes",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_3_containment_not_enough",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/NonFalsifiableClaims.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.problems",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.choice",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.status_mem",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.choice_nonempty",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.choice_subset",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.sets",
+      "kind": "abbrev",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.statusQuoLang",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqMem",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqChosen",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqNotChosen",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqStr",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoRationalizable",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.statusQuoTheory",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.statusQuoRational",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_subtheory",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.memAtom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.chosenAtom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.notChosenAtom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqAtoms_hold",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqRevealedAtoms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqLinkAtoms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqAxiom",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqAxioms",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.Revealed",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.StrictlyRevealed",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.StatusQuoChoice.IsStatusQuoCycle",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqRevealedAtoms_hold",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.sqRevealed_of_atoms",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_axioms_iff_no_cycle",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_rationalizable_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_axiomatization",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_3",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.switchChoice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.switchChoice_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_13_3_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_printed_reference_set",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_13_2_cycle_condition",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/StatusQuo.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.lemma_1_13_restated",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_single_certificate",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_first_order_condition",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_first_order_corner",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_afriat_system",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_afriat_instance",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.rankRow",
+      "kind": "def",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.rankRow_dotProduct",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.rankRow_dotProduct_real",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.circulation_cycle",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.RankCertificate",
+      "kind": "def",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_utility_iff_no_certificate",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_certificate_iff_cycle",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_strict_utility",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_utility_iff_acyclic",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_theorem_2_6",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_universal_form",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_theorem_2_16",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.pairRow",
+      "kind": "def",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.pairRow_dotProduct_real",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.SkewCertificate",
+      "kind": "def",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_skew_iff_no_certificate",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.pairWeight_facts",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_skew_certificate_iff",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_skew_iff_asymmetric",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_theorem_2_8",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_skew_represents",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_theorem_2_17",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/LinearCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsInverseDemand",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsInverseDemand.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsInverseDemand.smooth",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsInverseDemand.anti",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsInverseDemand.deriv_neg",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsConvexCost",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsConvexCost.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsConvexCost.convex",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsConvexCost.zero",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.MaximizesProfit",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.CournotRationalizable",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.CournotVarying",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.NonnegPrice",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.MonotoneCost",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.MarginalCostEquations",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.MarginalCostMonotone",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.MarginalCostStrict",
+      "kind": "def",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.marginalCost_slopes",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.marginalCost_of_slopes",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_strict_iff_weak",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.update_total",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.cournot_subgradient",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.cournot_necessity",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_necessary",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exists_cost_values",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exists_cost_function",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.linear_demand",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.exponential_demand",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_real_prices",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_index_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_1_cournot_sign_needed",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/Cournot.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.polyIdeal",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone.sumSq",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone.gen",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone.add",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.IsPolyCone.mul",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.polyCone",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.polyMonoid",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_2_ideal",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_2_cone_least",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_2_cone_form",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_2_monoid",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolySolution",
+      "kind": "structure",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolySolution.mk",
+      "kind": "constructor",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolySolution.eq",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolySolution.nonneg",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolySolution.ne",
+      "kind": "projection",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PolyCertificate",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.PrintedPolyCertificate",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.polySolution_values",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_12_1_sufficiency",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_12_1_printed_false",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.claim_12_2_certificate_instance",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.linearPoly",
+      "kind": "def",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.eval_linearPoly",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    },
+    {
+      "name": "CE.EmpiricalContent.theorem_12_1_linear",
+      "kind": "theorem",
+      "module": "CEEmpiricalContent/PolynomialCertificates.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.EmpiricalContent.Language": [],
+    "CE.EmpiricalContent.Language.mk": [],
+    "CE.EmpiricalContent.Language.Sym": [],
+    "CE.EmpiricalContent.Language.arity": [],
+    "CE.EmpiricalContent.Language.finite_sym": [],
+    "CE.EmpiricalContent.Language.arity_pos": [],
+    "CE.EmpiricalContent.RelStructure": [],
+    "CE.EmpiricalContent.RelStructure.mk": [],
+    "CE.EmpiricalContent.RelStructure.carrier": [],
+    "CE.EmpiricalContent.RelStructure.nonempty": [],
+    "CE.EmpiricalContent.RelStructure.rel": [],
+    "CE.EmpiricalContent.Dataset": [],
+    "CE.EmpiricalContent.Dataset.mk": [],
+    "CE.EmpiricalContent.Dataset.obs": [],
+    "CE.EmpiricalContent.Dataset.finite": [],
+    "CE.EmpiricalContent.Embeds": [],
+    "CE.EmpiricalContent.Isomorphic": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Rationalizes": [],
+    "CE.EmpiricalContent.Embeds.refl": [],
+    "CE.EmpiricalContent.Embeds.trans": [],
+    "CE.EmpiricalContent.Isomorphic.refl": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Isomorphic.symm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Isomorphic.trans": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Isomorphic.embeds": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_rationalizes_iff_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory.mk": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory.mem": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory.iso_closed": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theory_ext": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory.Sub": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Theory.inter": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Rationalizable": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Falsifies": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.ec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.mem_ec_of_embeds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.mem_ec_iff_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_subset_ec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_ec_same_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_ec_greatest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.ec_mono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.ec_ec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_same_ec_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Atom": [],
+    "CE.EmpiricalContent.atomHolds": [],
+    "CE.EmpiricalContent.UncafAxiom": [],
+    "CE.EmpiricalContent.UncafAxiom.mk": [],
+    "CE.EmpiricalContent.UncafAxiom.numVars": [],
+    "CE.EmpiricalContent.UncafAxiom.atoms": [],
+    "CE.EmpiricalContent.UncafAxiom.atoms_ne": [],
+    "CE.EmpiricalContent.UncafAxiom.TrueIn": [],
+    "CE.EmpiricalContent.atomMap": [],
+    "CE.EmpiricalContent.atomHolds_map": [],
+    "CE.EmpiricalContent.mkAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.mkAxiom_trueIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.UncafAxiom.TrueIn.of_embeds": [],
+    "CE.EmpiricalContent.theoryOf": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.uncaf": [
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.exists_uncaf_of_dataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_13_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_eq_ec_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.ecRel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_display_13_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.corollary_13_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_relative_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_relative_axiomatized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.binLang": [],
+    "CE.EmpiricalContent.binStr": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.RelStructure.bin": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.bin_iff_rel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.binStr_bin": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.bin_embeds_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.bin_isomorphic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.binAtom": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.binAtom_holds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.firstOrderLang": [],
+    "CE.EmpiricalContent.firstOrderStructure": [],
+    "CE.EmpiricalContent.atomFormula": [],
+    "CE.EmpiricalContent.atomFormula_realize": [],
+    "CE.EmpiricalContent.UncafAxiom.sentence": [],
+    "CE.EmpiricalContent.claim_13_1_uncaf_sentence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.fin_cycle_all": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.acyclic_iff_no_mixed_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.acyclic_iff_no_closing_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.swanLang": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.allWhite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.someBlack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_all_white_falsifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_some_black_not_falsifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.prefLang": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.weakOrderTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_axiomatization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.utilityTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.prefStr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.prefStr_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_utility_ssubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_utility_same_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_utility_same_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.completeTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_completeness_not_falsifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_transitivity_falsifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.dataOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.dataTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.letterStr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_letters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_data_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_letters_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_data_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.cycleAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.cycleAxiom_trueIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.garpAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.printedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.garpAxioms_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_display_13_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_garp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_garp_order_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_display_13_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_not_uncaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_warp_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_0_all_white_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceLang": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceLangSub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceRelSub": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.choiceRel": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.choiceStr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceStrSub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceTheorySub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.allChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.allChoiceSub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceStr_mem_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceStrSub_mem_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choice_iso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choice_iso_of_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.stronglyRationalizes_of_iso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.subChoice": [],
+    "CE.EmpiricalContent.subChoice_choice": [],
+    "CE.EmpiricalContent.subChoice_embeds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.revealedAtoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.congruenceAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.strRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.strStrictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.revealedAtoms_holds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.congruenceAxiom_trueIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.congruenceAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceStr_member": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.choiceStr_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_1_congruence_uncaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.choiceTheory_of_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.preferenceChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_3_congruence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.warpAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.warpAxiom_trueIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_3_warp_uncaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.exampleRel": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.exampleData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.example_13_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.extendBudget": [],
+    "CE.EmpiricalContent.some_mem_extendBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.none_mem_extendBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.extendBudget_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.addAt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.addAt_choice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.Rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PrintedRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.SatisfiesAlpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_3_rich_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_13_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.warpTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.warpTheory_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.warpTheory_rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_13_5_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.NestedWeakAxiom": [],
+    "CE.EmpiricalContent.nestedAxiom_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedTheory_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.addIsolated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedTheory_printedRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedTheory_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.bestChoice": [],
+    "CE.EmpiricalContent.bestChoice_rationalizes": [],
+    "CE.EmpiricalContent.nestedChoice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.nestedChoice_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_13_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.relTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.relTheorySub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.addWorst": [],
+    "CE.EmpiricalContent.addWorst_rationalizes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.threeRel": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.threeChoice": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.threeChoice_not_warp": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.relTheory_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.completeClass": [],
+    "CE.EmpiricalContent.quasiClass": [],
+    "CE.EmpiricalContent.paretoClass": [],
+    "CE.EmpiricalContent.addWorst_complete": [],
+    "CE.EmpiricalContent.addWorst_strict_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.addWorst_strictPreference": [],
+    "CE.EmpiricalContent.threeRel_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.quasiClass_of_pareto": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.corollary_13_6_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.corollary_13_6_quasitransitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.corollary_13_6_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starRel": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.starRel_complete": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.starChoice": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.claim_13_3_star_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starAlternatives": [],
+    "CE.EmpiricalContent.starBudgets": [],
+    "CE.EmpiricalContent.starBudgets_sub": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.starBudgets_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starSeen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starBudgets_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starBudgets_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starSeen_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.proposition_13_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.proposition_13_7_as_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.starTop": [],
+    "CE.EmpiricalContent.claim_13_3_star_classes": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.claim_13_3_containment_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.StatusQuoChoice": [],
+    "CE.EmpiricalContent.StatusQuoChoice.mk": [],
+    "CE.EmpiricalContent.StatusQuoChoice.problems": [],
+    "CE.EmpiricalContent.StatusQuoChoice.choice": [],
+    "CE.EmpiricalContent.StatusQuoChoice.status_mem": [],
+    "CE.EmpiricalContent.StatusQuoChoice.choice_nonempty": [],
+    "CE.EmpiricalContent.StatusQuoChoice.choice_subset": [],
+    "CE.EmpiricalContent.StatusQuoChoice.sets": [],
+    "CE.EmpiricalContent.statusQuoLang": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqMem": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.sqChosen": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.sqNotChosen": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.sqStr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.StatusQuoRationalizable": [],
+    "CE.EmpiricalContent.sqTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.statusQuoTheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.statusQuoRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_2_subtheory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.memAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.chosenAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.notChosenAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqAtoms_hold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqRevealedAtoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqLinkAtoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.StatusQuoChoice.Revealed": [],
+    "CE.EmpiricalContent.StatusQuoChoice.StrictlyRevealed": [],
+    "CE.EmpiricalContent.StatusQuoChoice.IsStatusQuoCycle": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.sqRevealedAtoms_hold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.sqRevealed_of_atoms": [
+      "propext"
+    ],
+    "CE.EmpiricalContent.claim_13_2_axioms_iff_no_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_2_rationalizable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_2_axiomatization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_13_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.switchChoice": [],
+    "CE.EmpiricalContent.switchChoice_not_rationalizable": [],
+    "CE.EmpiricalContent.theorem_13_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_2_printed_reference_set": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_13_2_cycle_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.lemma_1_13_restated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_single_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_first_order_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_first_order_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_afriat_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_afriat_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.rankRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.rankRow_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.rankRow_dotProduct_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.circulation_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.RankCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_utility_iff_no_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_certificate_iff_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_strict_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_utility_iff_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_theorem_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_universal_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_theorem_2_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.pairRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.pairRow_dotProduct_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.SkewCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_skew_iff_no_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.pairWeight_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_skew_certificate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_skew_iff_asymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_theorem_2_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_skew_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_theorem_2_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsInverseDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsInverseDemand.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsInverseDemand.smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsInverseDemand.anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsInverseDemand.deriv_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsConvexCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsConvexCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsConvexCost.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsConvexCost.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.MaximizesProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.CournotRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.CournotVarying": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.NonnegPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.MonotoneCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.MarginalCostEquations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.MarginalCostMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.MarginalCostStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.marginalCost_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.marginalCost_of_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_strict_iff_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.update_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.cournot_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.cournot_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.exists_cost_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.exists_cost_function": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.linear_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.exponential_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_real_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_index_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_1_cournot_sign_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.polyIdeal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone.sumSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone.gen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.IsPolyCone.mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.polyCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.polyMonoid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_2_ideal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_2_cone_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_2_cone_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_2_monoid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolySolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolySolution.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolySolution.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolySolution.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolySolution.ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PolyCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.PrintedPolyCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.polySolution_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_12_1_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_12_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.claim_12_2_certificate_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.linearPoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.eval_linearPoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.EmpiricalContent.theorem_12_1_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEEmpiricalContent/RelationalStructures.lean": "ac345b8b5b4f34ebab71083fc6c65b1505be46d0ed28fb8b64f3f38709a493c3",
+    "CEEmpiricalContent/FirstOrderAxioms.lean": "792b7da478663b85ee799cb0af3d123d659535830896f579c7b3b0ef7acf55b2",
+    "CEEmpiricalContent/RationalChoice.lean": "c85559b4285ebc47347e5c076fb8e5d587fe79af084673565ec0d2cd0d877d2b",
+    "CEEmpiricalContent/ChoiceTheories.lean": "93f3693d81cccac12936b2381737bb35f1b829c3199ace5347d27c1c88256d85",
+    "CEEmpiricalContent/NonFalsifiableClaims.lean": "517e4bdbd6f6853cd8af79daccea98be39815f8998e4440df2c1d5fce40caeca",
+    "CEEmpiricalContent/StatusQuo.lean": "14b500a5c38127c48df3650e8e170a1f9f9b48cc780e6ea64d201b9c039676f3",
+    "CEEmpiricalContent/LinearCertificates.lean": "e04632d933c21595f0597120df73eb197c679ed3a09e256e80a8ab47182ef673",
+    "CEEmpiricalContent/Cournot.lean": "9e4326447de48a8908a692e4767b069144a4cf07e99104ba21e6db7c5b1d8b15",
+    "CEEmpiricalContent/PolynomialCertificates.lean": "44a36b0a8419d1b452e891932c78df075537a695c91ed65e16af98df9504882e",
+    "CEEmpiricalContent.lean": "d5cecb71ee6005ecec3318ce081ac2438f8a7b568e334b6961815bd36fb896a4",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "0ced3e83b45a6bb26b78c7120f75641bc4283a24e63d83d0c7173d5439c8597e",
+    "lake-manifest.json": "d054a29b4e683f0f46c0eb54e1bde662a85e3d4177688c090303e81aa6a982d4",
+    "proof-manifest.json": "8ce080df1cd88faffb2dfac91986a9c1661d0430d8b2d8a74207e9d7e92e962f",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "680a2ae85dcdcdf2bb2bd217a66b7559ae2e894cdb6ab69b229b027841a01978",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 13 and Section 12.1: the empirical content of theories, UNCAF axioms, choice theories, and certificates for systems of inequalities.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 13 and Section 12.1 (pp. 175-181, 186-197). Exact scope: docs/source-map.md."
+}
