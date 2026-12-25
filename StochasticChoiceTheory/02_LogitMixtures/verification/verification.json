@@ -1,0 +1,3110 @@
+{
+  "checked_at_utc": "2026-12-25T21:14:52.735421+00:00",
+  "theorems": 228,
+  "module_theorems": {
+    "StrzaleckiLogitMixtures/LuceLogit.lean": 29,
+    "StrzaleckiLogitMixtures/GumbelSurplus.lean": 12,
+    "StrzaleckiLogitMixtures/OrdinalIIA.lean": 39,
+    "StrzaleckiLogitMixtures/IndependentARU.lean": 32,
+    "StrzaleckiLogitMixtures/MixedLogit.lean": 28,
+    "StrzaleckiLogitMixtures/StableLaw.lean": 15,
+    "StrzaleckiLogitMixtures/ExtremeValue.lean": 12,
+    "StrzaleckiLogitMixtures/NestedLogit.lean": 24,
+    "StrzaleckiLogitMixtures/NestedConsistency.lean": 13,
+    "StrzaleckiLogitMixtures/NestedGEV.lean": 15,
+    "StrzaleckiLogitMixtures/EntropyCost.lean": 9
+  },
+  "audited_declarations": 306,
+  "declarations": [
+    {
+      "name": "Strzalecki.LogitMixtures.softmax",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.softmax_den_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.softmax_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.softmax_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.sum_softmax",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.softmax_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.softmax_eq_inv",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsIIDGumbel",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.HasLogit",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.hasLogitRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.gumbelNoise",
+      "kind": "abbrev",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbabilityMeasure_gumbelNoise",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isIIDGumbel_gumbelNoise",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsIIDGumbel.real_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsIIDGumbel.isSmooth",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.equation_3_1",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_1",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_logit_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsLuceRep",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isLuceRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.LuceIIA",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.LuceIIACross",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.chosenFrom",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.ChoiceAxiom",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_axioms_equivalent",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.luceIIA_iff_cross",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.deterministicSCF",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.deterministicSCF_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_footnote_2_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_5_log",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.hasLogit_iff_isLuceRep",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_5",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_conditional",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_luce_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_logit_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.tendsto_softmax_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_noise_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_noise_infinity",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_noise_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/LuceLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_log_mul_exp_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_gumbel_id",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integrable_gumbel_id",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.expectation_of_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_menuMax",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsIIDGumbel.real_max_le",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_6",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_6_centred",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_6_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_welfare_bound",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_welfare_unbounded",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_1_welfare_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/GumbelSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.GNPIIA",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsRich",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.chosenFrom_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_add",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_add_three",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsLuceRep.share",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_8_necessity",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.WeakerEq",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.Weaker",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.GNPIIA.weakerEq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.GNPIIA.weaker",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.WeakerEq.refl",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.weakerEq_empty",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.Weaker.weakerEq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsRich.exists_fresh",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.WeakerEq.trans",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.weaker_or_weakerEq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.not_weaker_of_weakerEq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.SameStrength",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.SameStrength.symm",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.SameStrength.weakerEq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.GNPIIA.sameStrength",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.SameStrength.trans",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_copy",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.weaker_union_flip",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.not_weaker_union",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.SameStrength.union",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.Weaker.congr",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.weaker_union_right",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.WeakerEq.union",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.WeakerEq.union_union",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_copies",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.copyUnion",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.disjoint_copyUnion",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.chosenFrom_copyUnion",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.share_copyUnion",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_measure",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.ratio_bound",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_8_sufficiency",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_8",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_8_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.theorem_3_8_richness_needed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/OrdinalIIA.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDShocks",
+      "kind": "structure",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDShocks.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDShocks.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDShocks.indep",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDShocks.law",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDARURep",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDARURep.aru",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDARURep.iid",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.HasIIDARU",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.HasIIDARU.hasARU",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_iidARU",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_probit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.differenceCDF",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurableSet_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.differenceCDF_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measure_difference_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_symmetric",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.differenceCDF_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.difference_small_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.differenceCDF_eq_half",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDARURep.law_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.equation_3_3",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_half",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.Interchangeability",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_interchangeability",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IIDARURep.uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_equal_shares",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.example_3_11",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_many_buses",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_buses_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.busOrder",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.busLaw",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.busOrder_spec",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.BusShares",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.example_3_13",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_paradox",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.splitLaw",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbabilityMeasure_splitLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.ae_splitLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.splitLaw_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_2_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.example_3_13_printed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.bandLaw",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbabilityMeasure_bandLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.example_3_13_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/IndependentARU.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_softmax",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedLogitRep",
+      "kind": "structure",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedLogitRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedLogitRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedLogitRep.eq_integral",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.HasMixedLogit",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shockProb",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedShockRep",
+      "kind": "structure",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedShockRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedShockRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedShockRep.eq_integral",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shockProb_gumbel",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mixedLogitRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_mixedUtility",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.real_mixed_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mixed_isSmooth",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.MixedShockRep.aruRep",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_ru",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_mixedShockRep",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_15_general",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_15",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_mixed_probit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_5_ru_closed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_5_closure",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mixSCF",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsMixture",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isMixture_self",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbabilityMeasure_mixture",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_ru_closed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_logit_mixture",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsDeterministicSen",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsDeterministicSen.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_sen",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_not_closed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_not_ru",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_not_ru_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_strictly_regular",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_buses",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_3_buses_limit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/MixedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableIntegrand",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_stableIntegrand",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableIntegrand_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integrableOn_stableIntegrand",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableConst",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableConst_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_stableIntegrand",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableScale",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableScale_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_stableIntegrand_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.longUniform",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbabilityMeasure_longUniform",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableFactor",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_stableFactor",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableFactor_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableProd",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_stableProd",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.stableApprox",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_stableApprox",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.tendsto_stableApprox",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_stable_unit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exists_stable",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/StableLaw.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shiftAt",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shiftAt_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shiftAt_self",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shiftAt_of_ne",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.shiftAt_add",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.max_shiftAt_le",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.surplus_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.choice_eq_deriv_log",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsGEV",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsHomogeneousOn",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsGEV.real_max_le",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsGEV.pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_surplus",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_choice",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_printed_gradient",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/ExtremeValue.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.inclusiveValue",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nest",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mem_nest",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedProb",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestSum",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedSum",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nest_nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestSum_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedSum_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.exp_inclusiveValue",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedProb_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedProb_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.sum_nestedProb_nest",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_two_stages",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_constant",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_equal_noise",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_one_nest",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsNestedShock",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedSum_sub",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsNestedShock.real_max_le",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedSum_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsNestedShock.choice",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_surplus",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.integral_infinitePi_prod",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedShock",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.measurable_nestedShock",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedShock_isNestedShock",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedShock_isSmooth",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_5_nested_shocks",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_nested_hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedLogit.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestSum_two_of_three",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit_three",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit_three_other",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedLogit_same",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.footnote_5",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestCount",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.footnote_5_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_independent_across",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.add_rpow_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_correlated_within",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_buses",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_buses_limit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_4_not_iid",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedConsistency.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.powerSum",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestedH",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.powerSum_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_homogeneous",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_coercive",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mixedPartial",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.fallingProd",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.nestFactor",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.powerSum_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.mixedPartial_nestedH",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.fallingProd_sign",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_signs",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_cross_nests",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_logit_partials",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_signs_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_reversed",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsNestedShock.isGEV",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_nested",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_A_3_1_surplus_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/NestedGEV.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn",
+      "kind": "structure",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn.nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn.eq_zero",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn.sum_eq_one",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.isProbOn_scf",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.PURep",
+      "kind": "structure",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.PURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.PURep.cost_ne_bot",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.PURep.isMax",
+      "kind": "projection",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.entropy",
+      "kind": "def",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.entropy_eq_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.IsProbOn.entropy_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.gibbs_term",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.entropy_bound",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_36_noise",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.proposition_3_36",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_8_entropy_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    },
+    {
+      "name": "Strzalecki.LogitMixtures.claim_3_8_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiLogitMixtures/EntropyCost.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.LogitMixtures.softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.softmax_den_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.softmax_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.softmax_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.sum_softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.softmax_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.softmax_eq_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsIIDGumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.HasLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.hasLogitRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.gumbelNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbabilityMeasure_gumbelNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isIIDGumbel_gumbelNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsIIDGumbel.real_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsIIDGumbel.isSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.equation_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_logit_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsLuceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isLuceRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.LuceIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.LuceIIACross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.chosenFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.ChoiceAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_axioms_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.luceIIA_iff_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.deterministicSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.deterministicSCF_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_footnote_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_5_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.hasLogit_iff_isLuceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_luce_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_logit_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.tendsto_softmax_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_noise_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_noise_infinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_noise_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_log_mul_exp_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_gumbel_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integrable_gumbel_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.expectation_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_menuMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsIIDGumbel.real_max_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_6_centred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_welfare_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_welfare_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_1_welfare_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.GNPIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.chosenFrom_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_add_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsLuceRep.share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_8_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.WeakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.Weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.GNPIIA.weakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.GNPIIA.weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.WeakerEq.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.weakerEq_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.Weaker.weakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsRich.exists_fresh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.WeakerEq.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.weaker_or_weakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.not_weaker_of_weakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.SameStrength": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.SameStrength.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.SameStrength.weakerEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.GNPIIA.sameStrength": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.SameStrength.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_copy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.weaker_union_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.not_weaker_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.SameStrength.union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.Weaker.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.weaker_union_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.WeakerEq.union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.WeakerEq.union_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_copies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.copyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.disjoint_copyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.chosenFrom_copyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.share_copyUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.ratio_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_8_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.theorem_3_8_richness_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDShocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDShocks.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDShocks.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDShocks.indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDShocks.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDARURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDARURep.aru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDARURep.iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.HasIIDARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.HasIIDARU.hasARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_iidARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_probit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.differenceCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurableSet_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.differenceCDF_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measure_difference_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.differenceCDF_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.difference_small_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.differenceCDF_eq_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDARURep.law_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.equation_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.Interchangeability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_interchangeability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IIDARURep.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_equal_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.example_3_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_many_buses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_buses_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.busOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.busLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.busOrder_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.BusShares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.example_3_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_paradox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.splitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbabilityMeasure_splitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.ae_splitLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.splitLaw_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_2_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.example_3_13_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.bandLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbabilityMeasure_bandLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.example_3_13_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedLogitRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedLogitRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedLogitRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedLogitRep.eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.HasMixedLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shockProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedShockRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedShockRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedShockRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedShockRep.eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shockProb_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mixedLogitRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_mixedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.real_mixed_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mixed_isSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.MixedShockRep.aruRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_ru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_mixedShockRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_15_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_mixed_probit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_5_ru_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_5_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mixSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isMixture_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbabilityMeasure_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_ru_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_logit_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsDeterministicSen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsDeterministicSen.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_sen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_not_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_not_ru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_not_ru_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_strictly_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_buses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_3_buses_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_stableIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableIntegrand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integrableOn_stableIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableConst_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_stableIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableScale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_stableIntegrand_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.longUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbabilityMeasure_longUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_stableFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableFactor_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_stableProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.stableApprox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_stableApprox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.tendsto_stableApprox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_stable_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exists_stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shiftAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shiftAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shiftAt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shiftAt_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.shiftAt_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.max_shiftAt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.surplus_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.choice_eq_deriv_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsGEV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsHomogeneousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsGEV.real_max_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsGEV.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_printed_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.inclusiveValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mem_nest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nest_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.exp_inclusiveValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.sum_nestedProb_nest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_two_stages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_equal_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_one_nest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsNestedShock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedSum_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsNestedShock.real_max_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedSum_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsNestedShock.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.integral_infinitePi_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedShock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.measurable_nestedShock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedShock_isNestedShock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedShock_isSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_5_nested_shocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_nested_hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestSum_two_of_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit_three_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedLogit_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.footnote_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestCount": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.footnote_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_independent_across": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.add_rpow_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_correlated_within": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_buses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_buses_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_4_not_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.powerSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestedH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.powerSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_coercive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mixedPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.fallingProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.nestFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.powerSum_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.mixedPartial_nestedH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.fallingProd_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_cross_nests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_logit_partials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_signs_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsNestedShock.isGEV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_A_3_1_surplus_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn.eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.isProbOn_scf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.PURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.PURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.PURep.cost_ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.PURep.isMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.entropy_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.IsProbOn.entropy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.gibbs_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.entropy_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_36_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.proposition_3_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_8_entropy_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.LogitMixtures.claim_3_8_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiLogitMixtures/LuceLogit.lean": "e4f53d9ec88a3de23f14bb25891d93e79cbf582492899c4fb8fc277b645e3492",
+    "StrzaleckiLogitMixtures/GumbelSurplus.lean": "ace1a989b25edbaeea9122ab82d3a6b6e86c9705233a9b60c8ace182a63bdb43",
+    "StrzaleckiLogitMixtures/OrdinalIIA.lean": "e145fadeebf1ed5b35095789eb6c438a55fca395a34233b95876739d6cceddbc",
+    "StrzaleckiLogitMixtures/IndependentARU.lean": "d36f3eaedaa22d3cddee256ab18a17013f56e20b475df08a2230c32d03e5e810",
+    "StrzaleckiLogitMixtures/MixedLogit.lean": "47ad01f5e54f0170f0301f3130ac857fc980f6511e76d28b128bc23f43ede0f5",
+    "StrzaleckiLogitMixtures/StableLaw.lean": "51079c4923bd633ce5895788716c8c81b259678865b2b9c091f2dfa140255245",
+    "StrzaleckiLogitMixtures/ExtremeValue.lean": "a95c22984b517486aa28d2d8475307a7a744e09d8cee0d629f3bbe0c576b8181",
+    "StrzaleckiLogitMixtures/NestedLogit.lean": "e15724b210f103227cae7126d6a3f05b8bb7477486f49ce254d487070e570137",
+    "StrzaleckiLogitMixtures/NestedConsistency.lean": "340705ea32fe01d4b2e3e2a3c3b6ccd183bcf988014fa75ae371998d07526de5",
+    "StrzaleckiLogitMixtures/NestedGEV.lean": "1d0a4ea1452bceea91bcead98349782d4dbe6307ec2fb058e968b05c7ee6f67f",
+    "StrzaleckiLogitMixtures/EntropyCost.lean": "e41d324625188d28604ff7957d5e166096ada615d9d40c884fb2d09ef571cea1",
+    "StrzaleckiLogitMixtures.lean": "2edce1bcf608d740d72399fcd78c8a1478f25192432958ec414230f454ab3fc3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "035a66d41e86d7fb1b40e6637b2a5083be0f3f873f4f52eb3a8ffdf6c50b2ec9",
+    "lake-manifest.json": "9d383be0c4449aa24558efa8b3eae83cc6e3175a2ad0fb508c0dee5e93cfeafe",
+    "proof-manifest.json": "0811771816f7c0355b8277646c8538305302830b874dc88772b9ad9af40273f7",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "f0dcb8ebe8d0e425948c293d6c9602349c964328cc9db9c6cae4da9bea3f6d43",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Sections 3.1-3.5 (except 3.2.2), Proposition 3.36 and Appendix A.3.1: logit, independent shocks, mixed logit, nested logit and the entropy form of logit.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 3, Sections 3.1-3.5, Proposition 3.36, Appendix A.3.1 (pp. 29-43, 167-168). Exact scope: docs/source-map.md."
+}
