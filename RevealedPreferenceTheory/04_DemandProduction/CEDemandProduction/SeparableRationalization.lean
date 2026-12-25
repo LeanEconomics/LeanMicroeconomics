@@ -26,7 +26,8 @@ weights would give an affordable better bundle.
 Corrections and departures. The inequalities (4.2) concern the goods of the second group, so (III)
 has to say "separable in `X₂`". A concave separable rationalization is read as one whose
 aggregator `g` and subutility `f` are concave; then `u` is concave
-(`SeparableRationalizes.concave`). Whether concavity of `u` alone suffices is not settled here.
+(`SeparableRationalizes.concave`). Concavity of `u` alone also
+suffices: `CE.CitedResults.theorem_4_4_concave_utility` in `../11_CitedResults`.
 -/
 
 namespace CE.DemandProduction

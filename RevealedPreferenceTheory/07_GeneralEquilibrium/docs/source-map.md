@@ -39,7 +39,7 @@ unless qualified. Departures from the book are in [corrections](corrections.md).
 | p. 132 | Corollary 9.3, as printed | False for `n = 1`, `K = ∅`: `corollary_9_3_printed_false` |
 | p. 132 | Corollary 9.3, for `n ≠ 1` or `K ≠ ∅` | `corollary_9_3` |
 | p. 132 | Proof of Corollary 9.3: `f`, `g`, zeros of `f(p) g(p)` | `claim_9_3_zero_iff`, `claim_9_3_proof` |
-| p. 132 | Mas-Colell: any compact subset of `int S` is the equilibrium price set of a well-behaved economy, boundary included | Not formalised: cited result, no proof in the book |
+| p. 132 | Mas-Colell: any compact subset of `int S` is the equilibrium price set of a well-behaved economy, boundary included | Proved, for nonempty compact sets, in `../11_CitedResults`: `CE.CitedResults.mas_colell_equilibrium_set`, `CE.CitedResults.mas_colell_iff` |
 | p. 132 | Mas-Colell: index theorem for finite sets of odd cardinality, at least three goods | Not formalised: cited result, no proof in the book |
 
 ## Section 9.1.1: Sketch of the proof of the SMD Theorem (pp. 132-134)
@@ -79,12 +79,12 @@ unless qualified. Departures from the book are in [corrections](corrections.md).
 | Source | Claim | Lean |
 | --- | --- | --- |
 | p. 141 | Sonnenschein (1972): the theorem for polynomial `Z`; Mantel (1974): `2n` consumers; Debreu (1974): `n` consumers | History. The final statement is `sonnenschein_mantel_debreu` |
-| p. 141 | Mas-Colell (1977): any compact subset of `int S` is an equilibrium price set; the index result | Not formalised: cited result, no proof in the book |
+| p. 141 | Mas-Colell (1977): any compact subset of `int S` is an equilibrium price set; the index result | First part, for nonempty compact sets: `CE.CitedResults.mas_colell_iff` in `../11_CitedResults`. The index result is not formalised: cited result, no proof in the book |
 | p. 141 | Geanakoplos (1984): explicit utility functions for the functions in Debreu's proof | Not formalised: cited construction. Our own utility is `smd_utility` |
 | p. 141 | Mantel (1976): endowments in Theorem 9.4 can be any linearly independent vectors | `mantel_homothetic` (up to a common scale factor `m`) |
 | p. 141 | Exactly proportional endowments and homothetic preferences give a representative consumer | `repUtility`, `claim_9_2_representative`, `claim_9_2_representative_dual`, `claim_9_2_representative_instance` |
 | p. 141 | Shafer and Sonnenschein (1982): graphical illustration | Not formalised: a pointer to the literature |
-| pp. 141-142 | Uzawa (1960): Brouwer's theorem is equivalent to the existence of zeros of continuous functions with the properties of excess demand; with SMD, to equilibrium existence | Not formalised: cited result, no proof in the book |
+| pp. 141-142 | Uzawa (1960): Brouwer's theorem is equivalent to the existence of zeros of continuous functions with the properties of excess demand; with SMD, to equilibrium existence | Proved in `../11_CitedResults`: `CE.CitedResults.uzawa_equivalence`, `CE.CitedResults.uzawa_smd_equivalence` |
 | p. 142 | Computational complexity of finding competitive equilibria (Papadimitriou and Yannakakis, 2010; anticipated by Mantel, 1977): no precise claim is stated | Not formalised: a pointer to the literature on computational complexity |
 
 ## Related result in another book

@@ -10,8 +10,9 @@ University Press, 2016).
    with proof (the book gives none): `theorem_4_4`.
 2. **Theorem 4.4 (III), meaning of concave.** `theorem_4_4` takes `u (x₁, x₂) = g x₁ (f x₂)` with
    both `f` and `g` concave; then `u` is concave (`SeparableRationalizes.concave`). The book only
-   says that `u` is concave. Whether that suffices for (I) is open here; the subutility can then
-   still be taken concave (`separableSecond_subutility`). The theorem is stated for the product of
+   says that `u` is concave. That also suffices for (I): `CE.CitedResults.theorem_4_4_concave_utility`
+   in `../11_CitedResults`. Here only the subutility is shown to be concave
+   (`separableSecond_subutility`). The theorem is stated for the product of
    two convex consumption spaces with at least one good; the bundles may lie on the boundary.
 3. **Remark 4.3, p. 63, condition (III).** Strictly positive `U k` are impossible when one observed
    bundle is zero and another is not, although the data may have a homothetic rationalization:

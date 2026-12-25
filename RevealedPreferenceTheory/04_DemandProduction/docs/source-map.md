@@ -49,7 +49,7 @@ unless qualified. Departures from the book are in [corrections](corrections.md).
 | Theorem 4.4, p. 64 | equivalence of (I)-(III) (Varian), corrected | `theorem_4_4`, `SeparableRationalizes`, `secondData`, `macroData`, `theorem_4_4_instance` |
 | Theorem 4.4, p. 64 | false as printed | `theorem_4_4_printed_false` |
 | Theorem 4.4 (III), p. 64 | a utility as in (III) is concave | `SeparableRationalizes.concave` |
-| Theorem 4.4 (III), p. 64 | OPEN: whether (III) with only `u` concave, and no concavity of the aggregator, implies (I); the subutility can always be taken concave | `separableSecond_subutility` (partial) |
+| Theorem 4.4 (III), p. 64 | (III) with only `u` concave, and no concavity of the aggregator, implies (I) | `CE.CitedResults.theorem_4_4_concave_utility` in `../11_CitedResults`; `separableSecond_subutility` (the subutility can be taken concave) |
 | p. 64 | concavity does not come for free, in contrast with Afriat's theorem | `claim_4_3_quah` |
 | p. 64 | additively separable preference and rationalization | `additiveUtility`, `AdditivelySeparable`, `AdditivelyRationalizes`, `claim_4_2_additive_preference` |
 | Proposition 4.5, p. 65 | one observation: additive separability iff cyclic monotonicity | `proposition_4_5`, `cyclicallyMonotone_of_additive` |

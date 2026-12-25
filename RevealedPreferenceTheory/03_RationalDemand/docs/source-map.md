@@ -162,9 +162,9 @@ unless qualified. Departures from the book are in [corrections](corrections.md).
 | Source | Claim | Lean |
 | --- | --- | --- |
 | p. 55 | Samuelson's axiom, that the strong pair is quasi-acyclic; it is equivalent to SARP | `claim_3_4_samuelson` |
-| p. 55 | Gale: a continuous, almost everywhere differentiable demand function with WARP and without GARP | not formalised (OPEN): the function is not given |
+| p. 55 | Gale: a continuous, almost everywhere differentiable demand function with WARP and without GARP | the function is not given; an example of our own is `CE.CitedResults.claim_3_4_gale` in `../11_CitedResults` |
 | p. 55 | Kamiya: three goods, no cycles of length two or three, not rationalizable | `claim_3_4_kamiya` (other data than Kamiya's, which are not given) |
-| p. 55 | Shafer: for three goods cycles of all lengths must be excluded | `claim_3_4_all_lengths` for finite data; for demand functions not formalised (OPEN) |
+| p. 55 | Shafer: for three goods cycles of all lengths must be excluded | `claim_3_4_all_lengths` for finite data; for demand functions `CE.CitedResults.claim_3_4_shafer` in `../11_CitedResults` |
 | p. 56 | Reny: for infinite data GARP iff a quasiconcave rationalization | `claim_3_4_reny`, `strong_reny_sufficiency` |
 | p. 56 | the version of Afriat's Theorem for finite data that follows | `claim_3_4_reny` |
 | p. 56 | an infinite dataset with GARP and without a concave rationalization | `claim_3_4_infinite_not_concave` |
