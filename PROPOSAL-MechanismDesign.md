@@ -13,8 +13,10 @@ definitions, 6 assumptions, 6 examples and 39 end-of-chapter problems.
 
 **Target.** This repository, in a new top-level folder `MechanismDesign/`.
 
-**Status.** All ten decisions in section 6 approved 25 December 2026. Work
-started after Topkis and Chambers-Echenique.
+**Status.** All ten decisions in section 6 approved 25 December 2026. All
+ten projects are implemented (26 December 2026): 3,079 theorems. Corrections to the book are in the
+`docs/corrections.md` of each project. Open: the genericity theorem of Jehiel et al. (p. 162),
+which the book states only verbally; the universal type space (Definition 10.5) is not constructed.
 
 ---
 
