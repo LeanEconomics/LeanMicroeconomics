@@ -1,0 +1,35 @@
+name = "CECitedResults"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["CECitedResults"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "CEFoundations"
+path = "../01_Foundations"
+
+[[require]]
+name = "CERationalDemand"
+path = "../03_RationalDemand"
+
+[[require]]
+name = "CEDemandProduction"
+path = "../04_DemandProduction"
+
+[[require]]
+name = "CEGeneralEquilibrium"
+path = "../07_GeneralEquilibrium"
+
+[[lean_lib]]
+name = "CECitedResults"
