@@ -313,6 +313,7 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | [StochasticChoiceTheory/04_PerturbedUtility](StochasticChoiceTheory/04_PerturbedUtility/README.md) | Sections 3.8-3.9: perturbed utility | 141 theorems / 194 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/04_PerturbedUtility/README.md) |
 | [StochasticChoiceTheory/05_StochasticRisk](StochasticChoiceTheory/05_StochasticRisk/README.md) | Chapter 4: risk | 388 theorems / 505 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/05_StochasticRisk/README.md) |
 | [StochasticChoiceTheory/06_BayesianChoice](StochasticChoiceTheory/06_BayesianChoice/README.md) | Chapter 5: Bayesian choice | 220 theorems / 331 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/06_BayesianChoice/README.md) |
+| [StochasticChoiceTheory/07_RationalInattention](StochasticChoiceTheory/07_RationalInattention/README.md) | Chapter 6: rational inattention | 325 theorems / 426 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/07_RationalInattention/README.md) |
 | [StochasticChoiceTheory/08_DynamicChoice](StochasticChoiceTheory/08_DynamicChoice/README.md) | Chapter 7: dynamic choice | 159 theorems / 240 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/08_DynamicChoice/README.md) |
 | [StochasticChoiceTheory/09_MenusExpectations](StochasticChoiceTheory/09_MenusExpectations/README.md) | Chapter 8: menus and rational expectations | 205 theorems / 301 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/09_MenusExpectations/README.md) |
 | [StochasticChoiceTheory/10_ResponseTimes](StochasticChoiceTheory/10_ResponseTimes/README.md) | Chapter 9: response times | 595 theorems / 765 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/10_ResponseTimes/README.md) |
@@ -320,7 +321,7 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | [StochasticChoiceTheory/12_ConsiderationDynamic](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) | Chapters 11-12: consideration sets and dynamic discrete choice | 255 theorems / 369 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) |
 | [StochasticChoiceTheory/13_CitedResults](StochasticChoiceTheory/13_CitedResults/README.md) | Section 5.3: random beliefs; open cited results | 232 theorems / 348 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/13_CitedResults/README.md) |
 
-Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 09, 10, 11, 12, 13.
+Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13.
 
 ## Build and verify
 

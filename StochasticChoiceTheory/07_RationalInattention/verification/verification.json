@@ -1,0 +1,4319 @@
+{
+  "checked_at_utc": "2026-12-25T23:20:24.647599+00:00",
+  "theorems": 325,
+  "module_theorems": {
+    "StrzaleckiRationalInattention/Laws.lean": 50,
+    "StrzaleckiRationalInattention/Costs.lean": 30,
+    "StrzaleckiRationalInattention/Separable.lean": 18,
+    "StrzaleckiRationalInattention/SeparableTheorems.lean": 26,
+    "StrzaleckiRationalInattention/PriorDependence.lean": 26,
+    "StrzaleckiRationalInattention/RelativeEntropy.lean": 5,
+    "StrzaleckiRationalInattention/MutualInformation.lean": 15,
+    "StrzaleckiRationalInattention/LogitRule.lean": 20,
+    "StrzaleckiRationalInattention/MessageLaws.lean": 16,
+    "StrzaleckiRationalInattention/MutualInformationChoice.lean": 21,
+    "StrzaleckiRationalInattention/Examples.lean": 26,
+    "StrzaleckiRationalInattention/WeightPerception.lean": 4,
+    "StrzaleckiRationalInattention/PriorIndependentCosts.lean": 23,
+    "StrzaleckiRationalInattention/RelativeEntropyCosts.lean": 24,
+    "StrzaleckiRationalInattention/ActiveLearning.lean": 21
+  },
+  "audited_declarations": 426,
+  "declarations": [
+    {
+      "name": "Strzalecki.RationalInattention.isCompact_beliefSet",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.compactSpace_beliefSet",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.Law",
+      "kind": "abbrev",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.compactSpace_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_restrict",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.integrable_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuousOn_coord",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_congr",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_const",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_add",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_sub",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_const_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.map_barycenter_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_extension",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.law_ext",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.tendsto_law_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_expect",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_barycenter",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.pointLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.finMix",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_finMix",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_finMix",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.finiteBeliefLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_finiteBeliefLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageProb_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.posterior_eq_div",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageProb_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.posteriorPoint",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.experimentLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_experimentLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_experimentLaw_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_experimentLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.tendsto_finiteBeliefLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.binaryBelief",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.MoreInformative",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.MoreInformative.refl",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.MoreInformative.trans",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_coord",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_neg_coord",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.MoreInformative.barycenter_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.moreInformative_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.moreInformative_iff_isDilation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.moreInformative_of_isGarbling",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_fullLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.sum_smul_certainty",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_fullLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_le_vertices",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.moreInformative_fullLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_fullLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_discretization",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_finite_approximation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Laws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_of_ne_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_eq_bot_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_le_coe_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_anti",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netValue_le_netValue_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.constraintCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_1_constraint_form",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_1_cost_as_constraint",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_1_scale_invariance",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_1_payoff_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_1_scale_matters",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_value_forms",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.equation_6_1",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_interim_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_benefit_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.MoreInformative.informedValue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_informedValue",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.CostFunction",
+      "kind": "abbrev",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.BlackwellMonotone",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.Normalized",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.FullSupport",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.PriorIndependent",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalLaw.cost_ne_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_maximum_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.monotoneHull",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.blackwellMonotone_monotoneHull",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.monotoneHull_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_monotone_wlog",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isClosed_moreInformative",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_monotone_wlog_converse",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.meanBelief",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.meanBelief_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_normalized_wlog",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.passiveCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_passive",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Costs.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsUPS",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsPS",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_sub_const",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsUPS.isPS",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.definition_6_8_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.definition_6_9_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.upsCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isUPS_upsCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.FiniteCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.LscOnPriors",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lscOnPriors_of_lsc",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsPS.properties",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.coinWeight",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.coinWeight_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.mixLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_mixLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_mixLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToRandomization",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToSequentialLearning",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.randomizedExperiment",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_randomized",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageProb_smul_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_randomized_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.sequentialExperiment",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_sequential",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_sequential_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsPS.indifferentToRandomization",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.toReal_sum_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsUPS.indifferentToSequentialLearning",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Separable.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuousOn_of_convexOn_lsc",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.cost_eq_of_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.faceProj",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.faceProj_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.faceProj_eq_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.faceProj_eq_self",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.faceProj_combination",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_faceProj",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_probe_size",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.probeWeight",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.probeWeight_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.probeLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_probeLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_probeLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_probeLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lsc_of_probe",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_fin_index",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.finMix_fullLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToSequentialLearning.normalized",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullCostPotential",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullCostPotential_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToSequentialLearning.toReal_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isUPS_of_indifferentToSequentialLearning",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_10",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_10_characterization",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToRandomization.toReal_mixLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IndifferentToRandomization.toReal_finMix",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_potential_of_randomization",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_12",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_12_characterization",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/SeparableTheorems.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullExperiment",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_full",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.experimentLaw_full",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.towardsUniform",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.towardsUniform_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.towardsUniform_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_of_fullSupport",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsUPS.bounded",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_A_6_cost_vanishes",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsUPS.eq_zero_of_priorIndependent",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_11",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.squareSum",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_squareSum",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_squareSum",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_sq_dist",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_pointLaw_of_upsCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.forbiddenCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.forbiddenCost_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_upsCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_pointLaw_of_certainty",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_A_6_laws_converge",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.halfBelief",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_12_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.gapPower",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_gapPower",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_gapPower",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.vertexIndicator",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.gap_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.tendsto_gapPower",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.certaintyCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.tendsto_certaintyCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.symmetricLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_symmetricLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.certaintyCost_symmetricLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_12_lsc_needed",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorDependence.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relEntropy",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.sub_le_mul_log_div",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_of_mul_log_div",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relEntropy_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_of_relEntropy_eq_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relEntropy_self",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropy.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.entropy",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.entropyTwo",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.entropyTwo_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_entropy",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_neg_entropy",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.entropy_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.entropy_certainty",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.miCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuousOn_mi",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isUPS_miCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.toReal_miCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.definition_6_5",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.definition_6_5_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.mutualInformation",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.mutualInformation_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageProb_mul_entropy",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.equation_6_4",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.toReal_miCost_experimentLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.miCost_ne_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.proposition_6_11_mutual_information",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformation.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.partition",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.logObjective",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsSolution",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.logitRule",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.partition_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.logitRule_eq_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendedValue",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalRule",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_eq_average",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relEntropy_logitRule_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relEntropy_average_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.le_netPayoff_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalRule.average_isSolution",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalRule.eq_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isOptimalRule_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.average_logitRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_3_blahut_arimoto_step",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_isSolution",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.partition_combination",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.concaveOn_logObjective",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.partition_eq_of_isSolution",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_of_isSolution",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/LogitRule.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.kernelBelief",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.measurable_kernelBelief",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expectedUtility_kernelBelief",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isProbabilityMeasure_prior",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_messageLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_messageLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue_messageLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.messageLaw_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_every_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.equation_6_3",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.glue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendation",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_of_bayesMenuRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_glued_less_informative",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_glued_value",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_recommendations",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.ActiveMenuRep",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_optimal_experiment_is_choice",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.activeMenuRep_of_recommendation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MessageLaws.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendedValue_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendedValue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendedValue_eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.miCost_ne_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.blackwellMonotone_miCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_le_netValue",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.netPayoff_eq_netValue",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.extendRule",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.recommendation_extendRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.ActiveMenuRep.isOptimalRule",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsOptimalRule.activeMenuRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_recipe",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_3_payoff_irrelevant",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_unique_denominator",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_base_two",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isSolution_move",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.match2",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.match3",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullSupport_halfBelief",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lemma_6_6_log_base_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/MutualInformationChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.eq_messageProb_of_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.expect_le_of_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.table61",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fixedCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isUPS_squareSum",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fixedCost_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fixedCost_pointLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fixedCost_ne_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.toReal_fixedCost",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.toReal_fixedCost_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.menuXY",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.menuXY_nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.sum_menuXY",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.sum_menuXYZ",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.belief_two",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue_xy_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue_xyz_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.menuValue_xy",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.menuValue_xyz",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.alwaysX",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.learnState",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_alwaysX",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_learnState",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_1",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.lateKink",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_lateKink",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isUPS_lateKink",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_1_partial_learning",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_2_interim_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.binaryExperiment",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_binary",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_2",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_no_benefit",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/Examples.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.weightPayoff",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.stepFunction",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.log_add_log_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_7_symmetric",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_7",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.example_6_7_equal_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/WeightPerception.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.moreInformative_iff_isGarbling",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.experimentLaw_eq_of_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.ExperimentCost",
+      "kind": "abbrev",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.GarblingMonotone",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.costOfExperiments",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_choice_of_experiment",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.costOfExperiments_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.experimentLaw_relabel",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_relabel",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.priorIndependent_of_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_cost_of_experiments",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_2_not_from_experiments",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.mutualInformation_eq_entropy",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.channelCapacity",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.continuous_mutualInformation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.bddAbove_mutualInformation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.mutualInformation_le_of_isGarbling",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.garblingMonotone_channelCapacity",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_channel_capacity",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsSublinear",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsLikelihoodSeparable",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsSublinear.convexOn_likelihood",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsSublinear.expect_experimentLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsLikelihoodSeparable.priorIndependent",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_experimentLaw_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.homogeneousExtension",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.normalize_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isSublinear_homogeneousExtension",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_likelihood_separable",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_likelihood_separable_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/PriorIndependentCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.printedDivergence",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.relativeEntropy_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence_of_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence_garble_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.weightedRelativeEntropy",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence_isGarbling_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.garblingMonotone_wre",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_wre",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.twice",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_twice",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence_twice",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_wre_twice",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.nullExperiment",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_null",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.experimentLaw_null",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_wre_half",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_half",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_twice",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_cmc_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.logRatioSum",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.convexOn_logRatioSum",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.logRatioSum_experiment",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_wre_ps_form",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.klDivergence_full",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_wre_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.totalInformation",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.garblingMonotone_totalInformation",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_total_information",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_total_information_ups_form",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_4_total_information_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/RelativeEntropyCosts.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_potential",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.cyclic_of_potential",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.Menu",
+      "kind": "abbrev",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.isExperiment_scf",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.revealedLaw",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.barycenter_revealedLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_5_revealed_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.NIAC",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_5_two_menus",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.scaledPayoff",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.informedValue_scaledPayoff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.scaledPayoff_self",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.menuValue_scaledPayoff",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.Problem",
+      "kind": "abbrev",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.potentialCost",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.ConvexOnPriors",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.potentialCost_properties",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.NIACAcross",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.exists_cost_of_niacAcross",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.IsActiveRep",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14_necessity",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.equation_6_7",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14_convex",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.claim_6_5_prior_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.scfOfFull",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.scfOfFull_univ",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.fullMenu",
+      "kind": "def",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.niac_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14_printed_false_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14_printed_false_support",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    },
+    {
+      "name": "Strzalecki.RationalInattention.theorem_6_14_convex_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRationalInattention/ActiveLearning.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.RationalInattention.isCompact_beliefSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.compactSpace_beliefSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.Law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.compactSpace_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.integrable_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuousOn_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.map_barycenter_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.law_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.tendsto_law_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_barycenter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.finMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_finMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_finMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.finiteBeliefLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_finiteBeliefLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.posterior_eq_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageProb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.posteriorPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.experimentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_experimentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_experimentLaw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_experimentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.tendsto_finiteBeliefLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.binaryBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.MoreInformative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.MoreInformative.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.MoreInformative.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_neg_coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.MoreInformative.barycenter_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.moreInformative_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.moreInformative_iff_isDilation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.moreInformative_of_isGarbling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.sum_smul_certainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_le_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.moreInformative_fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_discretization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_finite_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_of_ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_eq_bot_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_le_coe_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netValue_le_netValue_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.constraintCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_1_constraint_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_1_cost_as_constraint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_1_scale_invariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_1_payoff_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_1_scale_matters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_value_forms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.equation_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_interim_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_benefit_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.MoreInformative.informedValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_informedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.CostFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.BlackwellMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.Normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.FullSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.PriorIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalLaw.cost_ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_maximum_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.monotoneHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.blackwellMonotone_monotoneHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.monotoneHull_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_monotone_wlog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isClosed_moreInformative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_monotone_wlog_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.meanBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.meanBelief_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_normalized_wlog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.passiveCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_passive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsUPS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsPS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_sub_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsUPS.isPS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.definition_6_8_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.definition_6_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.upsCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isUPS_upsCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.FiniteCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.LscOnPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lscOnPriors_of_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsPS.properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.coinWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.coinWeight_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.mixLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_mixLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_mixLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToRandomization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToSequentialLearning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.randomizedExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_randomized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageProb_smul_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_randomized_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.sequentialExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_sequential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_sequential_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsPS.indifferentToRandomization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.toReal_sum_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsUPS.indifferentToSequentialLearning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuousOn_of_convexOn_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.cost_eq_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.faceProj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.faceProj_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.faceProj_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.faceProj_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.faceProj_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_faceProj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_probe_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.probeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.probeWeight_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.probeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_probeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_probeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_probeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lsc_of_probe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_fin_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.finMix_fullLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToSequentialLearning.normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullCostPotential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullCostPotential_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToSequentialLearning.toReal_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isUPS_of_indifferentToSequentialLearning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_10_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToRandomization.toReal_mixLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IndifferentToRandomization.toReal_finMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_potential_of_randomization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_12_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.experimentLaw_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.towardsUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.towardsUniform_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.towardsUniform_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_of_fullSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsUPS.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_A_6_cost_vanishes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsUPS.eq_zero_of_priorIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.squareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_squareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_squareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_sq_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_pointLaw_of_upsCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.forbiddenCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.forbiddenCost_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_upsCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_pointLaw_of_certainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_A_6_laws_converge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.halfBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_12_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.gapPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_gapPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_gapPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.vertexIndicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.gap_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.tendsto_gapPower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.certaintyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.tendsto_certaintyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.symmetricLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_symmetricLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.certaintyCost_symmetricLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_12_lsc_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relEntropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.sub_le_mul_log_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_of_mul_log_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relEntropy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_of_relEntropy_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relEntropy_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.entropyTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.entropyTwo_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_neg_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.entropy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.entropy_certainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.miCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuousOn_mi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isUPS_miCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.toReal_miCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.definition_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.definition_6_5_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.mutualInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.mutualInformation_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageProb_mul_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.equation_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.toReal_miCost_experimentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.miCost_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.proposition_6_11_mutual_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.logObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.partition_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.logitRule_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_eq_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relEntropy_logitRule_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relEntropy_average_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.le_netPayoff_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalRule.average_isSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalRule.eq_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isOptimalRule_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.average_logitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_3_blahut_arimoto_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_isSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.partition_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.concaveOn_logObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.partition_eq_of_isSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_of_isSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.kernelBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.measurable_kernelBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expectedUtility_kernelBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isProbabilityMeasure_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_messageLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_messageLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue_messageLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.messageLaw_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_every_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.equation_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.glue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_of_bayesMenuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_glued_less_informative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_glued_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_recommendations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.ActiveMenuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_optimal_experiment_is_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.activeMenuRep_of_recommendation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendedValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendedValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendedValue_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.miCost_ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.blackwellMonotone_miCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_le_netValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.netPayoff_eq_netValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.extendRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.recommendation_extendRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.ActiveMenuRep.isOptimalRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsOptimalRule.activeMenuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_recipe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_3_payoff_irrelevant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_unique_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_base_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isSolution_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.match2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.match3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullSupport_halfBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lemma_6_6_log_base_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.eq_messageProb_of_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.expect_le_of_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.table61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fixedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isUPS_squareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fixedCost_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fixedCost_pointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fixedCost_ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.toReal_fixedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.toReal_fixedCost_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.menuXY": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.menuXY_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.sum_menuXY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.sum_menuXYZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.belief_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue_xy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue_xyz_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.menuValue_xy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.menuValue_xyz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.alwaysX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.learnState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_alwaysX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_learnState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.lateKink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_lateKink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isUPS_lateKink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_1_partial_learning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_2_interim_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.binaryExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_no_benefit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.weightPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.stepFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.log_add_log_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_7_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.example_6_7_equal_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.moreInformative_iff_isGarbling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.experimentLaw_eq_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.ExperimentCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.GarblingMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.costOfExperiments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_choice_of_experiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.costOfExperiments_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.experimentLaw_relabel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_relabel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.priorIndependent_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_cost_of_experiments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_2_not_from_experiments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.mutualInformation_eq_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.channelCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.continuous_mutualInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.bddAbove_mutualInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.mutualInformation_le_of_isGarbling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.garblingMonotone_channelCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_channel_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsSublinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsLikelihoodSeparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsSublinear.convexOn_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsSublinear.expect_experimentLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsLikelihoodSeparable.priorIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_experimentLaw_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.homogeneousExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.normalize_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isSublinear_homogeneousExtension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_likelihood_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_likelihood_separable_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.printedDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.relativeEntropy_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence_garble_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.weightedRelativeEntropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence_isGarbling_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.garblingMonotone_wre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_wre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_wre_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.nullExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.experimentLaw_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_wre_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_cmc_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.logRatioSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.convexOn_logRatioSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.logRatioSum_experiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_wre_ps_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.klDivergence_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_wre_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.totalInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.garblingMonotone_totalInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_total_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_total_information_ups_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_4_total_information_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_potential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.cyclic_of_potential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.Menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.isExperiment_scf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.revealedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.barycenter_revealedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_5_revealed_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.NIAC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_5_two_menus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.scaledPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.informedValue_scaledPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.scaledPayoff_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.menuValue_scaledPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.Problem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.potentialCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.ConvexOnPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.potentialCost_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.NIACAcross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.exists_cost_of_niacAcross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.IsActiveRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.equation_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.claim_6_5_prior_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.scfOfFull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.scfOfFull_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.fullMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.niac_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14_printed_false_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14_printed_false_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RationalInattention.theorem_6_14_convex_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiRationalInattention/Laws.lean": "f0e22f38406f0ecfb1ffba76c8e536778ad6464211ef596e6aed8643c6114276",
+    "StrzaleckiRationalInattention/Costs.lean": "056be15f31f3fd65c494bacfd6809f2214d2b6146b0cdb6915233ed7b1ebc72d",
+    "StrzaleckiRationalInattention/Separable.lean": "84201f44603682370fbbae913b8203f089bbd5dc80bf7a57fa0fa15fff732c1a",
+    "StrzaleckiRationalInattention/SeparableTheorems.lean": "a5514e8cc6578557e557b4cc019c37b799d5339af16bdede257dd4d5ea818b6b",
+    "StrzaleckiRationalInattention/PriorDependence.lean": "4d3a5729a362bac09634e915b449b37e2134476a298ae5e3b858402bb4c948d6",
+    "StrzaleckiRationalInattention/RelativeEntropy.lean": "313b3d50472dffdbbc1740063212983cd5ed481f69d28bbfc497588738b6a5f7",
+    "StrzaleckiRationalInattention/MutualInformation.lean": "6f08580387d2e0a08590056e99f97fc5e593c125456decca86e673c34428bcc0",
+    "StrzaleckiRationalInattention/LogitRule.lean": "3f9cb0467fe065f49e4f7a52b9dad9a7d44d9d73d15c0e408280d7eec593a593",
+    "StrzaleckiRationalInattention/MessageLaws.lean": "9e58541710cbc3c219ae486245cc633563ff6dca20c74c2dc38376724cf96719",
+    "StrzaleckiRationalInattention/MutualInformationChoice.lean": "fbb3ecbcdbfd1cb7d468bb28d0ff1692f0e6fe3eb2f0e2e431eb611e71808822",
+    "StrzaleckiRationalInattention/Examples.lean": "59eaa4a7cae5ce2f461e6def1f7f26852eadf5afe0d572167aec53a3665c086f",
+    "StrzaleckiRationalInattention/WeightPerception.lean": "b745e858eb10a900a5db80f4b00c39c46d2bba0912708c5ed5729cc701ed1833",
+    "StrzaleckiRationalInattention/PriorIndependentCosts.lean": "cbe1db669e6fb96ff2956d8d19a1cb1a2881f48014e97d0297a68c06c9ce3263",
+    "StrzaleckiRationalInattention/RelativeEntropyCosts.lean": "137672e581c88cabb5e6aa268ffc30f9e36d8f1489cbe5d9cfca51fffb147be1",
+    "StrzaleckiRationalInattention/ActiveLearning.lean": "b8a9226e89c8aecb5fb9014cc129f86b1590e8a4d8523c7fbca27097a306b288",
+    "StrzaleckiRationalInattention.lean": "f6c74c66cf713b90bc8532eae552fc4b676ad2974f40277506cf714de4fe63d8",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d7e2f67ee7dcdbe8d595917f67890c05ac6c5a11d39d734916f6cecdaec9c55b",
+    "lake-manifest.json": "b6cc0a45ad61977bf4ac6baf7d86abb42f3d1f1c86ce834f887bf7a2e311bcc9",
+    "proof-manifest.json": "17803f1e5f9dd422ece7fc43dbe04c9dbe306b8b9c9b0e095d2a7b7a8ef3f315",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "50f7e899c1dec6e6d862b1a6994b5ab95ffb215d5d74357cc032eabdee69348f",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapter 6 and Appendix A.6.1: active learning, rational inattention and costs of information.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 6 (pp. 82-95) and Appendix A.6.1. Exact scope: docs/source-map.md."
+}
