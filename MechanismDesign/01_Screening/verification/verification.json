@@ -1,0 +1,4476 @@
+{
+  "checked_at_utc": "2026-12-25T12:08:54.171143+00:00",
+  "theorems": 280,
+  "module_theorems": {
+    "BorgersScreening/SingleAgent.lean": 30,
+    "BorgersScreening/RevelationPrinciple.lean": 12,
+    "BorgersScreening/SellerRevenue.lean": 26,
+    "BorgersScreening/MonotoneCompactness.lean": 9,
+    "BorgersScreening/ExtremePoints.lean": 16,
+    "BorgersScreening/PostedPriceOptimal.lean": 28,
+    "BorgersScreening/RevenueContinuity.lean": 4,
+    "BorgersScreening/ScreeningProblems.lean": 18,
+    "BorgersScreening/NonlinearMechanisms.lean": 15,
+    "BorgersScreening/NonlinearPointwise.lean": 11,
+    "BorgersScreening/NonlinearReduction.lean": 10,
+    "BorgersScreening/NonlinearPricing.lean": 25,
+    "BorgersScreening/NonlinearStochastic.lean": 5,
+    "BorgersScreening/NonlinearExample.lean": 16,
+    "BorgersScreening/NonlinearExponential.lean": 12,
+    "BorgersScreening/BundlingMechanisms.lean": 8,
+    "BorgersScreening/BundlingBound.lean": 18,
+    "BorgersScreening/BundlingPrices.lean": 17
+  },
+  "audited_declarations": 441,
+  "declarations": [
+    {
+      "name": "Borgers.Screening.DirectMechanism",
+      "kind": "structure",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.q",
+      "kind": "projection",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.t",
+      "kind": "projection",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsUnitAlloc",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.payoff",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIR",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.mono",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.payoff_slope_bounds",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_q",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_t",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.isIR_iff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.isIC_iff_linearIC",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.isIC_iff_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.isIC_iff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.payoff_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.t_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.convexOn_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.extendIcc",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.extendIcc_of_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.monotone_extendIcc",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.extendIcc_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.payoff_eq_extend",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.hasDerivAt_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsIC.exists_extension",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_1",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_2",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_2_lowest",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_2_highest",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.freeExceptZero",
+      "kind": "def",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_2_printed_false",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_3",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_4",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_2",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_3",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_unique_payments",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_same_payoffs",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_same_payments",
+      "kind": "theorem",
+      "module": "BorgersScreening/SingleAgent.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery",
+      "kind": "structure",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.law",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.prob",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.integrable_pay",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.win",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.pay",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.win_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.utility_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.sure",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.sure_win",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.Lottery.sure_pay",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure",
+      "kind": "structure",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.win",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.pay",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.win_mem",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.ofLotteries",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.payoff",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.IsBest",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.Mixed",
+      "kind": "abbrev",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.randomise",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.SellingProcedure.IsBest.randomise_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.procedure",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.isIC_iff_isBest",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_1",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_1_randomised",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure",
+      "kind": "structure",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.P",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.prob",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.horizon",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.signal",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.outcome",
+      "kind": "projection",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.history",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.reached",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.Strategy",
+      "kind": "abbrev",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.DynamicProcedure.toProcedure",
+      "kind": "def",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_1_dynamic",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_payoff_equivalence_indirect",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_revenue_equivalence_indirect",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_no_participation",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.Screening.integrable_of_monotoneOn_Icc",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.revenue",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsFeasible",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsOptimal",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.revenue_congr",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_t",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_of_gt",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_of_lt",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_self",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_isFeasible",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_revenue",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_one_revenue",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.postedPrice_revenue_of_noAtom",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_posted_price_revenue",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.exists_optimal_price",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_optimal_price_exists",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_5",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.rentMechanism",
+      "kind": "def",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_equation_2_15",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.integrable_rent",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.revenue_eq_ruleRevenue",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_congr",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.rent_postedPrice",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_postedPrice",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_nonstochastic",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.eq_postedPrice_of_threshold",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_nonstochastic_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/SellerRevenue.lean"
+    },
+    {
+      "name": "Borgers.Screening.IncreasingRules",
+      "kind": "def",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.helly_unitInterval",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.helly_Icc",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.convex_increasingRules",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.integrable_of_mem_increasingRules",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_6_functions",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.increasingClasses",
+      "kind": "def",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.dist_L1_eq_integral",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.exists_class_of_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_6_general",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_6",
+      "kind": "theorem",
+      "module": "BorgersScreening/MonotoneCompactness.lean"
+    },
+    {
+      "name": "Borgers.Screening.definition_2_4",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_triangle",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_circle",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_4_general",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_4",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_extreme_points_suffice",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.perturbation",
+      "kind": "def",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.perturbation_add",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.perturbation_sub",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.perturbation_eq_zero",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.perturbation_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.eq_zero_of_add_sub_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_7_general",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_7",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.increasingFunctions",
+      "kind": "def",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.convex_increasingFunctions",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_7_functions",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.lemma_2_7_printed_false",
+      "kind": "theorem",
+      "module": "BorgersScreening/ExtremePoints.lean"
+    },
+    {
+      "name": "Borgers.Screening.integrable_weight_mul",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.weightedIntegral",
+      "kind": "def",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.weightedIntegral_apply",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.referenceMeasure",
+      "kind": "def",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.law_le_referenceMeasure",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.lebesgue_le_referenceMeasure",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.referenceMeasure_compl",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.measurable_tail",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.abs_projIcc_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.abs_tail_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.revenueFunctional",
+      "kind": "def",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.revenueFunctional_apply",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_revenue_linear",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.exists_nonstochastic_optimum",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_general",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.DirectMechanism.IsFeasible.congr",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.agrees_postedPrice",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_boundary_type",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_exists",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_all_mechanisms",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.levelRule",
+      "kind": "def",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.levelRule_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.integral_level",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.layerCake",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_eq_mixture",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.ruleRevenue_le_elementary",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_unique",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_unique_density",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_mixture_optimal",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_5_uniform",
+      "kind": "theorem",
+      "module": "BorgersScreening/PostedPriceOptimal.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_revenue_continuous",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_revenue_bounded_density",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.spikeDens",
+      "kind": "def",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.integral_spikeDens",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.spikeDensity",
+      "kind": "def",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_2_revenue_continuous_printed_false",
+      "kind": "theorem",
+      "module": "BorgersScreening/RevenueContinuity.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStage",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.BuysFirst",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_a_cutoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.uniform_integral_below",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStage_reached",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStageRule",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStageRule_reached",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.integrable_below",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStageStrategy",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStageDirect",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStage_win_pay",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoStageDirect_payoff",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_a_optimal",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_a",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_a_unit",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoTypes",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoTypes_isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoTypes_compl",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.integral_twoTypes",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.highOnly",
+      "kind": "def",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_b",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_c",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_c_finite",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.twoTypes_real_Iic",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_c_printed_price_fails",
+      "kind": "theorem",
+      "module": "BorgersScreening/ScreeningProblems.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.zero",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.cont",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.strictMono",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.strictConcave",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.diff",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.zero",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.deriv\u2081",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.deriv\u2082",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.pos",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.neg",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.hasDerivAt",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.continuousOn\u2081",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.strictAntiOn\u2081",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearSmoothUtility.toUtility",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearUtility.nonneg",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSmoothUtility_instance",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.lo_mem",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.lo_le",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.ord",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearTypeSet_Icc",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearTypeSet_Ici",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.Icc_subset",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearMechanism",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearMechanism.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearMechanism.q",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearMechanism.t",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearMechanism.q_nonneg",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearIC",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearIR",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_revelation",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_ic_iff_aux",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_monotone_iff",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_18",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_e",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_19",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSurplus",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearFOC",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSurplus_strictConcaveOn",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSurplus_hasDerivAt",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSurplus_continuousOn",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_deriv_nonneg",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_no_solution",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_foc_iff_max",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_max_strict",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearFOC_unique",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_monotone_in_weight",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_foc_exists",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_foc_printed",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPointwise.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_swap",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity.typeSet",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity.integrable",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity.pos",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearDensity.mass",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearVirtual",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearTypeSet.measurableSet",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_survival",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF_le_one",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearVirtual_le",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_integral_Iic",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_23",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_24",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearProfit",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearProfitIntegrable",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_utility_integrable",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_optimal",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearReduction.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.cost_pos",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.lo_lt_hi",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.utility",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.density",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.top_trades",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.top_finite",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.cost_pos",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.lo_lt_hi",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.utility",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.density",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.top_trades",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.top_finite",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearPrintedModel.toModel",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF_Icc",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearVirtual_Icc",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearRegular",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearRegular_iff",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF_top",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF_lt_one",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_hazard_rate",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_mono_mul_integrable",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_profit_integrable",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearModel.surplus_bound",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_virtual_surplus",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_20",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_6_general",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_6_exists",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_6",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.proposition_2_6_schedule",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_observable",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_no_distortion_top",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_downward_distortion",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_willingness_to_pay",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_information_rent",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearDensity_uniform",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_34",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearRegular_uniform",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearPrintedModel_instance",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearPricing.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism",
+      "kind": "structure",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.\u03ba",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.t",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.prob",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.nonneg",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticMechanism.mean",
+      "kind": "projection",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticIC",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.NonlinearStochasticIR",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearStochasticProfit",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_utility_le_affine",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_certainty_equivalent",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_deterministic",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_note_7",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearDirac",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearDirac_spec",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearStochastic.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearUtility_sqrt",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_deriv_sqrt",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.example_2_1_outside_assumptions",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearModel_sqrt",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrtMechanism",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrt_low",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrt_high",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrt_utility",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrt_integral",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.example_2_1_conditions",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.example_2_1",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_35",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.example_2_1_profit",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearSqrtTariff",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_38",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_39",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_3_tariff",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_40",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExample.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearUtility_rpow",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearPowerQuantity",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearPowerQuantity_utility",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearPowerQuantity_foc",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearExpDensity",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearExp_tail",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearDensity_exp",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearCDF_exp",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearVirtual_exp",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinear_integral_max_rpow",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.nonlinearExpMechanism",
+      "kind": "def",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_d_profit_bound",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_d",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_d_excluded",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_d_half",
+      "kind": "theorem",
+      "module": "BorgersScreening/NonlinearExponential.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingSquare",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism",
+      "kind": "structure",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qA",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qB",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.t",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qA_mem",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qB_mem",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qA_meas",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.qB_meas",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.u",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IR",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.revenue",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_measure",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC.slopeA",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC.slopeB",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC.lipA",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC.lipB",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingMechanism.IC.continuousOn",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_parts",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_revenue_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingMechanisms.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingBundlePrice",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_sqrt_bounds",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingBundlePrice_bounds",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingCut",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingLow",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_eq",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_symm",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_A",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_both",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_none",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingOptimalUtility_continuous",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingLow_mem",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_row",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingRowBound",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_integral_quadratic",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingRowBound_continuous",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingRowBound_integral",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_weight_sign",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_half",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_half_optimal",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundling_revenue_split",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_optimal_all_mechanisms",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingBound.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingPrice",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingPayoff",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingDemand",
+      "kind": "structure",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingDemand.mk",
+      "kind": "constructor",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingDemand.meas",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.BundlingDemand.best",
+      "kind": "projection",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingMenuRevenue",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingDemand_exists",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingMenuMechanism",
+      "kind": "def",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingMenuMechanism_u",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingMenuMechanism_ic",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_ties",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_no_effect",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingPrice_optimal",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.bundlingDemand_optimal_utility",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_optimal_revenue",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.equation_2_42",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.problem_2_f",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_discount",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_no_discount_worse",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_figure",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_efficiency",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_distortions",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_optimal_allocation",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    },
+    {
+      "name": "Borgers.Screening.claim_2_4_optimal_unique",
+      "kind": "theorem",
+      "module": "BorgersScreening/BundlingPrices.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.Screening.DirectMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsUnitAlloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.payoff_slope_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.monotoneOn_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.isIR_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.isIC_iff_linearIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.isIC_iff_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.isIC_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.t_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.convexOn_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.extendIcc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.extendIcc_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.monotone_extendIcc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.extendIcc_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.payoff_eq_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.hasDerivAt_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsIC.exists_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_2_lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_2_highest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.freeExceptZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_unique_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_same_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_same_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.integrable_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.win_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.utility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.sure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.sure_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.Lottery.sure_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.win_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.ofLotteries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.IsBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.Mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.randomise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.SellingProcedure.IsBest.randomise_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.procedure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.isIC_iff_isBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_1_randomised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.horizon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.signal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.history": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.reached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.Strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DynamicProcedure.toProcedure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_1_dynamic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_payoff_equivalence_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_revenue_equivalence_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_no_participation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integrable_of_monotoneOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.revenue_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_isFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_one_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.postedPrice_revenue_of_noAtom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_posted_price_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.exists_optimal_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_optimal_price_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.rentMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_equation_2_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integrable_rent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.revenue_eq_ruleRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.rent_postedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_postedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_nonstochastic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.eq_postedPrice_of_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_nonstochastic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.IncreasingRules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.helly_unitInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.helly_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.convex_increasingRules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integrable_of_mem_increasingRules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_6_functions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.increasingClasses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.dist_L1_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.exists_class_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_6_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.definition_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_circle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_4_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_extreme_points_suffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.perturbation_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.perturbation_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.perturbation_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.perturbation_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.eq_zero_of_add_sub_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_7_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.increasingFunctions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.convex_increasingFunctions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_7_functions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lemma_2_7_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integrable_weight_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.weightedIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.weightedIntegral_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.referenceMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.law_le_referenceMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.lebesgue_le_referenceMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.referenceMeasure_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.measurable_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.abs_projIcc_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.abs_tail_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.revenueFunctional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.revenueFunctional_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_revenue_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.exists_nonstochastic_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.DirectMechanism.IsFeasible.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.agrees_postedPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_boundary_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_all_mechanisms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.levelRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.levelRule_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integral_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.layerCake": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_eq_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.ruleRevenue_le_elementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_unique_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_mixture_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_5_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_revenue_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_revenue_bounded_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.spikeDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integral_spikeDens": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.spikeDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_2_revenue_continuous_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BuysFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_a_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.uniform_integral_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStage_reached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStageRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStageRule_reached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integrable_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStageStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStageDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStage_win_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoStageDirect_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_a_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_a_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoTypes_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoTypes_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.integral_twoTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.highOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_c_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.twoTypes_real_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_c_printed_price_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.deriv\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.deriv\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.continuousOn\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.strictAntiOn\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearSmoothUtility.toUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearUtility.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSmoothUtility_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.lo_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.lo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.ord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearTypeSet_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearTypeSet_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.Icc_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearMechanism.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearMechanism.t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearMechanism.q_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_revelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_ic_iff_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_monotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearFOC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSurplus_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSurplus_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSurplus_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_deriv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_no_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_foc_iff_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_max_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearFOC_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_monotone_in_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_foc_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_foc_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity.typeSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearDensity.mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearVirtual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearTypeSet.measurableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearVirtual_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_integral_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearProfitIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_utility_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.cost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.lo_lt_hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.top_trades": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.top_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.cost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.lo_lt_hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.top_trades": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.top_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearPrintedModel.toModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearVirtual_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearRegular_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_hazard_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_mono_mul_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_profit_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearModel.surplus_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_virtual_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_6_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_6_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.proposition_2_6_schedule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_observable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_no_distortion_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_downward_distortion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_willingness_to_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_information_rent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearDensity_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_34": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearRegular_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearPrintedModel_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.\u03ba": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticMechanism.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.NonlinearStochasticIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearStochasticProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_utility_le_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_certainty_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_note_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearDirac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearDirac_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearUtility_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_deriv_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.example_2_1_outside_assumptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearModel_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrtMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrt_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrt_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrt_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrt_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.example_2_1_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.example_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.example_2_1_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearSqrtTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_3_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_40": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearUtility_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearPowerQuantity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearPowerQuantity_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearPowerQuantity_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearExpDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearExp_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearDensity_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearCDF_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearVirtual_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinear_integral_max_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.nonlinearExpMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_d_profit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_d_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_d_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qA_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qB_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qA_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.qB_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC.slopeA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC.slopeB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC.lipA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC.lipB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingMechanism.IC.continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_revenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingBundlePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_sqrt_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingBundlePrice_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingOptimalUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingLow_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingRowBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_integral_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingRowBound_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingRowBound_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_weight_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_half_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundling_revenue_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_optimal_all_mechanisms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingDemand.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingDemand.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.BundlingDemand.best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingMenuRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingDemand_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingMenuMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingMenuMechanism_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingMenuMechanism_ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_no_effect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingPrice_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.bundlingDemand_optimal_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_optimal_revenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.equation_2_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.problem_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_no_discount_worse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_efficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_distortions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_optimal_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.Screening.claim_2_4_optimal_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersScreening/SingleAgent.lean": "42d4688286ae006950c8cd8852a817ceff523d6898e283f92bb6927543eddeba",
+    "BorgersScreening/RevelationPrinciple.lean": "4806d5ff6589c706a816242fd7767433ff18d1d97577acc34ef8bdb98ecb4ff4",
+    "BorgersScreening/SellerRevenue.lean": "52c0696935575157493d057fd6adebd060c77636363b496a5db1b347425315cb",
+    "BorgersScreening/MonotoneCompactness.lean": "df202a2568b94f0871d61012b6b55c60d34f49cb4b40739136a00d24e206e094",
+    "BorgersScreening/ExtremePoints.lean": "44ebe369b5465500dacc0f1a9099b45968ae26be961a469e08b99352f712eb46",
+    "BorgersScreening/PostedPriceOptimal.lean": "c6920f6acba0d1e4b8285085d7cc2f610a1f662dee99619f39629c3f955b9233",
+    "BorgersScreening/RevenueContinuity.lean": "a7eead4dd77195e9d0ad4a135b6b5aa6dfd4af7dca5a18fae3e8ae08d969dbc6",
+    "BorgersScreening/ScreeningProblems.lean": "87f2160d49ad1d99eb2830466f51d8a1bb5fc499d1b12d84726efebc0721d211",
+    "BorgersScreening/NonlinearMechanisms.lean": "87d380f6af9ec05b74786d6eaf48713c20a9dad4f0c08e6a28ae0c20b7c64b3f",
+    "BorgersScreening/NonlinearPointwise.lean": "610cfb0a49791419441835ed60a1ea9f692330fef10d2922b3ad6078e321faab",
+    "BorgersScreening/NonlinearReduction.lean": "1e0d4170aa4c2fb1073094a71d728bea0f4873ef5fe9e1a6dfa88572d2fbd03a",
+    "BorgersScreening/NonlinearPricing.lean": "ecb86aa2419e7575672ead4011683885a42d53d39bcf1c4eda3bb879f0702be3",
+    "BorgersScreening/NonlinearStochastic.lean": "9f8870e7fc53fe721d1f1d6effebe24a11c510e3423e6b66fb0fd972ba5bd39f",
+    "BorgersScreening/NonlinearExample.lean": "775eea57da335d44c9024c233e7cef64fb71c2b609aa9f7eaed2a76f1a9bacd4",
+    "BorgersScreening/NonlinearExponential.lean": "61e27c9d12f6593d0be8a88afaf25359cc021965bae1ef68734f3b4a067ac640",
+    "BorgersScreening/BundlingMechanisms.lean": "e8e529b32032db1e4a838b05b8091d1b5c44eefea966e4605f431eb3ad042129",
+    "BorgersScreening/BundlingBound.lean": "30b68eaddaded5e9f8ef6403b77163058db2b8a9ba8416f1e708e11babdecda3",
+    "BorgersScreening/BundlingPrices.lean": "0725ec8d96981a0bdb4cb005da5de0cd8f494681a9325cfcc6f012ae1e1c5aaa",
+    "BorgersScreening.lean": "82ecc9326574bc47aa41ea7fbda525317096184d3e233acd658c719aa867bfff",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "2069d0c13a1d4a83214d22e755daf99bacf3df7422a6354cd5b05e92885aac78",
+    "lake-manifest.json": "b16e4a856fd85b7bbf5e1e569bbeb6811e09711698b15df102808c7c65ccee94",
+    "proof-manifest.json": "7419bf6f15f3e4f7cfae28b042593b13abee6d01ce204d3ee6e84e9fa591979b",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "edcc09856afb124ac08012868ee1d191a78088510c23a25b980a5bab4c9d1092",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Chapter 2: pricing a single good, nonlinear pricing and bundling, with all problems.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Chapter 2 (pp. 6-30). Exact scope: docs/source-map.md."
+}
