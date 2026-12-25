@@ -1,0 +1,1581 @@
+{
+  "checked_at_utc": "2026-12-25T12:32:54.663817+00:00",
+  "theorems": 125,
+  "module_theorems": {
+    "BorgersDominantDesign/Definitions.lean": 6,
+    "BorgersDominantDesign/DominantStrategyRules.lean": 12,
+    "BorgersDominantDesign/TransferEquivalence.lean": 8,
+    "BorgersDominantDesign/VCGMechanisms.lean": 23,
+    "BorgersDominantDesign/GrovesComparison.lean": 6,
+    "BorgersDominantDesign/PositiveAssociation.lean": 19,
+    "BorgersDominantDesign/RobertsRepairs.lean": 23,
+    "BorgersDominantDesign/RobertsReduction.lean": 2,
+    "BorgersDominantDesign/BudgetBalance.lean": 8,
+    "BorgersDominantDesign/TradeAndPublicGoods.lean": 18
+  },
+  "audited_declarations": 155,
+  "declarations": [
+    {
+      "name": "Borgers.DominantDesign.Others",
+      "kind": "abbrev",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.others",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.others_apply",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.others_update",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.update_eq_of_others_eq",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.exists_others_iff",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsDSIC",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.DSImplementable",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.sectionRule",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.WeaklyMonotoneInEach",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsEfficient",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.HasVCGTransfers",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsVCG",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.SatisfiesPAD",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsFlexible",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.UnrestrictedDomain",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.weightedWelfare",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsAffineMaximizerOn",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.RobertsStatement",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsExPostIRFor",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsExPostIR",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsBudgetBalanced",
+      "kind": "def",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isDSIC_iff_sections",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dsImplementable_iff_sections",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_revelation_principle",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_revelation_principle_iff",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_1_bayesian",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_deterministic_payments",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_mean_balance",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_balance_delicate",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_1",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_1_sum",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.DSImplementable.weaklyMonotoneInEach",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_2_general",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_2",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_2_instance",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/DominantStrategyRules.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.transfers_unique_of_sections",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_3_segment",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_3",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_3_isOpen",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_2_lotteries",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jumpUtility",
+      "kind": "def",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jumpUtility_convexOn",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jumpRule",
+      "kind": "def",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jumpTransfer",
+      "kind": "def",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jump_isDSIC",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_3_printed_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TransferEquivalence.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.sum_update_type",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.sum_split_type",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.vcg_report_utility",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_4",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.exists_isEfficient",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isVCG_of_efficient",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_3_efficient_implementable",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.equation_7_1",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_3_externality",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.HasVCGTransfers.add",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.vcg_of_transfers_unique",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.corollary_7_1_segment",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.corollary_7_1",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.corollary_7_1_isOpen",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.jumpRule_isEfficient",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.corollary_7_1_printed_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.goodUtility",
+      "kind": "def",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.sum_goodUtility",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_3_second_price",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_a",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_a_implementable",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_b",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_b_range",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_b_onto_needed",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/VCGMechanisms.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isEfficient_iff_efficientProject",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isDSIC_iff_strategyProof",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.hasVCGTransfers_iff_groves",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.corollary_7_1_unrestricted",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.no_balanced_dsic_unrestricted",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.balanced_quadratic_instance",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/GrovesComparison.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_5",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_4_pad_necessary",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dsImplementable_iff_weaklyMonotoneInEach",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_4_three_alternatives",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isFlexible_of_three",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsFlexible.exists_ne",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.weightedWelfare_sub",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_7_converse",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_4_status_quo",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.affineTransfer",
+      "kind": "def",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.equation_7_4",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.affine_section_incentiveCompatible",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_printed",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_iff",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_iff_unrestricted",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_ignoring",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsLexMaximizer",
+      "kind": "def",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsLexMaximizer.first",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.weightedWelfare_update_of_zero",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_lexicographic",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/PositiveAssociation.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsInfluential",
+      "kind": "def",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.IsInfluential.weight_pos",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isInfluential_of_weight_pos",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.isInfluential_iff",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_7_of_roberts",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_6",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_6_influential",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.valueUtility",
+      "kind": "def",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.valueUtility_unrestricted",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.exists_lexicographic_choice",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule",
+      "kind": "def",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_spec",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_eq",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_range",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_isFlexible",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_affine",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_pad",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.dictatorRule_not_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.three_le_encard_univ",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_6_printed_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_4_pad_weaker",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_7_positive_weights_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_7_range_needed",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_7_printed_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_8_zero_weight_fails",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_6_instance",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsRepairs.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.RobertsSurjectiveStatement",
+      "kind": "def",
+      "module": "BorgersDominantDesign/RobertsReduction.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.sub_mean_lt",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsReduction.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.robertsStatement_of_surjective",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/RobertsReduction.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_9",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_costs",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.equation_7_5",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_10",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_10_printed_false",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.proposition_7_10_mixed_differences",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_any_mechanism",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_individually_rational_deficit",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.tradeUtility",
+      "kind": "def",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.trade_welfare",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.tradeUtility_convexOn",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.tradeUtility_continuous",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.equation_7_9",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_trade_iff",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.trade_overlap",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_trade",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_trade_any_mechanism",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_trade_individually_rational",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.trade_individually_rational_vcg",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_trade_no_surplus",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.trade_surplus_if_always_efficient",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.publicUtility",
+      "kind": "def",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.public_welfare",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.public_individually_rational_vcg",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.claim_7_5_public_no_surplus",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_c",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_c_deterministic",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    },
+    {
+      "name": "Borgers.DominantDesign.problem_7_c_instance",
+      "kind": "theorem",
+      "module": "BorgersDominantDesign/TradeAndPublicGoods.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.DominantDesign.Others": [],
+    "Borgers.DominantDesign.others": [],
+    "Borgers.DominantDesign.others_apply": [],
+    "Borgers.DominantDesign.others_update": [
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.update_eq_of_others_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.exists_others_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsDSIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.DSImplementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.sectionRule": [],
+    "Borgers.DominantDesign.WeaklyMonotoneInEach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.HasVCGTransfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsVCG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.SatisfiesPAD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsFlexible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.UnrestrictedDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.weightedWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsAffineMaximizerOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.RobertsStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsExPostIRFor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsExPostIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsBudgetBalanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isDSIC_iff_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dsImplementable_iff_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_revelation_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_revelation_principle_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_1_bayesian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_deterministic_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_mean_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_balance_delicate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_1_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.DSImplementable.weaklyMonotoneInEach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.transfers_unique_of_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_3_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_3_isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_2_lotteries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jumpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jumpUtility_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jumpRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jumpTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jump_isDSIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.sum_update_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.sum_split_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.vcg_report_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.exists_isEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isVCG_of_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_3_efficient_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.equation_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_3_externality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.HasVCGTransfers.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.vcg_of_transfers_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.corollary_7_1_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.corollary_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.corollary_7_1_isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.jumpRule_isEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.corollary_7_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.goodUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.sum_goodUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_3_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_a_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_b_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_b_onto_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isEfficient_iff_efficientProject": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isDSIC_iff_strategyProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.hasVCGTransfers_iff_groves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.corollary_7_1_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.no_balanced_dsic_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.balanced_quadratic_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_4_pad_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dsImplementable_iff_weaklyMonotoneInEach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_4_three_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isFlexible_of_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsFlexible.exists_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.weightedWelfare_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_7_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_4_status_quo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.affineTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.equation_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.affine_section_incentiveCompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_iff_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_ignoring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsLexMaximizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsLexMaximizer.first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.weightedWelfare_update_of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_lexicographic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsInfluential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.IsInfluential.weight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isInfluential_of_weight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.isInfluential_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_7_of_roberts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_6_influential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.valueUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.valueUtility_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.exists_lexicographic_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_isFlexible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_pad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.dictatorRule_not_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.three_le_encard_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_4_pad_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_7_positive_weights_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_7_range_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_7_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_8_zero_weight_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.RobertsSurjectiveStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.sub_mean_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.robertsStatement_of_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.equation_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_10_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.proposition_7_10_mixed_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_any_mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_individually_rational_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.tradeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.trade_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.tradeUtility_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.tradeUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.equation_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_trade_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.trade_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_trade_any_mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_trade_individually_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.trade_individually_rational_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_trade_no_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.trade_surplus_if_always_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.publicUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.public_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.public_individually_rational_vcg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.claim_7_5_public_no_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_c_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.DominantDesign.problem_7_c_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersDominantDesign/Definitions.lean": "eca7b2b506d51dd86ebff4e7e204e20a6380d90110115c8e78ab6b5499dec1b7",
+    "BorgersDominantDesign/DominantStrategyRules.lean": "9cfafe49df04898af2895d051dad394133cde8560c453300c18da8d42495e5f9",
+    "BorgersDominantDesign/TransferEquivalence.lean": "8b5aa7cb6be40e1fcf44d2a61ab38e9f3212e1b13cda3bdad69f3f360a6cb88d",
+    "BorgersDominantDesign/VCGMechanisms.lean": "d6d3d5a804276f9064560dfee0a93570f97ed07795b8a9d4503f1cf0adc30c67",
+    "BorgersDominantDesign/GrovesComparison.lean": "96e99238f5deb9f863282dd5aa814ea0c10f72b6be293b340288fcad559ddf47",
+    "BorgersDominantDesign/PositiveAssociation.lean": "7911215caea3ec07e763530835d87461d026a2a0203ad50387e29795a5cd87a1",
+    "BorgersDominantDesign/RobertsRepairs.lean": "fb0fb165d2f79da88866be23e95a4e290b19cfd4d2479182e6b3dd15d0cb08f1",
+    "BorgersDominantDesign/RobertsReduction.lean": "e084beec410bb5a14e7daad717648bd188ff0dee55f8b4b44638be4807b1e450",
+    "BorgersDominantDesign/BudgetBalance.lean": "ca61c7492dd5cbcfb2f77c5a8e75e1f70c541dc627aa77ce3424bb6bd1c2c7b5",
+    "BorgersDominantDesign/TradeAndPublicGoods.lean": "91b2543d6b3decc3e0645931fbed657214db5f20d2f6a14bab71a01ad6e1ebee",
+    "BorgersDominantDesign.lean": "b941afa3cfc44c2c3011720e033e545310e5d4565f5ffd66a385ba5577d24690",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "8fc2d9826a63352f8e5063f72adac564a2cfce0abb1e06e95c4405c9c68e272c",
+    "lake-manifest.json": "8bff57f964c5d4d9b303d3fb6c2659f64e7a30a779131b0291ab40f5af892a30",
+    "proof-manifest.json": "ac4029d935581076bf7fab6507303895f54ffc251b70b7cb8c1d0b5a5aa5f32f",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "257962e83c8dfc70bd6fb01f1e2d4f6ce9e4eabc2bfc6fbc19b604ca8051b1bb",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Chapter 7: dominant strategy mechanisms, VCG mechanisms, positive association of differences, individual rationality and budget balance.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Chapter 7 (pp. 130-140). Exact scope: docs/source-map.md."
+}
