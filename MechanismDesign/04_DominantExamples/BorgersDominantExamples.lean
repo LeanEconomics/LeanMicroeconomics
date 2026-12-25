@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import BorgersDominantExamples.DominantSetup
+import BorgersDominantExamples.CanonicalAuctions
+import BorgersDominantExamples.BayesianComparison
+import BorgersDominantExamples.OptimalAuctions
+import BorgersDominantExamples.PublicGoodMechanisms
+import BorgersDominantExamples.PublicGoodBalance
+import BorgersDominantExamples.OptimalPublicGoods
+import BorgersDominantExamples.DominantProblems
+import BorgersDominantExamples.TradeDominant
+import BorgersDominantExamples.TradeCanonical
+import BorgersDominantExamples.TradeFixedPrice
+import BorgersDominantExamples.TradeRandomRules
+import BorgersDominantExamples.TradeRandomPrices
+import BorgersDominantExamples.TradeUniformPrices
+import BorgersDominantExamples.TradeNamedValues
