@@ -6,7 +6,7 @@ Vickrey-Clarke-Groves mechanisms and their uniqueness; positive association of d
 affine maximisers; the equivalence of a budget-balanced VCG mechanism with a separation of
 maximal welfare (Holmström); bilateral trade and public goods; and Problems (a)-(c). Roberts'
 theorem is stated in corrected form and reduced to its classical case; the results that need it
-take it as an explicit hypothesis.
+take it as an explicit hypothesis, which `../10_RobertsHylland` proves.
 
 The library has **125 theorems** (155 declarations). It depends on Mathlib,
 `../02_IncentiveCompatibility` and `../../MicroeconomicTheory/23_MechanismDesign`.

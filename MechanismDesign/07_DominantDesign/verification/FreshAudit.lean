@@ -168,8 +168,9 @@ def IsAffineMaximizerOn [Fintype ι] (u : (i : ι) → A → Θ i → ℝ) (q : 
 /-- **Roberts' theorem** (Börgers, Proposition 7.7, p. 136), the corrected statement for the
 utilities `u`. If there are finitely many alternatives and the domain is unrestricted, then for
 every flexible rule which satisfies PAD there are weights `kᵢ ≥ 0`, not all zero, and a bias `F`
-such that the rule maximises `∑ᵢ kᵢ uᵢ(a, θᵢ) + F(a)` over *its range*. This is a definition, not a
-theorem of this project: the book cites the result without proof. The converse is
+such that the rule maximises `∑ᵢ kᵢ uᵢ(a, θᵢ) + F(a)` over *its range*. This is a definition;
+the book cites the result without proof, and it is proved in `../10_RobertsHylland` as
+`Borgers.RobertsHylland.robertsStatement`. The converse is
 `proposition_7_7_converse`, and `robertsStatement_of_surjective` reduces the statement to surjective
 rules on utility functions. -/
 def RobertsStatement [Fintype ι] (u : (i : ι) → A → Θ i → ℝ) : Prop :=
@@ -1754,7 +1755,7 @@ the maximisation follows again from PAD, by lowering them.
 namespace Borgers.DominantDesign
 
 /-- Roberts' theorem for the unrestricted domain of utility functions on the finite set `B` and for
-surjective rules. This is a definition; the statement is not proved in this project. -/
+surjective rules. This is a definition; the statement is proved in `../10_RobertsHylland`. -/
 def RobertsSurjectiveStatement (ι : Type*) [Fintype ι] (B : Type*) : Prop :=
   Finite B → 3 ≤ ENat.card B → ∀ q : (ι → B → ℝ) → B, Function.Surjective q →
     SatisfiesPAD (valueUtility ι B) q → ∃ (k : ι → ℝ) (F : B → ℝ), (∀ i, 0 ≤ k i) ∧

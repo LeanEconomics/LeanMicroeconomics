@@ -23,7 +23,7 @@ the maximisation follows again from PAD, by lowering them.
 namespace Borgers.DominantDesign
 
 /-- Roberts' theorem for the unrestricted domain of utility functions on the finite set `B` and for
-surjective rules. This is a definition; the statement is not proved in this project. -/
+surjective rules. This is a definition; the statement is proved in `../10_RobertsHylland`. -/
 def RobertsSurjectiveStatement (ι : Type*) [Fintype ι] (B : Type*) : Prop :=
   Finite B → 3 ≤ ENat.card B → ∀ q : (ι → B → ℝ) → B, Function.Surjective q →
     SatisfiesPAD (valueUtility ι B) q → ∃ (k : ι → ℝ) (F : B → ℝ), (∀ i, 0 ≤ k i) ∧

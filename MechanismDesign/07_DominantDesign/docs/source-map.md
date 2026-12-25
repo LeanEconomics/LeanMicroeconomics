@@ -48,12 +48,12 @@ unless qualified. Departures from the book are in [corrections](corrections.md).
 | Definition 7.6, p. 135 | Flexible rule | `IsFlexible`, `isFlexible_of_three` |
 | p. 135, text | Flexible rules need at least three alternatives | `claim_7_4_three_alternatives` |
 | Proposition 7.6, p. 135 | PAD is sufficient for flexible rules on the unrestricted domain: false as printed | `proposition_7_6_printed_false`; `dictatorRule_pad`, `dictatorRule_isFlexible`, `dictatorRule_not_weaklyMonotone` |
-| Proposition 7.6, p. 135 | Corrected statement, under the hypothesis `RobertsStatement` | `proposition_7_6`, `proposition_7_6_influential`; `IsInfluential`, `isInfluential_iff`; instance `proposition_7_6_instance` |
+| Proposition 7.6, p. 135 | Corrected statement, under the hypothesis `RobertsStatement`; without it in `../10_RobertsHylland` | `Borgers.RobertsHylland.proposition_7_6`, `Borgers.RobertsHylland.proposition_7_6_influential`; here `proposition_7_6`, `proposition_7_6_influential`; `IsInfluential`, `isInfluential_iff`; instance `proposition_7_6_instance` |
 | Proposition 7.6, variant without Roberts' theorem | On the unrestricted domain weak monotonicity in every type is necessary and sufficient | `dsImplementable_iff_weaklyMonotoneInEach` |
 | p. 136, text | The result does not cover lotteries; the domain condition is restrictive | Not formalised: verbal. Expected utilities of lotteries are not a rich domain: `Borgers.IncentiveCompatibility.claim_5_7_lotteries_not_richDomain` |
 | Proposition 7.7, p. 136 | Roberts' characterisation: false as printed | `proposition_7_7_printed_false`; weights `proposition_7_7_positive_weights_false`; range `proposition_7_7_range_needed` |
 | Proposition 7.7, p. 136 | Corrected statement, from the maximisation to PAD | `proposition_7_7_converse` |
-| Proposition 7.7, p. 136 | Corrected statement, from PAD to the maximisation (cited in the book without proof) | OPEN in this project: stated as the definition `RobertsStatement`; reduced to surjective rules on utility functions in `robertsStatement_of_surjective`; equivalence under this hypothesis `proposition_7_7_of_roberts` |
+| Proposition 7.7, p. 136 | Corrected statement, from PAD to the maximisation (cited in the book without proof) | Proved in `../10_RobertsHylland`: `Borgers.RobertsHylland.robertsStatement`, `Borgers.RobertsHylland.proposition_7_7`. Here stated as the definition `RobertsStatement`; reduced to surjective rules on utility functions in `robertsStatement_of_surjective`; equivalence under this hypothesis `proposition_7_7_of_roberts` |
 | p. 136, text | Example of a status quo alternative | `claim_7_4_status_quo` |
 | p. 136, text | PAD is necessary for implementability | `claim_7_4_pad_necessary` |
 | Proposition 7.8, pp. 136-137 | Maximisers of the weighted criterion are implementable | `proposition_7_8_printed`; maximum over the range `proposition_7_8` |

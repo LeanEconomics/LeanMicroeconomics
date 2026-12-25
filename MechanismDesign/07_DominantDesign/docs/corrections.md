@@ -25,7 +25,8 @@ Mechanism Design* (Oxford University Press, 2015).
    over all four (`proposition_7_7_range_needed`). In the corrected statement the weights are
    nonnegative and not all zero, and the maximum is over the range. The direction from the
    maximisation to PAD is `proposition_7_7_converse`. The other direction is Roberts' theorem, which
-   the book cites without proof; it is stated as `RobertsStatement` and not proved in this project.
+   the book cites without proof; it is stated as `RobertsStatement` and proved in
+   `../10_RobertsHylland` (`Borgers.RobertsHylland.robertsStatement`).
 6. **Proposition 7.6, p. 135.** False as printed (`proposition_7_6_printed_false`): in a
    dictatorship over three alternatives whose ties are broken against a second agent, PAD holds and
    the rule is flexible, but it is not weakly monotone in the type of the second agent. The
@@ -36,7 +37,7 @@ Mechanism Design* (Oxford University Press, 2015).
    in favour of `a` against `b`; this holds exactly if the weight of the agent is
    positive (`isInfluential_iff`). If all agents are influential, PAD suffices
    (`proposition_7_6_influential`). Both results have the corrected statement of Roberts' theorem
-   as an explicit hypothesis.
+   as an explicit hypothesis, which `../10_RobertsHylland` removes.
 7. **Proposition 7.8, p. 136.** Correct with the positive weights printed in Proposition 7.7
    (`proposition_7_8_printed`), also if the maximum is only over the range (`proposition_7_8`). With
    the nonnegative weights of the corrected Proposition 7.7 it fails
