@@ -289,11 +289,12 @@ plan and decisions. Each project is an independent Lean/Mathlib project
 | [MechanismDesign/03_BayesianExamples](MechanismDesign/03_BayesianExamples/README.md) | Chapter 3 | 665 theorems / 913 declarations; fresh audit passed | [Project overview](MechanismDesign/03_BayesianExamples/README.md) |
 | [MechanismDesign/04_DominantExamples](MechanismDesign/04_DominantExamples/README.md) | Chapter 4 | 230 theorems / 304 declarations; fresh audit passed | [Project overview](MechanismDesign/04_DominantExamples/README.md) |
 | [MechanismDesign/05_DynamicDesign](MechanismDesign/05_DynamicDesign/README.md) | Chapter 11 | 497 theorems / 815 declarations; fresh audit passed | [Project overview](MechanismDesign/05_DynamicDesign/README.md) |
+| [MechanismDesign/06_BayesianDesign](MechanismDesign/06_BayesianDesign/README.md) | Chapter 6 | 205 theorems / 284 declarations; fresh audit passed | [Project overview](MechanismDesign/06_BayesianDesign/README.md) |
 | [MechanismDesign/07_DominantDesign](MechanismDesign/07_DominantDesign/README.md) | Chapter 7 | 125 theorems / 155 declarations; fresh audit passed | [Project overview](MechanismDesign/07_DominantDesign/README.md) |
 | [MechanismDesign/08_VotingInterdependence](MechanismDesign/08_VotingInterdependence/README.md) | Chapters 8-9 | 290 theorems / 423 declarations; fresh audit passed | [Project overview](MechanismDesign/08_VotingInterdependence/README.md) |
 | [MechanismDesign/10_RobertsHylland](MechanismDesign/10_RobertsHylland/README.md) | Propositions 7.7 and 10.12 | 126 theorems / 165 declarations; fresh audit passed | [Project overview](MechanismDesign/10_RobertsHylland/README.md) |
 
-Implemented Börgers projects: 01, 02, 03, 04, 05, 07, 08, 10.
+Implemented Börgers projects: 01, 02, 03, 04, 05, 06, 07, 08, 10.
 
 ## Build and verify
 

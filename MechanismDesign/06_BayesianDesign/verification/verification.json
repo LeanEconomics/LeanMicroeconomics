@@ -1,0 +1,2871 @@
+{
+  "checked_at_utc": "2026-12-25T14:01:15.715252+00:00",
+  "theorems": 205,
+  "module_theorems": {
+    "BorgersBayesianDesign/Definitions.lean": 36,
+    "BorgersBayesianDesign/CommonPrior.lean": 9,
+    "BorgersBayesianDesign/RevelationPrinciple.lean": 6,
+    "BorgersBayesianDesign/IndependentTypes.lean": 17,
+    "BorgersBayesianDesign/RevenueEquivalence.lean": 8,
+    "BorgersBayesianDesign/BudgetBalance.lean": 5,
+    "BorgersBayesianDesign/FarkasAlternative.lean": 2,
+    "BorgersBayesianDesign/CremerMcLean.lean": 23,
+    "BorgersBayesianDesign/BeliefElicitation.lean": 8,
+    "BorgersBayesianDesign/TwoAgents.lean": 19,
+    "BorgersBayesianDesign/NumericalExample.lean": 17,
+    "BorgersBayesianDesign/ProblemTwoBuyers.lean": 12,
+    "BorgersBayesianDesign/NearIndependence.lean": 9,
+    "BorgersBayesianDesign/Identifiability.lean": 14,
+    "BorgersBayesianDesign/CorrelatedBudgetBalance.lean": 5,
+    "BorgersBayesianDesign/EquivalenceNotions.lean": 15
+  },
+  "audited_declarations": 284,
+  "declarations": [
+    {
+      "name": "Borgers.BayesianDesign.Others",
+      "kind": "abbrev",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.others",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.others_glue",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_others",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_eq_update",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.measurable_others",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.measurable_glue",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.measurable_glue_right",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional",
+      "kind": "structure",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.mk",
+      "kind": "constructor",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.prob",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.measurable",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.disintegrates",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.TypesIndependent",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimUtility",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsBIC",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsIR",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsExPostBB",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsExAnteBB",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimPayment",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalent",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalent",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.HasInterimUtility",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.HasInterimPayments",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimUtility_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalent.isInterimEquivalent",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalent.interimUtility_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalent.isBIC_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalent.isIR_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.TypesIndependentFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsBICFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsIRFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsExAnteBBFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalentFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalentFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_add",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_sub",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_const_mul",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_mono",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_const",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_mul_interimMean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_prior_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalentFin.isInterimEquivalentFin",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsEquivalentFin.isBICFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalentFin.isIRFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalentFin.expected_payment",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.priorMeasure",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.beliefMeasure",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.integral_priorMeasure",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.integrable_beliefMeasure",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.integral_beliefMeasure",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isBICFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isIRFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isExAnteBBFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isEquivalentFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isInterimEquivalentFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.priorMeasure_apply",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.beliefMeasure_apply",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_glue_ennreal",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isConditional_finite",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.typesIndependentFin_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Definitions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.kernel",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.isMarkovKernel",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.map_eq_compProd",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsConditional.integral_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.productBelief",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.productPrior_rect",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isProbabilityMeasure_productBelief",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isConditional_productPrior",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.typesIndependent_productPrior",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.typesIndependent_finset",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_2_independent_iff_product",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CommonPrior.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.messages",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsBayesianEquilibrium",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.messages_update",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.revelation_principle",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isBIC_iff_truthful",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isBIC_of_dominant",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.mixedMessages",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsMixedEquilibrium",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.revelation_principle_mixed",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.revelation_principle_instance",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevelationPrinciple.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimDecision",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.lotteryUtility",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsRegularRule",
+      "kind": "structure",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsRegularRule.mk",
+      "kind": "constructor",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsRegularRule.measurable_q",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsRegularRule.measurable_u",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsRegularRule.integrable",
+      "kind": "projection",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.TypesIndependent.belief_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.measurable_section",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.equation_6_1",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.lotteryUtility_interimDecision",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_beliefs",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimUtility_eq_of_independent",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isBIC_iff_interim",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.ownPayment_interim",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_1",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_1_display",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimLottery",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.implementable_iff_lotteries",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_two_classes",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_monotone_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_two_alternatives",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_single_unit",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_participation",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_3_deficit",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/IndependentTypes.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_2_segment",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.convexOn_Icc_abs_le",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interim_continuousOn_segment",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_2_lineSegments",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_2",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.endpointLaw",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isProbabilityMeasure_endpointLaw",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.twoAgentJump",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.twoAgentJumpPayment",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_2_printed_false",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_2_instance",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_3",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_3_bic",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_3_finite",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.soloLaw",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.soloLaw_marginal",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_3_one_agent_false",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_5",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/FarkasAlternative.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.affine_alternative",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/FarkasAlternative.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.CremerMcLean",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.cremerMcLean_iff_subtype",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.CremerMcLean.marginal_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_weights_eq_one",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_of_weights",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_convex_hull",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_rank",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_identical",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_independent_violates",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_beliefs_injective",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exists_beliefScheme",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.cremerMcLean_iff_scheme",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.addScheme",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.addScheme_glue",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsStrictBICFin",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.scheme_isBIC",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_4_scheme",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_4",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_4_converse",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_interim_payments_free",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_revenue_equivalence_fails",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_individual_rationality",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.expectedRevenue",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.expectedSurplus",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.revenue_le_expectedSurplus",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.full_extraction_of_equivalent",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_full_extraction",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exists_efficient_allocation",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CremerMcLean.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.logPayment",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_log_rule",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.logLagrangian",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.equation_6_6",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.equation_6_6_solution",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.logScheme",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.beliefs_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.logScheme_strict",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_log_mechanism",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_log_interim_payments",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_log_alters_payments",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/BeliefElicitation.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.pair",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.otherType",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.pair_zero",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.pair_one",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.one_sub_ne",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.pair_self",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.pair_other",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.typeOfOther",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.typeOfOther_otherType",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_otherType",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.otherType_bijective",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_otherType",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_pair",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.beliefs_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_mul_mean_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.addScheme_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.iSup_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isBICFin_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.isStrictBICFin_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_eq_zero_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.interimMean_pos_two",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/TwoAgents.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleMatrix",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.examplePrior",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.examplePrior_pair",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.examplePrior_marginal",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.examplePrior_marginal_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleValue",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleRule",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.examplePayment",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleSchemeMatrix",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleRevelation",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleUtility",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_scheme",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_cremerMcLean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_costs",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_values",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.addScheme_zero",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_bic_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_strict_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_not_bic",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_smallest_integer",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_printed_false",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_figure_6_5",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleRule_mem",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.exampleRule_efficient",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.example_6_1_final",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NumericalExample.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersValue",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersUtility",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersRule",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersSchemeValue",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersScheme",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPayment",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior_pair",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior_vec",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior_marginal",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior_marginal_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPrior_mean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.problem_6_a_ii",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.problem_6_a_i",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPayment_values",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.buyersPayment_mean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.problem_6_a_iii",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.problem_6_a_iv",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.problem_6_a_iv_necessary",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/ProblemTwoBuyers.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.beliefDistance",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.temptation",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.IsInterimEquivalentFin.temptation_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_payment_bound",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.continuousAt_belief",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_near_independence",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_two_buyers",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_open",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.cremerMcLean_of_det",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_dense",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_6_generic",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/NearIndependence.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.Reproducible",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.Identifiable",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.identifiable_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.reproducible_iff_joint",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_weights_eq_one'",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_5_randomized_reports",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.identifiable_iff_all",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.independent_of_beliefs_eq",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_marginal",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.independent_identifiable",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_zero_pairUp",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_one_pairUp",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_zero_pairUp",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.marginal_one_pairUp",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.identifiable_two_agents_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.cremerMcLean_identifiable_two_agents",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/Identifiability.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_eq_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.multipliers_vanish",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.reportGain",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_6",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_6_individual_rationality",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_6_iff",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/CorrelatedBudgetBalance.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.tri",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.otherTwo",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.glue_otherTwo",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.otherTwo_bijective",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_otherTwo",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.sum_tri",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.tri_allEqual",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw",
+      "kind": "def",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw_pos",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw_tri",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw_mean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw_cremerMcLean",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.threeLaw_identifiable",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_6_instance",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.manipulable_rule",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_4_strong_false",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.proposition_6_6_strong_false",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    },
+    {
+      "name": "Borgers.BayesianDesign.claim_6_4_5_no_straightforward_generalization",
+      "kind": "theorem",
+      "module": "BorgersBayesianDesign/EquivalenceNotions.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.BayesianDesign.Others": [],
+    "Borgers.BayesianDesign.others": [],
+    "Borgers.BayesianDesign.others_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_eq_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.measurable_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.measurable_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.measurable_glue_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.disintegrates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.TypesIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsExPostBB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsExAnteBB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.HasInterimUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.HasInterimPayments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalent.isInterimEquivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalent.interimUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalent.isBIC_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalent.isIR_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.TypesIndependentFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsBICFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsIRFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsExAnteBBFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalentFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalentFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_mul_interimMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_prior_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalentFin.isInterimEquivalentFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsEquivalentFin.isBICFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalentFin.isIRFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalentFin.expected_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.priorMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.beliefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.integral_priorMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.integrable_beliefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.integral_beliefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isBICFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isIRFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isExAnteBBFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isEquivalentFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isInterimEquivalentFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.priorMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.beliefMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_glue_ennreal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isConditional_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.typesIndependentFin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.isMarkovKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.map_eq_compProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsConditional.integral_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.productBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.productPrior_rect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isProbabilityMeasure_productBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isConditional_productPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.typesIndependent_productPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.typesIndependent_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_2_independent_iff_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.messages": [],
+    "Borgers.BayesianDesign.IsBayesianEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.messages_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.revelation_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isBIC_iff_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isBIC_of_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.mixedMessages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsMixedEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.revelation_principle_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.revelation_principle_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimDecision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.lotteryUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsRegularRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsRegularRule.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsRegularRule.measurable_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsRegularRule.measurable_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsRegularRule.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.TypesIndependent.belief_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.measurable_section": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.equation_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.lotteryUtility_interimDecision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_beliefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimUtility_eq_of_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isBIC_iff_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.ownPayment_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_1_display": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.implementable_iff_lotteries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_two_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_monotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_two_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_single_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_participation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_3_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_2_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.convexOn_Icc_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interim_continuousOn_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_2_lineSegments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.endpointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isProbabilityMeasure_endpointLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.twoAgentJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.twoAgentJumpPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_3_bic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_3_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.soloLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.soloLaw_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_3_one_agent_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.affine_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.CremerMcLean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.cremerMcLean_iff_subtype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.CremerMcLean.marginal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_weights_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_of_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_convex_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_independent_violates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_beliefs_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exists_beliefScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.cremerMcLean_iff_scheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.addScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.addScheme_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsStrictBICFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.scheme_isBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_4_scheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_4_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_interim_payments_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_revenue_equivalence_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_individual_rationality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.expectedRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.expectedSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.revenue_le_expectedSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.full_extraction_of_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_full_extraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exists_efficient_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.logPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_log_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.logLagrangian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.equation_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.equation_6_6_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.logScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.beliefs_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.logScheme_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_log_mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_log_interim_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_log_alters_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.pair": [],
+    "Borgers.BayesianDesign.otherType": [],
+    "Borgers.BayesianDesign.pair_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.pair_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.one_sub_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.pair_self": [],
+    "Borgers.BayesianDesign.pair_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.typeOfOther": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.typeOfOther_otherType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_otherType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.otherType_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_otherType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.beliefs_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_mul_mean_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.addScheme_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.iSup_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isBICFin_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.isStrictBICFin_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_eq_zero_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.interimMean_pos_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.examplePrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.examplePrior_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.examplePrior_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.examplePrior_marginal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.examplePayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleSchemeMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleRevelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_scheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_cremerMcLean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.addScheme_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_bic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_not_bic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_smallest_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_figure_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleRule_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.exampleRule_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.example_6_1_final": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersSchemeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior_vec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior_marginal_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPrior_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.problem_6_a_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.problem_6_a_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPayment_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.buyersPayment_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.problem_6_a_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.problem_6_a_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.problem_6_a_iv_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.beliefDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.temptation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.IsInterimEquivalentFin.temptation_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_payment_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.continuousAt_belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_near_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_two_buyers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.cremerMcLean_of_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_6_generic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.Reproducible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.Identifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.identifiable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.reproducible_iff_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_weights_eq_one'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_5_randomized_reports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.identifiable_iff_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.independent_of_beliefs_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.independent_identifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_zero_pairUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_one_pairUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_zero_pairUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.marginal_one_pairUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.identifiable_two_agents_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.cremerMcLean_identifiable_two_agents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.glue_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.multipliers_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.reportGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_6_individual_rationality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_6_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.tri": [
+      "propext"
+    ],
+    "Borgers.BayesianDesign.otherTwo": [
+      "propext"
+    ],
+    "Borgers.BayesianDesign.glue_otherTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.otherTwo_bijective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_otherTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.sum_tri": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.tri_allEqual": [
+      "propext"
+    ],
+    "Borgers.BayesianDesign.threeLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.threeLaw_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.threeLaw_tri": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.threeLaw_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.threeLaw_cremerMcLean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.threeLaw_identifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.manipulable_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_4_strong_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.proposition_6_6_strong_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.BayesianDesign.claim_6_4_5_no_straightforward_generalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersBayesianDesign/Definitions.lean": "5b881a44bc8835f35354a03dc56072624935a05f665ebcaced50c5146b462075",
+    "BorgersBayesianDesign/CommonPrior.lean": "92f47fd3c4bf97bbfe92eadc405490c16735725aa1518a1e6e45f1bc38f1deee",
+    "BorgersBayesianDesign/RevelationPrinciple.lean": "5ba7a6599df1102cefae35b118f30bd378b094d49be401ee700c93dfcdacae5f",
+    "BorgersBayesianDesign/IndependentTypes.lean": "dc2db63f04f774ed0029a008fc64bc830050d4ca1577c6e02336169e9e0ae377",
+    "BorgersBayesianDesign/RevenueEquivalence.lean": "d62eae5db60b1e01a73653098de25755e968014532d0b5e3b492ba0d9153337f",
+    "BorgersBayesianDesign/BudgetBalance.lean": "847684778bafcc8e562119449fb15d181dd155e9487a1a1af4788b2f2b7f06ba",
+    "BorgersBayesianDesign/FarkasAlternative.lean": "27cbe071dba00bd4f26a82353263a3d67a40fd6d73852eff6ab12ea1885452b9",
+    "BorgersBayesianDesign/CremerMcLean.lean": "964c874ed474ae464daa4480024452046833e7cdedff22177fd1c2eb53d7d946",
+    "BorgersBayesianDesign/BeliefElicitation.lean": "e5fe73cf9da734796874f30fc30932ec85f07df80f08debdc10f75204642453b",
+    "BorgersBayesianDesign/TwoAgents.lean": "90241bb60c436b25205da74d2588a0a724d249f72b0730409a4306e347d009a4",
+    "BorgersBayesianDesign/NumericalExample.lean": "82326dda94ec3a06e0a9502181aba143cee7703c58868e737fb4d48c30bc8d86",
+    "BorgersBayesianDesign/ProblemTwoBuyers.lean": "a8c4efefa1c3a35fd7e8ea72c49dfc74f171354ab9a1991aaf7b00e65d3e130f",
+    "BorgersBayesianDesign/NearIndependence.lean": "b6ff5ffe3e12632496fa9314d1189d4d1726be0d2a56789cdf5c5fe657bbd4c8",
+    "BorgersBayesianDesign/Identifiability.lean": "3d03a6f1c4474270cbc498df609445c68ba8ea5180bbb6859587e77e26509574",
+    "BorgersBayesianDesign/CorrelatedBudgetBalance.lean": "ca17433e605f0d5154cb71d3fc8d4d768e1bcd2ba6c1405b7e3171563a7a507c",
+    "BorgersBayesianDesign/EquivalenceNotions.lean": "d35a53af66f49d2d75b6ad72ecfc797cb454c1aa4b8766ffae0fce21ad7e6bd0",
+    "BorgersBayesianDesign.lean": "d3bb8b7a342df54091a07685a36824e33ff9b6d49188ed1b5248e1583b4f365b",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "eea00bdbe7ef93391c6acccd0130f252b664ff12755286fbbeebbc75c5b61d82",
+    "lake-manifest.json": "5fc965629cdddd967333904a990f374c14acf7126939d7df8d2c21ea9c02fd02",
+    "proof-manifest.json": "61bb5bbcb2015ffa0607066cfa8a30c1e1945f28c4acef724750a180fbf812c3",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "ae51a31256da997f27118c03777138d20083f5e61bb62e589a9b642c8049f25e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Chapter 6: Bayesian mechanism design with independent and with correlated types, with all problems.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Chapter 6 (pp. 113-129). Exact scope: docs/source-map.md."
+}
