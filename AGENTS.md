@@ -45,6 +45,11 @@ It also formalizes Chambers and Echenique, *Revealed Preference Theory*, under
 [PROPOSAL-RevealedPreference.md](PROPOSAL-RevealedPreference.md). The MWG section applies to it,
 with the differences listed there.
 
+It also formalizes Börgers, *An Introduction to the Theory of Mechanism Design*, under
+`MechanismDesign/`; see the Börgers section below and
+[PROPOSAL-MechanismDesign.md](PROPOSAL-MechanismDesign.md). The MWG section applies to it, with
+the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -251,6 +256,21 @@ Everything in the MWG section applies, with these differences:
 - A result that the book only cites is attempted in project 11, and is marked open until proved.
 - The local text layer drops primes and preference symbols. Check every formula against the page
   image; extraction faults are never textbook corrections.
+
+## Börgers (`MechanismDesign/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `MechanismDesign/NN_Project/`, one for each block of chapters in the proposal. The
+  Lake package and library are `Borgers<Project>` and the namespace is `Borgers.<Project>`.
+- Declarations carry the book's number: `proposition_5_2`, `lemma_2_1`, `corollary_7_1`; parts get
+  suffixes. An unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the
+  docstring: `**Proposition 5.2** (Börgers, p. 100)`.
+- Optimality results say that a rule is optimal and, where true, that every other optimal rule
+  agrees with it outside a set of probability zero.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local PDFs are reflowed and the text layer garbles formulas. Check every formula against the
+  page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 

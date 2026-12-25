@@ -273,6 +273,20 @@ decisions. Each project is an independent Lean/Mathlib project
 
 Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11.
 
+## Börgers, *An Introduction to the Theory of Mechanism Design*
+
+A further programme formalizes Tilman Börgers, with Daniel Krähmer and Roland Strausz, *An
+Introduction to the Theory of Mechanism Design* (Oxford University Press, 2015), under
+`MechanismDesign/`, in ten projects. The [proposal](PROPOSAL-MechanismDesign.md) gives the project
+plan and decisions. Each project is an independent Lean/Mathlib project
+`MechanismDesign/NN_Project/`, with Lake library `Borgers<Project>` and namespace
+`Borgers.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Börgers project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:
