@@ -285,8 +285,9 @@ plan and decisions. Each project is an independent Lean/Mathlib project
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
 | [MechanismDesign/01_Screening](MechanismDesign/01_Screening/README.md) | Chapter 2 | 280 theorems / 441 declarations; fresh audit passed | [Project overview](MechanismDesign/01_Screening/README.md) |
+| [MechanismDesign/02_IncentiveCompatibility](MechanismDesign/02_IncentiveCompatibility/README.md) | Chapter 5 | 183 theorems / 248 declarations; fresh audit passed | [Project overview](MechanismDesign/02_IncentiveCompatibility/README.md) |
 
-Implemented Börgers projects: 01.
+Implemented Börgers projects: 01, 02.
 
 ## Build and verify
 

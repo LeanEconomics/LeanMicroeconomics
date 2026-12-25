@@ -1,0 +1,2474 @@
+{
+  "checked_at_utc": "2026-12-25T12:10:28.594595+00:00",
+  "theorems": 183,
+  "module_theorems": {
+    "BorgersIncentiveCompatibility/Definitions.lean": 1,
+    "BorgersIncentiveCompatibility/DirectMechanisms.lean": 24,
+    "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean": 24,
+    "BorgersIncentiveCompatibility/LotteryOutcomes.lean": 16,
+    "BorgersIncentiveCompatibility/OrderedTypes.lean": 15,
+    "BorgersIncentiveCompatibility/PaymentScheme.lean": 15,
+    "BorgersIncentiveCompatibility/AppliedModels.lean": 13,
+    "BorgersIncentiveCompatibility/ProblemSolutions.lean": 18,
+    "BorgersIncentiveCompatibility/RichTypeSpaces.lean": 16,
+    "BorgersIncentiveCompatibility/RichLotteries.lean": 13,
+    "BorgersIncentiveCompatibility/RevenueEnvelope.lean": 4,
+    "BorgersIncentiveCompatibility/RevenueEquivalence.lean": 18,
+    "BorgersIncentiveCompatibility/ParticipationConstraint.lean": 6
+  },
+  "audited_declarations": 248,
+  "declarations": [
+    {
+      "name": "Borgers.IncentiveCompatibility.IsIncentiveCompatible",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/Definitions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.Implementable",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/Definitions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.WeaklyMonotone",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/Definitions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.CyclicallyMonotone",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/Definitions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.weaklyMonotone_iff_sum",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/Definitions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_2_revelation_principle",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_2_revelation_principle_iff",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_2_deterministic_payments",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_2_random_outcomes",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_1",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_2",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_1",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsIncentiveCompatible.transfer_eq",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.implementable_iff_prices",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsIncentiveCompatible.add_const",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_normalisation",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_pairwise_transfers",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.isIncentiveCompatible_add_type",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.isIncentiveCompatible_add_alternative",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.implementable_add_iff",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.Implementable.comp",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.Implementable.sum",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.implementable_const",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.figureUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.middleRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_middle_alternative",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.figure_weaklyMonotone_iff",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_example_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_transfer_equations",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_example_constraints",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_3_example_not_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/DirectMechanisms.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_pathSum",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum_congr",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum_append",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_4_length_three",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.CyclicallyMonotone.weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum_le_indirect",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_2_necessity",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathValues",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.rochetValue",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.direct_mem_pathValues",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.append_mem_pathValues",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_15",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_4_value_finite",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_4_value_zero",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_17",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.rochetTransfer",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_16",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_2_sufficiency",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_2",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.rochetValue_le",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.le_neg_rochetValue",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_8",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_4_example_not_cyclicallyMonotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum_split",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_injective",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_perm",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.implementable_iff_finite_subsets",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.Lottery",
+      "kind": "abbrev",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.linearUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.lotteryUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsSubgradientOn",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_18",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_19",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_transfer",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.reportEnvelope",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.envelopeDomain",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.affine_combination",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.reportEnvelope_convexOn",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.reportEnvelope_eq",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.reportEnvelope_subgradient",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsSubgradientOn.mono",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_5_utility_convex",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_convexHull",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_univ",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_lotteries_univ",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_5_rockafellar",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.halfOpenTypes",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.unboundedRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_univ_needs_bounded",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.betterOutcomeRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_3_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/LotteryOutcomes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive",
+      "kind": "structure",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.mk",
+      "kind": "constructor",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.complete",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.transitive",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.StrictPart",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IndiffPart",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.HigherType",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.MonotoneWrt",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.OneDimensional",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.BoundedTypeSpace",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.strict_of_not",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.refl",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.isCompleteTransitive_of_function",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.isCompleteTransitive_ge",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_4",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.HigherType.diff_le",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_5",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.HigherType.trans",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_or_both",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_marginal_utility_order",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_embedding",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_all_marginal_utilities",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.oneDimensional_of_no_strict_pair",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.incomparableUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_order_incomplete",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_converse_fails",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/OrderedTypes.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder",
+      "kind": "structure",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder.mk",
+      "kind": "constructor",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder.strict",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder.attained",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder.index_le",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsLadder.indiff",
+      "kind": "projection",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.exists_lowest",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsCompleteTransitive.exists_list",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.exists_ladder",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.ladderStep",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.ladderTransfer",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_25",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.ladderStep_wellDefined",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_27_a",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_27_b",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.equation_5_29",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_6_transfer",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_single_rung",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_6_scheme",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_6_general",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_6",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_equivalences",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.boundedTypeSpace_of_abs_le",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/PaymentScheme.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.scaledUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.scaledUtility_higherType",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_linear_oneDimensional",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_linear_monotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_linear_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_probability_model",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_seller_model",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_e",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_e_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_single_crossing",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_single_crossing_necessity",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_single_crossing_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.tieQuality",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.tieRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_6_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_6_unbounded_example",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/AppliedModels.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.figure_transfers",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_a",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_a_weakly_not_cyclically",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_b",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_b_transfers",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.exists_short_path",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_finite_types",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.pathSum_succ_eq",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_finite_alternatives",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.upperHalfRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.upperHalfUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_finite_alternatives_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.unitUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.positiveRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.positiveRule_ic",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.positiveRule_pathSum",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_printed_false",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_counterexample_value",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_c_payment_infimum",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.twoGoodUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.HigherType.diff_eq_zero",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_d_iff",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.problem_5_d",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ProblemSolutions.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.Represents",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsRichFor",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsRich",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsRichDomain",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsRichDomain.isRich",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_7_fewer_comparisons",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_7_fewer_comparisons_strict",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.rich_blocking_utility",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7_dense",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_7_equivalence",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7_unrestricted",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7_strict",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7_normalized",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richCounterUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richCounterRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richCounter_isRich",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richCounter_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richCounter_not_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_7_printed_false",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.RichInstanceType",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richInstance_isRichDomain",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richInstanceRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richInstance_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichTypeSpaces.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.RichLottery",
+      "kind": "abbrev",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richExpectedUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richClip",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richTwist\u2081",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richTwist\u2082",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richClip_spec",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richClip_of_mem",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richTwist\u2081_mem",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richTwist\u2082_mem",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richTwist_monotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richClip_mul_le",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richField\u2081",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richField\u2082",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richField\u2081_mem",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richField\u2082_mem",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richLotteryRule",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richExpectedUtility_rule",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richLotteryRule_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.richLotteryRule_not_implementable",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_7_lotteries",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_7_lotteries_not_richDomain",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RichLotteries.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_integrable_of_monotone",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEnvelope.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_integral_of_subgradient",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEnvelope.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_rightDeriv_subgradient",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEnvelope.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_envelope_continuousOn",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEnvelope.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenueSegment",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenueSegment_coe",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_convexOn_segment",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_segment_integral",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_envelope",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_translate",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_8_segment",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_8",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_8_prolong",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_8_isOpen",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_parallel_translations",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_lotteries_convex",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_lotteries",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenueJumpUtility",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenueJumpUtility_convexOn",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenueJump_incentiveCompatible",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_8_printed_false",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_finite_types",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_8_convex_types_not_enough",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.revenue_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/RevenueEquivalence.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.IsIndividuallyRational",
+      "kind": "def",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.proposition_5_9",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.participation_lowest_of_oneDimensional",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_9_buyer",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_9_seller",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.participation_instance",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    },
+    {
+      "name": "Borgers.IncentiveCompatibility.claim_5_9_worst_needed",
+      "kind": "theorem",
+      "module": "BorgersIncentiveCompatibility/ParticipationConstraint.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.IncentiveCompatibility.IsIncentiveCompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.Implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.WeaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.CyclicallyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.weaklyMonotone_iff_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_2_revelation_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_2_revelation_principle_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_2_deterministic_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_2_random_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsIncentiveCompatible.transfer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.implementable_iff_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsIncentiveCompatible.add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_normalisation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_pairwise_transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.isIncentiveCompatible_add_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.isIncentiveCompatible_add_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.implementable_add_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.Implementable.comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.Implementable.sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.implementable_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.figureUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.middleRule": [],
+    "Borgers.IncentiveCompatibility.claim_5_3_middle_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.figure_weaklyMonotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_example_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_transfer_equations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_example_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_3_example_not_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_pathSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_4_length_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.CyclicallyMonotone.weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum_le_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_2_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.rochetValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.direct_mem_pathValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.append_mem_pathValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_4_value_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_4_value_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.rochetTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_2_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.rochetValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.le_neg_rochetValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_4_example_not_cyclicallyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.cyclicallyMonotone_iff_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.implementable_iff_finite_subsets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.linearUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.lotteryUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsSubgradientOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.reportEnvelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.envelopeDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.affine_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.reportEnvelope_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.reportEnvelope_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.reportEnvelope_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsSubgradientOn.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_5_utility_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_convexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_lotteries_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_5_rockafellar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.halfOpenTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.unboundedRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_univ_needs_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.betterOutcomeRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive": [],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.mk": [],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.complete": [],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.transitive": [],
+    "Borgers.IncentiveCompatibility.StrictPart": [],
+    "Borgers.IncentiveCompatibility.IndiffPart": [],
+    "Borgers.IncentiveCompatibility.HigherType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.MonotoneWrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.OneDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.BoundedTypeSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.strict_of_not": [],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.refl": [],
+    "Borgers.IncentiveCompatibility.isCompleteTransitive_of_function": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.isCompleteTransitive_ge": [
+      "propext"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.HigherType.diff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.HigherType.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_or_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_marginal_utility_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_all_marginal_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.oneDimensional_of_no_strict_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.incomparableUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_order_incomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_converse_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsLadder": [],
+    "Borgers.IncentiveCompatibility.IsLadder.mk": [],
+    "Borgers.IncentiveCompatibility.IsLadder.strict": [],
+    "Borgers.IncentiveCompatibility.IsLadder.attained": [],
+    "Borgers.IncentiveCompatibility.IsLadder.index_le": [],
+    "Borgers.IncentiveCompatibility.IsLadder.indiff": [],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.exists_lowest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsCompleteTransitive.exists_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.exists_ladder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.ladderStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.ladderTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.ladderStep_wellDefined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_27_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_27_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.equation_5_29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_6_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_single_rung": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_6_scheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_6_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_equivalences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.boundedTypeSpace_of_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.scaledUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.scaledUtility_higherType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_linear_oneDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_linear_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_linear_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_probability_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_seller_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_e_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_single_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_single_crossing_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_single_crossing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.tieQuality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.tieRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_6_unbounded_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.figure_transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_a_weakly_not_cyclically": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_b_transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.exists_short_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_finite_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.pathSum_succ_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_finite_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.upperHalfRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.upperHalfUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_finite_alternatives_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.unitUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.positiveRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.positiveRule_ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.positiveRule_pathSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_counterexample_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_c_payment_infimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.twoGoodUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.HigherType.diff_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_d_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.problem_5_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.Represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsRichFor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsRichDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsRichDomain.isRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_7_fewer_comparisons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_7_fewer_comparisons_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.rich_blocking_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_7_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richCounterUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richCounterRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richCounter_isRich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richCounter_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richCounter_not_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_7_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.RichInstanceType": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richInstance_isRichDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richInstanceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richInstance_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.RichLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richExpectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richClip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richTwist\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richTwist\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richClip_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richClip_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richTwist\u2081_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richTwist\u2082_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richTwist_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richClip_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richField\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richField\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richField\u2081_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richField\u2082_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richLotteryRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richExpectedUtility_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richLotteryRule_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.richLotteryRule_not_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_7_lotteries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_7_lotteries_not_richDomain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_integrable_of_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_integral_of_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_rightDeriv_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_envelope_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenueSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenueSegment_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_convexOn_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_segment_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_8_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_8_prolong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_8_isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_parallel_translations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_lotteries_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_lotteries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenueJumpUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenueJumpUtility_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenueJump_incentiveCompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_8_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_finite_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_8_convex_types_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.revenue_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.IsIndividuallyRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.proposition_5_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.participation_lowest_of_oneDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_9_buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_9_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.participation_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.IncentiveCompatibility.claim_5_9_worst_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersIncentiveCompatibility/Definitions.lean": "00f8a65930f41a1f23ffff8a119aea1aa0586c84e4e2e601ca6f43fdc156a5bc",
+    "BorgersIncentiveCompatibility/DirectMechanisms.lean": "3b6643e4b871bf4c855656033cf79baec6805c8707a93e53d8a859ffacdfaa68",
+    "BorgersIncentiveCompatibility/CyclicalMonotonicity.lean": "fb2f42827772456eab003dd1947bdbae1ade5d4966e5fbbdfcec086f6dcd9be2",
+    "BorgersIncentiveCompatibility/LotteryOutcomes.lean": "bc37d0d304b871bc1eed021671fef8463c09d8eb89704de331d55a485e588c25",
+    "BorgersIncentiveCompatibility/OrderedTypes.lean": "00f3037c8fd4191f050c015ceba6987becdc4dfc5513a984573c569ccd6f258c",
+    "BorgersIncentiveCompatibility/PaymentScheme.lean": "b62bb44b4ee54f997fa32a92b2c5dcc23db2edb5efd79539d3ca581ba09aa342",
+    "BorgersIncentiveCompatibility/AppliedModels.lean": "8124b0e814622e4e79bb889ee470a62fb0a1916efc5559c17b3d28a0026cdb62",
+    "BorgersIncentiveCompatibility/ProblemSolutions.lean": "2e0454d6eadea74a9ab44e45be984d91b98679b93dd918dde685b0be35b31843",
+    "BorgersIncentiveCompatibility/RichTypeSpaces.lean": "316c6ab9b9344c20fd977d56cbbab5e6acfed8889a99cbc18ef55aceca7ff996",
+    "BorgersIncentiveCompatibility/RichLotteries.lean": "10f5e06b5c341b75c054ba652cc9a5dad7ab1b80432affaf7d45eee751069ea5",
+    "BorgersIncentiveCompatibility/RevenueEnvelope.lean": "1b298c4522d58334555d8a5a5f001a0d481fc370465afced325a7746de86a224",
+    "BorgersIncentiveCompatibility/RevenueEquivalence.lean": "e527e79f360dfb0360a135b12370a41f076394403a6d91ce8ce75bb3ea861af0",
+    "BorgersIncentiveCompatibility/ParticipationConstraint.lean": "0bc929b0032b218cc5141146d3e596086bfc7337a06c68315672b5e708907081",
+    "BorgersIncentiveCompatibility.lean": "9ec5d640a01a4b76e9c1cbcc405680745d8f1f2346df5c014446f5d9c2360dd2",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "9aeb74a688bf422fc1e91a62b5d69b3c5a16a871cddfb4e1d841e62e227c28de",
+    "lake-manifest.json": "537ae82ba9f242d3a286d1e005a0d25874dfcbc0829b24cef72a15880ce37b22",
+    "proof-manifest.json": "fb30e5b455200e6a775e0e96e411df4d1e56d3f014065f1b4a42e1184d82bdad",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0c6766534876f2161284c45af27a3c8ab83d22c9a7e16d5382305ce06235c512",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Chapter 5: weak and cyclical monotonicity, one-dimensional and rich type spaces, revenue equivalence and individual rationality for one agent.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Chapter 5 (pp. 95-112). Exact scope: docs/source-map.md."
+}
